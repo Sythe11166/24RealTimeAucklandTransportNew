@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T19:59:53.996Z",
+ "updated": "2026-11-28T20:00:21.131Z",
  "live": [
   {
    "id": "795391",
@@ -258,23 +258,89 @@
     "MSA"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "792046",
    "a": "SÓ TEM VELHO",
    "b": "Fluxo W7M",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Lower Round 1",
    "ts": 1795896000000,
    "url": "https://www.vlr.gg/792046/s-tem-velho-vs-fluxo-w7m-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr1",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "bo": "3",
+   "pl": {
+    "a": [
+     {
+      "n": "chadu",
+      "ag": ""
+     },
+     {
+      "n": "Yeah",
+      "ag": ""
+     },
+     {
+      "n": "caiobaz",
+      "ag": ""
+     },
+     {
+      "n": "raised",
+      "ag": ""
+     },
+     {
+      "n": "aztex",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Palla",
+      "ag": ""
+     },
+     {
+      "n": "qck",
+      "ag": ""
+     },
+     {
+      "n": "jzz",
+      "ag": ""
+     },
+     {
+      "n": "mazin",
+      "ag": ""
+     },
+     {
+      "n": "tuyz",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "SV",
+    "FX"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "794180",
    "a": "LEONES",
@@ -320,7 +386,14 @@
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "ph": "Playoffs–Upper Semifinals",
    "ts": 1795914000000,
-   "url": "https://www.vlr.gg/794181/fuego-vs-chivas-esports-vct-2027-america-kickoff-latam-north-qualifier-playoffs-ubsf"
+   "url": "https://www.vlr.gg/794181/fuego-vs-chivas-esports-vct-2027-america-kickoff-latam-north-qualifier-playoffs-ubsf",
+   "h2h": {
+    "a": 2,
+    "b": 4
+   },
+   "bo": "3",
+   "evu": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "790435",
@@ -409,6 +482,17 @@
    "ph": "Playoffs–Upper Semifinals",
    "ts": 1795978800000,
    "url": "https://www.vlr.gg/794841/el-legado-vs-arg-mix-vct-2027-america-kickoff-latam-south-qualifier-playoffs-ubsf"
+  },
+  {
+   "id": "792048",
+   "a": "Next",
+   "b": "ELEVATE",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
+   "ph": "Playoffs–Upper Semifinals",
+   "ts": 1795982400000,
+   "url": "https://www.vlr.gg/792048/next-vs-elevate-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubsf"
   }
  ],
  "results": [
@@ -5140,7 +5224,8 @@
   "GODX": "",
   "Xipto Esports": "https://owcdn.net/img/67742094e5e85.png",
   "Fancy United Esports": "https://owcdn.net/img/697f25edef1f7.png",
-  "Shang": ""
+  "Shang": "",
+  "Revenant XSpark": "https://owcdn.net/img/6a20030faecd7.png"
  },
  "colors": {
   "MIR": "",
@@ -5170,7 +5255,8 @@
   "Jade Lions": "#005f30",
   "MC3D Esports": "#f0864a",
   "Xipto Esports": "#be0000",
-  "Fancy United Esports": "#e0bb21"
+  "Fancy United Esports": "#e0bb21",
+  "Revenant XSpark": "#dbb657"
  },
  "agents": {
   "gekko": {
@@ -5566,13 +5652,6 @@
  },
  "fu": [
   {
-   "id": "792046",
-   "a": "SÓ TEM VELHO",
-   "b": "Fluxo W7M",
-   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795896000000
-  },
-  {
    "id": "794180",
    "a": "LEONES",
    "b": "Contra",
@@ -5661,28 +5740,28 @@
    "a": "University War",
    "b": "9z Globant",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1795989600000
+   "ts": 1795986000000
   },
   {
    "id": "792049",
    "a": "Team Solid",
    "b": "2Game Esports",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795993200000
+   "ts": 1795989600000
   },
   {
    "id": "793735",
    "a": "Cloud9",
    "b": "QoR",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793736",
    "a": "YFP",
    "b": "Oafs",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793737",
