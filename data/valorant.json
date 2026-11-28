@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:59:14.751Z",
+ "updated": "2026-11-28T22:00:56.161Z",
  "live": [
   {
    "id": "792046",
    "a": "SÓ TEM VELHO",
    "b": "Fluxo W7M",
-   "sa": "0",
+   "sa": "1",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Lower Round 1",
@@ -19,14 +19,16 @@
      "st": "d"
     },
     {
+     "n": "Summit",
+     "a": 13,
+     "b": 11,
+     "st": "d"
+    },
+    {
      "n": "TBD",
      "a": 0,
      "b": 0,
      "st": "l"
-    },
-    {
-     "n": "TBD",
-     "st": "n"
     }
    ],
    "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
@@ -82,27 +84,93 @@
     "FX"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "794180",
    "a": "LEONES",
    "b": "Contra",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "ph": "Playoffs–Upper Semifinals",
    "ts": 1795903200000,
    "url": "https://www.vlr.gg/794180/leones-vs-contra-vct-2027-america-kickoff-latam-north-qualifier-playoffs-ubsf",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
+   "bo": "3",
    "h2h": {
     "a": 1,
     "b": 0
    },
-   "bo": "3",
-   "evu": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "Virtyy",
+      "ag": ""
+     },
+     {
+      "n": "Weegle",
+      "ag": ""
+     },
+     {
+      "n": "Dragon",
+      "ag": ""
+     },
+     {
+      "n": "Mephisto",
+      "ag": ""
+     },
+     {
+      "n": "Jow",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Tastyy",
+      "ag": ""
+     },
+     {
+      "n": "CRUNCH",
+      "ag": ""
+     },
+     {
+      "n": "theory",
+      "ag": ""
+     },
+     {
+      "n": "Mited",
+      "ag": ""
+     },
+     {
+      "n": "Fresht",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "LEO",
+    "BBB"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "792047",
    "a": "BRASIL2002",
@@ -148,7 +216,14 @@
    "ev": "VCT 2027: Pacific Kickoff - Oceania Qualifier",
    "ph": "Playoffs–Grand Final",
    "ts": 1795932000000,
-   "url": "https://www.vlr.gg/790435/bonkers-vs-meatzn-vct-2027-pacific-kickoff-oceania-qualifier-gf"
+   "url": "https://www.vlr.gg/790435/bonkers-vs-meatzn-vct-2027-pacific-kickoff-oceania-qualifier-gf",
+   "h2h": {
+    "a": 2,
+    "b": 0
+   },
+   "bo": "5",
+   "evu": "/event/3205/vct-2027-pacific-kickoff-oceania-qualifier/playoffs",
+   "fz": 1
   },
   {
    "id": "794601",
@@ -237,6 +312,17 @@
    "ph": "Playoffs–Upper Semifinals",
    "ts": 1795982400000,
    "url": "https://www.vlr.gg/792048/next-vs-elevate-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubsf"
+  },
+  {
+   "id": "794842",
+   "a": "University War",
+   "b": "9z Globant",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
+   "ph": "Playoffs–Upper Semifinals",
+   "ts": 1795989600000,
+   "url": "https://www.vlr.gg/794842/university-war-vs-9z-globant-vct-2027-america-kickoff-latam-south-qualifier-playoffs-ubsf"
   }
  ],
  "results": [
@@ -4756,7 +4842,9 @@
   "Xipto Esports": "https://owcdn.net/img/67742094e5e85.png",
   "Fancy United Esports": "https://owcdn.net/img/697f25edef1f7.png",
   "Shang": "",
-  "Revenant XSpark": "https://owcdn.net/img/6a20030faecd7.png"
+  "Revenant XSpark": "https://owcdn.net/img/6a20030faecd7.png",
+  "Misa Esports": "https://owcdn.net/img/6887b1d2edd20.png",
+  "Fire Flux Esports": "https://owcdn.net/img/68e6e1bcca45d.png"
  },
  "colors": {
   "MIR": "",
@@ -4785,7 +4873,9 @@
   "MC3D Esports": "#f0864a",
   "Xipto Esports": "#be0000",
   "Fancy United Esports": "#e0bb21",
-  "Revenant XSpark": "#dbb657"
+  "Revenant XSpark": "#dbb657",
+  "Misa Esports": "",
+  "Fire Flux Esports": "#18d7f5"
  },
  "agents": {
   "gekko": {
@@ -4917,14 +5007,15 @@
   "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
   "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 1": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: Pacific Kickoff - Thailand Qualifier 1": "https://owcdn.net/img/640f5ae002674.png",
-  "VCT 2027: Pacific Kickoff - Vietnam Qualifier": "https://owcdn.net/img/640f5ae002674.png"
+  "VCT 2027: Pacific Kickoff - Vietnam Qualifier": "https://owcdn.net/img/640f5ae002674.png",
+  "VCT 2027: EMEA Kickoff - Türkiye Qualifier": "https://owcdn.net/img/65ab59620a233.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
   "u": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
   "rg": "EMEA",
   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-  "at": 1795902955061,
+  "at": 1795903253396,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -5181,13 +5272,6 @@
  },
  "fu": [
   {
-   "id": "794180",
-   "a": "LEONES",
-   "b": "Contra",
-   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1795903200000
-  },
-  {
    "id": "792047",
    "a": "BRASIL2002",
    "b": "Mafiosos",
@@ -5276,21 +5360,21 @@
    "a": "Team Solid",
    "b": "2Game Esports",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795993200000
+   "ts": 1795989600000
   },
   {
    "id": "793735",
    "a": "Cloud9",
    "b": "QoR",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793736",
    "a": "YFP",
    "b": "Oafs",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793737",
