@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T22:58:43.140Z",
+ "updated": "2026-11-28T23:00:22.177Z",
  "live": [
   {
    "id": "794180",
@@ -86,27 +86,93 @@
     "BBB"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "792047",
    "a": "BRASIL2002",
    "b": "Mafiosos",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Lower Round 1",
    "ts": 1795906800000,
    "url": "https://www.vlr.gg/792047/brasil2002-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr1",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
+   "bo": "3",
    "h2h": {
     "a": 1,
     "b": 0
    },
-   "bo": "3",
-   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "chubizin",
+      "ag": ""
+     },
+     {
+      "n": "pollo",
+      "ag": ""
+     },
+     {
+      "n": "silentzz",
+      "ag": ""
+     },
+     {
+      "n": "pryze",
+      "ag": ""
+     },
+     {
+      "n": "lz",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Tiezzi",
+      "ag": ""
+     },
+     {
+      "n": "Nilo",
+      "ag": ""
+     },
+     {
+      "n": "kramarick",
+      "ag": ""
+     },
+     {
+      "n": "lowz",
+      "ag": ""
+     },
+     {
+      "n": "nicksz",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "BRA2002",
+    "Mafia"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "794181",
    "a": "FUEGO",
@@ -152,7 +218,10 @@
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 1",
    "ph": "Playoffs–Upper Final",
    "ts": 1795935600000,
-   "url": "https://www.vlr.gg/794601/jade-lions-vs-mc3d-esports-vct-2027-pacific-kickoff-southeast-asia-qualifier-1-ubf"
+   "url": "https://www.vlr.gg/794601/jade-lions-vs-mc3d-esports-vct-2027-pacific-kickoff-southeast-asia-qualifier-1-ubf",
+   "bo": "3",
+   "evu": "/event/3203/vct-2027-pacific-kickoff-southeast-asia-qualifier-1/playoffs",
+   "fz": 1
   },
   {
    "id": "795468",
@@ -241,6 +310,17 @@
    "ph": "Playoffs–Upper Semifinals",
    "ts": 1795989600000,
    "url": "https://www.vlr.gg/794842/university-war-vs-9z-globant-vct-2027-america-kickoff-latam-south-qualifier-playoffs-ubsf"
+  },
+  {
+   "id": "792049",
+   "a": "Team Solid",
+   "b": "2Game Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
+   "ph": "Playoffs–Upper Semifinals",
+   "ts": 1795993200000,
+   "url": "https://www.vlr.gg/792049/team-solid-vs-2game-esports-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubsf"
   }
  ],
  "results": [
@@ -4963,7 +5043,9 @@
   "Shang": "",
   "Revenant XSpark": "https://owcdn.net/img/6a20030faecd7.png",
   "Misa Esports": "https://owcdn.net/img/6887b1d2edd20.png",
-  "Fire Flux Esports": "https://owcdn.net/img/68e6e1bcca45d.png"
+  "Fire Flux Esports": "https://owcdn.net/img/68e6e1bcca45d.png",
+  "team apanthe": "https://owcdn.net/img/6b00a5a2e4ba4.png",
+  "Beşiktaş Esports": "https://owcdn.net/img/623de5ba6273f.png"
  },
  "colors": {
   "MIR": "",
@@ -4993,7 +5075,9 @@
   "Fancy United Esports": "#e0bb21",
   "Revenant XSpark": "#dbb657",
   "Misa Esports": "",
-  "Fire Flux Esports": "#18d7f5"
+  "Fire Flux Esports": "#18d7f5",
+  "team apanthe": "",
+  "Beşiktaş Esports": "#e33331"
  },
  "agents": {
   "gekko": {
@@ -5390,13 +5474,6 @@
  },
  "fu": [
   {
-   "id": "792047",
-   "a": "BRASIL2002",
-   "b": "Mafiosos",
-   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795906800000
-  },
-  {
    "id": "794181",
    "a": "FUEGO",
    "b": "Chivas Esports",
@@ -5485,14 +5562,14 @@
    "a": "Cloud9",
    "b": "QoR",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793736",
    "a": "YFP",
    "b": "Oafs",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793737",
@@ -5607,7 +5684,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795813200000
+   "ts": 1795809600000
   },
   {
    "id": "795002",
@@ -5652,7 +5729,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795798800000
+   "ts": 1795795200000
   },
   {
    "id": "794999",
@@ -5661,7 +5738,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795798800000
+   "ts": 1795795200000
   },
   {
    "id": "795000",
@@ -5670,7 +5747,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795798800000
+   "ts": 1795795200000
   },
   {
    "id": "795003",
@@ -5679,7 +5756,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795798800000
+   "ts": 1795795200000
   },
   {
    "id": "793801",
@@ -5706,7 +5783,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795737600000
+   "ts": 1795734000000
   },
   {
    "id": "792042",
@@ -5715,7 +5792,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795726800000
+   "ts": 1795723200000
   },
   {
    "id": "794457",
@@ -5769,7 +5846,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795712400000
+   "ts": 1795708800000
   },
   {
    "id": "794455",
@@ -5778,7 +5855,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795712400000
+   "ts": 1795708800000
   },
   {
    "id": "794458",
@@ -5787,7 +5864,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795712400000
+   "ts": 1795708800000
   },
   {
    "id": "794459",
@@ -5796,7 +5873,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795712400000
+   "ts": 1795708800000
   },
   {
    "id": "793635",
@@ -5814,7 +5891,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795698000000
+   "ts": 1795694400000
   },
   {
    "id": "793806",
@@ -5832,7 +5909,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Oceania Qualifier",
-   "ts": 1795683600000
+   "ts": 1795680000000
   },
   {
    "id": "793800",
@@ -5850,7 +5927,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1795647600000
+   "ts": 1795644000000
   },
   {
    "id": "793991",
@@ -5859,7 +5936,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1795636800000
+   "ts": 1795633200000
   },
   {
    "id": "794020",
@@ -5913,7 +5990,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795626000000
+   "ts": 1795622400000
   },
   {
    "id": "794017",
@@ -5922,7 +5999,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795626000000
+   "ts": 1795622400000
   },
   {
    "id": "794018",
@@ -5931,7 +6008,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795626000000
+   "ts": 1795622400000
   },
   {
    "id": "794019",
@@ -5940,7 +6017,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795626000000
+   "ts": 1795622400000
   },
   {
    "id": "793638",
