@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T21:01:05.878Z",
+ "updated": "2026-11-29T21:01:37.987Z",
  "live": [
   {
    "id": "794841",
@@ -80,188 +80,6 @@
     "ARG."
    ],
    "nk": 1
-  },
-  {
-   "id": "795585",
-   "a": "Joblife",
-   "b": "MIR",
-   "sa": "0",
-   "sb": "1",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ph": "Swiss Stage–Round 5 (2-2)",
-   "ts": 1795980300000,
-   "url": "https://www.vlr.gg/795585/joblife-vs-mir-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2",
-   "mp": [
-    {
-     "n": "Corrode",
-     "a": 11,
-     "b": 13,
-     "st": "d"
-    },
-    {
-     "n": "Sunset",
-     "a": 2,
-     "b": 12,
-     "st": "l"
-    },
-    {
-     "n": "Lotus",
-     "st": "n"
-    }
-   ],
-   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
-   "bo": "3",
-   "vt": [
-    [
-     "x",
-     "JL",
-     "Bind"
-    ],
-    [
-     "x",
-     "MIR",
-     "Summit"
-    ],
-    [
-     "p",
-     "JL",
-     "Corrode"
-    ],
-    [
-     "p",
-     "MIR",
-     "Sunset"
-    ],
-    [
-     "x",
-     "JL",
-     "Abyss"
-    ],
-    [
-     "x",
-     "MIR",
-     "Haven"
-    ],
-    [
-     "d",
-     "",
-     "Lotus"
-    ]
-   ],
-   "h2h": {
-    "a": 1,
-    "b": 0
-   },
-   "pl": {
-    "a": [
-     {
-      "n": "WanZeru",
-      "ag": "neon"
-     },
-     {
-      "n": "Sevire",
-      "ag": "sage"
-     },
-     {
-      "n": "al0rante",
-      "ag": "omen"
-     },
-     {
-      "n": "westside",
-      "ag": "chamber"
-     },
-     {
-      "n": "hoody",
-      "ag": "sova"
-     }
-    ],
-    "b": [
-     {
-      "n": "reblyik",
-      "ag": "chamber"
-     },
-     {
-      "n": "kospa1n",
-      "ag": "phoenix"
-     },
-     {
-      "n": "Indra",
-      "ag": "fade"
-     },
-     {
-      "n": "innersavage",
-      "ag": "neon"
-     },
-     {
-      "n": "Bishepss",
-      "ag": "omen"
-     }
-    ]
-   },
-   "tg": [
-    "JL",
-    "MIR"
-   ],
-   "nk": 1,
-   "rd": [
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ]
-   ],
-   "rdm": "Sunset"
   },
   {
    "id": "792048",
@@ -500,6 +318,397 @@
   }
  ],
  "results": [
+  {
+   "id": "795585",
+   "a": "Joblife",
+   "b": "MIR",
+   "sa": "0",
+   "sb": "2",
+   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
+   "ph": "Swiss Stage–Round 5 (2-2)",
+   "ts": 1795980300000,
+   "url": "https://www.vlr.gg/795585/joblife-vs-mir-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2",
+   "mp": [
+    {
+     "n": "Corrode",
+     "a": 11,
+     "b": 13
+    },
+    {
+     "n": "Sunset",
+     "a": 2,
+     "b": 13
+    }
+   ],
+   "sm": [
+    {
+     "n": "Corrode",
+     "a": 11,
+     "b": 13,
+     "pa": [
+      {
+       "n": "Sevire",
+       "k": 19,
+       "d": 21,
+       "a": 7,
+       "ag": "hush"
+      },
+      {
+       "n": "WanZeru",
+       "k": 17,
+       "d": 15,
+       "a": 12,
+       "ag": "waylay"
+      },
+      {
+       "n": "hoody",
+       "k": 14,
+       "d": 16,
+       "a": 11,
+       "ag": "fade"
+      },
+      {
+       "n": "al0rante",
+       "k": 14,
+       "d": 17,
+       "a": 7,
+       "ag": "omen"
+      },
+      {
+       "n": "westside",
+       "k": 11,
+       "d": 17,
+       "a": 5,
+       "ag": "sage"
+      }
+     ],
+     "pb": [
+      {
+       "n": "reblyik",
+       "k": 22,
+       "d": 13,
+       "a": 6,
+       "ag": "vyse"
+      },
+      {
+       "n": "innersavage",
+       "k": 18,
+       "d": 17,
+       "a": 7,
+       "ag": "neon"
+      },
+      {
+       "n": "Bishepss",
+       "k": 16,
+       "d": 15,
+       "a": 9,
+       "ag": "omen"
+      },
+      {
+       "n": "kospa1n",
+       "k": 15,
+       "d": 14,
+       "a": 10,
+       "ag": "phoenix"
+      },
+      {
+       "n": "Indra",
+       "k": 15,
+       "d": 16,
+       "a": 7,
+       "ag": "fade"
+      }
+     ],
+     "rd": [
+      [
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "t"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ]
+     ]
+    },
+    {
+     "n": "Sunset",
+     "a": 2,
+     "b": 13,
+     "pa": [
+      {
+       "n": "westside",
+       "k": 11,
+       "d": 13,
+       "a": 1,
+       "ag": "chamber"
+      },
+      {
+       "n": "Sevire",
+       "k": 9,
+       "d": 14,
+       "a": 1,
+       "ag": "sage"
+      },
+      {
+       "n": "hoody",
+       "k": 8,
+       "d": 13,
+       "a": 2,
+       "ag": "sova"
+      },
+      {
+       "n": "al0rante",
+       "k": 7,
+       "d": 14,
+       "a": 3,
+       "ag": "omen"
+      },
+      {
+       "n": "WanZeru",
+       "k": 4,
+       "d": 13,
+       "a": 1,
+       "ag": "neon"
+      }
+     ],
+     "pb": [
+      {
+       "n": "reblyik",
+       "k": 20,
+       "d": 6,
+       "a": 4,
+       "ag": "chamber"
+      },
+      {
+       "n": "innersavage",
+       "k": 17,
+       "d": 10,
+       "a": 2,
+       "ag": "neon"
+      },
+      {
+       "n": "Indra",
+       "k": 13,
+       "d": 5,
+       "a": 7,
+       "ag": "fade"
+      },
+      {
+       "n": "kospa1n",
+       "k": 10,
+       "d": 8,
+       "a": 4,
+       "ag": "phoenix"
+      },
+      {
+       "n": "Bishepss",
+       "k": 7,
+       "d": 10,
+       "a": 7,
+       "ag": "omen"
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "tg": [
+    "JL",
+    "MIR"
+   ],
+   "vt": [
+    [
+     "x",
+     "JL",
+     "Bind"
+    ],
+    [
+     "x",
+     "MIR",
+     "Summit"
+    ],
+    [
+     "p",
+     "JL",
+     "Corrode"
+    ],
+    [
+     "p",
+     "MIR",
+     "Sunset"
+    ],
+    [
+     "x",
+     "JL",
+     "Abyss"
+    ],
+    [
+     "x",
+     "MIR",
+     "Haven"
+    ],
+    [
+     "d",
+     "",
+     "Lotus"
+    ]
+   ],
+   "h2h": {
+    "a": 1,
+    "b": 0
+   },
+   "bo": "3",
+   "smt": 1795986094378,
+   "et": 1795986095578
+  },
   {
    "id": "793641",
    "a": "team apanthe",
@@ -4217,436 +4426,6 @@
     "Fran",
     "OAS"
    ]
-  },
-  {
-   "id": "795468",
-   "a": "GODX",
-   "b": "Xipto Esports",
-   "sa": "0",
-   "sb": "2",
-   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 1",
-   "ph": "Playoffs–Upper Final",
-   "ts": 1795939200000,
-   "url": "https://www.vlr.gg/795468/godx-vs-xipto-esports-vct-2027-pacific-kickoff-thailand-qualifier-1-ubf",
-   "mp": [
-    {
-     "n": "Lotus",
-     "a": 13,
-     "b": 15
-    },
-    {
-     "n": "Haven",
-     "a": 14,
-     "b": 16
-    }
-   ],
-   "sm": [
-    {
-     "n": "Lotus",
-     "a": 13,
-     "b": 15,
-     "pa": [
-      {
-       "n": "thyy",
-       "k": 22,
-       "d": 22,
-       "a": 8,
-       "ag": "neon"
-      },
-      {
-       "n": "kyttc",
-       "k": 21,
-       "d": 19,
-       "a": 5,
-       "ag": "hush"
-      },
-      {
-       "n": "Sushiboys",
-       "k": 20,
-       "d": 16,
-       "a": 12,
-       "ag": "omen"
-      },
-      {
-       "n": "foxz",
-       "k": 18,
-       "d": 25,
-       "a": 8,
-       "ag": "fade"
-      },
-      {
-       "n": "KRX",
-       "k": 11,
-       "d": 23,
-       "a": 10,
-       "ag": "cypher"
-      }
-     ],
-     "pb": [
-      {
-       "n": "endoist",
-       "k": 25,
-       "d": 20,
-       "a": 8,
-       "ag": "raze"
-      },
-      {
-       "n": "aLerT",
-       "k": 23,
-       "d": 19,
-       "a": 15,
-       "ag": "omen"
-      },
-      {
-       "n": "canady",
-       "k": 20,
-       "d": 18,
-       "a": 16,
-       "ag": "fade"
-      },
-      {
-       "n": "doffy",
-       "k": 20,
-       "d": 19,
-       "a": 8,
-       "ag": "waylay"
-      },
-      {
-       "n": "Surf",
-       "k": 17,
-       "d": 16,
-       "a": 6,
-       "ag": "vyse"
-      }
-     ],
-     "rd": [
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ]
-     ]
-    },
-    {
-     "n": "Haven",
-     "a": 14,
-     "b": 16,
-     "pa": [
-      {
-       "n": "kyttc",
-       "k": 28,
-       "d": 25,
-       "a": 12,
-       "ag": "neon"
-      },
-      {
-       "n": "thyy",
-       "k": 23,
-       "d": 22,
-       "a": 9,
-       "ag": "waylay"
-      },
-      {
-       "n": "KRX",
-       "k": 21,
-       "d": 23,
-       "a": 10,
-       "ag": "cypher"
-      },
-      {
-       "n": "foxz",
-       "k": 20,
-       "d": 20,
-       "a": 9,
-       "ag": "sova"
-      },
-      {
-       "n": "Sushiboys",
-       "k": 12,
-       "d": 23,
-       "a": 24,
-       "ag": "omen"
-      }
-     ],
-     "pb": [
-      {
-       "n": "endoist",
-       "k": 28,
-       "d": 24,
-       "a": 11,
-       "ag": "neon"
-      },
-      {
-       "n": "aLerT",
-       "k": 24,
-       "d": 20,
-       "a": 18,
-       "ag": "omen"
-      },
-      {
-       "n": "canady",
-       "k": 21,
-       "d": 21,
-       "a": 7,
-       "ag": "sova"
-      },
-      {
-       "n": "Surf",
-       "k": 20,
-       "d": 19,
-       "a": 6,
-       "ag": "killjoy"
-      },
-      {
-       "n": "doffy",
-       "k": 20,
-       "d": 21,
-       "a": 3,
-       "ag": "yoru"
-      }
-     ],
-     "rd": [
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "b"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ]
-     ]
-    }
-   ],
-   "h2h": {
-    "a": 0,
-    "b": 1
-   },
-   "bo": "3",
-   "smt": 1795948099547,
-   "et": 1795948100746,
-   "tg": [
-    "GODX",
-    "XIP"
-   ]
   }
  ],
  "news": [
@@ -4697,7 +4476,6 @@
   "F9 EICAR": "https://owcdn.net/img/6873c999c300f.png",
   "MC3D Esports": "https://owcdn.net/img/6b0a64854c4b0.png",
   "GODX": "",
-  "Xipto Esports": "https://owcdn.net/img/67742094e5e85.png",
   "Fancy United Esports": "https://owcdn.net/img/697f25edef1f7.png",
   "Shang": "https://owcdn.net/img/6b0c422a409b8.png",
   "Revenant XSpark": "https://owcdn.net/img/6a20030faecd7.png",
@@ -4733,7 +4511,6 @@
   "Enterprise Esports": "#ea2043",
   "F9 EICAR": "",
   "MC3D Esports": "#f0864a",
-  "Xipto Esports": "#be0000",
   "Fancy United Esports": "#e0bb21",
   "Revenant XSpark": "#dbb657",
   "Misa Esports": "",
@@ -5296,6 +5073,15 @@
  ],
  "fr": [
   {
+   "id": "795585",
+   "a": "Joblife",
+   "b": "MIR",
+   "sa": "0",
+   "sb": "2",
+   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
+   "ts": 1795980300000
+  },
+  {
    "id": "793641",
    "a": "team apanthe",
    "b": "Beşiktaş Esports",
@@ -5735,15 +5521,6 @@
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
    "ts": 1795687200000
-  },
-  {
-   "id": "790436",
-   "a": "TROOPERS",
-   "b": "Finishers",
-   "sa": "0",
-   "sb": "2",
-   "ev": "VCT 2027: Pacific Kickoff - Oceania Qualifier",
-   "ts": 1795680000000
   }
  ],
  "rd": [],
