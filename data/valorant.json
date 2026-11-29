@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T00:59:57.103Z",
+ "updated": "2026-11-29T01:00:23.453Z",
  "live": [
   {
    "id": "792047",
@@ -86,27 +86,93 @@
     "Mafia"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "794181",
    "a": "FUEGO",
    "b": "Chivas Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "ph": "Playoffs–Upper Semifinals",
    "ts": 1795914000000,
    "url": "https://www.vlr.gg/794181/fuego-vs-chivas-esports-vct-2027-america-kickoff-latam-north-qualifier-playoffs-ubsf",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
+   "bo": "3",
    "h2h": {
     "a": 2,
     "b": 4
    },
-   "bo": "3",
-   "evu": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "GeneralSteak",
+      "ag": ""
+     },
+     {
+      "n": "ezznap",
+      "ag": ""
+     },
+     {
+      "n": "drakk",
+      "ag": ""
+     },
+     {
+      "n": "Rei",
+      "ag": ""
+     },
+     {
+      "n": "Hada",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "paganus",
+      "ag": ""
+     },
+     {
+      "n": "solution",
+      "ag": ""
+     },
+     {
+      "n": "Sabortzz",
+      "ag": ""
+     },
+     {
+      "n": "otaQ",
+      "ag": ""
+     },
+     {
+      "n": "Peloncito",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "FUE",
+    "CHV"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "790435",
    "a": "Bonkers",
@@ -148,7 +214,14 @@
    "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 1",
    "ph": "Playoffs–Upper Final",
    "ts": 1795939200000,
-   "url": "https://www.vlr.gg/795468/godx-vs-xipto-esports-vct-2027-pacific-kickoff-thailand-qualifier-1-ubf"
+   "url": "https://www.vlr.gg/795468/godx-vs-xipto-esports-vct-2027-pacific-kickoff-thailand-qualifier-1-ubf",
+   "h2h": {
+    "a": 0,
+    "b": 1
+   },
+   "bo": "3",
+   "evu": "/event/3202/vct-2027-pacific-kickoff-thailand-qualifier-1/playoffs",
+   "fz": 1
   },
   {
    "id": "795425",
@@ -237,6 +310,17 @@
    "ph": "Playoffs–Upper Semifinals",
    "ts": 1795978800000,
    "url": "https://www.vlr.gg/794841/el-legado-vs-arg-mix-vct-2027-america-kickoff-latam-south-qualifier-playoffs-ubsf"
+  },
+  {
+   "id": "792048",
+   "a": "Next",
+   "b": "ELEVATE",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
+   "ph": "Playoffs–Upper Semifinals",
+   "ts": 1795982400000,
+   "url": "https://www.vlr.gg/792048/next-vs-elevate-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubsf"
   }
  ],
  "results": [
@@ -5329,13 +5413,6 @@
  },
  "fu": [
   {
-   "id": "794181",
-   "a": "FUEGO",
-   "b": "Chivas Esports",
-   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1795914000000
-  },
-  {
    "id": "790435",
    "a": "Bonkers",
    "b": "MeatZn",
@@ -5438,14 +5515,14 @@
    "a": "Cloud9",
    "b": "QoR",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793736",
    "a": "YFP",
    "b": "Oafs",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793737",
