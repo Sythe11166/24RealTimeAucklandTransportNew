@@ -1,25 +1,92 @@
 {
- "updated": "2026-11-29T14:30:05.163Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-11-29T14:31:47.346Z",
+ "live": [
   {
    "id": "793636",
    "a": "Misa Esports",
    "b": "Fire Flux Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Elimination (A)",
    "ts": 1795962600000,
    "url": "https://www.vlr.gg/793636/misa-esports-vs-fire-flux-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-elim-a",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
+   "bo": "3",
    "h2h": {
     "a": 1,
     "b": 4
    },
-   "bo": "3",
-   "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "MERZ",
+      "ag": ""
+     },
+     {
+      "n": "pAwn1",
+      "ag": ""
+     },
+     {
+      "n": "Tiyosta",
+      "ag": ""
+     },
+     {
+      "n": "Ronniee",
+      "ag": ""
+     },
+     {
+      "n": "Izzy",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "reazy",
+      "ag": ""
+     },
+     {
+      "n": "DeadInk",
+      "ag": ""
+     },
+     {
+      "n": "Crewen",
+      "ag": ""
+     },
+     {
+      "n": "xeus",
+      "ag": ""
+     },
+     {
+      "n": "Brave",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "MISA",
+    "FF"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "795584",
    "a": "Mandatory",
@@ -65,7 +132,10 @@
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Elimination (B)",
    "ts": 1795973400000,
-   "url": "https://www.vlr.gg/793641/team-apanthe-vs-be-ikta-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-elim-b"
+   "url": "https://www.vlr.gg/793641/team-apanthe-vs-be-ikta-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-elim-b",
+   "bo": "3",
+   "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
+   "fz": 1
   },
   {
    "id": "795585",
@@ -154,6 +224,17 @@
    "ph": "Playoffs–Upper Quarterfinals",
    "ts": 1796032800000,
    "url": "https://www.vlr.gg/795636/tobe-gaming-vs-not-outdone-anywhere-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
+  },
+  {
+   "id": "795472",
+   "a": "GODX",
+   "b": "MF TEAM",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 1",
+   "ph": "Playoffs–Lower Final",
+   "ts": 1796036400000,
+   "url": "https://www.vlr.gg/795472/godx-vs-mf-team-vct-2027-pacific-kickoff-thailand-qualifier-1-lbf"
   }
  ],
  "results": [
@@ -4232,7 +4313,9 @@
   "Original Gaming": "https://owcdn.net/img/65e4b5ff832d9.png",
   "AX ESPORTS": "",
   "University War": "https://owcdn.net/img/65df25f7afcad.png",
-  "9z Globant": "https://owcdn.net/img/65e447b0c2415.png"
+  "9z Globant": "https://owcdn.net/img/65e447b0c2415.png",
+  "Team Solid": "https://owcdn.net/img/689d0fc04ad22.png",
+  "2Game Esports": "https://owcdn.net/img/67725c368d524.png"
  },
  "colors": {
   "MIR": "",
@@ -4260,7 +4343,9 @@
   "ELEVATE": "#d82027",
   "Original Gaming": "#d69837",
   "University War": "#bf0425",
-  "9z Globant": ""
+  "9z Globant": "",
+  "Team Solid": "",
+  "2Game Esports": "#7a4bfb"
  },
  "agents": {
   "gekko": {
@@ -4401,7 +4486,7 @@
   "u": "/event/3201/vct-2027-pacific-kickoff-vietnam-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Vietnam Qualifier",
-  "at": 1795962001755,
+  "at": 1795962704710,
   "r": [
    {
     "r": "Round 3 (2-0)",
@@ -4787,13 +4872,6 @@
  },
  "fu": [
   {
-   "id": "793636",
-   "a": "Misa Esports",
-   "b": "Fire Flux Esports",
-   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1795962600000
-  },
-  {
    "id": "795584",
    "a": "Mandatory",
    "b": "Enterprise Esports",
@@ -4910,14 +4988,14 @@
    "a": "ENVY",
    "b": "Wildcard",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
+   "ts": 1796167800000
   },
   {
    "id": "793738",
    "a": "Shopify Rebellion Black",
    "b": "counterfeit",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
+   "ts": 1796167800000
   },
   {
    "id": "794184",
