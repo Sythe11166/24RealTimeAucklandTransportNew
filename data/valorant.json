@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T19:25:05.925Z",
+ "updated": "2026-11-29T19:26:44.556Z",
  "live": [
   {
    "id": "794841",
@@ -80,19 +80,35 @@
     "ARG."
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "795585",
    "a": "Joblife",
    "b": "MIR",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Swiss Stage–Round 5 (2-2)",
    "ts": 1795980300000,
    "url": "https://www.vlr.gg/795585/joblife-vs-mir-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2",
+   "mp": [
+    {
+     "n": "Corrode",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "Sunset",
+     "st": "n"
+    },
+    {
+     "n": "Lotus",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
+   "bo": "3",
    "vt": [
     [
      "x",
@@ -134,10 +150,60 @@
     "a": 1,
     "b": 0
    },
-   "bo": "3",
-   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "WanZeru",
+      "ag": ""
+     },
+     {
+      "n": "Sevire",
+      "ag": ""
+     },
+     {
+      "n": "al0rante",
+      "ag": ""
+     },
+     {
+      "n": "westside",
+      "ag": ""
+     },
+     {
+      "n": "hoody",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "reblyik",
+      "ag": ""
+     },
+     {
+      "n": "kospa1n",
+      "ag": ""
+     },
+     {
+      "n": "Indra",
+      "ag": ""
+     },
+     {
+      "n": "innersavage",
+      "ag": ""
+     },
+     {
+      "n": "Bishepss",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "JL",
+    "MIR"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "792048",
    "a": "Next",
@@ -183,7 +249,14 @@
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Upper Semifinals",
    "ts": 1795993200000,
-   "url": "https://www.vlr.gg/792049/team-solid-vs-2game-esports-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubsf"
+   "url": "https://www.vlr.gg/792049/team-solid-vs-2game-esports-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubsf",
+   "h2h": {
+    "a": 1,
+    "b": 1
+   },
+   "bo": "3",
+   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "795635",
@@ -272,6 +345,17 @@
    "ph": "Playoffs–Upper Quarterfinals",
    "ts": 1796102700000,
    "url": "https://www.vlr.gg/795637/varrel-vs-dplus-esports-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
+  },
+  {
+   "id": "795638",
+   "a": "KIWOOM DRX",
+   "b": "30 Attack",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
+   "ph": "Playoffs–Upper Quarterfinals",
+   "ts": 1796109900000,
+   "url": "https://www.vlr.gg/795638/kiwoom-drx-vs-30-attack-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
   }
  ],
  "results": [
@@ -4665,7 +4749,7 @@
   "u": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
   "rg": "EMEA",
   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-  "at": 1795980108464,
+  "at": 1795980403239,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -4939,7 +5023,7 @@
       "MIR",
       0,
       0,
-      "u"
+      "l"
      ]
     ]
    }
@@ -4947,13 +5031,6 @@
   "x": []
  },
  "fu": [
-  {
-   "id": "795585",
-   "a": "Joblife",
-   "b": "MIR",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795980300000
-  },
   {
    "id": "792048",
    "a": "Next",
