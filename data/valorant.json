@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T13:00:26.259Z",
+ "updated": "2026-11-29T13:02:06.068Z",
  "live": [
   {
    "id": "793802",
@@ -219,6 +219,24 @@
  ],
  "upcoming": [
   {
+   "id": "795431",
+   "a": "Original Gaming",
+   "b": "AX ESPORTS",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Vietnam Qualifier",
+   "ph": "Playoffs–Lower Round 3",
+   "ts": 1795960800000,
+   "url": "https://www.vlr.gg/795431/original-gaming-vs-ax-esports-vct-2027-pacific-kickoff-vietnam-qualifier-lr3",
+   "h2h": {
+    "a": 0,
+    "b": 1
+   },
+   "bo": "3",
+   "evu": "/event/3201/vct-2027-pacific-kickoff-vietnam-qualifier/playoffs",
+   "fz": 1
+  },
+  {
    "id": "793636",
    "a": "Misa Esports",
    "b": "Fire Flux Esports",
@@ -263,14 +281,7 @@
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Swiss Stage–Round 5 (2-2)",
    "ts": 1795968000000,
-   "url": "https://www.vlr.gg/795586/wip-esports-vs-f9-eicar-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2",
-   "h2h": {
-    "a": 4,
-    "b": 0
-   },
-   "bo": "3",
-   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
-   "fz": 1
+   "url": "https://www.vlr.gg/795586/wip-esports-vs-f9-eicar-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2"
   },
   {
    "id": "793641",
@@ -359,17 +370,6 @@
    "ph": "Playoffs–Lower Final",
    "ts": 1796032800000,
    "url": "https://www.vlr.gg/794605/mc3d-esports-vs-oasis-gaming-vct-2027-pacific-kickoff-southeast-asia-qualifier-1-lbf"
-  },
-  {
-   "id": "795636",
-   "a": "ToBe Gaming",
-   "b": "Not Outdone Anywhere",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ph": "Playoffs–Upper Quarterfinals",
-   "ts": 1796032800000,
-   "url": "https://www.vlr.gg/795636/tobe-gaming-vs-not-outdone-anywhere-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
   }
  ],
  "results": [
@@ -4758,8 +4758,8 @@
   "OverPowered Youths": "https://owcdn.net/img/697f22d9db59b.png",
   "Next": "",
   "ELEVATE": "https://owcdn.net/img/65990c8ab7c2b.png",
-  "University War": "https://owcdn.net/img/65df25f7afcad.png",
-  "9z Globant": "https://owcdn.net/img/65e447b0c2415.png"
+  "Original Gaming": "https://owcdn.net/img/65e4b5ff832d9.png",
+  "AX ESPORTS": ""
  },
  "colors": {
   "MIR": "",
@@ -4788,8 +4788,7 @@
   "MF TEAM": "",
   "OverPowered Youths": "#0039ac",
   "ELEVATE": "#d82027",
-  "University War": "#bf0425",
-  "9z Globant": ""
+  "Original Gaming": "#d69837"
  },
  "agents": {
   "gekko": {
@@ -4930,7 +4929,7 @@
   "u": "/event/3206/vct-2027-pacific-kickoff-south-asia-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-  "at": 1795957032715,
+  "at": 1795957323478,
   "r": [
    {
     "r": "Round 1",
@@ -5938,6 +5937,13 @@
   ]
  },
  "fu": [
+  {
+   "id": "795431",
+   "a": "Original Gaming",
+   "b": "AX ESPORTS",
+   "ev": "VCT 2027: Pacific Kickoff - Vietnam Qualifier",
+   "ts": 1795960800000
+  },
   {
    "id": "793636",
    "a": "Misa Esports",
