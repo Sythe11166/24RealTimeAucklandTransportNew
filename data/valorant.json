@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T19:29:58.137Z",
+ "updated": "2026-11-29T19:31:35.805Z",
  "live": [
   {
    "id": "794841",
@@ -94,7 +94,7 @@
    "mp": [
     {
      "n": "Corrode",
-     "a": 0,
+     "a": 1,
      "b": 0,
      "st": "l"
     },
@@ -200,7 +200,14 @@
     "JL",
     "MIR"
    ],
-   "nk": 1
+   "nk": 1,
+   "rd": [
+    [
+     "a",
+     "d"
+    ]
+   ],
+   "rdm": "Corrode"
   }
  ],
  "upcoming": [
@@ -4749,7 +4756,7 @@
   "u": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
   "rg": "EMEA",
   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-  "at": 1795980403239,
+  "at": 1795980694502,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -5134,14 +5141,14 @@
    "a": "ENVY",
    "b": "Wildcard",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
+   "ts": 1796167800000
   },
   {
    "id": "793738",
    "a": "Shopify Rebellion Black",
    "b": "counterfeit",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
+   "ts": 1796167800000
   },
   {
    "id": "794184",
