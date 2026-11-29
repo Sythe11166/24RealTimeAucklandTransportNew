@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T15:59:10.277Z",
+ "updated": "2026-11-29T16:00:53.536Z",
  "live": [
   {
    "id": "793636",
@@ -86,45 +86,177 @@
     "FF"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "795584",
    "a": "Mandatory",
    "b": "Enterprise Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Swiss Stage–Round 5 (2-2)",
    "ts": 1795968000000,
    "url": "https://www.vlr.gg/795584/mandatory-vs-enterprise-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
+   "bo": "3",
    "h2h": {
     "a": 1,
     "b": 3
    },
-   "bo": "3",
-   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
-   "fz": 1
+   "pl": {
+    "a": [
+     {
+      "n": "MiniBoo",
+      "ag": ""
+     },
+     {
+      "n": "starxo",
+      "ag": ""
+     },
+     {
+      "n": "Kicks",
+      "ag": ""
+     },
+     {
+      "n": "Veqaj",
+      "ag": ""
+     },
+     {
+      "n": "runneR",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "koshmaras",
+      "ag": ""
+     },
+     {
+      "n": "rexxtoned",
+      "ag": ""
+     },
+     {
+      "n": "stonezy",
+      "ag": ""
+     },
+     {
+      "n": "sh1n",
+      "ag": ""
+     },
+     {
+      "n": "iluri",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "MDR",
+    "EP"
+   ],
+   "nk": 1
   },
   {
    "id": "795586",
    "a": "WIP Esports",
    "b": "F9 EICAR",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Swiss Stage–Round 5 (2-2)",
    "ts": 1795968000000,
    "url": "https://www.vlr.gg/795586/wip-esports-vs-f9-eicar-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
+   "bo": "3",
    "h2h": {
     "a": 4,
     "b": 0
    },
-   "bo": "3",
-   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "mepeezy",
+      "ag": ""
+     },
+     {
+      "n": "Jesse",
+      "ag": ""
+     },
+     {
+      "n": "wtex",
+      "ag": ""
+     },
+     {
+      "n": "TakaS",
+      "ag": ""
+     },
+     {
+      "n": "Vorwenn",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "TITOUNE",
+      "ag": ""
+     },
+     {
+      "n": "Yohpa",
+      "ag": ""
+     },
+     {
+      "n": "poeth",
+      "ag": ""
+     },
+     {
+      "n": "H1ber",
+      "ag": ""
+     },
+     {
+      "n": "Kajuks",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "WIP",
+    "F9"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "793641",
    "a": "team apanthe",
@@ -148,7 +280,14 @@
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Swiss Stage–Round 5 (2-2)",
    "ts": 1795977000000,
-   "url": "https://www.vlr.gg/795585/joblife-vs-mir-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2"
+   "url": "https://www.vlr.gg/795585/joblife-vs-mir-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2",
+   "h2h": {
+    "a": 1,
+    "b": 0
+   },
+   "bo": "3",
+   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
+   "fz": 1
   },
   {
    "id": "794841",
@@ -159,7 +298,10 @@
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
    "ph": "Playoffs–Upper Semifinals",
    "ts": 1795978800000,
-   "url": "https://www.vlr.gg/794841/el-legado-vs-arg-mix-vct-2027-america-kickoff-latam-south-qualifier-playoffs-ubsf"
+   "url": "https://www.vlr.gg/794841/el-legado-vs-arg-mix-vct-2027-america-kickoff-latam-south-qualifier-playoffs-ubsf",
+   "bo": "3",
+   "evu": "/event/3185/vct-2027-america-kickoff-latam-south-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "792048",
@@ -237,6 +379,28 @@
    "ph": "Playoffs–Lower Final",
    "ts": 1796036400000,
    "url": "https://www.vlr.gg/795432/shang-vs-original-gaming-vct-2027-pacific-kickoff-vietnam-qualifier-lbf"
+  },
+  {
+   "id": "795472",
+   "a": "GODX",
+   "b": "MF TEAM",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 1",
+   "ph": "Playoffs–Lower Final",
+   "ts": 1796036400000,
+   "url": "https://www.vlr.gg/795472/godx-vs-mf-team-vct-2027-pacific-kickoff-thailand-qualifier-1-lbf"
+  },
+  {
+   "id": "795637",
+   "a": "VARREL",
+   "b": "Dplus Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
+   "ph": "Playoffs–Upper Quarterfinals",
+   "ts": 1796101200000,
+   "url": "https://www.vlr.gg/795637/varrel-vs-dplus-esports-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
   }
  ],
  "results": [
@@ -4488,7 +4652,9 @@
   "University War": "https://owcdn.net/img/65df25f7afcad.png",
   "9z Globant": "https://owcdn.net/img/65e447b0c2415.png",
   "Team Solid": "https://owcdn.net/img/689d0fc04ad22.png",
-  "2Game Esports": "https://owcdn.net/img/67725c368d524.png"
+  "2Game Esports": "https://owcdn.net/img/67725c368d524.png",
+  "Nongshim RedForce": "https://owcdn.net/img/6399bb707aacb.png",
+  "For You": ""
  },
  "colors": {
   "MIR": "",
@@ -4518,7 +4684,8 @@
   "University War": "#bf0425",
   "9z Globant": "",
   "Team Solid": "",
-  "2Game Esports": "#7a4bfb"
+  "2Game Esports": "#7a4bfb",
+  "Nongshim RedForce": "#d41f26"
  },
  "agents": {
   "gekko": {
@@ -4652,7 +4819,8 @@
   "VCT 2027: Pacific Kickoff - Thailand Qualifier 1": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: Pacific Kickoff - Vietnam Qualifier": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: EMEA Kickoff - Türkiye Qualifier": "https://owcdn.net/img/65ab59620a233.png",
-  "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png"
+  "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
+  "VCT 2027: Pacific Kickoff - Korea Qualifier": "https://owcdn.net/img/640f5ae002674.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -5045,20 +5213,6 @@
  },
  "fu": [
   {
-   "id": "795584",
-   "a": "Mandatory",
-   "b": "Enterprise Esports",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795968000000
-  },
-  {
-   "id": "795586",
-   "a": "WIP Esports",
-   "b": "F9 EICAR",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795968000000
-  },
-  {
    "id": "793641",
    "a": "team apanthe",
    "b": "Beşiktaş Esports",
@@ -5140,28 +5294,28 @@
    "a": "VARREL",
    "b": "Dplus Esports",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796104800000
+   "ts": 1796101200000
   },
   {
    "id": "795638",
    "a": "KIWOOM DRX",
    "b": "30 Attack",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796112000000
+   "ts": 1796108400000
   },
   {
    "id": "793735",
    "a": "Cloud9",
    "b": "QoR",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793736",
    "a": "YFP",
    "b": "Oafs",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793737",
@@ -5182,7 +5336,7 @@
    "a": "Contra",
    "b": "Chivas Esports",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796421600000
+   "ts": 1796418000000
   }
  ],
  "fr": [
