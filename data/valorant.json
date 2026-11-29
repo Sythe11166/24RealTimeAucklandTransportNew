@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T18:29:39.787Z",
+ "updated": "2026-11-29T18:31:43.407Z",
  "live": [
   {
    "id": "795584",
@@ -26,7 +26,7 @@
     },
     {
      "n": "Abyss",
-     "a": 5,
+     "a": 6,
      "b": 2,
      "st": "l"
     }
@@ -136,7 +136,7 @@
     ],
     [
      "a",
-     "e"
+     "d"
     ],
     [
      "a",
@@ -153,6 +153,10 @@
     [
      "b",
      "e"
+    ],
+    [
+     "a",
+     "d"
     ]
    ],
    "rdm": "Abyss"
@@ -162,21 +166,23 @@
    "a": "team apanthe",
    "b": "Beşiktaş Esports",
    "sa": "0",
-   "sb": "0",
+   "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Elimination (B)",
    "ts": 1795973400000,
    "url": "https://www.vlr.gg/793641/team-apanthe-vs-be-ikta-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-elim-b",
    "mp": [
     {
+     "n": "Summit",
+     "a": 5,
+     "b": 13,
+     "st": "d"
+    },
+    {
      "n": "TBD",
      "a": 0,
      "b": 0,
      "st": "l"
-    },
-    {
-     "n": "TBD",
-     "st": "n"
     },
     {
      "n": "TBD",
@@ -5175,7 +5181,7 @@
   "u": "/event/3201/vct-2027-pacific-kickoff-vietnam-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Vietnam Qualifier",
-  "at": 1795976782519,
+  "at": 1795977102120,
   "r": [
    {
     "r": "Round 3 (2-0)",
@@ -5670,14 +5676,14 @@
    "a": "ENVY",
    "b": "Wildcard",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
+   "ts": 1796167800000
   },
   {
    "id": "793738",
    "a": "Shopify Rebellion Black",
    "b": "counterfeit",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
+   "ts": 1796167800000
   },
   {
    "id": "794184",
