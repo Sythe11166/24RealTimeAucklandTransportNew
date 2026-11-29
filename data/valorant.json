@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T21:59:19.546Z",
+ "updated": "2026-11-29T22:00:59.489Z",
  "live": [
   {
    "id": "792048",
@@ -86,27 +86,93 @@
     "ELV"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "794842",
    "a": "University War",
    "b": "ARG.MIX",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
    "ph": "Playoffs–Upper Semifinals",
    "ts": 1795989600000,
    "url": "https://www.vlr.gg/794842/university-war-vs-arg-mix-vct-2027-america-kickoff-latam-south-qualifier-playoffs-ubsf",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3185/vct-2027-america-kickoff-latam-south-qualifier-playoffs/playoffs",
+   "bo": "3",
    "h2h": {
     "a": 1,
     "b": 0
    },
-   "bo": "3",
-   "evu": "/event/3185/vct-2027-america-kickoff-latam-south-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "alca",
+      "ag": ""
+     },
+     {
+      "n": "Mathi",
+      "ag": ""
+     },
+     {
+      "n": "Mystizip",
+      "ag": ""
+     },
+     {
+      "n": "Lolo",
+      "ag": ""
+     },
+     {
+      "n": "mta",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "neto",
+      "ag": ""
+     },
+     {
+      "n": "Kimbo",
+      "ag": ""
+     },
+     {
+      "n": "ruso",
+      "ag": ""
+     },
+     {
+      "n": "jotinha",
+      "ag": ""
+     },
+     {
+      "n": "M1key",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "UW",
+    "ARG."
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "792049",
    "a": "Team Solid",
@@ -148,7 +214,10 @@
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 1",
    "ph": "Playoffs–Lower Final",
    "ts": 1796032800000,
-   "url": "https://www.vlr.gg/794605/mc3d-esports-vs-oasis-gaming-vct-2027-pacific-kickoff-southeast-asia-qualifier-1-lbf"
+   "url": "https://www.vlr.gg/794605/mc3d-esports-vs-oasis-gaming-vct-2027-pacific-kickoff-southeast-asia-qualifier-1-lbf",
+   "bo": "3",
+   "evu": "/event/3203/vct-2027-pacific-kickoff-southeast-asia-qualifier-1/playoffs",
+   "fz": 1
   },
   {
    "id": "795636",
@@ -213,7 +282,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
    "ph": "Playoffs–Upper Quarterfinals",
-   "ts": 1796104800000,
+   "ts": 1796101200000,
    "url": "https://www.vlr.gg/795637/varrel-vs-dplus-esports-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
   },
   {
@@ -224,7 +293,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
    "ph": "Playoffs–Upper Quarterfinals",
-   "ts": 1796112000000,
+   "ts": 1796108400000,
    "url": "https://www.vlr.gg/795638/kiwoom-drx-vs-30-attack-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
   },
   {
@@ -235,8 +304,19 @@
    "sb": "–",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Upper Quarterfinals",
-   "ts": 1796162400000,
+   "ts": 1796158800000,
    "url": "https://www.vlr.gg/793735/cloud9-vs-qor-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubqf"
+  },
+  {
+   "id": "793736",
+   "a": "YFP",
+   "b": "Oafs",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
+   "ph": "Playoffs –Upper Quarterfinals",
+   "ts": 1796158800000,
+   "url": "https://www.vlr.gg/793736/yfp-vs-oafs-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubqf"
   }
  ],
  "results": [
@@ -4433,7 +4513,8 @@
   "ToBe Gaming": "",
   "Not Outdone Anywhere": "https://owcdn.net/img/6b07d5de49d0b.png",
   "Original Gaming": "https://owcdn.net/img/65e4b5ff832d9.png",
-  "Trigon Titans": "https://owcdn.net/img/6afa21f3b97d6.png"
+  "Trigon Titans": "https://owcdn.net/img/6afa21f3b97d6.png",
+  "PCIFIC Esports": "https://owcdn.net/img/656e2ae2b8a48.png"
  },
  "colors": {
   "MIR": "",
@@ -4462,7 +4543,8 @@
   "Not Outdone Anywhere": "#f3bd44",
   "Shang": "#274070",
   "Original Gaming": "#d69837",
-  "Trigon Titans": ""
+  "Trigon Titans": "",
+  "PCIFIC Esports": "#27a9c4"
  },
  "agents": {
   "gekko": {
@@ -4885,13 +4967,6 @@
  },
  "fu": [
   {
-   "id": "794842",
-   "a": "University War",
-   "b": "ARG.MIX",
-   "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1795989600000
-  },
-  {
    "id": "792049",
    "a": "Team Solid",
    "b": "2Game Esports",
@@ -4952,28 +5027,28 @@
    "a": "VARREL",
    "b": "Dplus Esports",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796104800000
+   "ts": 1796101200000
   },
   {
    "id": "795638",
    "a": "KIWOOM DRX",
    "b": "30 Attack",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796112000000
+   "ts": 1796108400000
   },
   {
    "id": "793735",
    "a": "Cloud9",
    "b": "QoR",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793736",
    "a": "YFP",
    "b": "Oafs",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796162400000
+   "ts": 1796158800000
   },
   {
    "id": "793737",
@@ -4994,14 +5069,14 @@
    "a": "Contra",
    "b": "Chivas Esports",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796421600000
+   "ts": 1796418000000
   },
   {
    "id": "794182",
    "a": "LEONES",
    "b": "FUEGO",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796432400000
+   "ts": 1796428800000
   }
  ],
  "fr": [
