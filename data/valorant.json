@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T10:38:39.119Z",
+ "updated": "2026-11-29T10:40:18.505Z",
  "live": [
   {
    "id": "790435",
@@ -352,6 +352,20 @@
  ],
  "upcoming": [
   {
+   "id": "795471",
+   "a": "MF TEAM",
+   "b": "OverPowered Youths",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 1",
+   "ph": "Playoffs–Lower Round 3",
+   "ts": 1795949100000,
+   "url": "https://www.vlr.gg/795471/mf-team-vs-overpowered-youths-vct-2027-pacific-kickoff-thailand-qualifier-1-lr3",
+   "bo": "3",
+   "evu": "/event/3202/vct-2027-pacific-kickoff-thailand-qualifier-1/playoffs",
+   "fz": 1
+  },
+  {
    "id": "795425",
    "a": "Fancy United Esports",
    "b": "Shang",
@@ -392,14 +406,7 @@
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Swiss Stage–Round 5 (2-2)",
    "ts": 1795968000000,
-   "url": "https://www.vlr.gg/795584/mandatory-vs-enterprise-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2",
-   "h2h": {
-    "a": 1,
-    "b": 3
-   },
-   "bo": "3",
-   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
-   "fz": 1
+   "url": "https://www.vlr.gg/795584/mandatory-vs-enterprise-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2"
   },
   {
    "id": "795586",
@@ -488,17 +495,6 @@
    "ph": "Playoffs–Upper Quarterfinals",
    "ts": 1796025600000,
    "url": "https://www.vlr.gg/795635/nongshim-redforce-vs-for-you-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
-  },
-  {
-   "id": "795636",
-   "a": "ToBe Gaming",
-   "b": "Not Outdone Anywhere",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ph": "Playoffs–Upper Quarterfinals",
-   "ts": 1796032800000,
-   "url": "https://www.vlr.gg/795636/tobe-gaming-vs-not-outdone-anywhere-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
   }
  ],
  "results": [
@@ -4623,8 +4619,8 @@
   "Oasis Gaming": "https://owcdn.net/img/629f15187dd71.png",
   "EL LEGADO": "",
   "ARG.MIX": "",
-  "Next": "",
-  "ELEVATE": "https://owcdn.net/img/65990c8ab7c2b.png"
+  "MF TEAM": "https://owcdn.net/img/680405c7695c3.png",
+  "OverPowered Youths": "https://owcdn.net/img/697f22d9db59b.png"
  },
  "colors": {
   "MIR": "",
@@ -4653,7 +4649,8 @@
   "team apanthe": "",
   "Beşiktaş Esports": "#e33331",
   "Oasis Gaming": "#1badcb",
-  "ELEVATE": "#d82027"
+  "MF TEAM": "",
+  "OverPowered Youths": "#0039ac"
  },
  "agents": {
   "gekko": {
@@ -4960,6 +4957,13 @@
   ]
  },
  "fu": [
+  {
+   "id": "795471",
+   "a": "MF TEAM",
+   "b": "OverPowered Youths",
+   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 1",
+   "ts": 1795949100000
+  },
   {
    "id": "795425",
    "a": "Fancy United Esports",
