@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T10:18:25.700Z",
+ "updated": "2026-11-29T10:20:07.458Z",
  "live": [
   {
    "id": "790435",
@@ -307,6 +307,24 @@
  ],
  "upcoming": [
   {
+   "id": "793802",
+   "a": "Revenant XSpark",
+   "b": "Kryon Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
+   "ph": "Playoffs–Grand Final",
+   "ts": 1795948200000,
+   "url": "https://www.vlr.gg/793802/revenant-xspark-vs-kryon-esports-vct-2027-pacific-kickoff-south-asia-qualifier-gf",
+   "h2h": {
+    "a": 2,
+    "b": 0
+   },
+   "bo": "5",
+   "evu": "/event/3206/vct-2027-pacific-kickoff-south-asia-qualifier/playoffs",
+   "fz": 1
+  },
+  {
    "id": "795425",
    "a": "Fancy United Esports",
    "b": "Shang",
@@ -318,24 +336,6 @@
    "url": "https://www.vlr.gg/795425/fancy-united-esports-vs-shang-vct-2027-pacific-kickoff-vietnam-qualifier-ubf",
    "bo": "3",
    "evu": "/event/3201/vct-2027-pacific-kickoff-vietnam-qualifier/playoffs",
-   "fz": 1
-  },
-  {
-   "id": "793802",
-   "a": "Revenant XSpark",
-   "b": "Kryon Esports",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ph": "Playoffs–Grand Final",
-   "ts": 1795951800000,
-   "url": "https://www.vlr.gg/793802/revenant-xspark-vs-kryon-esports-vct-2027-pacific-kickoff-south-asia-qualifier-gf",
-   "h2h": {
-    "a": 2,
-    "b": 0
-   },
-   "bo": "5",
-   "evu": "/event/3206/vct-2027-pacific-kickoff-south-asia-qualifier/playoffs",
    "fz": 1
   },
   {
@@ -457,26 +457,6 @@
   }
  ],
  "results": [
-  {
-   "id": "795471",
-   "a": "TBD",
-   "b": "OverPowered Youths",
-   "sa": "–",
-   "sb": "0",
-   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 1",
-   "ph": "Playoffs–Lower Round 3",
-   "ts": null,
-   "et": 1795947500294,
-   "url": "https://www.vlr.gg/795471/overpowered-youths-vs-tbd-vct-2027-pacific-kickoff-thailand-qualifier-1-lr3",
-   "g": 1,
-   "mp": [
-    {
-     "n": "TBD",
-     "a": 0,
-     "b": 0
-    }
-   ]
-  },
   {
    "id": "794601",
    "a": "Jade Lions",
@@ -4092,6 +4072,363 @@
     "MDR",
     "MSA"
    ]
+  },
+  {
+   "id": "795388",
+   "a": "CGN Esports",
+   "b": "F9 EICAR",
+   "sa": "2",
+   "sb": "0",
+   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
+   "ph": "Swiss Stage–Round 4 (2-1)",
+   "ts": 1795881600000,
+   "url": "https://www.vlr.gg/795388/cgn-esports-vs-f9-eicar-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r4-2-1",
+   "mp": [
+    {
+     "n": "Abyss",
+     "a": 13,
+     "b": 9
+    },
+    {
+     "n": "Corrode",
+     "a": 13,
+     "b": 6
+    }
+   ],
+   "sm": [
+    {
+     "n": "Abyss",
+     "a": 13,
+     "b": 9,
+     "pa": [
+      {
+       "n": "samed",
+       "k": 24,
+       "d": 14,
+       "a": 6,
+       "ag": "neon"
+      },
+      {
+       "n": "shinnok",
+       "k": 20,
+       "d": 13,
+       "a": 10,
+       "ag": "hush"
+      },
+      {
+       "n": "Serial",
+       "k": 15,
+       "d": 12,
+       "a": 7,
+       "ag": "cypher"
+      },
+      {
+       "n": "Vince",
+       "k": 15,
+       "d": 12,
+       "a": 9,
+       "ag": "astra"
+      },
+      {
+       "n": "Wolfen",
+       "k": 12,
+       "d": 15,
+       "a": 11,
+       "ag": "sova"
+      }
+     ],
+     "pb": [
+      {
+       "n": "TITOUNE",
+       "k": 19,
+       "d": 18,
+       "a": 4,
+       "ag": "jett"
+      },
+      {
+       "n": "Yohpa",
+       "k": 15,
+       "d": 18,
+       "a": 6,
+       "ag": "hush"
+      },
+      {
+       "n": "Kajuks",
+       "k": 14,
+       "d": 15,
+       "a": 5,
+       "ag": "astra"
+      },
+      {
+       "n": "poeth",
+       "k": 9,
+       "d": 17,
+       "a": 4,
+       "ag": "cypher"
+      },
+      {
+       "n": "H1ber",
+       "k": 9,
+       "d": 18,
+       "a": 5,
+       "ag": "sova"
+      }
+     ],
+     "rd": [
+      [
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "b"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ]
+     ]
+    },
+    {
+     "n": "Corrode",
+     "a": 13,
+     "b": 6,
+     "pa": [
+      {
+       "n": "shinnok",
+       "k": 22,
+       "d": 12,
+       "a": 3,
+       "ag": "hush"
+      },
+      {
+       "n": "samed",
+       "k": 18,
+       "d": 11,
+       "a": 5,
+       "ag": "neon"
+      },
+      {
+       "n": "Vince",
+       "k": 16,
+       "d": 8,
+       "a": 6,
+       "ag": "omen"
+      },
+      {
+       "n": "Serial",
+       "k": 11,
+       "d": 9,
+       "a": 6,
+       "ag": "vyse"
+      },
+      {
+       "n": "Wolfen",
+       "k": 6,
+       "d": 13,
+       "a": 4,
+       "ag": "fade"
+      }
+     ],
+     "pb": [
+      {
+       "n": "Kajuks",
+       "k": 18,
+       "d": 14,
+       "a": 5,
+       "ag": "omen"
+      },
+      {
+       "n": "TITOUNE",
+       "k": 11,
+       "d": 15,
+       "a": 5,
+       "ag": "neon"
+      },
+      {
+       "n": "Yohpa",
+       "k": 10,
+       "d": 15,
+       "a": 5,
+       "ag": "hush"
+      },
+      {
+       "n": "poeth",
+       "k": 9,
+       "d": 15,
+       "a": 6,
+       "ag": "vyse"
+      },
+      {
+       "n": "H1ber",
+       "k": 5,
+       "d": 14,
+       "a": 4,
+       "ag": "fade"
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "tg": [
+    "CGN",
+    "F9"
+   ],
+   "bo": "3",
+   "smt": 1795947601441
   }
  ],
  "news": [
@@ -4166,10 +4503,9 @@
   "Beşiktaş Esports": "https://owcdn.net/img/623de5ba6273f.png",
   "Frankie's Friends": "",
   "Oasis Gaming": "https://owcdn.net/img/629f15187dd71.png",
-  "TBD": "",
-  "OverPowered Youths": "https://owcdn.net/img/697f22d9db59b.png",
   "EL LEGADO": "",
-  "ARG.MIX": ""
+  "ARG.MIX": "",
+  "CGN Esports": "https://owcdn.net/img/60defafec983c.png"
  },
  "colors": {
   "MIR": "",
@@ -4198,7 +4534,7 @@
   "team apanthe": "",
   "Beşiktaş Esports": "#e33331",
   "Oasis Gaming": "#1badcb",
-  "OverPowered Youths": "#0039ac"
+  "CGN Esports": ""
  },
  "agents": {
   "gekko": {
@@ -4506,18 +4842,18 @@
  },
  "fu": [
   {
+   "id": "793802",
+   "a": "Revenant XSpark",
+   "b": "Kryon Esports",
+   "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
+   "ts": 1795948200000
+  },
+  {
    "id": "795425",
    "a": "Fancy United Esports",
    "b": "Shang",
    "ev": "VCT 2027: Pacific Kickoff - Vietnam Qualifier",
    "ts": 1795950000000
-  },
-  {
-   "id": "793802",
-   "a": "Revenant XSpark",
-   "b": "Kryon Esports",
-   "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795951800000
   },
   {
    "id": "793636",
