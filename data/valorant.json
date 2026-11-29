@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T16:17:57.934Z",
+ "updated": "2026-11-29T16:21:16.875Z",
  "live": [
   {
    "id": "793636",
    "a": "Misa Esports",
    "b": "Fire Flux Esports",
    "sa": "1",
-   "sb": "0",
+   "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Elimination (A)",
    "ts": 1795962600000,
@@ -19,14 +19,16 @@
      "st": "d"
     },
     {
+     "n": "Summit",
+     "a": 8,
+     "b": 13,
+     "st": "d"
+    },
+    {
      "n": "TBD",
      "a": 0,
      "b": 0,
      "st": "l"
-    },
-    {
-     "n": "TBD",
-     "st": "n"
     }
    ],
    "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
@@ -101,7 +103,7 @@
     {
      "n": "Haven",
      "a": 3,
-     "b": 3,
+     "b": 4,
      "st": "l"
     },
     {
@@ -223,6 +225,10 @@
     [
      "a",
      "d"
+    ],
+    [
+     "b",
+     "e"
     ],
     [
      "b",
@@ -4891,7 +4897,7 @@
   "u": "/event/3201/vct-2027-pacific-kickoff-vietnam-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Vietnam Qualifier",
-  "at": 1795968849009,
+  "at": 1795969275567,
   "r": [
    {
     "r": "Round 3 (2-0)",
