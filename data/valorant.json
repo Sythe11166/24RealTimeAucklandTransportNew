@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T18:13:11.038Z",
+ "updated": "2026-11-29T18:16:28.262Z",
  "live": [
   {
    "id": "795584",
@@ -293,24 +293,6 @@
  ],
  "upcoming": [
   {
-   "id": "795585",
-   "a": "Joblife",
-   "b": "MIR",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ph": "Swiss Stage–Round 5 (2-2)",
-   "ts": 1795977000000,
-   "url": "https://www.vlr.gg/795585/joblife-vs-mir-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2",
-   "h2h": {
-    "a": 1,
-    "b": 0
-   },
-   "bo": "3",
-   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
-   "fz": 1
-  },
-  {
    "id": "794841",
    "a": "EL LEGADO",
    "b": "ARG.MIX",
@@ -322,6 +304,24 @@
    "url": "https://www.vlr.gg/794841/el-legado-vs-arg-mix-vct-2027-america-kickoff-latam-south-qualifier-playoffs-ubsf",
    "bo": "3",
    "evu": "/event/3185/vct-2027-america-kickoff-latam-south-qualifier-playoffs/playoffs",
+   "fz": 1
+  },
+  {
+   "id": "795585",
+   "a": "Joblife",
+   "b": "MIR",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
+   "ph": "Swiss Stage–Round 5 (2-2)",
+   "ts": 1795980600000,
+   "url": "https://www.vlr.gg/795585/joblife-vs-mir-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2",
+   "h2h": {
+    "a": 1,
+    "b": 0
+   },
+   "bo": "3",
+   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
    "fz": 1
   },
   {
@@ -5205,7 +5205,7 @@
   "u": "/event/3201/vct-2027-pacific-kickoff-vietnam-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Vietnam Qualifier",
-  "at": 1795975890553,
+  "at": 1795976186948,
   "r": [
    {
     "r": "Round 3 (2-0)",
@@ -5591,18 +5591,18 @@
  },
  "fu": [
   {
-   "id": "795585",
-   "a": "Joblife",
-   "b": "MIR",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795977000000
-  },
-  {
    "id": "794841",
    "a": "EL LEGADO",
    "b": "ARG.MIX",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
    "ts": 1795978800000
+  },
+  {
+   "id": "795585",
+   "a": "Joblife",
+   "b": "MIR",
+   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
+   "ts": 1795980600000
   },
   {
    "id": "792048",
