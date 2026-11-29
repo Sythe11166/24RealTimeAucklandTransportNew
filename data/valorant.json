@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T10:30:03.435Z",
+ "updated": "2026-11-29T10:31:43.843Z",
  "live": [
   {
    "id": "790435",
@@ -219,19 +219,43 @@
     "OAS"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "793802",
    "a": "Revenant XSpark",
    "b": "Kryon Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
    "ph": "Playoffs–Grand Final",
    "ts": 1795948200000,
    "url": "https://www.vlr.gg/793802/revenant-xspark-vs-kryon-esports-vct-2027-pacific-kickoff-south-asia-qualifier-gf",
+   "mp": [
+    {
+     "n": "Abyss",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "Lotus",
+     "st": "n"
+    },
+    {
+     "n": "Haven",
+     "st": "n"
+    },
+    {
+     "n": "Sunset",
+     "st": "n"
+    },
+    {
+     "n": "Summit",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3206/vct-2027-pacific-kickoff-south-asia-qualifier/playoffs",
+   "bo": "5",
    "vt": [
     [
      "x",
@@ -273,10 +297,60 @@
     "a": 2,
     "b": 0
    },
-   "bo": "5",
-   "evu": "/event/3206/vct-2027-pacific-kickoff-south-asia-qualifier/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "Lightningfast",
+      "ag": ""
+     },
+     {
+      "n": "Venka",
+      "ag": ""
+     },
+     {
+      "n": "Hoax",
+      "ag": ""
+     },
+     {
+      "n": "deecee",
+      "ag": ""
+     },
+     {
+      "n": "hellff",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Dpwhyyy",
+      "ag": ""
+     },
+     {
+      "n": "r1seN",
+      "ag": ""
+     },
+     {
+      "n": "Rinsat",
+      "ag": ""
+     },
+     {
+      "n": "Kohliii",
+      "ag": ""
+     },
+     {
+      "n": "Trinity",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "RNTX",
+    "KRN"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "795425",
    "a": "Fancy United Esports",
@@ -318,7 +392,14 @@
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Swiss Stage–Round 5 (2-2)",
    "ts": 1795968000000,
-   "url": "https://www.vlr.gg/795584/mandatory-vs-enterprise-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2"
+   "url": "https://www.vlr.gg/795584/mandatory-vs-enterprise-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-swiss-stage-r5-2-2",
+   "h2h": {
+    "a": 1,
+    "b": 3
+   },
+   "bo": "3",
+   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage",
+   "fz": 1
   },
   {
    "id": "795586",
@@ -407,6 +488,17 @@
    "ph": "Playoffs–Upper Quarterfinals",
    "ts": 1796025600000,
    "url": "https://www.vlr.gg/795635/nongshim-redforce-vs-for-you-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
+  },
+  {
+   "id": "795636",
+   "a": "ToBe Gaming",
+   "b": "Not Outdone Anywhere",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
+   "ph": "Playoffs–Upper Quarterfinals",
+   "ts": 1796032800000,
+   "url": "https://www.vlr.gg/795636/tobe-gaming-vs-not-outdone-anywhere-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
   }
  ],
  "results": [
@@ -4530,7 +4622,9 @@
   "Frankie's Friends": "",
   "Oasis Gaming": "https://owcdn.net/img/629f15187dd71.png",
   "EL LEGADO": "",
-  "ARG.MIX": ""
+  "ARG.MIX": "",
+  "Next": "",
+  "ELEVATE": "https://owcdn.net/img/65990c8ab7c2b.png"
  },
  "colors": {
   "MIR": "",
@@ -4558,7 +4652,8 @@
   "Fire Flux Esports": "#18d7f5",
   "team apanthe": "",
   "Beşiktaş Esports": "#e33331",
-  "Oasis Gaming": "#1badcb"
+  "Oasis Gaming": "#1badcb",
+  "ELEVATE": "#d82027"
  },
  "agents": {
   "gekko": {
@@ -4866,13 +4961,6 @@
  },
  "fu": [
   {
-   "id": "793802",
-   "a": "Revenant XSpark",
-   "b": "Kryon Esports",
-   "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795948200000
-  },
-  {
    "id": "795425",
    "a": "Fancy United Esports",
    "b": "Shang",
@@ -4989,14 +5077,14 @@
    "a": "ENVY",
    "b": "Wildcard",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
+   "ts": 1796167800000
   },
   {
    "id": "793738",
    "a": "Shopify Rebellion Black",
    "b": "counterfeit",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
+   "ts": 1796167800000
   }
  ],
  "fr": [
