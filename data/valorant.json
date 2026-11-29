@@ -1,96 +1,12 @@
 {
- "updated": "2026-11-29T11:22:12.734Z",
+ "updated": "2026-11-29T11:23:50.005Z",
  "live": [
-  {
-   "id": "794604",
-   "a": "Frankie's Friends",
-   "b": "Oasis Gaming",
-   "sa": "0",
-   "sb": "1",
-   "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 1",
-   "ph": "Playoffs–Lower Round 3",
-   "ts": 1795946400000,
-   "url": "https://www.vlr.gg/794604/frankies-friends-vs-oasis-gaming-vct-2027-pacific-kickoff-southeast-asia-qualifier-1-lr3",
-   "mp": [
-    {
-     "n": "Summit",
-     "a": 9,
-     "b": 13,
-     "st": "d"
-    },
-    {
-     "n": "Haven",
-     "a": 11,
-     "b": 13,
-     "st": "d"
-    },
-    {
-     "n": "TBD",
-     "a": 0,
-     "b": 0,
-     "st": "l"
-    }
-   ],
-   "evu": "/event/3203/vct-2027-pacific-kickoff-southeast-asia-qualifier-1/playoffs",
-   "bo": "3",
-   "pl": {
-    "a": [
-     {
-      "n": "STYRON",
-      "ag": ""
-     },
-     {
-      "n": "Vera",
-      "ag": ""
-     },
-     {
-      "n": "grumble",
-      "ag": ""
-     },
-     {
-      "n": "Flaring",
-      "ag": ""
-     },
-     {
-      "n": "Kassielsy",
-      "ag": ""
-     }
-    ],
-    "b": [
-     {
-      "n": "tesseract",
-      "ag": ""
-     },
-     {
-      "n": "marky",
-      "ag": ""
-     },
-     {
-      "n": "Wild0reoo",
-      "ag": ""
-     },
-     {
-      "n": "13RD",
-      "ag": ""
-     },
-     {
-      "n": "Hotsauz",
-      "ag": ""
-     }
-    ]
-   },
-   "tg": [
-    "Fran",
-    "OAS"
-   ],
-   "nk": 1
-  },
   {
    "id": "793802",
    "a": "Revenant XSpark",
    "b": "Kryon Esports",
    "sa": "0",
-   "sb": "0",
+   "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
    "ph": "Playoffs–Grand Final",
    "ts": 1795948200000,
@@ -98,13 +14,15 @@
    "mp": [
     {
      "n": "Abyss",
-     "a": 0,
-     "b": 0,
-     "st": "l"
+     "a": 7,
+     "b": 13,
+     "st": "d"
     },
     {
      "n": "Lotus",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     },
     {
      "n": "Haven",
@@ -508,6 +426,17 @@
    "url": "https://www.vlr.gg/795635/nongshim-redforce-vs-for-you-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
   },
   {
+   "id": "794605",
+   "a": "MC3D Esports",
+   "b": "Oasis Gaming",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 1",
+   "ph": "Playoffs–Lower Final",
+   "ts": 1796032800000,
+   "url": "https://www.vlr.gg/794605/mc3d-esports-vs-oasis-gaming-vct-2027-pacific-kickoff-southeast-asia-qualifier-1-lbf"
+  },
+  {
    "id": "795636",
    "a": "ToBe Gaming",
    "b": "Not Outdone Anywhere",
@@ -517,17 +446,6 @@
    "ph": "Playoffs–Upper Quarterfinals",
    "ts": 1796032800000,
    "url": "https://www.vlr.gg/795636/tobe-gaming-vs-not-outdone-anywhere-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
-  },
-  {
-   "id": "795637",
-   "a": "VARREL",
-   "b": "Dplus Esports",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ph": "Playoffs–Upper Quarterfinals",
-   "ts": 1796102400000,
-   "url": "https://www.vlr.gg/795637/varrel-vs-dplus-esports-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
   }
  ],
  "results": [
@@ -901,13 +819,13 @@
      ]
     }
    ],
+   "bo": "3",
+   "smt": 1795951330253,
+   "et": 1795951331454,
    "tg": [
     "Fran",
     "OAS"
-   ],
-   "bo": "3",
-   "smt": 1795951330253,
-   "et": 1795951331454
+   ]
   },
   {
    "id": "795468",
@@ -5241,180 +5159,470 @@
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
-  "u": "/event/3203/vct-2027-pacific-kickoff-southeast-asia-qualifier-1/playoffs",
+  "u": "/event/3206/vct-2027-pacific-kickoff-south-asia-qualifier/playoffs",
   "rg": "Pacific",
-  "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 1",
-  "at": 1795951137947,
+  "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
+  "at": 1795951428699,
   "r": [
    {
-    "r": "Round 3 (2-0)",
+    "r": "Round 1",
     "m": [
      [
-      "AURA",
-      "NEKO E-Sports",
-      13,
-      1,
-      "d"
-     ],
-     [
-      "ArtiXans",
-      "Frankie's Friends",
-      10,
-      13,
-      "d"
-     ],
-     [
-      "KADILIMAN",
-      "G12",
-      13,
-      10,
-      "d"
-     ],
-     [
-      "Vegetable Coconut Tree",
-      "Apple Juice",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "Maxxing",
-      "NoFear",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "DSEFIGHTERS",
-      "RAKETA ESPORTS",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "BARILAN KALABAW PUSTA",
-      "Breakpoint",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "TMT Esports",
-      "NO NAMERS",
-      13,
-      6,
-      "d"
-     ],
-     [
-      "huss huss huss",
-      "MIO AHP",
-      4,
-      13,
-      "d"
-     ],
-     [
-      "4 Chinese 1 malay",
-      "Ignite Gaming",
-      11,
-      13,
-      "d"
-     ],
-     [
-      "EVERYBODY GOT PASSION",
-      "BUKID",
-      14,
-      12,
-      "d"
-     ],
-     [
-      "Avante Esports",
-      "RGL Solis",
-      13,
-      1,
-      "d"
-     ],
-     [
-      "Leomatch Users",
-      "Oasis Gaming",
-      4,
-      13,
-      "d"
-     ],
-     [
-      "Galaxy ReigN",
-      "PRIME",
-      13,
-      11,
-      "d"
-     ],
-     [
-      "CHROME THE WORLD",
-      "AdoboPadThai",
-      7,
-      13,
-      "d"
-     ],
-     [
-      "OreoCravers",
-      "Code Blue Esports",
-      15,
-      13,
-      "d"
-     ],
-     [
-      "Tuffcrowd Gaming",
-      "VOODOO ESPORTS",
-      3,
-      13,
-      "d"
-     ],
-     [
-      "YeakSa Esport",
-      "Furious Five",
-      15,
-      13,
-      "d"
-     ],
-     [
-      "Jade Lions",
-      "Zenith",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "yeetato",
-      "Tagalog Aimers",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "Goblin Gang",
-      "Looking for Wins",
+      "Revenant XSpark",
+      "Valx Esports",
       13,
       0,
       "d"
      ],
      [
-      "FBBM",
-      "VESPERA Nexus",
+      "Ganggg",
+      "Zeroplus Esports",
+      5,
+      13,
+      "d"
+     ],
+     [
+      "TEAM ACHIEVERS",
+      "Backlog Warriors",
+      13,
+      9,
+      "d"
+     ],
+     [
+      "Damal Dumil",
+      "ARAN ESPORTS",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "Vison Esports",
+      "ZENO",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "GOC Esports",
+      "Team XII",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "Kryon Esports",
+      "Team 69",
+      13,
+      8,
+      "d"
+     ],
+     [
+      "CheemsEsports",
+      "THE IGNYTORS",
+      11,
+      13,
+      "d"
+     ],
+     [
+      "Golden Dawn",
+      "AvocadosAtLaw",
+      11,
+      13,
+      "d"
+     ],
+     [
+      "SIGN Esports",
+      "xCrew",
+      15,
+      13,
+      "d"
+     ],
+     [
+      "ZEXAR ESPORTS",
+      "Mangalore Mayhem",
+      13,
+      9,
+      "d"
+     ],
+     [
+      "YeahWeLost",
+      "Bankai",
+      0,
+      13,
+      "d"
+     ],
+     [
+      "Bleed Blue Gaming",
+      "Team Instinct",
+      13,
+      1,
+      "d"
+     ],
+     [
+      "Fambruh",
+      "Xcalibur",
+      13,
+      6,
+      "d"
+     ],
+     [
+      "TIMEKEEPERS ACADEMY",
+      "SupleXure",
+      13,
+      8,
+      "d"
+     ],
+     [
+      "Loadshedding",
+      "DarkxLight New gen",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "Team Hope",
+      "STAR CHASERS",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "NYNE",
+      "PROPHETIC",
+      1,
+      13,
+      "d"
+     ],
+     [
+      "EvilRage Esports",
+      "Lore Accurate",
+      0,
+      13,
+      "d"
+     ],
+     [
+      "NEWGEN ESPORTS",
+      "Humble Gods",
+      13,
+      0,
+      "d"
+     ],
+     [
+      "Genesis Guild",
+      "Bengal Mafia",
+      7,
+      13,
+      "d"
+     ],
+     [
+      "The Winner Effect",
+      "Team Rush",
+      13,
+      5,
+      "d"
+     ],
+     [
+      "Only Frens",
+      "DarkxLight Esports",
+      11,
+      13,
+      "d"
+     ],
+     [
+      "上自",
+      "GodLike Esports",
+      0,
+      13,
+      "d"
+     ],
+     [
+      "RedViperZ",
+      "Trigger Point Esports",
+      5,
+      13,
+      "d"
+     ],
+     [
+      "Novena",
+      "Arrancar",
+      12,
+      14,
+      "d"
+     ],
+     [
+      "FNSes Kittens",
+      "RANKERS",
+      10,
+      13,
+      "d"
+     ],
+     [
+      "Lexious Gaming",
+      "CARRY US PLEASE",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "Reborn Leaf",
+      "BlackOrder",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "REVENANT",
+      "Reckless Esports",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "Armaros",
+      "MGX eSPORTS",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "BeyondMeasures",
+      "WHE CRACKED",
+      13,
+      8,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Round 2 (1-0)",
+    "m": [
+     [
+      "GodLike Esports",
+      "Fambruh",
+      13,
+      5,
+      "d"
+     ],
+     [
+      "Revenant XSpark",
+      "Bengal Mafia",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "Bleed Blue Gaming",
+      "Kryon Esports",
+      1,
+      13,
+      "d"
+     ],
+     [
+      "TEAM ACHIEVERS",
+      "Armaros",
+      5,
+      13,
+      "d"
+     ],
+     [
+      "Vison Esports",
+      "RANKERS",
+      10,
+      13,
+      "d"
+     ],
+     [
+      "Zeroplus Esports",
+      "Lore Accurate",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "GOC Esports",
+      "Reborn Leaf",
       9,
       13,
       "d"
      ],
      [
-      "Fortune Puwa",
-      "Zorvex",
+      "Bankai",
+      "THE IGNYTORS",
+      13,
+      5,
+      "d"
+     ],
+     [
+      "SIGN Esports",
+      "Team Hope",
+      13,
+      9,
+      "d"
+     ],
+     [
+      "AvocadosAtLaw",
+      "ZEXAR ESPORTS",
+      4,
+      13,
+      "d"
+     ],
+     [
+      "Damal Dumil",
+      "BeyondMeasures",
+      13,
+      6,
+      "d"
+     ],
+     [
+      "NEWGEN ESPORTS",
+      "Trigger Point Esports",
+      9,
+      13,
+      "d"
+     ],
+     [
+      "Loadshedding",
+      "REVENANT",
+      2,
+      13,
+      "d"
+     ],
+     [
+      "The Winner Effect",
+      "Lexious Gaming",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "DarkxLight Esports",
+      "PROPHETIC",
+      7,
+      13,
+      "d"
+     ],
+     [
+      "TIMEKEEPERS ACADEMY",
+      "Arrancar",
+      7,
+      13,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Round 2 (0-1)",
+    "m": [
+     [
+      "Genesis Guild",
+      "Valx Esports",
+      17,
+      15,
+      "d"
+     ],
+     [
+      "Team 69",
+      "RedViperZ",
+      13,
+      10,
+      "d"
+     ],
+     [
+      "上自",
+      "Team Instinct",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "Golden Dawn",
+      "Ganggg",
+      3,
+      13,
+      "d"
+     ],
+     [
+      "MGX eSPORTS",
+      "SupleXure",
+      2,
+      13,
+      "d"
+     ],
+     [
+      "ARAN ESPORTS",
+      "NYNE",
+      13,
+      8,
+      "d"
+     ],
+     [
+      "Humble Gods",
+      "xCrew",
+      13,
+      11,
+      "d"
+     ],
+     [
+      "Reckless Esports",
+      "ZENO",
+      15,
+      13,
+      "d"
+     ],
+     [
+      "Mangalore Mayhem",
+      "CARRY US PLEASE",
+      6,
+      13,
+      "d"
+     ],
+     [
+      "Only Frens",
+      "TBD",
+      13,
+      0,
+      "u"
+     ],
+     [
+      "EvilRage Esports",
+      "Team XII",
+      19,
+      17,
+      "d"
+     ],
+     [
+      "FNSes Kittens",
+      "STAR CHASERS",
+      13,
+      8,
+      "d"
+     ],
+     [
+      "WHE CRACKED",
+      "Xcalibur",
+      5,
+      13,
+      "d"
+     ],
+     [
+      "Novena",
+      "Backlog Warriors",
       8,
       13,
       "d"
      ],
      [
-      "Firepower Issue",
-      "Super2Fast",
-      6,
+      "DarkxLight New gen",
+      "Team Rush",
+      9,
       13,
+      "d"
+     ],
+     [
+      "BlackOrder",
+      "YeahWeLost",
+      13,
+      6,
       "d"
      ]
     ]
@@ -5423,428 +5631,176 @@
     "r": "Round 3 (1-1)",
     "m": [
      [
-      "Tung Tung Family",
-      "Semper Juvenis",
+      "Genesis Guild",
+      "Bleed Blue Gaming",
+      3,
       13,
-      4,
       "d"
      ],
      [
-      "Nobody With Passion",
-      "火 KOTATSU Exodia",
+      "Team Hope",
+      "TIMEKEEPERS ACADEMY",
       13,
-      9,
-      "d"
-     ],
-     [
-      "MC3D Esports",
-      "CLS Vermouth",
-      13,
-      1,
-      "d"
-     ],
-     [
-      "ORB",
-      "Kuzu Esports",
-      13,
-      11,
-      "d"
-     ],
-     [
-      "CSU",
-      "POOKIEKINGDOM",
-      13,
-      0,
-      "d"
-     ],
-     [
-      "REL HYPERION",
-      "Vorfreude",
       8,
-      13,
       "d"
      ],
      [
-      "noobjk",
-      "Axiom",
-      13,
-      2,
-      "d"
-     ],
-     [
-      "Chennai Spice eSports",
-      "1TEETH",
-      4,
-      13,
-      "d"
-     ],
-     [
-      "Equilibrium Esports",
-      "Seafield",
-      14,
-      12,
-      "d"
-     ],
-     [
-      "6S Esports",
-      "Chopsuey",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "Loyola Gaming",
-      "Thirsts Esports",
-      13,
-      9,
-      "d"
-     ],
-     [
-      "drone fc",
-      "CLS",
-      11,
-      13,
-      "d"
-     ],
-     [
-      "WORLD PEACE",
-      "Stryx",
-      13,
-      2,
-      "d"
-     ],
-     [
-      "OBE MAKAPTAN",
-      "c11",
-      3,
-      13,
-      "d"
-     ],
-     [
-      "NepTune",
-      "AKARI ADAMSON",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "Uncle Break",
-      "DRMERS",
-      13,
-      9,
-      "d"
-     ],
-     [
-      "Five Ordinary People",
-      "Za Bros",
-      6,
-      13,
-      "d"
-     ],
-     [
-      "Mango Graham",
-      "Soi Thai Esports",
+      "Reckless Esports",
+      "Bengal Mafia",
       13,
       7,
       "d"
      ],
      [
-      "RICE COOKER",
-      "anythign",
-      8,
+      "Xcalibur",
+      "NEWGEN ESPORTS",
+      2,
       13,
       "d"
      ],
      [
-      "Teeths are out",
-      "DisasterClass",
+      "Fambruh",
+      "ARAN ESPORTS",
+      13,
+      6,
+      "d"
+     ],
+     [
+      "Ganggg",
+      "Lore Accurate",
+      14,
+      16,
+      "d"
+     ],
+     [
+      "BlackOrder",
+      "TEAM ACHIEVERS",
+      13,
+      3,
+      "d"
+     ],
+     [
+      "SupleXure",
+      "GOC Esports",
+      5,
+      13,
+      "d"
+     ],
+     [
+      "Only Frens",
+      "DarkxLight Esports",
+      2,
+      13,
+      "d"
+     ],
+     [
+      "AvocadosAtLaw",
+      "FNSes Kittens",
+      13,
+      6,
+      "d"
+     ],
+     [
+      "Humble Gods",
+      "Vison Esports",
       11,
       13,
       "d"
      ],
      [
-      "Dabawenyos",
-      "UP Fighting Maroons B",
-      13,
-      10,
-      "d"
-     ],
-     [
-      "Play For Fun",
-      "SKADI ESPORTS",
-      13,
-      1,
-      "d"
-     ],
-     [
-      "Team Unicorn",
-      "DODGE ACELS",
-      6,
+      "CARRY US PLEASE",
+      "Loadshedding",
+      11,
       13,
       "d"
      ],
      [
-      "VEGA",
-      "FOR FUN ONLY",
-      10,
-      13,
+      "Backlog Warriors",
+      "THE IGNYTORS",
+      14,
+      12,
       "d"
      ],
      [
-      "VISION GAMING ESPORT",
-      "Kambing Esports",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "To be announced",
-      "here and there",
+      "Team 69",
+      "BeyondMeasures",
       13,
       5,
       "d"
      ],
      [
-      "SPRING ONION",
-      "KS",
-      3,
+      "上自",
+      "EvilRage Esports",
+      11,
       13,
       "d"
      ],
      [
-      "Whisphere",
-      "Forgi",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "nyah",
-      "Quest E-Sports",
-      13,
-      0,
-      "d"
-     ],
-     [
-      "Team Silent Esports",
-      "PCW",
+      "Lexious Gaming",
+      "Team Rush",
       15,
-      17,
-      "d"
-     ],
-     [
-      "Generation Zero",
-      "APXMM",
-      13,
-      0,
-      "d"
-     ],
-     [
-      "The lil Wangs",
-      "DiamLa",
-      0,
-      13,
-      "d"
-     ],
-     [
-      "TEAM NI YVONIE",
-      "MaoGuangYu",
-      0,
-      13,
-      "d"
-     ],
-     [
-      "SALTYSALAD ESPORTS",
-      "Aethereal",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "One Hunnid Esports",
-      "60hz",
-      13,
-      9,
-      "d"
-     ],
-     [
-      "Seratus Pencuri",
-      "Elnzz Esports",
-      14,
-      12,
-      "d"
-     ],
-     [
-      "Orion X Esports",
-      "Cinders Esports",
-      6,
-      13,
-      "d"
-     ],
-     [
-      "Part-Time Peekers",
-      "Unrated Enjoyers",
-      13,
-      9,
-      "d"
-     ],
-     [
-      "RACERS",
-      "Ordinance Inferno",
-      1,
-      13,
-      "d"
-     ],
-     [
-      "Infuser",
-      "6 Seven",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "Golden Winds",
-      "Ignis Esports",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "In The Zone: Astreya",
-      "Akatsuki",
-      11,
-      13,
-      "d"
-     ],
-     [
-      "CST Corvus",
-      "X012",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "S2 Esports",
-      "Washed Players",
-      13,
-      0,
-      "d"
-     ],
-     [
-      "NenengB",
-      "Homeless",
-      8,
-      13,
-      "d"
-     ],
-     [
-      "LAKAN",
-      "Team Naga",
-      13,
-      0,
-      "d"
-     ],
-     [
-      "Team Ember",
-      "Panther",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "AMITY ESPORTS",
-      "Reaching Unc Status",
-      6,
       13,
       "d"
      ]
     ]
    },
    {
-    "r": "Round 4 (3-0)",
+    "r": "Round 3 (2-0)",
     "m": [
      [
-      "AURA",
-      "Goblin Gang",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "KADILIMAN",
-      "Frankie's Friends",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "Vegetable Coconut Tree",
-      "Breakpoint",
-      13,
-      2,
-      "d"
-     ],
-     [
-      "Maxxing",
-      "MIO AHP",
-      13,
-      6,
-      "d"
-     ],
-     [
-      "TMT Esports",
-      "Ignite Gaming",
-      13,
-      11,
-      "d"
-     ],
-     [
-      "EVERYBODY GOT PASSION",
-      "Oasis Gaming",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "Avante Esports",
-      "AdoboPadThai",
-      8,
-      13,
-      "d"
-     ],
-     [
-      "Galaxy ReigN",
-      "VOODOO ESPORTS",
-      4,
-      13,
-      "d"
-     ],
-     [
-      "OreoCravers",
-      "Zorvex",
-      2,
-      13,
-      "d"
-     ],
-     [
-      "YeakSa Esport",
-      "Super2Fast",
-      2,
-      13,
-      "d"
-     ],
-     [
-      "Jade Lions",
-      "DSEFIGHTERS",
-      13,
+      "Bankai",
+      "Kryon Esports",
       1,
+      2,
       "d"
      ],
      [
-      "yeetato",
-      "VESPERA Nexus",
-      11,
-      13,
+      "REVENANT",
+      "GodLike Esports",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Arrancar",
+      "Reborn Leaf",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Damal Dumil",
+      "RANKERS",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "SIGN Esports",
+      "Revenant XSpark",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "PROPHETIC",
+      "Zeroplus Esports",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "The Winner Effect",
+      "ZEXAR ESPORTS",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "Trigger Point Esports",
+      "Armaros",
+      2,
+      0,
       "d"
      ]
     ]
@@ -5853,731 +5809,118 @@
     "r": "Round 4 (2-1)",
     "m": [
      [
-      "ArtiXans",
-      "Play For Fun",
-      13,
+      "Loadshedding",
+      "Bleed Blue Gaming",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "REVENANT",
+      "Lore Accurate",
+      2,
       0,
       "d"
      ],
      [
-      "BARILAN KALABAW PUSTA",
-      "Vorfreude",
-      13,
-      1,
-      "d"
-     ],
-     [
-      "huss huss huss",
-      "1TEETH",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "4 Chinese 1 malay",
-      "CLS",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "Leomatch Users",
-      "c11",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "CHROME THE WORLD",
-      "AKARI ADAMSON",
-      4,
-      13,
-      "d"
-     ],
-     [
-      "Tuffcrowd Gaming",
-      "Za Bros",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "FBBM",
-      "anythign",
-      10,
-      13,
-      "d"
-     ],
-     [
-      "Fortune Puwa",
-      "DisasterClass",
-      13,
+      "Fambruh",
+      "Bankai",
       2,
-      "d"
-     ],
-     [
-      "Firepower Issue",
-      "DODGE ACELS",
-      11,
-      13,
-      "d"
-     ],
-     [
-      "NEKO E-Sports",
-      "FOR FUN ONLY",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "G12",
-      "VISION GAMING ESPORT",
-      13,
-      2,
-      "d"
-     ],
-     [
-      "Apple Juice",
-      "To be announced",
-      10,
-      13,
-      "d"
-     ],
-     [
-      "NoFear",
-      "nyah",
-      13,
-      2,
-      "d"
-     ],
-     [
-      "RAKETA ESPORTS",
-      "Generation Zero",
-      7,
-      13,
-      "d"
-     ],
-     [
-      "NO NAMERS",
-      "SALTYSALAD ESPORTS",
-      8,
-      13,
-      "d"
-     ],
-     [
-      "BUKID",
-      "One Hunnid Esports",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "RGL Solis",
-      "Seratus Pencuri",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "PRIME",
-      "Part-Time Peekers",
-      13,
-      11,
-      "d"
-     ],
-     [
-      "Code Blue Esports",
-      "Infuser",
-      8,
-      13,
-      "d"
-     ],
-     [
-      "Furious Five",
-      "Golden Winds",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "Zenith",
-      "CST Corvus",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "Tagalog Aimers",
-      "S2 Esports",
-      4,
-      13,
-      "d"
-     ],
-     [
-      "Looking for Wins",
-      "LAKAN",
-      14,
-      12,
-      "d"
-     ],
-     [
-      "Tung Tung Family",
-      "Team Ember",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "Nobody With Passion",
-      "KS",
-      12,
-      14,
-      "d"
-     ],
-     [
-      "MC3D Esports",
-      "Forgi",
-      13,
-      6,
-      "d"
-     ],
-     [
-      "ORB",
-      "PCW",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "CSU",
-      "DiamLa",
-      13,
-      9,
-      "d"
-     ],
-     [
-      "noobjk",
-      "MaoGuangYu",
-      13,
-      1,
-      "d"
-     ],
-     [
-      "Equilibrium Esports",
-      "Cinders Esports",
-      6,
-      13,
-      "d"
-     ],
-     [
-      "6S Esports",
-      "Ordinance Inferno",
-      13,
-      2,
-      "d"
-     ],
-     [
-      "Loyola Gaming",
-      "TBD",
-      13,
       0,
-      "u"
-     ],
-     [
-      "WORLD PEACE",
-      "Akatsuki",
-      10,
-      13,
       "d"
      ],
      [
-      "Uncle Break",
-      "Homeless",
-      13,
-      8,
+      "SIGN Esports",
+      "Team Hope",
+      2,
+      0,
       "d"
      ],
      [
-      "Mango Graham",
-      "Dabawenyos",
-      13,
-      4,
+      "Damal Dumil",
+      "Vison Esports",
+      0,
+      2,
       "d"
      ],
      [
-      "Reaching Unc Status",
-      "Panther",
-      13,
-      15,
+      "Reckless Esports",
+      "PROPHETIC",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "The Winner Effect",
+      "BlackOrder",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "AvocadosAtLaw",
+      "Team 69",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "NEWGEN ESPORTS",
+      "Arrancar",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "EvilRage Esports",
+      "GOC Esports",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Lexious Gaming",
+      "DarkxLight Esports",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Armaros",
+      "Backlog Warriors",
+      2,
+      0,
       "d"
      ]
     ]
    },
    {
-    "r": "Round 5 (4-0)",
+    "r": "Round 4 (3-0)",
     "m": [
      [
-      "AURA",
-      "Oasis Gaming",
-      11,
-      13,
-      "d"
-     ],
-     [
-      "Vegetable Coconut Tree",
-      "AdoboPadThai",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "Maxxing",
-      "VOODOO ESPORTS",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "TMT Esports",
-      "Zorvex",
-      2,
-      13,
-      "d"
-     ],
-     [
-      "Jade Lions",
-      "Super2Fast",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "Frankie's Friends",
-      "VESPERA Nexus",
-      13,
-      3,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Round 5 (3-1)",
-    "m": [
-     [
-      "EVERYBODY GOT PASSION",
-      "DODGE ACELS",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "Avante Esports",
-      "To be announced",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "Galaxy ReigN",
-      "Generation Zero",
-      9,
-      13,
-      "d"
-     ],
-     [
-      "OreoCravers",
-      "SALTYSALAD ESPORTS",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "YeakSa Esport",
-      "PRIME",
-      13,
-      2,
-      "d"
-     ],
-     [
-      "yeetato",
-      "Furious Five",
-      7,
-      13,
-      "d"
-     ],
-     [
-      "Goblin Gang",
-      "Zenith",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "Breakpoint",
-      "Looking for Wins",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "MIO AHP",
-      "Tung Tung Family",
-      13,
-      6,
-      "d"
-     ],
-     [
-      "Ignite Gaming",
-      "MC3D Esports",
-      2,
-      13,
-      "d"
-     ],
-     [
-      "DSEFIGHTERS",
-      "CSU",
-      8,
-      13,
-      "d"
-     ],
-     [
-      "ArtiXans",
-      "noobjk",
-      13,
-      6,
-      "d"
-     ],
-     [
-      "BARILAN KALABAW PUSTA",
-      "6S Esports",
-      0,
-      13,
-      "d"
-     ],
-     [
-      "huss huss huss",
-      "Uncle Break",
-      8,
-      13,
-      "d"
-     ],
-     [
-      "AKARI ADAMSON",
-      "4 Chinese 1 malay",
-      15,
-      13,
-      "d"
-     ],
-     [
-      "Tuffcrowd Gaming",
-      "S2 Esports",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "Fortune Puwa",
-      "KS",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "NEKO E-Sports",
-      "PCW",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "G12",
-      "Cinders Esports",
-      13,
-      2,
-      "d"
-     ],
-     [
-      "NoFear",
-      "Akatsuki",
-      6,
-      13,
-      "d"
-     ],
-     [
-      "BUKID",
-      "Panther",
-      0,
-      13,
-      "d"
-     ],
-     [
-      "RGL Solis",
-      "Loyola Gaming",
-      2,
-      13,
-      "d"
-     ],
-     [
-      "Mango Graham",
-      "TBD",
-      13,
-      0,
-      "u"
-     ]
-    ]
-   },
-   {
-    "r": "Round 6 (5-0)",
-    "m": [
-     [
-      "Vegetable Coconut Tree",
-      "Frankie's Friends",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Maxxing",
-      "Oasis Gaming",
+      "GodLike Esports",
+      "RANKERS",
       2,
       0,
       "d"
      ],
      [
-      "Jade Lions",
-      "Zorvex",
-      2,
-      1,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Round 6 (4-1)",
-    "m": [
-     [
-      "KADILIMAN",
-      "SALTYSALAD ESPORTS",
-      7,
-      13,
-      "d"
-     ],
-     [
-      "EVERYBODY GOT PASSION",
-      "Furious Five",
-      13,
-      6,
-      "d"
-     ],
-     [
-      "Avante Esports",
-      "MC3D Esports",
-      6,
-      13,
-      "d"
-     ],
-     [
-      "YeakSa Esport",
-      "CSU",
-      8,
-      13,
-      "d"
-     ],
-     [
-      "Goblin Gang",
-      "6S Esports",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "Breakpoint",
-      "Uncle Break",
-      12,
-      14,
-      "d"
-     ],
-     [
-      "Generation Zero",
-      "Akatsuki",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "ArtiXans",
-      "Panther",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "AKARI ADAMSON",
-      "Loyola Gaming",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "Leomatch Users",
-      "AURA",
-      0,
-      13,
-      "d"
-     ],
-     [
-      "Tuffcrowd Gaming",
-      "TMT Esports",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "Fortune Puwa",
-      "AdoboPadThai",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "NEKO E-Sports",
-      "VOODOO ESPORTS",
-      13,
-      11,
-      "d"
-     ],
-     [
-      "G12",
-      "Super2Fast",
-      14,
-      12,
-      "d"
-     ],
-     [
-      "Mango Graham",
-      "VESPERA Nexus",
-      13,
-      6,
-      "d"
-     ],
-     [
-      "MIO AHP",
-      "TBD",
-      13,
-      0,
-      "u"
-     ]
-    ]
-   },
-   {
-    "r": "Round 7 (5-1)",
-    "m": [
-     [
-      "Vegetable Coconut Tree",
-      "G12",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Oasis Gaming",
-      "Mango Graham",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "EVERYBODY GOT PASSION",
-      "MIO AHP",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "Goblin Gang",
-      "SALTYSALAD ESPORTS",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Generation Zero",
-      "MC3D Esports",
+      "Trigger Point Esports",
+      "Kryon Esports",
       0,
       2,
       "d"
      ],
      [
-      "ArtiXans",
-      "CSU",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "AKARI ADAMSON",
-      "Zorvex",
+      "Reborn Leaf",
+      "ZEXAR ESPORTS",
       0,
       2,
       "d"
      ],
      [
-      "Tuffcrowd Gaming",
-      "NEKO E-Sports",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Fortune Puwa",
-      "Uncle Break",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "AURA",
-      "TBD",
-      2,
-      0,
-      "u"
-     ]
-    ]
-   },
-   {
-    "r": "Round 8 (6-1)",
-    "m": [
-     [
-      "AURA",
-      "Fortune Puwa",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "MC3D Esports",
-      "Zorvex",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "Vegetable Coconut Tree",
-      "Tuffcrowd Gaming",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Oasis Gaming",
-      "Goblin Gang",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "ArtiXans",
-      "MIO AHP",
+      "Zeroplus Esports",
+      "Revenant XSpark",
       0,
       2,
       "d"
@@ -6585,20 +5928,128 @@
     ]
    },
    {
-    "r": "Upper Semifinals",
+    "r": "Round 5",
     "m": [
      [
-      "Jade Lions",
-      "Maxxing",
+      "RANKERS",
+      "Fambruh",
       2,
       0,
       "d"
      ],
      [
-      "Frankie's Friends",
-      "MC3D Esports",
+      "NEWGEN ESPORTS",
+      "Team 69",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "REVENANT",
+      "Vison Esports",
+      2,
+      1,
+      "d"
+     ],
+     [
+      "Armaros",
+      "Bleed Blue Gaming",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "SIGN Esports",
+      "Zeroplus Esports",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "PROPHETIC",
+      "The Winner Effect",
       0,
       2,
+      "d"
+     ],
+     [
+      "Lexious Gaming",
+      "GOC Esports",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Trigger Point Esports",
+      "Reborn Leaf",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Round 6",
+    "m": [
+     [
+      "SIGN Esports",
+      "The Winner Effect",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "NEWGEN ESPORTS",
+      "RANKERS",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "REVENANT",
+      "GOC Esports",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Bleed Blue Gaming",
+      "Trigger Point Esports",
+      1,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Quarterfinals",
+    "m": [
+     [
+      "GodLike Esports",
+      "Trigger Point Esports",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "ZEXAR ESPORTS",
+      "SIGN Esports",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Revenant XSpark",
+      "GOC Esports",
+      2,
+      1,
+      "d"
+     ],
+     [
+      "Kryon Esports",
+      "RANKERS",
+      2,
+      1,
       "d"
      ]
     ]
@@ -6607,27 +6058,34 @@
     "r": "Lower Round 1",
     "m": [
      [
-      "Vegetable Coconut Tree",
-      "Fortune Puwa",
+      "Trigger Point Esports",
+      "ZEXAR ESPORTS",
       2,
-      0,
+      1,
       "d"
      ],
      [
-      "Oasis Gaming",
-      "MIO AHP",
+      "GOC Esports",
+      "RANKERS",
       2,
-      1,
+      0,
       "d"
      ]
     ]
    },
    {
-    "r": "Upper Final",
+    "r": "Upper Semifinals",
     "m": [
      [
-      "Jade Lions",
-      "MC3D Esports",
+      "GodLike Esports",
+      "SIGN Esports",
+      2,
+      1,
+      "d"
+     ],
+     [
+      "Revenant XSpark",
+      "Kryon Esports",
       2,
       0,
       "d"
@@ -6638,17 +6096,17 @@
     "r": "Lower Round 2",
     "m": [
      [
-      "Frankie's Friends",
-      "Vegetable Coconut Tree",
+      "SIGN Esports",
+      "GOC Esports",
       2,
       0,
       "d"
      ],
      [
-      "Maxxing",
-      "Oasis Gaming",
-      0,
+      "Kryon Esports",
+      "Trigger Point Esports",
       2,
+      0,
       "d"
      ]
     ]
@@ -6657,11 +6115,23 @@
     "r": "Lower Round 3",
     "m": [
      [
-      "Frankie's Friends",
-      "Oasis Gaming",
+      "Kryon Esports",
+      "SIGN Esports",
+      2,
       0,
-      1,
-      "l"
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Final",
+    "m": [
+     [
+      "GodLike Esports",
+      "Revenant XSpark",
+      0,
+      2,
+      "d"
      ]
     ]
    },
@@ -6669,11 +6139,11 @@
     "r": "Lower Final",
     "m": [
      [
-      "MC3D Esports",
-      "TBD",
-      0,
-      0,
-      "u"
+      "GodLike Esports",
+      "Kryon Esports",
+      1,
+      3,
+      "d"
      ]
     ]
    },
@@ -6681,20 +6151,22 @@
     "r": "Grand Final",
     "m": [
      [
-      "Jade Lions",
-      "TBD",
+      "Revenant XSpark",
+      "Kryon Esports",
       0,
-      0,
-      "u"
+      1,
+      "l"
      ]
     ]
    }
   ],
   "x": [
-   "Fortune Puwa",
-   "MIO AHP",
-   "Vegetable Coconut Tree",
-   "Maxxing"
+   "Trigger Point Esports",
+   "GOC Esports",
+   "RANKERS",
+   "ZEXAR ESPORTS",
+   "SIGN Esports",
+   "GodLike Esports"
   ]
  },
  "fu": [
@@ -6769,6 +6241,13 @@
    "ts": 1796025600000
   },
   {
+   "id": "794605",
+   "a": "MC3D Esports",
+   "b": "Oasis Gaming",
+   "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 1",
+   "ts": 1796032800000
+  },
+  {
    "id": "795636",
    "a": "ToBe Gaming",
    "b": "Not Outdone Anywhere",
@@ -6780,42 +6259,42 @@
    "a": "VARREL",
    "b": "Dplus Esports",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796102400000
+   "ts": 1796102700000
   },
   {
    "id": "795638",
    "a": "KIWOOM DRX",
    "b": "30 Attack",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796109600000
+   "ts": 1796109900000
   },
   {
    "id": "793735",
    "a": "Cloud9",
    "b": "QoR",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796160000000
+   "ts": 1796160300000
   },
   {
    "id": "793736",
    "a": "YFP",
    "b": "Oafs",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796160000000
+   "ts": 1796160300000
   },
   {
    "id": "793737",
    "a": "ENVY",
    "b": "Wildcard",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796170800000
+   "ts": 1796171100000
   },
   {
    "id": "793738",
    "a": "Shopify Rebellion Black",
    "b": "counterfeit",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796170800000
+   "ts": 1796171100000
   }
  ],
  "fr": [
@@ -6952,7 +6431,7 @@
    "sa": "1",
    "sb": "3",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795861200000
+   "ts": 1795861500000
   },
   {
    "id": "790437",
@@ -6961,7 +6440,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Oceania Qualifier",
-   "ts": 1795854000000
+   "ts": 1795854300000
   },
   {
    "id": "792045",
@@ -6970,7 +6449,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795821600000
+   "ts": 1795821900000
   },
   {
    "id": "792044",
@@ -6979,7 +6458,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795810800000
+   "ts": 1795811100000
   },
   {
    "id": "795002",
@@ -6988,7 +6467,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795810800000
+   "ts": 1795811100000
   },
   {
    "id": "794996",
@@ -6997,7 +6476,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795807200000
+   "ts": 1795807500000
   },
   {
    "id": "794997",
@@ -7006,7 +6485,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795807200000
+   "ts": 1795807500000
   },
   {
    "id": "795001",
@@ -7015,7 +6494,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795807200000
+   "ts": 1795807500000
   },
   {
    "id": "794998",
@@ -7024,7 +6503,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795796400000
+   "ts": 1795796700000
   },
   {
    "id": "794999",
@@ -7033,7 +6512,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795796400000
+   "ts": 1795796700000
   },
   {
    "id": "795000",
@@ -7042,7 +6521,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795796400000
+   "ts": 1795796700000
   },
   {
    "id": "795003",
@@ -7051,7 +6530,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795796400000
+   "ts": 1795796700000
   },
   {
    "id": "793801",
@@ -7060,7 +6539,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795785600000
+   "ts": 1795785900000
   },
   {
    "id": "793807",
@@ -7069,7 +6548,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795774800000
+   "ts": 1795775100000
   },
   {
    "id": "792043",
@@ -7078,7 +6557,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795735200000
+   "ts": 1795735500000
   },
   {
    "id": "792042",
@@ -7087,7 +6566,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795724400000
+   "ts": 1795724700000
   },
   {
    "id": "794457",
@@ -7096,7 +6575,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795724400000
+   "ts": 1795724700000
   },
   {
    "id": "794461",
@@ -7105,7 +6584,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795724400000
+   "ts": 1795724700000
   },
   {
    "id": "794456",
@@ -7114,7 +6593,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795720800000
+   "ts": 1795721100000
   },
   {
    "id": "794460",
@@ -7123,7 +6602,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795720800000
+   "ts": 1795721100000
   },
   {
    "id": "793640",
@@ -7132,7 +6611,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1795717200000
+   "ts": 1795717500000
   },
   {
    "id": "794454",
@@ -7141,7 +6620,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795710000000
+   "ts": 1795710300000
   },
   {
    "id": "794455",
@@ -7150,7 +6629,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795710000000
+   "ts": 1795710300000
   },
   {
    "id": "794458",
@@ -7159,7 +6638,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795710000000
+   "ts": 1795710300000
   },
   {
    "id": "794459",
@@ -7168,7 +6647,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795710000000
+   "ts": 1795710300000
   },
   {
    "id": "793635",
@@ -7177,7 +6656,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1795706400000
+   "ts": 1795706700000
   },
   {
    "id": "793805",
@@ -7186,7 +6665,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795695600000
+   "ts": 1795695900000
   },
   {
    "id": "793806",
@@ -7195,7 +6674,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795688400000
+   "ts": 1795688700000
   },
   {
    "id": "790436",
@@ -7204,7 +6683,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Oceania Qualifier",
-   "ts": 1795681200000
+   "ts": 1795681500000
   },
   {
    "id": "793800",
@@ -7213,7 +6692,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795677600000
+   "ts": 1795677900000
   },
   {
    "id": "793992",
@@ -7222,7 +6701,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1795645200000
+   "ts": 1795645500000
   },
   {
    "id": "793991",
@@ -7231,7 +6710,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1795634400000
+   "ts": 1795634700000
   },
   {
    "id": "794020",
@@ -7240,7 +6719,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795634400000
+   "ts": 1795634700000
   },
   {
    "id": "794021",
@@ -7249,7 +6728,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795634400000
+   "ts": 1795634700000
   },
   {
    "id": "794022",
@@ -7258,7 +6737,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795634400000
+   "ts": 1795634700000
   }
  ],
  "rd": [],
