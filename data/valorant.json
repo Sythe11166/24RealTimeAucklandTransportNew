@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T11:20:19.676Z",
+ "updated": "2026-11-30T11:21:59.386Z",
  "live": [
   {
    "id": "795432",
@@ -285,6 +285,24 @@
  ],
  "upcoming": [
   {
+   "id": "794606",
+   "a": "Jade Lions",
+   "b": "Oasis Gaming",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 1",
+   "ph": "Playoffs–Grand Final",
+   "ts": 1796040000000,
+   "url": "https://www.vlr.gg/794606/jade-lions-vs-oasis-gaming-vct-2027-pacific-kickoff-southeast-asia-qualifier-1-gf",
+   "h2h": {
+    "a": 0,
+    "b": 2
+   },
+   "bo": "3",
+   "evu": "/event/3203/vct-2027-pacific-kickoff-southeast-asia-qualifier-1/playoffs",
+   "fz": 1
+  },
+  {
    "id": "793637",
    "a": "Trigon Titans",
    "b": "Fire Flux Esports",
@@ -325,10 +343,7 @@
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
    "ph": "Playoffs–Upper Quarterfinals",
    "ts": 1796104800000,
-   "url": "https://www.vlr.gg/795637/varrel-vs-dplus-esports-vct-2027-pacific-kickoff-korea-qualifier-ubqf",
-   "bo": "3",
-   "evu": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
-   "fz": 1
+   "url": "https://www.vlr.gg/795637/varrel-vs-dplus-esports-vct-2027-pacific-kickoff-korea-qualifier-ubqf"
   },
   {
    "id": "795638",
@@ -417,17 +432,6 @@
    "ph": "Playoffs–Upper Quarterfinals",
    "ts": 1796278800000,
    "url": "https://www.vlr.gg/795961/qt-dig-vs-lft-vct-2027-pacific-kickoff-japan-qualifier-ubqf"
-  },
-  {
-   "id": "795962",
-   "a": "FENNEL",
-   "b": "SCARZ",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ph": "Playoffs–Upper Quarterfinals",
-   "ts": 1796289600000,
-   "url": "https://www.vlr.gg/795962/fennel-vs-scarz-vct-2027-pacific-kickoff-japan-qualifier-ubqf"
   }
  ],
  "results": [
@@ -4413,8 +4417,7 @@
   "Oafs": "https://owcdn.net/img/6aefe353142fe.png",
   "ENVY": "https://owcdn.net/img/5f3ca822464a3.png",
   "Wildcard": "https://owcdn.net/img/6afb9b586bdab.png",
-  "Shopify Rebellion Black": "https://owcdn.net/img/679314c8ac387.png",
-  "counterfeit": "https://owcdn.net/img/6aff29b4d9f7b.png"
+  "Jade Lions": "https://owcdn.net/img/6a0bcef0ae6ac.png"
  },
  "colors": {
   "MIR": "",
@@ -4447,8 +4450,7 @@
   "Oafs": "",
   "ENVY": "",
   "Wildcard": "#21a9f4",
-  "Shopify Rebellion Black": "",
-  "counterfeit": "#957226"
+  "Jade Lions": "#005f30"
  },
  "agents": {
   "gekko": {
@@ -4897,6 +4899,13 @@
   ]
  },
  "fu": [
+  {
+   "id": "794606",
+   "a": "Jade Lions",
+   "b": "Oasis Gaming",
+   "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 1",
+   "ts": 1796040000000
+  },
   {
    "id": "793637",
    "a": "Trigon Titans",
