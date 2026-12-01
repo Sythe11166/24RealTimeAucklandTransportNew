@@ -597,7 +597,7 @@ body.eco #asda .ao{box-shadow:none}
         <p class="st-f">Tap the orb on the island, then talk. Say “help” to hear what Asda can do.</p>
         <div class="st-g"><div class="st-row"><span class="st-l">PC link code</span><span class="st-v st-mono" id="as_tp" style="word-break:break-all;text-align:right"></span></div>
           <button class="st-act" id="as_cp" type="button">Copy PC link code</button><button class="st-act" id="as_test" type="button">Test the PC link</button><button class="st-act dn" id="as_new" type="button">Make a new code</button></div>
-        <p class="st-f">Paste this code into config.json on your PC, under "ipad_link". When the PC is on, Asda here can open apps, run game mode and use the PC’s free AI. Keep the code private: anyone with it could send your PC commands.</p>
+        <p class="st-f">Paste this code into config.json on your PC, under "ipad_link". When the PC is on, Asda here can open apps, run game mode and use the PC’s free AI. The link is end-to-end encrypted: the code never leaves your devices, and your PC ignores anything not sealed with it. Keep the code private, and tap Make a new code if it ever leaks.</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Spotify Client ID</span><input id="as_spc" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="From your Spotify app"></label>
           <div class="st-row"><span class="st-l">Spotify</span><span class="st-v" id="as_sps"></span></div>
           <button class="st-act" id="as_spb" type="button">Connect Spotify</button></div>
@@ -632,6 +632,8 @@ const aklParts=()=>prt(F1),nowMin=()=>{const p=prt(F2);return (+p.hour%24)*60+ +
 const hmt=t=>F4.format(new Date(t*1000)).replace(/\s/g,'').toLowerCase();
 const fmtM=t=>{const h=Math.floor(t/60);return (h%12||12)+':'+String(Math.round(t%60)).padStart(2,'0')+(h<12?'am':'pm')};
 const dur=m=>{m=Math.max(0,Math.round(m));return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};
+/* links from outside data may only be normal web addresses (blocks javascript: and data: tricks) */
+const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const LS={g(k,d=''){try{return localStorage.getItem(k)??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const cfg=()=>({at:LS.g('at'),fh:LS.g('fh'),walk:LS.g('walk','4'),stop:LS.g('stop','8274'),routes:LS.g('routes','24R,24B')});
@@ -786,7 +788,7 @@ async function weather(){
 
 /* ---------- NZ news: all of today's general stories ---------- */
 const NW={rnz:[],val:[],err:''};
-rotor('nw','nb','nd',n=>n.err?'<div class="fit" style="font-size:16px"><p>News unavailable ('+esc(n.err)+').</p></div>':'<div class="fit" style="font-size:21px"><span class="tag">'+esc(n.src)+(n.ago?' · '+esc(n.ago):'')+'</span><h3>'+esc(n.t)+'</h3><p>'+esc(n.b)+'</p><a href="'+esc(n.l)+'" target="_blank" rel="noopener">'+esc(n.cta||'Read on RNZ ↗')+'</a></div>',14000,{fit:21,tr:'tr-flip'});
+rotor('nw','nb','nd',n=>n.err?'<div class="fit" style="font-size:16px"><p>News unavailable ('+esc(n.err)+').</p></div>':'<div class="fit" style="font-size:21px"><span class="tag">'+esc(n.src)+(n.ago?' · '+esc(n.ago):'')+'</span><h3>'+esc(n.t)+'</h3><p>'+esc(n.b)+'</p><a href="'+esc(safeUrl(n.l))+'" target="_blank" rel="noopener noreferrer">'+esc(n.cta||'Read on RNZ ↗')+'</a></div>',14000,{fit:21,tr:'tr-flip'});
 $('vg').addEventListener('click',e=>{const c=e.target.closest('.tkclose');if(c){if(TK.lv===c.dataset.id)TK.lv=null;else{TK.dis[c.dataset.id]=1;if(TK.man===c.dataset.id)TK.man=null}valRender();return}
   const lv=e.target.closest('[data-lid]');if(lv&&!lv.closest('.tkp')){TK.lv=lv.dataset.lid;valRender();return}
   const h=e.target.closest('.mhit button');if(h){TK.pm[h.dataset.mid]=+h.dataset.pm;valRender();return}
@@ -1538,19 +1540,31 @@ async function asHandle(raw){
   return null;
 }
 
-/* ---- PC link (ntfy.sh): subscribe for the answer first, then send, so a reply can never be missed ---- */
+/* ---- PC link: end-to-end encrypted (AES-256-GCM). The link code never leaves the iPad or PC: both derive
+   a private relay channel and the key from it. The relay (ntfy.sh) only ever sees scrambled bytes, and the PC
+   drops anything that isn't sealed with your key, is older than a minute, or has been seen before. ---- */
 const asTopic=()=>LS.g('as_topic','');
-function asPC(cmd,long){
-  const tp=asTopic();if(!tp)return Promise.resolve("That one needs your PC. Link it in Settings, under Asda.");
-  const id=Math.random().toString(36).slice(2,10);
+const AS_TE=new TextEncoder(),asB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),asUnB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const asHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function asLink(){const code=asTopic().trim();if(code.length<16)return null;if(AS.lk&&AS.lk.code===code)return AS.lk;
+  const kb=await crypto.subtle.digest('SHA-256',AS_TE.encode('asda-link-key-v2|'+code)),tb=await crypto.subtle.digest('SHA-256',AS_TE.encode('asda-link-topic-v2|'+code));
+  return AS.lk={code,topic:'asda-'+asHex(tb).slice(0,32),key:await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['encrypt','decrypt'])}}
+async function asSeal(lk,obj,aad){const n=crypto.getRandomValues(new Uint8Array(12));
+  const c=await crypto.subtle.encrypt({name:'AES-GCM',iv:n,additionalData:AS_TE.encode(aad)},lk.key,AS_TE.encode(JSON.stringify(obj)));return JSON.stringify({v:2,n:asB64(n),c:asB64(c)})}
+async function asUnseal(lk,raw,aad){const m=JSON.parse(raw);if(!m||m.v!==2)throw new Error('v');
+  const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:asUnB64(m.n),additionalData:AS_TE.encode(aad)},lk.key,asUnB64(m.c));return JSON.parse(new TextDecoder().decode(p))}
+async function asPC(cmd,long){
+  const lk=await asLink();if(!lk)return "That one needs your PC. Link it in Settings, under Asda.";
+  const id=asRand(16);
   return new Promise(res=>{let es,ack=false,t1,t2,sent=false;
     const done=v=>{clearTimeout(t1);clearTimeout(t2);try{es.close()}catch(e){}res(v)};
-    try{es=new EventSource('https://ntfy.sh/'+tp+'-r/sse')}catch(e){return res("I can't reach your PC right now.")}
-    es.onmessage=e=>{try{const p=JSON.parse(JSON.parse(e.data).message);if(p.id!==id)return;
+    try{es=new EventSource('https://ntfy.sh/'+lk.topic+'-r/sse')}catch(e){return res("I can't reach your PC right now.")}
+    es.onmessage=async e=>{let p;try{p=await asUnseal(lk,JSON.parse(e.data).message,'asda-reply-v2')}catch(_){return}   /* not from your PC: ignored */
+      if(p.id!==id||Math.abs(Date.now()-(+p.ts||0))>12e4)return;
       if(p.ack){ack=true;clearTimeout(t1);asCard('think',cmd,'Asda · on your PC');return}
-      if(p.pending)AS.pcPend=true;done(p.reply==null?'':p.reply)}catch(_){}};
-    const send=()=>{if(sent)return;sent=true;
-      fetch('https://ntfy.sh/'+tp,{method:'POST',body:JSON.stringify({id,cmd,ts:Date.now()})}).catch(()=>done("I can't reach the internet right now."));
+      if(p.pending)AS.pcPend=true;done(typeof p.reply==='string'?p.reply.slice(0,2000):'')};
+    const send=async()=>{if(sent)return;sent=true;
+      try{const body=await asSeal(lk,{id,cmd,ts:Date.now()},'asda-cmd-v2');await fetch('https://ntfy.sh/'+lk.topic,{method:'POST',body})}catch(e){return done("I can't reach the internet right now.")}
       t1=setTimeout(()=>{if(!ack)done(null)},8000);
       t2=setTimeout(()=>done('Your PC is taking too long. Try again in a moment.'),long?90000:25000)};
     es.onopen=send;setTimeout(send,3000);
@@ -1731,7 +1745,7 @@ const AS_SK=[
     const c=m||/^(has|did|have) (.+?) (upload|uploaded|post|posted)|^any new (.+?)( videos?| clips?)?$|^(whats|what is) (.+?) latest/.exec(t);
     if(!c)return null;const n=asYTmatch(c[0]);if(!n)return asTopic()?asPCor(t):null;
     const v=await asYTlatest(n);if(!v)return 'I couldn’t find any videos from '+asTitle(n)+'.';
-    if(m){const seen=asJ('as_yts',{});seen[n]=v.l;LS.s('as_yts',JSON.stringify(seen));AS.after=()=>{window.open(v.l,'_blank')};return 'Opening '+v.t+'.'}
+    if(m){if(!/^https:\/\/(www\.)?youtube\.com\/(watch\?v=|shorts\/)[\w-]{11}/.test(v.l))return 'That video link looked wrong, so I didn’t open it.';const seen=asJ('as_yts',{});seen[n]=v.l;LS.s('as_yts',JSON.stringify(seen));AS.after=()=>{window.open(v.l,'_blank','noopener')};return 'Opening '+v.t+'.'}
     return asTitle(n)+'’s latest is '+v.t+', posted '+asAgo(v.h)+'.'},
   async t=>{if(/^((hi |hey )?(im|i am|ive|i have)( just)? (home|back|got home|back home)( now)?|home time)$/.test(t)){
       const parts=[asPick(['Welcome home.','Hey, welcome back.'])];const tm=IS.W&&IS.W.tm;
@@ -1776,7 +1790,7 @@ const AS_SK=[
     const p=/^(play|put on|chuck on|queue up|listen to) (.+?)( on spotify| from spotify)?( on (my |the )?(pc|computer|ipad))?$/.exec(t);
     if(p)return s(()=>spPlay(p[2],p[6]?(p[6]==='ipad'?'Tablet':'Computer'):null));
     return null},
-  t=>{const m=/^(search|google|search the web|search online)( for)? (.+)$/.exec(t);if(m){AS.after=()=>{window.open('https://www.google.com/search?q='+encodeURIComponent(m[3]),'_blank')};return 'Searching for '+m[3]+'.'}return null},
+  t=>{const m=/^(search|google|search the web|search online)( for)? (.+)$/.exec(t);if(m){AS.after=()=>{window.open('https://www.google.com/search?q='+encodeURIComponent(m[3]),'_blank','noopener')};return 'Searching for '+m[3]+'.'}return null},
   async(t,raw)=>{const r=asMaths(t)||asConv(t);if(r)return r;
     const topic=asWikiTopic(t);if(topic){try{const a=await asWiki(topic);if(a)return a}catch(e){}}
     if(!asTopic())return 'I can only answer that one with the AI on your PC. Link it in Settings, under Asda.';
@@ -1785,7 +1799,7 @@ const AS_SK=[
 
 /* ---- settings pane ---- */
 function asSetInit(){
-  if(!asTopic())LS.s('as_topic','asda-'+asRand(22));
+  if(!asTopic())LS.s('as_topic','asda-'+asRand(32));
   const S=$('asset');if(!S)return;const g=id=>$(id);
   const fill=()=>{g('as_tp').textContent=asTopic();g('as_spc').value=LS.g('as_spc');g('as_spr').value='';g('as_pay').value=LS.g('as_pay');g('as_ck').value=asCk().join('\n');g('as_yt').value=LS.g('as_yt');g('as_spk').checked=LS.g('as_spk','1')!=='0';
     const t=asJ('as_spt',null)||(LS.g('as_spr')?{r:LS.g('as_spr')}:null);g('as_sps').textContent=t?'Connected':'Not connected';g('as_sps').className='st-v '+(t?'ok':'');g('as_spb').textContent=t?'Disconnect Spotify':'Connect Spotify';
@@ -1796,7 +1810,7 @@ function asSetInit(){
   S.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
     const copy=(t,lab)=>{try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>{b.textContent=lab},1500)},()=>{b.textContent='Copy not allowed here'})}catch(_){b.textContent='Copy not allowed here'}};
     if(b.id==='as_cp')copy(asTopic(),'Copy PC link code');
-    if(b.id==='as_new'){LS.s('as_topic','asda-'+asRand(22));fill()}
+    if(b.id==='as_new'){LS.s('as_topic','asda-'+asRand(32));fill()}
     if(b.id==='as_crl')copy(g('as_rl').textContent,'Copy Spotify link code');
     if(b.id==='as_crd')copy(asRedirect(),'Copy redirect URI');
     if(b.id==='as_spb'){if(asJ('as_spt',null)||LS.g('as_spr')){LS.s('as_spt','');LS.s('as_spr','');fill()}else if(!await spConnect()){g('as_spc').focus();g('as_spc').placeholder='Paste the Client ID first'}}
