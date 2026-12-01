@@ -1467,12 +1467,16 @@ const asSayClock=ts=>{const d=new Date(ts),s=F4.format(d).replace(':00','').repl
 const asYour=t=>(' '+t+' ').replace(/ my /g,' your ').replace(/ i /g,' you ').replace(/ me /g,' you ').replace(/ im /g,' youre ').trim();
 
 /* ---- voice out (iPad's built-in voices) + a soft chime ---- */
-function asVoice(){if(AS.voice!==null)return AS.voice;const v=speechSynthesis.getVoices(),f=r=>v.find(x=>r.test(x.lang));AS.voice=f(/en[-_]NZ/i)||f(/en[-_]AU/i)||f(/en[-_]GB/i)||f(/^en/i)||false;return AS.voice}
+/* a calm male voice: prefer the iPad's Premium/Enhanced male voices (Lee, Gordon, Daniel, Arthur...), Kiwi/Aussie/British first */
+function asVoice(){if(AS.voice!==null)return AS.voice;const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+  const male=/\b(lee|gordon|daniel|arthur|oliver|aaron|evan|nathan|tom|alex|fred|ralph|rishi|reed|eddy)\b/i,
+    sc=x=>(male.test(x.name)?10:0)+(/premium/i.test(x.name)?4:/enhanced/i.test(x.name)?3:0)+(/en[-_]NZ/i.test(x.lang)?3:/en[-_]AU/i.test(x.lang)?2:/en[-_]GB/i.test(x.lang)?1:0)-(/novelty|whisper|bad news|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|wobble|zarvox|albert|bahh/i.test(x.name)?50:0);
+  AS.voice=v.sort((a,b)=>sc(b)-sc(a))[0]||false;return AS.voice}
 if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{AS.voice=null};
 function asSay(t){
   if(LS.g('as_spk','1')==='0'||!('speechSynthesis' in window)||!t)return Promise.resolve();
   return new Promise(res=>{let done=0;const fin=()=>{if(!done){done=1;res()}};
-    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*#`_]/g,'')),v=asVoice();if(v)u.voice=v;u.lang=v?v.lang:'en-NZ';u.rate=1.02;u.onend=u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*#`_]/g,'')),v=asVoice();if(v)u.voice=v;u.lang=v?v.lang:'en-NZ';u.rate=.96;u.pitch=.92;u.onend=u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}
     setTimeout(fin,2500+t.length*85)})}
 function asChime(){try{const c=AS.ac||(AS.ac=new (window.AudioContext||window.webkitAudioContext)());[880,1320,880,1320].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);const s=c.currentTime+i*.16;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.18,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.14);o.start(s);o.stop(s+.15)})}catch(e){}}
 function asUnlock(){if(AS.unl)return;AS.unl=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{AS.ac=AS.ac||new (window.AudioContext||window.webkitAudioContext)();AS.ac.resume()}catch(e){}}
