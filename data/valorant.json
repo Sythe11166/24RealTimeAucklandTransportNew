@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T08:14:08.087Z",
+ "updated": "2026-12-01T08:17:21.772Z",
  "live": [
   {
    "id": "795637",
@@ -121,89 +121,23 @@
     "DK"
    ],
    "nk": 1
-  },
+  }
+ ],
+ "upcoming": [
   {
    "id": "795638",
    "a": "KIWOOM DRX",
    "b": "30 Attack",
-   "sa": "0",
-   "sb": "0",
+   "sa": "–",
+   "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
    "ph": "Playoffs–Upper Quarterfinals",
-   "ts": 1796112000000,
+   "ts": 1796115600000,
    "url": "https://www.vlr.gg/795638/kiwoom-drx-vs-30-attack-vct-2027-pacific-kickoff-korea-qualifier-ubqf",
-   "mp": [
-    {
-     "n": "TBD",
-     "a": 0,
-     "b": 0,
-     "st": "l"
-    },
-    {
-     "n": "TBD",
-     "st": "n"
-    },
-    {
-     "n": "TBD",
-     "st": "n"
-    }
-   ],
-   "evu": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
    "bo": "3",
-   "pl": {
-    "a": [
-     {
-      "n": "yong",
-      "ag": ""
-     },
-     {
-      "n": "Flicker",
-      "ag": ""
-     },
-     {
-      "n": "XoNs",
-      "ag": ""
-     },
-     {
-      "n": "apeX",
-      "ag": ""
-     },
-     {
-      "n": "NGen",
-      "ag": ""
-     }
-    ],
-    "b": [
-     {
-      "n": "kobra",
-      "ag": ""
-     },
-     {
-      "n": "051",
-      "ag": ""
-     },
-     {
-      "n": "Oscars",
-      "ag": ""
-     },
-     {
-      "n": "Midro",
-      "ag": ""
-     },
-     {
-      "n": "godblessyou",
-      "ag": ""
-     }
-    ]
-   },
-   "tg": [
-    "KRX",
-    "30AT"
-   ],
-   "nk": 1
-  }
- ],
- "upcoming": [
+   "evu": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
+   "fz": 1
+  },
   {
    "id": "795639",
    "a": "Nongshim RedForce",
@@ -241,10 +175,7 @@
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Upper Quarterfinals",
    "ts": 1796162400000,
-   "url": "https://www.vlr.gg/793736/yfp-vs-oafs-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubqf",
-   "bo": "3",
-   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
-   "fz": 1
+   "url": "https://www.vlr.gg/793736/yfp-vs-oafs-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubqf"
   },
   {
    "id": "793737",
@@ -333,20 +264,31 @@
    "ph": "Playoffs–Semifinals (A)",
    "ts": 1796310900000,
    "url": "https://www.vlr.gg/795817/eintracht-frankfurt-vs-mandatory-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-a"
-  },
-  {
-   "id": "795821",
-   "a": "Natus Vincere Junior",
-   "b": "F9 EICAR",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ph": "Playoffs–Semifinals (B)",
-   "ts": 1796310900000,
-   "url": "https://www.vlr.gg/795821/natus-vincere-junior-vs-f9-eicar-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-b"
   }
  ],
  "results": [
+  {
+   "id": "795638",
+   "a": "KIWOOM DRX",
+   "b": "30 Attack",
+   "sa": "0",
+   "sb": "0",
+   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
+   "ph": "Playoffs–Upper Quarterfinals",
+   "ts": 1796112000000,
+   "et": 1796113036455,
+   "url": "https://www.vlr.gg/795638/kiwoom-drx-vs-30-attack-vct-2027-pacific-kickoff-korea-qualifier-ubqf",
+   "g": 1,
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0
+    }
+   ],
+   "bo": "3",
+   "smt": 1796113037549
+  },
   {
    "id": "793642",
    "a": "PCIFIC Esports",
@@ -4142,395 +4084,6 @@
     "JL",
     "MIR"
    ]
-  },
-  {
-   "id": "794841",
-   "a": "EL LEGADO",
-   "b": "9z Globant",
-   "sa": "0",
-   "sb": "2",
-   "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ph": "Playoffs–Upper Semifinals",
-   "ts": 1795979700000,
-   "url": "https://www.vlr.gg/794841/el-legado-vs-9z-globant-vct-2027-america-kickoff-latam-south-qualifier-playoffs-ubsf",
-   "mp": [
-    {
-     "n": "Bind",
-     "a": 12,
-     "b": 14
-    },
-    {
-     "n": "Abyss",
-     "a": 9,
-     "b": 13
-    }
-   ],
-   "sm": [
-    {
-     "n": "Bind",
-     "a": 12,
-     "b": 14,
-     "pa": [
-      {
-       "n": "tunaso",
-       "k": 25,
-       "d": 24,
-       "a": 7,
-       "ag": "neon"
-      },
-      {
-       "n": "leadssj",
-       "k": 21,
-       "d": 17,
-       "a": 3,
-       "ag": "waylay"
-      },
-      {
-       "n": "keznit",
-       "k": 17,
-       "d": 23,
-       "a": 7,
-       "ag": "viper"
-      },
-      {
-       "n": "suther",
-       "k": 15,
-       "d": 18,
-       "a": 10,
-       "ag": "skye"
-      },
-      {
-       "n": "nx1",
-       "k": 12,
-       "d": 19,
-       "a": 11,
-       "ag": "brimstone"
-      }
-     ],
-     "pb": [
-      {
-       "n": "Tacolilla",
-       "k": 23,
-       "d": 16,
-       "a": 14,
-       "ag": "waylay"
-      },
-      {
-       "n": "Melser",
-       "k": 22,
-       "d": 21,
-       "a": 8,
-       "ag": "brimstone"
-      },
-      {
-       "n": "Siduzord",
-       "k": 20,
-       "d": 18,
-       "a": 11,
-       "ag": "skye"
-      },
-      {
-       "n": "Dantedeu5",
-       "k": 19,
-       "d": 17,
-       "a": 9,
-       "ag": "deadlock"
-      },
-      {
-       "n": "rubkkoide",
-       "k": 17,
-       "d": 18,
-       "a": 9,
-       "ag": "viper"
-      }
-     ],
-     "rd": [
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "b"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "b"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "b"
-      ],
-      [
-       "a",
-       "t"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ]
-     ]
-    },
-    {
-     "n": "Abyss",
-     "a": 9,
-     "b": 13,
-     "pa": [
-      {
-       "n": "leadssj",
-       "k": 19,
-       "d": 19,
-       "a": 6,
-       "ag": "hush"
-      },
-      {
-       "n": "nx1",
-       "k": 17,
-       "d": 15,
-       "a": 10,
-       "ag": "harbor"
-      },
-      {
-       "n": "suther",
-       "k": 14,
-       "d": 14,
-       "a": 8,
-       "ag": "sova"
-      },
-      {
-       "n": "keznit",
-       "k": 14,
-       "d": 17,
-       "a": 4,
-       "ag": "yoru"
-      },
-      {
-       "n": "tunaso",
-       "k": 8,
-       "d": 20,
-       "a": 8,
-       "ag": "omen"
-      }
-     ],
-     "pb": [
-      {
-       "n": "Dantedeu5",
-       "k": 25,
-       "d": 13,
-       "a": 13,
-       "ag": "hush"
-      },
-      {
-       "n": "Siduzord",
-       "k": 17,
-       "d": 16,
-       "a": 7,
-       "ag": "sova"
-      },
-      {
-       "n": "rubkkoide",
-       "k": 15,
-       "d": 12,
-       "a": 9,
-       "ag": "omen"
-      },
-      {
-       "n": "Melser",
-       "k": 15,
-       "d": 14,
-       "a": 11,
-       "ag": "harbor"
-      },
-      {
-       "n": "Tacolilla",
-       "k": 7,
-       "d": 17,
-       "a": 5,
-       "ag": "waylay"
-      }
-     ],
-     "rd": [
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "t"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ]
-     ]
-    }
-   ],
-   "h2h": {
-    "a": 1,
-    "b": 0
-   },
-   "bo": "3",
-   "smt": 1796081361507,
-   "tg": [
-    "EL L",
-    "9ZG"
-   ]
   }
  ],
  "news": [
@@ -4601,11 +4154,7 @@
   "Next": "",
   "ELEVATE": "https://owcdn.net/img/65990c8ab7c2b.png",
   "Joblife": "https://owcdn.net/img/63a944e6cbe49.png",
-  "MIR": "https://owcdn.net/img/67dd7a34bc5d2.png",
-  "EL LEGADO": "",
-  "9z Globant": "https://owcdn.net/img/65e447b0c2415.png",
-  "DetonatioN FocusMe": "https://owcdn.net/img/63972e548cdc9.png",
-  "Murash Gaming": "https://owcdn.net/img/697f337f890f1.png"
+  "MIR": "https://owcdn.net/img/67dd7a34bc5d2.png"
  },
  "colors": {
   "Fire Flux Esports": "#18d7f5",
@@ -4633,10 +4182,7 @@
   "University War": "#bf0425",
   "ELEVATE": "#d82027",
   "Joblife": "",
-  "MIR": "",
-  "9z Globant": "",
-  "DetonatioN FocusMe": "#2569f2",
-  "Murash Gaming": ""
+  "MIR": ""
  },
  "agents": {
   "gekko": {
@@ -4771,1665 +4317,924 @@
  },
  "vct": "https://owcdn.net/img/65ab59620a233.png",
  "br": {
-  "u": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
-  "rg": "EMEA",
-  "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-  "at": 1796112846747,
+  "u": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
+  "rg": "Pacific",
+  "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
+  "at": 1796113040463,
   "r": [
    {
-    "r": "Round of 128",
+    "r": "Round of 32 (A)",
     "m": [
      [
-      "Misa Esports",
-      "BIG E SPOR",
+      "SPD",
+      "Born Hater",
       2,
-      0,
+      13,
       "d"
      ],
      [
-      "AloWaxy",
-      "Hangar Esports",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "lethalgamy",
-      "NAMEOLCAZ",
+      "CLAY",
+      "XoX",
       1,
-      2,
+      13,
       "d"
      ],
      [
-      "TEAMVANTA",
-      "ACİL PARA LAZIM",
+      "BIG BANANA",
+      "Cute Gorilla",
+      2,
+      13,
+      "d"
+     ],
+     [
+      "SIMB",
+      "인생패배자",
+      13,
+      5,
+      "d"
+     ],
+     [
+      "Nerd famliy",
+      "Celestia Comet",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "Pronus E-Sports",
+      "미자",
+      3,
+      13,
+      "d"
+     ],
+     [
+      "Kawaii Heroes",
+      "Zest academy",
+      9,
+      13,
+      "d"
+     ],
+     [
+      "Project_Lagrange",
+      "WGS X",
+      10,
+      13,
+      "d"
+     ],
+     [
+      "30 Attack",
+      "NOPROBLEM",
+      13,
       0,
-      2,
       "d"
      ],
      [
-      "NICE TRY",
-      "Creep Espor",
+      "X1 project",
+      "Dplus Esports",
+      2,
+      13,
+      "d"
+     ],
+     [
+      "Provit",
+      "FENRIR",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "정권으로 세계정복",
+      "Hermanos",
+      9,
+      13,
+      "d"
+     ],
+     [
+      "Team ARCHE",
+      "오합지졸",
+      10,
+      13,
+      "d"
+     ],
+     [
+      "IMCOOKIE",
+      "CNEsports",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "EOS",
+      "For a 711",
       0,
-      2,
-      "d"
-     ],
-     [
-      "NFive",
-      "KIYICI5",
       0,
-      2,
       "d"
      ],
      [
-      "QuilleD",
-      "Zyne Esports",
+      "APA",
+      "NoPlan",
+      10,
+      13,
+      "d"
+     ],
+     [
+      "X1 project",
+      "BIG BANANA",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "HP",
+      "Zest academy",
       0,
-      2,
-      "d"
-     ],
-     [
-      "MAKARA GUYS",
-      "TAYCAN",
       0,
-      2,
       "d"
      ],
      [
-      "Epheir",
-      "BloodSoul",
+      "Team ANI",
+      "VM",
+      13,
+      6,
+      "d"
+     ],
+     [
+      "인생패배자",
+      "NOPROBLEM",
+      13,
+      10,
+      "d"
+     ],
+     [
+      "Nerd famliy",
+      "NURI E-Sports Academy",
+      8,
+      13,
+      "d"
+     ],
+     [
+      "FENRIR",
+      "db",
+      18,
+      16,
+      "d"
+     ],
+     [
+      "SIMB",
+      "BoxBox",
+      13,
+      5,
+      "d"
+     ],
+     [
+      "Kawaii Heroes",
+      "FrankBurger",
+      3,
+      13,
+      "d"
+     ],
+     [
+      "SPD",
+      "Hamster SU",
+      5,
+      13,
+      "d"
+     ],
+     [
+      "Hermanos",
+      "XoX",
       1,
-      2,
+      13,
       "d"
      ],
      [
-      "BAFI BOYS",
-      "Massive",
-      2,
-      0,
+      "bbiribbiri",
+      "Good Game",
+      11,
+      13,
       "d"
      ],
      [
-      "OBSESSION",
-      "Ravana",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "ZetaZero",
-      "ISUBU ESPOR",
-      2,
+      "APA",
+      "1stgeneration",
       1,
+      13,
       "d"
      ],
      [
-      "NORA ESPORTS",
-      "CONFIGSTARZ",
-      1,
+      "SGA",
+      "Innate",
+      13,
+      8,
+      "d"
+     ],
+     [
+      "미자",
+      "Provit",
+      13,
+      5,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Round of 32 (B)",
+    "m": [
+     [
+      "hunters",
+      "PB",
+      13,
       2,
       "d"
      ],
      [
-      "Eclipse Esport",
-      "klod10",
-      2,
+      "Hamster SU",
+      "WSE",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "Vex E-Sports",
+      "1stgeneration",
+      4,
+      13,
+      "d"
+     ],
+     [
+      "Innate",
+      "FrankBurger",
+      5,
+      13,
+      "d"
+     ],
+     [
+      "Axe",
+      "Silent Nova",
+      7,
+      13,
+      "d"
+     ],
+     [
+      "ez4us",
+      "SGA",
+      15,
+      13,
+      "d"
+     ],
+     [
+      "bbiribbiri",
+      "RETURNS",
+      13,
+      8,
+      "d"
+     ],
+     [
+      "Blue Jeans",
+      "Team ANI",
+      13,
+      11,
+      "d"
+     ],
+     [
+      "SHERPA",
+      "TEAM QQ",
+      13,
+      3,
+      "d"
+     ],
+     [
+      "VM",
+      "HP",
+      0,
       0,
       "d"
      ],
      [
-      "bambiler",
-      "VETERANLAR",
-      2,
-      0,
+      "BoxBox",
+      "NURI E-Sports Academy",
+      11,
+      13,
       "d"
      ],
      [
-      "LLeroxs Esports",
-      "COSMOS",
-      0,
-      2,
+      "PSIM E-SPORTS",
+      "db",
+      13,
+      11,
       "d"
      ],
      [
-      "Space",
-      "ISTANBUL UNITED",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "TEAM KARYNX",
-      "KOU's 5",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Yillanmis adamlar",
-      "TEAM NEXUS",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "VANGUARD",
-      "dont care okay",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Team DENIGHT",
-      "Survey Corps",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "Makara E-Spor",
-      "Team FORGE",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "BLOK6",
-      "DIVANE HOOKAH",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Mersin E Spor",
-      "Not Day Esports",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Ashen Riders",
-      "BOLD",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Galatasaray Esports",
-      "IZMIR KATIP CELEBI",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Meyhane",
-      "CarpeDiem",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "LUCIFER BEEBGIM",
-      "Becos",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "EyeOfTheTyger",
-      "RIEZEN",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "arabam alman misafirlerim fas",
-      "Lova Esports",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "FOKIN",
-      "Alpha Vortex",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "Team Static",
-      "AIMSTARS",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "X1 Esports",
-      "3 Gün Yeter",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "TRAYB",
-      "Boston Nine",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Drippy Ravens",
-      "LYTHIX Esports",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Team XF5",
-      "stars",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "DAMPER",
-      "FairyTail E Sports",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "Dark Passage",
       "Nirvana",
+      "Frontier",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "4kb",
+      "Not Outdone Anywhere",
+      9,
+      13,
+      "d"
+     ],
+     [
+      "IDesports",
+      "HAIL MARY",
+      13,
+      10,
+      "d"
+     ],
+     [
+      "Vex E-Sports",
+      "PB",
+      14,
+      16,
+      "d"
+     ],
+     [
+      "SHERPA",
+      "PSIM E-SPORTS",
+      13,
       2,
+      "d"
+     ],
+     [
+      "Axe",
+      "Team ARCHE",
+      8,
+      13,
+      "d"
+     ],
+     [
+      "Silent Nova",
+      "ez4us",
+      0,
       0,
       "d"
      ],
      [
-      "Sesto Elemento",
-      "K4RMA5",
-      2,
-      0,
+      "Project_Lagrange",
+      "Blue Jeans",
+      6,
+      13,
       "d"
      ],
      [
-      "Pacific Esports",
-      "Elite My Moons",
-      0,
-      2,
+      "CLAY",
+      "CNEsports",
+      5,
+      13,
       "d"
      ],
      [
-      "EAGLE HILL",
-      "OUTGANG",
-      0,
-      2,
+      "HAIL MARY",
+      "Born Hater",
+      12,
+      14,
       "d"
      ],
      [
-      "Trigon Titans",
-      "BEXORA",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Kotys Espor",
-      "Fragg",
-      2,
+      "WSE",
+      "hunters",
       1,
+      13,
       "d"
      ],
      [
-      "1881 TEAM",
-      "NEANLATIYONBOLM",
+      "RETURNS",
+      "Dplus Esports",
       0,
-      2,
+      13,
       "d"
      ],
      [
-      "Team eXcellence",
-      "NO Active",
-      2,
-      0,
+      "4kb",
+      "Celestia Comet",
+      13,
+      11,
       "d"
      ],
      [
-      "TEAM NOCTIS",
-      "HAPPENS",
-      0,
-      2,
+      "WGS X",
+      "TEAM QQ",
+      13,
+      8,
       "d"
      ],
      [
-      "REIGNITED",
-      "OneShot",
-      2,
-      0,
+      "Cute Gorilla",
+      "오합지졸",
+      9,
+      13,
       "d"
      ],
      [
-      "Shockwave Esports",
-      "GHOSTING ESPORTS",
-      0,
-      2,
+      "Frontier",
+      "Nirvana",
+      10,
+      13,
       "d"
      ],
      [
-      "Galatasaray Esports",
-      "Shockwave Esports",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "XMERGE",
-      "TFW",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "LUNAR",
-      "KNG",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "BLOK6",
-      "VANGUARD",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "HamsiSpor",
-      "EXORCIST",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Surrender eSports",
-      "MOONLIGHT",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "TEAMVANTA",
-      "TEAM NEXUS",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "AETHER",
-      "Ekmekciler",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "OVERPEEK",
-      "LEAF",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Vulpine",
-      "Boston Nine",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "TEAM NOCTIS",
-      "SAVANA",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "AYBU T1GERS",
-      "Eclipse Esport",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Team XF5",
-      "Team eXcellence",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "QUACKS",
-      "BAFI BOYS",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "Hangar Esports",
-      "Yillanmis adamlar",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "BORU NEBATI",
-      "o Kaynasiyor",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "Epheir",
-      "KBU Owls",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "HADDINIBILBAO",
-      "yuksek suda swim",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "REIGNITED",
-      "IPHONE 18 PRO MAX",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "BIZ GENELDE KAYBEDERIZ",
-      "NANKATSU",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Team DENIGHT",
-      "OUTGANG",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Rogue Cats",
-      "DRAZEK",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "Zyne Esports",
-      "Chavo",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "Dark Passage",
-      "Ravana",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "COSMOS",
-      "VETERANLAR",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "NEANLATIYONBOLM",
-      "BIRILERI",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "3 Gün Yeter",
-      "EOSTRIX",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "LESLIONES",
-      "CU-ESPOR",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "EyeOfTheTyger",
-      "3 SAAT YETER",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "kayipbaliklar",
-      "BARU ESPOR",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Kotys Espor",
-      "SHOW BUSINESS",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "NewDayNewGame",
-      "Team Zedra",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "Dippy Ravens",
-      "SADECE HAYRANLAR",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "OBEZ",
-      "team apanthe",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Elite My Moons",
-      "x4n4x users",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Mersin E Spor",
-      "Elite Esports",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "GoldenAngel ve Askerleri",
-      "Team Static",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "1881 TEAM",
-      "VALHALLA",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Mamacita",
-      "Alpha Vortex",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "BOLD",
-      "Gedik Espor",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "RIEZEN",
-      "NEW DAY NEW BOOST",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "IZMIR KATIP CELEBI",
-      "ACİL PARA LAZIM",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Space",
-      "OZERA Esports",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "GHOSTS",
-      "TEAM KARYNX",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "ISUBU ESPOR",
-      "Survey Corps",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "DZ TEAM",
-      "Atilim PHOENIX",
-      2,
-      0,
+      "NoPlan",
+      "Pronus E-Sports",
+      13,
+      5,
       "d"
      ]
     ]
    },
    {
-    "r": "Round of 64",
+    "r": "Round of 16 (A)",
     "m": [
      [
-      "Misa Esports",
-      "AloWaxy",
-      2,
+      "Born Hater",
+      "XoX",
+      13,
+      8,
+      "d"
+     ],
+     [
+      "Cute Gorilla",
+      "SIMB",
+      5,
+      13,
+      "d"
+     ],
+     [
+      "Nerd famliy",
+      "미자",
+      8,
+      13,
+      "d"
+     ],
+     [
+      "Zest academy",
+      "WGS X",
+      17,
+      15,
+      "d"
+     ],
+     [
+      "30 Attack",
+      "Dplus Esports",
+      13,
+      5,
+      "d"
+     ],
+     [
+      "Provit",
+      "Hermanos",
+      13,
+      3,
+      "d"
+     ],
+     [
+      "오합지졸",
+      "IMCOOKIE",
+      9,
+      13,
+      "d"
+     ],
+     [
+      "EOS",
+      "NoPlan",
+      5,
+      13,
+      "d"
+     ],
+     [
+      "정권으로 세계정복",
+      "X1 project",
+      0,
       0,
       "d"
      ],
      [
-      "NAMEOLCAZ",
-      "ACİL PARA LAZIM",
+      "Zest academy",
+      "Team ANI",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "인생패배자",
+      "NURI E-Sports Academy",
+      13,
+      5,
+      "d"
+     ],
+     [
+      "FENRIR",
+      "SIMB",
+      6,
+      13,
+      "d"
+     ],
+     [
+      "FrankBurger",
+      "Hamster SU",
+      13,
+      3,
+      "d"
+     ],
+     [
+      "XoX",
+      "Good Game",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "1stgeneration",
+      "SGA",
+      13,
+      3,
+      "d"
+     ],
+     [
+      "미자",
+      "IMCOOKIE",
       1,
-      2,
-      "d"
-     ],
-     [
-      "Creep Espor",
-      "TeLe",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Rogue Cats",
-      "KIYICI5",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Zyne Esports",
-      "TAYCAN",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "NANKATSU",
-      "FreeFrag",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "BloodSoul",
-      "BAFI BOYS",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Ravana",
-      "ZetaZero",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "CONFIGSTARZ",
-      "Tarak Sevdasi",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Eclipse Esport",
-      "bambiler",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "COSMOS",
-      "Space",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "TEAM KARYNX",
-      "TEAM NEXUS",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "VANGUARD",
-      "MEANT TO BE",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Survey Corps",
-      "Team FORGE",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "KARINCAYIYENLER",
-      "BLOK6",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Mersin E Spor",
-      "BOLD",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Galatasaray Esports",
-      "Meyhane",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "LUCIFER BEEBGIM",
-      "Selale Dugun Salonu",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "RIEZEN",
-      "arabam alman misafirlerim fas",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "FOKIN",
-      "Team Static",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "X1 Esports",
-      "Boston Nine",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "LYTHIX Esports",
-      "Team XF5",
-      0,
-      0,
-      "d"
-     ],
-     [
-      "GHOSTS",
-      "FairyTail E Sports",
-      0,
-      0,
-      "d"
-     ],
-     [
-      "Dark Passage",
-      "ONLYFRAG",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "LEAF",
-      "3 SAAT YETER",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Sesto Elemento",
-      "Elite My Moons",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "OUTGANG",
-      "Dice",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Trigon Titans",
-      "Kotys Espor",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "NEANLATIYONBOLM",
-      "Team eXcellence",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "HAPPENS",
-      "REIGNITED",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "GHOSTING ESPORTS",
-      "RAVEN Esports",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Galatasaray Esports",
-      "XMERGE",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "KNG",
-      "VANGUARD",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "TRABLUSGARP GAZILERI",
-      "HamsiSpor",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "BEXORA",
-      "NEXORA Esports",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "MOONLIGHT",
-      "Ashen Riders",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "TEAM NEXUS",
-      "AETHER",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "LEAF",
-      "Boston Nine",
-      0,
-      0,
-      "d"
-     ],
-     [
-      "SAVANA",
-      "MAKARA GUYS",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Eclipse Esport",
-      "Team eXcellence",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "BAFI BOYS",
-      "Yillanmis adamlar",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "BORU NEBATI",
-      "KBU Owls",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "HADDINIBILBAO",
-      "REIGNITED",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "NANKATSU",
-      "Team DENIGHT",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "WLGaming Female Stars",
-      "Chavo",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Dark Passage",
-      "COSMOS",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "NEANLATIYONBOLM",
-      "3 Gün Yeter",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "LESLIONES",
-      "3 SAAT YETER",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "kayipbaliklar",
-      "SHOW BUSINESS",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Team Zedra",
-      "ERISEMEZSIN",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "SADECE HAYRANLAR",
-      "team apanthe",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "x4n4x users",
-      "Elite Esports",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Team Static",
-      "One Lan Irmak",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "VALHALLA",
-      "LYTHIX Esports",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "Becos",
-      "Alpha Vortex",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Lemon Party",
-      "NKVT",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "BOLD",
-      "RIEZEN",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "ACİL PARA LAZIM",
-      "OZERA Esports",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "GHOSTS",
-      "yaylanin corbalari",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Survey Corps",
-      "DZ TEAM",
-      2,
-      0,
+      13,
       "d"
      ]
     ]
    },
    {
-    "r": "Round of 32",
+    "r": "Round of 16 (B)",
     "m": [
      [
-      "Misa Esports",
-      "ACİL PARA LAZIM",
+      "hunters",
+      "Hamster SU",
+      13,
+      5,
+      "d"
+     ],
+     [
+      "1stgeneration",
+      "FrankBurger",
+      7,
+      13,
+      "d"
+     ],
+     [
+      "Silent Nova",
+      "ez4us",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "bbiribbiri",
+      "Blue Jeans",
       2,
+      13,
+      "d"
+     ],
+     [
+      "SHERPA",
+      "HP",
+      13,
       0,
       "d"
      ],
      [
-      "Creep Espor",
-      "KIYICI5",
-      0,
-      2,
+      "NURI E-Sports Academy",
+      "PSIM E-SPORTS",
+      13,
+      3,
       "d"
      ],
      [
-      "Zyne Esports",
-      "NANKATSU",
-      1,
+      "Nirvana",
+      "Not Outdone Anywhere",
       2,
+      13,
       "d"
      ],
      [
-      "BAFI BOYS",
-      "Ravana",
-      0,
-      2,
+      "IDesports",
+      "Good Game",
+      13,
+      11,
       "d"
      ],
      [
-      "CONFIGSTARZ",
-      "Eclipse Esport",
+      "EOS",
+      "PB",
       2,
-      0,
+      13,
       "d"
      ],
      [
-      "COSMOS",
-      "TEAM NEXUS",
-      0,
-      2,
+      "SHERPA",
+      "Team ARCHE",
+      13,
+      4,
       "d"
      ],
      [
-      "MEANT TO BE",
-      "Team FORGE",
-      0,
-      2,
+      "ez4us",
+      "Blue Jeans",
+      15,
+      13,
       "d"
      ],
      [
-      "BLOK6",
-      "BOLD",
-      1,
+      "CNEsports",
+      "Born Hater",
       2,
+      13,
       "d"
      ],
      [
-      "Galatasaray Esports",
-      "LUCIFER BEEBGIM",
-      2,
-      0,
+      "hunters",
+      "Dplus Esports",
+      16,
+      18,
       "d"
      ],
      [
-      "21-22 galatasaray",
-      "arabam alman misafirlerim fas",
-      0,
-      2,
+      "4kb",
+      "WGS X",
+      13,
+      7,
       "d"
      ],
      [
-      "FOKIN",
-      "Boston Nine",
-      0,
-      2,
+      "오합지졸",
+      "Nirvana",
+      6,
+      13,
       "d"
      ],
      [
-      "LYTHIX Esports",
-      "GHOSTS",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Dark Passage",
-      "LEAF",
-      1,
-      1,
-      "d"
-     ],
-     [
-      "Sesto Elemento",
-      "OUTGANG",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Trigon Titans",
-      "NEANLATIYONBOLM",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "REIGNITED",
-      "GHOSTING ESPORTS",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Galatasaray Esports",
-      "VANGUARD",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "TRABLUSGARP GAZILERI",
-      "BEXORA",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "AIMSTARS",
-      "MOONLIGHT",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "TEAM NEXUS",
-      "Boston Nine",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "SAVANA",
-      "Eclipse Esport",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "BAFI BOYS",
-      "KBU Owls",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "REIGNITED",
-      "NANKATSU",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Rogue Cats",
-      "Chavo",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Dark Passage",
-      "NEANLATIYONBOLM",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "3 SAAT YETER",
-      "kayipbaliklar",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "Team Zedra",
-      "team apanthe",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "x4n4x users",
-      "Team Static",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "LYTHIX Esports",
-      "Alpha Vortex",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "NKVT",
-      "LCHANCE",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "BOLD",
-      "ACİL PARA LAZIM",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "GHOSTS",
-      "Survey Corps",
-      2,
-      0,
+      "NoPlan",
+      "IDesports",
+      4,
+      13,
       "d"
      ]
     ]
    },
    {
-    "r": "Round of 16",
+    "r": "Quarterfinals (A)",
     "m": [
      [
-      "Misa Esports",
-      "KIYICI5",
-      2,
-      0,
+      "Born Hater",
+      "SIMB",
+      13,
+      9,
       "d"
      ],
      [
-      "NANKATSU",
-      "Ravana",
-      2,
-      1,
+      "미자",
+      "Zest academy",
+      11,
+      13,
       "d"
      ],
      [
-      "CONFIGSTARZ",
-      "TEAM NEXUS",
-      0,
-      2,
+      "30 Attack",
+      "Provit",
+      13,
+      3,
       "d"
      ],
      [
-      "Team FORGE",
-      "BOLD",
-      2,
-      0,
+      "IMCOOKIE",
+      "NoPlan",
+      13,
+      8,
       "d"
      ],
      [
-      "Galatasaray Esports",
-      "arabam alman misafirlerim fas",
-      2,
-      0,
+      "X1 project",
+      "Zest academy",
+      7,
+      13,
       "d"
      ],
      [
-      "Boston Nine",
-      "GHOSTS",
+      "인생패배자",
+      "SIMB",
       2,
-      0,
+      13,
       "d"
      ],
      [
-      "Dark Passage",
-      "Sesto Elemento",
-      1,
-      2,
+      "FrankBurger",
+      "XoX",
+      8,
+      13,
       "d"
      ],
      [
-      "Trigon Titans",
-      "REIGNITED",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Galatasaray Esports",
-      "BEXORA",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "MOONLIGHT",
-      "Boston Nine",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "Eclipse Esport",
-      "BAFI BOYS",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "REIGNITED",
-      "Chavo",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "NEANLATIYONBOLM",
-      "kayipbaliklar",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "team apanthe",
-      "Team Static",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "LYTHIX Esports",
-      "NKVT",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "BOLD",
-      "GHOSTS",
-      2,
-      1,
+      "1stgeneration",
+      "IMCOOKIE",
+      7,
+      13,
       "d"
      ]
     ]
    },
    {
-    "r": "Round of 8",
+    "r": "Quarterfinals (B)",
     "m": [
      [
-      "Misa Esports",
-      "NANKATSU",
-      2,
-      0,
+      "hunters",
+      "FrankBurger",
+      13,
+      5,
       "d"
      ],
      [
-      "TEAM NEXUS",
-      "Team FORGE",
-      0,
-      2,
+      "Silent Nova",
+      "Blue Jeans",
+      9,
+      13,
       "d"
      ],
      [
-      "Galatasaray Esports",
-      "Boston Nine",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Sesto Elemento",
-      "Trigon Titans",
-      0,
+      "SHERPA",
+      "NURI E-Sports Academy",
+      13,
       2,
       "d"
      ],
      [
-      "Galatasaray Esports",
-      "Boston Nine",
-      2,
+      "Not Outdone Anywhere",
+      "IDesports",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "PB",
+      "SHERPA",
+      6,
+      13,
+      "d"
+     ],
+     [
+      "ez4us",
+      "Born Hater",
+      4,
+      13,
+      "d"
+     ],
+     [
+      "Dplus Esports",
+      "4kb",
+      0,
       0,
       "d"
      ],
      [
-      "Eclipse Esport",
-      "Chavo",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "kayipbaliklar",
-      "team apanthe",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "NKVT",
-      "BOLD",
-      2,
-      0,
+      "Nirvana",
+      "IDesports",
+      3,
+      13,
       "d"
      ]
     ]
    },
    {
-    "r": "Round of 4",
+    "r": "Semifinals (A)",
     "m": [
      [
-      "Misa Esports",
-      "Team FORGE",
+      "Born Hater",
+      "Zest academy",
+      8,
+      13,
+      "d"
+     ],
+     [
+      "30 Attack",
+      "IMCOOKIE",
+      13,
+      7,
+      "d"
+     ],
+     [
+      "Zest academy",
+      "SIMB",
+      13,
+      8,
+      "d"
+     ],
+     [
+      "XoX",
+      "IMCOOKIE",
+      12,
+      14,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Semifinals (B)",
+    "m": [
+     [
+      "hunters",
+      "Blue Jeans",
+      13,
+      4,
+      "d"
+     ],
+     [
+      "SHERPA",
+      "Not Outdone Anywhere",
+      4,
+      13,
+      "d"
+     ],
+     [
+      "SHERPA",
+      "Born Hater",
+      13,
+      8,
+      "d"
+     ],
+     [
+      "Dplus Esports",
+      "IDesports",
+      13,
+      6,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Grand Final (A)",
+    "m": [
+     [
+      "Zest academy",
+      "30 Attack",
+      11,
+      13,
+      "d"
+     ],
+     [
+      "Zest academy",
+      "IMCOOKIE",
+      12,
+      14,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Grand Final (B)",
+    "m": [
+     [
+      "hunters",
+      "Not Outdone Anywhere",
+      12,
+      14,
+      "d"
+     ],
+     [
+      "SHERPA",
+      "Dplus Esports",
+      11,
+      13,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Quarterfinals",
+    "m": [
+     [
+      "Nongshim RedForce",
+      "For You",
       2,
       1,
       "d"
      ],
      [
-      "Galatasaray Esports",
-      "Trigon Titans",
+      "ToBe Gaming",
+      "Not Outdone Anywhere",
       0,
       2,
       "d"
      ],
      [
-      "Galatasaray Esports",
-      "Chavo",
-      2,
-      0,
-      "d"
+      "VARREL",
+      "Dplus Esports",
+      1,
+      1,
+      "l"
      ],
      [
-      "team apanthe",
-      "NKVT",
-      2,
+      "KIWOOM DRX",
+      "30 Attack",
       0,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Seed Decider",
-    "m": [
-     [
-      "Misa Esports",
-      "Trigon Titans",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "Galatasaray Esports",
-      "team apanthe",
-      2,
       0,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Opening (A)",
-    "m": [
-     [
-      "Eternal Fire",
-      "Misa Esports",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Fire Flux Esports",
-      "Trigon Titans",
-      0,
-      2,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Opening (B)",
-    "m": [
-     [
-      "PCIFIC Esports",
-      "team apanthe",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Beşiktaş Esports",
-      "Galatasaray Esports",
-      1,
-      2,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Winner's (A)",
-    "m": [
-     [
-      "Eternal Fire",
-      "Trigon Titans",
-      2,
-      0,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Winner's (B)",
-    "m": [
-     [
-      "PCIFIC Esports",
-      "Galatasaray Esports",
-      0,
-      2,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Elimination (A)",
-    "m": [
-     [
-      "Misa Esports",
-      "Fire Flux Esports",
-      1,
-      2,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Elimination (B)",
-    "m": [
-     [
-      "team apanthe",
-      "Beşiktaş Esports",
-      0,
-      2,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Decider (A)",
-    "m": [
-     [
-      "Trigon Titans",
-      "Fire Flux Esports",
-      1,
-      2,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Decider (B)",
-    "m": [
-     [
-      "PCIFIC Esports",
-      "Beşiktaş Esports",
-      2,
-      1,
-      "d"
+      "u"
      ]
     ]
    },
@@ -6437,15 +5242,53 @@
     "r": "Upper Semifinals",
     "m": [
      [
-      "Eternal Fire",
-      "PCIFIC Esports",
+      "Nongshim RedForce",
+      "Not Outdone Anywhere",
       0,
       0,
       "u"
      ],
      [
-      "Galatasaray Esports",
-      "Fire Flux Esports",
+      "TBD",
+      "TBD",
+      0,
+      0,
+      "u"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 1",
+    "m": [
+     [
+      "For You",
+      "ToBe Gaming",
+      0,
+      0,
+      "u"
+     ],
+     [
+      "TBD",
+      "TBD",
+      0,
+      0,
+      "u"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 2",
+    "m": [
+     [
+      "TBD",
+      "TBD",
+      0,
+      0,
+      "u"
+     ],
+     [
+      "TBD",
+      "TBD",
       0,
       0,
       "u"
@@ -6465,7 +5308,7 @@
     ]
    },
    {
-    "r": "Lower Round 1",
+    "r": "Lower Round 3",
     "m": [
      [
       "TBD",
@@ -6502,13 +5345,38 @@
    }
   ],
   "x": [
-   "Misa Esports",
-   "team apanthe",
-   "Trigon Titans",
-   "Beşiktaş Esports"
+   "SIMB",
+   "미자",
+   "Provit",
+   "NoPlan",
+   "FrankBurger",
+   "Silent Nova",
+   "NURI E-Sports Academy",
+   "IDesports",
+   "Born Hater",
+   "IMCOOKIE",
+   "Blue Jeans",
+   "SHERPA",
+   "Zest academy",
+   "hunters",
+   "X1 project",
+   "인생패배자",
+   "1stgeneration",
+   "PB",
+   "ez4us",
+   "Dplus Esports",
+   "Nirvana",
+   "XoX"
   ]
  },
  "fu": [
+  {
+   "id": "795638",
+   "a": "KIWOOM DRX",
+   "b": "30 Attack",
+   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
+   "ts": 1796115600000
+  },
   {
    "id": "795639",
    "a": "Nongshim RedForce",
