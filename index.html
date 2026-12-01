@@ -479,15 +479,15 @@ label{display:block;font-size:13px;color:#a9bbd6;margin:12px 0 4px}
 input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;min-height:44px}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.row button{padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.2)}
 @media(prefers-reduced-motion:reduce){.glow,svg.wi *,.cn,.di *,.ok2,.xr,.vlive,.vl>*,.lv1>*{animation:none!important}.fi,.pf{animation:none}}
-/* ---------- Asda: a black capsule like the settings one, with a slowly shifting colour orb ---------- */
-#asda{flex:none;align-self:stretch;width:96px;border-radius:28px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.2,.9,.3,1)}
-#asda:active{transform:scale(.95)}
-#asda .ao{grid-area:1/1;width:52px;height:52px;border-radius:50%;background:conic-gradient(from 210deg,#4fb0ff,#a58fff,#ff7a9a,#ffc24a,#3fd9c3,#4fb0ff);box-shadow:0 0 18px rgba(120,140,255,.35);opacity:.92;transition:transform .5s cubic-bezier(.2,.9,.3,1),box-shadow .5s}
-#asda .ao::after{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.28),rgba(8,12,26,.92) 62%)}
-#asda .ao{position:relative}
-#asda svg{grid-area:1/1;width:22px;height:22px;position:relative;z-index:1}
-#asda.on .ao{animation:asPulse 1.25s ease-in-out infinite;box-shadow:0 0 30px rgba(120,160,255,.75)}
-#asda.think .ao{animation:asHue 2.4s linear infinite}
+/* ---------- Silas: a black capsule like the settings one, with a slowly shifting colour orb ---------- */
+#silas{flex:none;align-self:stretch;width:96px;border-radius:28px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.2,.9,.3,1)}
+#silas:active{transform:scale(.95)}
+#silas .ao{grid-area:1/1;width:52px;height:52px;border-radius:50%;background:conic-gradient(from 210deg,#4fb0ff,#a58fff,#ff7a9a,#ffc24a,#3fd9c3,#4fb0ff);box-shadow:0 0 18px rgba(120,140,255,.35);opacity:.92;transition:transform .5s cubic-bezier(.2,.9,.3,1),box-shadow .5s}
+#silas .ao::after{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.28),rgba(8,12,26,.92) 62%)}
+#silas .ao{position:relative}
+#silas svg{grid-area:1/1;width:22px;height:22px;position:relative;z-index:1}
+#silas.on .ao{animation:asPulse 1.25s ease-in-out infinite;box-shadow:0 0 30px rgba(120,160,255,.75)}
+#silas.think .ao{animation:asHue 2.4s linear infinite}
 @keyframes asPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
 @keyframes asHue{to{filter:hue-rotate(360deg)}}
 #app.ex.asx{--ih:262px}
@@ -499,8 +499,8 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
 #asi::placeholder{color:rgba(255,255,255,.45)}
 .as-ta{flex:1;min-width:0;min-height:120px;margin:10px 0;padding:0;border:0;background:none;color:#8e8e93;font:inherit;font-size:15px;line-height:1.45;resize:vertical;outline:none}
 .as-ta:focus{color:#fff}
-@media(orientation:portrait){#asda{width:58px}#asda .ao{width:40px;height:40px}#asda svg{width:18px;height:18px}}
-body.eco #asda .ao{box-shadow:none}
+@media(orientation:portrait){#silas{width:58px}#silas .ao{width:40px;height:40px}#silas svg{width:18px;height:18px}}
+body.eco #silas .ao{box-shadow:none}
 </style>
 </head>
 <body>
@@ -526,7 +526,7 @@ body.eco #asda .ao{box-shadow:none}
   <section class="g" id="tmo"><div class="tfx" id="tfx"></div><div class="bx" id="tb"></div><div class="dots" id="tmdt"></div></section>
   <div id="ft"><div id="isl"><div id="ix"></div><div class="ibody">
     <div class="itime"><div id="tm"><span class="tg" aria-hidden="true">00<i class="cn">:</i>00<i id="apg">PM</i></span><span class="tr"><span id="th">--</span><span class="cn">:</span><span id="tn">--</span><span id="ap"></span></span></div><div id="dt"></div><div id="ts"><i id="tsb"></i></div></div>
-    <div class="ipills" id="ip"><div class="ir" id="ra"></div><div class="ir" id="rb"></div></div><button id="asda" type="button" aria-label="Talk to Asda"><span class="ao"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><div id="cap"><button id="upd" aria-label="Data diagnostics"><span class="ui"><svg class="uok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5l3.8 3.8 7.2-8"/></svg><svg class="uwn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6.5v7M12 17.5v.1"/></svg><svg class="ubz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4a8 8 0 0 1 8 8"/></svg></span><span class="t"><small id="upl">Updated</small><span id="updt">—</span></span></button><i class="sep"></i><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="t">Settings</span></button></div>
+    <div class="ipills" id="ip"><div class="ir" id="ra"></div><div class="ir" id="rb"></div></div><button id="silas" type="button" aria-label="Talk to Silas"><span class="ao"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><div id="cap"><button id="upd" aria-label="Data diagnostics"><span class="ui"><svg class="uok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5l3.8 3.8 7.2-8"/></svg><svg class="uwn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6.5v7M12 17.5v.1"/></svg><svg class="ubz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4a8 8 0 0 1 8 8"/></svg></span><span class="t"><small id="upl">Updated</small><span id="updt">—</span></span></button><i class="sep"></i><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="t">Settings</span></button></div>
   </div></div></div>
 </main>
 <dialog id="dlg" aria-label="Settings"><div class="st-r" id="str">
@@ -540,7 +540,7 @@ body.eco #asda .ao{box-shadow:none}
       <button class="st-it" data-p="nite" type="button"><i class="st-ic" style="--c:#5e5ce6,#8280ff"><svg viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z"/></svg></i><span>Night screen</span></button>
       <button class="st-it" data-p="noti" type="button"><i class="st-ic" style="--c:#ff9500,#ffb340"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></i><span>Notifications</span></button>
       <button class="st-it" data-p="pow" type="button"><i class="st-ic" style="--c:#2fb8a8,#4fd6c6"><svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="15" height="8.5" rx="2.4"/><path d="M21 11v2.5M7 11.2v2.6"/></svg></i><span>Power</span></button>
-      <button class="st-it" data-p="asda" type="button"><i class="st-ic" style="--c:#5e5ce6,#ff6482"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i><span>Asda</span></button>
+      <button class="st-it" data-p="silas" type="button"><i class="st-ic" style="--c:#5e5ce6,#ff6482"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i><span>Silas</span></button>
       <button class="st-it" data-p="diag" type="button"><i class="st-ic" style="--c:#7d7d85,#a0a0a8"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4 12 2.3-6H21"/></svg></i><span>Diagnostics</span><em class="st-dot" id="stdot"></em></button>
     </div>
   </nav>
@@ -591,17 +591,17 @@ body.eco #asda .ao{box-shadow:none}
         <div class="st-g"><label class="st-row"><span class="st-l">Eco mode</span><span class="st-sw"><input type="checkbox" id="c_eco"><i></i></span></label><label class="st-row"><span class="st-l">Rain and snow effects</span><span class="st-sw"><input type="checkbox" id="c_fx"><i></i></span></label></div>
         <p class="st-f">Eco mode freezes the looping animations, stops the moving background glow and eases the particle effects. It looks almost the same and keeps the iPad cool. Switch it off for the full animated look.</p>
       </div>
-      <div class="st-pane" id="asset" data-p="asda" data-t="Asda">
-        <h1 class="st-lt">Asda</h1>
+      <div class="st-pane" id="asset" data-p="silas" data-t="Silas">
+        <h1 class="st-lt">Silas</h1>
         <div class="st-g"><label class="st-row"><span class="st-l">Speak replies</span><span class="st-sw"><input type="checkbox" id="as_spk"><i></i></span></label></div>
-        <p class="st-f">Tap the orb on the island, then talk. Say “help” to hear what Asda can do.</p>
+        <p class="st-f">Tap the orb on the island, then talk. Say “help” to hear what Silas can do.</p>
         <div class="st-g"><div class="st-row"><span class="st-l">PC link code</span><span class="st-v st-mono" id="as_tp" style="word-break:break-all;text-align:right"></span></div>
           <button class="st-act" id="as_cp" type="button">Copy PC link code</button><button class="st-act" id="as_test" type="button">Test the PC link</button><button class="st-act dn" id="as_new" type="button">Make a new code</button></div>
-        <p class="st-f">Paste this code into config.json on your PC, under "ipad_link". When the PC is on, Asda here can open apps, run game mode and use the PC’s free AI. The link is end-to-end encrypted: the code never leaves your devices, and your PC ignores anything not sealed with it. Keep the code private, and tap Make a new code if it ever leaks.</p>
+        <p class="st-f">Paste this code into config.json on your PC, under "ipad_link". When the PC is on, Silas here can open apps, run game mode and use the PC’s free AI. The link is end-to-end encrypted: the code never leaves your devices, and your PC ignores anything not sealed with it. Keep the code private, and tap Make a new code if it ever leaks.</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Spotify Client ID</span><input id="as_spc" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="From your Spotify app"></label>
           <div class="st-row"><span class="st-l">Spotify</span><span class="st-v" id="as_sps"></span></div>
           <button class="st-act" id="as_spb" type="button">Connect Spotify</button></div>
-        <p class="st-f">Use the same app as Asda on your PC (developer.spotify.com). In its settings, add this Redirect URI too: <span class="st-mono" id="as_rd"></span></p>
+        <p class="st-f">Use the same app as Silas on your PC (developer.spotify.com). In its settings, add this Redirect URI too: <span class="st-mono" id="as_rd"></span></p>
         <div class="st-g"><button class="st-act" id="as_crd" type="button">Copy redirect URI</button>
           <div class="st-row"><span class="st-l">Link code</span><span class="st-v st-mono" id="as_rl" style="word-break:break-all;text-align:right;max-width:60%"></span></div>
           <button class="st-act" id="as_crl" type="button">Copy Spotify link code</button>
@@ -611,7 +611,7 @@ body.eco #asda .ao{box-shadow:none}
           <label class="st-row" style="align-items:flex-start"><span class="st-l" style="padding-top:14px">Checklist</span><textarea class="as-ta" id="as_ck" spellcheck="false" rows="5"></textarea></label></div>
         <p class="st-f">Paid fortnightly from this date. One step per line. On payday you’ll get a nudge, and “it’s payday” walks you through the list.</p>
         <div class="st-g"><label class="st-row" style="align-items:flex-start"><span class="st-l" style="padding-top:14px">More YouTube</span><textarea class="as-ta" id="as_yt" spellcheck="false" rows="2" placeholder="big a = UC…"></textarea></label></div>
-        <p class="st-f">Atrioc is built in. Add more channels as name = channel ID, one per line. Without one, Asda asks your PC.</p>
+        <p class="st-f">Atrioc is built in. Add more channels as name = channel ID, one per line. Without one, Silas asks your PC.</p>
       </div>
       <div class="st-pane" data-p="diag" data-t="Diagnostics">
         <h1 class="st-lt">Diagnostics</h1>
@@ -1427,12 +1427,12 @@ async function buses(){
   }catch(e){srcBad('bus',e.message);draw('<div class="bk"><div class="sv none" style="color:#ffb4b4">'+esc(e.message)+(e instanceof TypeError?' (blocked before AT replied; often a wrong key or CORS)':'')+'</div></div>')}
 }
 
-/* ---------- Asda: tap-to-talk assistant. Answers from the data this page already has, so most replies need no extra internet.
-   Commands only your PC can do (apps, game mode, its AI) are passed to Asda on the PC through a private ntfy.sh topic. ---------- */
+/* ---------- Silas: tap-to-talk assistant. Answers from the data this page already has, so most replies need no extra internet.
+   Commands only your PC can do (apps, game mode, its AI) are passed to Silas on the PC through a private ntfy.sh topic. ---------- */
 const AS={rec:null,on:false,busy:false,pend:null,pcPend:false,noSR:false,lang:'en-NZ',voice:null,q:null,hideT:0,after:null,ac:null,unl:0};
 const asN=t=>String(t||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9% ]+/g,' ').replace(/\s+/g,' ').trim();
 const asTidy=t=>t.replace(/^(hey |ok |okay |um |uh |so |right |please |can you |could you |would you |will you |i want you to |id like you to |i want to |lets |let us |i need you to )+/,'').replace(/( please| for me| thanks| thank you| now| mate| bro| cheers)+$/,'').trim();
-const asWake=t=>t.replace(/^(hey |ok |okay )?(asda|azda|asder|as da|ozda)( |$)/,'');
+const asWake=t=>t.replace(/^(hey |ok |okay )?(silas|sylas|silus|cilas)( |$)/,'');
 const asPick=a=>a[Math.floor(Math.random()*a.length)];
 const asMin=n=>n===1?'1 minute':n+' minutes';
 const asJ=(k,d)=>{try{const v=JSON.parse(LS.g(k,''));return v==null?d:v}catch(e){return d}};
@@ -1487,13 +1487,13 @@ function asUnlock(){if(AS.unl)return;AS.unl=1;try{const u=new SpeechSynthesisUtt
 const AS_IC='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
 function asCard(state,main,sub,input){
   AS.on=true;clearTimeout(AS.hideT);clearTimeout(showNote.t);
-  $('ix').innerHTML='<div class="nt as-nt"><div class="nti as-o '+state+'"><span>'+AS_IC+'</span></div><div class="ntt"><b>'+esc(sub||'Asda')+'</b>'+
-    (input?'<form id="asf" autocomplete="off"><input id="asi" enterkeyhint="send" placeholder="Ask Asda…" autocapitalize="sentences"></form>':'<span>'+esc(main||'')+'</span>')+'</div></div>';
-  $('app').classList.add('ex','asx');$('asda').className=state==='listen'?'on':state==='think'?'think':'';
+  $('ix').innerHTML='<div class="nt as-nt"><div class="nti as-o '+state+'"><span>'+AS_IC+'</span></div><div class="ntt"><b>'+esc(sub||'Silas')+'</b>'+
+    (input?'<form id="asf" autocomplete="off"><input id="asi" enterkeyhint="send" placeholder="Ask Silas…" autocapitalize="sentences"></form>':'<span>'+esc(main||'')+'</span>')+'</div></div>';
+  $('app').classList.add('ex','asx');$('silas').className=state==='listen'?'on':state==='think'?'think':'';
 }
-function asHide(){clearTimeout(AS.hideT);AS.on=false;$('asda').className='';hideNote();$('app').classList.remove('asx')}
-function asDone(ms){$('asda').className='';clearTimeout(AS.hideT);AS.hideT=setTimeout(()=>{if(!AS.busy&&!AS.rec)asHide()},ms)}
-/* ordinary notifications wait while Asda is talking */
+function asHide(){clearTimeout(AS.hideT);AS.on=false;$('silas').className='';hideNote();$('app').classList.remove('asx')}
+function asDone(ms){$('silas').className='';clearTimeout(AS.hideT);AS.hideT=setTimeout(()=>{if(!AS.busy&&!AS.rec)asHide()},ms)}
+/* ordinary notifications wait while Silas is talking */
 const asShowNote=showNote;showNote=function(n,ms){if(AS.on)return;asShowNote(n,ms)};
 $('ix').onclick=e=>{if(!AS.on)return hideNote();if(e.target.closest('#asf'))return;if(AS.pend||AS.pcPend)asTap();else asHide()};
 
@@ -1516,20 +1516,20 @@ function asListen(){
   try{r.start()}catch(e){AS.rec=null;AS.noSR=true;asType()}
 }
 function asType(note){
-  asCard('listen','',note||'Ask Asda',true);const i=$('asi'),f=$('asf');setTimeout(()=>i.focus(),60);
+  asCard('listen','',note||'Ask Silas',true);const i=$('asi'),f=$('asf');setTimeout(()=>i.focus(),60);
   f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();i.blur();if(v)asRun(v);else asHide()};
   i.onblur=()=>setTimeout(()=>{if($('asi')===i&&!i.value.trim()&&!AS.busy)asHide()},400);
 }
 async function asRun(raw){
   AS.busy=true;asCard('think',raw.trim());let reply;
-  try{reply=await asHandle(raw)}catch(e){logErr('Asda',e);reply=e&&e.offline?"I can't reach the internet right now.":'Sorry, something went wrong with that one.'}
+  try{reply=await asHandle(raw)}catch(e){logErr('Silas',e);reply=e&&e.offline?"I can't reach the internet right now.":'Sorry, something went wrong with that one.'}
   AS.busy=false;
   if(reply==='')reply='Done.';if(reply==null)reply="Sorry, I didn't get that. Say help to hear what I can do.";
   const wait=!!(AS.pend||AS.pcPend);
-  asCard(wait?'wait':'idle',reply,wait?'Asda · tap to answer':'Asda');
+  asCard(wait?'wait':'idle',reply,wait?'Silas · tap to answer':'Silas');
   await asSay(reply);
   asDone(wait?25000:Math.min(18000,4500+reply.length*55));
-  if(AS.after){const f=AS.after;AS.after=null;try{await f()}catch(e){logErr('Asda',e)}}
+  if(AS.after){const f=AS.after;AS.after=null;try{await f()}catch(e){logErr('Silas',e)}}
 }
 async function asHandle(raw){
   const t=asTidy(asWake(asN(raw)));
@@ -1543,28 +1543,28 @@ async function asHandle(raw){
 /* ---- PC link: end-to-end encrypted (AES-256-GCM). The link code never leaves the iPad or PC: both derive
    a private relay channel and the key from it. The relay (ntfy.sh) only ever sees scrambled bytes, and the PC
    drops anything that isn't sealed with your key, is older than a minute, or has been seen before. ---- */
-const asTopic=()=>LS.g('as_topic','');
+const asTopic=()=>{let v=LS.g('as_topic','');if(v.startsWith('asda-')){v='silas-'+v.slice(5);LS.s('as_topic',v)}return v};   /* renamed Silas -> Silas: the PC renames its copy of the code the same way */
 const AS_TE=new TextEncoder(),asB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),asUnB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const asHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function asLink(){const code=asTopic().trim();if(code.length<16)return null;if(AS.lk&&AS.lk.code===code)return AS.lk;
-  const kb=await crypto.subtle.digest('SHA-256',AS_TE.encode('asda-link-key-v2|'+code)),tb=await crypto.subtle.digest('SHA-256',AS_TE.encode('asda-link-topic-v2|'+code));
-  return AS.lk={code,topic:'asda-'+asHex(tb).slice(0,32),key:await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['encrypt','decrypt'])}}
+  const kb=await crypto.subtle.digest('SHA-256',AS_TE.encode('silas-link-key-v3|'+code)),tb=await crypto.subtle.digest('SHA-256',AS_TE.encode('silas-link-topic-v3|'+code));
+  return AS.lk={code,topic:'silas-'+asHex(tb).slice(0,32),key:await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['encrypt','decrypt'])}}
 async function asSeal(lk,obj,aad){const n=crypto.getRandomValues(new Uint8Array(12));
   const c=await crypto.subtle.encrypt({name:'AES-GCM',iv:n,additionalData:AS_TE.encode(aad)},lk.key,AS_TE.encode(JSON.stringify(obj)));return JSON.stringify({v:2,n:asB64(n),c:asB64(c)})}
 async function asUnseal(lk,raw,aad){const m=JSON.parse(raw);if(!m||m.v!==2)throw new Error('v');
   const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:asUnB64(m.n),additionalData:AS_TE.encode(aad)},lk.key,asUnB64(m.c));return JSON.parse(new TextDecoder().decode(p))}
 async function asPC(cmd,long){
-  const lk=await asLink();if(!lk)return "That one needs your PC. Link it in Settings, under Asda.";
+  const lk=await asLink();if(!lk)return "That one needs your PC. Link it in Settings, under Silas.";
   const id=asRand(16);
   return new Promise(res=>{let es,ack=false,t1,t2,sent=false;
     const done=v=>{clearTimeout(t1);clearTimeout(t2);try{es.close()}catch(e){}res(v)};
     try{es=new EventSource('https://ntfy.sh/'+lk.topic+'-r/sse')}catch(e){return res("I can't reach your PC right now.")}
-    es.onmessage=async e=>{let p;try{p=await asUnseal(lk,JSON.parse(e.data).message,'asda-reply-v2')}catch(_){return}   /* not from your PC: ignored */
+    es.onmessage=async e=>{let p;try{p=await asUnseal(lk,JSON.parse(e.data).message,'silas-reply-v3')}catch(_){return}   /* not from your PC: ignored */
       if(p.id!==id||Math.abs(Date.now()-(+p.ts||0))>12e4)return;
-      if(p.ack){ack=true;clearTimeout(t1);asCard('think',cmd,'Asda · on your PC');return}
+      if(p.ack){ack=true;clearTimeout(t1);asCard('think',cmd,'Silas · on your PC');return}
       if(p.pending)AS.pcPend=true;done(typeof p.reply==='string'?p.reply.slice(0,2000):'')};
     const send=async()=>{if(sent)return;sent=true;
-      try{const body=await asSeal(lk,{id,cmd,ts:Date.now()},'asda-cmd-v2');await fetch('https://ntfy.sh/'+lk.topic,{method:'POST',body})}catch(e){return done("I can't reach the internet right now.")}
+      try{const body=await asSeal(lk,{id,cmd,ts:Date.now()},'silas-cmd-v3');await fetch('https://ntfy.sh/'+lk.topic,{method:'POST',body})}catch(e){return done("I can't reach the internet right now.")}
       t1=setTimeout(()=>{if(!ack)done(null)},8000);
       t2=setTimeout(()=>done('Your PC is taking too long. Try again in a moment.'),long?90000:25000)};
     es.onopen=send;setTimeout(send,3000);
@@ -1575,8 +1575,8 @@ const asPCor=async(cmd,long)=>(await asPC(cmd,long))??AS_PCOFF;
 
 /* ---- reminders & timers (kept on this iPad; fire while the dashboard is open) ---- */
 const asRem=()=>asJ('as_rem',[]),asRemSet=v=>LS.s('as_rem',JSON.stringify(v));
-function asFire(text){asChime();asCard('idle',text,'Asda · reminder');asSay(text).then(()=>asDone(20000))}
-setInterval(()=>safe('Asda',()=>{const L=asRem(),now=Date.now(),due=L.filter(r=>r.due<=now);if(!due.length)return;
+function asFire(text){asChime();asCard('idle',text,'Silas · reminder');asSay(text).then(()=>asDone(20000))}
+setInterval(()=>safe('Silas',()=>{const L=asRem(),now=Date.now(),due=L.filter(r=>r.due<=now);if(!due.length)return;
   asRemSet(L.filter(r=>r.due>now));
   const old=due.filter(r=>now-r.due>12e4&&r.k==='r'),fresh=due.filter(r=>now-r.due<=12e4);
   const parts=fresh.map(r=>r.k==='t'?'Your '+r.x+' timer is done.':'Reminder: '+r.x+'.');
@@ -1611,8 +1611,8 @@ function asPending(t){const P=AS.pend;if(Date.now()>P.exp){AS.pend=null;return n
   if(/^(repeat|again|what was that|say that again|whats next)$/.test(t))return P.L[P.i]+'.';
   return null}
 /* a gentle nudge on payday morning */
-setInterval(()=>safe('Asda',()=>{const i=asPayInfo();if(!i||!i.today||LS.g('as_paid')===F5.format(new Date())||nowMin()<7*60)return;
-  notify('pay-'+F5.format(new Date()),{ic:'💸',g:GR.up,t:'It’s payday',b:'Tap Asda and say “it’s payday” to run your checklist.'},{pri:1,cool:20*HR,type:'asda'})}),6e4);
+setInterval(()=>safe('Silas',()=>{const i=asPayInfo();if(!i||!i.today||LS.g('as_paid')===F5.format(new Date())||nowMin()<7*60)return;
+  notify('pay-'+F5.format(new Date()),{ic:'💸',g:GR.up,t:'It’s payday',b:'Tap Silas and say “it’s payday” to run your checklist.'},{pri:1,cool:20*HR,type:'silas'})}),6e4);
 
 /* ---- bus (uses the board's own data, refreshed first) ---- */
 const asBusStat=b=>b.late==null||!b.live?'going by the timetable':Math.abs(b.late)<60?'on time':'running '+asMin(Math.round(Math.abs(b.late)/60))+(b.late>0?' late':' early');
@@ -1669,8 +1669,8 @@ async function spReturn(){const u=new URLSearchParams(location.search),st=u.get(
   try{const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:id,grant_type:'authorization_code',code:u.get('code'),redirect_uri:asRedirect(),code_verifier:v})});
     const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.error||r.status);
     LS.s('as_spc',id);LS.s('as_spt',JSON.stringify({a:j.access_token,r:j.refresh_token,e:Date.now()+j.expires_in*1e3}));
-    asCard('idle','Spotify connected. If you use the dashboard from the Home Screen and it still says not connected, copy the link code from Settings, Asda into it.');asDone(12000)}
-  catch(e){logErr('Asda',e);asCard('idle','Spotify connection failed: '+e.message);asDone(10000)}}
+    asCard('idle','Spotify connected. If you use the dashboard from the Home Screen and it still says not connected, copy the link code from Settings, Silas into it.');asDone(12000)}
+  catch(e){logErr('Silas',e);asCard('idle','Spotify connection failed: '+e.message);asDone(10000)}}
 async function spTok(){let s=asJ('as_spt',null);if(!s){const c=LS.g('as_spr','').trim();if(!c)return null;s={r:c,a:'',e:0}}
   if(s.a&&Date.now()<s.e-6e4)return s.a;const id=LS.g('as_spc','').trim();if(!id)return null;
   const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:s.r,client_id:id})});
@@ -1696,10 +1696,10 @@ async function spPlay(q,want){const dev=await spDev(want);if(!dev)return want===
   const tr=spFirst(r,'track');if(!tr)return 'I couldn’t find '+q+' on Spotify.';
   await spApi('/me/player/play'+qs,{method:'PUT',body:{context_uri:tr.album.uri,offset:{uri:tr.uri}}});return 'Playing '+tr.name+' by '+tr.artists[0].name+'.'}
 async function asSp(f){try{return await f()}catch(e){
-  if(e.nosp)return asTopic()?null:'Connect Spotify in Settings, under Asda.';
+  if(e.nosp)return asTopic()?null:'Connect Spotify in Settings, under Silas.';
   const m=e.message||'';if(/PREMIUM/.test(m))return 'Spotify says that needs Premium.';if(/NO_ACTIVE_DEVICE/.test(m)||e.status===404)return 'Spotify isn’t playing anywhere. Open it on the iPad or PC first.';
   if(/VOLUME_CONTROL_DISALLOW/.test(m))return 'Spotify won’t let me change the volume on that device.';if(/UNKNOWN|RESTRICTION/i.test(m))return 'Spotify wouldn’t do that one.';
-  if(e instanceof TypeError)return 'I can’t reach Spotify right now.';logErr('Asda',e);return 'Spotify didn’t like that one.'}}
+  if(e instanceof TypeError)return 'I can’t reach Spotify right now.';logErr('Silas',e);return 'Spotify didn’t like that one.'}}
 
 /* ---- maths, conversions, Wikipedia ---- */
 function asMaths(t){const m=/^(whats|what is|calculate|how much is|work out)? ?(.+)$/.exec(t);let e=asDigits(m[2].replace(/^the /,''));
@@ -1729,7 +1729,7 @@ const AS_PCW='(pc|computer|laptop)',AS_GAMES=/\b(valorant|stellaris|cities|skyli
 const AS_SK=[
   t=>{if(/^(never ?mind|cancel|nothing|forget it|all good)$/.test(t)){AS.pend=null;AS.pcPend=false;return 'No worries.'}
     if(/^(help|what can you do|what can i say|what do you do)$/.test(t))return 'Ask me when your bus is, if you should leave, the weather, the news, or if Atrioc’s posted. I do timers and reminders, your payday checklist, Spotify, quotes, maths and quick facts. With your PC on, I can also open apps, run game mode and use its AI.';
-    if(/^(thanks|thank you|cheers|nice one|legend|good job|good bot)( asda)?$/.test(t))return asPick(['Any time.','No worries.','Sweet as.']);
+    if(/^(thanks|thank you|cheers|nice one|legend|good job|good bot)( silas)?$/.test(t))return asPick(['Any time.','No worries.','Sweet as.']);
     if(/^(give me |tell me |read me )?(a |another |one more )?(philosophical |inspirational )?quote$|^quote of the day$|^inspire me$/.test(t)){const q=AS.q=Q[Math.floor(Math.random()*Q.length)];return q[0]+' That’s '+q[1]+'.'}
     if(/^(who said that|whose quote (is|was) that)$/.test(t))return AS.q?'That was '+AS.q[1]+'.':'I haven’t given you a quote yet.';
     if(/^(what does (that|it) mean|explain (that|it))$/.test(t)&&AS.q)return AS.q[2];
@@ -1759,7 +1759,7 @@ const AS_SK=[
     if(m){const k=m[2]||m[4];return asCatch(/trans|bus/.test(k)?'Auckland transit':/polit/.test(k)?'NZ politics':'world news',3)}
     if(/^((its|it is) payday|payday( checklist| time)?|(start|do|run)( the| my)? payday( checklist)?|i got paid( today)?)$/.test(t))return asPayday();
     if(/^(when is|whens|when do i get|how long (until|till|to)|how many days (until|till|to)) (payday|paid|i get paid|my next pay)/.test(t)){const i=asPayInfo();
-      if(!i)return 'I don’t know your paydays yet. Add your last payday in Settings, under Asda.';if(i.today)return 'It’s payday today!';
+      if(!i)return 'I don’t know your paydays yet. Add your last payday in Settings, under Silas.';if(i.today)return 'It’s payday today!';
       return 'Payday is '+(i.days===1?'tomorrow':i.next.toLocaleDateString('en-NZ',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}))+', '+i.days+' day'+(i.days>1?'s':'')+' away.'}
     return null},
   t=>{if(/\b(should i (leave|go|head out)|when (should|do) i (leave|go|need to leave|have to leave)|do i (need|have) to (leave|go)|(will|can|am) i (make|going to make|gonna make|catch) (the|my) bus|time to (leave|go))\b/.test(t))return asLeave();
@@ -1793,13 +1793,13 @@ const AS_SK=[
   t=>{const m=/^(search|google|search the web|search online)( for)? (.+)$/.exec(t);if(m){AS.after=()=>{window.open('https://www.google.com/search?q='+encodeURIComponent(m[3]),'_blank','noopener')};return 'Searching for '+m[3]+'.'}return null},
   async(t,raw)=>{const r=asMaths(t)||asConv(t);if(r)return r;
     const topic=asWikiTopic(t);if(topic){try{const a=await asWiki(topic);if(a)return a}catch(e){}}
-    if(!asTopic())return 'I can only answer that one with the AI on your PC. Link it in Settings, under Asda.';
+    if(!asTopic())return 'I can only answer that one with the AI on your PC. Link it in Settings, under Silas.';
     return (await asPC(raw.trim(),true))??'That one needs the AI on your PC, and your PC looks to be off.'},
 ];
 
 /* ---- settings pane ---- */
 function asSetInit(){
-  if(!asTopic())LS.s('as_topic','asda-'+asRand(32));
+  if(!asTopic())LS.s('as_topic','silas-'+asRand(32));
   const S=$('asset');if(!S)return;const g=id=>$(id);
   const fill=()=>{g('as_tp').textContent=asTopic();g('as_spc').value=LS.g('as_spc');g('as_spr').value='';g('as_pay').value=LS.g('as_pay');g('as_ck').value=asCk().join('\n');g('as_yt').value=LS.g('as_yt');g('as_spk').checked=LS.g('as_spk','1')!=='0';
     const t=asJ('as_spt',null)||(LS.g('as_spr')?{r:LS.g('as_spr')}:null);g('as_sps').textContent=t?'Connected':'Not connected';g('as_sps').className='st-v '+(t?'ok':'');g('as_spb').textContent=t?'Disconnect Spotify':'Connect Spotify';
@@ -1810,14 +1810,14 @@ function asSetInit(){
   S.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
     const copy=(t,lab)=>{try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>{b.textContent=lab},1500)},()=>{b.textContent='Copy not allowed here'})}catch(_){b.textContent='Copy not allowed here'}};
     if(b.id==='as_cp')copy(asTopic(),'Copy PC link code');
-    if(b.id==='as_new'){LS.s('as_topic','asda-'+asRand(32));fill()}
+    if(b.id==='as_new'){LS.s('as_topic','silas-'+asRand(32));fill()}
     if(b.id==='as_crl')copy(g('as_rl').textContent,'Copy Spotify link code');
     if(b.id==='as_crd')copy(asRedirect(),'Copy redirect URI');
     if(b.id==='as_spb'){if(asJ('as_spt',null)||LS.g('as_spr')){LS.s('as_spt','');LS.s('as_spr','');fill()}else if(!await spConnect()){g('as_spc').focus();g('as_spc').placeholder='Paste the Client ID first'}}
-    if(b.id==='as_test'){b.textContent='Checking…';const r=await asPC('what time is it');b.textContent=r==null?'PC didn’t answer (off, or code not pasted?)':r==='That one needs your PC. Link it in Settings, under Asda.'?'No code':'PC answered ✓';setTimeout(()=>{b.textContent='Test the PC link'},5000)}});
+    if(b.id==='as_test'){b.textContent='Checking…';const r=await asPC('what time is it');b.textContent=r==null?'PC didn’t answer (off, or code not pasted?)':r==='That one needs your PC. Link it in Settings, under Silas.'?'No code':'PC answered ✓';setTimeout(()=>{b.textContent='Test the PC link'},5000)}});
   new MutationObserver(()=>{if(S.classList.contains('on'))fill()}).observe(S,{attributes:true,attributeFilter:['class']});fill();
 }
-$('asda').onclick=asTap;
+$('silas').onclick=asTap;
 asSetInit();spReturn();
 
 /* ---------- glue ---------- */
