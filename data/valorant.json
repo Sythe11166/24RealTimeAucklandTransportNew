@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T08:18:35.341Z",
+ "updated": "2026-12-02T08:20:13.515Z",
  "live": [
   {
    "id": "795959",
@@ -119,23 +119,89 @@
     "RC"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "795643",
    "a": "For You",
    "b": "ToBe Gaming",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
    "ph": "Playoffs–Lower Round 1",
    "ts": 1796199600000,
    "url": "https://www.vlr.gg/795643/for-you-vs-tobe-gaming-vct-2027-pacific-kickoff-korea-qualifier-lr1",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
-   "fz": 1
-  },
+   "bo": "3",
+   "pl": {
+    "a": [
+     {
+      "n": "DaNa",
+      "ag": ""
+     },
+     {
+      "n": "Jiha",
+      "ag": ""
+     },
+     {
+      "n": "Haemul",
+      "ag": ""
+     },
+     {
+      "n": "Kitsch",
+      "ag": ""
+     },
+     {
+      "n": "Beom",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Zayce",
+      "ag": ""
+     },
+     {
+      "n": "Ryan",
+      "ag": ""
+     },
+     {
+      "n": "Fric",
+      "ag": ""
+     },
+     {
+      "n": "shu",
+      "ag": ""
+     },
+     {
+      "n": "Cloudy",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "FY",
+    "2B"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "795960",
    "a": "DetonatioN FocusMe",
@@ -177,7 +243,10 @@
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Upper Semifinals",
    "ts": 1796248800000,
-   "url": "https://www.vlr.gg/793739/cloud9-vs-yfp-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubsf"
+   "url": "https://www.vlr.gg/793739/cloud9-vs-yfp-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubsf",
+   "bo": "3",
+   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "793743",
@@ -266,6 +335,17 @@
    "ph": "Playoffs–Semifinals (A)",
    "ts": 1796322000000,
    "url": "https://www.vlr.gg/795818/mir-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-a"
+  },
+  {
+   "id": "795822",
+   "a": "UCAM Esports Club",
+   "b": "Barça eSports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
+   "ph": "Playoffs–Semifinals (B)",
+   "ts": 1796322000000,
+   "url": "https://www.vlr.gg/795822/ucam-esports-club-vs-bar-a-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-b"
   }
  ],
  "results": [
@@ -4723,7 +4803,9 @@
   "DetonatioN FocusMe": "https://owcdn.net/img/63972e548cdc9.png",
   "Murash Gaming": "https://owcdn.net/img/697f337f890f1.png",
   "QT DIG∞": "https://owcdn.net/img/67f4e2e7b3802.png",
-  "LFT": ""
+  "LFT": "",
+  "FENNEL": "https://owcdn.net/img/60d3986152cd4.png",
+  "SCARZ": "https://owcdn.net/img/60693f9ee7109.png"
  },
  "colors": {
   "Beşiktaş Esports": "#e33331",
@@ -4746,7 +4828,9 @@
   "For You": "#ffc958",
   "DetonatioN FocusMe": "#2569f2",
   "Murash Gaming": "",
-  "QT DIG∞": "#e90012"
+  "QT DIG∞": "#e90012",
+  "FENNEL": "",
+  "SCARZ": "#ce0500"
  },
  "agents": {
   "gekko": {
@@ -5189,13 +5273,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "795643",
-   "a": "For You",
-   "b": "ToBe Gaming",
-   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796199600000
-  },
   {
    "id": "795960",
    "a": "DetonatioN FocusMe",
