@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T09:38:24.921Z",
+ "updated": "2026-12-02T09:40:05.113Z",
  "live": [
   {
    "id": "795643",
@@ -119,23 +119,126 @@
     "2B"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "795960",
    "a": "DetonatioN FocusMe",
    "b": "Murash Gaming",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Quarterfinals",
    "ts": 1796205600000,
    "url": "https://www.vlr.gg/795960/detonation-focusme-vs-murash-gaming-vct-2027-pacific-kickoff-japan-qualifier-ubqf",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "Sunset",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "Abyss",
+     "st": "n"
+    },
+    {
+     "n": "Lotus",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
-   "fz": 1
-  },
+   "bo": "3",
+   "vt": [
+    [
+     "x",
+     "MRG",
+     "Bind"
+    ],
+    [
+     "x",
+     "DFM",
+     "Summit"
+    ],
+    [
+     "p",
+     "MRG",
+     "Sunset"
+    ],
+    [
+     "p",
+     "DFM",
+     "Abyss"
+    ],
+    [
+     "x",
+     "MRG",
+     "Haven"
+    ],
+    [
+     "x",
+     "DFM",
+     "Corrode"
+    ],
+    [
+     "d",
+     "",
+     "Lotus"
+    ]
+   ],
+   "pl": {
+    "a": [
+     {
+      "n": "Minty",
+      "ag": ""
+     },
+     {
+      "n": "popogachi",
+      "ag": ""
+     },
+     {
+      "n": "Suggest",
+      "ag": ""
+     },
+     {
+      "n": "Lakia",
+      "ag": ""
+     },
+     {
+      "n": "gyen",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "HoneyBunny",
+      "ag": ""
+     },
+     {
+      "n": "MrTenzouEz",
+      "ag": ""
+     },
+     {
+      "n": "Xdll",
+      "ag": ""
+     },
+     {
+      "n": "Caedye",
+      "ag": ""
+     },
+     {
+      "n": "Seoldam",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "DFM",
+    "MRG"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "795644",
    "a": "Dplus Esports",
@@ -177,7 +280,14 @@
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Lower Round 1",
    "ts": 1796248800000,
-   "url": "https://www.vlr.gg/793743/qor-vs-oafs-vct-2027-america-kickoff-north-america-qualifier-playoffs-lr1"
+   "url": "https://www.vlr.gg/793743/qor-vs-oafs-vct-2027-america-kickoff-north-america-qualifier-playoffs-lr1",
+   "h2h": {
+    "a": 0,
+    "b": 1
+   },
+   "bo": "3",
+   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "793740",
@@ -266,6 +376,17 @@
    "ph": "Playoffs–Semifinals (B)",
    "ts": 1796319600000,
    "url": "https://www.vlr.gg/795822/ucam-esports-club-vs-bar-a-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-b"
+  },
+  {
+   "id": "792050",
+   "a": "Team Solid",
+   "b": "Fluxo W7M",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
+   "ph": "Playoffs–Lower Round 2",
+   "ts": 1796326800000,
+   "url": "https://www.vlr.gg/792050/team-solid-vs-fluxo-w7m-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2"
   }
  ],
  "results": [
@@ -4561,7 +4682,9 @@
   "QT DIG∞": "https://owcdn.net/img/67f4e2e7b3802.png",
   "LFT": "",
   "FENNEL": "https://owcdn.net/img/60d3986152cd4.png",
-  "SCARZ": "https://owcdn.net/img/60693f9ee7109.png"
+  "SCARZ": "https://owcdn.net/img/60693f9ee7109.png",
+  "Eintracht Frankfurt": "https://owcdn.net/img/659d1013d5cf5.png",
+  "Mandatory": "https://owcdn.net/img/695c961fbab82.png"
  },
  "colors": {
   "Nongshim RedForce": "#d41f26",
@@ -4584,7 +4707,9 @@
   "Murash Gaming": "",
   "QT DIG∞": "#e90012",
   "FENNEL": "",
-  "SCARZ": "#ce0500"
+  "SCARZ": "#ce0500",
+  "Eintracht Frankfurt": "#e3232a",
+  "Mandatory": "#ea1d37"
  },
  "agents": {
   "gekko": {
@@ -4711,7 +4836,8 @@
  "evlogos": {
   "VCT 2027: Pacific Kickoff - Korea Qualifier": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: America Kickoff - North America Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
-  "VCT 2027: Pacific Kickoff - Japan Qualifier": "https://owcdn.net/img/640f5ae002674.png"
+  "VCT 2027: Pacific Kickoff - Japan Qualifier": "https://owcdn.net/img/640f5ae002674.png",
+  "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs": "https://owcdn.net/img/65ab59620a233.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -5026,13 +5152,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "795960",
-   "a": "DetonatioN FocusMe",
-   "b": "Murash Gaming",
-   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796205600000
-  },
   {
    "id": "795644",
    "a": "Dplus Esports",
