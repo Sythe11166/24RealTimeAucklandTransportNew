@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T10:53:11.274Z",
+ "updated": "2026-12-02T10:54:50.936Z",
  "live": [
   {
    "id": "795960",
@@ -119,27 +119,130 @@
     "MRG"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "795644",
    "a": "Dplus Esports",
    "b": "30 Attack",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
    "ph": "Playoffs–Lower Round 1",
    "ts": 1796209200000,
    "url": "https://www.vlr.gg/795644/dplus-esports-vs-30-attack-vct-2027-pacific-kickoff-korea-qualifier-lr1",
+   "mp": [
+    {
+     "n": "Summit",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "Bind",
+     "st": "n"
+    },
+    {
+     "n": "Abyss",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
+   "bo": "3",
+   "vt": [
+    [
+     "x",
+     "DK",
+     "Lotus"
+    ],
+    [
+     "x",
+     "30AT",
+     "Sunset"
+    ],
+    [
+     "p",
+     "DK",
+     "Summit"
+    ],
+    [
+     "p",
+     "30AT",
+     "Bind"
+    ],
+    [
+     "x",
+     "DK",
+     "Corrode"
+    ],
+    [
+     "x",
+     "30AT",
+     "Haven"
+    ],
+    [
+     "d",
+     "",
+     "Abyss"
+    ]
+   ],
    "h2h": {
     "a": 0,
     "b": 1
    },
-   "bo": "3",
-   "evu": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "Kally",
+      "ag": ""
+     },
+     {
+      "n": "Wolverine",
+      "ag": ""
+     },
+     {
+      "n": "flora",
+      "ag": ""
+     },
+     {
+      "n": "Estrella",
+      "ag": ""
+     },
+     {
+      "n": "Hermes",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "kobra",
+      "ag": ""
+     },
+     {
+      "n": "051",
+      "ag": ""
+     },
+     {
+      "n": "ANNA",
+      "ag": ""
+     },
+     {
+      "n": "Midro",
+      "ag": ""
+     },
+     {
+      "n": "vape",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "DK",
+    "30AT"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "793739",
    "a": "Cloud9",
@@ -181,7 +284,10 @@
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Upper Semifinals",
    "ts": 1796257800000,
-   "url": "https://www.vlr.gg/793740/envy-vs-counterfeit-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubsf"
+   "url": "https://www.vlr.gg/793740/envy-vs-counterfeit-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubsf",
+   "bo": "3",
+   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "793744",
@@ -270,6 +376,17 @@
    "ph": "Playoffs–Semifinals (B)",
    "ts": 1796320500000,
    "url": "https://www.vlr.gg/795822/ucam-esports-club-vs-bar-a-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-b"
+  },
+  {
+   "id": "792050",
+   "a": "Team Solid",
+   "b": "Fluxo W7M",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
+   "ph": "Playoffs–Lower Round 2",
+   "ts": 1796327700000,
+   "url": "https://www.vlr.gg/792050/team-solid-vs-fluxo-w7m-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2"
   }
  ],
  "results": [
@@ -4427,7 +4544,9 @@
   "QT DIG∞": "https://owcdn.net/img/67f4e2e7b3802.png",
   "LFT": "",
   "FENNEL": "https://owcdn.net/img/60d3986152cd4.png",
-  "SCARZ": "https://owcdn.net/img/60693f9ee7109.png"
+  "SCARZ": "https://owcdn.net/img/60693f9ee7109.png",
+  "Eintracht Frankfurt": "https://owcdn.net/img/659d1013d5cf5.png",
+  "Mandatory": "https://owcdn.net/img/695c961fbab82.png"
  },
  "colors": {
   "Nongshim RedForce": "#d41f26",
@@ -4450,7 +4569,9 @@
   "Murash Gaming": "",
   "QT DIG∞": "#e90012",
   "FENNEL": "",
-  "SCARZ": "#ce0500"
+  "SCARZ": "#ce0500",
+  "Eintracht Frankfurt": "#e3232a",
+  "Mandatory": "#ea1d37"
  },
  "agents": {
   "gekko": {
@@ -4577,7 +4698,8 @@
  "evlogos": {
   "VCT 2027: Pacific Kickoff - Korea Qualifier": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: America Kickoff - North America Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
-  "VCT 2027: Pacific Kickoff - Japan Qualifier": "https://owcdn.net/img/640f5ae002674.png"
+  "VCT 2027: Pacific Kickoff - Japan Qualifier": "https://owcdn.net/img/640f5ae002674.png",
+  "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs": "https://owcdn.net/img/65ab59620a233.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -6314,13 +6436,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "795644",
-   "a": "Dplus Esports",
-   "b": "30 Attack",
-   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796209200000
-  },
   {
    "id": "793739",
    "a": "Cloud9",
