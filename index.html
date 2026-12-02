@@ -479,28 +479,6 @@ label{display:block;font-size:13px;color:#a9bbd6;margin:12px 0 4px}
 input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;min-height:44px}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.row button{padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.2)}
 @media(prefers-reduced-motion:reduce){.glow,svg.wi *,.cn,.di *,.ok2,.xr,.vlive,.vl>*,.lv1>*{animation:none!important}.fi,.pf{animation:none}}
-/* ---------- Silas: a black capsule like the settings one, with a slowly shifting colour orb ---------- */
-#silas{flex:none;align-self:stretch;width:96px;border-radius:28px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.2,.9,.3,1)}
-#silas:active{transform:scale(.95)}
-#silas .ao{grid-area:1/1;width:52px;height:52px;border-radius:50%;background:conic-gradient(from 210deg,#4fb0ff,#a58fff,#ff7a9a,#ffc24a,#3fd9c3,#4fb0ff);box-shadow:0 0 18px rgba(120,140,255,.35);opacity:.92;transition:transform .5s cubic-bezier(.2,.9,.3,1),box-shadow .5s}
-#silas .ao::after{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.28),rgba(8,12,26,.92) 62%)}
-#silas .ao{position:relative}
-#silas svg{grid-area:1/1;width:22px;height:22px;position:relative;z-index:1}
-#silas.on .ao{animation:asPulse 1.25s ease-in-out infinite;box-shadow:0 0 30px rgba(120,160,255,.75)}
-#silas.think .ao{animation:asHue 2.4s linear infinite}
-@keyframes asPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
-@keyframes asHue{to{filter:hue-rotate(360deg)}}
-#app.ex.asx{--ih:262px}
-.as-o{background:conic-gradient(from 210deg,#4fb0ff,#a58fff,#ff7a9a,#ffc24a,#3fd9c3,#4fb0ff)}
-.as-o span{display:grid;place-items:center}.as-o svg{width:.92em;height:.92em}
-.as-o.listen{animation:asPulse 1.25s ease-in-out infinite}.as-o.think{animation:asHue 2.4s linear infinite}
-.as-nt .ntt span{-webkit-line-clamp:5}
-#asf{margin-top:.3em}#asi{width:100%;height:2.1em;padding:0 .8em;border:0;border-radius:.7em;background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:.95em;outline:none;-webkit-appearance:none}
-#asi::placeholder{color:rgba(255,255,255,.45)}
-.as-ta{flex:1;min-width:0;min-height:120px;margin:10px 0;padding:0;border:0;background:none;color:#8e8e93;font:inherit;font-size:15px;line-height:1.45;resize:vertical;outline:none}
-.as-ta:focus{color:#fff}
-@media(orientation:portrait){#silas{width:58px}#silas .ao{width:40px;height:40px}#silas svg{width:18px;height:18px}}
-body.eco #silas .ao{box-shadow:none}
 </style>
 </head>
 <body>
@@ -526,7 +504,7 @@ body.eco #silas .ao{box-shadow:none}
   <section class="g" id="tmo"><div class="tfx" id="tfx"></div><div class="bx" id="tb"></div><div class="dots" id="tmdt"></div></section>
   <div id="ft"><div id="isl"><div id="ix"></div><div class="ibody">
     <div class="itime"><div id="tm"><span class="tg" aria-hidden="true">00<i class="cn">:</i>00<i id="apg">PM</i></span><span class="tr"><span id="th">--</span><span class="cn">:</span><span id="tn">--</span><span id="ap"></span></span></div><div id="dt"></div><div id="ts"><i id="tsb"></i></div></div>
-    <div class="ipills" id="ip"><div class="ir" id="ra"></div><div class="ir" id="rb"></div></div><button id="silas" type="button" aria-label="Talk to Silas"><span class="ao"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><div id="cap"><button id="upd" aria-label="Data diagnostics"><span class="ui"><svg class="uok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5l3.8 3.8 7.2-8"/></svg><svg class="uwn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6.5v7M12 17.5v.1"/></svg><svg class="ubz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4a8 8 0 0 1 8 8"/></svg></span><span class="t"><small id="upl">Updated</small><span id="updt">—</span></span></button><i class="sep"></i><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="t">Settings</span></button></div>
+    <div class="ipills" id="ip"><div class="ir" id="ra"></div><div class="ir" id="rb"></div></div><div id="cap"><button id="upd" aria-label="Data diagnostics"><span class="ui"><svg class="uok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5l3.8 3.8 7.2-8"/></svg><svg class="uwn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6.5v7M12 17.5v.1"/></svg><svg class="ubz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4a8 8 0 0 1 8 8"/></svg></span><span class="t"><small id="upl">Updated</small><span id="updt">—</span></span></button><i class="sep"></i><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="t">Settings</span></button></div>
   </div></div></div>
 </main>
 <dialog id="dlg" aria-label="Settings"><div class="st-r" id="str">
@@ -540,7 +518,6 @@ body.eco #silas .ao{box-shadow:none}
       <button class="st-it" data-p="nite" type="button"><i class="st-ic" style="--c:#5e5ce6,#8280ff"><svg viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z"/></svg></i><span>Night screen</span></button>
       <button class="st-it" data-p="noti" type="button"><i class="st-ic" style="--c:#ff9500,#ffb340"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></i><span>Notifications</span></button>
       <button class="st-it" data-p="pow" type="button"><i class="st-ic" style="--c:#2fb8a8,#4fd6c6"><svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="15" height="8.5" rx="2.4"/><path d="M21 11v2.5M7 11.2v2.6"/></svg></i><span>Power</span></button>
-      <button class="st-it" data-p="silas" type="button"><i class="st-ic" style="--c:#5e5ce6,#ff6482"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i><span>Silas</span></button>
       <button class="st-it" data-p="diag" type="button"><i class="st-ic" style="--c:#7d7d85,#a0a0a8"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4 12 2.3-6H21"/></svg></i><span>Diagnostics</span><em class="st-dot" id="stdot"></em></button>
     </div>
   </nav>
@@ -591,28 +568,6 @@ body.eco #silas .ao{box-shadow:none}
         <div class="st-g"><label class="st-row"><span class="st-l">Eco mode</span><span class="st-sw"><input type="checkbox" id="c_eco"><i></i></span></label><label class="st-row"><span class="st-l">Rain and snow effects</span><span class="st-sw"><input type="checkbox" id="c_fx"><i></i></span></label></div>
         <p class="st-f">Eco mode freezes the looping animations, stops the moving background glow and eases the particle effects. It looks almost the same and keeps the iPad cool. Switch it off for the full animated look.</p>
       </div>
-      <div class="st-pane" id="asset" data-p="silas" data-t="Silas">
-        <h1 class="st-lt">Silas</h1>
-        <div class="st-g"><label class="st-row"><span class="st-l">Speak replies</span><span class="st-sw"><input type="checkbox" id="as_spk"><i></i></span></label></div>
-        <p class="st-f">Tap the orb on the island, then talk. Say “help” to hear what Silas can do.</p>
-        <div class="st-g"><div class="st-row"><span class="st-l">PC link code</span><span class="st-v st-mono" id="as_tp" style="word-break:break-all;text-align:right"></span></div>
-          <button class="st-act" id="as_cp" type="button">Copy PC link code</button><button class="st-act" id="as_test" type="button">Test the PC link</button><button class="st-act dn" id="as_new" type="button">Make a new code</button></div>
-        <p class="st-f">Paste this code into config.json on your PC, under "ipad_link". When the PC is on, Silas here can open apps, run game mode and use the PC’s free AI. The link is end-to-end encrypted: the code never leaves your devices, and your PC ignores anything not sealed with it. Keep the code private, and tap Make a new code if it ever leaks.</p>
-        <div class="st-g"><label class="st-row"><span class="st-l">Spotify Client ID</span><input id="as_spc" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="From your Spotify app"></label>
-          <div class="st-row"><span class="st-l">Spotify</span><span class="st-v" id="as_sps"></span></div>
-          <button class="st-act" id="as_spb" type="button">Connect Spotify</button></div>
-        <p class="st-f">Use the same app as Silas on your PC (developer.spotify.com). In its settings, add this Redirect URI too: <span class="st-mono" id="as_rd"></span></p>
-        <div class="st-g"><button class="st-act" id="as_crd" type="button">Copy redirect URI</button>
-          <div class="st-row"><span class="st-l">Link code</span><span class="st-v st-mono" id="as_rl" style="word-break:break-all;text-align:right;max-width:60%"></span></div>
-          <button class="st-act" id="as_crl" type="button">Copy Spotify link code</button>
-          <label class="st-row"><span class="st-l">Paste a link code</span><input id="as_spr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Only if needed"></label></div>
-        <p class="st-f">If you run the dashboard from the Home Screen, Spotify may finish connecting in Safari instead. If so, copy the link code there and paste it here.</p>
-        <div class="st-g"><label class="st-row"><span class="st-l">Last payday</span><input class="st-tm" id="as_pay" type="date"></label>
-          <label class="st-row" style="align-items:flex-start"><span class="st-l" style="padding-top:14px">Checklist</span><textarea class="as-ta" id="as_ck" spellcheck="false" rows="5"></textarea></label></div>
-        <p class="st-f">Paid fortnightly from this date. One step per line. On payday you’ll get a nudge, and “it’s payday” walks you through the list.</p>
-        <div class="st-g"><label class="st-row" style="align-items:flex-start"><span class="st-l" style="padding-top:14px">More YouTube</span><textarea class="as-ta" id="as_yt" spellcheck="false" rows="2" placeholder="big a = UC…"></textarea></label></div>
-        <p class="st-f">Atrioc is built in. Add more channels as name = channel ID, one per line. Without one, Silas asks your PC.</p>
-      </div>
       <div class="st-pane" data-p="diag" data-t="Diagnostics">
         <h1 class="st-lt">Diagnostics</h1>
         <div id="stdg"></div>
@@ -629,13 +584,15 @@ const TZ='Pacific/Auckland',$=id=>document.getElementById(id),arr=x=>x==null?[]:
 const F1=new Intl.DateTimeFormat('en-NZ',{timeZone:TZ,hourCycle:'h12',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'2-digit',second:'2-digit'}),F2=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}),F3=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),F4=new Intl.DateTimeFormat('en-NZ',{timeZone:TZ,hour:'numeric',minute:'2-digit'}),F5=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}),F6=new Intl.DateTimeFormat('en-NZ',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'});
 const prt=(F,d)=>Object.fromEntries(F.formatToParts(d||new Date()).map(x=>[x.type,x.value]));
 const aklParts=()=>prt(F1),nowMin=()=>{const p=prt(F2);return (+p.hour%24)*60+ +p.minute+ +p.second/60};
+/* links from outside data may only be normal web addresses (blocks javascript: and data: tricks) */
+const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 const hmt=t=>F4.format(new Date(t*1000)).replace(/\s/g,'').toLowerCase();
 const fmtM=t=>{const h=Math.floor(t/60);return (h%12||12)+':'+String(Math.round(t%60)).padStart(2,'0')+(h<12?'am':'pm')};
 const dur=m=>{m=Math.max(0,Math.round(m));return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};
-/* links from outside data may only be normal web addresses (blocks javascript: and data: tricks) */
-const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const LS={g(k,d=''){try{return localStorage.getItem(k)??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* Silas has moved off the iPad: clear anything it saved here (its PC link code, Spotify tokens, reminders) */
+try{Object.keys(localStorage).filter(k=>k.startsWith('as_')||k==='n_silas').forEach(k=>localStorage.removeItem(k))}catch(e){}
 const cfg=()=>({at:LS.g('at'),fh:LS.g('fh'),walk:LS.g('walk','4'),stop:LS.g('stop','8274'),routes:LS.g('routes','24R,24B')});
 const SRC={weather:{n:'Weather'},bus:{n:'Bus times'},stocks:{n:'Stocks'},news:{n:'RNZ news'},valorant:{n:'Valorant data'}};
 const srcOk=k=>{const x=SRC[k];x.ok=Date.now();x.bad=0;x.msg=''},srcBad=(k,m)=>{const x=SRC[k];if(!x.bad)x.bad=Date.now();x.msg=m};
@@ -1409,7 +1366,7 @@ async function buses(){
     }else live.filter(l=>l.dist!=null&&l.dist<6&&l.st!=='out').forEach(l=>{const sp=l.c0>.8?Math.min(12,Math.max(3,l.c0)):6;out.push({route:l.route,mins:Math.round(l.dist*1000/sp/60),live:true,approx:1,late:l.late,v:l.v})});
     out.sort((a,b)=>a.mins-b.mins);
     const two=out.slice(0,2);
-    IS.svc=two.map(x=>x.mins);IS.two=two;
+    IS.svc=two.map(x=>x.mins);
     IS.next=two[0]?{route:two[0].route,mins:two[0].mins,st:two[0].late==null?'scheduled':Math.abs(two[0].late)<60?'on time':two[0].late>0?Math.round(two[0].late/60)+' min late':Math.round(-two[0].late/60)+' min early'}:null;
     draw('<div class="bk">'+(two.length?two.map(row).join(''):'<div class="sv none">No '+esc(want.join(' or ')||'bus')+' due in the next 2 hours</div>')+'</div>');
     const base=String(stopPos.id).split('-')[0],al=[];
@@ -1426,399 +1383,6 @@ async function buses(){
     D['live trips on your routes']=live.length;D['due per route']=want.map(r=>r+':'+out.filter(x=>x.route===r).length).join(' ');D['alerts for you']=al.length;D.mode=tt?'timetable + live':'live position only';
   }catch(e){srcBad('bus',e.message);draw('<div class="bk"><div class="sv none" style="color:#ffb4b4">'+esc(e.message)+(e instanceof TypeError?' (blocked before AT replied; often a wrong key or CORS)':'')+'</div></div>')}
 }
-
-/* ---------- Silas: tap-to-talk assistant. Answers from the data this page already has, so most replies need no extra internet.
-   Commands only your PC can do (apps, game mode, its AI) are passed to Silas on the PC through a private ntfy.sh topic. ---------- */
-const AS={rec:null,on:false,busy:false,pend:null,pcPend:false,noSR:false,lang:'en-NZ',voice:null,q:null,hideT:0,after:null,ac:null,unl:0};
-const asN=t=>String(t||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9% ]+/g,' ').replace(/\s+/g,' ').trim();
-const asTidy=t=>t.replace(/^(hey |ok |okay |um |uh |so |right |please |can you |could you |would you |will you |i want you to |id like you to |i want to |lets |let us |i need you to )+/,'').replace(/( please| for me| thanks| thank you| now| mate| bro| cheers)+$/,'').trim();
-const asWake=t=>t.replace(/^(hey |ok |okay )?(silas|sylas|silus|cilas)( |$)/,'');
-const asPick=a=>a[Math.floor(Math.random()*a.length)];
-const asMin=n=>n===1?'1 minute':n+' minutes';
-const asJ=(k,d)=>{try{const v=JSON.parse(LS.g(k,''));return v==null?d:v}catch(e){return d}};
-
-/* ---- numbers & time phrases ---- */
-const AS_ONES={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,zero:0};
-const AS_TENS={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
-const asNum=w=>/^\d+(\.\d+)?$/.test(w)?+w:AS_ONES[w]!=null?AS_ONES[w]:AS_TENS[w]!=null?AS_TENS[w]:w==='hundred'?100:null;
-const asDigits=t=>{const w=t.split(' '),o=[];for(let i=0;i<w.length;i++){const a=w[i],b=w[i+1];
-  if(AS_TENS[a]!=null&&b&&AS_ONES[b]!=null&&AS_ONES[b]<10&&b!=='a'&&b!=='an'){o.push(String(AS_TENS[a]+AS_ONES[b]));i++;continue}
-  o.push((AS_ONES[a]!=null&&a!=='a'&&a!=='an')||AS_TENS[a]!=null?String(asNum(a)):a)}return o.join(' ')};
-function asDur(t){
-  t=t.replace('half an hour','30 minutes').replace('half a minute','30 seconds').replace('quarter of an hour','15 minutes').replace('an hour and a half','90 minutes').replace('a minute and a half','90 seconds');
-  const w=t.split(' '),U={second:1,sec:1,minute:60,min:60,hour:3600,hr:3600};let tot=0,found=false;
-  w.forEach((x,i)=>{const u=U[x.replace(/s$/,'')];if(!u||!i)return;let j=i-1,half=false;
-    if(j>=3&&w[j-2]==='and'&&w[j-1]==='a'&&w[j]==='half'){half=true;j-=3}
-    let n=j>=0?asNum(w[j]):null;if(n==null)return;if(j>=1&&AS_TENS[w[j-1]]!=null&&n<10)n+=AS_TENS[w[j-1]];
-    tot+=(n+(half?.5:0))*u;found=true});
-  return found&&tot>0?Math.round(tot):null}
-function asClock(t){
-  const p=aklParts(),now=new Date(),nm=nowMin();let day=/\btomorrow\b/.test(t)?1:0,h,m=0,ap='';
-  if(/\bat (noon|midday)\b/.test(t)){h=12;ap='pm'}else if(/\bat midnight\b/.test(t)){h=0;ap='am';day=Math.max(day,1)}
-  else{let x=/\bat (\d{1,2})(?: (\d{2}))?(?: ?oclock)?(?: ?(am|pm|a m|p m))?\b/.exec(t)||/\bat (\d{1,2})(\d{2})(?: ?(am|pm|a m|p m))?\b/.exec(t);if(!x)return null;
-    h=+x[1];m=+(x[2]||0);ap=(x[3]||'').replace(' ','');if(h>23||m>59)return null}
-  if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;
-  let mins=day*1440+h*60+m-nm;
-  if(!ap&&h<=12&&!day){if(mins<=0)mins+=720;if(mins<=0)mins+=720}
-  else if(mins<=0&&!day)mins+=1440;
-  return now.getTime()+mins*6e4}
-const asSayDur=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60,o=[];
-  if(h)o.push(h+' hour'+(h>1?'s':''));if(m)o.push(m+' minute'+(m>1?'s':''));if(c&&!h)o.push(c+' second'+(c>1?'s':''));return o.join(' and ')||'0 seconds'};
-const asSayClock=ts=>{const d=new Date(ts),s=F4.format(d).replace(':00','').replace(/\s/g,' '),td=F5.format(new Date()),dd=F5.format(d);
-  return s+(dd===td?'':dd===F5.format(new Date(Date.now()+864e5))?' tomorrow':' on '+d.toLocaleDateString('en-NZ',{timeZone:TZ,weekday:'long'}))};
-const asYour=t=>(' '+t+' ').replace(/ my /g,' your ').replace(/ i /g,' you ').replace(/ me /g,' you ').replace(/ im /g,' youre ').trim();
-
-/* ---- voice out (iPad's built-in voices) + a soft chime ---- */
-/* a calm male voice: prefer the iPad's Premium/Enhanced male voices (Lee, Gordon, Daniel, Arthur...), Kiwi/Aussie/British first */
-function asVoice(){if(AS.voice!==null)return AS.voice;const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
-  const male=/\b(lee|gordon|daniel|arthur|oliver|aaron|evan|nathan|tom|alex|fred|ralph|rishi|reed|eddy)\b/i,
-    sc=x=>(male.test(x.name)?10:0)+(/premium/i.test(x.name)?4:/enhanced/i.test(x.name)?3:0)+(/en[-_]NZ/i.test(x.lang)?3:/en[-_]AU/i.test(x.lang)?2:/en[-_]GB/i.test(x.lang)?1:0)-(/novelty|whisper|bad news|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|wobble|zarvox|albert|bahh/i.test(x.name)?50:0);
-  AS.voice=v.sort((a,b)=>sc(b)-sc(a))[0]||false;return AS.voice}
-if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{AS.voice=null};
-function asSay(t){
-  if(LS.g('as_spk','1')==='0'||!('speechSynthesis' in window)||!t)return Promise.resolve();
-  return new Promise(res=>{let done=0;const fin=()=>{if(!done){done=1;res()}};
-    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*#`_]/g,'')),v=asVoice();if(v)u.voice=v;u.lang=v?v.lang:'en-NZ';u.rate=.96;u.pitch=.92;u.onend=u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}
-    setTimeout(fin,2500+t.length*85)})}
-function asChime(){try{const c=AS.ac||(AS.ac=new (window.AudioContext||window.webkitAudioContext)());[880,1320,880,1320].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);const s=c.currentTime+i*.16;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.18,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.14);o.start(s);o.stop(s+.15)})}catch(e){}}
-function asUnlock(){if(AS.unl)return;AS.unl=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{AS.ac=AS.ac||new (window.AudioContext||window.webkitAudioContext)();AS.ac.resume()}catch(e){}}
-
-/* ---- the card in the island ---- */
-const AS_IC='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
-function asCard(state,main,sub,input){
-  AS.on=true;clearTimeout(AS.hideT);clearTimeout(showNote.t);
-  $('ix').innerHTML='<div class="nt as-nt"><div class="nti as-o '+state+'"><span>'+AS_IC+'</span></div><div class="ntt"><b>'+esc(sub||'Silas')+'</b>'+
-    (input?'<form id="asf" autocomplete="off"><input id="asi" enterkeyhint="send" placeholder="Ask Silas…" autocapitalize="sentences"></form>':'<span>'+esc(main||'')+'</span>')+'</div></div>';
-  $('app').classList.add('ex','asx');$('silas').className=state==='listen'?'on':state==='think'?'think':'';
-}
-function asHide(){clearTimeout(AS.hideT);AS.on=false;$('silas').className='';hideNote();$('app').classList.remove('asx')}
-function asDone(ms){$('silas').className='';clearTimeout(AS.hideT);AS.hideT=setTimeout(()=>{if(!AS.busy&&!AS.rec)asHide()},ms)}
-/* ordinary notifications wait while Silas is talking */
-const asShowNote=showNote;showNote=function(n,ms){if(AS.on)return;asShowNote(n,ms)};
-$('ix').onclick=e=>{if(!AS.on)return hideNote();if(e.target.closest('#asf'))return;if(AS.pend||AS.pcPend)asTap();else asHide()};
-
-/* ---- listening: Safari speech recognition, falling back to typing (the keyboard's mic still dictates) ---- */
-function asTap(){asUnlock();if(AS.rec){try{AS.rec.stop()}catch(e){}return}if(AS.busy)return;asListen()}
-function asListen(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR||AS.noSR)return asType();
-  let r;try{r=new SR()}catch(e){AS.noSR=true;return asType()}
-  r.lang=AS.lang;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
-  let txt='',err='';
-  r.onresult=e=>{txt=[...e.results].map(x=>x[0].transcript).join(' ');asCard('listen',txt||'Listening…')};
-  r.onerror=e=>{err=e.error||'error'};
-  r.onend=()=>{AS.rec=null;
-    if(err==='language-not-supported'&&AS.lang!=='en-US'){AS.lang='en-US';return asListen()}
-    if(/not-allowed|service-not-allowed|audio-capture/.test(err)){AS.noSR=true;return asType('Speech is blocked here, so type (the keyboard mic works)')}
-    if(txt.trim())return asRun(txt);
-    asCard('idle',err&&err!=='no-speech'&&err!=='aborted'?'The mic had a problem ('+err+'). Tap to try again.':"I didn't catch that. Tap to try again.");asDone(4000)};
-  AS.rec=r;asCard('listen','Listening…');
-  try{r.start()}catch(e){AS.rec=null;AS.noSR=true;asType()}
-}
-function asType(note){
-  asCard('listen','',note||'Ask Silas',true);const i=$('asi'),f=$('asf');setTimeout(()=>i.focus(),60);
-  f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();i.blur();if(v)asRun(v);else asHide()};
-  i.onblur=()=>setTimeout(()=>{if($('asi')===i&&!i.value.trim()&&!AS.busy)asHide()},400);
-}
-async function asRun(raw){
-  AS.busy=true;asCard('think',raw.trim());let reply;
-  try{reply=await asHandle(raw)}catch(e){logErr('Silas',e);reply=e&&e.offline?"I can't reach the internet right now.":'Sorry, something went wrong with that one.'}
-  AS.busy=false;
-  if(reply==='')reply='Done.';if(reply==null)reply="Sorry, I didn't get that. Say help to hear what I can do.";
-  const wait=!!(AS.pend||AS.pcPend);
-  asCard(wait?'wait':'idle',reply,wait?'Silas · tap to answer':'Silas');
-  await asSay(reply);
-  asDone(wait?25000:Math.min(18000,4500+reply.length*55));
-  if(AS.after){const f=AS.after;AS.after=null;try{await f()}catch(e){logErr('Silas',e)}}
-}
-async function asHandle(raw){
-  const t=asTidy(asWake(asN(raw)));
-  if(!t)return 'Yes?';
-  if(AS.pcPend){AS.pcPend=false;if(/^(yes|yeah|yep|sure|do it|go ahead|confirm|ok|okay|no|nope|nah|cancel|stop|dont|done|next|skip|later)\b/.test(t))return (await asPC(t))??'Your PC stopped answering.'}
-  if(AS.pend){const r=asPending(t);if(r!=null)return r}
-  for(const f of AS_SK){const r=await f(t,raw);if(r!=null)return r}
-  return null;
-}
-
-/* ---- PC link: end-to-end encrypted (AES-256-GCM). The link code never leaves the iPad or PC: both derive
-   a private relay channel and the key from it. The relay (ntfy.sh) only ever sees scrambled bytes, and the PC
-   drops anything that isn't sealed with your key, is older than a minute, or has been seen before. ---- */
-const asTopic=()=>{let v=LS.g('as_topic','');if(v.startsWith('asda-')){v='silas-'+v.slice(5);LS.s('as_topic',v)}return v};   /* renamed Silas -> Silas: the PC renames its copy of the code the same way */
-const AS_TE=new TextEncoder(),asB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),asUnB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const asHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-async function asLink(){const code=asTopic().trim();if(code.length<16)return null;if(AS.lk&&AS.lk.code===code)return AS.lk;
-  const kb=await crypto.subtle.digest('SHA-256',AS_TE.encode('silas-link-key-v3|'+code)),tb=await crypto.subtle.digest('SHA-256',AS_TE.encode('silas-link-topic-v3|'+code));
-  return AS.lk={code,topic:'silas-'+asHex(tb).slice(0,32),key:await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['encrypt','decrypt'])}}
-async function asSeal(lk,obj,aad){const n=crypto.getRandomValues(new Uint8Array(12));
-  const c=await crypto.subtle.encrypt({name:'AES-GCM',iv:n,additionalData:AS_TE.encode(aad)},lk.key,AS_TE.encode(JSON.stringify(obj)));return JSON.stringify({v:2,n:asB64(n),c:asB64(c)})}
-async function asUnseal(lk,raw,aad){const m=JSON.parse(raw);if(!m||m.v!==2)throw new Error('v');
-  const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:asUnB64(m.n),additionalData:AS_TE.encode(aad)},lk.key,asUnB64(m.c));return JSON.parse(new TextDecoder().decode(p))}
-async function asPC(cmd,long){
-  const lk=await asLink();if(!lk)return "That one needs your PC. Link it in Settings, under Silas.";
-  const id=asRand(16);
-  return new Promise(res=>{let es,ack=false,t1,t2,sent=false;
-    const done=v=>{clearTimeout(t1);clearTimeout(t2);try{es.close()}catch(e){}res(v)};
-    try{es=new EventSource('https://ntfy.sh/'+lk.topic+'-r/sse')}catch(e){return res("I can't reach your PC right now.")}
-    es.onmessage=async e=>{let p;try{p=await asUnseal(lk,JSON.parse(e.data).message,'silas-reply-v3')}catch(_){return}   /* not from your PC: ignored */
-      if(p.id!==id||Math.abs(Date.now()-(+p.ts||0))>12e4)return;
-      if(p.ack){ack=true;clearTimeout(t1);asCard('think',cmd,'Silas · on your PC');return}
-      if(p.pending)AS.pcPend=true;done(typeof p.reply==='string'?p.reply.slice(0,2000):'')};
-    const send=async()=>{if(sent)return;sent=true;
-      try{const body=await asSeal(lk,{id,cmd,ts:Date.now()},'silas-cmd-v3');await fetch('https://ntfy.sh/'+lk.topic,{method:'POST',body})}catch(e){return done("I can't reach the internet right now.")}
-      t1=setTimeout(()=>{if(!ack)done(null)},8000);
-      t2=setTimeout(()=>done('Your PC is taking too long. Try again in a moment.'),long?90000:25000)};
-    es.onopen=send;setTimeout(send,3000);
-  });
-}
-const AS_PCOFF="Your PC looks to be off, so I can't do that one from here.";
-const asPCor=async(cmd,long)=>(await asPC(cmd,long))??AS_PCOFF;
-
-/* ---- reminders & timers (kept on this iPad; fire while the dashboard is open) ---- */
-const asRem=()=>asJ('as_rem',[]),asRemSet=v=>LS.s('as_rem',JSON.stringify(v));
-function asFire(text){asChime();asCard('idle',text,'Silas · reminder');asSay(text).then(()=>asDone(20000))}
-setInterval(()=>safe('Silas',()=>{const L=asRem(),now=Date.now(),due=L.filter(r=>r.due<=now);if(!due.length)return;
-  asRemSet(L.filter(r=>r.due>now));
-  const old=due.filter(r=>now-r.due>12e4&&r.k==='r'),fresh=due.filter(r=>now-r.due<=12e4);
-  const parts=fresh.map(r=>r.k==='t'?'Your '+r.x+' timer is done.':'Reminder: '+r.x+'.');
-  if(old.length)parts.push('You missed '+(old.length>1?'these reminders: ':'a reminder: ')+old.map(r=>r.x).join(', and ')+'.');
-  if(parts.length)asFire(parts.join(' '))}),1000);
-function asTimer(t){const s=asDur(t);if(!s)return 'How long should the timer be?';if(s>86400)return "That's a long timer. Try a reminder instead.";
-  const L=asRem();L.push({due:Date.now()+s*1e3,x:asSayDur(s).replace(' and ',' ').replace(/(second|minute|hour)s\b/g,'$1'),k:'t'});asRemSet(L);return 'Timer set for '+asSayDur(s)+'.'}
-function asRemind(t){
-  let due=null;const s=/\bin \S/.test(t)?asDur(t.replace(/\bat .*$/,'')):null;if(s)due=Date.now()+s*1e3;else due=asClock(t);
-  let msg=t.replace(/\b(in (a|an|\S+)( and a half)? (\S+ )?(seconds?|secs?|minutes?|mins?|hours?|hrs?)( and \S+ (seconds?|minutes?|mins?))?)/g,' ')
-    .replace(/\b(in half an hour|in an hour and a half|tomorrow|tonight|this (morning|afternoon|evening))\b/g,' ')
-    .replace(/\bat (noon|midday|midnight|\d{1,4}( \d{2})?( ?oclock)?( ?(am|pm|a m|p m))?)/g,' ').replace(/\s+/g,' ').trim();
-  const m=/\b(to|that|about) (.+)$/.exec(msg);msg=m?m[2]:msg;
-  if(!msg)return 'What should I remind you about?';if(!due)return 'When should I remind you? Say something like in 20 minutes, or at 6 pm.';
-  const L=asRem();L.push({due,x:asYour(msg),k:'r'});asRemSet(L);const left=(due-Date.now())/1e3;
-  return left<3*3600?'Okay, I’ll remind you in '+asSayDur(left>=60?Math.round(left/60)*60:left)+'.':'Okay, I’ll remind you at '+asSayClock(due)+'.'}
-function asRemList(){const L=asRem().sort((a,b)=>a.due-b.due);if(!L.length)return "You don't have any timers or reminders.";const now=Date.now();
-  return "You've got "+L.slice(0,4).map(r=>{const left=(r.due-now)/1e3;return r.k==='t'?(left<=1?'a '+r.x+' timer going off now':'a '+r.x+' timer with '+asSayDur(left>=120?Math.round(left/60)*60:left)+' left'):'a reminder at '+asSayClock(r.due)+': '+r.x}).join(', and ')+'.'}
-function asRemCancel(k){const L=asRem(),keep=L.filter(r=>k&&r.k!==k),n=L.length-keep.length;asRemSet(keep);
-  return n?'Cancelled '+n+' '+(k==='t'?'timer':k==='r'?'reminder':'timer or reminder')+(n>1?'s':'')+'.':'There was nothing to cancel.'}
-
-/* ---- payday ---- */
-const AS_CK=['move 200 dollars to investing','move 200 dollars to emergency savings','set aside 600 dollars spending money for the fortnight','check rent and bills have gone out'];
-const asCk=()=>{const l=LS.g('as_ck','').split('\n').map(s=>s.trim()).filter(Boolean);return l.length?l:AS_CK};
-function asPayInfo(){const a=LS.g('as_pay','');if(!/^\d{4}-\d\d-\d\d$/.test(a))return null;const p=aklParts(),today=Date.UTC(+p.year,+p.month-1,+p.day),an=Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8,10));
-  const diff=((Math.round((today-an)/864e5))%14+14)%14;return{today:diff===0,days:diff?14-diff:0,next:new Date(today+(diff?14-diff:0)*864e5)}}
-function asPayday(){const L=asCk();AS.pend={L,i:0,exp:Date.now()+6e5};return 'Payday checklist, '+L.length+' things. First: '+L[0]+'. Tap me and say done when it’s done.'}
-function asPending(t){const P=AS.pend;if(Date.now()>P.exp){AS.pend=null;return null}
-  if(/^(done|did it|next|yep|yes|yeah|ok|okay|sorted|tick|check|got it|finished|skip|skip it|next one)( it)?$/.test(t)){P.i++;P.exp=Date.now()+6e5;
-    if(P.i>=P.L.length){AS.pend=null;LS.s('as_paid',F5.format(new Date()));return 'That’s everything. Payday sorted, nice work.'}return 'Next: '+P.L[P.i]+'.'}
-  if(/^(stop|cancel|later|pause|not now|enough|ill do it later)( the checklist)?$/.test(t)){AS.pend=null;return 'No worries, the checklist’s paused. Say it’s payday to start again.'}
-  if(/^(repeat|again|what was that|say that again|whats next)$/.test(t))return P.L[P.i]+'.';
-  return null}
-/* a gentle nudge on payday morning */
-setInterval(()=>safe('Silas',()=>{const i=asPayInfo();if(!i||!i.today||LS.g('as_paid')===F5.format(new Date())||nowMin()<7*60)return;
-  notify('pay-'+F5.format(new Date()),{ic:'💸',g:GR.up,t:'It’s payday',b:'Tap Silas and say “it’s payday” to run your checklist.'},{pri:1,cool:20*HR,type:'silas'})}),6e4);
-
-/* ---- bus (uses the board's own data, refreshed first) ---- */
-const asBusStat=b=>b.late==null||!b.live?'going by the timetable':Math.abs(b.late)<60?'on time':'running '+asMin(Math.round(Math.abs(b.late)/60))+(b.late>0?' late':' early');
-const asWhen=b=>b.mins===0?'arriving now':'in '+asMin(b.mins);
-async function asBusGet(){if(!cfg().at)return null;try{await buses()}catch(e){}return IS.two||[]}
-async function asBus(){const L=await asBusGet();if(L==null)return 'Add your AT key in Settings first.';
-  if(!L.length)return SRC.bus.bad?"I couldn't get the bus times just now.":'There’s no '+cfg().routes.split(',').map(s=>s.trim()).join(' or ')+' due in the next two hours.';
-  const a=L[0];let s='The next '+a.route+' is '+asWhen(a)+', '+asBusStat(a)+'.';if(L[1])s+=' After that, a '+L[1].route+' '+asWhen(L[1])+'.';return s}
-async function asLeave(){const L=await asBusGet();if(L==null)return 'Add your AT key in Settings first.';const w=walkMin();
-  if(!L.length)return SRC.bus.bad?"I couldn't get the bus times just now.":'There’s nothing due in the next two hours, so no rush.';
-  const miss=L.filter(b=>b.mins<w),ok=L.filter(b=>b.mins>=w);let s=miss.length?'You won’t make the '+miss[0].route+' '+asWhen(miss[0])+'. ':'';
-  if(!ok.length)return s+'The next one isn’t on the board yet. Ask me again in a few minutes.';
-  const b=ok[0],lv=b.mins-w;s+=lv<=1?'Leave now! The '+b.route+' is '+asMin(b.mins)+' away.':'Leave in '+asMin(lv)+' for the '+b.route+'.';
-  if(b.live&&b.late>=120)s+=' It’s running '+asMin(Math.round(b.late/60))+' late.';return s}
-
-/* ---- weather (straight from the weather card) ---- */
-function asWx(t){const w=IS.W;if(!w)return 'The weather hasn’t loaded yet. Try again in a moment.';const tm=w.tm||{},tmr=/\btomorrow\b/.test(t),lab=k=>(LAB[k]||'mixed').toLowerCase();
-  const rainNow=Math.max(0,...w.h.map(x=>x.p)),rainH=w.h.find(x=>x.p>=50);
-  if(/morning/.test(t)&&tmr)return 'Tomorrow morning starts around '+tm.lo+' degrees. '+(tm.txt?tm.txt.replace('·',',')+'.':'');
-  if(/umbrella|rain|wet|shower/.test(t)){const p=tmr?tm.pm:rainNow,when=tmr?'tomorrow':'in the next few hours';
-    return p>=50?'Yes, take an umbrella. There’s a '+p+' percent chance of rain '+when+(rainH&&!tmr?', around '+rainH.l:'')+'.':p>=25?'Maybe. It’s a '+p+' percent chance of rain '+when+'.':'Nah, only a '+p+' percent chance of rain '+when+'.'}
-  if(/jacket|coat|hoodie|jumper|cold|warm|hot|shorts/.test(t)){const lo=tmr?tm.lo:w.lo,hi=tmr?tm.hi:w.hi,p=tmr?tm.pm:rainNow,wd=tmr?tm.wd:w.wind,why=[];
-    if(lo<14)why.push('it gets down to '+lo+' degrees');if(p>=40)why.push('there’s a '+p+' percent chance of rain');if(wd>30)why.push('it’s windy, up to '+wd+' k’s an hour');
-    return why.length?'Yes, bring a jacket '+(tmr?'tomorrow':'today')+': '+why.join(' and ')+'.':'You’ll be fine without one. It’s '+lo+' to '+hi+' degrees.'}
-  if(tmr)return 'Tomorrow: '+lab(tm.k)+', '+tm.lo+' to '+tm.hi+' degrees'+(tm.pm>=20?', with a '+tm.pm+' percent chance of rain':'')+'.';
-  return 'Right now it’s '+w.t+' degrees and '+w.lab.toLowerCase()+'. Today’s high is '+w.hi+(rainH?', and rain’s likely around '+rainH.l:'')+'.'}
-
-/* ---- news & YouTube (through the same feed reader the news card uses) ---- */
-const AS_NEWS={'Auckland transit':'https://www.greaterauckland.org.nz/feed/','NZ politics':'https://www.rnz.co.nz/rss/political.xml','world news':'https://www.rnz.co.nz/rss/world.xml'};
-async function asHeads(u,n){const it=await feed(u);return it.map(x=>clean(x.t).replace(/\.$/,'')).filter(t=>t&&!/^(weekly roundup|open thread)/i.test(t)).slice(0,n)}
-async function asCatch(only,n){const S=only?[only]:Object.keys(AS_NEWS),R=await Promise.allSettled(S.map(s=>asHeads(AS_NEWS[s],n||2)));
-  const parts=S.map((s,i)=>R[i].status==='fulfilled'&&R[i].value.length?'In '+s+': '+R[i].value.join('. ')+'.':null).filter(Boolean);
-  if(!parts.length){const e=new Error('offline');e.offline=1;throw e}return parts.join(' ')}
-const asYT=()=>{const c={atrioc:'UCgv4dPk_qZNAbUW9WkuLPSA'};LS.g('as_yt','').split(/[\n,]/).forEach(l=>{const m=/^\s*(.+?)\s*[=:]\s*(UC[\w-]{22})\s*$/.exec(l);if(m)c[m[1].toLowerCase()]=m[2]});return c};
-const asYTmatch=s=>{const C=asYT();return Object.keys(C).find(n=>s.includes(n))||(/\ba ?trio\w*\b/.test(s)?'atrioc':null)};
-async function asYTlatest(n){const it=await feed('https://www.youtube.com/feeds/videos.xml?channel_id='+asYT()[n]);const v=it[0];if(!v)return null;const d=pdate(v.p);return{t:clean(v.t),l:v.l,h:isNaN(d)?999:(Date.now()-d)/36e5}}
-const asAgo=h=>h<1?'just now':h<24?Math.floor(h)+' hour'+(Math.floor(h)===1?'':'s')+' ago':h<48?'yesterday':Math.floor(h/24)+' days ago';
-const asTitle=n=>n.replace(/\b\w/g,c=>c.toUpperCase());
-async function asYTnew(){const C=asYT(),seen=asJ('as_yts',{}),out=[];
-  for(const n of Object.keys(C)){try{const v=await asYTlatest(n);if(v&&v.h<72&&seen[n]!==v.l){out.push(asTitle(n)+' posted '+v.t+'.');seen[n]=v.l}}catch(e){}}
-  LS.s('as_yts',JSON.stringify(seen));return out.join(' ')}
-
-/* ---- Spotify (Web API with PKCE: no secret on the iPad) ---- */
-const SP_SC='user-read-playback-state user-modify-playback-state user-read-currently-playing user-library-read';
-const asRedirect=()=>location.origin+location.pathname;
-const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const asRand=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('')};
-async function spConnect(){const id=LS.g('as_spc','').trim();if(!id)return false;const v=asRand(64);
-  const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
-  location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:id,response_type:'code',redirect_uri:asRedirect(),code_challenge_method:'S256',code_challenge:ch,scope:SP_SC,state:'asda_'+id+'_'+v});return true}
-async function spReturn(){const u=new URLSearchParams(location.search),st=u.get('state')||'';if(!st.startsWith('asda_'))return;
-  history.replaceState(null,'',asRedirect());const [,id,v]=st.split('_');
-  if(!u.get('code')){asCard('idle','Spotify wasn’t connected ('+(u.get('error')||'cancelled')+').');asDone(8000);return}
-  try{const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:id,grant_type:'authorization_code',code:u.get('code'),redirect_uri:asRedirect(),code_verifier:v})});
-    const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.error||r.status);
-    LS.s('as_spc',id);LS.s('as_spt',JSON.stringify({a:j.access_token,r:j.refresh_token,e:Date.now()+j.expires_in*1e3}));
-    asCard('idle','Spotify connected. If you use the dashboard from the Home Screen and it still says not connected, copy the link code from Settings, Silas into it.');asDone(12000)}
-  catch(e){logErr('Silas',e);asCard('idle','Spotify connection failed: '+e.message);asDone(10000)}}
-async function spTok(){let s=asJ('as_spt',null);if(!s){const c=LS.g('as_spr','').trim();if(!c)return null;s={r:c,a:'',e:0}}
-  if(s.a&&Date.now()<s.e-6e4)return s.a;const id=LS.g('as_spc','').trim();if(!id)return null;
-  const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:s.r,client_id:id})});
-  if(!r.ok){if(r.status===400){LS.s('as_spt','');LS.s('as_spr','')}return null}
-  const j=await r.json();s={a:j.access_token,r:j.refresh_token||s.r,e:Date.now()+j.expires_in*1e3};LS.s('as_spt',JSON.stringify(s));return s.a}
-async function spApi(path,o){o=o||{};const tk=await spTok();if(!tk){const e=new Error('nosp');e.nosp=1;throw e}
-  const r=await fetch('https://api.spotify.com/v1'+path,{method:o.method||'GET',body:o.body?JSON.stringify(o.body):undefined,headers:{Authorization:'Bearer '+tk,'Content-Type':'application/json'}});
-  if(r.status===204||r.status===202)return{};const j=await r.json().catch(()=>({}));
-  if(!r.ok){const e=new Error((j.error&&(j.error.reason||j.error.message))||String(r.status));e.status=r.status;throw e}return j}
-async function spDev(want){const d=(await spApi('/me/player/devices')).devices||[];
-  if(want)return (d.find(x=>x.type===want)||{}).id||null;
-  return (d.find(x=>x.is_active)||d.find(x=>x.type==='Computer')||d.find(x=>x.type==='Tablet')||d[0]||{}).id||null}
-const spFirst=(r,k)=>((r[k+'s']||{}).items||[]).filter(Boolean)[0];
-async function spPlay(q,want){const dev=await spDev(want);if(!dev)return want==='Computer'?'Spotify isn’t open on your PC.':'Open Spotify on the iPad or PC first, then ask again.';
-  const qs='?device_id='+encodeURIComponent(dev);
-  if(/\b(my )?(liked|saved|favou?rite) (songs|music|tracks)\b|\bmy music\b/.test(q)){const it=((await spApi('/me/tracks?limit=50')).items||[]).map(x=>x.track&&x.track.uri).filter(Boolean);
-    if(!it.length)return 'You don’t have any liked songs yet.';it.sort(()=>Math.random()-.5);await spApi('/me/player/play'+qs,{method:'PUT',body:{uris:it}});return 'Playing your liked songs.'}
-  let kind=null;for(const w of ['playlist','album','artist'])if(new RegExp('\\b'+w+'\\b').test(q)){kind=w;q=q.replace(new RegExp('\\b(the |a |my )?'+w+'\\b'),'').trim()}
-  q=q.replace(/^(some|a bit of|the song|song) /,'').trim();if(!q)return 'Play what?';
-  const r=await spApi('/search?type=track,artist,playlist,album&limit=5&q='+encodeURIComponent(q));
-  if(kind){const it=spFirst(r,kind);if(!it)return 'I couldn’t find a '+kind+' called '+q+'.';await spApi('/me/player/play'+qs,{method:'PUT',body:{context_uri:it.uri}});return 'Playing '+it.name+'.'}
-  const ar=spFirst(r,'artist');if(ar&&!/ by /.test(q)&&asN(ar.name)===q){await spApi('/me/player/play'+qs,{method:'PUT',body:{context_uri:ar.uri}});return 'Playing '+ar.name+'.'}
-  const tr=spFirst(r,'track');if(!tr)return 'I couldn’t find '+q+' on Spotify.';
-  await spApi('/me/player/play'+qs,{method:'PUT',body:{context_uri:tr.album.uri,offset:{uri:tr.uri}}});return 'Playing '+tr.name+' by '+tr.artists[0].name+'.'}
-async function asSp(f){try{return await f()}catch(e){
-  if(e.nosp)return asTopic()?null:'Connect Spotify in Settings, under Silas.';
-  const m=e.message||'';if(/PREMIUM/.test(m))return 'Spotify says that needs Premium.';if(/NO_ACTIVE_DEVICE/.test(m)||e.status===404)return 'Spotify isn’t playing anywhere. Open it on the iPad or PC first.';
-  if(/VOLUME_CONTROL_DISALLOW/.test(m))return 'Spotify won’t let me change the volume on that device.';if(/UNKNOWN|RESTRICTION/i.test(m))return 'Spotify wouldn’t do that one.';
-  if(e instanceof TypeError)return 'I can’t reach Spotify right now.';logErr('Silas',e);return 'Spotify didn’t like that one.'}}
-
-/* ---- maths, conversions, Wikipedia ---- */
-function asMaths(t){const m=/^(whats|what is|calculate|how much is|work out)? ?(.+)$/.exec(t);let e=asDigits(m[2].replace(/^the /,''));
-  const pc=/^([\d.]+) ?(%|percent) of ([\d.]+)$/.exec(e);if(pc)return pc[1]+' percent of '+pc[3]+' is '+asNumSay(pc[1]/100*pc[3])+'.';
-  e=e.replace(/\b(multiplied by|times|x)\b/g,' * ').replace(/\b(divided by|over)\b/g,' / ').replace(/\b(plus|add)\b/g,' + ').replace(/\b(minus|take away|subtract)\b/g,' - ')
-     .replace(/\bto the power of\b/g,' ** ').replace(/\bsquared\b/g,' ** 2').replace(/\bcubed\b/g,' ** 3').replace(/\bsquare root of ([\d.]+)/g,'($1) ** 0.5');
-  if(!/^[\d.\s+\-*/()]+$/.test(e)||!/\d/.test(e)||!/[+\-*/]/.test(e))return null;
-  let v;try{v=Function('"use strict";return ('+e+')')()}catch(x){return null}if(!isFinite(v))return /\/ *0\b/.test(e)?'You can’t divide by zero, mate.':null;return 'That’s '+asNumSay(v)+'.'}
-const asNumSay=x=>Math.abs(x)>=1000||Math.abs(x-Math.round(x))<1e-9?Math.round(x).toLocaleString('en-NZ'):String(+x.toPrecision(4));
-const AS_U={km:['l',1e3],kilometre:['l',1e3],kilometer:['l',1e3],m:['l',1],metre:['l',1],meter:['l',1],cm:['l',.01],centimetre:['l',.01],mile:['l',1609.344],foot:['l',.3048],feet:['l',.3048],inch:['l',.0254],inche:['l',.0254],
-  kg:['m',1],kilo:['m',1],kilogram:['m',1],g:['m',.001],gram:['m',.001],pound:['m',.45359237],lb:['m',.45359237],ounce:['m',.0283495],stone:['m',6.35029],
-  litre:['v',1],liter:['v',1],l:['v',1],ml:['v',.001],gallon:['v',3.785411784],cup:['v',.25],pint:['v',.568261],kmh:['s',1],kph:['s',1],mph:['s',1.609344],
-  celsius:['t','c'],c:['t','c'],fahrenheit:['t','f'],f:['t','f']};
-const asUnit=w=>{w=w.replace(/^degrees /,'').trim();return AS_U[w]?w:AS_U[w.replace(/s$/,'')]?w.replace(/s$/,''):AS_U[w.replace(/es$/,'')]?w.replace(/es$/,''):null};
-function asConv(t){const m=/([\d.]+) ?([a-z ]+?) (?:in|to|into|as) ([a-z ]+?)$/.exec(asDigits(t));if(!m)return null;const a=asUnit(m[2]),b=asUnit(m[3]);if(!a||!b||AS_U[a][0]!==AS_U[b][0])return null;const x=+m[1];
-  if(AS_U[a][0]==='t'){if(a===b)return null;const y=AS_U[a][1]==='c'?x*9/5+32:(x-32)*5/9;return x+' degrees is '+(Math.round(y*10)/10)+' degrees '+(AS_U[b][1]==='f'?'Fahrenheit':'Celsius')+'.'}
-  return x+' '+m[2].trim()+' is '+asNumSay(Math.round(x*AS_U[a][1]/AS_U[b][1]*100)/100)+' '+m[3].trim()+'.'}
-function asWikiTopic(t){const m=/^(who is|who was|whos|who are|what is|what was|whats|what are|what were|tell me about|what do you know about|look up)( a| an| the)? (.+)$/.exec(t);if(!m)return null;
-  if(/^who|tell me|what do you|look up/.test(m[1]))return m[3];
-  return m[3].split(' ').length<=5&&!/\b(should|good|best|worst|my|i|me|you|your|how|why|idea|recommend|difference|better|worth|like|favourite|favorite|joke|meaning of life)\b/.test(m[3])?m[3]:null}
-async function asWiki(q){const s=await(await fetch('https://en.wikipedia.org/w/api.php?origin=*&format=json&action=query&list=search&srlimit=1&srsearch='+encodeURIComponent(q))).json();
-  const h=((s.query||{}).search||[])[0];if(!h)return null;const p=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(h.title.replace(/ /g,'_')))).json();
-  if(p.type==='disambiguation'||!p.extract)return null;return p.extract.replace(/\s*\([^)]*\)/g,'').split(/(?<=[.!?])\s+/).slice(0,2).join(' ').slice(0,450)}
-
-/* ---- what each phrase does, in order ---- */
-const AS_PCW='(pc|computer|laptop)',AS_GAMES=/\b(valorant|stellaris|cities|skylines|subway builder|steam|discord)\b/;
-const AS_SK=[
-  t=>{if(/^(never ?mind|cancel|nothing|forget it|all good)$/.test(t)){AS.pend=null;AS.pcPend=false;return 'No worries.'}
-    if(/^(help|what can you do|what can i say|what do you do)$/.test(t))return 'Ask me when your bus is, if you should leave, the weather, the news, or if Atrioc’s posted. I do timers and reminders, your payday checklist, Spotify, quotes, maths and quick facts. With your PC on, I can also open apps, run game mode and use its AI.';
-    if(/^(thanks|thank you|cheers|nice one|legend|good job|good bot)( silas)?$/.test(t))return asPick(['Any time.','No worries.','Sweet as.']);
-    if(/^(give me |tell me |read me )?(a |another |one more )?(philosophical |inspirational )?quote$|^quote of the day$|^inspire me$/.test(t)){const q=AS.q=Q[Math.floor(Math.random()*Q.length)];return q[0]+' That’s '+q[1]+'.'}
-    if(/^(who said that|whose quote (is|was) that)$/.test(t))return AS.q?'That was '+AS.q[1]+'.':'I haven’t given you a quote yet.';
-    if(/^(what does (that|it) mean|explain (that|it))$/.test(t)&&AS.q)return AS.q[2];
-    if(/^(whats the time|what is the time|what time is it|time)$/.test(t))return 'It’s '+F4.format(new Date()).replace(/\s/g,' ')+'.';
-    if(/^(whats|what is) (the date|todays date)|^what day is it( today)?$|^whats today$/.test(t))return 'It’s '+FND.format(new Date())+'.';
-    return null},
-  t=>{if(/^(what|which|any) (timers|reminders|timers and reminders)( do i have| have i got)?( set)?$|^how (long|much time) (is )?left( on (my|the) timer)?$/.test(t))return asRemList();
-    const c=/^(cancel|delete|clear|stop|remove)( all)?( my| the)? (timers?|reminders?|timers and reminders)$/.exec(t);if(c)return asRemCancel(/and/.test(c[4])?null:c[4][0]==='t'?'t':'r');
-    if(/^(set |start )?(a |an )?timer\b/.test(t)||/\btimer$/.test(t))return asTimer(t);
-    const m=/^(remind me|set a reminder|reminder)( to| that| about)? ?(.*)$/.exec(t);if(m)return asRemind(((m[2]||'').trim()+' '+m[3]).trim());
-    return null},
-  async t=>{const m=/^(play|open|watch|put on|show me|load)( me)?( the)? (new|latest|newest|last|most recent) (.+?)( video| clip| upload| vid)?$/.exec(t);
-    const c=m||/^(has|did|have) (.+?) (upload|uploaded|post|posted)|^any new (.+?)( videos?| clips?)?$|^(whats|what is) (.+?) latest/.exec(t);
-    if(!c)return null;const n=asYTmatch(c[0]);if(!n)return asTopic()?asPCor(t):null;
-    const v=await asYTlatest(n);if(!v)return 'I couldn’t find any videos from '+asTitle(n)+'.';
-    if(m){if(!/^https:\/\/(www\.)?youtube\.com\/(watch\?v=|shorts\/)[\w-]{11}/.test(v.l))return 'That video link looked wrong, so I didn’t open it.';const seen=asJ('as_yts',{});seen[n]=v.l;LS.s('as_yts',JSON.stringify(seen));AS.after=()=>{window.open(v.l,'_blank','noopener')};return 'Opening '+v.t+'.'}
-    return asTitle(n)+'’s latest is '+v.t+', posted '+asAgo(v.h)+'.'},
-  async t=>{if(/^((hi |hey )?(im|i am|ive|i have)( just)? (home|back|got home|back home)( now)?|home time)$/.test(t)){
-      const parts=[asPick(['Welcome home.','Hey, welcome back.'])];const tm=IS.W&&IS.W.tm;
-      if(tm)parts.push('Tomorrow morning starts around '+tm.lo+' degrees'+(tm.pm>=50?', so take an umbrella.':'.'));
-      try{parts.push(await asCatch(null,1))}catch(e){}try{const y=await asYTnew();if(y)parts.push(y)}catch(e){}
-      if(LS.g('as_spc')&&(LS.g('as_spt')||LS.g('as_spr')))AS.after=()=>asSp(()=>spPlay('my liked songs'));
-      return parts.join(' ')}
-    if(/^(catch me up|whats new|whats happening|whats going on|any news|whats the news|the news|news|(give me |read me )?(the )?(news|headlines)( today)?|(whats|what is) in the news)$/.test(t)){
-      let s=await asCatch();try{const y=await asYTnew();if(y)s+=' '+y}catch(e){}return s}
-    const m=/^(whats the |any |read me the |give me the |latest )?(transit|transport|bus|politics|political|world|international) news$|^news (about|on|from) (transit|transport|politics|world)$/.exec(t);
-    if(m){const k=m[2]||m[4];return asCatch(/trans|bus/.test(k)?'Auckland transit':/polit/.test(k)?'NZ politics':'world news',3)}
-    if(/^((its|it is) payday|payday( checklist| time)?|(start|do|run)( the| my)? payday( checklist)?|i got paid( today)?)$/.test(t))return asPayday();
-    if(/^(when is|whens|when do i get|how long (until|till|to)|how many days (until|till|to)) (payday|paid|i get paid|my next pay)/.test(t)){const i=asPayInfo();
-      if(!i)return 'I don’t know your paydays yet. Add your last payday in Settings, under Silas.';if(i.today)return 'It’s payday today!';
-      return 'Payday is '+(i.days===1?'tomorrow':i.next.toLocaleDateString('en-NZ',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}))+', '+i.days+' day'+(i.days>1?'s':'')+' away.'}
-    return null},
-  t=>{if(/\b(should i (leave|go|head out)|when (should|do) i (leave|go|need to leave|have to leave)|do i (need|have) to (leave|go)|(will|can|am) i (make|going to make|gonna make|catch) (the|my) bus|time to (leave|go))\b/.test(t))return asLeave();
-    if(/\b(bus|buses|24 ?r|24 ?b)\b/.test(t)&&/\b(when|where|next|how long|how far|times?|due|coming|is my|whens|wheres)\b/.test(t))return asBus();
-    if(/\b(weather|forecast|rain|raining|umbrella|jacket|coat|hoodie|jumper|temperature|sunny|windy|cold out|hot out|cold today|cold tomorrow|warm today|warm tomorrow|wear shorts)\b/.test(t)){
-      const pl=/\b(?:in|for|at) ([a-z]+)$/.exec(t);if(pl&&!/^(auckland|today|tomorrow|morning|afternoon|tonight|evening|town|the|it)$/.test(pl[1]))return 'I only check the weather for Auckland.';return asWx(t)}
-    return null},
-  /* things only the PC can do */
-  t=>{const on=new RegExp('^(.+?) on (my |the )?'+AS_PCW+'$').exec(t);
-    if(on&&!/^(play|put on|chuck on|listen to) /.test(on[1]))return asPCor(on[1]);
-    if(new RegExp('^((start |turn on )?(game|gaming) mode( on)?|lets game|time to game|gaming time|game time)$').test(t)||
-       new RegExp('\\b'+AS_PCW+'\\b').test(t)&&/\b(volume|mute|unmute|lock|sleep|shut ?down|turn (it )?off|switch off|power off|restart|reboot|turn (it )?(up|down))\b/.test(t)||
-       /^(cancel|stop|abort)( the)? (shutdown|restart)$/.test(t)||/^(open|launch|start|run|load|fire up|boot up|bring up|load up|close|quit|exit|kill|shut) /.test(t)&&!/^(open|load) (the )?(new|latest)/.test(t)||
-       /^(play|launch) /.test(t)&&AS_GAMES.test(t))return asPCor(t);
-    if(/^teach me|^(give me|do) a (lesson|explainer)/.test(t))return asPCor(t,true);
-    return null},
-  t=>{const s=f=>asSp(f).then(r=>r==null?asPCor(t):r);   /* no Spotify link on this iPad: let the PC do it */
-    if(/^(pause|stop)( the)?( music| song| spotify| playing| it| this| track)?$/.test(t))return s(async()=>{await spApi('/me/player/pause',{method:'PUT'});return 'Paused.'});
-    if(/^((resume|unpause|continue|keep playing)( the)?( music| song| spotify| playing| it)?|play( the| some)?( music| spotify| something| tunes)?)$/.test(t))return s(async()=>{try{await spApi('/me/player/play',{method:'PUT'})}catch(e){if(e.status===404||/NO_ACTIVE/.test(e.message))return spPlay('my liked songs');throw e}return 'Playing.'});
-    if(/^((next|skip)( this| the)?( song| track| one)?|play the next (song|track))$/.test(t))return s(async()=>{await spApi('/me/player/next',{method:'POST'});return ''});
-    if(/^((previous|go back|back|last)( song| track| one)?|play the (previous|last) (song|track))$/.test(t))return s(async()=>{await spApi('/me/player/previous',{method:'POST'});return ''});
-    const up=/^(turn (it|the music|the volume|spotify|this) up|turn up the (music|volume)|volume up|louder)$/.test(t),dn=/^(turn (it|the music|the volume|spotify|this) down|turn down the (music|volume)|volume down|quieter|softer)$/.test(t);
-    if(up||dn)return s(async()=>{const p=await spApi('/me/player');if(!p||!p.device)return 'Nothing’s playing.';await spApi('/me/player/volume?volume_percent='+Math.max(0,Math.min(100,p.device.volume_percent+(up?15:-15))),{method:'PUT'});return ''});
-    const v=/^(set |turn )?(the )?(music |spotify )?volume (to |at )?(\w+)( percent|%)?$/.exec(t);
-    if(v){const n=asDigits(v[5]).replace('%','');if(/^\d+$/.test(n))return s(async()=>{await spApi('/me/player/volume?volume_percent='+Math.min(100,+n),{method:'PUT'});return 'Volume '+n+'.'})}
-    if(/^((whats|what is) (playing|this song|this|the song|this track)|what song is (this|playing)|who (sings|is singing) this( song)?|what am i listening to)$/.test(t))return s(async()=>{const p=await spApi('/me/player/currently-playing');return p&&p.item?'This is '+p.item.name+' by '+p.item.artists.map(a=>a.name).join(', ')+'.':'Nothing’s playing right now.'});
-    const sh=/^(turn )?shuffle (on|off)$|^turn (on|off) shuffle$/.exec(t);if(sh){const on=(sh[2]||sh[3])==='on';return s(async()=>{await spApi('/me/player/shuffle?state='+on,{method:'PUT'});return on?'Shuffle on.':'Shuffle off.'})}
-    const p=/^(play|put on|chuck on|queue up|listen to) (.+?)( on spotify| from spotify)?( on (my |the )?(pc|computer|ipad))?$/.exec(t);
-    if(p)return s(()=>spPlay(p[2],p[6]?(p[6]==='ipad'?'Tablet':'Computer'):null));
-    return null},
-  t=>{const m=/^(search|google|search the web|search online)( for)? (.+)$/.exec(t);if(m){AS.after=()=>{window.open('https://www.google.com/search?q='+encodeURIComponent(m[3]),'_blank','noopener')};return 'Searching for '+m[3]+'.'}return null},
-  async(t,raw)=>{const r=asMaths(t)||asConv(t);if(r)return r;
-    const topic=asWikiTopic(t);if(topic){try{const a=await asWiki(topic);if(a)return a}catch(e){}}
-    if(!asTopic())return 'I can only answer that one with the AI on your PC. Link it in Settings, under Silas.';
-    return (await asPC(raw.trim(),true))??'That one needs the AI on your PC, and your PC looks to be off.'},
-];
-
-/* ---- settings pane ---- */
-function asSetInit(){
-  if(!asTopic())LS.s('as_topic','silas-'+asRand(32));
-  const S=$('asset');if(!S)return;const g=id=>$(id);
-  const fill=()=>{g('as_tp').textContent=asTopic();g('as_spc').value=LS.g('as_spc');g('as_spr').value='';g('as_pay').value=LS.g('as_pay');g('as_ck').value=asCk().join('\n');g('as_yt').value=LS.g('as_yt');g('as_spk').checked=LS.g('as_spk','1')!=='0';
-    const t=asJ('as_spt',null)||(LS.g('as_spr')?{r:LS.g('as_spr')}:null);g('as_sps').textContent=t?'Connected':'Not connected';g('as_sps').className='st-v '+(t?'ok':'');g('as_spb').textContent=t?'Disconnect Spotify':'Connect Spotify';
-    g('as_rl').textContent=t&&t.r?t.r:'—';g('as_rd').textContent=asRedirect()};
-  S.addEventListener('input',e=>{const id=e.target.id;if(id==='as_spc')LS.s('as_spc',e.target.value.trim());if(id==='as_pay')LS.s('as_pay',e.target.value);if(id==='as_ck')LS.s('as_ck',e.target.value);if(id==='as_yt')LS.s('as_yt',e.target.value);
-    if(id==='as_spr'&&e.target.value.trim().length>20){LS.s('as_spr',e.target.value.trim());LS.s('as_spt','');fill()}});
-  S.addEventListener('change',e=>{if(e.target.id==='as_spk')LS.s('as_spk',e.target.checked?'1':'0')});
-  S.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
-    const copy=(t,lab)=>{try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>{b.textContent=lab},1500)},()=>{b.textContent='Copy not allowed here'})}catch(_){b.textContent='Copy not allowed here'}};
-    if(b.id==='as_cp')copy(asTopic(),'Copy PC link code');
-    if(b.id==='as_new'){LS.s('as_topic','silas-'+asRand(32));fill()}
-    if(b.id==='as_crl')copy(g('as_rl').textContent,'Copy Spotify link code');
-    if(b.id==='as_crd')copy(asRedirect(),'Copy redirect URI');
-    if(b.id==='as_spb'){if(asJ('as_spt',null)||LS.g('as_spr')){LS.s('as_spt','');LS.s('as_spr','');fill()}else if(!await spConnect()){g('as_spc').focus();g('as_spc').placeholder='Paste the Client ID first'}}
-    if(b.id==='as_test'){b.textContent='Checking…';const r=await asPC('what time is it');b.textContent=r==null?'PC didn’t answer (off, or code not pasted?)':r==='That one needs your PC. Link it in Settings, under Silas.'?'No code':'PC answered ✓';setTimeout(()=>{b.textContent='Test the PC link'},5000)}});
-  new MutationObserver(()=>{if(S.classList.contains('on'))fill()}).observe(S,{attributes:true,attributeFilter:['class']});fill();
-}
-$('silas').onclick=asTap;
-asSetInit();spReturn();
 
 /* ---------- glue ---------- */
 /* ---------- Settings (iPad Settings app style): changes apply as you make them, Done closes ---------- */
