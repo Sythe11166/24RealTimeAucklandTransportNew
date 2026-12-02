@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T00:28:54.289Z",
+ "updated": "2026-12-02T00:30:32.505Z",
  "live": [
   {
    "id": "793738",
@@ -128,19 +128,35 @@
     ]
    ],
    "rdm": "Sunset"
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "793737",
    "a": "ENVY",
    "b": "Wildcard",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Upper Quarterfinals",
    "ts": 1796171400000,
    "url": "https://www.vlr.gg/793737/envy-vs-wildcard-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubqf",
+   "mp": [
+    {
+     "n": "Abyss",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "Bind",
+     "st": "n"
+    },
+    {
+     "n": "Summit",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
+   "bo": "3",
    "vt": [
     [
      "x",
@@ -178,10 +194,60 @@
      "Summit"
     ]
    ],
-   "bo": "3",
-   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "Xeppaa",
+      "ag": ""
+     },
+     {
+      "n": "ion",
+      "ag": ""
+     },
+     {
+      "n": "Paincakes",
+      "ag": ""
+     },
+     {
+      "n": "v1c",
+      "ag": ""
+     },
+     {
+      "n": "exa",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "icy",
+      "ag": ""
+     },
+     {
+      "n": "zerona",
+      "ag": ""
+     },
+     {
+      "n": "nerve",
+      "ag": ""
+     },
+     {
+      "n": "Spaz",
+      "ag": ""
+     },
+     {
+      "n": "neT",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "ENVY",
+    "WC"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "795640",
    "a": "VARREL",
@@ -223,7 +289,10 @@
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
    "ph": "Playoffs–Lower Round 1",
    "ts": 1796198400000,
-   "url": "https://www.vlr.gg/795643/for-you-vs-tobe-gaming-vct-2027-pacific-kickoff-korea-qualifier-lr1"
+   "url": "https://www.vlr.gg/795643/for-you-vs-tobe-gaming-vct-2027-pacific-kickoff-korea-qualifier-lr1",
+   "bo": "3",
+   "evu": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
+   "fz": 1
   },
   {
    "id": "795644",
@@ -312,6 +381,17 @@
    "ph": "Playoffs–Semifinals (B)",
    "ts": 1796311800000,
    "url": "https://www.vlr.gg/795821/natus-vincere-junior-vs-f9-eicar-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-b"
+  },
+  {
+   "id": "795818",
+   "a": "MIR",
+   "b": "CGN Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
+   "ph": "Playoffs–Semifinals (A)",
+   "ts": 1796319000000,
+   "url": "https://www.vlr.gg/795818/mir-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-a"
   }
  ],
  "results": [
@@ -2694,7 +2774,7 @@
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Decider (B)",
-   "ts": 1796063400000,
+   "ts": 1796059800000,
    "url": "https://www.vlr.gg/793642/pcific-esports-vs-be-ikta-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-decider-b",
    "mp": [
     {
@@ -3263,7 +3343,7 @@
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Decider (A)",
-   "ts": 1796052600000,
+   "ts": 1796049000000,
    "url": "https://www.vlr.gg/793637/trigon-titans-vs-fire-flux-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-decider-a",
    "mp": [
     {
@@ -4846,7 +4926,9 @@
   "REJECT": "https://owcdn.net/img/62a4139de7f7e.png",
   "For You": "https://owcdn.net/img/6b0d2dfed1c82.png",
   "DetonatioN FocusMe": "https://owcdn.net/img/63972e548cdc9.png",
-  "Murash Gaming": "https://owcdn.net/img/697f337f890f1.png"
+  "Murash Gaming": "https://owcdn.net/img/697f337f890f1.png",
+  "QT DIG∞": "https://owcdn.net/img/67f4e2e7b3802.png",
+  "LFT": ""
  },
  "colors": {
   "Fire Flux Esports": "#18d7f5",
@@ -4870,7 +4952,8 @@
   "REJECT": "",
   "For You": "#ffc958",
   "DetonatioN FocusMe": "#2569f2",
-  "Murash Gaming": ""
+  "Murash Gaming": "",
+  "QT DIG∞": "#e90012"
  },
  "agents": {
   "gekko": {
@@ -6056,13 +6139,6 @@
  },
  "fu": [
   {
-   "id": "793737",
-   "a": "ENVY",
-   "b": "Wildcard",
-   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
-  },
-  {
    "id": "795640",
    "a": "VARREL",
    "b": "KIWOOM DRX",
@@ -6144,14 +6220,14 @@
    "a": "MIR",
    "b": "CGN Esports",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796322600000
+   "ts": 1796319000000
   },
   {
    "id": "795822",
    "a": "UCAM Esports Club",
    "b": "Barça eSports",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796322600000
+   "ts": 1796319000000
   },
   {
    "id": "792050",
@@ -6263,7 +6339,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796063400000
+   "ts": 1796059800000
   },
   {
    "id": "793637",
@@ -6272,7 +6348,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796052600000
+   "ts": 1796049000000
   },
   {
    "id": "795636",
@@ -6344,7 +6420,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1795977000000
+   "ts": 1795973400000
   },
   {
    "id": "795584",
@@ -6371,7 +6447,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1795966200000
+   "ts": 1795962600000
   },
   {
    "id": "793802",
@@ -6380,7 +6456,7 @@
    "sa": "3",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795951800000
+   "ts": 1795948200000
   },
   {
    "id": "790435",
@@ -6434,7 +6510,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795894200000
+   "ts": 1795890600000
   },
   {
    "id": "795392",
@@ -6443,7 +6519,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795894200000
+   "ts": 1795890600000
   },
   {
    "id": "795393",
@@ -6452,7 +6528,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795894200000
+   "ts": 1795890600000
   },
   {
    "id": "795388",
@@ -6488,7 +6564,7 @@
    "sa": "1",
    "sb": "3",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795861800000
+   "ts": 1795858200000
   },
   {
    "id": "790437",
@@ -6551,7 +6627,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795807800000
+   "ts": 1795804200000
   },
   {
    "id": "794998",
@@ -6596,7 +6672,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795786200000
+   "ts": 1795782600000
   },
   {
    "id": "793807",
@@ -6605,7 +6681,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - South Asia Qualifier",
-   "ts": 1795775400000
+   "ts": 1795771800000
   },
   {
    "id": "792043",
