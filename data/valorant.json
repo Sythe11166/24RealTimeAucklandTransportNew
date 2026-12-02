@@ -1,6 +1,131 @@
 {
- "updated": "2026-12-02T00:17:35.181Z",
- "live": [],
+ "updated": "2026-12-02T00:19:13.331Z",
+ "live": [
+  {
+   "id": "793738",
+   "a": "Shopify Rebellion Black",
+   "b": "counterfeit",
+   "sa": "0",
+   "sb": "0",
+   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
+   "ph": "Playoffs –Upper Quarterfinals",
+   "ts": 1796171400000,
+   "url": "https://www.vlr.gg/793738/shopify-rebellion-black-vs-counterfeit-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubqf",
+   "mp": [
+    {
+     "n": "Sunset",
+     "a": 0,
+     "b": 1,
+     "st": "l"
+    },
+    {
+     "n": "Lotus",
+     "st": "n"
+    },
+    {
+     "n": "Summit",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
+   "bo": "3",
+   "vt": [
+    [
+     "x",
+     "FAKE",
+     "Abyss"
+    ],
+    [
+     "x",
+     "SRB",
+     "Haven"
+    ],
+    [
+     "p",
+     "FAKE",
+     "Sunset"
+    ],
+    [
+     "p",
+     "SRB",
+     "Lotus"
+    ],
+    [
+     "x",
+     "FAKE",
+     "Bind"
+    ],
+    [
+     "x",
+     "SRB",
+     "Corrode"
+    ],
+    [
+     "d",
+     "",
+     "Summit"
+    ]
+   ],
+   "pl": {
+    "a": [
+     {
+      "n": "zander",
+      "ag": "omen"
+     },
+     {
+      "n": "Boni",
+      "ag": "neon"
+     },
+     {
+      "n": "Smoke",
+      "ag": "cypher"
+     },
+     {
+      "n": "Kyu",
+      "ag": "sova"
+     },
+     {
+      "n": "NiSMO",
+      "ag": "kayo"
+     }
+    ],
+    "b": [
+     {
+      "n": "om3y",
+      "ag": "chamber"
+     },
+     {
+      "n": "cuz",
+      "ag": "sage"
+     },
+     {
+      "n": "Zoestol",
+      "ag": "omen"
+     },
+     {
+      "n": "Dark3st",
+      "ag": "sova"
+     },
+     {
+      "n": "Zamal",
+      "ag": "neon"
+     }
+    ]
+   },
+   "tg": [
+    "SRB",
+    "FAKE"
+   ],
+   "nk": 1,
+   "rd": [
+    [
+     "b",
+     "e"
+    ]
+   ],
+   "rdm": "Sunset"
+  }
+ ],
  "upcoming": [
   {
    "id": "793737",
@@ -54,57 +179,6 @@
    "fz": 1
   },
   {
-   "id": "793738",
-   "a": "Shopify Rebellion Black",
-   "b": "counterfeit",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ph": "Playoffs –Upper Quarterfinals",
-   "ts": 1796171400000,
-   "url": "https://www.vlr.gg/793738/shopify-rebellion-black-vs-counterfeit-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubqf",
-   "vt": [
-    [
-     "x",
-     "FAKE",
-     "Abyss"
-    ],
-    [
-     "x",
-     "SRB",
-     "Haven"
-    ],
-    [
-     "p",
-     "FAKE",
-     "Sunset"
-    ],
-    [
-     "p",
-     "SRB",
-     "Lotus"
-    ],
-    [
-     "x",
-     "FAKE",
-     "Bind"
-    ],
-    [
-     "x",
-     "SRB",
-     "Corrode"
-    ],
-    [
-     "d",
-     "",
-     "Summit"
-    ]
-   ],
-   "bo": "3",
-   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
-  {
    "id": "795640",
    "a": "VARREL",
    "b": "KIWOOM DRX",
@@ -131,7 +205,10 @@
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Quarterfinals",
    "ts": 1796194800000,
-   "url": "https://www.vlr.gg/795959/amenochihare-vs-reject-vct-2027-pacific-kickoff-japan-qualifier-ubqf"
+   "url": "https://www.vlr.gg/795959/amenochihare-vs-reject-vct-2027-pacific-kickoff-japan-qualifier-ubqf",
+   "bo": "3",
+   "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
+   "fz": 1
   },
   {
    "id": "795643",
@@ -220,6 +297,17 @@
    "ph": "Playoffs–Semifinals (A)",
    "ts": 1796311200000,
    "url": "https://www.vlr.gg/795817/eintracht-frankfurt-vs-mandatory-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-a"
+  },
+  {
+   "id": "795821",
+   "a": "Natus Vincere Junior",
+   "b": "F9 EICAR",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
+   "ph": "Playoffs–Semifinals (B)",
+   "ts": 1796311200000,
+   "url": "https://www.vlr.gg/795821/natus-vincere-junior-vs-f9-eicar-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-b"
   }
  ],
  "results": [
@@ -4913,7 +5001,7 @@
   "u": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-  "at": 1796169571042,
+  "at": 1796170751996,
   "r": [
    {
     "r": "Round of 32 (A)",
@@ -5967,13 +6055,6 @@
    "id": "793737",
    "a": "ENVY",
    "b": "Wildcard",
-   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
-  },
-  {
-   "id": "793738",
-   "a": "Shopify Rebellion Black",
-   "b": "counterfeit",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ts": 1796171400000
   },
