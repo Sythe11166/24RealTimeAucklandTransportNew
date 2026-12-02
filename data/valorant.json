@@ -1,232 +1,6 @@
 {
- "updated": "2026-12-02T02:32:57.865Z",
+ "updated": "2026-12-02T02:34:35.011Z",
  "live": [
-  {
-   "id": "793738",
-   "a": "Shopify Rebellion Black",
-   "b": "counterfeit",
-   "sa": "0",
-   "sb": "1",
-   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ph": "Playoffs –Upper Quarterfinals",
-   "ts": 1796171400000,
-   "url": "https://www.vlr.gg/793738/shopify-rebellion-black-vs-counterfeit-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubqf",
-   "mp": [
-    {
-     "n": "Sunset",
-     "a": 12,
-     "b": 14,
-     "st": "d"
-    },
-    {
-     "n": "Lotus",
-     "a": 13,
-     "b": 13,
-     "st": "l"
-    },
-    {
-     "n": "Summit",
-     "st": "n"
-    }
-   ],
-   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
-   "bo": "3",
-   "vt": [
-    [
-     "x",
-     "FAKE",
-     "Abyss"
-    ],
-    [
-     "x",
-     "SRB",
-     "Haven"
-    ],
-    [
-     "p",
-     "FAKE",
-     "Sunset"
-    ],
-    [
-     "p",
-     "SRB",
-     "Lotus"
-    ],
-    [
-     "x",
-     "FAKE",
-     "Bind"
-    ],
-    [
-     "x",
-     "SRB",
-     "Corrode"
-    ],
-    [
-     "d",
-     "",
-     "Summit"
-    ]
-   ],
-   "pl": {
-    "a": [
-     {
-      "n": "zander",
-      "ag": "viper"
-     },
-     {
-      "n": "Boni",
-      "ag": "raze"
-     },
-     {
-      "n": "Smoke",
-      "ag": "vyse"
-     },
-     {
-      "n": "Kyu",
-      "ag": "fade"
-     },
-     {
-      "n": "NiSMO",
-      "ag": "omen"
-     }
-    ],
-    "b": [
-     {
-      "n": "om3y",
-      "ag": "vyse"
-     },
-     {
-      "n": "cuz",
-      "ag": "fade"
-     },
-     {
-      "n": "Zoestol",
-      "ag": "omen"
-     },
-     {
-      "n": "Dark3st",
-      "ag": "skye"
-     },
-     {
-      "n": "Zamal",
-      "ag": "neon"
-     }
-    ]
-   },
-   "tg": [
-    "SRB",
-    "FAKE"
-   ],
-   "nk": 1,
-   "rd": [
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "b",
-     "t"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ]
-   ],
-   "rdm": "Lotus"
-  },
   {
    "id": "793737",
    "a": "ENVY",
@@ -252,7 +26,7 @@
     },
     {
      "n": "Summit",
-     "a": 0,
+     "a": 1,
      "b": 4,
      "st": "l"
     }
@@ -363,6 +137,10 @@
     [
      "b",
      "e"
+    ],
+    [
+     "a",
+     "b"
     ]
    ],
    "rdm": "Summit"
@@ -516,6 +294,453 @@
   }
  ],
  "results": [
+  {
+   "id": "793738",
+   "a": "Shopify Rebellion Black",
+   "b": "counterfeit",
+   "sa": "0",
+   "sb": "2",
+   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
+   "ph": "Playoffs –Upper Quarterfinals",
+   "ts": 1796170500000,
+   "url": "https://www.vlr.gg/793738/shopify-rebellion-black-vs-counterfeit-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubqf",
+   "mp": [
+    {
+     "n": "Sunset",
+     "a": 12,
+     "b": 14
+    },
+    {
+     "n": "Lotus",
+     "a": 13,
+     "b": 15
+    }
+   ],
+   "sm": [
+    {
+     "n": "Sunset",
+     "a": 12,
+     "b": 14,
+     "pa": [
+      {
+       "n": "Smoke",
+       "k": 23,
+       "d": 14,
+       "a": 10,
+       "ag": "cypher"
+      },
+      {
+       "n": "NiSMO",
+       "k": 23,
+       "d": 15,
+       "a": 16,
+       "ag": "kayo"
+      },
+      {
+       "n": "Boni",
+       "k": 19,
+       "d": 20,
+       "a": 5,
+       "ag": "neon"
+      },
+      {
+       "n": "zander",
+       "k": 17,
+       "d": 17,
+       "a": 9,
+       "ag": "omen"
+      },
+      {
+       "n": "Kyu",
+       "k": 12,
+       "d": 17,
+       "a": 10,
+       "ag": "sova"
+      }
+     ],
+     "pb": [
+      {
+       "n": "Zamal",
+       "k": 25,
+       "d": 20,
+       "a": 5,
+       "ag": "neon"
+      },
+      {
+       "n": "cuz",
+       "k": 18,
+       "d": 18,
+       "a": 8,
+       "ag": "sage"
+      },
+      {
+       "n": "Zoestol",
+       "k": 15,
+       "d": 15,
+       "a": 8,
+       "ag": "omen"
+      },
+      {
+       "n": "Dark3st",
+       "k": 13,
+       "d": 21,
+       "a": 17,
+       "ag": "sova"
+      },
+      {
+       "n": "om3y",
+       "k": 12,
+       "d": 20,
+       "a": 3,
+       "ag": "chamber"
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "b"
+      ],
+      [
+       "b",
+       "b"
+      ],
+      [
+       "b",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ]
+     ]
+    },
+    {
+     "n": "Lotus",
+     "a": 13,
+     "b": 15,
+     "pa": [
+      {
+       "n": "zander",
+       "k": 29,
+       "d": 22,
+       "a": 8,
+       "ag": "viper"
+      },
+      {
+       "n": "Boni",
+       "k": 19,
+       "d": 21,
+       "a": 10,
+       "ag": "raze"
+      },
+      {
+       "n": "Kyu",
+       "k": 18,
+       "d": 18,
+       "a": 9,
+       "ag": "fade"
+      },
+      {
+       "n": "NiSMO",
+       "k": 18,
+       "d": 23,
+       "a": 19,
+       "ag": "omen"
+      },
+      {
+       "n": "Smoke",
+       "k": 18,
+       "d": 23,
+       "a": 14,
+       "ag": "vyse"
+      }
+     ],
+     "pb": [
+      {
+       "n": "Zamal",
+       "k": 28,
+       "d": 21,
+       "a": 9,
+       "ag": "neon"
+      },
+      {
+       "n": "cuz",
+       "k": 27,
+       "d": 20,
+       "a": 8,
+       "ag": "fade"
+      },
+      {
+       "n": "Dark3st",
+       "k": 22,
+       "d": 21,
+       "a": 12,
+       "ag": "skye"
+      },
+      {
+       "n": "om3y",
+       "k": 15,
+       "d": 19,
+       "a": 15,
+       "ag": "vyse"
+      },
+      {
+       "n": "Zoestol",
+       "k": 15,
+       "d": 21,
+       "a": 12,
+       "ag": "omen"
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "t"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "tg": [
+    "SRB",
+    "FAKE"
+   ],
+   "vt": [
+    [
+     "x",
+     "FAKE",
+     "Abyss"
+    ],
+    [
+     "x",
+     "SRB",
+     "Haven"
+    ],
+    [
+     "p",
+     "FAKE",
+     "Sunset"
+    ],
+    [
+     "p",
+     "SRB",
+     "Lotus"
+    ],
+    [
+     "x",
+     "FAKE",
+     "Bind"
+    ],
+    [
+     "x",
+     "SRB",
+     "Corrode"
+    ],
+    [
+     "d",
+     "",
+     "Summit"
+    ]
+   ],
+   "bo": "3",
+   "smt": 1796178871590,
+   "et": 1796178872791
+  },
   {
    "id": "793735",
    "a": "Cloud9",
@@ -4411,578 +4636,6 @@
     "2B",
     "NOA"
    ]
-  },
-  {
-   "id": "795635",
-   "a": "Nongshim RedForce",
-   "b": "For You",
-   "sa": "2",
-   "sb": "1",
-   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ph": "Playoffs–Upper Quarterfinals",
-   "ts": 1796027700000,
-   "url": "https://www.vlr.gg/795635/nongshim-redforce-vs-for-you-vct-2027-pacific-kickoff-korea-qualifier-ubqf",
-   "mp": [
-    {
-     "n": "Haven",
-     "a": 9,
-     "b": 13
-    },
-    {
-     "n": "Corrode",
-     "a": 13,
-     "b": 7
-    },
-    {
-     "n": "Sunset",
-     "a": 13,
-     "b": 9
-    }
-   ],
-   "sm": [
-    {
-     "n": "Haven",
-     "a": 9,
-     "b": 13,
-     "pa": [
-      {
-       "n": "Francis",
-       "k": 18,
-       "d": 15,
-       "a": 6,
-       "ag": "yoru"
-      },
-      {
-       "n": "Rb",
-       "k": 17,
-       "d": 17,
-       "a": 4,
-       "ag": "omen"
-      },
-      {
-       "n": "Ivy",
-       "k": 12,
-       "d": 16,
-       "a": 6,
-       "ag": "cypher"
-      },
-      {
-       "n": "Xross",
-       "k": 11,
-       "d": 17,
-       "a": 4,
-       "ag": "sova"
-      },
-      {
-       "n": "UdoTan",
-       "k": 11,
-       "d": 18,
-       "a": 2,
-       "ag": "neon"
-      }
-     ],
-     "pb": [
-      {
-       "n": "DaNa",
-       "k": 23,
-       "d": 15,
-       "a": 8,
-       "ag": "omen"
-      },
-      {
-       "n": "Jiha",
-       "k": 18,
-       "d": 14,
-       "a": 4,
-       "ag": "phoenix"
-      },
-      {
-       "n": "Beom",
-       "k": 18,
-       "d": 15,
-       "a": 5,
-       "ag": "neon"
-      },
-      {
-       "n": "Haemul",
-       "k": 14,
-       "d": 11,
-       "a": 5,
-       "ag": "cypher"
-      },
-      {
-       "n": "Kitsch",
-       "k": 11,
-       "d": 13,
-       "a": 6,
-       "ag": "sova"
-      }
-     ],
-     "rd": [
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "a",
-       "b"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "b"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ]
-     ]
-    },
-    {
-     "n": "Corrode",
-     "a": 13,
-     "b": 7,
-     "pa": [
-      {
-       "n": "Ivy",
-       "k": 22,
-       "d": 12,
-       "a": 10,
-       "ag": "viper"
-      },
-      {
-       "n": "Xross",
-       "k": 18,
-       "d": 11,
-       "a": 6,
-       "ag": "fade"
-      },
-      {
-       "n": "UdoTan",
-       "k": 18,
-       "d": 13,
-       "a": 6,
-       "ag": "neon"
-      },
-      {
-       "n": "Francis",
-       "k": 15,
-       "d": 16,
-       "a": 10,
-       "ag": "yoru"
-      },
-      {
-       "n": "Rb",
-       "k": 11,
-       "d": 13,
-       "a": 11,
-       "ag": "omen"
-      }
-     ],
-     "pb": [
-      {
-       "n": "Beom",
-       "k": 16,
-       "d": 16,
-       "a": 5,
-       "ag": "neon"
-      },
-      {
-       "n": "Kitsch",
-       "k": 14,
-       "d": 18,
-       "a": 7,
-       "ag": "fade"
-      },
-      {
-       "n": "DaNa",
-       "k": 13,
-       "d": 16,
-       "a": 8,
-       "ag": "omen"
-      },
-      {
-       "n": "Jiha",
-       "k": 11,
-       "d": 17,
-       "a": 5,
-       "ag": "hush"
-      },
-      {
-       "n": "Haemul",
-       "k": 11,
-       "d": 17,
-       "a": 3,
-       "ag": "viper"
-      }
-     ],
-     "rd": [
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "b"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "b"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "b"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ]
-     ]
-    },
-    {
-     "n": "Sunset",
-     "a": 13,
-     "b": 9,
-     "pa": [
-      {
-       "n": "Ivy",
-       "k": 27,
-       "d": 11,
-       "a": 2,
-       "ag": "viper"
-      },
-      {
-       "n": "UdoTan",
-       "k": 27,
-       "d": 14,
-       "a": 9,
-       "ag": "neon"
-      },
-      {
-       "n": "Rb",
-       "k": 13,
-       "d": 14,
-       "a": 2,
-       "ag": "chamber"
-      },
-      {
-       "n": "Francis",
-       "k": 11,
-       "d": 12,
-       "a": 12,
-       "ag": "fade"
-      },
-      {
-       "n": "Xross",
-       "k": 10,
-       "d": 13,
-       "a": 12,
-       "ag": "omen"
-      }
-     ],
-     "pb": [
-      {
-       "n": "Beom",
-       "k": 20,
-       "d": 18,
-       "a": 7,
-       "ag": "neon"
-      },
-      {
-       "n": "DaNa",
-       "k": 15,
-       "d": 16,
-       "a": 6,
-       "ag": "omen"
-      },
-      {
-       "n": "Jiha",
-       "k": 15,
-       "d": 18,
-       "a": 8,
-       "ag": "hush"
-      },
-      {
-       "n": "Kitsch",
-       "k": 11,
-       "d": 18,
-       "a": 2,
-       "ag": "fade"
-      },
-      {
-       "n": "Haemul",
-       "k": 3,
-       "d": 18,
-       "a": 4,
-       "ag": "cypher"
-      }
-     ],
-     "rd": [
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "b"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ]
-     ]
-    }
-   ],
-   "vt": [
-    [
-     "x",
-     "FY",
-     "Bind"
-    ],
-    [
-     "x",
-     "NS",
-     "Lotus"
-    ],
-    [
-     "p",
-     "FY",
-     "Haven"
-    ],
-    [
-     "p",
-     "NS",
-     "Corrode"
-    ],
-    [
-     "x",
-     "FY",
-     "Abyss"
-    ],
-    [
-     "x",
-     "NS",
-     "Summit"
-    ],
-    [
-     "d",
-     "",
-     "Sunset"
-    ]
-   ],
-   "bo": "3",
-   "smt": 1796099468565,
-   "tg": [
-    "NS",
-    "FY"
-   ]
   }
  ],
  "news": [
@@ -5206,890 +4859,167 @@
  },
  "vct": "https://owcdn.net/img/65ab59620a233.png",
  "br": {
-  "u": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
-  "rg": "Pacific",
-  "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-  "at": 1796178776584,
+  "u": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
+  "rg": "Americas",
+  "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
+  "at": 1796178873729,
   "r": [
    {
-    "r": "Round of 32 (A)",
+    "r": "Round 1 (0-0)",
     "m": [
      [
-      "SPD",
-      "Born Hater",
+      "Cloud9",
+      "counterfeit",
       2,
-      13,
+      0,
       "d"
      ],
      [
-      "CLAY",
-      "XoX",
+      "ENVY",
+      "Yellow Dragon Gaming",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "YFP",
+      "Wildcard",
+      2,
       1,
-      13,
       "d"
      ],
      [
-      "BIG BANANA",
-      "Cute Gorilla",
+      "QoR",
+      "Oafs",
+      0,
       2,
-      13,
       "d"
      ],
      [
-      "SIMB",
-      "인생패배자",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "Nerd famliy",
-      "Celestia Comet",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "Pronus E-Sports",
-      "미자",
-      3,
-      13,
-      "d"
-     ],
-     [
-      "Kawaii Heroes",
-      "Zest academy",
-      9,
-      13,
-      "d"
-     ],
-     [
-      "Project_Lagrange",
-      "WGS X",
-      10,
-      13,
-      "d"
-     ],
-     [
-      "30 Attack",
-      "NOPROBLEM",
-      13,
-      0,
-      "d"
-     ],
-     [
-      "X1 project",
-      "Dplus Esports",
+      "Shopify Rebellion Black",
+      "Xora Esports",
       2,
-      13,
-      "d"
-     ],
-     [
-      "Provit",
-      "FENRIR",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "정권으로 세계정복",
-      "Hermanos",
-      9,
-      13,
-      "d"
-     ],
-     [
-      "Team ARCHE",
-      "오합지졸",
-      10,
-      13,
-      "d"
-     ],
-     [
-      "IMCOOKIE",
-      "CNEsports",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "EOS",
-      "For a 711",
-      0,
       0,
       "d"
      ],
      [
-      "APA",
-      "NoPlan",
-      10,
-      13,
-      "d"
-     ],
-     [
-      "X1 project",
-      "BIG BANANA",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "HP",
-      "Zest academy",
+      "Shopify Rebellion Gold",
+      "Maryville University",
       0,
-      0,
+      2,
       "d"
      ],
      [
-      "Team ANI",
-      "VM",
-      13,
-      6,
-      "d"
-     ],
-     [
-      "인생패배자",
-      "NOPROBLEM",
-      13,
-      10,
-      "d"
-     ],
-     [
-      "Nerd famliy",
-      "NURI E-Sports Academy",
-      8,
-      13,
-      "d"
-     ],
-     [
-      "FENRIR",
-      "db",
-      18,
-      16,
-      "d"
-     ],
-     [
-      "SIMB",
-      "BoxBox",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "Kawaii Heroes",
-      "FrankBurger",
-      3,
-      13,
-      "d"
-     ],
-     [
-      "SPD",
-      "Hamster SU",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "Hermanos",
-      "XoX",
+      "FlyQuest",
+      "Masterclass",
+      2,
       1,
-      13,
       "d"
      ],
      [
-      "bbiribbiri",
-      "Good Game",
-      11,
-      13,
+      "SaD Esports",
+      "Winthrop University",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Round 2 (1-0)",
+    "m": [
+     [
+      "Winthrop University",
+      "YFP",
+      0,
+      2,
       "d"
      ],
      [
-      "APA",
-      "1stgeneration",
+      "FlyQuest",
+      "ENVY",
       1,
-      13,
-      "d"
-     ],
-     [
-      "SGA",
-      "Innate",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "미자",
-      "Provit",
-      13,
-      5,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Round of 32 (B)",
-    "m": [
-     [
-      "hunters",
-      "PB",
-      13,
       2,
       "d"
      ],
      [
-      "Hamster SU",
-      "WSE",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "Vex E-Sports",
-      "1stgeneration",
-      4,
-      13,
-      "d"
-     ],
-     [
-      "Innate",
-      "FrankBurger",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "Axe",
-      "Silent Nova",
-      7,
-      13,
-      "d"
-     ],
-     [
-      "ez4us",
-      "SGA",
-      15,
-      13,
-      "d"
-     ],
-     [
-      "bbiribbiri",
-      "RETURNS",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "Blue Jeans",
-      "Team ANI",
-      13,
-      11,
-      "d"
-     ],
-     [
-      "SHERPA",
-      "TEAM QQ",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "VM",
-      "HP",
-      0,
-      0,
-      "d"
-     ],
-     [
-      "BoxBox",
-      "NURI E-Sports Academy",
-      11,
-      13,
-      "d"
-     ],
-     [
-      "PSIM E-SPORTS",
-      "db",
-      13,
-      11,
-      "d"
-     ],
-     [
-      "Nirvana",
-      "Frontier",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "4kb",
-      "Not Outdone Anywhere",
-      9,
-      13,
-      "d"
-     ],
-     [
-      "IDesports",
-      "HAIL MARY",
-      13,
-      10,
-      "d"
-     ],
-     [
-      "Vex E-Sports",
-      "PB",
-      14,
-      16,
-      "d"
-     ],
-     [
-      "SHERPA",
-      "PSIM E-SPORTS",
-      13,
-      2,
-      "d"
-     ],
-     [
-      "Axe",
-      "Team ARCHE",
-      8,
-      13,
-      "d"
-     ],
-     [
-      "Silent Nova",
-      "ez4us",
-      0,
-      0,
-      "d"
-     ],
-     [
-      "Project_Lagrange",
-      "Blue Jeans",
-      6,
-      13,
-      "d"
-     ],
-     [
-      "CLAY",
-      "CNEsports",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "HAIL MARY",
-      "Born Hater",
-      12,
-      14,
-      "d"
-     ],
-     [
-      "WSE",
-      "hunters",
+      "Oafs",
+      "Shopify Rebellion Black",
       1,
-      13,
+      2,
       "d"
      ],
      [
-      "RETURNS",
-      "Dplus Esports",
+      "Cloud9",
+      "Maryville University",
+      2,
       0,
-      13,
-      "d"
-     ],
-     [
-      "4kb",
-      "Celestia Comet",
-      13,
-      11,
-      "d"
-     ],
-     [
-      "WGS X",
-      "TEAM QQ",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "Cute Gorilla",
-      "오합지졸",
-      9,
-      13,
-      "d"
-     ],
-     [
-      "Frontier",
-      "Nirvana",
-      10,
-      13,
-      "d"
-     ],
-     [
-      "NoPlan",
-      "Pronus E-Sports",
-      13,
-      5,
       "d"
      ]
     ]
    },
    {
-    "r": "Round of 16 (A)",
+    "r": "Round 2 (0-1)",
     "m": [
      [
-      "Born Hater",
-      "XoX",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "Cute Gorilla",
-      "SIMB",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "Nerd famliy",
-      "미자",
-      8,
-      13,
-      "d"
-     ],
-     [
-      "Zest academy",
-      "WGS X",
-      17,
-      15,
-      "d"
-     ],
-     [
-      "30 Attack",
-      "Dplus Esports",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "Provit",
-      "Hermanos",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "오합지졸",
-      "IMCOOKIE",
-      9,
-      13,
-      "d"
-     ],
-     [
-      "EOS",
-      "NoPlan",
-      5,
-      13,
-      "d"
-     ],
-     [
-      "정권으로 세계정복",
-      "X1 project",
-      0,
-      0,
-      "d"
-     ],
-     [
-      "Zest academy",
-      "Team ANI",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "인생패배자",
-      "NURI E-Sports Academy",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "FENRIR",
-      "SIMB",
-      6,
-      13,
-      "d"
-     ],
-     [
-      "FrankBurger",
-      "Hamster SU",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "XoX",
-      "Good Game",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "1stgeneration",
-      "SGA",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "미자",
-      "IMCOOKIE",
+      "Yellow Dragon Gaming",
+      "Wildcard",
       1,
-      13,
+      2,
+      "d"
+     ],
+     [
+      "QoR",
+      "Shopify Rebellion Gold",
+      2,
+      1,
+      "d"
+     ],
+     [
+      "Xora Esports",
+      "SaD Esports",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "Masterclass",
+      "counterfeit",
+      0,
+      2,
       "d"
      ]
     ]
    },
    {
-    "r": "Round of 16 (B)",
+    "r": "Round 3 (1-1)",
     "m": [
      [
-      "hunters",
-      "Hamster SU",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "1stgeneration",
-      "FrankBurger",
-      7,
-      13,
-      "d"
-     ],
-     [
-      "Silent Nova",
-      "ez4us",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "bbiribbiri",
-      "Blue Jeans",
+      "counterfeit",
+      "FlyQuest",
       2,
-      13,
-      "d"
-     ],
-     [
-      "SHERPA",
-      "HP",
-      13,
       0,
       "d"
      ],
      [
-      "NURI E-Sports Academy",
-      "PSIM E-SPORTS",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "Nirvana",
-      "Not Outdone Anywhere",
+      "Wildcard",
+      "Winthrop University",
       2,
-      13,
-      "d"
-     ],
-     [
-      "IDesports",
-      "Good Game",
-      13,
-      11,
-      "d"
-     ],
-     [
-      "EOS",
-      "PB",
-      2,
-      13,
-      "d"
-     ],
-     [
-      "SHERPA",
-      "Team ARCHE",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "ez4us",
-      "Blue Jeans",
-      15,
-      13,
-      "d"
-     ],
-     [
-      "CNEsports",
-      "Born Hater",
-      2,
-      13,
-      "d"
-     ],
-     [
-      "hunters",
-      "Dplus Esports",
-      16,
-      18,
-      "d"
-     ],
-     [
-      "4kb",
-      "WGS X",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "오합지졸",
-      "Nirvana",
-      6,
-      13,
-      "d"
-     ],
-     [
-      "NoPlan",
-      "IDesports",
-      4,
-      13,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Quarterfinals (A)",
-    "m": [
-     [
-      "Born Hater",
-      "SIMB",
-      13,
-      9,
-      "d"
-     ],
-     [
-      "미자",
-      "Zest academy",
-      11,
-      13,
-      "d"
-     ],
-     [
-      "30 Attack",
-      "Provit",
-      13,
-      3,
-      "d"
-     ],
-     [
-      "IMCOOKIE",
-      "NoPlan",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "X1 project",
-      "Zest academy",
-      7,
-      13,
-      "d"
-     ],
-     [
-      "인생패배자",
-      "SIMB",
-      2,
-      13,
-      "d"
-     ],
-     [
-      "FrankBurger",
-      "XoX",
-      8,
-      13,
-      "d"
-     ],
-     [
-      "1stgeneration",
-      "IMCOOKIE",
-      7,
-      13,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Quarterfinals (B)",
-    "m": [
-     [
-      "hunters",
-      "FrankBurger",
-      13,
-      5,
-      "d"
-     ],
-     [
-      "Silent Nova",
-      "Blue Jeans",
-      9,
-      13,
-      "d"
-     ],
-     [
-      "SHERPA",
-      "NURI E-Sports Academy",
-      13,
-      2,
-      "d"
-     ],
-     [
-      "Not Outdone Anywhere",
-      "IDesports",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "PB",
-      "SHERPA",
-      6,
-      13,
-      "d"
-     ],
-     [
-      "ez4us",
-      "Born Hater",
-      4,
-      13,
-      "d"
-     ],
-     [
-      "Dplus Esports",
-      "4kb",
-      0,
       0,
       "d"
      ],
      [
-      "Nirvana",
-      "IDesports",
-      3,
-      13,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Semifinals (A)",
-    "m": [
-     [
-      "Born Hater",
-      "Zest academy",
-      8,
-      13,
+      "Oafs",
+      "SaD Esports",
+      2,
+      0,
       "d"
      ],
      [
-      "30 Attack",
-      "IMCOOKIE",
-      13,
-      7,
-      "d"
-     ],
-     [
-      "Zest academy",
-      "SIMB",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "XoX",
-      "IMCOOKIE",
-      12,
-      14,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Semifinals (B)",
-    "m": [
-     [
-      "hunters",
-      "Blue Jeans",
-      13,
-      4,
-      "d"
-     ],
-     [
-      "SHERPA",
-      "Not Outdone Anywhere",
-      4,
-      13,
-      "d"
-     ],
-     [
-      "SHERPA",
-      "Born Hater",
-      13,
-      8,
-      "d"
-     ],
-     [
-      "Dplus Esports",
-      "IDesports",
-      13,
-      6,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Grand Final (A)",
-    "m": [
-     [
-      "Zest academy",
-      "30 Attack",
-      11,
-      13,
-      "d"
-     ],
-     [
-      "Zest academy",
-      "IMCOOKIE",
-      12,
-      14,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Grand Final (B)",
-    "m": [
-     [
-      "hunters",
-      "Not Outdone Anywhere",
-      12,
-      14,
-      "d"
-     ],
-     [
-      "SHERPA",
-      "Dplus Esports",
-      11,
-      13,
+      "Maryville University",
+      "QoR",
+      0,
+      2,
       "d"
      ]
     ]
@@ -6098,32 +5028,32 @@
     "r": "Upper Quarterfinals",
     "m": [
      [
-      "Nongshim RedForce",
-      "For You",
+      "Cloud9",
+      "QoR",
       2,
-      1,
+      0,
       "d"
      ],
      [
-      "ToBe Gaming",
-      "Not Outdone Anywhere",
+      "YFP",
+      "Oafs",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Shopify Rebellion Black",
+      "counterfeit",
       0,
       2,
       "d"
      ],
      [
-      "VARREL",
-      "Dplus Esports",
-      2,
+      "ENVY",
+      "Wildcard",
       1,
-      "d"
-     ],
-     [
-      "KIWOOM DRX",
-      "30 Attack",
-      2,
-      0,
-      "d"
+      1,
+      "l"
      ]
     ]
    },
@@ -6131,15 +5061,15 @@
     "r": "Upper Semifinals",
     "m": [
      [
-      "Nongshim RedForce",
-      "Not Outdone Anywhere",
-      2,
-      1,
-      "d"
+      "Cloud9",
+      "YFP",
+      0,
+      0,
+      "u"
      ],
      [
-      "VARREL",
-      "KIWOOM DRX",
+      "TBD",
+      "counterfeit",
       0,
       0,
       "u"
@@ -6150,15 +5080,15 @@
     "r": "Lower Round 1",
     "m": [
      [
-      "For You",
-      "ToBe Gaming",
+      "QoR",
+      "Oafs",
       0,
       0,
       "u"
      ],
      [
-      "Dplus Esports",
-      "30 Attack",
+      "TBD",
+      "Shopify Rebellion Black",
       0,
       0,
       "u"
@@ -6176,7 +5106,7 @@
       "u"
      ],
      [
-      "Not Outdone Anywhere",
+      "TBD",
       "TBD",
       0,
       0,
@@ -6188,7 +5118,7 @@
     "r": "Upper Final",
     "m": [
      [
-      "Nongshim RedForce",
+      "TBD",
       "TBD",
       0,
       0,
@@ -6234,28 +5164,8 @@
    }
   ],
   "x": [
-   "SIMB",
-   "미자",
-   "Provit",
-   "NoPlan",
-   "FrankBurger",
-   "Silent Nova",
-   "NURI E-Sports Academy",
-   "IDesports",
-   "Born Hater",
-   "IMCOOKIE",
-   "Blue Jeans",
-   "SHERPA",
-   "Zest academy",
-   "hunters",
-   "X1 project",
-   "인생패배자",
-   "1stgeneration",
-   "PB",
-   "ez4us",
-   "Dplus Esports",
-   "Nirvana",
-   "XoX"
+   "QoR",
+   "Oafs"
   ]
  },
  "fu": [
@@ -6408,6 +5318,15 @@
   }
  ],
  "fr": [
+  {
+   "id": "793738",
+   "a": "Shopify Rebellion Black",
+   "b": "counterfeit",
+   "sa": "0",
+   "sb": "2",
+   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
+   "ts": 1796170500000
+  },
   {
    "id": "793735",
    "a": "Cloud9",
@@ -6846,15 +5765,6 @@
    "b": "GIANTX",
    "sa": "2",
    "sb": "0",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795718100000
-  },
-  {
-   "id": "794460",
-   "a": "Aurora Gaming",
-   "b": "WIP Esports",
-   "sa": "1",
-   "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ts": 1795718100000
   }
