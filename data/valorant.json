@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T17:34:50.314Z",
+ "updated": "2026-12-03T17:36:30.692Z",
  "live": [
   {
    "id": "795817",
@@ -21,7 +21,7 @@
     {
      "n": "Abyss",
      "a": 0,
-     "b": 0,
+     "b": 1,
      "st": "l"
     },
     {
@@ -122,7 +122,14 @@
     "SGE",
     "MDR"
    ],
-   "nk": 1
+   "nk": 1,
+   "rd": [
+    [
+     "b",
+     "e"
+    ]
+   ],
+   "rdm": "Abyss"
   },
   {
    "id": "795821",
@@ -143,7 +150,7 @@
     },
     {
      "n": "Lotus",
-     "a": 5,
+     "a": 6,
      "b": 2,
      "st": "l"
     },
@@ -262,6 +269,10 @@
     [
      "b",
      "d"
+    ],
+    [
+     "a",
+     "b"
     ],
     [
      "a",
@@ -5254,7 +5265,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796319089598,
+  "at": 1796319389372,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
