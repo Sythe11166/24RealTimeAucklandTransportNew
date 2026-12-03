@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T01:09:30.825Z",
+ "updated": "2026-12-03T01:11:11.236Z",
  "live": [
   {
    "id": "793743",
@@ -26,8 +26,8 @@
     },
     {
      "n": "Corrode",
-     "a": 10,
-     "b": 11,
+     "a": 11,
+     "b": 12,
      "st": "l"
     }
    ],
@@ -209,6 +209,14 @@
     [
      "a",
      "e"
+    ],
+    [
+     "b",
+     "e"
+    ],
+    [
+     "a",
+     "e"
     ]
    ],
    "rdm": "Corrode"
@@ -359,28 +367,6 @@
  ],
  "results": [
   {
-   "id": "793740",
-   "a": "ENVY",
-   "b": "counterfeit",
-   "sa": "0",
-   "sb": "0",
-   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ph": "Playoffs –Upper Semifinals",
-   "ts": 1796257800000,
-   "et": 1796259519678,
-   "url": "https://www.vlr.gg/793740/envy-vs-counterfeit-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubsf",
-   "g": 1,
-   "mp": [
-    {
-     "n": "TBD",
-     "a": 0,
-     "b": 0
-    }
-   ],
-   "bo": "3",
-   "smt": 1796260062078
-  },
-  {
    "id": "793744",
    "a": "Wildcard",
    "b": "Shopify Rebellion Black",
@@ -401,6 +387,28 @@
    ],
    "bo": "3",
    "smt": 1796260061032
+  },
+  {
+   "id": "793740",
+   "a": "ENVY",
+   "b": "counterfeit",
+   "sa": "0",
+   "sb": "0",
+   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
+   "ph": "Playoffs –Upper Semifinals",
+   "ts": 1796257800000,
+   "et": 1796259519678,
+   "url": "https://www.vlr.gg/793740/envy-vs-counterfeit-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubsf",
+   "g": 1,
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0
+    }
+   ],
+   "bo": "3",
+   "smt": 1796260062078
   },
   {
    "id": "793739",
