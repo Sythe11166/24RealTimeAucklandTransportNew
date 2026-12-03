@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T01:02:40.318Z",
+ "updated": "2026-12-03T01:04:23.129Z",
  "live": [
   {
    "id": "793743",
@@ -26,7 +26,7 @@
     },
     {
      "n": "Corrode",
-     "a": 7,
+     "a": 8,
      "b": 11,
      "st": "l"
     }
@@ -197,6 +197,10 @@
     [
      "b",
      "e"
+    ],
+    [
+     "a",
+     "e"
     ]
    ],
    "rdm": "Corrode"
@@ -347,28 +351,6 @@
  ],
  "results": [
   {
-   "id": "793740",
-   "a": "ENVY",
-   "b": "counterfeit",
-   "sa": "0",
-   "sb": "0",
-   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ph": "Playoffs –Upper Semifinals",
-   "ts": 1796257800000,
-   "et": 1796259519678,
-   "url": "https://www.vlr.gg/793740/envy-vs-counterfeit-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubsf",
-   "g": 1,
-   "mp": [
-    {
-     "n": "TBD",
-     "a": 0,
-     "b": 0
-    }
-   ],
-   "bo": "3",
-   "smt": 1796259523055
-  },
-  {
    "id": "793744",
    "a": "Wildcard",
    "b": "Shopify Rebellion Black",
@@ -389,6 +371,28 @@
    ],
    "bo": "3",
    "smt": 1796259521983
+  },
+  {
+   "id": "793740",
+   "a": "ENVY",
+   "b": "counterfeit",
+   "sa": "0",
+   "sb": "0",
+   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
+   "ph": "Playoffs –Upper Semifinals",
+   "ts": 1796257800000,
+   "et": 1796259519678,
+   "url": "https://www.vlr.gg/793740/envy-vs-counterfeit-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubsf",
+   "g": 1,
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0
+    }
+   ],
+   "bo": "3",
+   "smt": 1796259523055
   },
   {
    "id": "793739",
@@ -3742,7 +3746,7 @@
   "u": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-  "at": 1796259527130,
+  "at": 1796259861791,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -3944,8 +3948,8 @@
       "Cloud9",
       "YFP",
       1,
-      1,
-      "l"
+      2,
+      "d"
      ],
      [
       "ENVY",
@@ -3979,7 +3983,7 @@
     "r": "Lower Round 2",
     "m": [
      [
-      "TBD",
+      "Cloud9",
       "TBD",
       0,
       0,
@@ -3998,7 +4002,7 @@
     "r": "Upper Final",
     "m": [
      [
-      "TBD",
+      "YFP",
       "TBD",
       0,
       0,
