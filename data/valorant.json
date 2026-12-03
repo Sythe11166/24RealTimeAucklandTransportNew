@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-03T02:02:54.236Z",
+ "updated": "2026-12-03T02:04:30.185Z",
  "live": [
   {
    "id": "793740",
    "a": "ENVY",
    "b": "counterfeit",
-   "sa": "0",
+   "sa": "1",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Upper Semifinals",
@@ -14,13 +14,15 @@
    "mp": [
     {
      "n": "Sunset",
-     "a": 11,
+     "a": 13,
      "b": 4,
-     "st": "l"
+     "st": "d"
     },
     {
      "n": "Bind",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     },
     {
      "n": "Lotus",
@@ -70,45 +72,45 @@
     "a": [
      {
       "n": "Xeppaa",
-      "ag": "phoenix"
+      "ag": ""
      },
      {
       "n": "exa",
-      "ag": "cypher"
+      "ag": ""
      },
      {
       "n": "ion",
-      "ag": "neon"
+      "ag": ""
      },
      {
       "n": "v1c",
-      "ag": "omen"
+      "ag": ""
      },
      {
       "n": "Paincakes",
-      "ag": "fade"
+      "ag": ""
      }
     ],
     "b": [
      {
       "n": "cuz",
-      "ag": "sage"
+      "ag": ""
      },
      {
       "n": "Zamal",
-      "ag": "neon"
+      "ag": ""
      },
      {
       "n": "Dark3st",
-      "ag": "sova"
+      "ag": ""
      },
      {
       "n": "om3y",
-      "ag": "chamber"
+      "ag": ""
      },
      {
       "n": "Zoestol",
-      "ag": "omen"
+      "ag": ""
      }
     ]
    },
@@ -116,70 +118,7 @@
     "ENVY",
     "FAKE"
    ],
-   "nk": 1,
-   "rd": [
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "t"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "a",
-     "b"
-    ],
-    [
-     "a",
-     "e"
-    ]
-   ],
-   "rdm": "Sunset"
+   "nk": 1
   },
   {
    "id": "793744",
@@ -195,7 +134,7 @@
     {
      "n": "Abyss",
      "a": 6,
-     "b": 3,
+     "b": 5,
      "st": "l"
     },
     {
@@ -332,6 +271,14 @@
     ],
     [
      "a",
+     "e"
+    ],
+    [
+     "b",
+     "e"
+    ],
+    [
+     "b",
      "e"
     ]
    ],
