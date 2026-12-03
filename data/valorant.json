@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T18:25:30.968Z",
+ "updated": "2026-12-03T18:27:12.479Z",
  "live": [
   {
    "id": "795821",
@@ -27,7 +27,7 @@
     {
      "n": "Haven",
      "a": 0,
-     "b": 0,
+     "b": 1,
      "st": "l"
     }
    ],
@@ -120,7 +120,14 @@
     "NVJ",
     "F9"
    ],
-   "nk": 1
+   "nk": 1,
+   "rd": [
+    [
+     "b",
+     "e"
+    ]
+   ],
+   "rdm": "Haven"
   }
  ],
  "upcoming": [
@@ -4591,7 +4598,7 @@
   "u": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
   "rg": "EMEA",
   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-  "at": 1796322133111,
+  "at": 1796322428935,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -5552,5 +5559,5 @@
   }
  ],
  "rd": [],
- "rdt": 1796321203947
+ "rdt": 1796322432477
 }
