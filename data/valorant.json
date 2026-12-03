@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T22:59:34.572Z",
+ "updated": "2026-12-03T23:01:14.872Z",
  "live": [
   {
    "id": "793746",
@@ -123,23 +123,91 @@
     "SRB"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "792051",
    "a": "Next",
    "b": "Mafiosos",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "1",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Lower Round 2",
    "ts": 1796338800000,
    "url": "https://www.vlr.gg/792051/next-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "Bind",
+     "a": 4,
+     "b": 13,
+     "st": "d"
+    },
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "bo": "3",
+   "pl": {
+    "a": [
+     {
+      "n": "RgLMeister",
+      "ag": ""
+     },
+     {
+      "n": "taka",
+      "ag": ""
+     },
+     {
+      "n": "skz",
+      "ag": ""
+     },
+     {
+      "n": "forbanz",
+      "ag": ""
+     },
+     {
+      "n": "Stwz1",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "nicksz",
+      "ag": ""
+     },
+     {
+      "n": "Nilo",
+      "ag": ""
+     },
+     {
+      "n": "Tiezzi",
+      "ag": ""
+     },
+     {
+      "n": "kramarick",
+      "ag": ""
+     },
+     {
+      "n": "lowz",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "NXT",
+    "Mafia"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "793745",
    "a": "counterfeit",
@@ -181,7 +249,10 @@
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Lower Round 1",
    "ts": 1796367600000,
-   "url": "https://www.vlr.gg/795967/amenochihare-vs-detonation-focusme-vct-2027-pacific-kickoff-japan-qualifier-lr1"
+   "url": "https://www.vlr.gg/795967/amenochihare-vs-detonation-focusme-vct-2027-pacific-kickoff-japan-qualifier-lr1",
+   "bo": "3",
+   "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
+   "fz": 1
   },
   {
    "id": "795641",
@@ -270,6 +341,17 @@
    "ph": "Playoffs–Grand Final (B)",
    "ts": 1796400000000,
    "url": "https://www.vlr.gg/795823/f9-eicar-vs-bar-a-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-b"
+  },
+  {
+   "id": "792052",
+   "a": "ELEVATE",
+   "b": "2Game Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
+   "ph": "Playoffs–Upper Final",
+   "ts": 1796414400000,
+   "url": "https://www.vlr.gg/792052/elevate-vs-2game-esports-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubf"
   }
  ],
  "results": [
@@ -4017,7 +4099,9 @@
   "VARREL": "https://owcdn.net/img/6b097b6d04016.png",
   "LFT": "",
   "M&M": "",
-  "bONF1RE": ""
+  "bONF1RE": "",
+  "OverPowered Youths": "https://owcdn.net/img/697f22d9db59b.png",
+  "XOXO-01": ""
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4046,7 +4130,8 @@
   "amenochihare": "#fd9682",
   "DetonatioN FocusMe": "#2569f2",
   "Nongshim RedForce": "#d41f26",
-  "VARREL": "#b9a075"
+  "VARREL": "#b9a075",
+  "OverPowered Youths": "#0039ac"
  },
  "agents": {
   "gekko": {
@@ -4178,7 +4263,8 @@
   "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs": "https://owcdn.net/img/65ab59620a233.png",
   "VCT 2027: America Kickoff - Brazil Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
   "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
-  "VCT 2027: Pacific Kickoff - Indonesia Qualifier": "https://owcdn.net/img/640f5ae002674.png"
+  "VCT 2027: Pacific Kickoff - Indonesia Qualifier": "https://owcdn.net/img/640f5ae002674.png",
+  "VCT 2027: Pacific Kickoff - Thailand Qualifier 2": "https://owcdn.net/img/640f5ae002674.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -4535,13 +4621,6 @@
  },
  "fu": [
   {
-   "id": "792051",
-   "a": "Next",
-   "b": "Mafiosos",
-   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796338800000
-  },
-  {
    "id": "793745",
    "a": "counterfeit",
    "b": "Oafs",
@@ -4644,35 +4723,35 @@
    "a": "LEONES",
    "b": "FUEGO",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796432400000
+   "ts": 1796428800000
   },
   {
    "id": "795963",
    "a": "REJECT",
    "b": "Murash Gaming",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796454000000
+   "ts": 1796450400000
   },
   {
    "id": "795964",
    "a": "QT DIG∞",
    "b": "SCARZ",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796464800000
+   "ts": 1796461200000
   },
   {
    "id": "795819",
    "a": "Mandatory",
    "b": "CGN Esports",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796486400000
+   "ts": 1796482800000
   },
   {
    "id": "792551",
    "a": "Mix My Miks",
    "b": "No Org No Problem",
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
-   "ts": 1796572800000
+   "ts": 1796569200000
   }
  ],
  "fr": [
