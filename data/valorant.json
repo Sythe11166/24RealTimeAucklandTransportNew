@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T16:08:47.191Z",
+ "updated": "2026-12-03T16:12:01.428Z",
  "live": [
   {
    "id": "794134",
@@ -136,22 +136,59 @@
    "url": "https://www.vlr.gg/795817/eintracht-frankfurt-vs-mandatory-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-a",
    "mp": [
     {
-     "n": "TBD",
+     "n": "Bind",
      "a": 0,
      "b": 0,
      "st": "l"
     },
     {
-     "n": "TBD",
+     "n": "Abyss",
      "st": "n"
     },
     {
-     "n": "TBD",
+     "n": "Sunset",
      "st": "n"
     }
    ],
    "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
    "bo": "3",
+   "vt": [
+    [
+     "x",
+     "MDR",
+     "Haven"
+    ],
+    [
+     "x",
+     "SGE",
+     "Lotus"
+    ],
+    [
+     "p",
+     "MDR",
+     "Bind"
+    ],
+    [
+     "p",
+     "SGE",
+     "Abyss"
+    ],
+    [
+     "x",
+     "MDR",
+     "Summit"
+    ],
+    [
+     "x",
+     "SGE",
+     "Corrode"
+    ],
+    [
+     "d",
+     "",
+     "Sunset"
+    ]
+   ],
    "h2h": {
     "a": 2,
     "b": 0
@@ -222,7 +259,7 @@
     {
      "n": "Bind",
      "a": 0,
-     "b": 0,
+     "b": 1,
      "st": "l"
     },
     {
@@ -323,7 +360,14 @@
     "NVJ",
     "F9"
    ],
-   "nk": 1
+   "nk": 1,
+   "rd": [
+    [
+     "b",
+     "e"
+    ]
+   ],
+   "rdm": "Bind"
   }
  ],
  "upcoming": [
