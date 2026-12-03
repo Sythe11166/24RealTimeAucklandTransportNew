@@ -1,39 +1,174 @@
 {
- "updated": "2026-12-03T21:59:40.700Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-03T22:01:23.172Z",
+ "live": [
   {
    "id": "793746",
    "a": "Cloud9",
    "b": "Shopify Rebellion Black",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Lower Round 2",
    "ts": 1796335200000,
    "url": "https://www.vlr.gg/793746/cloud9-vs-shopify-rebellion-black-vct-2027-america-kickoff-north-america-qualifier-playoffs-lr2",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
+   "bo": "3",
    "h2h": {
     "a": 1,
     "b": 0
    },
-   "bo": "3",
-   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
-   "fz": 1
+   "pl": {
+    "a": [
+     {
+      "n": "Derrek",
+      "ag": ""
+     },
+     {
+      "n": "nightz",
+      "ag": ""
+     },
+     {
+      "n": "GLYPH",
+      "ag": ""
+     },
+     {
+      "n": "alym",
+      "ag": ""
+     },
+     {
+      "n": "FireBallOps",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "zander",
+      "ag": ""
+     },
+     {
+      "n": "Boni",
+      "ag": ""
+     },
+     {
+      "n": "Kyu",
+      "ag": ""
+     },
+     {
+      "n": "NiSMO",
+      "ag": ""
+     },
+     {
+      "n": "Smoke",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "C9",
+    "SRB"
+   ],
+   "nk": 1
   },
   {
    "id": "794845",
    "a": "EL LEGADO",
    "b": "ARG.MIX",
-   "sa": "–",
-   "sb": "–",
+   "sa": "1",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
    "ph": "Playoffs–Lower Round 1",
    "ts": 1796335200000,
    "url": "https://www.vlr.gg/794845/el-legado-vs-arg-mix-vct-2027-america-kickoff-latam-south-qualifier-playoffs-lr1",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "Corrode",
+     "a": 13,
+     "b": 4,
+     "st": "d"
+    },
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3185/vct-2027-america-kickoff-latam-south-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "bo": "3",
+   "pl": {
+    "a": [
+     {
+      "n": "keznit",
+      "ag": ""
+     },
+     {
+      "n": "tunaso",
+      "ag": ""
+     },
+     {
+      "n": "leadssj",
+      "ag": ""
+     },
+     {
+      "n": "suther",
+      "ag": ""
+     },
+     {
+      "n": "nx1",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "jotinha",
+      "ag": ""
+     },
+     {
+      "n": "neto",
+      "ag": ""
+     },
+     {
+      "n": "Kimbo",
+      "ag": ""
+     },
+     {
+      "n": "M1key",
+      "ag": ""
+     },
+     {
+      "n": "ruso",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "EL L",
+    "ARG."
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "792051",
    "a": "Next",
@@ -57,7 +192,10 @@
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Lower Round 2",
    "ts": 1796344200000,
-   "url": "https://www.vlr.gg/793745/counterfeit-vs-oafs-vct-2027-america-kickoff-north-america-qualifier-playoffs-lr2"
+   "url": "https://www.vlr.gg/793745/counterfeit-vs-oafs-vct-2027-america-kickoff-north-america-qualifier-playoffs-lr2",
+   "bo": "3",
+   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "794843",
@@ -68,7 +206,14 @@
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
    "ph": "Playoffs–Upper Final",
    "ts": 1796346000000,
-   "url": "https://www.vlr.gg/794843/9z-globant-vs-university-war-vct-2027-america-kickoff-latam-south-qualifier-playoffs-ubf"
+   "url": "https://www.vlr.gg/794843/9z-globant-vs-university-war-vct-2027-america-kickoff-latam-south-qualifier-playoffs-ubf",
+   "h2h": {
+    "a": 2,
+    "b": 0
+   },
+   "bo": "3",
+   "evu": "/event/3185/vct-2027-america-kickoff-latam-south-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "795967",
@@ -146,6 +291,28 @@
    "ph": "Playoffs–Upper Final",
    "ts": 1796382000000,
    "url": "https://www.vlr.gg/796844/jade-lions-vs-voodoo-esports-vct-2027-pacific-kickoff-southeast-asia-qualifier-2-ubf"
+  },
+  {
+   "id": "794137",
+   "a": "Eternal Fire",
+   "b": "PCIFIC Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
+   "ph": "Playoffs–Lower Final",
+   "ts": 1796396400000,
+   "url": "https://www.vlr.gg/794137/eternal-fire-vs-pcific-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-lbf"
+  },
+  {
+   "id": "795823",
+   "a": "F9 EICAR",
+   "b": "Barça eSports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
+   "ph": "Playoffs–Grand Final (B)",
+   "ts": 1796400000000,
+   "url": "https://www.vlr.gg/795823/f9-eicar-vs-bar-a-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-b"
   }
  ],
  "results": [
@@ -4130,7 +4297,10 @@
   "amenochihare": "https://owcdn.net/img/6b0d138b70c00.png",
   "DetonatioN FocusMe": "https://owcdn.net/img/63972e548cdc9.png",
   "Nongshim RedForce": "https://owcdn.net/img/6399bb707aacb.png",
-  "VARREL": "https://owcdn.net/img/6b097b6d04016.png"
+  "VARREL": "https://owcdn.net/img/6b097b6d04016.png",
+  "LFT": "",
+  "M&M": "",
+  "bONF1RE": ""
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4291,7 +4461,8 @@
   "VCT 2027: EMEA Kickoff - Türkiye Qualifier": "https://owcdn.net/img/65ab59620a233.png",
   "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs": "https://owcdn.net/img/65ab59620a233.png",
   "VCT 2027: America Kickoff - Brazil Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
-  "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png"
+  "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
+  "VCT 2027: Pacific Kickoff - Indonesia Qualifier": "https://owcdn.net/img/640f5ae002674.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -4648,20 +4819,6 @@
  },
  "fu": [
   {
-   "id": "793746",
-   "a": "Cloud9",
-   "b": "Shopify Rebellion Black",
-   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796335200000
-  },
-  {
-   "id": "794845",
-   "a": "EL LEGADO",
-   "b": "ARG.MIX",
-   "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1796335200000
-  },
-  {
    "id": "792051",
    "a": "Next",
    "b": "Mafiosos",
@@ -4771,35 +4928,35 @@
    "a": "LEONES",
    "b": "FUEGO",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796432400000
+   "ts": 1796428800000
   },
   {
    "id": "795963",
    "a": "REJECT",
    "b": "Murash Gaming",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796454000000
+   "ts": 1796450400000
   },
   {
    "id": "795964",
    "a": "QT DIG∞",
    "b": "SCARZ",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796464800000
+   "ts": 1796461200000
   },
   {
    "id": "795819",
    "a": "Mandatory",
    "b": "CGN Esports",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796486400000
+   "ts": 1796482800000
   },
   {
    "id": "792551",
    "a": "Mix My Miks",
    "b": "No Org No Problem",
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
-   "ts": 1796572800000
+   "ts": 1796569200000
   }
  ],
  "fr": [
