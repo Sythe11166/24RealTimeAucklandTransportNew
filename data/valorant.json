@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T18:50:52.485Z",
+ "updated": "2026-12-03T18:52:31.907Z",
  "live": [
   {
    "id": "795821",
@@ -26,7 +26,7 @@
     },
     {
      "n": "Haven",
-     "a": 1,
+     "a": 2,
      "b": 10,
      "st": "l"
     }
@@ -165,6 +165,10 @@
     [
      "b",
      "e"
+    ],
+    [
+     "a",
+     "e"
     ]
    ],
    "rdm": "Haven"
@@ -181,22 +185,59 @@
    "url": "https://www.vlr.gg/795822/ucam-esports-club-vs-bar-a-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-b",
    "mp": [
     {
-     "n": "TBD",
+     "n": "Corrode",
      "a": 0,
      "b": 0,
      "st": "l"
     },
     {
-     "n": "TBD",
+     "n": "Sunset",
      "st": "n"
     },
     {
-     "n": "TBD",
+     "n": "Summit",
      "st": "n"
     }
    ],
    "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
    "bo": "3",
+   "vt": [
+    [
+     "x",
+     "UCAM",
+     "Lotus"
+    ],
+    [
+     "x",
+     "BAR",
+     "Abyss"
+    ],
+    [
+     "p",
+     "UCAM",
+     "Corrode"
+    ],
+    [
+     "p",
+     "BAR",
+     "Sunset"
+    ],
+    [
+     "x",
+     "UCAM",
+     "Haven"
+    ],
+    [
+     "x",
+     "BAR",
+     "Bind"
+    ],
+    [
+     "d",
+     "",
+     "Summit"
+    ]
+   ],
    "h2h": {
     "a": 7,
     "b": 5
@@ -4726,7 +4767,7 @@
   "u": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
   "rg": "EMEA",
   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-  "at": 1796323649084,
+  "at": 1796323950568,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -5038,7 +5079,7 @@
       "Barça eSports",
       0,
       0,
-      "u"
+      "l"
      ]
     ]
    },
