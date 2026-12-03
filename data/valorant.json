@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T17:29:49.725Z",
+ "updated": "2026-12-03T17:31:32.379Z",
  "live": [
   {
    "id": "795817",
@@ -143,7 +143,7 @@
     },
     {
      "n": "Lotus",
-     "a": 3,
+     "a": 4,
      "b": 2,
      "st": "l"
     },
@@ -262,30 +262,102 @@
     [
      "b",
      "d"
+    ],
+    [
+     "a",
+     "e"
     ]
    ],
    "rdm": "Lotus"
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "794136",
    "a": "PCIFIC Esports",
    "b": "Fire Flux Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "1",
+   "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Lower Round 1",
    "ts": 1796319000000,
    "url": "https://www.vlr.gg/794136/pcific-esports-vs-fire-flux-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-lr1",
+   "mp": [
+    {
+     "n": "Abyss",
+     "a": 13,
+     "b": 4,
+     "st": "d"
+    },
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
+   "bo": "3",
    "h2h": {
     "a": 2,
     "b": 3
    },
-   "bo": "3",
-   "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "Gloomy",
+      "ag": ""
+     },
+     {
+      "n": "sh0ut",
+      "ag": ""
+     },
+     {
+      "n": "sh1ngo",
+      "ag": ""
+     },
+     {
+      "n": "envex",
+      "ag": ""
+     },
+     {
+      "n": "VdekJeNN",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "reazy",
+      "ag": ""
+     },
+     {
+      "n": "Crewen",
+      "ag": ""
+     },
+     {
+      "n": "Brave",
+      "ag": ""
+     },
+     {
+      "n": "xeus",
+      "ag": ""
+     },
+     {
+      "n": "DeadInk",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "PCF",
+    "FF"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "795818",
    "a": "MIR",
@@ -331,7 +403,10 @@
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Lower Round 2",
    "ts": 1796328000000,
-   "url": "https://www.vlr.gg/792050/team-solid-vs-fluxo-w7m-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2"
+   "url": "https://www.vlr.gg/792050/team-solid-vs-fluxo-w7m-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2",
+   "bo": "3",
+   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "793746",
@@ -420,6 +495,17 @@
    "ph": "Playoffs–Lower Round 3",
    "ts": 1796378400000,
    "url": "https://www.vlr.gg/795647/kiwoom-drx-vs-not-outdone-anywhere-vct-2027-pacific-kickoff-korea-qualifier-lr3"
+  },
+  {
+   "id": "795968",
+   "a": "LFT",
+   "b": "FENNEL",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
+   "ph": "Playoffs–Lower Round 1",
+   "ts": 1796378400000,
+   "url": "https://www.vlr.gg/795968/lft-vs-fennel-vct-2027-pacific-kickoff-japan-qualifier-lr1"
   }
  ],
  "results": [
@@ -4993,7 +5079,9 @@
   "EL LEGADO": "",
   "ARG.MIX": "",
   "Next": "",
-  "Mafiosos": ""
+  "Mafiosos": "",
+  "9z Globant": "https://owcdn.net/img/65e447b0c2415.png",
+  "University War": "https://owcdn.net/img/65df25f7afcad.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -5022,7 +5110,9 @@
   "UCAM Esports Club": "#e3aa09",
   "Barça eSports": "#d8ae03",
   "Team Solid": "",
-  "Fluxo W7M": "#7e00c9"
+  "Fluxo W7M": "#7e00c9",
+  "9z Globant": "",
+  "University War": "#bf0425"
  },
  "agents": {
   "gekko": {
@@ -5160,7 +5250,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796318761752,
+  "at": 1796319089598,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
@@ -6891,13 +6981,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "794136",
-   "a": "PCIFIC Esports",
-   "b": "Fire Flux Esports",
-   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796319000000
-  },
   {
    "id": "795818",
    "a": "MIR",
