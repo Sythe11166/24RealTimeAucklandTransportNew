@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T02:25:52.175Z",
+ "updated": "2026-12-03T02:27:29.995Z",
  "live": [
   {
    "id": "793740",
@@ -20,7 +20,7 @@
     },
     {
      "n": "Bind",
-     "a": 5,
+     "a": 6,
      "b": 0,
      "st": "l"
     },
@@ -139,6 +139,10 @@
     [
      "a",
      "e"
+    ],
+    [
+     "a",
+     "e"
     ]
    ],
    "rdm": "Bind"
@@ -157,12 +161,14 @@
     {
      "n": "Abyss",
      "a": 8,
-     "b": 12,
-     "st": "l"
+     "b": 13,
+     "st": "d"
     },
     {
      "n": "Bind",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     },
     {
      "n": "Sunset",
@@ -212,45 +218,45 @@
     "a": [
      {
       "n": "zerona",
-      "ag": "sova"
+      "ag": ""
      },
      {
       "n": "nerve",
-      "ag": "tejo"
+      "ag": ""
      },
      {
       "n": "Spaz",
-      "ag": "omen"
+      "ag": ""
      },
      {
       "n": "neT",
-      "ag": "astra"
+      "ag": ""
      },
      {
       "n": "icy",
-      "ag": "waylay"
+      "ag": ""
      }
     ],
     "b": [
      {
       "n": "Smoke",
-      "ag": "yoru"
+      "ag": ""
      },
      {
       "n": "zander",
-      "ag": "astra"
+      "ag": ""
      },
      {
       "n": "NiSMO",
-      "ag": "harbor"
+      "ag": ""
      },
      {
       "n": "Kyu",
-      "ag": "sova"
+      "ag": ""
      },
      {
       "n": "Boni",
-      "ag": "hush"
+      "ag": ""
      }
     ]
    },
@@ -258,90 +264,7 @@
     "WC",
     "SRB"
    ],
-   "nk": 1,
-   "rd": [
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "b"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "b"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "b"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ]
-   ],
-   "rdm": "Abyss"
+   "nk": 1
   }
  ],
  "upcoming": [
@@ -4880,7 +4803,7 @@
   "u": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-  "at": 1796264557298,
+  "at": 1796264848635,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -5108,7 +5031,7 @@
       "Wildcard",
       "Shopify Rebellion Black",
       0,
-      0,
+      1,
       "l"
      ]
     ]
