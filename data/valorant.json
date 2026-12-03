@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T01:30:13.938Z",
+ "updated": "2026-12-03T01:31:54.672Z",
  "live": [
   {
    "id": "793740",
@@ -14,7 +14,7 @@
    "mp": [
     {
      "n": "Sunset",
-     "a": 1,
+     "a": 2,
      "b": 0,
      "st": "l"
     },
@@ -121,26 +121,96 @@
     [
      "a",
      "d"
+    ],
+    [
+     "a",
+     "e"
     ]
    ],
    "rdm": "Sunset"
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "793744",
    "a": "Wildcard",
    "b": "Shopify Rebellion Black",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Lower Round 1",
-   "ts": 1796261400000,
+   "ts": 1796257800000,
    "url": "https://www.vlr.gg/793744/wildcard-vs-shopify-rebellion-black-vct-2027-america-kickoff-north-america-qualifier-playoffs-lr1",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "bo": "3",
+   "pl": {
+    "a": [
+     {
+      "n": "zerona",
+      "ag": ""
+     },
+     {
+      "n": "nerve",
+      "ag": ""
+     },
+     {
+      "n": "Spaz",
+      "ag": ""
+     },
+     {
+      "n": "neT",
+      "ag": ""
+     },
+     {
+      "n": "icy",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Smoke",
+      "ag": ""
+     },
+     {
+      "n": "zander",
+      "ag": ""
+     },
+     {
+      "n": "NiSMO",
+      "ag": ""
+     },
+     {
+      "n": "Kyu",
+      "ag": ""
+     },
+     {
+      "n": "Boni",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "WC",
+    "SRB"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "795961",
    "a": "QT DIG∞",
@@ -178,7 +248,10 @@
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
    "ph": "Playoffs–Lower Round 2",
    "ts": 1796292000000,
-   "url": "https://www.vlr.gg/795646/not-outdone-anywhere-vs-30-attack-vct-2027-pacific-kickoff-korea-qualifier-lr2"
+   "url": "https://www.vlr.gg/795646/not-outdone-anywhere-vs-30-attack-vct-2027-pacific-kickoff-korea-qualifier-lr2",
+   "bo": "3",
+   "evu": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
+   "fz": 1
   },
   {
    "id": "795962",
@@ -267,31 +340,20 @@
    "ph": "Playoffs–Lower Round 2",
    "ts": 1796328000000,
    "url": "https://www.vlr.gg/792050/team-solid-vs-fluxo-w7m-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2"
+  },
+  {
+   "id": "794845",
+   "a": "EL LEGADO",
+   "b": "ARG.MIX",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
+   "ph": "Playoffs–Lower Round 1",
+   "ts": 1796335200000,
+   "url": "https://www.vlr.gg/794845/el-legado-vs-arg-mix-vct-2027-america-kickoff-latam-south-qualifier-playoffs-lr1"
   }
  ],
  "results": [
-  {
-   "id": "793744",
-   "a": "Wildcard",
-   "b": "Shopify Rebellion Black",
-   "sa": "0",
-   "sb": "0",
-   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ph": "Playoffs –Lower Round 1",
-   "ts": 1796257800000,
-   "et": 1796259520747,
-   "url": "https://www.vlr.gg/793744/wildcard-vs-shopify-rebellion-black-vct-2027-america-kickoff-north-america-qualifier-playoffs-lr1",
-   "g": 1,
-   "mp": [
-    {
-     "n": "TBD",
-     "a": 0,
-     "b": 0
-    }
-   ],
-   "bo": "3",
-   "smt": 1796261070450
-  },
   {
    "id": "793739",
    "a": "Cloud9",
@@ -3990,10 +4052,6 @@
      ]
     }
    ],
-   "tg": [
-    "AMHR",
-    "RC"
-   ],
    "vt": [
     [
      "x",
@@ -4032,7 +4090,425 @@
     ]
    ],
    "bo": "3",
-   "smt": 1796261401929
+   "smt": 1796261401929,
+   "tg": [
+    "AMHR",
+    "RC"
+   ]
+  },
+  {
+   "id": "795640",
+   "a": "VARREL",
+   "b": "KIWOOM DRX",
+   "sa": "2",
+   "sb": "0",
+   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
+   "ph": "Playoffs–Upper Semifinals",
+   "ts": 1796191200000,
+   "url": "https://www.vlr.gg/795640/varrel-vs-kiwoom-drx-vct-2027-pacific-kickoff-korea-qualifier-ubsf",
+   "mp": [
+    {
+     "n": "Abyss",
+     "a": 13,
+     "b": 11
+    },
+    {
+     "n": "Corrode",
+     "a": 13,
+     "b": 8
+    }
+   ],
+   "sm": [
+    {
+     "n": "Abyss",
+     "a": 13,
+     "b": 11,
+     "pa": [
+      {
+       "n": "Foxy9",
+       "k": 22,
+       "d": 13,
+       "a": 5,
+       "ag": "hush"
+      },
+      {
+       "n": "Ash",
+       "k": 17,
+       "d": 15,
+       "a": 6,
+       "ag": "waylay"
+      },
+      {
+       "n": "XuNa",
+       "k": 16,
+       "d": 12,
+       "a": 9,
+       "ag": "sova"
+      },
+      {
+       "n": "Raxcal",
+       "k": 14,
+       "d": 14,
+       "a": 14,
+       "ag": "harbor"
+      },
+      {
+       "n": "Jinboong",
+       "k": 10,
+       "d": 17,
+       "a": 14,
+       "ag": "omen"
+      }
+     ],
+     "pb": [
+      {
+       "n": "Flicker",
+       "k": 16,
+       "d": 17,
+       "a": 8,
+       "ag": "waylay"
+      },
+      {
+       "n": "XoNs",
+       "k": 15,
+       "d": 19,
+       "a": 4,
+       "ag": "hush"
+      },
+      {
+       "n": "NGen",
+       "k": 14,
+       "d": 14,
+       "a": 3,
+       "ag": "sova"
+      },
+      {
+       "n": "yong",
+       "k": 12,
+       "d": 14,
+       "a": 7,
+       "ag": "astra"
+      },
+      {
+       "n": "apeX",
+       "k": 12,
+       "d": 15,
+       "a": 3,
+       "ag": "harbor"
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "b"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "t"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ]
+     ]
+    },
+    {
+     "n": "Corrode",
+     "a": 13,
+     "b": 8,
+     "pa": [
+      {
+       "n": "Foxy9",
+       "k": 23,
+       "d": 16,
+       "a": 4,
+       "ag": "chamber"
+      },
+      {
+       "n": "Jinboong",
+       "k": 17,
+       "d": 11,
+       "a": 11,
+       "ag": "omen"
+      },
+      {
+       "n": "Raxcal",
+       "k": 14,
+       "d": 10,
+       "a": 6,
+       "ag": "sage"
+      },
+      {
+       "n": "Ash",
+       "k": 14,
+       "d": 13,
+       "a": 4,
+       "ag": "neon"
+      },
+      {
+       "n": "XuNa",
+       "k": 14,
+       "d": 14,
+       "a": 5,
+       "ag": "fade"
+      }
+     ],
+     "pb": [
+      {
+       "n": "yong",
+       "k": 20,
+       "d": 15,
+       "a": 2,
+       "ag": "cypher"
+      },
+      {
+       "n": "NGen",
+       "k": 13,
+       "d": 15,
+       "a": 6,
+       "ag": "fade"
+      },
+      {
+       "n": "XoNs",
+       "k": 11,
+       "d": 19,
+       "a": 4,
+       "ag": "hush"
+      },
+      {
+       "n": "apeX",
+       "k": 10,
+       "d": 16,
+       "a": 7,
+       "ag": "omen"
+      },
+      {
+       "n": "Flicker",
+       "k": 8,
+       "d": 17,
+       "a": 6,
+       "ag": "neon"
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "b"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "tg": [
+    "VL",
+    "KRX"
+   ],
+   "vt": [
+    [
+     "x",
+     "VL",
+     "Sunset"
+    ],
+    [
+     "x",
+     "KRX",
+     "Bind"
+    ],
+    [
+     "p",
+     "VL",
+     "Abyss"
+    ],
+    [
+     "p",
+     "KRX",
+     "Corrode"
+    ],
+    [
+     "x",
+     "VL",
+     "Summit"
+    ],
+    [
+     "x",
+     "KRX",
+     "Haven"
+    ],
+    [
+     "d",
+     "",
+     "Lotus"
+    ]
+   ],
+   "h2h": {
+    "a": 1,
+    "b": 1
+   },
+   "bo": "3",
+   "smt": 1796261509600
   }
  ],
  "news": [
@@ -4103,7 +4579,8 @@
   "Natus Vincere Junior": "https://owcdn.net/img/62a4109ddbd7f.png",
   "F9 EICAR": "https://owcdn.net/img/6873c999c300f.png",
   "amenochihare": "https://owcdn.net/img/6b0d138b70c00.png",
-  "REJECT": "https://owcdn.net/img/62a4139de7f7e.png"
+  "REJECT": "https://owcdn.net/img/62a4139de7f7e.png",
+  "VARREL": "https://owcdn.net/img/6b097b6d04016.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4132,7 +4609,8 @@
   "Natus Vincere Junior": "#ecdf00",
   "F9 EICAR": "",
   "amenochihare": "#fd9682",
-  "REJECT": ""
+  "REJECT": "",
+  "VARREL": "#b9a075"
  },
  "agents": {
   "gekko": {
@@ -4576,13 +5054,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "793744",
-   "a": "Wildcard",
-   "b": "Shopify Rebellion Black",
-   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796261400000
-  },
   {
    "id": "795961",
    "a": "QT DIG∞",
