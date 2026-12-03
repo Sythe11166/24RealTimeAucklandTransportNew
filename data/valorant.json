@@ -1,129 +1,6 @@
 {
- "updated": "2026-12-03T16:24:06.029Z",
+ "updated": "2026-12-03T16:25:45.974Z",
  "live": [
-  {
-   "id": "794134",
-   "a": "Eternal Fire",
-   "b": "Galatasaray Esports",
-   "sa": "0",
-   "sb": "1",
-   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ph": "Playoffs–Upper Final",
-   "ts": 1796308200000,
-   "url": "https://www.vlr.gg/794134/eternal-fire-vs-galatasaray-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-ubf",
-   "mp": [
-    {
-     "n": "Haven",
-     "a": 7,
-     "b": 13,
-     "st": "d"
-    },
-    {
-     "n": "Bind",
-     "a": 0,
-     "b": 0,
-     "st": "l"
-    },
-    {
-     "n": "Sunset",
-     "st": "n"
-    }
-   ],
-   "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
-   "bo": "3",
-   "vt": [
-    [
-     "x",
-     "GS",
-     "Lotus"
-    ],
-    [
-     "x",
-     "EF",
-     "Abyss"
-    ],
-    [
-     "p",
-     "GS",
-     "Haven"
-    ],
-    [
-     "p",
-     "EF",
-     "Bind"
-    ],
-    [
-     "x",
-     "GS",
-     "Corrode"
-    ],
-    [
-     "x",
-     "EF",
-     "Summit"
-    ],
-    [
-     "d",
-     "",
-     "Sunset"
-    ]
-   ],
-   "h2h": {
-    "a": 9,
-    "b": 5
-   },
-   "pl": {
-    "a": [
-     {
-      "n": "s0pp",
-      "ag": ""
-     },
-     {
-      "n": "Favian",
-      "ag": ""
-     },
-     {
-      "n": "echo",
-      "ag": ""
-     },
-     {
-      "n": "sociablEE",
-      "ag": ""
-     },
-     {
-      "n": "KROSTALY",
-      "ag": ""
-     }
-    ],
-    "b": [
-     {
-      "n": "Zeask",
-      "ag": ""
-     },
-     {
-      "n": "Slaughter",
-      "ag": ""
-     },
-     {
-      "n": "WerlasS",
-      "ag": ""
-     },
-     {
-      "n": "nekky",
-      "ag": ""
-     },
-     {
-      "n": "Padisah",
-      "ag": ""
-     }
-    ]
-   },
-   "tg": [
-    "EF",
-    "GS"
-   ],
-   "nk": 1
-  },
   {
    "id": "795817",
    "a": "Eintracht Frankfurt",
@@ -546,6 +423,417 @@
   }
  ],
  "results": [
+  {
+   "id": "794134",
+   "a": "Eternal Fire",
+   "b": "Galatasaray Esports",
+   "sa": "0",
+   "sb": "2",
+   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
+   "ph": "Playoffs–Upper Final",
+   "ts": 1796308200000,
+   "url": "https://www.vlr.gg/794134/eternal-fire-vs-galatasaray-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-ubf",
+   "mp": [
+    {
+     "n": "Haven",
+     "a": 7,
+     "b": 13
+    },
+    {
+     "n": "Bind",
+     "a": 11,
+     "b": 13
+    }
+   ],
+   "sm": [
+    {
+     "n": "Haven",
+     "a": 7,
+     "b": 13,
+     "pa": [
+      {
+       "n": "s0pp",
+       "k": 17,
+       "d": 19,
+       "a": 3,
+       "ag": "neon"
+      },
+      {
+       "n": "echo",
+       "k": 12,
+       "d": 15,
+       "a": 5,
+       "ag": "cypher"
+      },
+      {
+       "n": "Favian",
+       "k": 11,
+       "d": 16,
+       "a": 1,
+       "ag": "waylay"
+      },
+      {
+       "n": "sociablEE",
+       "k": 9,
+       "d": 15,
+       "a": 5,
+       "ag": "omen"
+      },
+      {
+       "n": "KROSTALY",
+       "k": 8,
+       "d": 15,
+       "a": 5,
+       "ag": "sova"
+      }
+     ],
+     "pb": [
+      {
+       "n": "Zeask",
+       "k": 24,
+       "d": 13,
+       "a": 8,
+       "ag": "neon"
+      },
+      {
+       "n": "WerlasS",
+       "k": 19,
+       "d": 12,
+       "a": 8,
+       "ag": "phoenix"
+      },
+      {
+       "n": "Padisah",
+       "k": 16,
+       "d": 11,
+       "a": 6,
+       "ag": "cypher"
+      },
+      {
+       "n": "Slaughter",
+       "k": 11,
+       "d": 9,
+       "a": 16,
+       "ag": "omen"
+      },
+      {
+       "n": "nekky",
+       "k": 10,
+       "d": 12,
+       "a": 4,
+       "ag": "sova"
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "b"
+      ],
+      [
+       "b",
+       "b"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ]
+     ]
+    },
+    {
+     "n": "Bind",
+     "a": 11,
+     "b": 13,
+     "pa": [
+      {
+       "n": "Favian",
+       "k": 20,
+       "d": 22,
+       "a": 8,
+       "ag": "hush"
+      },
+      {
+       "n": "s0pp",
+       "k": 19,
+       "d": 15,
+       "a": 2,
+       "ag": "neon"
+      },
+      {
+       "n": "KROSTALY",
+       "k": 18,
+       "d": 16,
+       "a": 14,
+       "ag": "fade"
+      },
+      {
+       "n": "sociablEE",
+       "k": 14,
+       "d": 16,
+       "a": 15,
+       "ag": "brimstone"
+      },
+      {
+       "n": "echo",
+       "k": 10,
+       "d": 19,
+       "a": 3,
+       "ag": "viper"
+      }
+     ],
+     "pb": [
+      {
+       "n": "WerlasS",
+       "k": 22,
+       "d": 13,
+       "a": 6,
+       "ag": "viper"
+      },
+      {
+       "n": "Zeask",
+       "k": 19,
+       "d": 20,
+       "a": 8,
+       "ag": "neon"
+      },
+      {
+       "n": "Slaughter",
+       "k": 18,
+       "d": 15,
+       "a": 11,
+       "ag": "brimstone"
+      },
+      {
+       "n": "Padisah",
+       "k": 18,
+       "d": 17,
+       "a": 7,
+       "ag": "yoru"
+      },
+      {
+       "n": "nekky",
+       "k": 11,
+       "d": 16,
+       "a": 8,
+       "ag": "fade"
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "tg": [
+    "EF",
+    "GS"
+   ],
+   "vt": [
+    [
+     "x",
+     "GS",
+     "Lotus"
+    ],
+    [
+     "x",
+     "EF",
+     "Abyss"
+    ],
+    [
+     "p",
+     "GS",
+     "Haven"
+    ],
+    [
+     "p",
+     "EF",
+     "Bind"
+    ],
+    [
+     "x",
+     "GS",
+     "Corrode"
+    ],
+    [
+     "x",
+     "EF",
+     "Summit"
+    ],
+    [
+     "d",
+     "",
+     "Sunset"
+    ]
+   ],
+   "h2h": {
+    "a": 9,
+    "b": 5
+   },
+   "bo": "3",
+   "smt": 1796315142382,
+   "et": 1796315143582
+  },
   {
    "id": "795646",
    "a": "Not Outdone Anywhere",
@@ -4631,328 +4919,6 @@
     "QOR",
     "OAF"
    ]
-  },
-  {
-   "id": "794133",
-   "a": "Galatasaray Esports",
-   "b": "Fire Flux Esports",
-   "sa": "2",
-   "sb": "0",
-   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ph": "Playoffs–Upper Semifinals",
-   "ts": 1796232600000,
-   "url": "https://www.vlr.gg/794133/galatasaray-esports-vs-fire-flux-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-ubsf",
-   "mp": [
-    {
-     "n": "Summit",
-     "a": 13,
-     "b": 3
-    },
-    {
-     "n": "Haven",
-     "a": 13,
-     "b": 2
-    }
-   ],
-   "sm": [
-    {
-     "n": "Summit",
-     "a": 13,
-     "b": 3,
-     "pa": [
-      {
-       "n": "Zeask",
-       "k": 22,
-       "d": 8,
-       "a": 2,
-       "ag": "neon"
-      },
-      {
-       "n": "nekky",
-       "k": 17,
-       "d": 6,
-       "a": 12,
-       "ag": "fade"
-      },
-      {
-       "n": "Padisah",
-       "k": 15,
-       "d": 6,
-       "a": 5,
-       "ag": "chamber"
-      },
-      {
-       "n": "WerlasS",
-       "k": 8,
-       "d": 6,
-       "a": 5,
-       "ag": "sage"
-      },
-      {
-       "n": "Slaughter",
-       "k": 7,
-       "d": 6,
-       "a": 11,
-       "ag": "omen"
-      }
-     ],
-     "pb": [
-      {
-       "n": "Crewen",
-       "k": 9,
-       "d": 13,
-       "a": 4,
-       "ag": "cypher"
-      },
-      {
-       "n": "Brave",
-       "k": 9,
-       "d": 14,
-       "a": 2,
-       "ag": "omen"
-      },
-      {
-       "n": "xeus",
-       "k": 6,
-       "d": 13,
-       "a": 5,
-       "ag": "phoenix"
-      },
-      {
-       "n": "DeadInk",
-       "k": 5,
-       "d": 15,
-       "a": 2,
-       "ag": "waylay"
-      },
-      {
-       "n": "reazy",
-       "k": 3,
-       "d": 14,
-       "a": 3,
-       "ag": "fade"
-      }
-     ],
-     "rd": [
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "b"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "t"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ]
-     ]
-    },
-    {
-     "n": "Haven",
-     "a": 13,
-     "b": 2,
-     "pa": [
-      {
-       "n": "Zeask",
-       "k": 23,
-       "d": 12,
-       "a": 8,
-       "ag": "neon"
-      },
-      {
-       "n": "WerlasS",
-       "k": 14,
-       "d": 4,
-       "a": 8,
-       "ag": "phoenix"
-      },
-      {
-       "n": "Slaughter",
-       "k": 13,
-       "d": 5,
-       "a": 10,
-       "ag": "omen"
-      },
-      {
-       "n": "Padisah",
-       "k": 9,
-       "d": 9,
-       "a": 5,
-       "ag": "cypher"
-      },
-      {
-       "n": "nekky",
-       "k": 4,
-       "d": 4,
-       "a": 8,
-       "ag": "sova"
-      }
-     ],
-     "pb": [
-      {
-       "n": "DeadInk",
-       "k": 10,
-       "d": 11,
-       "a": 3,
-       "ag": "neon"
-      },
-      {
-       "n": "Brave",
-       "k": 10,
-       "d": 13,
-       "a": 2,
-       "ag": "omen"
-      },
-      {
-       "n": "Crewen",
-       "k": 5,
-       "d": 11,
-       "a": 1,
-       "ag": "cypher"
-      },
-      {
-       "n": "reazy",
-       "k": 5,
-       "d": 14,
-       "a": 4,
-       "ag": "sova"
-      },
-      {
-       "n": "xeus",
-       "k": 4,
-       "d": 14,
-       "a": 4,
-       "ag": "phoenix"
-      }
-     ],
-     "rd": [
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "b"
-      ],
-      [
-       "a",
-       "b"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "b"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "d"
-      ],
-      [
-       "a",
-       "d"
-      ]
-     ]
-    }
-   ],
-   "h2h": {
-    "a": 8,
-    "b": 9
-   },
-   "bo": "3",
-   "smt": 1796235398067,
-   "et": 1796235399268,
-   "tg": [
-    "GS",
-    "FF"
-   ]
   }
  ],
  "news": [
@@ -7089,6 +7055,15 @@
  ],
  "fr": [
   {
+   "id": "794134",
+   "a": "Eternal Fire",
+   "b": "Galatasaray Esports",
+   "sa": "0",
+   "sb": "2",
+   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
+   "ts": 1796308200000
+  },
+  {
    "id": "795646",
    "a": "Not Outdone Anywhere",
    "b": "30 Attack",
@@ -7356,7 +7331,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1795983900000
+   "ts": 1795980300000
   },
   {
    "id": "794841",
@@ -7528,15 +7503,6 @@
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Oceania Qualifier",
    "ts": 1795854300000
-  },
-  {
-   "id": "792045",
-   "a": "2Game Esports",
-   "b": "Mafiosos",
-   "sa": "2",
-   "sb": "0",
-   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795821900000
   }
  ],
  "rd": [],
