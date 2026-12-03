@@ -1,21 +1,88 @@
 {
- "updated": "2026-12-03T06:59:49.835Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-03T07:01:29.235Z",
+ "live": [
   {
    "id": "795961",
    "a": "QT DIG∞",
    "b": "LFT",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Quarterfinals",
    "ts": 1796281200000,
    "url": "https://www.vlr.gg/795961/qt-dig-vs-lft-vct-2027-pacific-kickoff-japan-qualifier-ubqf",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
-   "fz": 1
-  },
+   "bo": "3",
+   "pl": {
+    "a": [
+     {
+      "n": "Kippei",
+      "ag": ""
+     },
+     {
+      "n": "Misaya",
+      "ag": ""
+     },
+     {
+      "n": "yuran",
+      "ag": ""
+     },
+     {
+      "n": "Meteor",
+      "ag": ""
+     },
+     {
+      "n": "TenTen",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "fukukeN",
+      "ag": ""
+     },
+     {
+      "n": "Anthem",
+      "ag": ""
+     },
+     {
+      "n": "Medusa",
+      "ag": ""
+     },
+     {
+      "n": "TENNN",
+      "ag": ""
+     },
+     {
+      "n": "ryota-",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "QTD",
+    "LFT"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "795645",
    "a": "KIWOOM DRX",
@@ -53,7 +120,14 @@
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Quarterfinals",
    "ts": 1796292000000,
-   "url": "https://www.vlr.gg/795962/fennel-vs-scarz-vct-2027-pacific-kickoff-japan-qualifier-ubqf"
+   "url": "https://www.vlr.gg/795962/fennel-vs-scarz-vct-2027-pacific-kickoff-japan-qualifier-ubqf",
+   "h2h": {
+    "a": 2,
+    "b": 5
+   },
+   "bo": "3",
+   "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
+   "fz": 1
   },
   {
    "id": "794134",
@@ -142,6 +216,17 @@
    "ph": "Playoffs –Lower Round 2",
    "ts": 1796335200000,
    "url": "https://www.vlr.gg/793746/cloud9-vs-shopify-rebellion-black-vct-2027-america-kickoff-north-america-qualifier-playoffs-lr2"
+  },
+  {
+   "id": "794845",
+   "a": "EL LEGADO",
+   "b": "ARG.MIX",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
+   "ph": "Playoffs–Lower Round 1",
+   "ts": 1796335200000,
+   "url": "https://www.vlr.gg/794845/el-legado-vs-arg-mix-vct-2027-america-kickoff-latam-south-qualifier-playoffs-lr1"
   }
  ],
  "results": [
@@ -4290,7 +4375,9 @@
   "Eintracht Frankfurt": "https://owcdn.net/img/659d1013d5cf5.png",
   "Mandatory": "https://owcdn.net/img/695c961fbab82.png",
   "Natus Vincere Junior": "https://owcdn.net/img/62a4109ddbd7f.png",
-  "F9 EICAR": "https://owcdn.net/img/6873c999c300f.png"
+  "F9 EICAR": "https://owcdn.net/img/6873c999c300f.png",
+  "MIR": "https://owcdn.net/img/67dd7a34bc5d2.png",
+  "CGN Esports": "https://owcdn.net/img/60defafec983c.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4317,7 +4404,9 @@
   "Eintracht Frankfurt": "#e3232a",
   "Mandatory": "#ea1d37",
   "Natus Vincere Junior": "#ecdf00",
-  "F9 EICAR": ""
+  "F9 EICAR": "",
+  "MIR": "",
+  "CGN Esports": ""
  },
  "agents": {
   "gekko": {
@@ -4763,13 +4852,6 @@
  },
  "fu": [
   {
-   "id": "795961",
-   "a": "QT DIG∞",
-   "b": "LFT",
-   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796281200000
-  },
-  {
    "id": "795645",
    "a": "KIWOOM DRX",
    "b": "ToBe Gaming",
@@ -4886,42 +4968,42 @@
    "a": "Nongshim RedForce",
    "b": "VARREL",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796371200000
+   "ts": 1796367600000
   },
   {
    "id": "792052",
    "a": "ELEVATE",
    "b": "2Game Esports",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796414400000
+   "ts": 1796410800000
   },
   {
    "id": "793741",
    "a": "YFP",
    "b": "ENVY",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796421600000
+   "ts": 1796418000000
   },
   {
    "id": "794184",
    "a": "Contra",
    "b": "Chivas Esports",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796421600000
+   "ts": 1796418000000
   },
   {
    "id": "794182",
    "a": "LEONES",
    "b": "FUEGO",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796432400000
+   "ts": 1796428800000
   },
   {
    "id": "795963",
    "a": "REJECT",
    "b": "Murash Gaming",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796454000000
+   "ts": 1796450400000
   }
  ],
  "fr": [
