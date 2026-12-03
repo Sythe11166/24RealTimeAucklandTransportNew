@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T16:42:34.826Z",
+ "updated": "2026-12-03T16:44:17.472Z",
  "live": [
   {
    "id": "795817",
@@ -15,7 +15,7 @@
     {
      "n": "Bind",
      "a": 4,
-     "b": 2,
+     "b": 3,
      "st": "l"
     },
     {
@@ -145,6 +145,10 @@
     [
      "b",
      "d"
+    ],
+    [
+     "b",
+     "e"
     ]
    ],
    "rdm": "Bind"
@@ -162,8 +166,8 @@
    "mp": [
     {
      "n": "Bind",
-     "a": 5,
-     "b": 8,
+     "a": 6,
+     "b": 9,
      "st": "l"
     },
     {
@@ -316,6 +320,14 @@
     ],
     [
      "a",
+     "e"
+    ],
+    [
+     "a",
+     "e"
+    ],
+    [
+     "b",
      "e"
     ]
    ],
@@ -5215,7 +5227,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796315931356,
+  "at": 1796316253746,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
@@ -7063,49 +7075,49 @@
    "a": "ELEVATE",
    "b": "2Game Esports",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796413200000
+   "ts": 1796413500000
   },
   {
    "id": "793741",
    "a": "YFP",
    "b": "ENVY",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796420400000
+   "ts": 1796420700000
   },
   {
    "id": "794184",
    "a": "Contra",
    "b": "Chivas Esports",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796420400000
+   "ts": 1796420700000
   },
   {
    "id": "794182",
    "a": "LEONES",
    "b": "FUEGO",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796431200000
+   "ts": 1796431500000
   },
   {
    "id": "795963",
    "a": "REJECT",
    "b": "Murash Gaming",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796452800000
+   "ts": 1796453100000
   },
   {
    "id": "795964",
    "a": "QT DIG∞",
    "b": "SCARZ",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796463600000
+   "ts": 1796463900000
   },
   {
    "id": "792551",
    "a": "Mix My Miks",
    "b": "No Org No Problem",
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
-   "ts": 1796571600000
+   "ts": 1796571900000
   }
  ],
  "fr": [
@@ -7561,5 +7573,5 @@
   }
  ],
  "rd": [],
- "rdt": 1796315046027
+ "rdt": 1796316257470
 }
