@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T19:14:19.400Z",
+ "updated": "2026-12-03T19:15:59.675Z",
  "live": [
   {
    "id": "795822",
@@ -15,7 +15,7 @@
     {
      "n": "Corrode",
      "a": 4,
-     "b": 5,
+     "b": 6,
      "st": "l"
     },
     {
@@ -157,30 +157,137 @@
     [
      "a",
      "e"
+    ],
+    [
+     "b",
+     "e"
     ]
    ],
    "rdm": "Corrode"
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "795818",
    "a": "MIR",
    "b": "CGN Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Playoffs–Semifinals (A)",
    "ts": 1796326200000,
    "url": "https://www.vlr.gg/795818/mir-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-a",
+   "mp": [
+    {
+     "n": "Sunset",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "Corrode",
+     "st": "n"
+    },
+    {
+     "n": "Lotus",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
+   "bo": "3",
+   "vt": [
+    [
+     "x",
+     "MIR",
+     "Bind"
+    ],
+    [
+     "x",
+     "CGN",
+     "Haven"
+    ],
+    [
+     "p",
+     "MIR",
+     "Sunset"
+    ],
+    [
+     "p",
+     "CGN",
+     "Corrode"
+    ],
+    [
+     "x",
+     "MIR",
+     "Summit"
+    ],
+    [
+     "x",
+     "CGN",
+     "Abyss"
+    ],
+    [
+     "d",
+     "",
+     "Lotus"
+    ]
+   ],
    "h2h": {
     "a": 0,
     "b": 1
    },
-   "bo": "3",
-   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "Bishepss",
+      "ag": ""
+     },
+     {
+      "n": "Indra",
+      "ag": ""
+     },
+     {
+      "n": "innersavage",
+      "ag": ""
+     },
+     {
+      "n": "kospa1n",
+      "ag": ""
+     },
+     {
+      "n": "reblyik",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Wolfen",
+      "ag": ""
+     },
+     {
+      "n": "shinnok",
+      "ag": ""
+     },
+     {
+      "n": "samed",
+      "ag": ""
+     },
+     {
+      "n": "Vince",
+      "ag": ""
+     },
+     {
+      "n": "Serial",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "MIR",
+    "CGN"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "792050",
    "a": "Team Solid",
@@ -222,7 +329,10 @@
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
    "ph": "Playoffs–Lower Round 1",
    "ts": 1796335200000,
-   "url": "https://www.vlr.gg/794845/el-legado-vs-arg-mix-vct-2027-america-kickoff-latam-south-qualifier-playoffs-lr1"
+   "url": "https://www.vlr.gg/794845/el-legado-vs-arg-mix-vct-2027-america-kickoff-latam-south-qualifier-playoffs-lr1",
+   "bo": "3",
+   "evu": "/event/3185/vct-2027-america-kickoff-latam-south-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "792051",
@@ -311,6 +421,17 @@
    "ph": "Playoffs–Upper Final",
    "ts": 1796382000000,
    "url": "https://www.vlr.gg/796654/m-m-vs-bonf1re-vct-2027-pacific-kickoff-indonesia-qualifier-ubf"
+  },
+  {
+   "id": "796702",
+   "a": "OverPowered Youths",
+   "b": "XOXO-01",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
+   "ph": "Playoffs–Upper Final",
+   "ts": 1796382000000,
+   "url": "https://www.vlr.gg/796702/overpowered-youths-vs-xoxo-01-vct-2027-pacific-kickoff-thailand-qualifier-2-ubf"
   }
  ],
  "results": [
@@ -4666,7 +4787,9 @@
   "9z Globant": "https://owcdn.net/img/65e447b0c2415.png",
   "University War": "https://owcdn.net/img/65df25f7afcad.png",
   "amenochihare": "https://owcdn.net/img/6b0d138b70c00.png",
-  "DetonatioN FocusMe": "https://owcdn.net/img/63972e548cdc9.png"
+  "DetonatioN FocusMe": "https://owcdn.net/img/63972e548cdc9.png",
+  "Nongshim RedForce": "https://owcdn.net/img/6399bb707aacb.png",
+  "VARREL": "https://owcdn.net/img/6b097b6d04016.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4696,7 +4819,9 @@
   "9z Globant": "",
   "University War": "#bf0425",
   "amenochihare": "#fd9682",
-  "DetonatioN FocusMe": "#2569f2"
+  "DetonatioN FocusMe": "#2569f2",
+  "Nongshim RedForce": "#d41f26",
+  "VARREL": "#b9a075"
  },
  "agents": {
   "gekko": {
@@ -5181,13 +5306,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "795818",
-   "a": "MIR",
-   "b": "CGN Esports",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796326200000
-  },
   {
    "id": "792050",
    "a": "Team Solid",
