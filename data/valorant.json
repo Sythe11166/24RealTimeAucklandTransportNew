@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T19:59:42.514Z",
+ "updated": "2026-12-03T20:01:22.872Z",
  "live": [
   {
    "id": "795822",
@@ -342,23 +342,89 @@
     ]
    ],
    "rdm": "Sunset"
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "792050",
    "a": "Team Solid",
    "b": "Fluxo W7M",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Lower Round 2",
    "ts": 1796328000000,
    "url": "https://www.vlr.gg/792050/team-solid-vs-fluxo-w7m-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "bo": "3",
+   "pl": {
+    "a": [
+     {
+      "n": "mwzera",
+      "ag": ""
+     },
+     {
+      "n": "liazzi",
+      "ag": ""
+     },
+     {
+      "n": "cauanzin",
+      "ag": ""
+     },
+     {
+      "n": "havoc",
+      "ag": ""
+     },
+     {
+      "n": "Bruxo",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "tuyz",
+      "ag": ""
+     },
+     {
+      "n": "Palla",
+      "ag": ""
+     },
+     {
+      "n": "jzz",
+      "ag": ""
+     },
+     {
+      "n": "mazin",
+      "ag": ""
+     },
+     {
+      "n": "qck",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "TSS",
+    "FX"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "793746",
    "a": "Cloud9",
@@ -400,7 +466,10 @@
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Lower Round 2",
    "ts": 1796338800000,
-   "url": "https://www.vlr.gg/792051/next-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2"
+   "url": "https://www.vlr.gg/792051/next-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2",
+   "bo": "3",
+   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "793745",
@@ -489,6 +558,17 @@
    "ph": "Playoffs–Upper Final",
    "ts": 1796382000000,
    "url": "https://www.vlr.gg/796702/overpowered-youths-vs-xoxo-01-vct-2027-pacific-kickoff-thailand-qualifier-2-ubf"
+  },
+  {
+   "id": "796844",
+   "a": "Jade Lions",
+   "b": "VOODOO ESPORTS",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
+   "ph": "Playoffs–Upper Final",
+   "ts": 1796382000000,
+   "url": "https://www.vlr.gg/796844/jade-lions-vs-voodoo-esports-vct-2027-pacific-kickoff-southeast-asia-qualifier-2-ubf"
   }
  ],
  "results": [
@@ -5364,13 +5444,6 @@
  },
  "fu": [
   {
-   "id": "792050",
-   "a": "Team Solid",
-   "b": "Fluxo W7M",
-   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796328000000
-  },
-  {
    "id": "793746",
    "a": "Cloud9",
    "b": "Shopify Rebellion Black",
@@ -5473,42 +5546,42 @@
    "a": "YFP",
    "b": "ENVY",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796421600000
+   "ts": 1796418000000
   },
   {
    "id": "794184",
    "a": "Contra",
    "b": "Chivas Esports",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796421600000
+   "ts": 1796418000000
   },
   {
    "id": "794182",
    "a": "LEONES",
    "b": "FUEGO",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796432400000
+   "ts": 1796428800000
   },
   {
    "id": "795963",
    "a": "REJECT",
    "b": "Murash Gaming",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796454000000
+   "ts": 1796450400000
   },
   {
    "id": "795964",
    "a": "QT DIG∞",
    "b": "SCARZ",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796464800000
+   "ts": 1796461200000
   },
   {
    "id": "792551",
    "a": "Mix My Miks",
    "b": "No Org No Problem",
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
-   "ts": 1796572800000
+   "ts": 1796569200000
   }
  ],
  "fr": [
