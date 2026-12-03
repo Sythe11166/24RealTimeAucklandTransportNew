@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-03T00:04:39.313Z",
+ "updated": "2026-12-03T00:06:18.041Z",
  "live": [
   {
    "id": "793739",
    "a": "Cloud9",
    "b": "YFP",
-   "sa": "0",
+   "sa": "1",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Upper Semifinals",
@@ -20,13 +20,15 @@
     },
     {
      "n": "Lotus",
-     "a": 12,
+     "a": 13,
      "b": 5,
-     "st": "l"
+     "st": "d"
     },
     {
      "n": "Sunset",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     }
    ],
    "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
@@ -72,45 +74,45 @@
     "a": [
      {
       "n": "nightz",
-      "ag": "viper"
+      "ag": ""
      },
      {
       "n": "alym",
-      "ag": "neon"
+      "ag": ""
      },
      {
       "n": "Derrek",
-      "ag": "fade"
+      "ag": ""
      },
      {
       "n": "FireBallOps",
-      "ag": "vyse"
+      "ag": ""
      },
      {
       "n": "GLYPH",
-      "ag": "omen"
+      "ag": ""
      }
     ],
     "b": [
      {
       "n": "Notexxd",
-      "ag": "harbor"
+      "ag": ""
      },
      {
       "n": "moose",
-      "ag": "viper"
+      "ag": ""
      },
      {
       "n": "toozy",
-      "ag": "chamber"
+      "ag": ""
      },
      {
       "n": "flyuh",
-      "ag": "fade"
+      "ag": ""
      },
      {
       "n": "Jerrwin",
-      "ag": "raze"
+      "ag": ""
      }
     ]
    },
@@ -118,78 +120,7 @@
     "C9",
     "YFP"
    ],
-   "nk": 1,
-   "rd": [
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "a",
-     "b"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ]
-   ],
-   "rdm": "Lotus"
+   "nk": 1
   },
   {
    "id": "793743",
@@ -211,7 +142,7 @@
     {
      "n": "Haven",
      "a": 7,
-     "b": 10,
+     "b": 11,
      "st": "l"
     },
     {
@@ -376,11 +307,15 @@
     ],
     [
      "a",
-     "e"
+     "t"
     ],
     [
      "a",
      "d"
+    ],
+    [
+     "b",
+     "b"
     ]
    ],
    "rdm": "Haven"
