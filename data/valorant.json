@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T18:10:02.000Z",
+ "updated": "2026-12-03T18:12:08.927Z",
  "live": [
   {
    "id": "795817",
@@ -199,7 +199,7 @@
    "id": "795821",
    "a": "Natus Vincere Junior",
    "b": "F9 EICAR",
-   "sa": "0",
+   "sa": "1",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Playoffs–Semifinals (B)",
@@ -214,13 +214,15 @@
     },
     {
      "n": "Lotus",
-     "a": 12,
+     "a": 13,
      "b": 10,
-     "st": "l"
+     "st": "d"
     },
     {
      "n": "Haven",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     }
    ],
    "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
@@ -312,98 +314,7 @@
     "NVJ",
     "F9"
    ],
-   "nk": 1,
-   "rd": [
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "b"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "a",
-     "b"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "b",
-     "t"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "b"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "t"
-    ],
-    [
-     "a",
-     "t"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ]
-   ],
-   "rdm": "Lotus"
+   "nk": 1
   },
   {
    "id": "794136",
@@ -501,7 +412,7 @@
    "sb": "–",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Playoffs–Semifinals (A)",
-   "ts": 1796322600000,
+   "ts": 1796326200000,
    "url": "https://www.vlr.gg/795818/mir-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-a",
    "h2h": {
     "a": 0,
@@ -519,7 +430,7 @@
    "sb": "–",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Playoffs–Semifinals (B)",
-   "ts": 1796322600000,
+   "ts": 1796326200000,
    "url": "https://www.vlr.gg/795822/ucam-esports-club-vs-bar-a-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-sf-b",
    "h2h": {
     "a": 7,
@@ -5385,7 +5296,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796321200289,
+  "at": 1796321527576,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
@@ -7121,14 +7032,14 @@
    "a": "MIR",
    "b": "CGN Esports",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796322600000
+   "ts": 1796326200000
   },
   {
    "id": "795822",
    "a": "UCAM Esports Club",
    "b": "Barça eSports",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796322600000
+   "ts": 1796326200000
   },
   {
    "id": "792050",
