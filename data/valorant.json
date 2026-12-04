@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T10:49:16.384Z",
+ "updated": "2026-12-04T10:52:37.758Z",
  "live": [
   {
    "id": "795641",
@@ -242,20 +242,6 @@
  ],
  "upcoming": [
   {
-   "id": "795647",
-   "a": "KIWOOM DRX",
-   "b": "Not Outdone Anywhere",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ph": "Playoffs–Lower Round 3",
-   "ts": 1796382000000,
-   "url": "https://www.vlr.gg/795647/kiwoom-drx-vs-not-outdone-anywhere-vct-2027-pacific-kickoff-korea-qualifier-lr3",
-   "bo": "3",
-   "evu": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
-   "fz": 1
-  },
-  {
    "id": "796654",
    "a": "M&M",
    "b": "bONF1RE",
@@ -292,7 +278,21 @@
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
    "ph": "Playoffs–Upper Final",
    "ts": 1796382000000,
-   "url": "https://www.vlr.gg/796844/jade-lions-vs-voodoo-esports-vct-2027-pacific-kickoff-southeast-asia-qualifier-2-ubf"
+   "url": "https://www.vlr.gg/796844/jade-lions-vs-voodoo-esports-vct-2027-pacific-kickoff-southeast-asia-qualifier-2-ubf",
+   "bo": "3",
+   "evu": "/event/3208/vct-2027-pacific-kickoff-southeast-asia-qualifier-2/playoffs",
+   "fz": 1
+  },
+  {
+   "id": "795647",
+   "a": "KIWOOM DRX",
+   "b": "Not Outdone Anywhere",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
+   "ph": "Playoffs–Lower Round 3",
+   "ts": 1796385600000,
+   "url": "https://www.vlr.gg/795647/kiwoom-drx-vs-not-outdone-anywhere-vct-2027-pacific-kickoff-korea-qualifier-lr3"
   },
   {
    "id": "794137",
@@ -404,7 +404,7 @@
     }
    ],
    "bo": "3",
-   "smt": 1796380946541
+   "smt": 1796381552571
   },
   {
    "id": "795967",
@@ -4270,13 +4270,6 @@
  },
  "fu": [
   {
-   "id": "795647",
-   "a": "KIWOOM DRX",
-   "b": "Not Outdone Anywhere",
-   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796382000000
-  },
-  {
    "id": "796654",
    "a": "M&M",
    "b": "bONF1RE",
@@ -4296,6 +4289,13 @@
    "b": "VOODOO ESPORTS",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
    "ts": 1796382000000
+  },
+  {
+   "id": "795647",
+   "a": "KIWOOM DRX",
+   "b": "Not Outdone Anywhere",
+   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
+   "ts": 1796385600000
   },
   {
    "id": "794137",
