@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:32:27.567Z",
+ "updated": "2026-12-04T16:34:06.040Z",
  "live": [
   {
    "id": "796705",
@@ -196,7 +196,7 @@
     },
     {
      "n": "Corrode",
-     "a": 3,
+     "a": 4,
      "b": 0,
      "st": "l"
     },
@@ -259,54 +259,61 @@
    "pl": {
     "a": [
      {
-      "n": "sociablEE",
-      "k": 6,
-      "d": 2,
-      "a": 6,
-      "ag": "omen"
-     },
-     {
       "n": "echo",
-      "k": 5,
+      "k": 6,
       "d": 0,
       "a": 1,
       "ag": "viper"
      },
      {
-      "n": "s0pp",
-      "k": 3,
-      "d": 2,
-      "a": 4,
-      "ag": "neon"
+      "n": "sociablEE",
+      "k": 6,
+      "d": 3,
+      "a": 7,
+      "ag": "omen"
      },
      {
       "n": "Favian",
-      "k": 2,
-      "d": 0,
+      "k": 3,
+      "d": 1,
       "a": 0,
       "ag": "vyse"
      },
      {
+      "n": "s0pp",
+      "k": 3,
+      "d": 3,
+      "a": 5,
+      "ag": "neon"
+     },
+     {
       "n": "KROSTALY",
-      "k": 1,
-      "d": 2,
-      "a": 7,
+      "k": 2,
+      "d": 3,
+      "a": 8,
       "ag": "fade"
      }
     ],
     "b": [
      {
+      "n": "sh0ut",
+      "k": 4,
+      "d": 4,
+      "a": 0,
+      "ag": "omen"
+     },
+     {
       "n": "sh1ngo",
       "k": 3,
-      "d": 3,
+      "d": 4,
       "a": 0,
       "ag": "neon"
      },
      {
       "n": "VdekJeNN",
       "k": 2,
-      "d": 3,
-      "a": 0,
+      "d": 4,
+      "a": 2,
       "ag": "vyse"
      },
      {
@@ -315,13 +322,6 @@
       "d": 4,
       "a": 0,
       "ag": "fade"
-     },
-     {
-      "n": "sh0ut",
-      "k": 0,
-      "d": 3,
-      "a": 0,
-      "ag": "omen"
      },
      {
       "n": "envex",
@@ -349,6 +349,10 @@
     [
      "a",
      "d"
+    ],
+    [
+     "a",
+     "d"
     ]
    ],
    "rdm": "Corrode"
@@ -366,7 +370,7 @@
    "mp": [
     {
      "n": "Lotus",
-     "a": 2,
+     "a": 3,
      "b": 9,
      "st": "l"
     },
@@ -435,23 +439,30 @@
      {
       "n": "Yohpa",
       "k": 7,
-      "d": 9,
-      "a": 2,
+      "d": 10,
+      "a": 5,
       "ag": "hush"
      },
      {
       "n": "poeth",
-      "k": 5,
-      "d": 8,
-      "a": 1,
+      "k": 6,
+      "d": 9,
+      "a": 2,
       "ag": "cypher"
      },
      {
       "n": "TITOUNE",
-      "k": 4,
+      "k": 5,
       "d": 9,
       "a": 3,
       "ag": "neon"
+     },
+     {
+      "n": "H1ber",
+      "k": 4,
+      "d": 10,
+      "a": 5,
+      "ag": "fade"
      },
      {
       "n": "Kajuks",
@@ -459,49 +470,42 @@
       "d": 9,
       "a": 3,
       "ag": "omen"
-     },
-     {
-      "n": "H1ber",
-      "k": 1,
-      "d": 10,
-      "a": 4,
-      "ag": "fade"
      }
     ],
     "b": [
      {
       "n": "MONSTEERR",
       "k": 15,
-      "d": 4,
+      "d": 5,
       "a": 2,
       "ag": "viper"
      },
      {
       "n": "Pa1ze",
       "k": 11,
-      "d": 6,
+      "d": 7,
       "a": 1,
       "ag": "raze"
      },
      {
       "n": "Proxh",
-      "k": 9,
-      "d": 4,
+      "k": 10,
+      "d": 5,
       "a": 8,
       "ag": "omen"
      },
      {
       "n": "purp0",
-      "k": 6,
-      "d": 3,
+      "k": 7,
+      "d": 4,
       "a": 1,
       "ag": "chamber"
      },
      {
       "n": "Fit1nho",
       "k": 4,
-      "d": 3,
-      "a": 5,
+      "d": 4,
+      "a": 6,
       "ag": "fade"
      }
     ]
@@ -555,6 +559,10 @@
     [
      "b",
      "b"
+    ],
+    [
+     "a",
+     "e"
     ]
    ],
    "rdm": "Lotus"
@@ -4961,7 +4969,7 @@
   "u": "/event/3209/vct-2027-pacific-kickoff-thailand-qualifier-2/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
-  "at": 1796401747846,
+  "at": 1796402044741,
   "r": [
    {
     "r": "Round 3 (2-0)",
@@ -5855,14 +5863,14 @@
    "a": "University War",
    "b": "EL LEGADO",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1796506200000
+   "ts": 1796506500000
   },
   {
    "id": "792551",
    "a": "Mix My Miks",
    "b": "No Org No Problem",
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
-   "ts": 1796571000000
+   "ts": 1796571300000
   }
  ],
  "fr": [
@@ -6026,7 +6034,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796315400000
+   "ts": 1796315700000
   },
   {
    "id": "795821",
@@ -6035,7 +6043,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796315400000
+   "ts": 1796315700000
   },
   {
    "id": "794134",
@@ -6044,7 +6052,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796308200000
+   "ts": 1796308500000
   },
   {
    "id": "795646",
@@ -6053,7 +6061,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796297400000
+   "ts": 1796297700000
   },
   {
    "id": "795962",
@@ -6062,7 +6070,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796293800000
+   "ts": 1796294100000
   },
   {
    "id": "795645",
@@ -6071,7 +6079,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796286600000
+   "ts": 1796286900000
   },
   {
    "id": "795961",
@@ -6080,7 +6088,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796283000000
+   "ts": 1796283300000
   },
   {
    "id": "793744",
@@ -6089,7 +6097,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796261400000
+   "ts": 1796261700000
   },
   {
    "id": "793740",
@@ -6098,7 +6106,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796261400000
+   "ts": 1796261700000
   },
   {
    "id": "793739",
@@ -6107,7 +6115,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796250600000
+   "ts": 1796250900000
   },
   {
    "id": "793743",
@@ -6116,7 +6124,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796250600000
+   "ts": 1796250900000
   },
   {
    "id": "794133",
@@ -6125,7 +6133,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796232600000
+   "ts": 1796232900000
   },
   {
    "id": "794132",
@@ -6134,7 +6142,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796221800000
+   "ts": 1796222100000
   },
   {
    "id": "795644",
@@ -6143,7 +6151,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796211000000
+   "ts": 1796211300000
   },
   {
    "id": "795960",
@@ -6152,7 +6160,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796207400000
+   "ts": 1796207700000
   },
   {
    "id": "795643",
@@ -6161,7 +6169,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796200200000
+   "ts": 1796200500000
   },
   {
    "id": "795959",
@@ -6170,7 +6178,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796196600000
+   "ts": 1796196900000
   },
   {
    "id": "795640",
@@ -6179,7 +6187,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796193000000
+   "ts": 1796193300000
   },
   {
    "id": "793737",
@@ -6188,7 +6196,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
+   "ts": 1796171700000
   },
   {
    "id": "793738",
@@ -6197,7 +6205,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796171400000
+   "ts": 1796171700000
   },
   {
    "id": "793735",
@@ -6206,7 +6214,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796164200000
+   "ts": 1796164500000
   },
   {
    "id": "793736",
@@ -6215,7 +6223,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796164200000
+   "ts": 1796164500000
   },
   {
    "id": "795639",
@@ -6224,7 +6232,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796124600000
+   "ts": 1796124900000
   },
   {
    "id": "795638",
@@ -6233,7 +6241,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796117400000
+   "ts": 1796117700000
   },
   {
    "id": "795637",
@@ -6242,7 +6250,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796106600000
+   "ts": 1796106900000
   },
   {
    "id": "793642",
@@ -6251,7 +6259,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796059800000
+   "ts": 1796060100000
   },
   {
    "id": "793637",
@@ -6260,7 +6268,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796049000000
+   "ts": 1796049300000
   },
   {
    "id": "795636",
@@ -6269,7 +6277,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796038200000
+   "ts": 1796038500000
   },
   {
    "id": "795635",
@@ -6278,7 +6286,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796027400000
+   "ts": 1796027700000
   },
   {
    "id": "792049",
@@ -6287,7 +6295,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795995000000
+   "ts": 1795995300000
   },
   {
    "id": "794842",
@@ -6296,7 +6304,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1795991400000
+   "ts": 1795991700000
   }
  ],
  "rd": [],
