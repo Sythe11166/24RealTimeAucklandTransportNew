@@ -1,25 +1,92 @@
 {
- "updated": "2026-12-04T19:59:24.652Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-04T20:01:03.894Z",
+ "live": [
   {
    "id": "792052",
    "a": "ELEVATE",
    "b": "2Game Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Upper Final",
    "ts": 1796414400000,
    "url": "https://www.vlr.gg/792052/elevate-vs-2game-esports-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubf",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
+   "bo": "3",
    "h2h": {
     "a": 1,
     "b": 3
    },
-   "bo": "3",
-   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "dth",
+      "ag": ""
+     },
+     {
+      "n": "Brinks",
+      "ag": ""
+     },
+     {
+      "n": "kon4n",
+      "ag": ""
+     },
+     {
+      "n": "Zap",
+      "ag": ""
+     },
+     {
+      "n": "maestr0",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "xenom",
+      "ag": ""
+     },
+     {
+      "n": "frz",
+      "ag": ""
+     },
+     {
+      "n": "Zanatsu",
+      "ag": ""
+     },
+     {
+      "n": "prozin",
+      "ag": ""
+     },
+     {
+      "n": "gobera",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "ELV",
+    "2G"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "793741",
    "a": "YFP",
@@ -65,7 +132,10 @@
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Lower Round 3",
    "ts": 1796425200000,
-   "url": "https://www.vlr.gg/792053/team-solid-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr3"
+   "url": "https://www.vlr.gg/792053/team-solid-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr3",
+   "bo": "3",
+   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "794182",
@@ -154,6 +224,17 @@
    "ph": "Playoffs–Lower Final",
    "ts": 1796457600000,
    "url": "https://www.vlr.gg/796706/xoxo-01-vs-godx-vct-2027-pacific-kickoff-thailand-qualifier-2-lbf"
+  },
+  {
+   "id": "795964",
+   "a": "QT DIG∞",
+   "b": "SCARZ",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
+   "ph": "Playoffs–Upper Semifinals",
+   "ts": 1796464800000,
+   "url": "https://www.vlr.gg/795964/qt-dig-vs-scarz-vct-2027-pacific-kickoff-japan-qualifier-ubsf"
   }
  ],
  "results": [
@@ -4617,7 +4698,9 @@
   "FUEGO": "https://owcdn.net/img/678f90b7b65e5.png",
   "Frankie's Friends": "",
   "REJECT": "https://owcdn.net/img/62a4139de7f7e.png",
-  "Murash Gaming": "https://owcdn.net/img/697f337f890f1.png"
+  "Murash Gaming": "https://owcdn.net/img/697f337f890f1.png",
+  "Dragon Ranger Gaming": "https://owcdn.net/img/642233fc01f26.png",
+  "FNATIC": "https://owcdn.net/img/62a40cc2b5e29.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4643,7 +4726,9 @@
   "LEONES": "#945634",
   "FUEGO": "#d95028",
   "REJECT": "",
-  "Murash Gaming": ""
+  "Murash Gaming": "",
+  "Dragon Ranger Gaming": "#2f61fa",
+  "FNATIC": "#ff5a00"
  },
  "agents": {
   "gekko": {
@@ -4777,14 +4862,15 @@
   "VCT 2027: Pacific Kickoff - Indonesia Qualifier": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: Pacific Kickoff - Thailand Qualifier 2": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2": "https://owcdn.net/img/640f5ae002674.png",
-  "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png"
+  "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
+  "Shanghai Esports Masters 2026": "https://owcdn.net/img/673c4d9940f93.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
   "u": "/event/3208/vct-2027-pacific-kickoff-southeast-asia-qualifier-2/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-  "at": 1796413408564,
+  "at": 1796414461158,
   "r": [
    {
     "r": "Round 3 (2-0)",
@@ -5995,13 +6081,6 @@
  },
  "fu": [
   {
-   "id": "792052",
-   "a": "ELEVATE",
-   "b": "2Game Esports",
-   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796414400000
-  },
-  {
    "id": "793741",
    "a": "YFP",
    "b": "ENVY",
@@ -6104,21 +6183,21 @@
    "a": "University War",
    "b": "EL LEGADO",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1796508000000
+   "ts": 1796504400000
   },
   {
    "id": "794135",
    "a": "Galatasaray Esports",
    "b": "Eternal Fire",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796569200000
+   "ts": 1796565600000
   },
   {
    "id": "792551",
    "a": "Mix My Miks",
    "b": "No Org No Problem",
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
-   "ts": 1796572800000
+   "ts": 1796569200000
   }
  ],
  "fr": [
