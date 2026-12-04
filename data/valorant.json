@@ -1,90 +1,6 @@
 {
- "updated": "2026-12-04T00:50:25.899Z",
+ "updated": "2026-12-04T00:52:04.998Z",
  "live": [
-  {
-   "id": "792051",
-   "a": "Next",
-   "b": "Mafiosos",
-   "sa": "1",
-   "sb": "1",
-   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ph": "Playoffs–Lower Round 2",
-   "ts": 1796338800000,
-   "url": "https://www.vlr.gg/792051/next-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2",
-   "mp": [
-    {
-     "n": "Bind",
-     "a": 4,
-     "b": 13,
-     "st": "d"
-    },
-    {
-     "n": "Sunset",
-     "a": 13,
-     "b": 5,
-     "st": "d"
-    },
-    {
-     "n": "TBD",
-     "a": 0,
-     "b": 0,
-     "st": "l"
-    }
-   ],
-   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
-   "bo": "3",
-   "pl": {
-    "a": [
-     {
-      "n": "RgLMeister",
-      "ag": ""
-     },
-     {
-      "n": "taka",
-      "ag": ""
-     },
-     {
-      "n": "skz",
-      "ag": ""
-     },
-     {
-      "n": "forbanz",
-      "ag": ""
-     },
-     {
-      "n": "Stwz1",
-      "ag": ""
-     }
-    ],
-    "b": [
-     {
-      "n": "nicksz",
-      "ag": ""
-     },
-     {
-      "n": "Nilo",
-      "ag": ""
-     },
-     {
-      "n": "Tiezzi",
-      "ag": ""
-     },
-     {
-      "n": "kramarick",
-      "ag": ""
-     },
-     {
-      "n": "lowz",
-      "ag": ""
-     }
-    ]
-   },
-   "tg": [
-    "NXT",
-    "Mafia"
-   ],
-   "nk": 1
-  },
   {
    "id": "793745",
    "a": "counterfeit",
@@ -98,7 +14,7 @@
    "mp": [
     {
      "n": "Lotus",
-     "a": 6,
+     "a": 7,
      "b": 7,
      "st": "l"
     },
@@ -253,6 +169,10 @@
     [
      "a",
      "d"
+    ],
+    [
+     "a",
+     "e"
     ]
    ],
    "rdm": "Lotus"
@@ -406,6 +326,530 @@
   }
  ],
  "results": [
+  {
+   "id": "792051",
+   "a": "Next",
+   "b": "Mafiosos",
+   "sa": "1",
+   "sb": "2",
+   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
+   "ph": "Playoffs–Lower Round 2",
+   "ts": 1796338800000,
+   "url": "https://www.vlr.gg/792051/next-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2",
+   "mp": [
+    {
+     "n": "Bind",
+     "a": 4,
+     "b": 13
+    },
+    {
+     "n": "Sunset",
+     "a": 13,
+     "b": 5
+    },
+    {
+     "n": "Haven",
+     "a": 12,
+     "b": 14
+    }
+   ],
+   "sm": [
+    {
+     "n": "Bind",
+     "a": 4,
+     "b": 13,
+     "pa": [
+      {
+       "n": "forbanz",
+       "k": 11,
+       "d": 16,
+       "a": 4,
+       "ag": "yoru"
+      },
+      {
+       "n": "skz",
+       "k": 10,
+       "d": 15,
+       "a": 3,
+       "ag": "raze"
+      },
+      {
+       "n": "RgLMeister",
+       "k": 10,
+       "d": 16,
+       "a": 7,
+       "ag": "brimstone"
+      },
+      {
+       "n": "Stwz1",
+       "k": 9,
+       "d": 13,
+       "a": 5,
+       "ag": "fade"
+      },
+      {
+       "n": "taka",
+       "k": 6,
+       "d": 12,
+       "a": 1,
+       "ag": "viper"
+      }
+     ],
+     "pb": [
+      {
+       "n": "Tiezzi",
+       "k": 21,
+       "d": 10,
+       "a": 4,
+       "ag": "neon"
+      },
+      {
+       "n": "kramarick",
+       "k": 17,
+       "d": 10,
+       "a": 8,
+       "ag": "viper"
+      },
+      {
+       "n": "lowz",
+       "k": 15,
+       "d": 8,
+       "a": 7,
+       "ag": "hush"
+      },
+      {
+       "n": "nicksz",
+       "k": 11,
+       "d": 11,
+       "a": 6,
+       "ag": "skye"
+      },
+      {
+       "n": "Nilo",
+       "k": 8,
+       "d": 7,
+       "a": 10,
+       "ag": "brimstone"
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "t"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "t"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ]
+     ]
+    },
+    {
+     "n": "Sunset",
+     "a": 13,
+     "b": 5,
+     "pa": [
+      {
+       "n": "RgLMeister",
+       "k": 19,
+       "d": 9,
+       "a": 9,
+       "ag": "omen"
+      },
+      {
+       "n": "skz",
+       "k": 19,
+       "d": 10,
+       "a": 7,
+       "ag": "sage"
+      },
+      {
+       "n": "taka",
+       "k": 17,
+       "d": 11,
+       "a": 2,
+       "ag": "chamber"
+      },
+      {
+       "n": "forbanz",
+       "k": 11,
+       "d": 15,
+       "a": 6,
+       "ag": "neon"
+      },
+      {
+       "n": "Stwz1",
+       "k": 10,
+       "d": 10,
+       "a": 4,
+       "ag": "sova"
+      }
+     ],
+     "pb": [
+      {
+       "n": "kramarick",
+       "k": 18,
+       "d": 13,
+       "a": 1,
+       "ag": "chamber"
+      },
+      {
+       "n": "Tiezzi",
+       "k": 15,
+       "d": 14,
+       "a": 2,
+       "ag": "neon"
+      },
+      {
+       "n": "Nilo",
+       "k": 9,
+       "d": 15,
+       "a": 6,
+       "ag": "omen"
+      },
+      {
+       "n": "lowz",
+       "k": 7,
+       "d": 18,
+       "a": 4,
+       "ag": "hush"
+      },
+      {
+       "n": "nicksz",
+       "k": 6,
+       "d": 16,
+       "a": 5,
+       "ag": "fade"
+      }
+     ],
+     "rd": [
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ]
+     ]
+    },
+    {
+     "n": "Haven",
+     "a": 12,
+     "b": 14,
+     "pa": [
+      {
+       "n": "forbanz",
+       "k": 24,
+       "d": 20,
+       "a": 8,
+       "ag": "neon"
+      },
+      {
+       "n": "Stwz1",
+       "k": 23,
+       "d": 18,
+       "a": 7,
+       "ag": "sova"
+      },
+      {
+       "n": "RgLMeister",
+       "k": 19,
+       "d": 15,
+       "a": 11,
+       "ag": "omen"
+      },
+      {
+       "n": "skz",
+       "k": 19,
+       "d": 17,
+       "a": 10,
+       "ag": "phoenix"
+      },
+      {
+       "n": "taka",
+       "k": 15,
+       "d": 18,
+       "a": 4,
+       "ag": "chamber"
+      }
+     ],
+     "pb": [
+      {
+       "n": "Nilo",
+       "k": 25,
+       "d": 17,
+       "a": 9,
+       "ag": "omen"
+      },
+      {
+       "n": "kramarick",
+       "k": 20,
+       "d": 19,
+       "a": 5,
+       "ag": "chamber"
+      },
+      {
+       "n": "lowz",
+       "k": 16,
+       "d": 23,
+       "a": 6,
+       "ag": "phoenix"
+      },
+      {
+       "n": "Tiezzi",
+       "k": 14,
+       "d": 22,
+       "a": 5,
+       "ag": "neon"
+      },
+      {
+       "n": "nicksz",
+       "k": 13,
+       "d": 19,
+       "a": 12,
+       "ag": "sova"
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "e"
+      ],
+      [
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "tg": [
+    "NXT",
+    "Mafia"
+   ],
+   "bo": "3",
+   "smt": 1796345520390,
+   "et": 1796345521591
+  },
   {
    "id": "793746",
    "a": "Cloud9",
@@ -3652,417 +4096,6 @@
     "NVJ",
     "F9"
    ]
-  },
-  {
-   "id": "794134",
-   "a": "Eternal Fire",
-   "b": "Galatasaray Esports",
-   "sa": "0",
-   "sb": "2",
-   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ph": "Playoffs–Upper Final",
-   "ts": 1796308200000,
-   "url": "https://www.vlr.gg/794134/eternal-fire-vs-galatasaray-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-ubf",
-   "mp": [
-    {
-     "n": "Haven",
-     "a": 7,
-     "b": 13
-    },
-    {
-     "n": "Bind",
-     "a": 11,
-     "b": 13
-    }
-   ],
-   "sm": [
-    {
-     "n": "Haven",
-     "a": 7,
-     "b": 13,
-     "pa": [
-      {
-       "n": "s0pp",
-       "k": 17,
-       "d": 19,
-       "a": 3,
-       "ag": "neon"
-      },
-      {
-       "n": "echo",
-       "k": 12,
-       "d": 15,
-       "a": 5,
-       "ag": "cypher"
-      },
-      {
-       "n": "Favian",
-       "k": 11,
-       "d": 16,
-       "a": 1,
-       "ag": "waylay"
-      },
-      {
-       "n": "sociablEE",
-       "k": 9,
-       "d": 15,
-       "a": 5,
-       "ag": "omen"
-      },
-      {
-       "n": "KROSTALY",
-       "k": 8,
-       "d": 15,
-       "a": 5,
-       "ag": "sova"
-      }
-     ],
-     "pb": [
-      {
-       "n": "Zeask",
-       "k": 24,
-       "d": 13,
-       "a": 8,
-       "ag": "neon"
-      },
-      {
-       "n": "WerlasS",
-       "k": 19,
-       "d": 12,
-       "a": 8,
-       "ag": "phoenix"
-      },
-      {
-       "n": "Padisah",
-       "k": 16,
-       "d": 11,
-       "a": 6,
-       "ag": "cypher"
-      },
-      {
-       "n": "Slaughter",
-       "k": 11,
-       "d": 9,
-       "a": 16,
-       "ag": "omen"
-      },
-      {
-       "n": "nekky",
-       "k": 10,
-       "d": 12,
-       "a": 4,
-       "ag": "sova"
-      }
-     ],
-     "rd": [
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "b"
-      ],
-      [
-       "b",
-       "b"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ]
-     ]
-    },
-    {
-     "n": "Bind",
-     "a": 11,
-     "b": 13,
-     "pa": [
-      {
-       "n": "Favian",
-       "k": 20,
-       "d": 22,
-       "a": 8,
-       "ag": "hush"
-      },
-      {
-       "n": "s0pp",
-       "k": 19,
-       "d": 15,
-       "a": 2,
-       "ag": "neon"
-      },
-      {
-       "n": "KROSTALY",
-       "k": 18,
-       "d": 16,
-       "a": 14,
-       "ag": "fade"
-      },
-      {
-       "n": "sociablEE",
-       "k": 14,
-       "d": 16,
-       "a": 15,
-       "ag": "brimstone"
-      },
-      {
-       "n": "echo",
-       "k": 10,
-       "d": 19,
-       "a": 3,
-       "ag": "viper"
-      }
-     ],
-     "pb": [
-      {
-       "n": "WerlasS",
-       "k": 22,
-       "d": 13,
-       "a": 6,
-       "ag": "viper"
-      },
-      {
-       "n": "Zeask",
-       "k": 19,
-       "d": 20,
-       "a": 8,
-       "ag": "neon"
-      },
-      {
-       "n": "Slaughter",
-       "k": 18,
-       "d": 15,
-       "a": 11,
-       "ag": "brimstone"
-      },
-      {
-       "n": "Padisah",
-       "k": 18,
-       "d": 17,
-       "a": 7,
-       "ag": "yoru"
-      },
-      {
-       "n": "nekky",
-       "k": 11,
-       "d": 16,
-       "a": 8,
-       "ag": "fade"
-      }
-     ],
-     "rd": [
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "d"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "b"
-      ],
-      [
-       "a",
-       "b"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "b"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "a",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ],
-      [
-       "b",
-       "e"
-      ]
-     ]
-    }
-   ],
-   "vt": [
-    [
-     "x",
-     "GS",
-     "Lotus"
-    ],
-    [
-     "x",
-     "EF",
-     "Abyss"
-    ],
-    [
-     "p",
-     "GS",
-     "Haven"
-    ],
-    [
-     "p",
-     "EF",
-     "Bind"
-    ],
-    [
-     "x",
-     "GS",
-     "Corrode"
-    ],
-    [
-     "x",
-     "EF",
-     "Summit"
-    ],
-    [
-     "d",
-     "",
-     "Sunset"
-    ]
-   ],
-   "h2h": {
-    "a": 9,
-    "b": 5
-   },
-   "bo": "3",
-   "smt": 1796315142382,
-   "et": 1796315143582,
-   "tg": [
-    "EF",
-    "GS"
-   ]
   }
  ],
  "news": [
@@ -4111,9 +4144,7 @@
   "Shopify Rebellion Black": "https://owcdn.net/img/679314c8ac387.png",
   "counterfeit": "https://owcdn.net/img/6aff29b4d9f7b.png",
   "FENNEL": "https://owcdn.net/img/60d3986152cd4.png",
-  "Galatasaray Esports": "https://owcdn.net/img/61e88bf9166d3.png",
   "Fire Flux Esports": "https://owcdn.net/img/68e6e1bcca45d.png",
-  "Eternal Fire": "https://owcdn.net/img/6628980dcdaea.png",
   "PCIFIC Esports": "https://owcdn.net/img/656e2ae2b8a48.png",
   "Eintracht Frankfurt": "https://owcdn.net/img/659d1013d5cf5.png",
   "Mandatory": "https://owcdn.net/img/695c961fbab82.png",
@@ -4151,9 +4182,7 @@
   "Shopify Rebellion Black": "",
   "counterfeit": "#957226",
   "FENNEL": "",
-  "Galatasaray Esports": "#fca31a",
   "Fire Flux Esports": "#18d7f5",
-  "Eternal Fire": "#988966",
   "PCIFIC Esports": "#27a9c4",
   "Eintracht Frankfurt": "#e3232a",
   "Mandatory": "#ea1d37",
@@ -4310,66 +4339,66 @@
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
-  "u": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
+  "u": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
   "rg": "Americas",
-  "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-  "at": 1796345229544,
+  "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
+  "at": 1796345523659,
   "r": [
    {
     "r": "Round 1 (0-0)",
     "m": [
      [
-      "Fluxo W7M",
-      "0 intelecto",
+      "Cloud9",
+      "counterfeit",
       2,
       0,
       "d"
      ],
      [
-      "2Game Esports",
-      "Master Bank",
+      "ENVY",
+      "Yellow Dragon Gaming",
       2,
       0,
       "d"
      ],
      [
-      "Team Solid",
-      "ARRANCA DREAMS",
+      "YFP",
+      "Wildcard",
       2,
       1,
       "d"
      ],
      [
-      "Next",
-      "SÓ TEM VELHO",
+      "QoR",
+      "Oafs",
       0,
       2,
       "d"
      ],
      [
-      "ELEVATE",
-      "Piranhas do Caribe",
+      "Shopify Rebellion Black",
+      "Xora Esports",
       2,
       0,
       "d"
      ],
      [
-      "Manticore",
-      "Arashi",
-      2,
+      "Shopify Rebellion Gold",
+      "Maryville University",
       0,
+      2,
       "d"
      ],
      [
-      "BRASIL2002",
-      "TIME DO B3M",
+      "FlyQuest",
+      "Masterclass",
       2,
       1,
       "d"
      ],
      [
-      "GANGUE",
-      "Mafiosos",
+      "SaD Esports",
+      "Winthrop University",
       0,
       2,
       "d"
@@ -4380,31 +4409,31 @@
     "r": "Round 2 (1-0)",
     "m": [
      [
-      "2Game Esports",
-      "BRASIL2002",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "ELEVATE",
-      "Team Solid",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "Mafiosos",
-      "SÓ TEM VELHO",
+      "Winthrop University",
+      "YFP",
       0,
       2,
       "d"
      ],
      [
-      "Fluxo W7M",
-      "Manticore",
-      2,
+      "FlyQuest",
+      "ENVY",
       1,
+      2,
+      "d"
+     ],
+     [
+      "Oafs",
+      "Shopify Rebellion Black",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "Cloud9",
+      "Maryville University",
+      2,
+      0,
       "d"
      ]
     ]
@@ -4413,31 +4442,31 @@
     "r": "Round 2 (0-1)",
     "m": [
      [
-      "TIME DO B3M",
-      "Master Bank",
-      0,
+      "Yellow Dragon Gaming",
+      "Wildcard",
+      1,
       2,
       "d"
      ],
      [
-      "ARRANCA DREAMS",
-      "Piranhas do Caribe",
+      "QoR",
+      "Shopify Rebellion Gold",
       2,
       1,
       "d"
      ],
      [
-      "Arashi",
-      "0 intelecto",
+      "Xora Esports",
+      "SaD Esports",
+      1,
       2,
-      0,
       "d"
      ],
      [
-      "Next",
-      "GANGUE",
+      "Masterclass",
+      "counterfeit",
+      0,
       2,
-      1,
       "d"
      ]
     ]
@@ -4446,31 +4475,31 @@
     "r": "Round 3 (1-1)",
     "m": [
      [
-      "Manticore",
-      "Next",
-      1,
-      2,
-      "d"
-     ],
-     [
-      "ELEVATE",
-      "Arashi",
-      2,
-      1,
-      "d"
-     ],
-     [
-      "BRASIL2002",
-      "ARRANCA DREAMS",
+      "counterfeit",
+      "FlyQuest",
       2,
       0,
       "d"
      ],
      [
-      "Mafiosos",
-      "Master Bank",
+      "Wildcard",
+      "Winthrop University",
       2,
       0,
+      "d"
+     ],
+     [
+      "Oafs",
+      "SaD Esports",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Maryville University",
+      "QoR",
+      0,
+      2,
       "d"
      ]
     ]
@@ -4479,29 +4508,48 @@
     "r": "Upper Quarterfinals",
     "m": [
      [
-      "SÓ TEM VELHO",
-      "Next",
-      1,
+      "Cloud9",
+      "QoR",
       2,
+      0,
       "d"
      ],
      [
-      "Fluxo W7M",
-      "ELEVATE",
+      "YFP",
+      "Oafs",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Shopify Rebellion Black",
+      "counterfeit",
       0,
       2,
       "d"
      ],
      [
-      "Team Solid",
-      "BRASIL2002",
+      "ENVY",
+      "Wildcard",
       2,
       1,
       "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Semifinals",
+    "m": [
+     [
+      "Cloud9",
+      "YFP",
+      1,
+      2,
+      "d"
      ],
      [
-      "2Game Esports",
-      "Mafiosos",
+      "ENVY",
+      "counterfeit",
       2,
       0,
       "d"
@@ -4512,34 +4560,15 @@
     "r": "Lower Round 1",
     "m": [
      [
-      "SÓ TEM VELHO",
-      "Fluxo W7M",
+      "QoR",
+      "Oafs",
       1,
       2,
       "d"
      ],
      [
-      "BRASIL2002",
-      "Mafiosos",
-      0,
-      2,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Upper Semifinals",
-    "m": [
-     [
-      "Next",
-      "ELEVATE",
-      0,
-      2,
-      "d"
-     ],
-     [
-      "Team Solid",
-      "2Game Esports",
+      "Wildcard",
+      "Shopify Rebellion Black",
       0,
       2,
       "d"
@@ -4550,17 +4579,17 @@
     "r": "Lower Round 2",
     "m": [
      [
-      "Team Solid",
-      "Fluxo W7M",
-      2,
+      "Cloud9",
+      "Shopify Rebellion Black",
       0,
+      2,
       "d"
      ],
      [
-      "Next",
-      "Mafiosos",
-      1,
-      1,
+      "counterfeit",
+      "Oafs",
+      0,
+      0,
       "l"
      ]
     ]
@@ -4569,8 +4598,8 @@
     "r": "Upper Final",
     "m": [
      [
-      "ELEVATE",
-      "2Game Esports",
+      "YFP",
+      "ENVY",
       0,
       0,
       "u"
@@ -4581,8 +4610,8 @@
     "r": "Lower Round 3",
     "m": [
      [
-      "Team Solid",
       "TBD",
+      "Shopify Rebellion Black",
       0,
       0,
       "u"
@@ -4615,11 +4644,11 @@
    }
   ],
   "x": [
-   "BRASIL2002",
-   "Mafiosos",
-   "SÓ TEM VELHO",
-   "Next",
-   "Fluxo W7M"
+   "QoR",
+   "Oafs",
+   "Wildcard",
+   "counterfeit",
+   "Cloud9"
   ]
  },
  "fu": [
@@ -4715,6 +4744,13 @@
    "ts": 1796421600000
   },
   {
+   "id": "792053",
+   "a": "Team Solid",
+   "b": "Mafiosos",
+   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
+   "ts": 1796425200000
+  },
+  {
    "id": "794182",
    "a": "LEONES",
    "b": "FUEGO",
@@ -4751,6 +4787,15 @@
   }
  ],
  "fr": [
+  {
+   "id": "792051",
+   "a": "Next",
+   "b": "Mafiosos",
+   "sa": "1",
+   "sb": "2",
+   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
+   "ts": 1796338800000
+  },
   {
    "id": "793746",
    "a": "Cloud9",
@@ -5191,15 +5236,6 @@
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "ts": 1795906200000
-  },
-  {
-   "id": "792046",
-   "a": "SÓ TEM VELHO",
-   "b": "Fluxo W7M",
-   "sa": "1",
-   "sb": "2",
-   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1795899000000
   }
  ],
  "rd": [],
