@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-04T22:24:07.295Z",
+ "updated": "2026-12-04T22:25:45.690Z",
  "live": [
   {
    "id": "792052",
    "a": "ELEVATE",
    "b": "2Game Esports",
    "sa": "1",
-   "sb": "0",
+   "sb": "1",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Upper Final",
    "ts": 1796414400000,
@@ -19,14 +19,16 @@
      "st": "d"
     },
     {
+     "n": "Haven",
+     "a": 12,
+     "b": 14,
+     "st": "d"
+    },
+    {
      "n": "TBD",
      "a": 0,
      "b": 0,
      "st": "l"
-    },
-    {
-     "n": "TBD",
-     "st": "n"
     }
    ],
    "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
@@ -101,7 +103,7 @@
     {
      "n": "Bind",
      "a": 1,
-     "b": 2,
+     "b": 5,
      "st": "l"
     },
     {
@@ -226,6 +228,18 @@
     ],
     [
      "a",
+     "e"
+    ],
+    [
+     "b",
+     "e"
+    ],
+    [
+     "b",
+     "d"
+    ],
+    [
+     "b",
      "e"
     ]
    ],
