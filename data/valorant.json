@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T12:54:08.345Z",
+ "updated": "2026-12-04T12:57:25.246Z",
  "live": [
   {
    "id": "795968",
@@ -340,6 +340,24 @@
    "fz": 1
   },
   {
+   "id": "796705",
+   "a": "GODX",
+   "b": "Salamander",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
+   "ph": "Playoffs–Lower Round 3",
+   "ts": 1796389200000,
+   "url": "https://www.vlr.gg/796705/godx-vs-salamander-vct-2027-pacific-kickoff-thailand-qualifier-2-lr3",
+   "h2h": {
+    "a": 1,
+    "b": 1
+   },
+   "bo": "3",
+   "evu": "/event/3209/vct-2027-pacific-kickoff-thailand-qualifier-2/playoffs",
+   "fz": 1
+  },
+  {
    "id": "794137",
    "a": "Eternal Fire",
    "b": "PCIFIC Esports",
@@ -366,14 +384,7 @@
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Playoffs–Grand Final (B)",
    "ts": 1796400000000,
-   "url": "https://www.vlr.gg/795823/f9-eicar-vs-bar-a-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-b",
-   "h2h": {
-    "a": 1,
-    "b": 0
-   },
-   "bo": "5",
-   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
-   "fz": 1
+   "url": "https://www.vlr.gg/795823/f9-eicar-vs-bar-a-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-b"
   },
   {
    "id": "792052",
@@ -462,17 +473,6 @@
    "ph": "Playoffs–Upper Semifinals",
    "ts": 1796464800000,
    "url": "https://www.vlr.gg/795964/qt-dig-vs-scarz-vct-2027-pacific-kickoff-japan-qualifier-ubsf"
-  },
-  {
-   "id": "795819",
-   "a": "Mandatory",
-   "b": "CGN Esports",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ph": "Playoffs–Grand Final (A)",
-   "ts": 1796486100000,
-   "url": "https://www.vlr.gg/795819/mandatory-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-a"
   }
  ],
  "results": [
@@ -4367,10 +4367,10 @@
   "ENVY": "https://owcdn.net/img/5f3ca822464a3.png",
   "Contra": "https://owcdn.net/img/66572b1da4d79.png",
   "Chivas Esports": "https://owcdn.net/img/63ce2eedbe573.png",
-  "LEONES": "https://owcdn.net/img/6b08e649e523c.png",
-  "FUEGO": "https://owcdn.net/img/678f90b7b65e5.png",
   "NEVERLAND713": "https://owcdn.net/img/697f25479a30f.png",
-  "Seventh Letter Gaming": "https://owcdn.net/img/6b03fad1424c7.png"
+  "Seventh Letter Gaming": "https://owcdn.net/img/6b03fad1424c7.png",
+  "GODX": "",
+  "Salamander": ""
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4399,8 +4399,6 @@
   "ENVY": "",
   "Contra": "#f0b104",
   "Chivas Esports": "#cdaa3d",
-  "LEONES": "#945634",
-  "FUEGO": "#d95028",
   "NEVERLAND713": "#98512c",
   "Seventh Letter Gaming": "#d71f64"
  },
@@ -4544,7 +4542,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796388746976,
+  "at": 1796389042703,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
@@ -6281,6 +6279,13 @@
    "a": "NEVERLAND713",
    "b": "Seventh Letter Gaming",
    "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
+   "ts": 1796389200000
+  },
+  {
+   "id": "796705",
+   "a": "GODX",
+   "b": "Salamander",
+   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
    "ts": 1796389200000
   },
   {
