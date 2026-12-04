@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T00:02:53.569Z",
+ "updated": "2026-12-04T00:06:10.509Z",
  "live": [
   {
    "id": "792051",
@@ -84,23 +84,89 @@
     "Mafia"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "793745",
    "a": "counterfeit",
    "b": "Oafs",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Lower Round 2",
    "ts": 1796342700000,
    "url": "https://www.vlr.gg/793745/counterfeit-vs-oafs-vct-2027-america-kickoff-north-america-qualifier-playoffs-lr2",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "bo": "3",
+   "pl": {
+    "a": [
+     {
+      "n": "Zamal",
+      "ag": ""
+     },
+     {
+      "n": "Zoestol",
+      "ag": ""
+     },
+     {
+      "n": "Dark3st",
+      "ag": ""
+     },
+     {
+      "n": "om3y",
+      "ag": ""
+     },
+     {
+      "n": "cuz",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "stellar",
+      "ag": ""
+     },
+     {
+      "n": "bdog",
+      "ag": ""
+     },
+     {
+      "n": "heartless",
+      "ag": ""
+     },
+     {
+      "n": "stunna",
+      "ag": ""
+     },
+     {
+      "n": "jakee",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "FAKE",
+    "OAF"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "794843",
    "a": "9z Globant",
@@ -142,7 +208,10 @@
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
    "ph": "Playoffs–Upper Final",
    "ts": 1796371200000,
-   "url": "https://www.vlr.gg/795641/nongshim-redforce-vs-varrel-vct-2027-pacific-kickoff-korea-qualifier-ubf"
+   "url": "https://www.vlr.gg/795641/nongshim-redforce-vs-varrel-vct-2027-pacific-kickoff-korea-qualifier-ubf",
+   "bo": "3",
+   "evu": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
+   "fz": 1
   },
   {
    "id": "795647",
@@ -231,6 +300,17 @@
    "ph": "Playoffs–Upper Final",
    "ts": 1796414400000,
    "url": "https://www.vlr.gg/792052/elevate-vs-2game-esports-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubf"
+  },
+  {
+   "id": "793741",
+   "a": "YFP",
+   "b": "ENVY",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
+   "ph": "Playoffs –Upper Final",
+   "ts": 1796421600000,
+   "url": "https://www.vlr.gg/793741/yfp-vs-envy-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubf"
   }
  ],
  "results": [
@@ -3967,7 +4047,9 @@
   "M&M": "",
   "bONF1RE": "",
   "OverPowered Youths": "https://owcdn.net/img/697f22d9db59b.png",
-  "XOXO-01": ""
+  "XOXO-01": "",
+  "Jade Lions": "https://owcdn.net/img/6a0bcef0ae6ac.png",
+  "VOODOO ESPORTS": ""
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -3997,7 +4079,8 @@
   "DetonatioN FocusMe": "#2569f2",
   "Nongshim RedForce": "#d41f26",
   "VARREL": "#b9a075",
-  "OverPowered Youths": "#0039ac"
+  "OverPowered Youths": "#0039ac",
+  "Jade Lions": "#005f30"
  },
  "agents": {
   "gekko": {
@@ -4130,7 +4213,8 @@
   "VCT 2027: America Kickoff - Brazil Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
   "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
   "VCT 2027: Pacific Kickoff - Indonesia Qualifier": "https://owcdn.net/img/640f5ae002674.png",
-  "VCT 2027: Pacific Kickoff - Thailand Qualifier 2": "https://owcdn.net/img/640f5ae002674.png"
+  "VCT 2027: Pacific Kickoff - Thailand Qualifier 2": "https://owcdn.net/img/640f5ae002674.png",
+  "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2": "https://owcdn.net/img/640f5ae002674.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -4447,13 +4531,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "793745",
-   "a": "counterfeit",
-   "b": "Oafs",
-   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796342700000
-  },
   {
    "id": "794843",
    "a": "9z Globant",
