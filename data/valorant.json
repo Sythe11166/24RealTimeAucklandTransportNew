@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-04T16:55:40.325Z",
+ "updated": "2026-12-04T16:57:17.274Z",
  "live": [
   {
    "id": "794137",
    "a": "Eternal Fire",
    "b": "PCIFIC Esports",
-   "sa": "0",
+   "sa": "1",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Lower Final",
@@ -20,13 +20,15 @@
     },
     {
      "n": "Corrode",
-     "a": 12,
+     "a": 13,
      "b": 2,
-     "st": "l"
+     "st": "d"
     },
     {
      "n": "Bind",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     },
     {
      "n": "Haven",
@@ -83,76 +85,46 @@
    "pl": {
     "a": [
      {
-      "n": "Favian",
-      "k": 17,
-      "d": 5,
-      "a": 4,
-      "ag": "vyse"
+      "n": "KROSTALY",
+      "ag": ""
      },
      {
-      "n": "echo",
-      "k": 14,
-      "d": 5,
-      "a": 2,
-      "ag": "viper"
+      "n": "Favian",
+      "ag": ""
      },
      {
       "n": "sociablEE",
-      "k": 12,
-      "d": 8,
-      "a": 11,
-      "ag": "omen"
+      "ag": ""
      },
      {
       "n": "s0pp",
-      "k": 11,
-      "d": 9,
-      "a": 7,
-      "ag": "neon"
+      "ag": ""
      },
      {
-      "n": "KROSTALY",
-      "k": 8,
-      "d": 8,
-      "a": 12,
-      "ag": "fade"
+      "n": "echo",
+      "ag": ""
      }
     ],
     "b": [
      {
-      "n": "sh0ut",
-      "k": 14,
-      "d": 11,
-      "a": 2,
-      "ag": "omen"
-     },
-     {
-      "n": "Gloomy",
-      "k": 8,
-      "d": 13,
-      "a": 2,
-      "ag": "fade"
-     },
-     {
-      "n": "sh1ngo",
-      "k": 5,
-      "d": 14,
-      "a": 0,
-      "ag": "neon"
-     },
-     {
       "n": "VdekJeNN",
-      "k": 4,
-      "d": 11,
-      "a": 5,
-      "ag": "vyse"
+      "ag": ""
      },
      {
       "n": "envex",
-      "k": 4,
-      "d": 13,
-      "a": 1,
-      "ag": "hush"
+      "ag": ""
+     },
+     {
+      "n": "Gloomy",
+      "ag": ""
+     },
+     {
+      "n": "sh0ut",
+      "ag": ""
+     },
+     {
+      "n": "sh1ngo",
+      "ag": ""
      }
     ]
    },
@@ -160,66 +132,7 @@
     "EF",
     "PCF"
    ],
-   "plm": "Corrode",
-   "rd": [
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "t"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "b"
-    ],
-    [
-     "a",
-     "e"
-    ]
-   ],
-   "rdm": "Corrode"
+   "nk": 1
   },
   {
    "id": "795823",
