@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:14:36.782Z",
+ "updated": "2026-12-04T18:16:39.640Z",
  "live": [
   {
    "id": "794137",
@@ -33,7 +33,7 @@
     {
      "n": "Haven",
      "a": 0,
-     "b": 0,
+     "b": 1,
      "st": "l"
     },
     {
@@ -87,46 +87,76 @@
    "pl": {
     "a": [
      {
+      "n": "sociablEE",
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "omen"
+     },
+     {
+      "n": "echo",
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "cypher"
+     },
+     {
       "n": "KROSTALY",
+      "k": 0,
+      "d": 1,
+      "a": 0,
       "ag": "sova"
      },
      {
       "n": "Favian",
+      "k": 0,
+      "d": 1,
+      "a": 0,
       "ag": "waylay"
      },
      {
-      "n": "sociablEE",
-      "ag": "omen"
-     },
-     {
       "n": "s0pp",
+      "k": 0,
+      "d": 1,
+      "a": 0,
       "ag": "neon"
-     },
-     {
-      "n": "echo",
-      "ag": "cypher"
      }
     ],
     "b": [
      {
-      "n": "VdekJeNN",
-      "ag": "cypher"
-     },
-     {
-      "n": "envex",
-      "ag": "hush"
-     },
-     {
-      "n": "Gloomy",
-      "ag": "sova"
-     },
-     {
       "n": "sh0ut",
+      "k": 2,
+      "d": 0,
+      "a": 0,
       "ag": "omen"
      },
      {
+      "n": "Gloomy",
+      "k": 1,
+      "d": 0,
+      "a": 0,
+      "ag": "sova"
+     },
+     {
+      "n": "envex",
+      "k": 1,
+      "d": 0,
+      "a": 1,
+      "ag": "hush"
+     },
+     {
       "n": "sh1ngo",
+      "k": 1,
+      "d": 1,
+      "a": 1,
       "ag": "neon"
+     },
+     {
+      "n": "VdekJeNN",
+      "k": 0,
+      "d": 1,
+      "a": 1,
+      "ag": "cypher"
      }
     ]
    },
@@ -134,7 +164,14 @@
     "EF",
     "PCF"
    ],
-   "nk": 1
+   "plm": "Haven",
+   "rd": [
+    [
+     "b",
+     "e"
+    ]
+   ],
+   "rdm": "Haven"
   },
   {
    "id": "795823",
@@ -220,45 +257,75 @@
    "pl": {
     "a": [
      {
+      "n": "Kajuks",
+      "k": 2,
+      "d": 0,
+      "a": 0,
+      "ag": "omen"
+     },
+     {
       "n": "Yohpa",
+      "k": 1,
+      "d": 1,
+      "a": 0,
       "ag": "hush"
      },
      {
       "n": "TITOUNE",
+      "k": 1,
+      "d": 1,
+      "a": 1,
       "ag": "neon"
      },
      {
-      "n": "Kajuks",
-      "ag": "omen"
+      "n": "H1ber",
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "fade"
      },
      {
       "n": "poeth",
+      "k": 0,
+      "d": 1,
+      "a": 0,
       "ag": "cypher"
-     },
-     {
-      "n": "H1ber",
-      "ag": "fade"
      }
     ],
     "b": [
      {
       "n": "Proxh",
+      "k": 1,
+      "d": 1,
+      "a": 0,
       "ag": "omen"
      },
      {
       "n": "Fit1nho",
+      "k": 1,
+      "d": 1,
+      "a": 0,
       "ag": "fade"
      },
      {
       "n": "MONSTEERR",
+      "k": 1,
+      "d": 1,
+      "a": 0,
       "ag": "sage"
      },
      {
       "n": "Pa1ze",
+      "k": 1,
+      "d": 1,
+      "a": 0,
       "ag": "neon"
      },
      {
       "n": "purp0",
+      "k": 0,
+      "d": 1,
+      "a": 0,
       "ag": "chamber"
      }
     ]
@@ -267,7 +334,7 @@
     "F9",
     "BAR"
    ],
-   "nk": 1
+   "plm": "Sunset"
   }
  ],
  "upcoming": [
@@ -6659,5 +6726,5 @@
   }
  ],
  "rd": [],
- "rdt": 1796406916802
+ "rdt": 1796408199638
 }
