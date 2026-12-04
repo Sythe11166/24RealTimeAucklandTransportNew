@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:29:11.323Z",
+ "updated": "2026-12-04T16:30:50.255Z",
  "live": [
   {
    "id": "796705",
@@ -196,7 +196,7 @@
     },
     {
      "n": "Corrode",
-     "a": 1,
+     "a": 2,
      "b": 0,
      "st": "l"
     },
@@ -259,23 +259,23 @@
    "pl": {
     "a": [
      {
+      "n": "sociablEE",
+      "k": 5,
+      "d": 1,
+      "a": 4,
+      "ag": "omen"
+     },
+     {
       "n": "echo",
-      "k": 2,
+      "k": 4,
       "d": 0,
       "a": 1,
       "ag": "viper"
      },
      {
-      "n": "sociablEE",
-      "k": 2,
-      "d": 1,
-      "a": 2,
-      "ag": "omen"
-     },
-     {
       "n": "s0pp",
       "k": 2,
-      "d": 1,
+      "d": 2,
       "a": 3,
       "ag": "neon"
      },
@@ -288,9 +288,9 @@
      },
      {
       "n": "KROSTALY",
-      "k": 0,
+      "k": 1,
       "d": 1,
-      "a": 2,
+      "a": 5,
       "ag": "fade"
      }
     ],
@@ -298,37 +298,37 @@
      {
       "n": "sh1ngo",
       "k": 3,
-      "d": 2,
+      "d": 3,
       "a": 0,
       "ag": "neon"
      },
      {
-      "n": "VdekJeNN",
-      "k": 0,
-      "d": 1,
-      "a": 0,
-      "ag": "vyse"
-     },
-     {
       "n": "Gloomy",
-      "k": 0,
-      "d": 1,
+      "k": 1,
+      "d": 2,
       "a": 0,
       "ag": "fade"
      },
      {
-      "n": "sh0ut",
+      "n": "VdekJeNN",
       "k": 0,
-      "d": 1,
+      "d": 2,
       "a": 0,
-      "ag": "omen"
+      "ag": "vyse"
      },
      {
       "n": "envex",
       "k": 0,
-      "d": 2,
+      "d": 3,
       "a": 0,
       "ag": "hush"
+     },
+     {
+      "n": "sh0ut",
+      "k": 0,
+      "d": 3,
+      "a": 0,
+      "ag": "omen"
      }
     ]
    },
@@ -338,6 +338,10 @@
    ],
    "plm": "Corrode",
    "rd": [
+    [
+     "a",
+     "e"
+    ],
     [
      "a",
      "e"
@@ -358,7 +362,7 @@
    "mp": [
     {
      "n": "Lotus",
-     "a": 1,
+     "a": 2,
      "b": 8,
      "st": "l"
     },
@@ -425,74 +429,74 @@
    "pl": {
     "a": [
      {
+      "n": "Yohpa",
+      "k": 6,
+      "d": 9,
+      "a": 2,
+      "ag": "hush"
+     },
+     {
       "n": "poeth",
       "k": 5,
-      "d": 6,
+      "d": 7,
       "a": 0,
       "ag": "cypher"
      },
      {
-      "n": "Yohpa",
-      "k": 4,
-      "d": 8,
-      "a": 1,
-      "ag": "hush"
-     },
-     {
-      "n": "Kajuks",
-      "k": 2,
-      "d": 7,
-      "a": 1,
-      "ag": "omen"
-     },
-     {
       "n": "TITOUNE",
-      "k": 2,
+      "k": 4,
       "d": 8,
       "a": 3,
       "ag": "neon"
      },
      {
+      "n": "Kajuks",
+      "k": 3,
+      "d": 8,
+      "a": 3,
+      "ag": "omen"
+     },
+     {
       "n": "H1ber",
       "k": 1,
-      "d": 8,
-      "a": 1,
+      "d": 9,
+      "a": 4,
       "ag": "fade"
      }
     ],
     "b": [
      {
       "n": "MONSTEERR",
-      "k": 11,
-      "d": 3,
+      "k": 14,
+      "d": 4,
       "a": 2,
       "ag": "viper"
      },
      {
       "n": "Pa1ze",
       "k": 9,
-      "d": 4,
+      "d": 5,
       "a": 0,
       "ag": "raze"
      },
      {
       "n": "Proxh",
-      "k": 7,
-      "d": 3,
+      "k": 8,
+      "d": 4,
       "a": 7,
       "ag": "omen"
      },
      {
       "n": "purp0",
       "k": 6,
-      "d": 2,
+      "d": 3,
       "a": 1,
       "ag": "chamber"
      },
      {
       "n": "Fit1nho",
       "k": 4,
-      "d": 2,
+      "d": 3,
       "a": 4,
       "ag": "fade"
      }
@@ -542,7 +546,7 @@
     ],
     [
      "a",
-     "e"
+     "d"
     ],
     [
      "b",
@@ -652,6 +656,17 @@
    "url": "https://www.vlr.gg/795963/reject-vs-murash-gaming-vct-2027-pacific-kickoff-japan-qualifier-ubsf"
   },
   {
+   "id": "797264",
+   "a": "Dragon Ranger Gaming",
+   "b": "FNATIC",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Shanghai Esports Masters 2026",
+   "ph": "Playoffs–Semifinals",
+   "ts": 1796454000000,
+   "url": "https://www.vlr.gg/797264/dragon-ranger-gaming-vs-fnatic-shanghai-esports-masters-2026-playoffs-sf"
+  },
+  {
    "id": "795648",
    "a": "VARREL",
    "b": "Not Outdone Anywhere",
@@ -685,26 +700,15 @@
    "url": "https://www.vlr.gg/795964/qt-dig-vs-scarz-vct-2027-pacific-kickoff-japan-qualifier-ubsf"
   },
   {
-   "id": "795819",
-   "a": "Mandatory",
-   "b": "CGN Esports",
+   "id": "797265",
+   "a": "Bilibili Gaming",
+   "b": "EDward Gaming",
    "sa": "–",
    "sb": "–",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ph": "Playoffs–Grand Final (A)",
-   "ts": 1796486400000,
-   "url": "https://www.vlr.gg/795819/mandatory-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-a"
-  },
-  {
-   "id": "794846",
-   "a": "University War",
-   "b": "EL LEGADO",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ph": "Playoffs–Lower Final",
-   "ts": 1796506200000,
-   "url": "https://www.vlr.gg/794846/university-war-vs-el-legado-vct-2027-america-kickoff-latam-south-qualifier-playoffs-lbf"
+   "ev": "Shanghai Esports Masters 2026",
+   "ph": "Playoffs–Semifinals",
+   "ts": 1796464800000,
+   "url": "https://www.vlr.gg/797265/bilibili-gaming-vs-edward-gaming-shanghai-esports-masters-2026-playoffs-sf"
   }
  ],
  "results": [
@@ -4773,7 +4777,9 @@
   "FUEGO": "https://owcdn.net/img/678f90b7b65e5.png",
   "Frankie's Friends": "",
   "REJECT": "https://owcdn.net/img/62a4139de7f7e.png",
-  "Murash Gaming": "https://owcdn.net/img/697f337f890f1.png"
+  "Murash Gaming": "https://owcdn.net/img/697f337f890f1.png",
+  "Dragon Ranger Gaming": "https://owcdn.net/img/642233fc01f26.png",
+  "FNATIC": "https://owcdn.net/img/62a40cc2b5e29.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4806,7 +4812,9 @@
   "LEONES": "#945634",
   "FUEGO": "#d95028",
   "REJECT": "",
-  "Murash Gaming": ""
+  "Murash Gaming": "",
+  "Dragon Ranger Gaming": "#2f61fa",
+  "FNATIC": "#ff5a00"
  },
  "agents": {
   "gekko": {
@@ -4941,7 +4949,8 @@
   "VCT 2027: Pacific Kickoff - Indonesia Qualifier": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: Pacific Kickoff - Thailand Qualifier 2": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2": "https://owcdn.net/img/640f5ae002674.png",
-  "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png"
+  "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
+  "Shanghai Esports Masters 2026": "https://owcdn.net/img/673c4d9940f93.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -5796,6 +5805,13 @@
    "ts": 1796454000000
   },
   {
+   "id": "797264",
+   "a": "Dragon Ranger Gaming",
+   "b": "FNATIC",
+   "ev": "Shanghai Esports Masters 2026",
+   "ts": 1796454000000
+  },
+  {
    "id": "795648",
    "a": "VARREL",
    "b": "Not Outdone Anywhere",
@@ -5814,6 +5830,13 @@
    "a": "QT DIG∞",
    "b": "SCARZ",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
+   "ts": 1796464800000
+  },
+  {
+   "id": "797265",
+   "a": "Bilibili Gaming",
+   "b": "EDward Gaming",
+   "ev": "Shanghai Esports Masters 2026",
    "ts": 1796464800000
   },
   {
