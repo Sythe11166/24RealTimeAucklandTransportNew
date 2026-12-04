@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-04T12:33:59.827Z",
+ "updated": "2026-12-04T12:35:40.841Z",
  "live": [
   {
    "id": "795968",
    "a": "LFT",
    "b": "FENNEL",
    "sa": "1",
-   "sb": "0",
+   "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Lower Round 1",
    "ts": 1796378400000,
@@ -20,13 +20,15 @@
     },
     {
      "n": "Corrode",
-     "a": 0,
-     "b": 0,
-     "st": "l"
+     "a": 7,
+     "b": 13,
+     "st": "d"
     },
     {
      "n": "Lotus",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     }
    ],
    "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
@@ -322,6 +324,20 @@
  ],
  "upcoming": [
   {
+   "id": "796657",
+   "a": "NEVERLAND713",
+   "b": "Seventh Letter Gaming",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
+   "ph": "Playoffs–Lower Round 3",
+   "ts": 1796389200000,
+   "url": "https://www.vlr.gg/796657/neverland713-vs-seventh-letter-gaming-vct-2027-pacific-kickoff-indonesia-qualifier-lr3",
+   "bo": "3",
+   "evu": "/event/3204/vct-2027-pacific-kickoff-indonesia-qualifier/playoffs",
+   "fz": 1
+  },
+  {
    "id": "794137",
    "a": "Eternal Fire",
    "b": "PCIFIC Esports",
@@ -366,14 +382,7 @@
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Upper Final",
    "ts": 1796414400000,
-   "url": "https://www.vlr.gg/792052/elevate-vs-2game-esports-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubf",
-   "h2h": {
-    "a": 1,
-    "b": 3
-   },
-   "bo": "3",
-   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
-   "fz": 1
+   "url": "https://www.vlr.gg/792052/elevate-vs-2game-esports-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubf"
   },
   {
    "id": "793741",
@@ -462,17 +471,6 @@
    "ph": "Playoffs–Grand Final (A)",
    "ts": 1796484900000,
    "url": "https://www.vlr.gg/795819/mandatory-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-a"
-  },
-  {
-   "id": "794846",
-   "a": "University War",
-   "b": "EL LEGADO",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ph": "Playoffs–Lower Final",
-   "ts": 1796506500000,
-   "url": "https://www.vlr.gg/794846/university-war-vs-el-legado-vct-2027-america-kickoff-latam-south-qualifier-playoffs-lbf"
   }
  ],
  "results": [
@@ -4368,7 +4366,9 @@
   "Contra": "https://owcdn.net/img/66572b1da4d79.png",
   "Chivas Esports": "https://owcdn.net/img/63ce2eedbe573.png",
   "LEONES": "https://owcdn.net/img/6b08e649e523c.png",
-  "FUEGO": "https://owcdn.net/img/678f90b7b65e5.png"
+  "FUEGO": "https://owcdn.net/img/678f90b7b65e5.png",
+  "NEVERLAND713": "https://owcdn.net/img/697f25479a30f.png",
+  "Seventh Letter Gaming": "https://owcdn.net/img/6b03fad1424c7.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4398,7 +4398,9 @@
   "Contra": "#f0b104",
   "Chivas Esports": "#cdaa3d",
   "LEONES": "#945634",
-  "FUEGO": "#d95028"
+  "FUEGO": "#d95028",
+  "NEVERLAND713": "#98512c",
+  "Seventh Letter Gaming": "#d71f64"
  },
  "agents": {
   "gekko": {
@@ -4540,7 +4542,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796387441935,
+  "at": 1796387738081,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
@@ -6095,7 +6097,7 @@
       "LFT",
       "FENNEL",
       1,
-      0,
+      1,
       "l"
      ]
     ]
@@ -6272,6 +6274,13 @@
   ]
  },
  "fu": [
+  {
+   "id": "796657",
+   "a": "NEVERLAND713",
+   "b": "Seventh Letter Gaming",
+   "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
+   "ts": 1796389200000
+  },
   {
    "id": "794137",
    "a": "Eternal Fire",
@@ -6615,7 +6624,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796207700000
+   "ts": 1796204100000
   },
   {
    "id": "795643",
