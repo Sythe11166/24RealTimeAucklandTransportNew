@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T14:59:43.411Z",
+ "updated": "2026-12-04T15:00:16.280Z",
  "live": [
   {
    "id": "796657",
@@ -254,27 +254,101 @@
     "MIO"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "794137",
    "a": "Eternal Fire",
    "b": "PCIFIC Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Lower Final",
    "ts": 1796396400000,
    "url": "https://www.vlr.gg/794137/eternal-fire-vs-pcific-esports-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-lbf",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
+   "bo": "5",
    "h2h": {
     "a": 2,
     "b": 3
    },
-   "bo": "5",
-   "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "KROSTALY",
+      "ag": ""
+     },
+     {
+      "n": "Favian",
+      "ag": ""
+     },
+     {
+      "n": "sociablEE",
+      "ag": ""
+     },
+     {
+      "n": "s0pp",
+      "ag": ""
+     },
+     {
+      "n": "echo",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "VdekJeNN",
+      "ag": ""
+     },
+     {
+      "n": "envex",
+      "ag": ""
+     },
+     {
+      "n": "Gloomy",
+      "ag": ""
+     },
+     {
+      "n": "sh0ut",
+      "ag": ""
+     },
+     {
+      "n": "sh1ngo",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "EF",
+    "PCF"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "795823",
    "a": "F9 EICAR",
@@ -320,7 +394,14 @@
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Upper Final",
    "ts": 1796421600000,
-   "url": "https://www.vlr.gg/793741/yfp-vs-envy-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubf"
+   "url": "https://www.vlr.gg/793741/yfp-vs-envy-vct-2027-america-kickoff-north-america-qualifier-playoffs-ubf",
+   "h2h": {
+    "a": 0,
+    "b": 2
+   },
+   "bo": "5",
+   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "794184",
@@ -407,8 +488,19 @@
    "sb": "–",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Playoffs–Grand Final (A)",
-   "ts": 1796486400000,
+   "ts": 1796482800000,
    "url": "https://www.vlr.gg/795819/mandatory-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-a"
+  },
+  {
+   "id": "794846",
+   "a": "University War",
+   "b": "EL LEGADO",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
+   "ph": "Playoffs–Lower Final",
+   "ts": 1796504400000,
+   "url": "https://www.vlr.gg/794846/university-war-vs-el-legado-vct-2027-america-kickoff-latam-south-qualifier-playoffs-lbf"
   }
  ],
  "results": [
@@ -4359,7 +4451,9 @@
   "MIO AHP": "https://owcdn.net/img/6af70981353be.png",
   "LEONES": "https://owcdn.net/img/6b08e649e523c.png",
   "FUEGO": "https://owcdn.net/img/678f90b7b65e5.png",
-  "Frankie's Friends": ""
+  "Frankie's Friends": "",
+  "REJECT": "https://owcdn.net/img/62a4139de7f7e.png",
+  "Murash Gaming": "https://owcdn.net/img/697f337f890f1.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4391,7 +4485,9 @@
   "Seventh Letter Gaming": "#d71f64",
   "MIO AHP": "#bafa1a",
   "LEONES": "#945634",
-  "FUEGO": "#d95028"
+  "FUEGO": "#d95028",
+  "REJECT": "",
+  "Murash Gaming": ""
  },
  "agents": {
   "gekko": {
@@ -5044,13 +5140,6 @@
  },
  "fu": [
   {
-   "id": "794137",
-   "a": "Eternal Fire",
-   "b": "PCIFIC Esports",
-   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796396400000
-  },
-  {
    "id": "795823",
    "a": "F9 EICAR",
    "b": "Barça eSports",
@@ -5125,21 +5214,21 @@
    "a": "Mandatory",
    "b": "CGN Esports",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796486400000
+   "ts": 1796482800000
   },
   {
    "id": "794846",
    "a": "University War",
    "b": "EL LEGADO",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1796508000000
+   "ts": 1796504400000
   },
   {
    "id": "792551",
    "a": "Mix My Miks",
    "b": "No Org No Problem",
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
-   "ts": 1796572800000
+   "ts": 1796569200000
   }
  ],
  "fr": [
