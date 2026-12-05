@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-05T03:48:39.306Z",
+ "updated": "2026-12-05T03:50:14.442Z",
  "live": [
   {
    "id": "793747",
    "a": "Oafs",
    "b": "Shopify Rebellion Black",
    "sa": "0",
-   "sb": "0",
+   "sb": "1",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Lower Round 3",
    "ts": 1796439600000,
@@ -15,12 +15,14 @@
     {
      "n": "Lotus",
      "a": 9,
-     "b": 12,
-     "st": "l"
+     "b": 13,
+     "st": "d"
     },
     {
      "n": "Abyss",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     },
     {
      "n": "Sunset",
@@ -74,45 +76,45 @@
     "a": [
      {
       "n": "jakee",
-      "ag": "omen"
+      "ag": ""
      },
      {
       "n": "heartless",
-      "ag": "fade"
+      "ag": ""
      },
      {
       "n": "stunna",
-      "ag": "raze"
+      "ag": ""
      },
      {
       "n": "stellar",
-      "ag": "vyse"
+      "ag": ""
      },
      {
       "n": "bdog",
-      "ag": "viper"
+      "ag": ""
      }
     ],
     "b": [
      {
       "n": "Kyu",
-      "ag": "fade"
+      "ag": ""
      },
      {
       "n": "NiSMO",
-      "ag": "omen"
+      "ag": ""
      },
      {
       "n": "Smoke",
-      "ag": "vyse"
+      "ag": ""
      },
      {
       "n": "zander",
-      "ag": "viper"
+      "ag": ""
      },
      {
       "n": "Boni",
-      "ag": "raze"
+      "ag": ""
      }
     ]
    },
@@ -120,94 +122,7 @@
     "OAF",
     "SRB"
    ],
-   "nk": 1,
-   "rd": [
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "b"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "b"
-    ],
-    [
-     "b",
-     "b"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "t"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ]
-   ],
-   "rdm": "Lotus"
+   "nk": 1
   }
  ],
  "upcoming": [
@@ -6243,7 +6158,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796327400000
+   "ts": 1796323800000
   },
   {
    "id": "794136",
@@ -6378,7 +6293,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796212200000
+   "ts": 1796208600000
   },
   {
    "id": "795960",
