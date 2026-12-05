@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T10:08:57.733Z",
+ "updated": "2026-12-05T10:10:40.864Z",
  "live": [
   {
    "id": "795648",
@@ -500,27 +500,93 @@
     "GODX"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "797265",
    "a": "Bilibili Gaming",
    "b": "EDward Gaming",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "Shanghai Esports Masters 2026",
    "ph": "Playoffs–Semifinals",
    "ts": 1796465400000,
    "url": "https://www.vlr.gg/797265/bilibili-gaming-vs-edward-gaming-shanghai-esports-masters-2026-playoffs-sf",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3252/shanghai-esports-masters-2026/playoffs",
+   "bo": "3",
    "h2h": {
     "a": 5,
     "b": 11
    },
-   "bo": "3",
-   "evu": "/event/3252/shanghai-esports-masters-2026/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "whzy",
+      "ag": ""
+     },
+     {
+      "n": "Knight",
+      "ag": ""
+     },
+     {
+      "n": "nephh",
+      "ag": ""
+     },
+     {
+      "n": "rushia",
+      "ag": ""
+     },
+     {
+      "n": "bud",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Jieni7",
+      "ag": ""
+     },
+     {
+      "n": "stew",
+      "ag": ""
+     },
+     {
+      "n": "TBD",
+      "ag": ""
+     },
+     {
+      "n": "TBD",
+      "ag": ""
+     },
+     {
+      "n": "TBD",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "BLG",
+    "EDG"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "795819",
    "a": "Mandatory",
@@ -562,7 +628,10 @@
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Lower Final",
    "ts": 1796508000000,
-   "url": "https://www.vlr.gg/793748/envy-vs-shopify-rebellion-black-vct-2027-america-kickoff-north-america-qualifier-playoffs-lbf"
+   "url": "https://www.vlr.gg/793748/envy-vs-shopify-rebellion-black-vct-2027-america-kickoff-north-america-qualifier-playoffs-lbf",
+   "bo": "5",
+   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "794185",
@@ -4600,7 +4669,9 @@
   "OverPowered Youths": "https://owcdn.net/img/697f22d9db59b.png",
   "FENNEL": "https://owcdn.net/img/60d3986152cd4.png",
   "Galatasaray Esports": "https://owcdn.net/img/61e88bf9166d3.png",
-  "Eternal Fire": "https://owcdn.net/img/6628980dcdaea.png"
+  "Eternal Fire": "https://owcdn.net/img/6628980dcdaea.png",
+  "Mix My Miks": "https://owcdn.net/img/6aad435f0d90b.png",
+  "No Org No Problem": ""
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4631,7 +4702,8 @@
   "OverPowered Youths": "#0039ac",
   "FENNEL": "",
   "Galatasaray Esports": "#fca31a",
-  "Eternal Fire": "#988966"
+  "Eternal Fire": "#988966",
+  "Mix My Miks": "#911318"
  },
  "agents": {
   "gekko": {
@@ -4767,7 +4839,8 @@
   "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
   "Shanghai Esports Masters 2026": "https://owcdn.net/img/673c4d9940f93.png",
   "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
-  "VCT 2027: EMEA Kickoff - Türkiye Qualifier": "https://owcdn.net/img/65ab59620a233.png"
+  "VCT 2027: EMEA Kickoff - Türkiye Qualifier": "https://owcdn.net/img/65ab59620a233.png",
+  "VCT 2027: EMEA Kickoff - MENA Qualifier": "https://owcdn.net/img/65ab59620a233.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -5829,13 +5902,6 @@
  },
  "fu": [
   {
-   "id": "797265",
-   "a": "Bilibili Gaming",
-   "b": "EDward Gaming",
-   "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796465400000
-  },
-  {
    "id": "795819",
    "a": "Mandatory",
    "b": "CGN Esports",
@@ -6318,5 +6384,5 @@
   }
  ],
  "rd": [],
- "rdt": 1796464207067
+ "rdt": 1796465440863
 }
