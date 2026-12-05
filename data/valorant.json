@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T22:44:35.753Z",
+ "updated": "2026-12-05T22:46:12.984Z",
  "live": [
   {
    "id": "792054",
@@ -106,7 +106,7 @@
    "mp": [
     {
      "n": "Bind",
-     "a": 8,
+     "a": 9,
      "b": 3,
      "st": "l"
     },
@@ -261,6 +261,10 @@
     [
      "b",
      "e"
+    ],
+    [
+     "a",
+     "d"
     ]
    ],
    "rdm": "Bind"
@@ -269,7 +273,7 @@
    "id": "794185",
    "a": "FUEGO",
    "b": "Contra",
-   "sa": "0",
+   "sa": "1",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "ph": "Playoffs–Lower Final",
@@ -277,14 +281,16 @@
    "url": "https://www.vlr.gg/794185/fuego-vs-contra-vct-2027-america-kickoff-latam-north-qualifier-playoffs-lbf",
    "mp": [
     {
+     "n": "Summit",
+     "a": 13,
+     "b": 7,
+     "st": "d"
+    },
+    {
      "n": "TBD",
      "a": 0,
      "b": 0,
      "st": "l"
-    },
-    {
-     "n": "TBD",
-     "st": "n"
     },
     {
      "n": "TBD",
