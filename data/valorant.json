@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-05T16:55:17.683Z",
+ "updated": "2026-12-05T16:56:54.645Z",
  "live": [
   {
    "id": "795819",
    "a": "Mandatory",
    "b": "CGN Esports",
    "sa": "0",
-   "sb": "0",
+   "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Playoffs–Grand Final (A)",
    "ts": 1796486400000,
@@ -15,12 +15,14 @@
     {
      "n": "Bind",
      "a": 7,
-     "b": 12,
-     "st": "l"
+     "b": 13,
+     "st": "d"
     },
     {
      "n": "Corrode",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     },
     {
      "n": "Sunset",
@@ -81,76 +83,46 @@
    "pl": {
     "a": [
      {
-      "n": "starxo",
-      "k": 16,
-      "d": 17,
-      "a": 7,
-      "ag": "fade"
-     },
-     {
-      "n": "Kicks",
-      "k": 15,
-      "d": 13,
-      "a": 12,
-      "ag": "brimstone"
-     },
-     {
       "n": "MiniBoo",
-      "k": 15,
-      "d": 18,
-      "a": 8,
-      "ag": "raze"
-     },
-     {
-      "n": "runneR",
-      "k": 11,
-      "d": 17,
-      "a": 3,
-      "ag": "viper"
+      "ag": ""
      },
      {
       "n": "Veqaj",
-      "k": 10,
-      "d": 17,
-      "a": 2,
-      "ag": "yoru"
+      "ag": ""
+     },
+     {
+      "n": "Kicks",
+      "ag": ""
+     },
+     {
+      "n": "runneR",
+      "ag": ""
+     },
+     {
+      "n": "starxo",
+      "ag": ""
      }
     ],
     "b": [
      {
+      "n": "samed",
+      "ag": ""
+     },
+     {
       "n": "Wolfen",
-      "k": 25,
-      "d": 15,
-      "a": 2,
-      "ag": "viper"
+      "ag": ""
      },
      {
       "n": "shinnok",
-      "k": 21,
-      "d": 13,
-      "a": 6,
-      "ag": "hush"
-     },
-     {
-      "n": "Serial",
-      "k": 14,
-      "d": 9,
-      "a": 5,
-      "ag": "skye"
-     },
-     {
-      "n": "samed",
-      "k": 11,
-      "d": 17,
-      "a": 4,
-      "ag": "raze"
+      "ag": ""
      },
      {
       "n": "Vince",
-      "k": 10,
-      "d": 13,
-      "a": 10,
-      "ag": "brimstone"
+      "ag": ""
+     },
+     {
+      "n": "Serial",
+      "ag": ""
      }
     ]
    },
@@ -158,86 +130,7 @@
     "MDR",
     "CGN"
    ],
-   "plm": "Bind",
-   "rd": [
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "b"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "a",
-     "b"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "b",
-     "d"
-    ]
-   ],
-   "rdm": "Bind"
+   "nk": 1
   }
  ],
  "upcoming": [
@@ -4458,7 +4351,7 @@
   "u": "/event/3209/vct-2027-pacific-kickoff-thailand-qualifier-2/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
-  "at": 1796489522483,
+  "at": 1796489813287,
   "r": [
    {
     "r": "Round 3 (2-0)",
