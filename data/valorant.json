@@ -1,25 +1,100 @@
 {
- "updated": "2026-12-05T15:59:59.817Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-05T16:01:38.359Z",
+ "live": [
   {
    "id": "795819",
    "a": "Mandatory",
    "b": "CGN Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Playoffs–Grand Final (A)",
    "ts": 1796486400000,
    "url": "https://www.vlr.gg/795819/mandatory-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-a",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
+   "bo": "5",
    "h2h": {
     "a": 1,
     "b": 0
    },
-   "bo": "5",
-   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "MiniBoo",
+      "ag": ""
+     },
+     {
+      "n": "Veqaj",
+      "ag": ""
+     },
+     {
+      "n": "Kicks",
+      "ag": ""
+     },
+     {
+      "n": "runneR",
+      "ag": ""
+     },
+     {
+      "n": "starxo",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "samed",
+      "ag": ""
+     },
+     {
+      "n": "Wolfen",
+      "ag": ""
+     },
+     {
+      "n": "shinnok",
+      "ag": ""
+     },
+     {
+      "n": "Vince",
+      "ag": ""
+     },
+     {
+      "n": "Serial",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "MDR",
+    "CGN"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "792054",
    "a": "ELEVATE",
@@ -57,7 +132,14 @@
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "ph": "Playoffs–Lower Final",
    "ts": 1796508000000,
-   "url": "https://www.vlr.gg/794185/fuego-vs-contra-vct-2027-america-kickoff-latam-north-qualifier-playoffs-lbf"
+   "url": "https://www.vlr.gg/794185/fuego-vs-contra-vct-2027-america-kickoff-latam-north-qualifier-playoffs-lbf",
+   "h2h": {
+    "a": 2,
+    "b": 4
+   },
+   "bo": "5",
+   "evu": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "794846",
@@ -144,7 +226,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796968800000,
+   "ts": 1796965200000,
    "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf"
   }
  ],
@@ -4230,7 +4312,7 @@
   "u": "/event/3209/vct-2027-pacific-kickoff-thailand-qualifier-2/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
-  "at": 1796484658371,
+  "at": 1796486496974,
   "r": [
    {
     "r": "Round 3 (2-0)",
@@ -5032,13 +5114,6 @@
  },
  "fu": [
   {
-   "id": "795819",
-   "a": "Mandatory",
-   "b": "CGN Esports",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796486400000
-  },
-  {
    "id": "792054",
    "a": "ELEVATE",
    "b": "Mafiosos",
@@ -5113,7 +5188,7 @@
    "a": "Murash Gaming",
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796968800000
+   "ts": 1796965200000
   }
  ],
  "fr": [
