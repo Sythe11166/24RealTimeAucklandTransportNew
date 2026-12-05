@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T09:39:27.871Z",
+ "updated": "2026-12-05T09:41:11.204Z",
  "live": [
   {
    "id": "797264",
@@ -546,23 +546,89 @@
     "MIO"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "796659",
    "a": "M&M",
    "b": "Seventh Letter Gaming",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
    "ph": "Playoffs–Grand Final",
    "ts": 1796463600000,
    "url": "https://www.vlr.gg/796659/m-m-vs-seventh-letter-gaming-vct-2027-pacific-kickoff-indonesia-qualifier-gf",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3204/vct-2027-pacific-kickoff-indonesia-qualifier/playoffs",
-   "fz": 1
-  },
+   "bo": "3",
+   "pl": {
+    "a": [
+     {
+      "n": "k1ngkappa",
+      "ag": ""
+     },
+     {
+      "n": "Madelyn",
+      "ag": ""
+     },
+     {
+      "n": "artaa",
+      "ag": ""
+     },
+     {
+      "n": "Lilo",
+      "ag": ""
+     },
+     {
+      "n": "ValdyN",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "AmerNone",
+      "ag": ""
+     },
+     {
+      "n": "SCar",
+      "ag": ""
+     },
+     {
+      "n": "Jefz",
+      "ag": ""
+     },
+     {
+      "n": "netlov",
+      "ag": ""
+     },
+     {
+      "n": "JayH",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "M&M",
+    "SLG"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "796707",
    "a": "OverPowered Youths",
@@ -608,7 +674,14 @@
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Playoffs–Grand Final (A)",
    "ts": 1796486400000,
-   "url": "https://www.vlr.gg/795819/mandatory-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-a"
+   "url": "https://www.vlr.gg/795819/mandatory-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-a",
+   "h2h": {
+    "a": 1,
+    "b": 0
+   },
+   "bo": "5",
+   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "792054",
@@ -1333,17 +1406,17 @@
      ]
     }
    ],
-   "tg": [
-    "XOXO",
-    "GODX"
-   ],
    "h2h": {
     "a": 0,
     "b": 1
    },
    "bo": "3",
    "smt": 1796463560782,
-   "et": 1796463561983
+   "et": 1796463561983,
+   "tg": [
+    "XOXO",
+    "GODX"
+   ]
   },
   {
    "id": "795963",
@@ -4609,7 +4682,8 @@
   "EL LEGADO": "",
   "Jade Lions": "https://owcdn.net/img/6a0bcef0ae6ac.png",
   "M&M": "",
-  "OverPowered Youths": "https://owcdn.net/img/697f22d9db59b.png"
+  "OverPowered Youths": "https://owcdn.net/img/697f22d9db59b.png",
+  "FENNEL": "https://owcdn.net/img/60d3986152cd4.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4638,7 +4712,8 @@
   "CGN Esports": "",
   "University War": "#bf0425",
   "Jade Lions": "#005f30",
-  "OverPowered Youths": "#0039ac"
+  "OverPowered Youths": "#0039ac",
+  "FENNEL": ""
  },
  "agents": {
   "gekko": {
@@ -5834,13 +5909,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "796659",
-   "a": "M&M",
-   "b": "Seventh Letter Gaming",
-   "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
-   "ts": 1796463600000
-  },
   {
    "id": "796707",
    "a": "OverPowered Youths",
