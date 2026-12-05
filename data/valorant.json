@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T09:29:15.886Z",
+ "updated": "2026-12-05T09:30:59.111Z",
  "live": [
   {
    "id": "797264",
@@ -21,7 +21,7 @@
     {
      "n": "Abyss",
      "a": 11,
-     "b": 7,
+     "b": 8,
      "st": "l"
     },
     {
@@ -191,6 +191,10 @@
     [
      "b",
      "b"
+    ],
+    [
+     "b",
+     "e"
     ]
    ],
    "rdm": "Abyss"
@@ -528,27 +532,93 @@
     "SZ"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "796849",
    "a": "Jade Lions",
    "b": "MIO AHP",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
    "ph": "Playoffs–Grand Final",
    "ts": 1796463000000,
    "url": "https://www.vlr.gg/796849/jade-lions-vs-mio-ahp-vct-2027-pacific-kickoff-southeast-asia-qualifier-2-gf",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3208/vct-2027-pacific-kickoff-southeast-asia-qualifier-2/playoffs",
+   "bo": "3",
    "h2h": {
     "a": 1,
     "b": 0
    },
-   "bo": "3",
-   "evu": "/event/3208/vct-2027-pacific-kickoff-southeast-asia-qualifier-2/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "2GE",
+      "ag": ""
+     },
+     {
+      "n": "Papi",
+      "ag": ""
+     },
+     {
+      "n": "Nexi",
+      "ag": ""
+     },
+     {
+      "n": "Georggyyy",
+      "ag": ""
+     },
+     {
+      "n": "Mojer",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "140",
+      "ag": ""
+     },
+     {
+      "n": "diky",
+      "ag": ""
+     },
+     {
+      "n": "Batenkh",
+      "ag": ""
+     },
+     {
+      "n": "santnas",
+      "ag": ""
+     },
+     {
+      "n": "decoy",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "JADE",
+    "MIO"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "796659",
    "a": "M&M",
@@ -590,7 +660,14 @@
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ph": "Playoffs–Grand Final (A)",
    "ts": 1796486400000,
-   "url": "https://www.vlr.gg/795819/mandatory-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-a"
+   "url": "https://www.vlr.gg/795819/mandatory-vs-cgn-esports-vct-2027-emea-kickoff-europe-qualifier-playoffs-playoffs-gf-a",
+   "h2h": {
+    "a": 1,
+    "b": 0
+   },
+   "bo": "5",
+   "evu": "/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "792054",
@@ -4837,7 +4914,8 @@
   "University War": "https://owcdn.net/img/65df25f7afcad.png",
   "EL LEGADO": "",
   "Jade Lions": "https://owcdn.net/img/6a0bcef0ae6ac.png",
-  "M&M": ""
+  "M&M": "",
+  "FENNEL": "https://owcdn.net/img/60d3986152cd4.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4866,7 +4944,8 @@
   "Mandatory": "#ea1d37",
   "CGN Esports": "",
   "University War": "#bf0425",
-  "Jade Lions": "#005f30"
+  "Jade Lions": "#005f30",
+  "FENNEL": ""
  },
  "agents": {
   "gekko": {
@@ -6062,13 +6141,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "796849",
-   "a": "Jade Lions",
-   "b": "MIO AHP",
-   "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796463000000
-  },
   {
    "id": "796659",
    "a": "M&M",
