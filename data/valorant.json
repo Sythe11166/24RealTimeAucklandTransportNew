@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T01:28:30.083Z",
+ "updated": "2026-12-05T01:30:10.317Z",
  "live": [
   {
    "id": "793741",
@@ -32,7 +32,7 @@
     },
     {
      "n": "Sunset",
-     "a": 10,
+     "a": 11,
      "b": 9,
      "st": "l"
     },
@@ -211,6 +211,10 @@
     [
      "a",
      "t"
+    ],
+    [
+     "a",
+     "d"
     ]
    ],
    "rdm": "Sunset"
@@ -306,21 +310,23 @@
    "a": "Team Solid",
    "b": "Mafiosos",
    "sa": "0",
-   "sb": "0",
+   "sb": "1",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Lower Round 3",
    "ts": 1796425200000,
    "url": "https://www.vlr.gg/792053/team-solid-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr3",
    "mp": [
     {
+     "n": "Summit",
+     "a": 15,
+     "b": 17,
+     "st": "d"
+    },
+    {
      "n": "TBD",
      "a": 0,
      "b": 0,
      "st": "l"
-    },
-    {
-     "n": "TBD",
-     "st": "n"
     },
     {
      "n": "TBD",
@@ -6099,7 +6105,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796322600000
+   "ts": 1796319000000
   },
   {
    "id": "795817",
@@ -6126,7 +6132,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796311800000
+   "ts": 1796308200000
   },
   {
    "id": "795646",
@@ -6171,7 +6177,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796265000000
+   "ts": 1796261400000
   },
   {
    "id": "793740",
@@ -6207,7 +6213,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796236200000
+   "ts": 1796232600000
   },
   {
    "id": "794132",
@@ -6216,7 +6222,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796225400000
+   "ts": 1796221800000
   },
   {
    "id": "795644",
@@ -6270,7 +6276,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796175000000
+   "ts": 1796171400000
   },
   {
    "id": "793738",
@@ -6306,7 +6312,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796128200000
+   "ts": 1796124600000
   },
   {
    "id": "795638",
@@ -6333,7 +6339,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796063400000
+   "ts": 1796059800000
   }
  ],
  "rd": [],
