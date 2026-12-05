@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T18:13:40.138Z",
+ "updated": "2026-12-05T18:16:51.646Z",
  "live": [
   {
    "id": "795819",
@@ -26,7 +26,7 @@
     },
     {
      "n": "Sunset",
-     "a": 0,
+     "a": 1,
      "b": 0,
      "st": "l"
     },
@@ -85,45 +85,75 @@
    "pl": {
     "a": [
      {
-      "n": "MiniBoo",
-      "ag": "neon"
-     },
-     {
-      "n": "Veqaj",
-      "ag": "kayo"
-     },
-     {
-      "n": "Kicks",
-      "ag": "omen"
-     },
-     {
       "n": "runneR",
+      "k": 2,
+      "d": 0,
+      "a": 1,
       "ag": "cypher"
      },
      {
       "n": "starxo",
+      "k": 2,
+      "d": 0,
+      "a": 1,
       "ag": "fade"
+     },
+     {
+      "n": "MiniBoo",
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "neon"
+     },
+     {
+      "n": "Kicks",
+      "k": 0,
+      "d": 0,
+      "a": 1,
+      "ag": "omen"
+     },
+     {
+      "n": "Veqaj",
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "kayo"
      }
     ],
     "b": [
      {
+      "n": "shinnok",
+      "k": 2,
+      "d": 1,
+      "a": 0,
+      "ag": "chamber"
+     },
+     {
       "n": "samed",
+      "k": 0,
+      "d": 1,
+      "a": 0,
       "ag": "neon"
      },
      {
       "n": "Wolfen",
+      "k": 0,
+      "d": 1,
+      "a": 0,
       "ag": "sova"
      },
      {
-      "n": "shinnok",
-      "ag": "chamber"
-     },
-     {
       "n": "Vince",
+      "k": 0,
+      "d": 1,
+      "a": 0,
       "ag": "omen"
      },
      {
       "n": "Serial",
+      "k": 0,
+      "d": 1,
+      "a": 0,
       "ag": "sage"
      }
     ]
@@ -132,7 +162,14 @@
     "MDR",
     "CGN"
    ],
-   "nk": 1
+   "plm": "Sunset",
+   "rd": [
+    [
+     "a",
+     "e"
+    ]
+   ],
+   "rdm": "Sunset"
   }
  ],
  "upcoming": [
@@ -5649,5 +5686,5 @@
   }
  ],
  "rd": [],
- "rdt": 1796493349083
+ "rdt": 1796494611646
 }
