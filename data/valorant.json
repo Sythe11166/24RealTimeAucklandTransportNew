@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:53:00.077Z",
+ "updated": "2026-12-05T02:56:35.473Z",
  "live": [
   {
    "id": "794182",
@@ -80,19 +80,35 @@
     "FUE"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "793747",
    "a": "Oafs",
    "b": "Shopify Rebellion Black",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Lower Round 3",
    "ts": 1796439600000,
    "url": "https://www.vlr.gg/793747/oafs-vs-shopify-rebellion-black-vct-2027-america-kickoff-north-america-qualifier-playoffs-lr3",
+   "mp": [
+    {
+     "n": "Lotus",
+     "a": 1,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "Abyss",
+     "st": "n"
+    },
+    {
+     "n": "Sunset",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
+   "bo": "3",
    "vt": [
     [
      "x",
@@ -134,10 +150,67 @@
     "a": 0,
     "b": 1
    },
-   "bo": "3",
-   "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "jakee",
+      "ag": "omen"
+     },
+     {
+      "n": "heartless",
+      "ag": "fade"
+     },
+     {
+      "n": "stunna",
+      "ag": "raze"
+     },
+     {
+      "n": "stellar",
+      "ag": "vyse"
+     },
+     {
+      "n": "bdog",
+      "ag": "viper"
+     }
+    ],
+    "b": [
+     {
+      "n": "Kyu",
+      "ag": "fade"
+     },
+     {
+      "n": "NiSMO",
+      "ag": "omen"
+     },
+     {
+      "n": "Smoke",
+      "ag": "vyse"
+     },
+     {
+      "n": "zander",
+      "ag": "viper"
+     },
+     {
+      "n": "Boni",
+      "ag": "raze"
+     }
+    ]
+   },
+   "tg": [
+    "OAF",
+    "SRB"
+   ],
+   "nk": 1,
+   "rd": [
+    [
+     "a",
+     "e"
+    ]
+   ],
+   "rdm": "Lotus"
+  }
+ ],
+ "upcoming": [
   {
    "id": "795963",
    "a": "REJECT",
@@ -179,7 +252,10 @@
    "ev": "Shanghai Esports Masters 2026",
    "ph": "Playoffs–Semifinals",
    "ts": 1796454000000,
-   "url": "https://www.vlr.gg/797264/dragon-ranger-gaming-vs-fnatic-shanghai-esports-masters-2026-playoffs-sf"
+   "url": "https://www.vlr.gg/797264/dragon-ranger-gaming-vs-fnatic-shanghai-esports-masters-2026-playoffs-sf",
+   "bo": "3",
+   "evu": "/event/3252/shanghai-esports-masters-2026/playoffs",
+   "fz": 1
   },
   {
    "id": "795648",
@@ -268,6 +344,17 @@
    "ph": "Playoffs–Lower Final",
    "ts": 1796508000000,
    "url": "https://www.vlr.gg/794846/university-war-vs-el-legado-vct-2027-america-kickoff-latam-south-qualifier-playoffs-lbf"
+  },
+  {
+   "id": "794135",
+   "a": "Galatasaray Esports",
+   "b": "Eternal Fire",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
+   "ph": "Playoffs–Grand Final",
+   "ts": 1796568900000,
+   "url": "https://www.vlr.gg/794135/galatasaray-esports-vs-eternal-fire-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-gf"
   }
  ],
  "results": [
@@ -5524,7 +5611,9 @@
   "FNATIC": "https://owcdn.net/img/62a40cc2b5e29.png",
   "VARREL": "https://owcdn.net/img/6b097b6d04016.png",
   "QT DIG∞": "https://owcdn.net/img/67f4e2e7b3802.png",
-  "SCARZ": "https://owcdn.net/img/60693f9ee7109.png"
+  "SCARZ": "https://owcdn.net/img/60693f9ee7109.png",
+  "Bilibili Gaming": "https://owcdn.net/img/63f25d72216c1.png",
+  "EDward Gaming": "https://owcdn.net/img/62c82049253b2.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -5552,7 +5641,9 @@
   "FNATIC": "#ff5a00",
   "VARREL": "#b9a075",
   "QT DIG∞": "#e90012",
-  "SCARZ": "#ce0500"
+  "SCARZ": "#ce0500",
+  "Bilibili Gaming": "#37d5f8",
+  "EDward Gaming": ""
  },
  "agents": {
   "gekko": {
@@ -5860,13 +5951,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "793747",
-   "a": "Oafs",
-   "b": "Shopify Rebellion Black",
-   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796439600000
-  },
   {
    "id": "795963",
    "a": "REJECT",
