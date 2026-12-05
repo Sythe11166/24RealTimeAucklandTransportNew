@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:50:27.973Z",
+ "updated": "2026-12-05T04:52:04.607Z",
  "live": [
   {
    "id": "793747",
@@ -21,12 +21,14 @@
     {
      "n": "Abyss",
      "a": 9,
-     "b": 12,
-     "st": "l"
+     "b": 13,
+     "st": "d"
     },
     {
      "n": "Sunset",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     }
    ],
    "evu": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
@@ -76,45 +78,45 @@
     "a": [
      {
       "n": "jakee",
-      "ag": "omen"
+      "ag": ""
      },
      {
       "n": "heartless",
-      "ag": "sova"
+      "ag": ""
      },
      {
       "n": "stunna",
-      "ag": "waylay"
+      "ag": ""
      },
      {
       "n": "stellar",
-      "ag": "kayo"
+      "ag": ""
      },
      {
       "n": "bdog",
-      "ag": "harbor"
+      "ag": ""
      }
     ],
     "b": [
      {
       "n": "Kyu",
-      "ag": "sova"
+      "ag": ""
      },
      {
       "n": "NiSMO",
-      "ag": "harbor"
+      "ag": ""
      },
      {
       "n": "Smoke",
-      "ag": "yoru"
+      "ag": ""
      },
      {
       "n": "zander",
-      "ag": "astra"
+      "ag": ""
      },
      {
       "n": "Boni",
-      "ag": "hush"
+      "ag": ""
      }
     ]
    },
@@ -122,94 +124,7 @@
     "OAF",
     "SRB"
    ],
-   "nk": 1,
-   "rd": [
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "b"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "d"
-    ],
-    [
-     "a",
-     "b"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "b",
-     "e"
-    ],
-    [
-     "b",
-     "d"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "e"
-    ],
-    [
-     "a",
-     "b"
-    ],
-    [
-     "a",
-     "e"
-    ]
-   ],
-   "rdm": "Abyss"
+   "nk": 1
   }
  ],
  "upcoming": [
@@ -5612,7 +5527,7 @@
   "u": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-  "at": 1796446035619,
+  "at": 1796446323261,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -5883,7 +5798,7 @@
       "Oafs",
       "Shopify Rebellion Black",
       0,
-      1,
+      2,
       "l"
      ]
     ]
