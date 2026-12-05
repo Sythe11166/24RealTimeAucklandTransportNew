@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T16:40:30.753Z",
+ "updated": "2026-12-05T16:42:06.844Z",
  "live": [
   {
    "id": "795819",
@@ -14,7 +14,7 @@
    "mp": [
     {
      "n": "Bind",
-     "a": 5,
+     "a": 6,
      "b": 9,
      "st": "l"
     },
@@ -82,7 +82,7 @@
     "a": [
      {
       "n": "Kicks",
-      "k": 12,
+      "k": 14,
       "d": 9,
       "a": 10,
       "ag": "brimstone"
@@ -98,14 +98,14 @@
       "n": "MiniBoo",
       "k": 11,
       "d": 14,
-      "a": 4,
+      "a": 5,
       "ag": "raze"
      },
      {
       "n": "runneR",
-      "k": 9,
-      "d": 12,
-      "a": 1,
+      "k": 10,
+      "d": 13,
+      "a": 2,
       "ag": "viper"
      },
      {
@@ -120,7 +120,7 @@
      {
       "n": "Wolfen",
       "k": 21,
-      "d": 11,
+      "d": 12,
       "a": 1,
       "ag": "viper"
      },
@@ -134,9 +134,16 @@
      {
       "n": "Serial",
       "k": 9,
-      "d": 7,
+      "d": 8,
       "a": 4,
       "ag": "skye"
+     },
+     {
+      "n": "Vince",
+      "k": 9,
+      "d": 9,
+      "a": 8,
+      "ag": "brimstone"
      },
      {
       "n": "samed",
@@ -144,13 +151,6 @@
       "d": 13,
       "a": 3,
       "ag": "raze"
-     },
-     {
-      "n": "Vince",
-      "k": 8,
-      "d": 8,
-      "a": 8,
-      "ag": "brimstone"
      }
     ]
    },
@@ -206,6 +206,10 @@
     ],
     [
      "b",
+     "e"
+    ],
+    [
+     "a",
      "e"
     ],
     [
@@ -4438,7 +4442,7 @@
   "u": "/event/3209/vct-2027-pacific-kickoff-thailand-qualifier-2/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
-  "at": 1796488639513,
+  "at": 1796488925542,
   "r": [
    {
     "r": "Round 3 (2-0)",
