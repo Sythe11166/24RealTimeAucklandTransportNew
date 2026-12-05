@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T19:17:40.356Z",
+ "updated": "2026-12-05T19:20:57.401Z",
  "live": [
   {
    "id": "795819",
@@ -33,7 +33,7 @@
     {
      "n": "Lotus",
      "a": 0,
-     "b": 0,
+     "b": 1,
      "st": "l"
     },
     {
@@ -87,46 +87,76 @@
    "pl": {
     "a": [
      {
-      "n": "MiniBoo",
-      "ag": "raze"
-     },
-     {
-      "n": "Veqaj",
-      "ag": "chamber"
-     },
-     {
       "n": "Kicks",
+      "k": 1,
+      "d": 1,
+      "a": 1,
       "ag": "omen"
      },
      {
       "n": "runneR",
+      "k": 1,
+      "d": 1,
+      "a": 1,
       "ag": "viper"
      },
      {
+      "n": "MiniBoo",
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "raze"
+     },
+     {
       "n": "starxo",
+      "k": 0,
+      "d": 1,
+      "a": 0,
       "ag": "fade"
+     },
+     {
+      "n": "Veqaj",
+      "k": 0,
+      "d": 2,
+      "a": 0,
+      "ag": "chamber"
      }
     ],
     "b": [
      {
-      "n": "samed",
-      "ag": "neon"
-     },
-     {
       "n": "Wolfen",
+      "k": 2,
+      "d": 0,
+      "a": 2,
       "ag": "viper"
      },
      {
-      "n": "shinnok",
-      "ag": "hush"
+      "n": "Serial",
+      "k": 2,
+      "d": 0,
+      "a": 0,
+      "ag": "skye"
      },
      {
       "n": "Vince",
+      "k": 1,
+      "d": 0,
+      "a": 0,
       "ag": "omen"
      },
      {
-      "n": "Serial",
-      "ag": "skye"
+      "n": "shinnok",
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "hush"
+     },
+     {
+      "n": "samed",
+      "k": 0,
+      "d": 1,
+      "a": 1,
+      "ag": "neon"
      }
     ]
    },
@@ -134,7 +164,14 @@
     "MDR",
     "CGN"
    ],
-   "nk": 1
+   "plm": "Lotus",
+   "rd": [
+    [
+     "b",
+     "e"
+    ]
+   ],
+   "rdm": "Lotus"
   }
  ],
  "upcoming": [
@@ -4355,7 +4392,7 @@
   "u": "/event/3209/vct-2027-pacific-kickoff-thailand-qualifier-2/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
-  "at": 1796498040363,
+  "at": 1796498453763,
   "r": [
    {
     "r": "Round 3 (2-0)",
@@ -5669,5 +5706,5 @@
   }
  ],
  "rd": [],
- "rdt": 1796497171769
+ "rdt": 1796498457400
 }
