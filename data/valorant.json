@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T10:00:09.783Z",
+ "updated": "2026-12-05T10:01:52.232Z",
  "live": [
   {
    "id": "795648",
@@ -414,6 +414,90 @@
     "SLG"
    ],
    "nk": 1
+  },
+  {
+   "id": "796707",
+   "a": "OverPowered Youths",
+   "b": "GODX",
+   "sa": "0",
+   "sb": "0",
+   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
+   "ph": "Playoffs–Grand Final",
+   "ts": 1796468400000,
+   "url": "https://www.vlr.gg/796707/overpowered-youths-vs-godx-vct-2027-pacific-kickoff-thailand-qualifier-2-gf",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3209/vct-2027-pacific-kickoff-thailand-qualifier-2/playoffs",
+   "bo": "3",
+   "h2h": {
+    "a": 0,
+    "b": 1
+   },
+   "pl": {
+    "a": [
+     {
+      "n": "ki1wsy",
+      "ag": ""
+     },
+     {
+      "n": "JustBecause",
+      "ag": ""
+     },
+     {
+      "n": "Pyrix",
+      "ag": ""
+     },
+     {
+      "n": "IkaRIS",
+      "ag": ""
+     },
+     {
+      "n": "Inf",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "thyy",
+      "ag": ""
+     },
+     {
+      "n": "foxz",
+      "ag": ""
+     },
+     {
+      "n": "KRX",
+      "ag": ""
+     },
+     {
+      "n": "Sushiboys",
+      "ag": ""
+     },
+     {
+      "n": "kyttc",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "OPY",
+    "GODX"
+   ],
+   "nk": 1
   }
  ],
  "upcoming": [
@@ -433,24 +517,6 @@
    },
    "bo": "3",
    "evu": "/event/3252/shanghai-esports-masters-2026/playoffs",
-   "fz": 1
-  },
-  {
-   "id": "796707",
-   "a": "OverPowered Youths",
-   "b": "GODX",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
-   "ph": "Playoffs–Grand Final",
-   "ts": 1796468400000,
-   "url": "https://www.vlr.gg/796707/overpowered-youths-vs-godx-vct-2027-pacific-kickoff-thailand-qualifier-2-gf",
-   "h2h": {
-    "a": 0,
-    "b": 1
-   },
-   "bo": "3",
-   "evu": "/event/3209/vct-2027-pacific-kickoff-thailand-qualifier-2/playoffs",
    "fz": 1
   },
   {
@@ -480,7 +546,10 @@
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Lower Final",
    "ts": 1796500800000,
-   "url": "https://www.vlr.gg/792054/elevate-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lbf"
+   "url": "https://www.vlr.gg/792054/elevate-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lbf",
+   "bo": "5",
+   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
+   "fz": 1
   },
   {
    "id": "793748",
@@ -4527,7 +4596,9 @@
   "Jade Lions": "https://owcdn.net/img/6a0bcef0ae6ac.png",
   "M&M": "",
   "OverPowered Youths": "https://owcdn.net/img/697f22d9db59b.png",
-  "FENNEL": "https://owcdn.net/img/60d3986152cd4.png"
+  "FENNEL": "https://owcdn.net/img/60d3986152cd4.png",
+  "Galatasaray Esports": "https://owcdn.net/img/61e88bf9166d3.png",
+  "Eternal Fire": "https://owcdn.net/img/6628980dcdaea.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -4556,7 +4627,9 @@
   "University War": "#bf0425",
   "Jade Lions": "#005f30",
   "OverPowered Youths": "#0039ac",
-  "FENNEL": ""
+  "FENNEL": "",
+  "Galatasaray Esports": "#fca31a",
+  "Eternal Fire": "#988966"
  },
  "agents": {
   "gekko": {
@@ -4691,7 +4764,8 @@
   "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
   "Shanghai Esports Masters 2026": "https://owcdn.net/img/673c4d9940f93.png",
-  "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png"
+  "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
+  "VCT 2027: EMEA Kickoff - Türkiye Qualifier": "https://owcdn.net/img/65ab59620a233.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -5758,13 +5832,6 @@
    "b": "EDward Gaming",
    "ev": "Shanghai Esports Masters 2026",
    "ts": 1796466000000
-  },
-  {
-   "id": "796707",
-   "a": "OverPowered Youths",
-   "b": "GODX",
-   "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
-   "ts": 1796468400000
   },
   {
    "id": "795819",
