@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T16:27:46.459Z",
+ "updated": "2026-12-05T16:29:21.599Z",
  "live": [
   {
    "id": "795819",
@@ -15,7 +15,7 @@
     {
      "n": "Bind",
      "a": 3,
-     "b": 6,
+     "b": 7,
      "st": "l"
     },
     {
@@ -95,6 +95,13 @@
       "ag": "fade"
      },
      {
+      "n": "Kicks",
+      "k": 6,
+      "d": 6,
+      "a": 6,
+      "ag": "brimstone"
+     },
+     {
       "n": "MiniBoo",
       "k": 6,
       "d": 9,
@@ -104,44 +111,37 @@
      {
       "n": "Veqaj",
       "k": 4,
-      "d": 7,
+      "d": 8,
       "a": 1,
       "ag": "yoru"
-     },
-     {
-      "n": "Kicks",
-      "k": 2,
-      "d": 6,
-      "a": 6,
-      "ag": "brimstone"
      }
     ],
     "b": [
      {
       "n": "Wolfen",
-      "k": 13,
-      "d": 6,
+      "k": 14,
+      "d": 7,
       "a": 1,
       "ag": "viper"
      },
      {
       "n": "Vince",
       "k": 8,
-      "d": 4,
+      "d": 5,
       "a": 4,
       "ag": "brimstone"
      },
      {
       "n": "shinnok",
       "k": 8,
-      "d": 6,
+      "d": 7,
       "a": 4,
       "ag": "hush"
      },
      {
       "n": "samed",
       "k": 6,
-      "d": 7,
+      "d": 8,
       "a": 2,
       "ag": "raze"
      },
@@ -195,6 +195,10 @@
     [
      "b",
      "e"
+    ],
+    [
+     "b",
+     "b"
     ]
    ],
    "rdm": "Bind"
@@ -5503,7 +5507,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796387400000
+   "ts": 1796383800000
   },
   {
    "id": "796844",
@@ -5620,7 +5624,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796322600000
+   "ts": 1796319000000
   },
   {
    "id": "795817",
@@ -5647,7 +5651,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796311800000
+   "ts": 1796308200000
   },
   {
    "id": "795646",
@@ -5692,7 +5696,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796265000000
+   "ts": 1796261400000
   },
   {
    "id": "793740",
