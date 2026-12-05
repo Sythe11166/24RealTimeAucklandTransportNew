@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T00:59:13.360Z",
+ "updated": "2026-12-05T01:00:53.493Z",
  "live": [
   {
    "id": "793741",
@@ -32,7 +32,7 @@
     },
     {
      "n": "Sunset",
-     "a": 2,
+     "a": 3,
      "b": 3,
      "st": "l"
     },
@@ -155,6 +155,10 @@
     [
      "a",
      "b"
+    ],
+    [
+     "a",
+     "e"
     ]
    ],
    "rdm": "Sunset"
@@ -324,23 +328,89 @@
     "Mafia"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "794182",
    "a": "LEONES",
    "b": "FUEGO",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "ph": "Playoffs–Upper Final",
    "ts": 1796432400000,
    "url": "https://www.vlr.gg/794182/leones-vs-fuego-vct-2027-america-kickoff-latam-north-qualifier-playoffs-ubf",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
-   "fz": 1
-  },
+   "bo": "3",
+   "pl": {
+    "a": [
+     {
+      "n": "Dragon",
+      "ag": ""
+     },
+     {
+      "n": "Virtyy",
+      "ag": ""
+     },
+     {
+      "n": "Weegle",
+      "ag": ""
+     },
+     {
+      "n": "Jow",
+      "ag": ""
+     },
+     {
+      "n": "Mephisto",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "ezznap",
+      "ag": ""
+     },
+     {
+      "n": "drakk",
+      "ag": ""
+     },
+     {
+      "n": "GeneralSteak",
+      "ag": ""
+     },
+     {
+      "n": "Rei",
+      "ag": ""
+     },
+     {
+      "n": "Hada",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "LEO",
+    "FUE"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "793747",
    "a": "Oafs",
@@ -386,7 +456,10 @@
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
    "ph": "Playoffs–Lower Final",
    "ts": 1796454000000,
-   "url": "https://www.vlr.gg/796848/voodoo-esports-vs-mio-ahp-vct-2027-pacific-kickoff-southeast-asia-qualifier-2-lbf"
+   "url": "https://www.vlr.gg/796848/voodoo-esports-vs-mio-ahp-vct-2027-pacific-kickoff-southeast-asia-qualifier-2-lbf",
+   "bo": "3",
+   "evu": "/event/3208/vct-2027-pacific-kickoff-southeast-asia-qualifier-2/playoffs",
+   "fz": 1
   },
   {
    "id": "797264",
@@ -475,6 +548,17 @@
    "ph": "Playoffs–Lower Final",
    "ts": 1796508000000,
    "url": "https://www.vlr.gg/794846/university-war-vs-el-legado-vct-2027-america-kickoff-latam-south-qualifier-playoffs-lbf"
+  },
+  {
+   "id": "794135",
+   "a": "Galatasaray Esports",
+   "b": "Eternal Fire",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
+   "ph": "Playoffs–Grand Final",
+   "ts": 1796565600000,
+   "url": "https://www.vlr.gg/794135/galatasaray-esports-vs-eternal-fire-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-gf"
   }
  ],
  "results": [
@@ -5150,7 +5234,9 @@
   "Murash Gaming": "https://owcdn.net/img/697f337f890f1.png",
   "Dragon Ranger Gaming": "https://owcdn.net/img/642233fc01f26.png",
   "FNATIC": "https://owcdn.net/img/62a40cc2b5e29.png",
-  "VARREL": "https://owcdn.net/img/6b097b6d04016.png"
+  "VARREL": "https://owcdn.net/img/6b097b6d04016.png",
+  "QT DIG∞": "https://owcdn.net/img/67f4e2e7b3802.png",
+  "SCARZ": "https://owcdn.net/img/60693f9ee7109.png"
  },
  "colors": {
   "Not Outdone Anywhere": "#f3bd44",
@@ -5178,7 +5264,9 @@
   "Murash Gaming": "",
   "Dragon Ranger Gaming": "#2f61fa",
   "FNATIC": "#ff5a00",
-  "VARREL": "#b9a075"
+  "VARREL": "#b9a075",
+  "QT DIG∞": "#e90012",
+  "SCARZ": "#ce0500"
  },
  "agents": {
   "gekko": {
@@ -5671,13 +5759,6 @@
  },
  "fu": [
   {
-   "id": "794182",
-   "a": "LEONES",
-   "b": "FUEGO",
-   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796432400000
-  },
-  {
    "id": "793747",
    "a": "Oafs",
    "b": "Shopify Rebellion Black",
@@ -5759,14 +5840,14 @@
    "a": "Galatasaray Esports",
    "b": "Eternal Fire",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796569200000
+   "ts": 1796565600000
   },
   {
    "id": "792551",
    "a": "Mix My Miks",
    "b": "No Org No Problem",
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
-   "ts": 1796572800000
+   "ts": 1796569200000
   }
  ],
  "fr": [
