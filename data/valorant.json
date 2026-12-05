@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T07:52:38.491Z",
+ "updated": "2026-12-05T07:54:19.693Z",
  "live": [
   {
    "id": "795963",
@@ -217,7 +217,7 @@
    "mp": [
     {
      "n": "Sunset",
-     "a": 0,
+     "a": 2,
      "b": 0,
      "st": "l"
     },
@@ -319,7 +319,18 @@
     "DRG",
     "FNC"
    ],
-   "nk": 1
+   "nk": 1,
+   "rd": [
+    [
+     "a",
+     "d"
+    ],
+    [
+     "a",
+     "e"
+    ]
+   ],
+   "rdm": "Sunset"
   }
  ],
  "upcoming": [
@@ -5511,7 +5522,7 @@
   "u": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-  "at": 1796456932972,
+  "at": 1796457258411,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -6338,15 +6349,6 @@
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
    "ts": 1796126100000
-  },
-  {
-   "id": "795638",
-   "a": "KIWOOM DRX",
-   "b": "30 Attack",
-   "sa": "2",
-   "sb": "0",
-   "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796118900000
   }
  ],
  "rd": [],
