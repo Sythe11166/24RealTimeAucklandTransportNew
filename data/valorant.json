@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:07:37.427Z",
+ "updated": "2026-12-05T08:09:16.803Z",
  "live": [
   {
    "id": "795963",
@@ -219,7 +219,7 @@
    "mp": [
     {
      "n": "Sunset",
-     "a": 2,
+     "a": 3,
      "b": 4,
      "st": "l"
     },
@@ -346,6 +346,10 @@
     [
      "b",
      "e"
+    ],
+    [
+     "a",
+     "e"
     ]
    ],
    "rdm": "Sunset"
@@ -362,30 +366,67 @@
    "url": "https://www.vlr.gg/795648/varrel-vs-not-outdone-anywhere-vct-2027-pacific-kickoff-korea-qualifier-lbf",
    "mp": [
     {
-     "n": "TBD",
+     "n": "Lotus",
      "a": 0,
      "b": 0,
      "st": "l"
     },
     {
-     "n": "TBD",
+     "n": "Abyss",
      "st": "n"
     },
     {
-     "n": "TBD",
+     "n": "Corrode",
      "st": "n"
     },
     {
-     "n": "TBD",
+     "n": "Summit",
      "st": "n"
     },
     {
-     "n": "TBD",
+     "n": "Haven",
      "st": "n"
     }
    ],
    "evu": "/event/3211/vct-2027-pacific-kickoff-korea-qualifier/playoffs",
    "bo": "5",
+   "vt": [
+    [
+     "x",
+     "NOA",
+     "Sunset"
+    ],
+    [
+     "x",
+     "VL",
+     "Bind"
+    ],
+    [
+     "p",
+     "NOA",
+     "Lotus"
+    ],
+    [
+     "p",
+     "VL",
+     "Abyss"
+    ],
+    [
+     "p",
+     "NOA",
+     "Corrode"
+    ],
+    [
+     "p",
+     "VL",
+     "Summit"
+    ],
+    [
+     "d",
+     "",
+     "Haven"
+    ]
+   ],
    "pl": {
     "a": [
      {
@@ -5773,7 +5814,7 @@
   "u": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-  "at": 1796457857253,
+  "at": 1796458155513,
   "r": [
    {
     "r": "Round 1 (0-0)",
