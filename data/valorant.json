@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T21:53:28.956Z",
+ "updated": "2026-12-06T21:55:09.918Z",
  "live": [
   {
    "id": "792551",
@@ -32,7 +32,7 @@
     },
     {
      "n": "Corrode",
-     "a": 0,
+     "a": 1,
      "b": 0,
      "st": "l"
     },
@@ -842,46 +842,111 @@
    "pl": {
     "a": [
      {
+      "n": "ip0TT",
+      "k": 3,
+      "d": 0,
+      "a": 0,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 60,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "Yuta",
-      "ag": "omen"
-     },
-     {
-      "n": "Tr0mA",
-      "ag": "waylay"
-     },
-     {
-      "n": "nysHAA",
-      "ag": "fade"
+      "k": 1,
+      "d": 0,
+      "a": 1,
+      "ag": "omen",
+      "kast": 100,
+      "hs": 33,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Neptunee",
-      "ag": "cypher"
+      "k": 1,
+      "d": 1,
+      "a": 1,
+      "ag": "cypher",
+      "kast": 100,
+      "hs": 20,
+      "fk": 1,
+      "fd": 0
      },
      {
-      "n": "ip0TT",
-      "ag": "neon"
+      "n": "Tr0mA",
+      "k": 0,
+      "d": 0,
+      "a": 0,
+      "ag": "waylay",
+      "kast": 100,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "nysHAA",
+      "k": 0,
+      "d": 0,
+      "a": 0,
+      "ag": "fade",
+      "kast": 100,
+      "fk": 0,
+      "fd": 0
      }
     ],
     "b": [
      {
+      "n": "Süsanô",
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "waylay",
+      "kast": 100,
+      "hs": 33,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "Sand",
-      "ag": "viper"
+      "k": 0,
+      "d": 1,
+      "a": 1,
+      "ag": "viper",
+      "kast": 100,
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "SpYzera",
-      "ag": "kayo"
-     },
-     {
-      "n": "Süsanô",
-      "ag": "waylay"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "kayo",
+      "kast": 100,
+      "fk": 0,
+      "fd": 1
      },
      {
       "n": "AL7B",
-      "ag": "omen"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "omen",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Avvix",
-      "ag": "sova"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "sova",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      }
     ]
    },
@@ -889,7 +954,15 @@
     "MMM",
     "NONP"
    ],
-   "nk": 1
+   "plm": "Corrode",
+   "rd": [
+    [
+     "a",
+     "e",
+     "t"
+    ]
+   ],
+   "rdm": "Corrode"
   },
   {
    "id": "794844",
@@ -3913,7 +3986,7 @@
     "b": 0
    },
    "bo": "5",
-   "smt": 1796593603341,
+   "smt": 1796594105566,
    "et": 1796570064085,
    "tg": [
     "FNC",
@@ -11009,7 +11082,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796442900000
+   "ts": 1796439300000
   },
   {
    "id": "794182",
