@@ -295,6 +295,10 @@ body.eco .vns.in-r,body.eco .vns.in-l{animation:vnU .16s linear}
 .vgs .vml{flex:none;justify-content:flex-start;gap:.45em;padding:0}.vgs .vml>.vp{flex:none;height:3.3em}.vgs .vml>.vb{flex:none}.vgs .vml>.vb .vp{height:3.1em}
 .vgs .vml .go{cursor:pointer}.vgs .vml .go:active{filter:brightness(1.25)}.vgs .vml .fav{box-shadow:inset 0 0 0 1px rgba(255,214,10,.45)}
 .vgs .vml .vb .vmp{justify-content:center}
+/* post-match view inside the menu: same design, sized for the small card */
+.vdb.vpost{overflow:hidden;padding-bottom:.6em}.vdb.vpost>.vgp.tkp{flex:1;min-height:0;height:auto;font-size:calc(min(3.9cqh,2.3cqw))}.vgs .tkclose{display:none}.vgs .vgp.tkp{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1.45fr);column-gap:.6em}.vgs .tkp .lpc>div{gap:.35em}
+.vmore{flex:none;align-self:center;margin-top:.55em;display:inline-flex;align-items:center;gap:.35em;border:0;border-radius:999px;padding:.55em 1.2em;font:700 .9em/1 -apple-system,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.vmore svg{width:1em;height:1em}.vmore:active{transform:scale(.97);background:rgba(255,255,255,.22)}
 .vdrow.go{cursor:pointer}.vdrow.go:active{background:rgba(255,255,255,.12)}.vdrow .vnc{margin-left:auto}.vdrow em+.vnc{margin-left:.3em}
 /* bracket in the menu: natural height and scrolls, so nothing gets cut off */
 .vdb.fill{overflow-y:auto}.vdb.fill>.vgp{flex:none;height:auto}.vdb.fill .bbw{display:flex;flex-direction:column;gap:.8em}.vdb.fill .bkw{flex:none;padding-bottom:.4em}.vdb.fill .bkb{justify-content:center;gap:.5em}.vdb.fill .swg{flex:none}
@@ -876,6 +880,7 @@ $('vg').addEventListener('click',e=>{
   if(e.target.closest('#vgm')){e.stopPropagation();navOpen('home');return}
   if(e.target.closest('#vgs')){vdTouch();
     if(e.target.closest('.vsx')){navClose();return}if(e.target.closest('.vnback')){navBack();return}
+    const pm=e.target.closest('.mhit button');if(pm){VD.tab=pm.dataset.pm;navRender(null);return}
     const b=e.target.closest('[data-vt]');if(b){VD.tab=b.dataset.vt;navRender(null);return}
     const t=e.target.closest('[data-team]');if(t){navPush('team',t.dataset.team);return}
     const g=e.target.closest('[data-go]');if(g){const [v,...r]=g.dataset.go.split('|');navPush(v,r.join('|')||null);return}
@@ -958,7 +963,7 @@ const mapRail=m=>{const mp=m.mp,n=mp.length;let f=mp.findIndex(x=>x.st==='l');if
   const pf=VAL.pf[m.id];VAL.pf[m.id]=f;
   const cell=(x,i)=>{const k=i<f?'dn':i===f?'f':'nx',lab=i===n-1&&n>1?'Decider':'Map '+(i+1);return '<div class="mc '+k+'"><small>'+(k==='f'?'<span class="ldot"></span>':'')+lab+(k==='f'?' · Live':'')+'</small><b>'+esc(x.n)+'</b><i>'+(x.a==null?'—':x.a+' – '+x.b)+'</i></div>'};
   return '<div class="mrail mrs" style="--n:'+n+';--f:'+f+'" data-f="'+f+'" data-p="'+(pf==null?f:pf)+'"><div class="mcols">'+mp.map(cell).join('')+'</div><div class="mbar">'+mp.map((x,i)=>'<s class="'+(i<f?'dn':'')+'"></s>').join('')+'<u class="mth"></u></div></div>'};
-function vgRail(){document.querySelectorAll('#vgb .mrs').forEach(s=>{const f=+s.dataset.f,p=+s.dataset.p,C=[...s.querySelectorAll('.mc')],B=[...s.querySelectorAll('.mbar s')];
+function vgRail(){document.querySelectorAll('#vgb .mrs,#vgs .mrs').forEach(s=>{const f=+s.dataset.f,p=+s.dataset.p,C=[...s.querySelectorAll('.mc')],B=[...s.querySelectorAll('.mbar s')];
   const set=i=>{C.forEach((e,j)=>{e.className='mc '+(j<i?'dn':j===i?'f':'nx')});B.forEach((e,j)=>{e.className=j<i?'dn':''});s.style.setProperty('--f',i)};
   s.classList.add('nt');set(p);void s.offsetWidth;requestAnimationFrame(()=>{s.classList.remove('nt');set(f);s.dataset.p=f})})}
 /* shrink the whole page a touch if anything would overflow (other iPad sizes, long names) */
@@ -1127,11 +1132,11 @@ function navPush(v,a){navSave();VN.stack.push({v,a});navSet();navRender('r');vdT
 function navBack(){if(VN.stack.length<2){navClose();return}VN.stack.pop();navSet();navRender('l',VN.stack[VN.stack.length-1].y||0);vdTouch()}
 function navClose(){const sh=$('vgs');VN.stack=[];VD.v=null;sh.classList.remove('on');setTimeout(()=>{if(!sh.classList.contains('on')){sh.hidden=true;sh.innerHTML=''}},260)}
 const vdOpen=(v,a)=>$('vgs').hidden?navOpen(v,a):navPush(v,a);
-const NV_T={home:'Valorant',match:'Match',team:'Team',ev:'Event',week:'Schedule',res:'Results',br:'Bracket',st:'Standings',top:'Top players'};
-function navTitle(e){return e.v==='team'?sn(e.a):e.v==='match'?(()=>{const m=vdFind(e.a);return m?sn(m.a)+' v '+sn(m.b):'Match'})():NV_T[e.v]||'Valorant'}
+const NV_T={home:'Valorant',match:'Match',post:'Result',team:'Team',ev:'Event',week:'Schedule',res:'Results',br:'Bracket',st:'Standings',top:'Top players'};
+function navTitle(e){return e.v==='team'?sn(e.a):e.v==='match'||e.v==='post'?(()=>{const m=vdFind(e.a);return m?sn(m.a)+' v '+sn(m.b):'Match'})():NV_T[e.v]||'Valorant'}
 const vdHead=(t,sub,chip)=>{VN.t=t;VN.sub=sub||'';VN.chip=chip||'';return ''};
 function navRender(dir,y){const sh=$('vgs');if(!VD.v)return;let h='';VN.t='';VN.sub='';VN.chip='';
-  try{h=VD.v==='home'?vnHome():VD.v==='match'?vdMatch():VD.v==='team'?vdTeam(VD.a):VD.v==='ev'?vdEvent(VD.a):VD.v==='week'?vdWeek():VD.v==='res'?vnRes():VD.v==='br'?vnBr():VD.v==='st'?vdStand():vdTopHtml()}
+  try{h=VD.v==='home'?vnHome():VD.v==='post'?vnPost():VD.v==='match'?vdMatch():VD.v==='team'?vdTeam(VD.a):VD.v==='ev'?vdEvent(VD.a):VD.v==='week'?vdWeek():VD.v==='res'?vnRes():VD.v==='br'?vnBr():VD.v==='st'?vdStand():vdTopHtml()}
   catch(e){logErr('Valorant screen',e);h='<div class="vdb"><p class="vde">This screen couldn’t load. It’ll try again on the next update.</p></div>'}
   const prev=VN.stack.length>1?navTitle(VN.stack[VN.stack.length-2]):'';
   const bar='<div class="vnb">'+(prev?'<button type="button" class="vnback" aria-label="Back to '+esc(prev)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>'+esc(prev)+'</span></button>':'<span></span>')+
@@ -1140,7 +1145,7 @@ function navRender(dir,y){const sh=$('vgs');if(!VD.v)return;let h='';VN.t='';VN.
   const keep=dir==null?(sh.querySelector('.vdb')||{}).scrollTop||0:y||0;
   sh.innerHTML=bar+'<div class="vns'+(dir?' in-'+dir:'')+'">'+h+'</div>';
   const b=sh.querySelector('.vdb');if(b&&keep)b.scrollTop=keep;
-  if(VD.v==='br')requestAnimationFrame(vgBk);
+  if(VD.v==='br')requestAnimationFrame(vgBk);if(VD.v==='post')requestAnimationFrame(vgRail);
   if(sh.hidden){sh.hidden=false;void sh.offsetWidth}sh.classList.add('on')}
 const vdRender=()=>navRender(null);
 /* swipe right to go back */
@@ -1170,9 +1175,13 @@ function vnRes(){vdHead('Results','Newest first · NZ time');const seen=new Set(
   let h='<div class="vdb">',day='',open=false;if(!L.length)h+='<p class="vde">No recent results.</p>';
   for(const m of L.slice(0,40)){const d=nzDay(m.ts||Date.now());if(d!==day){day=d;h+=(open?'</div>':'')+'<div class="vng">'+esc(d)+'</div><div class="vl vml">';open=true}
     const A=+m.sa,B=+m.sb,st=m.sm&&m.sm.length;
-    h+='<div class="vb tw'+(st?' go':'')+'" style="'+tw(m,A>B?1:B>A?2:0)+'"'+(st?' data-go="match|'+esc(m.id)+'"':'')+'><div class="vp">'+side(m.a,0,B>A,'',m.ev)+scoreC(m,0)+side(m.b,1,A>B,'',m.ev)+'</div>'+mapPills(m.mp,A>B?'a':B>A?'b':null)+'</div>'}
+    h+='<div class="vb tw'+(st?' go':'')+'" style="'+tw(m,A>B?1:B>A?2:0)+'"'+(st?' data-go="post|'+esc(m.id)+'"':'')+'><div class="vp">'+side(m.a,0,B>A,'',m.ev)+scoreC(m,0)+side(m.b,1,A>B,'',m.ev)+'</div>'+mapPills(m.mp,A>B?'a':B>A?'b':null)+'</div>'}
   return h+(open?'</div>':'')+'</div>'}
 
+/* a result: the post-match view first (map rail + both rosters), with More stats for the detailed screen */
+function vnPost(){const m=[...VAL.res,...VAL.liveAll].find(x=>x.id===VD.a);if(!m||!m.sm||!m.sm.length){VD.v='match';return vdMatch()}
+  const n=m.sm.length;if(VD.tab==null||!(+VD.tab>=0&&+VD.tab<n))VD.tab=String(n-1);vdHead(sn(m.a)+' v '+sn(m.b),esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph):''));
+  return '<div class="vdb fill vpost">'+tkPost(m,+VD.tab)+'<button type="button" class="vmore" data-go="match|'+esc(m.id)+'">More stats<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>'}
 /* bracket: the same bracket pages as the card, full size here, with tabs when there's a Swiss stage too */
 function vnBr(){const P=VAL.br?brPages(VAL.br):[];vdHead('Bracket',VAL.br?esc(evNo(VAL.br.ev)):'');if(!P.length)return '<div class="vdb"><p class="vde">The bracket appears once the event starts.</p></div>';
   const tabs=P.map((p,i)=>[String(i),p.t==='bs'?'Swiss':p.t==='bl'?'Lower':p.t==='bb'?'Playoffs':'Bracket']);if(VD.tab==null||!P[+VD.tab])VD.tab=String(P.length-1);const p=P[+VD.tab];
