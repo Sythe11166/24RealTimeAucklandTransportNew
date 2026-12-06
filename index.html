@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Today">
 <meta name="theme-color" content="#0a1226">
 <title>Today · Auckland</title>
@@ -20,10 +20,6 @@ body{position:fixed;inset:0;width:100%;background:radial-gradient(60% 50% at 12%
 @keyframes gl{0%{transform:translate3d(18vw,16vh,0)}22%{transform:translate3d(80vw,26vh,0) scale(1.1)}46%{transform:translate3d(62vw,82vh,0)}72%{transform:translate3d(14vw,72vh,0) scale(.94)}100%{transform:translate3d(46vw,42vh,0) scale(1.04)}}
 .stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--stars);transition:opacity 3s;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 12%,#fff,transparent),radial-gradient(1px 1px at 61% 38%,#fff,transparent),radial-gradient(1.5px 1.5px at 77% 74%,#fff,transparent),radial-gradient(1px 1px at 88% 22%,#fff,transparent),radial-gradient(1px 1px at 5% 84%,#fff,transparent),radial-gradient(1.5px 1.5px at 53% 90%,#fff,transparent),radial-gradient(1px 1px at 36% 40%,#fff,transparent),radial-gradient(1px 1px at 93% 58%,#fff,transparent)}
 #fx{position:fixed;left:0;top:0;z-index:1;pointer-events:none}
-/* Home Screen app: iPadOS reports a viewport a status bar shorter than the screen (the Safari bar is gone but the
-   page isn't told), which left an empty strip at the bottom. .sa stretches the page to the real screen height. */
-body.sa{bottom:auto;height:var(--fullh)}
-body.sa .stars,body.sa #nite{bottom:auto;height:var(--fullh)}
 /* layout: large (weather, bus, Valorant), medium (news, quote), small (Valorant tile); the island grows its own row so widgets squish instead of being covered */
 main{--ih:116px;transition:--ih .75s cubic-bezier(.22,.9,.3,1);position:absolute;inset:0;z-index:2;height:auto;display:grid;gap:var(--gap);grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr)) var(--ih);grid-template-areas:"w w w w w w w b b b b b" "w w w w w w w b b b b b" "v v v v v n n n n n n n" "v v v v v q q q q q q q" "i i i i i i i i i i i i";padding:max(32px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
 #app.ex{--ih:196px}
@@ -263,6 +259,7 @@ img.tb{background:#fff;padding:.2em}
 .vgm:active{transform:scale(.96)}
 .vgs{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;padding:clamp(14px,3.2cqh,24px) clamp(16px,3cqw,26px);font-size:calc(min(5.2cqh,3.1cqw));background:linear-gradient(160deg,#0b1018,#2a0b16);opacity:0;transform:scale(.985);transition:opacity .22s ease,transform .22s ease}
 .vgs.on{opacity:1;transform:none}
+.vgs[hidden],.vgm[hidden]{display:none}.vgs:not(.on){pointer-events:none}
 body.eco .vgs{transition:opacity .15s linear;transform:none}
 .vsh{flex:none;display:flex;align-items:center;gap:.8em;margin-bottom:.8em}.vsn{flex:1;min-width:0;font-size:.72em;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vsx{flex:none;width:2em;height:2em;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14)}.vsx svg{width:.9em;height:.9em}
@@ -625,11 +622,6 @@ const hmt=t=>F4.format(new Date(t*1000)).replace(/\s/g,'').toLowerCase();
 const fmtM=t=>{const h=Math.floor(t/60);return (h%12||12)+':'+String(Math.round(t%60)).padStart(2,'0')+(h<12?'am':'pm')};
 const dur=m=>{m=Math.max(0,Math.round(m));return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-/* the real usable screen height: on the Home Screen this is taller than innerHeight (see body.sa) */
-const STANDALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-function fullH(){if(!STANDALONE)return innerHeight;const L=innerWidth>innerHeight,a=screen.width,b=screen.height,h=L?Math.min(a,b):Math.max(a,b);return Math.max(innerHeight,h)}
-function fillScreen(){const h=fullH(),on=STANDALONE&&h>innerHeight+1;document.documentElement.style.setProperty('--fullh',h+'px');document.body.classList.toggle('sa',on)}
-fillScreen();
 const LS={g(k,d=''){try{return localStorage.getItem(k)??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /* Silas has moved off the iPad: clear anything it saved here (its PC link code, Spotify tokens, reminders) */
 try{Object.keys(localStorage).filter(k=>k.startsWith('as_')||k==='n_silas').forEach(k=>localStorage.removeItem(k))}catch(e){}
@@ -728,7 +720,7 @@ function applyEco(){ECO=LS.g('eco','1')==='1';document.body.classList.toggle('ec
 applyEco();
 const fxc=$('fx'),fx=fxc.getContext('2d');let FW=0,FH=0,FP=[],FM='none',FN=0,FL=0,FT=0,NX=4,raf=0;
 function fxSet(m,n){FM=m;FN=n;const k=innerWidth*innerHeight/800000*.6;FP=Array.from({length:Math.round(n*k*(ECO?.6:1))},()=>({x:Math.random()*FW,y:Math.random()*FH,v:.6+Math.random()*.8,r:Math.random()}))}
-function fxSize(){FW=fxc.width=innerWidth;FH=fxc.height=fullH();fxSet(FM,FN)}
+function fxSize(){FW=fxc.width=innerWidth;FH=fxc.height=innerHeight;fxSet(FM,FN)}
 let fxTm=0;const fxStop=()=>{cancelAnimationFrame(raf);clearTimeout(fxTm)},fxOk=()=>!ECO||LS.g('fx','0')==='1';
 function fxLoop(t){try{fxFrame(t)}catch(e){logErr('Weather effects',e);FM='none';fxStop()}}
 function fxFrame(t){
@@ -1535,7 +1527,7 @@ let stDown=null;$('dlg').addEventListener('pointerdown',e=>{stDown=e.target});$(
 $('upd').onclick=()=>openSet('diag');
 $('gear').onclick=()=>openSet();$('ngear').onclick=()=>openSet();
 function srcReport(){return Object.values(SRC).map(x=>x.bad?'⚠ '+x.n+': failing since '+hmt(x.bad/1000)+(x.msg?' ('+x.msg+')':''):x.ok?'✓ '+x.n+': OK, last '+hmt(x.ok/1000):'· '+x.n+': not loaded yet').join('\n')}
-let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fillScreen();setK();fxSize();fxStart();refitAll();ilRefreshAll()},200)});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{setK();fxSize();fxStart();refitAll();ilRefreshAll()},200)});
 fxSize();tick();schedTick();ilInit();minuteChecks();
 weather=guard('Weather',weather,'wb');reddit=guard('Reddit',reddit,'tb');tmRender=guard('Tomorrow',tmRender,'tb');stocks=guard('Stocks',stocks);buses=guard('Bus times',buses,'bl');news=guard('News',news,'nb');valData=guard('Valorant',valData,'vgb');valRender=guard('Valorant',valRender,'vgb');quote=guard('Quote',quote,'qb');newsRender=guard('News',newsRender,'nb');wxNotify=guard('Alerts',wxNotify);ilRefresh=guard('Island',ilRefresh);dimCalc=guard('Night screen',dimCalc);niteRender=guard('Night screen',niteRender);tmRender=guard('Tomorrow',tmRender,'tb');
 /* a widget that never produced anything shows a calm "unavailable" card instead of an empty hole */
