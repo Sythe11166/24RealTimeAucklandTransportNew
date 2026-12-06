@@ -22,6 +22,8 @@ jobs:
           g /event/3210/vct-2027-pacific-kickoff-japan-qualifier event.html
           g /event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs event2.html
           g /event/2283/valorant-champions-2025 event_champs.html
+          g /team/stats/282/scarz team_stats.html
+          g /team/stats/11058/g2-esports team_stats_g2.html
           g /matches matches.html
           g '/matches/?page=2' matches2.html
           for u in /vct-2026 /vct-2027 /vct-2026/standings /vct-2027/standings /vct /rankings /rankings/asia-pacific; do g "$u" "hub_$(echo $u | tr '/?=' '___').html"; done
