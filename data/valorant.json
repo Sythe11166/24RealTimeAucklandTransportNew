@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T14:59:18.222Z",
+ "updated": "2026-12-06T15:01:01.517Z",
  "live": [
   {
    "id": "797266",
@@ -39,7 +39,7 @@
     {
      "n": "Haven",
      "a": 9,
-     "b": 4,
+     "b": 5,
      "st": "l"
     }
    ],
@@ -1047,34 +1047,113 @@
      "b",
      "e",
      "t"
+    ],
+    [
+     "b",
+     "e",
+     "t"
     ]
    ],
    "rdm": "Haven"
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "794135",
    "a": "Galatasaray Esports",
    "b": "Eternal Fire",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Grand Final",
    "ts": 1796569200000,
    "url": "https://www.vlr.gg/794135/galatasaray-esports-vs-eternal-fire-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-gf",
-   "h2h": {
-    "a": 6,
-    "b": 9
-   },
-   "bo": "5",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
+   "bo": "5",
    "tid": [
     "/team/4572/galatasaray-esports",
     "/team/6392/eternal-fire"
    ],
-   "fz": 1
-  },
+   "h2h": {
+    "a": 6,
+    "b": 9
+   },
+   "pl": {
+    "a": [
+     {
+      "n": "Zeask",
+      "ag": ""
+     },
+     {
+      "n": "Padisah",
+      "ag": ""
+     },
+     {
+      "n": "nekky",
+      "ag": ""
+     },
+     {
+      "n": "Slaughter",
+      "ag": ""
+     },
+     {
+      "n": "WerlasS",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "s0pp",
+      "ag": ""
+     },
+     {
+      "n": "KROSTALY",
+      "ag": ""
+     },
+     {
+      "n": "Favian",
+      "ag": ""
+     },
+     {
+      "n": "sociablEE",
+      "ag": ""
+     },
+     {
+      "n": "echo",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "GS",
+    "EF"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "792551",
    "a": "Mix My Miks",
@@ -1124,7 +1203,18 @@
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Grand Final",
    "ts": 1796587200000,
-   "url": "https://www.vlr.gg/792055/2game-esports-vs-elevate-vct-2027-america-kickoff-brazil-qualifier-playoffs-gf"
+   "url": "https://www.vlr.gg/792055/2game-esports-vs-elevate-vct-2027-america-kickoff-brazil-qualifier-playoffs-gf",
+   "h2h": {
+    "a": 4,
+    "b": 1
+   },
+   "bo": "5",
+   "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
+   "tid": [
+    "/team/15072/2game-esports",
+    "/team/18622/elevate"
+   ],
+   "fz": 1
   },
   {
    "id": "793742",
@@ -1178,8 +1268,12 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796709600000,
-   "url": "https://www.vlr.gg/798085/fancy-united-esports-vs-m-m-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf"
+   "ts": 1796706000000,
+   "url": "https://www.vlr.gg/798085/fancy-united-esports-vs-m-m-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
+   "tid": [
+    "/team/4330/fancy-united-esports",
+    "/team/26034/m-m"
+   ]
   },
   {
    "id": "798086",
@@ -1189,7 +1283,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796716800000,
+   "ts": 1796713200000,
    "url": "https://www.vlr.gg/798086/jade-lions-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf"
   },
   {
@@ -1200,7 +1294,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796968800000,
+   "ts": 1796965200000,
    "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf"
   }
  ],
@@ -10481,7 +10575,9 @@
   "Xipto Esports": "https://owcdn.net/img/67742094e5e85.png",
   "GODX": "",
   "Oasis Gaming": "https://owcdn.net/img/629f15187dd71.png",
-  "Team Secret x BOOM": ""
+  "Team Secret x BOOM": "",
+  "Fancy United Esports": "https://owcdn.net/img/697f25edef1f7.png",
+  "M&M": ""
  },
  "colors": {
   "Shopify Rebellion Black": "",
@@ -10508,7 +10604,8 @@
   "LEONES": "#945634",
   "9z Globant": "",
   "Xipto Esports": "#be0000",
-  "Oasis Gaming": "#1badcb"
+  "Oasis Gaming": "#1badcb",
+  "Fancy United Esports": "#e0bb21"
  },
  "agents": {
   "gekko": {
@@ -12386,14 +12483,6 @@
  },
  "fu": [
   {
-   "id": "794135",
-   "a": "Galatasaray Esports",
-   "b": "Eternal Fire",
-   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ph": "Playoffs–Grand Final",
-   "ts": 1796569200000
-  },
-  {
    "id": "792551",
    "a": "Mix My Miks",
    "b": "No Org No Problem",
@@ -12455,7 +12544,7 @@
    "b": "M&M",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796709600000
+   "ts": 1796706000000
   },
   {
    "id": "798086",
@@ -12463,7 +12552,7 @@
    "b": "Sharper Esports",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796716800000
+   "ts": 1796713200000
   },
   {
    "id": "795965",
@@ -12471,7 +12560,7 @@
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796968800000
+   "ts": 1796965200000
   }
  ],
  "fr": [
@@ -16686,6 +16775,228 @@
      "df": 50
     }
    ]
+  },
+  "Fancy United Esports": {
+   "u": "/team/4330/fancy-united-esports",
+   "at": 1796569258362,
+   "ro": [
+    {
+     "n": "f1cio"
+    },
+    {
+     "n": "bucute"
+    },
+    {
+     "n": "deviceHP"
+    },
+    {
+     "n": "YESicaN"
+    },
+    {
+     "n": "Nia"
+    },
+    {
+     "n": "twilight"
+    },
+    {
+     "n": "Kawa",
+     "r": "coach"
+    }
+   ],
+   "rs": [
+    {
+     "o": "Original Gaming",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-30"
+    },
+    {
+     "o": "Shang",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-29"
+    },
+    {
+     "o": "AX ESPORTS",
+     "s": "2–1",
+     "w": 1,
+     "d": "2026-11-28"
+    },
+    {
+     "o": "Chiiwa Gang",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-28"
+    },
+    {
+     "o": "Goat Hand",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-26"
+    }
+   ],
+   "mp": [
+    {
+     "n": "Haven",
+     "g": 114,
+     "w": 61,
+     "at": 57,
+     "df": 52
+    },
+    {
+     "n": "Ascent",
+     "g": 81,
+     "w": 60,
+     "at": 50,
+     "df": 59
+    },
+    {
+     "n": "Bind",
+     "g": 79,
+     "w": 58,
+     "at": 57,
+     "df": 51
+    },
+    {
+     "n": "Split",
+     "g": 54,
+     "w": 57,
+     "at": 54,
+     "df": 51
+    },
+    {
+     "n": "Icebox",
+     "g": 46,
+     "w": 80,
+     "at": 62,
+     "df": 59
+    },
+    {
+     "n": "Pearl",
+     "g": 30,
+     "w": 63,
+     "at": 55,
+     "df": 54
+    },
+    {
+     "n": "Lotus",
+     "g": 28,
+     "w": 57,
+     "at": 52,
+     "df": 55
+    },
+    {
+     "n": "Sunset",
+     "g": 21,
+     "w": 81,
+     "at": 59,
+     "df": 56
+    },
+    {
+     "n": "Fracture",
+     "g": 20,
+     "w": 50,
+     "at": 45,
+     "df": 54
+    },
+    {
+     "n": "Abyss",
+     "g": 19,
+     "w": 68,
+     "at": 63,
+     "df": 55
+    }
+   ]
+  },
+  "M&M": {
+   "u": "/team/26034/m-m",
+   "at": 1796569260573,
+   "ro": [
+    {
+     "n": "k1ngkappa"
+    },
+    {
+     "n": "ValdyN"
+    },
+    {
+     "n": "Lilo"
+    },
+    {
+     "n": "Madelyn"
+    },
+    {
+     "n": "artaa"
+    }
+   ],
+   "rs": [
+    {
+     "o": "Seventh Letter Gaming",
+     "s": "2–1",
+     "w": 1,
+     "d": "2026-12-05"
+    },
+    {
+     "o": "bONF1RE",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-12-04"
+    },
+    {
+     "o": "VALO 5 WAKTU",
+     "s": "2–1",
+     "w": 1,
+     "d": "2026-12-03"
+    },
+    {
+     "o": "NEVERLAND713",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-12-02"
+    },
+    {
+     "o": "Washed",
+     "s": "1–0",
+     "w": 1,
+     "d": "2026-12-01"
+    }
+   ],
+   "mp": [
+    {
+     "n": "Haven",
+     "g": 4,
+     "w": 100,
+     "at": 79,
+     "df": 60
+    },
+    {
+     "n": "Sunset",
+     "g": 2,
+     "w": 100,
+     "at": 81,
+     "df": 53
+    },
+    {
+     "n": "Abyss",
+     "g": 2,
+     "w": 100,
+     "at": 56,
+     "df": 65
+    },
+    {
+     "n": "Summit",
+     "g": 2,
+     "w": 50,
+     "at": 46,
+     "df": 44
+    },
+    {
+     "n": "Lotus",
+     "g": 1,
+     "w": 0,
+     "at": 58,
+     "df": 33
+    }
+   ]
   }
  },
  "tid": {
@@ -16718,7 +17029,8 @@
   "Team Secret x BOOM": "/team/25492/team-secret-x-boom",
   "9z Globant": "/team/367/9z-globant",
   "Galatasaray Esports": "/team/4572/galatasaray-esports",
-  "Eternal Fire": "/team/6392/eternal-fire"
+  "Eternal Fire": "/team/6392/eternal-fire",
+  "Fancy United Esports": "/team/4330/fancy-united-esports"
  },
  "evi": {
   "3167": {
