@@ -263,7 +263,7 @@ img.tb{background:#fff;padding:.2em}
 body.eco .vgs{transition:opacity .15s linear;transform:none}
 .vsh{flex:none;display:flex;align-items:center;gap:.8em;margin-bottom:.8em}.vsn{flex:1;min-width:0;font-size:.72em;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vsx{flex:none;width:2em;height:2em;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14)}.vsx svg{width:.9em;height:.9em}
-.vsg{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.6em}
+.vsg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:.5em}
 .vst{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:.35em;min-width:0;padding:.7em .95em;border-radius:.95em;background:rgba(255,255,255,.075);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;cursor:pointer}
 .vst b{display:flex;align-items:center;gap:.45em;font-size:.9em;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.vst b small{margin-left:auto;font-size:.68em;font-weight:700;letter-spacing:.04em;color:var(--mu);text-transform:none}
 .vst>span{font-size:.78em;font-weight:600;color:rgba(255,255,255,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vst>span i{font-style:normal;color:var(--mu);font-weight:700;margin:0 .15em}
@@ -271,6 +271,48 @@ body.eco .vgs{transition:opacity .15s linear;transform:none}
 .vst.lv{background:rgba(255,70,85,.13);box-shadow:inset 0 0 0 1px rgba(255,70,85,.45)}.vst.lv b{color:#ff9aa2}.vst .ldot{width:.5em;height:.5em}
 .vst.cur{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
 .vst.off{opacity:.38;cursor:default}.vst:active:not(.off){transform:scale(.98)}
+.vst{padding:.6em .75em}.vst b{font-size:.78em}.vst>span{font-size:.7em}
+.vtl{background:rgba(255,255,255,.05)}.vtl b svg{width:1.05em;height:1.05em;flex:none;opacity:.8}
+.vsf{flex:none;margin:.55em 0 0;font-size:.62em;color:var(--mu);text-align:center}
+/* screens */
+.vbk{flex:none;width:2em;height:2em;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);margin-right:-.3em}.vbk svg{width:1em;height:1em}
+.vdb{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-right:.2em;font-size:.82em}
+.vdb h6{margin:1em 0 .45em;font-size:.68em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.vde{margin:.8em 0;color:var(--mu);font-size:.9em}
+.vdp{margin:0;font-size:.9em;color:rgba(255,255,255,.85)}
+.tdt{display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.4em;vertical-align:.05em;flex:none}
+.tnm{font-weight:700;color:#fff}.tnm .fv{color:#ffd60a;font-style:normal}
+.vdt{display:flex;gap:.35em;overflow-x:auto;margin:.2em 0 .7em;scrollbar-width:none}.vdt::-webkit-scrollbar{display:none}
+.vdt button{flex:none;border:0;border-radius:999px;padding:.45em .9em;font:700 .82em/1 -apple-system,system-ui,sans-serif;color:rgba(255,255,255,.8);background:rgba(255,255,255,.08);display:inline-flex;align-items:center;gap:.35em}
+.vdt button small{font-size:.85em;opacity:.65}.vdt button.on{background:#fff;color:#1a1020}.vdt .ldot{width:.5em;height:.5em}
+.vdm{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.1em 0 .7em;font-size:1.15em}.vdm b{font-size:1.4em;font-weight:800;opacity:.55}.vdm b.w{opacity:1}.vdm i{opacity:.4;font-style:normal}
+.vdh{display:flex;justify-content:space-between;gap:1em;font-size:.82em;margin-bottom:.45em;color:rgba(255,255,255,.85)}.vdh em{font-style:normal;color:var(--mu);font-weight:700;font-size:.85em}
+.vdr{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:.8em}.vdr i{width:1.35em;height:1.35em;border-radius:.3em;display:grid;place-items:center;color:#fff}.vdr i .ri{width:.8em;height:.8em}.vdr i.sw{width:2px;background:rgba(255,255,255,.3)!important;margin:0 3px}
+.vds{width:100%;border-collapse:collapse;margin-bottom:.8em;font-size:.86em;font-variant-numeric:tabular-nums}
+.vds th{font-size:.78em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);text-align:right;padding:.3em .35em;white-space:nowrap}.vds th:first-child{text-align:left;color:#fff;letter-spacing:.02em}
+.vds td{padding:.35em;text-align:right;border-top:1px solid rgba(255,255,255,.07);white-space:nowrap}.vds td:first-child{text-align:left;font-weight:650;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.vds td img{width:1.3em;height:1.3em;border-radius:.3em;vertical-align:-.3em;margin-right:.45em;background:rgba(255,255,255,.08)}
+.vds td.hi{color:#30d158;font-weight:800}.vds td.lo{color:#ff6b6b}
+.vdv{display:grid;grid-template-columns:repeat(auto-fill,minmax(9em,1fr));gap:.4em}.vdv>div{display:flex;flex-direction:column;gap:.1em;padding:.5em .7em;border-radius:.7em;background:rgba(255,255,255,.07)}
+.vdv span{font-size:.7em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}.vdv .pick span{color:#30d158}.vdv .ban span{color:#ff6b6b}.vdv b{font-size:1em}.vdv em{font-style:normal;font-size:.78em;color:var(--mu)}
+.vdtm{display:flex;align-items:center;gap:.8em;margin:.2em 0 .3em}.vdtm .tb{width:2.6em;height:2.6em}.vdtm div{display:flex;flex-direction:column}.vdtm b{font-size:1.2em}.vdtm span{font-size:.8em;color:var(--mu)}
+.vdrow{display:flex;align-items:center;gap:.55em;padding:.5em .7em;border-radius:.7em;background:rgba(255,255,255,.06);margin-bottom:.3em;font-size:.9em;min-width:0}
+.vdrow i{font-style:normal;color:var(--mu)}.vdrow em{margin-left:auto;font-style:normal;font-size:.8em;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.vdrow.fav{background:rgba(255,214,10,.1);box-shadow:inset 0 0 0 1px rgba(255,214,10,.35)}.vdrow .ldot{width:.55em;height:.55em}
+.vdtm2{flex:none;min-width:4.6em;font-weight:800;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.85)}
+.vdday{margin:.8em 0 .35em;font-size:.7em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}.vdday:first-child{margin-top:0}
+.vdrs{display:grid;gap:.3em}.vdrs>div{display:flex;align-items:center;gap:.6em;padding:.4em .7em;border-radius:.7em;background:rgba(255,255,255,.06);font-size:.9em}
+.vdrs b{width:1.7em;height:1.7em;border-radius:.45em;display:grid;place-items:center;font-size:.8em}.vdrs .w b{background:rgba(48,209,88,.22);color:#30d158}.vdrs .l b{background:rgba(255,69,58,.2);color:#ff6b6b}.vdrs span{font-weight:800;font-variant-numeric:tabular-nums;min-width:2.4em}
+.vdro{display:flex;flex-wrap:wrap;gap:.35em}.vdro span{padding:.35em .75em;border-radius:999px;background:rgba(255,255,255,.09);font-size:.85em;font-weight:650}.vdro span.c{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--mu)}.vdro em{font-style:normal;font-size:.85em}
+.vdmp{display:grid;gap:.4em}.vdmp>div{display:grid;grid-template-columns:5.5em 1fr 2.6em;grid-template-rows:auto auto;column-gap:.6em;align-items:center;font-size:.88em}
+.vdmp span{font-weight:700}.vdmp i{height:.45em;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.vdmp i s{display:block;height:100%;border-radius:9px}.vdmp b{text-align:right;font-variant-numeric:tabular-nums}.vdmp em{grid-column:2/4;font-style:normal;font-size:.75em;color:var(--mu)}
+.vdev b{font-size:1.1em}.vdev>div{display:flex;flex-wrap:wrap;gap:.4em 1.4em;margin-top:.45em}.vdev span{display:flex;flex-direction:column;font-weight:700;font-size:.92em}.vdev span em{font-style:normal;font-size:.7em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.vdpd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em}.vdpd>div{display:flex;align-items:center;gap:.55em;padding:.4em .7em;border-radius:.7em;background:rgba(255,255,255,.06);font-size:.88em;min-width:0}.vdpd b{min-width:3.6em;color:var(--mu)}.vdpd em{margin-left:auto;font-style:normal;font-size:.8em;color:var(--mu)}.vdpd .tbd{color:var(--mu)}
+.vdst{display:grid;gap:.25em}.vdst>div{display:flex;align-items:center;gap:.55em;padding:.42em .7em;border-radius:.7em;background:rgba(255,255,255,.05);font-size:.9em}.vdst>div.q{background:rgba(48,209,88,.09)}
+.vdst b{width:1.6em;color:var(--mu);font-variant-numeric:tabular-nums}.vdst em{margin-left:auto;font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}.vdst .qf{font-size:.68em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#30d158}
+.vdtp{display:grid;gap:.3em}.vdtp>div{display:grid;grid-template-columns:1.4em 1.9em minmax(0,1fr) auto auto;grid-template-rows:auto auto;column-gap:.6em;align-items:center;padding:.4em .7em;border-radius:.7em;background:rgba(255,255,255,.06);font-size:.9em}
+.vdtp>div:first-child{background:rgba(255,214,10,.1)}.vdtp b{grid-row:1/3;color:var(--mu)}.vdtp img,.vdtp .ag{grid-row:1/3;width:1.9em;height:1.9em;border-radius:.45em;background:rgba(255,255,255,.08)}
+.vdtp span{font-weight:800}.vdtp .tnm{grid-column:3;grid-row:2;font-size:.78em;font-weight:600;color:var(--mu)}.vdtp strong{grid-column:4;grid-row:1/3;font-size:1.25em;font-variant-numeric:tabular-nums}.vdtp em{grid-column:5;grid-row:1/3;font-style:normal;font-size:.75em;color:var(--mu);text-align:right;white-space:nowrap}
 .swg{flex:1;min-height:0;display:grid;column-gap:1.1em;padding-bottom:.9em;align-content:start}
 .swc{min-width:0;display:flex;flex-direction:column;gap:.4em}
 .swc h5{margin:0;display:flex;align-items:baseline;gap:.5em;font-size:.82em;font-weight:800;font-variant-numeric:tabular-nums;padding-bottom:.3em;border-bottom:1px solid rgba(255,255,255,.14);white-space:nowrap}
@@ -782,7 +824,15 @@ const NW={rnz:[],val:[],err:''};
 rotor('nw','nb','nd',n=>n.err?'<div class="fit" style="font-size:16px"><p>News unavailable ('+esc(n.err)+').</p></div>':'<div class="fit" style="font-size:21px"><span class="tag">'+esc(n.src)+(n.ago?' · '+esc(n.ago):'')+'</span><h3>'+esc(n.t)+'</h3><p>'+esc(n.b)+'</p><a href="'+esc(safeUrl(n.l))+'" target="_blank" rel="noopener noreferrer">'+esc(n.cta||'Read on RNZ ↗')+'</a></div>',14000,{fit:21,tr:'tr-flip'});
 $('vg').addEventListener('click',e=>{
   if(e.target.closest('#vgm')){e.stopPropagation();if(VG.pick){clearTimeout(vgGo.t);VG.pick=null;valRender()}else vgMenu(true);return}
-  if(e.target.closest('#vgs')){const k=e.target.closest('[data-k]');if(k&&!e.target.closest('.off'))vgGo(k.dataset.k);else if(e.target.closest('.vsx')||!e.target.closest('.vst'))vgMenu(false);return}
+  if(e.target.closest('#vgs')){vdTouch();
+    if(VD.v){const b=e.target.closest('[data-vt]');if(b){VD.tab=b.dataset.vt;vdRender();return}const t=e.target.closest('[data-team]');if(t){vdOpen('team',t.dataset.team);return}
+      if(e.target.closest('.vsx'))vgMenu(false);else if(e.target.closest('.vbk'))vgMenu(true);return}
+    const v=e.target.closest('.vtl');if(v){vdOpen(v.dataset.v,v.dataset.v==='ev'?vdEvName():null);return}
+    const k=e.target.closest('[data-k]');if(k&&!e.target.closest('.off'))vgGo(k.dataset.k);else if(e.target.closest('.vsx')||!e.target.closest('.vst'))vgMenu(false);return}
+  /* team name or logo -> team page; event name -> event page; a tap inside the big match view -> full stats */
+  const tm=e.target.closest('[data-team]');if(tm){vdOpen('team',tm.dataset.team);return}
+  if(e.target.closest('.ve')){const it=RT.vg.items[RT.vg.i]||{},d=it.d,ev=d&&(d.ev||(Array.isArray(d)&&d[0]&&d[0].ev));if(ev){vdOpen('ev',ev);return}}
+  if(e.target.closest('.tkp')&&!e.target.closest('.tkclose,.mhit')){const it=RT.vg.items[RT.vg.i]||{};if(it.t==='k'&&it.d){vdOpen('match',it.d.id);return}}
   const c=e.target.closest('.tkclose');if(c){if(TK.lv===c.dataset.id)TK.lv=null;else{TK.dis[c.dataset.id]=1;if(TK.man===c.dataset.id)TK.man=null}valRender();return}
   const lv=e.target.closest('[data-lid]');if(lv&&!lv.closest('.tkp')){TK.lv=lv.dataset.lid;valRender();return}
   const h=e.target.closest('.mhit button');if(h){TK.pm[h.dataset.mid]=+h.dataset.pm;valRender();return}
@@ -822,7 +872,7 @@ async function news(){
 }
 
 /* ---------- Valorant: live + upcoming from data/valorant.json (a GitHub Action keeps it fresh) ---------- */
-const VAL={live:[],up:[],res:[],logos:{},colors:{},agents:{},pf:{},evl:{},vct:'',upd:0,age:0,liveAll:[],fu:[],fr:[],br:null,dn:{},err:''};
+const VAL={teams:{},evi:{},st:null,live:[],up:[],res:[],logos:{},colors:{},agents:{},pf:{},evl:{},vct:'',upd:0,age:0,liveAll:[],fu:[],fr:[],br:null,dn:{},err:''};
 const cdTxt=ts=>{const m=Math.round((ts-Date.now())/6e4);return m<=0?'now':m>=1440?Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h':m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};
 const hueOf=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const tagOf=(m,r)=>(m.tg&&m.tg[r?1:0])||abbr(r?m.b:m.a);
@@ -845,7 +895,7 @@ const tcol=t=>VAL.colors[t]||'hsl('+hueOf(t)+' 60% 50%)';
 const nz=n=>n.length>14?' s2':n.length>11?' s1':'';
 const agUrl=a=>{const x=VAL.agents[a];return x?x.i||x.p:'https://www.vlr.gg/img/vlr/game/agents/'+encodeURIComponent(a)+'.png'};
 const tmS=ts=>{const d=new Date(ts),t=d.toLocaleTimeString('en-NZ',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Pacific/Auckland'}).replace(/\s/g,'').toLowerCase();return F5.format(d)===F5.format(new Date())?t:d.toLocaleDateString('en-NZ',{weekday:'short',timeZone:'Pacific/Auckland'})+' '+t};
-const side=(n,r,lo,c,ev)=>{const nm='<span class="'+nz(sn(n)).trim()+'">'+esc(sn(n))+(isFav(n)?' <em class="fv">★</em>':'')+'</span>',bd=badge(n,VAL.logos[n],c,ev);return '<div class="vk'+(r?' r':'')+(lo?' lo':'')+'">'+(r?nm+bd:bd+nm)+'</div>'};
+const side=(n,r,lo,c,ev)=>{const nm='<span class="'+nz(sn(n)).trim()+'">'+esc(sn(n))+(isFav(n)?' <em class="fv">★</em>':'')+'</span>',bd=badge(n,VAL.logos[n],c,ev);return '<div class="vk'+(r?' r':'')+(lo?' lo':'')+'" data-team="'+esc(n)+'">'+(r?nm+bd:bd+nm)+'</div>'};
 const scoreC=(m,live)=>{const A=+m.sa,B=+m.sb;return '<div class="vm"><b'+(!live&&B>A?' class="lo"':'')+'>'+esc(m.sa)+'</b><i>–</i><b'+(!live&&A>B?' class="lo"':'')+'>'+esc(m.sb)+'</b></div>'};
 const mapPills=(mp,sw,big,rg)=>(!mp||!mp.length)&&!rg?'':'<div class="vmp'+(big?' big':'')+'">'+(rg||'')+(mp||[]).filter(x=>x.a!=null).map(x=>{const w=x.lv?'lv':sw&&(x.a>x.b?'a':'b')!==sw?'dm':'',A=x.a>x.b,B=x.b>x.a;return '<span class="vmx '+w+'">'+(x.lv?'<span class="ldot"></span>':'')+esc(x.n)+' <b'+(!x.lv&&B?' class="lo"':'')+'>'+x.a+'</b><span class="lo">–</span><b'+(!x.lv&&A?' class="lo"':'')+'>'+x.b+'</b>'+(!x.lv&&x.a+x.b>24?'<sup>OT</sup>':'')+'</span>'}).join('')+'</div>';
 const kda=x=>'<b class="kda'+(x.a!=null?'':' nA')+(x.k<x.d?' dn':'')+'"><i>'+x.k+'</i><s>/</s><i>'+x.d+'</i>'+(x.a!=null?'<s>/</s><i>'+x.a+'</i>':'')+'</b>';
@@ -1022,27 +1072,122 @@ function vsPreview(id,pages){const p=pages[0];if(!p)return '';
 function vgMenuBtn(){const b=$('vgm');if(!b)return;const n=VG.all.filter(p=>!(p.t==='l'||p.t==='ll')).length;
   b.hidden=TK.on||VG.all.length<2&&!VG.focus;b.classList.toggle('back',!!VG.pick);
   b.innerHTML=VG.pick?'<span class="ldot"></span>Back to live':'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'+(VG.focus&&n?'More<small>'+n+'</small>':'Menu')}
-function vgMenu(open){const sh=$('vgs');if(!open){sh.classList.remove('on');setTimeout(()=>{if(!sh.classList.contains('on'))sh.hidden=true},260);return}
+function vgMenu(open){const sh=$('vgs');VD.v=null;if(!open){sh.classList.remove('on');setTimeout(()=>{if(!sh.classList.contains('on'))sh.hidden=true},260);return}
   const cur=(RT.vg.items[RT.vg.i]||{}).k;
   const tiles=VSEC.map(([id,name,f])=>{const pg=VG.all.filter(p=>f(p.t));if(!pg.length)return '<div class="vst off"><b>'+name+'</b><span>Nothing right now</span></div>';
     return '<button type="button" class="vst'+(id==='live'?' lv':'')+(pg.some(p=>p.k===cur)?' cur':'')+'" data-k="'+pg[0].k+'"><b>'+(id==='live'?'<span class="ldot"></span>':'')+name+(pg.length>1?'<small>'+pg.length+' pages</small>':'')+'</b><span>'+vsPreview(id,pg)+'</span>'+
       (pg.length>1?'<em>'+pg.map((p,i)=>'<u data-k="'+p.k+'"'+(p.k===cur?' class="on"':'')+'>'+(p.t==='bs'?'Swiss':i+1)+'</u>').join('')+'</em>':'')+'</button>'}).join('');
-  sh.innerHTML='<div class="vsh"><span class="vch">Valorant</span><span class="vsn">'+(VG.focus?'Live matches stay on screen · pick anything else for a minute':'Jump to any page')+'</span><button type="button" class="vsx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><div class="vsg">'+tiles+'</div>';
+  const tool=(v,n,sub,ic)=>'<button type="button" class="vst vtl" data-v="'+v+'"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg>'+n+'</b><span>'+sub+'</span></button>';
+  const wk=VAL.fu.filter(m=>m.ts>Date.now()&&m.ts-Date.now()<7*864e5).length,ev=vdEvName(),tp=vdTop();
+  const tools=tool('week','This week',wk?wk+' matches in 7 days':'Nothing scheduled','<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')+
+    tool('st','Standings',VAL.st?'VCT '+VAL.st.y+' points':'Not published yet','<path d="M5 20V11M12 20V5M19 20v-6"/>')+
+    tool('top','Top players',tp.L.length?esc(tp.L[0].n)+' · '+tp.L[0].r.toFixed(2):'After the next result','<path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/>')+
+    tool('ev','Event',ev?esc(evNo(ev)):'No event','<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>');
+  sh.innerHTML='<div class="vsh"><span class="vch">Valorant</span><span class="vsn">'+(VG.focus?'Live matches stay on screen · pick anything else for a minute':'Jump to any page')+'</span><button type="button" class="vsx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><div class="vsg">'+tiles+tools+'</div><p class="vsf">Tap a team for its page · tap an event name for the event · tap a live match twice for full stats</p>';
   sh.hidden=false;void sh.offsetWidth;sh.classList.add('on')}
 function vgGo(k){vgMenu(false);const r=RT.vg;
   if(VG.focus){const live=VG.all.find(p=>p.k===k&&(p.t==='l'||p.t==='ll'));
     if(live){VG.pick=null;valRender();const i=r.items.findIndex(p=>p.k===k);if(i>=0&&i!==r.i){r.i=i;paint('vg')}return}
     VG.pick={k,until:Date.now()+6e4};clearTimeout(vgGo.t);vgGo.t=setTimeout(()=>{VG.pick=null;valRender()},6e4);valRender();return}
   const i=r.items.findIndex(p=>p.k===k);if(i>=0){r.i=i;paint('vg')}}
+/* ---------- Valorant screens: match stats, team, event, this week, standings, top players ---------- */
+const VD={v:null,a:null,tab:null,t:0};
+function vdTouch(){clearTimeout(VD.t);VD.t=setTimeout(()=>{if(VD.v||!$('vgs').hidden)vgMenu(false)},18e4)}   /* closes itself after 3 idle minutes */
+function vdOpen(v,a){VD.v=v;VD.a=a;VD.tab=null;vdRender();vdTouch()}
+const vdX='<button type="button" class="vsx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button>';
+const vdBack='<button type="button" class="vbk" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>';
+const vdTabs=(tabs,cur)=>'<div class="vdt">'+tabs.map(([k,l])=>'<button type="button" data-vt="'+esc(k)+'"'+(k===cur?' class="on"':'')+'>'+l+'</button>').join('')+'</div>';
+const nzDay=ts=>{const d=F5.format(new Date(ts)),t=F5.format(new Date()),tm=F5.format(new Date(Date.now()+864e5));return d===t?'Today':d===tm?'Tomorrow':new Date(ts).toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'short',timeZone:TZ})};
+const nzTime=ts=>new Date(ts).toLocaleTimeString('en-NZ',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:TZ}).replace(/\s/g,'').toLowerCase();
+const tdot=n=>'<i class="tdt" style="background:'+tcol(n)+'"></i>';
+const tname=n=>'<span class="tnm" data-team="'+esc(n)+'">'+esc(sn(n))+(isFav(n)?' <em class="fv">★</em>':'')+'</span>';
+function vdRender(){const sh=$('vgs');if(!VD.v)return;let h='';
+  try{h=VD.v==='match'?vdMatch():VD.v==='team'?vdTeam(VD.a):VD.v==='ev'?vdEvent(VD.a):VD.v==='week'?vdWeek():VD.v==='st'?vdStand():vdTopHtml()}catch(e){logErr('Valorant screen',e);h=vdHead('Valorant','Something went wrong')+'<div class="vdb"><p class="vde">This screen couldn’t load. It’ll try again on the next update.</p></div>'}
+  const y=(sh.querySelector('.vdb')||{}).scrollTop||0,same=sh.dataset.v===VD.v+'|'+VD.a;
+  sh.innerHTML=h;sh.dataset.v=VD.v+'|'+VD.a;if(same){const b=sh.querySelector('.vdb');if(b)b.scrollTop=y}
+  if(sh.hidden){sh.hidden=false;void sh.offsetWidth}sh.classList.add('on')}
+const vdHead=(t,sub,chip)=>'<div class="vsh">'+vdBack+'<span class="vch'+(chip?' '+chip:'')+'">'+(chip==='lv'?'<span class="ldot"></span>':'')+esc(t)+'</span><span class="vsn">'+sub+'</span>'+vdX+'</div>';
+
+/* 1. full match stats: per map scoreboard, halves, round timeline, veto */
+function vdFind(id){return [...VAL.liveAll,...VAL.res].find(m=>m.id===id)}
+function vdMatch(){const m=vdFind(VD.a);if(!m)return vdHead('Match','Finished')+'<div class="vdb"><p class="vde">This match isn’t in the latest data any more.</p></div>';
+  const live=VAL.liveAll.includes(m),maps=(m.sm||[]).map(x=>({...x,done:1}));
+  if(live){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'),c=mp[li];if(c&&!maps.some(x=>x.n===c.n))maps.push({n:c.n,a:c.a,b:c.b,pa:m.pl&&!m.nk?m.pl.a:null,pb:m.pl&&!m.nk?m.pl.b:null,rd:m.rd,lv:1})}
+  const tabs=maps.map((x,i)=>[String(i),(x.lv?'<span class="ldot"></span>':'')+esc(x.n)+(x.a!=null?' <small>'+x.a+'–'+x.b+'</small>':'')]);if(m.vt&&m.vt.length)tabs.push(['vt','Veto']);
+  if(VD.tab==null||!tabs.some(t=>t[0]===VD.tab))VD.tab=tabs.length?(maps.findIndex(x=>x.lv)>=0?String(maps.findIndex(x=>x.lv)):String(Math.max(0,maps.length-1))):'vt';
+  const A=+m.sa,B=+m.sb,hd=vdHead(live?'Live':'Result',esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph):''),live?'lv':'');
+  const top='<div class="vdm">'+tname(m.a)+'<b class="'+(A>B?'w':'')+'">'+esc(m.sa)+'</b><i>–</i><b class="'+(B>A?'w':'')+'">'+esc(m.sb)+'</b>'+tname(m.b)+'</div>';
+  if(!tabs.length)return hd+'<div class="vdb">'+top+'<p class="vde">No map stats yet. They appear as soon as VLR publishes them.</p></div>';
+  let body='';
+  if(VD.tab==='vt')body='<div class="vdv">'+m.vt.map(v=>'<div class="'+(v[0]==='x'?'ban':v[0]==='p'?'pick':'dec')+'"><span>'+(v[0]==='x'?'Ban':v[0]==='p'?'Pick':'Decider')+'</span><b>'+esc(v[2])+'</b><em>'+esc(v[1]||'')+'</em></div>').join('')+'</div>';
+  else{const x=maps[+VD.tab],rd=x.rd||[],half=(t,sd)=>rd.filter(r=>r[0]===t&&r[2]===sd).length,hasSd=rd.some(r=>r[2]);
+    body=(hasSd?'<div class="vdh"><span>'+tdot(m.a)+esc(sn(m.a))+' <em>ATK</em> '+half('a','t')+' · <em>DEF</em> '+half('a','c')+'</span><span>'+tdot(m.b)+esc(sn(m.b))+' <em>ATK</em> '+half('b','t')+' · <em>DEF</em> '+half('b','c')+'</span></div>':'')+
+      (rd.length?'<div class="vdr">'+rd.map((r,i)=>(i===12||i===24?'<i class="sw"></i>':'')+'<i style="background:'+tcol(r[0]==='a'?m.a:m.b)+'" title="Round '+(i+1)+'"><svg class="ri"><use href="#ri-'+r[1]+'"/></svg></i>').join('')+'</div>':'')+
+      (x.pa&&x.pb?[['a',x.pa],['b',x.pb]].map(([t,P])=>{const hasR=P.some(p=>p.r!=null);
+        return '<table class="vds"><thead><tr><th>'+tdot(m[t])+esc(sn(m[t]))+'</th>'+(hasR?'<th>R</th><th>ACS</th>':'')+'<th>K / D / A</th>'+(hasR?'<th>KAST</th><th>ADR</th><th>FK</th>':'')+'</tr></thead><tbody>'+
+        P.slice().sort((p,q)=>(q.r??0)-(p.r??0)||(q.k??0)-(p.k??0)).map(p=>'<tr><td>'+(p.ag?'<img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy">':'')+esc(p.n)+'</td>'+(hasR?'<td class="'+(p.r>=1.2?'hi':p.r!=null&&p.r<.9?'lo':'')+'">'+(p.r!=null?p.r.toFixed(2):'–')+'</td><td>'+(p.acs??'–')+'</td>':'')+'<td>'+(p.k??'–')+' / '+(p.d??'–')+' / '+(p.a??'–')+'</td>'+(hasR?'<td>'+(p.kast!=null?p.kast+'%':'–')+'</td><td>'+(p.adr??'–')+'</td><td>'+(p.fk??'–')+'</td>':'')+'</tr>').join('')+'</tbody></table>'}).join(''):'<p class="vde">'+(x.lv?'VLR publishes player stats when this map ends.':'No player stats for this map.')+'</p>')}
+  return hd+'<div class="vdb">'+top+vdTabs(tabs,VD.tab)+body+'</div>'}
+
+/* 2. team page */
+function vdTeam(n){const t=VAL.teams[n],nx=[...VAL.liveAll.filter(m=>m.a===n||m.b===n).map(m=>({...m,lv:1})),...VAL.fu.filter(m=>(m.a===n||m.b===n)&&m.ts>Date.now())][0];
+  const rk=t&&t.rk?'#'+t.rk.n+' '+esc(t.rk.rg)+' · '+t.rk.w+'W–'+t.rk.l+'L':'';
+  let h=vdHead(sn(n),rk||'Team')+'<div class="vdb"><div class="vdtm">'+badge(n,VAL.logos[n],'','',1)+'<div><b>'+esc(n)+(isFav(n)?' <em class="fv">★</em>':'')+'</b>'+(t&&t.rk?'<span>Rating '+esc(t.rk.rt)+'</span>':'')+'</div></div>';
+  if(nx){const o=nx.a===n?nx.b:nx.a;h+='<h6>'+(nx.lv?'Playing now':'Next match')+'</h6><div class="vdrow">'+(nx.lv?'<span class="ldot"></span>':'<span class="vdtm2">'+esc(nzDay(nx.ts))+' '+esc(nzTime(nx.ts))+'</span>')+'vs '+tname(o)+'<em>'+esc(evNo(nx.ev))+'</em></div>'}
+  if(!t)return h+'<p class="vde">The rest of this team’s page arrives with the next data update (a few minutes).</p></div>';
+  if(t.rs&&t.rs.length)h+='<h6>Last '+t.rs.length+' results</h6><div class="vdrs">'+t.rs.map(r=>'<div class="'+(r.w?'w':'l')+'"><b>'+(r.w?'W':'L')+'</b><span>'+esc(r.s)+'</span>'+tname(r.o)+'</div>').join('')+'</div>';
+  if(t.ro&&t.ro.length){const pl=t.ro.filter(x=>!x.r),st=t.ro.filter(x=>x.r);h+='<h6>Roster</h6><div class="vdro">'+pl.map(x=>'<span>'+esc(x.n)+'</span>').join('')+st.map(x=>'<span class="c">'+esc(x.n)+' <em>'+esc(x.r)+'</em></span>').join('')+'</div>'}
+  if(t.mp&&t.mp.length)h+='<h6>Maps · win rate</h6><div class="vdmp">'+t.mp.slice(0,8).map(x=>'<div><span>'+esc(x.n)+'</span><i><s style="width:'+(x.w||0)+'%;background:'+tcol(n)+'"></s></i><b>'+(x.w??'–')+'%</b><em>'+x.g+' maps · ATK '+(x.at??'–')+'% · DEF '+(x.df??'–')+'%</em></div>').join('')+'</div>';
+  return h+'</div>'}
+
+/* 3. event page */
+function vdEvName(){const it=RT.vg&&RT.vg.items[RT.vg.i]||{},d=it.d;const e=d&&(d.ev||(Array.isArray(d)&&d[0]&&d[0].ev));return e||(VAL.liveAll[0]||{}).ev||(VAL.br&&VAL.br.ev)||(VAL.fu[0]||{}).ev||''}
+function vdEvInfo(name){const L=Object.values(VAL.evi);return L.find(e=>e.n===name||e.t===name)||(()=>{const m=[...VAL.liveAll,...VAL.up,...VAL.res].find(x=>x.ev===name&&x.evu);const id=m&&(/\/event\/(\d+)/.exec(m.evu)||[])[1];return id?VAL.evi[id]:null})()}
+function vdEvent(name){name=name||vdEvName();const e=vdEvInfo(name),hd=vdHead('Event',esc(evNo(name)));let h=hd+'<div class="vdb"><div class="vdev"><b>'+esc(e&&e.t||name)+'</b>'+
+    '<div>'+(e&&e.dt?'<span><em>Dates</em>'+esc(e.dt)+'</span>':'')+(e&&e.pz?'<span><em>Prize pool</em>'+esc(e.pz)+'</span>':'')+(e&&e.loc?'<span><em>Location</em>'+esc(e.loc)+'</span>':'')+'</div></div>';
+  /* format, worked out from the bracket and the series lengths */
+  const br=VAL.br&&VAL.br.ev===name?VAL.br:null,ks=br?new Set(br.r.map(r=>brKind(r.r))):new Set(),evM=[...VAL.liveAll,...VAL.up,...VAL.res].filter(m=>m.ev===name&&m.bo),bos=[...new Set(evM.filter(m=>!/grand/i.test(m.ph||'')).map(m=>'BO'+m.bo))],gfb=(evM.find(m=>/grand/i.test(m.ph||''))||{}).bo;
+  const fmt=[ks.has('s')?'Swiss stage':'',ks.has('l')?'double-elimination playoffs':ks.has('u')||ks.has('m')?'playoffs':'',bos.length?bos.sort().join(' and ')+' series':''].filter(Boolean);
+  if(fmt.length)h+='<h6>Format</h6><p class="vdp">'+esc(fmt.join(' → ').replace(/ → (BO)/,', $1'))+(ks.has('g')||gfb?', ending in a grand final'+(gfb?' (BO'+esc(gfb)+')':''):'')+'.</p>';
+  /* schedule by day (NZ time): live, upcoming, then results from the last two days */
+  const all=[...VAL.liveAll.filter(m=>m.ev===name).map(m=>({...m,lv:1})),...VAL.fu.filter(m=>m.ev===name&&m.ts>Date.now()),...VAL.fr.filter(m=>m.ev===name&&Date.now()-m.ts<2*864e5).map(m=>({...m,rs:1}))].sort((a,b)=>(a.rs?1:0)-(b.rs?1:0)||(a.rs?b.ts-a.ts:a.ts-b.ts));
+  if(all.length){let day='';h+='<h6>Schedule · NZ time</h6>';for(const m of all){const d=m.lv?'Live now':m.rs?'Recent results':nzDay(m.ts);if(d!==day){day=d;h+='<div class="vdday">'+esc(d)+'</div>'}
+    h+='<div class="vdrow">'+(m.lv?'<span class="ldot"></span>':m.rs?'<span class="vdtm2">'+esc(m.sa)+'–'+esc(m.sb)+'</span>':'<span class="vdtm2">'+esc(nzTime(m.ts))+'</span>')+tname(m.a)+' <i>vs</i> '+tname(m.b)+(m.ph?'<em>'+esc(m.ph)+'</em>':'')+'</div>'}}
+  if(e&&e.pd&&e.pd.some(x=>x[2]||x[1]&&x[1]!=='-'))h+='<h6>Placements</h6><div class="vdpd">'+e.pd.map(x=>'<div><b>'+esc(x[0])+'</b>'+(x[2]?tname(x[2]):'<span class="tbd">TBD</span>')+'<em>'+esc(x[1]&&x[1]!=='-'?x[1]:'')+'</em></div>').join('')+'</div>';
+  if(!e)h+='<p class="vde">Dates, prize pool and placements arrive with the next data update.</p>';
+  return h+'</div>'}
+
+/* 4. this week: live + every match in the next 7 days, by NZ day, favourites highlighted */
+function vdWeek(){const L=[...VAL.liveAll.map(m=>({...m,lv:1})),...VAL.fu.filter(m=>m.ts>Date.now()&&m.ts-Date.now()<7*864e5)];
+  let h=vdHead('This week',L.length+' matches · NZ time')+'<div class="vdb">',day='';
+  if(!L.length)h+='<p class="vde">No VCT matches in the next 7 days.</p>';
+  for(const m of L){const d=m.lv?'Live now':nzDay(m.ts);if(d!==day){day=d;h+='<div class="vdday">'+esc(d)+'</div>'}
+    h+='<div class="vdrow'+(isFav(m.a)||isFav(m.b)?' fav':'')+'">'+(m.lv?'<span class="ldot"></span><span class="vdtm2">'+esc(m.sa)+'–'+esc(m.sb)+'</span>':'<span class="vdtm2">'+esc(nzTime(m.ts))+'</span>')+tname(m.a)+' <i>vs</i> '+tname(m.b)+'<em>'+esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph.replace(/^.*?[–-]\s*/,'')):'')+'</em></div>'}
+  return h+'</div>'}
+
+/* 5. season standings (VCT circuit points) */
+function vdStand(){const S=VAL.st;if(!S)return vdHead('Standings','VCT points')+'<div class="vdb"><p class="vde">Standings appear once VLR publishes the season’s points.</p></div>';
+  const rgs=S.rg.map(r=>r.n),fr=regK(vdEvName()),def=fr&&rgs.find(n=>new RegExp(fr[0],'i').test(n))||rgs[0];if(!VD.tab||!rgs.includes(VD.tab))VD.tab=def;
+  const R=S.rg.find(r=>r.n===VD.tab),cur=new Date().getFullYear()+(new Date().getMonth()>=10?1:0);
+  return vdHead('Standings','VCT '+S.y+' circuit points'+(S.y<cur?' · '+cur+' points start after Kickoff':''))+'<div class="vdb">'+vdTabs(rgs.map(n=>[n,esc(n)]),VD.tab)+
+    '<div class="vdst">'+R.t.map((t,i)=>'<div class="'+(t[2]?'q':'')+'"><b>'+(i+1)+'</b>'+tdot(t[0])+tname(t[0])+'<em>'+t[1]+' pts</em>'+(t[2]?'<span class="qf">Qualified</span>':'')+'</div>').join('')+'</div></div>'}
+
+/* 6. top players: best rating across finished maps (last 24 h, or the latest results if it's been quiet) */
+function vdTop(){const now=Date.now(),src=[...VAL.res,...VAL.liveAll].filter(m=>m.sm&&m.sm.length);let win=24,M=src.filter(m=>now-(m.et||m.ts||0)<24*36e5);if(M.length<2){M=src;win=0}
+  const P={};for(const m of M)for(const x of m.sm){const rn=(x.a||0)+(x.b||0)||24;[['pa',m.a],['pb',m.b]].forEach(([k,tm])=>(x[k]||[]).forEach(p=>{if(p.r==null)return;const key=p.n+'|'+tm,o=P[key]||(P[key]={n:p.n,t:tm,rn:0,rs:0,k:0,d:0,acs:0,ag:{}});
+    o.rn+=rn;o.rs+=p.r*rn;o.k+=p.k||0;o.d+=p.d||0;o.acs+=(p.acs||0)*rn;if(p.ag)o.ag[p.ag]=(o.ag[p.ag]||0)+1}))}
+  const L=Object.values(P).map(o=>({...o,r:o.rs/o.rn,acs:Math.round(o.acs/o.rn),ag:Object.entries(o.ag).sort((a,b)=>b[1]-a[1])[0]?.[0]||''})).sort((a,b)=>b.r-a.r).slice(0,10);return {L,win}}
+function vdTopHtml(){const {L,win}=vdTop();
+  return vdHead('Top players',win?'Best rating · finished maps in the last 24 h':'Best rating · latest results')+'<div class="vdb">'+(L.length?'<div class="vdtp">'+L.map((p,i)=>'<div><b>'+(i+1)+'</b>'+(p.ag?'<img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy">':'<i class="ag"></i>')+'<span>'+esc(p.n)+'</span>'+tname(p.t)+'<strong>'+p.r.toFixed(2)+'</strong><em>'+p.acs+' ACS · '+p.k+'/'+p.d+'</em></div>').join('')+'</div>':'<p class="vde">No finished maps with ratings yet.</p>')+'</div>'}
+
 const AR=x=>Array.isArray(x)?x:[],OB=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},MT=m=>!!m&&typeof m==='object'&&typeof m.a==='string'&&typeof m.b==='string'&&!!m.a&&!!m.b;
 async function valData(){
   try{
     const r=await fetch('data/valorant.json?t='+Date.now(),{cache:'no-store'});
     if(r.status===404)throw new Error('data/valorant.json not found yet. In your GitHub repo open Actions, choose “Update Valorant data” and press Run workflow once.');
     if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=OB(await r.json());RD.s=AR(j.rd).filter(p=>p&&typeof p.t==='string');tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));VAL.liveAll=fs(AR(j.live).filter(MT));valFilter();goldCheck();VAL.br=j.br&&Array.isArray(j.br.r)?j.br:null;VAL.up=fs(AR(j.upcoming).filter(MT).filter(m=>m.ts>Date.now()-36e5));VAL.res=fs(AR(j.results).filter(MT));VAL.fu=AR(j.fu).filter(MT);VAL.fr=AR(j.fr).filter(MT);VAL.logos=OB(j.logos);VAL.colors=OB(j.colors);VAL.agents=OB(j.agents);VAL.evl=OB(j.evlogos);VAL.vct=typeof j.vct==='string'?j.vct:'';NW.val=AR(j.news).filter(x=>x.t&&(!x.ts||Date.now()-x.ts<10*864e5)).slice(0,4).map(x=>({t:x.t,b:x.d||'',l:x.url,src:'Valorant · VLR.gg',ago:x.ts?ago(x.ts):'',cta:'Read on VLR.gg ↗'}));newsRender();VAL.err='';VAL.upd=Date.parse(j.updated)||0;const ageM=VAL.upd?Math.round((Date.now()-VAL.upd)/6e4):0;VAL.age=ageM;if(VAL.upd&&ageM>(VAL.liveAll.length?10:45))srcBad('valorant','data is '+ageM+' min old, the GitHub Action is running late');else srcOk('valorant');D['valorant data']=(j.updated||'')+' · '+VAL.live.length+' live, '+VAL.up.length+' upcoming, '+VAL.res.length+' results';
+    const j=OB(await r.json());RD.s=AR(j.rd).filter(p=>p&&typeof p.t==='string');tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));VAL.liveAll=fs(AR(j.live).filter(MT));valFilter();goldCheck();VAL.br=j.br&&Array.isArray(j.br.r)?j.br:null;VAL.up=fs(AR(j.upcoming).filter(MT).filter(m=>m.ts>Date.now()-36e5));VAL.res=fs(AR(j.results).filter(MT));VAL.fu=AR(j.fu).filter(MT);VAL.teams=OB(j.teams);VAL.evi=OB(j.evi);VAL.st=j.st&&Array.isArray(j.st.rg)?j.st:null;VAL.fr=AR(j.fr).filter(MT);VAL.logos=OB(j.logos);VAL.colors=OB(j.colors);VAL.agents=OB(j.agents);VAL.evl=OB(j.evlogos);VAL.vct=typeof j.vct==='string'?j.vct:'';NW.val=AR(j.news).filter(x=>x.t&&(!x.ts||Date.now()-x.ts<10*864e5)).slice(0,4).map(x=>({t:x.t,b:x.d||'',l:x.url,src:'Valorant · VLR.gg',ago:x.ts?ago(x.ts):'',cta:'Read on VLR.gg ↗'}));newsRender();VAL.err='';VAL.upd=Date.parse(j.updated)||0;const ageM=VAL.upd?Math.round((Date.now()-VAL.upd)/6e4):0;VAL.age=ageM;if(VAL.upd&&ageM>(VAL.liveAll.length?10:45))srcBad('valorant','data is '+ageM+' min old, the GitHub Action is running late');else srcOk('valorant');D['valorant data']=(j.updated||'')+' · '+VAL.live.length+' live, '+VAL.up.length+' upcoming, '+VAL.res.length+' results';
   }catch(e){srcBad('valorant',e.message);if(!VAL.live.length&&!VAL.up.length)VAL.err=e.message;D['valorant error']=e.message}
-  valRender();
+  valRender();if(VD.v)vdRender();
   const nw=Date.now();
   (favs().length?VAL.live.filter(m=>isFav(m.a)||isFav(m.b)):VAL.live.slice(0,1)).forEach(m=>notify('vl-'+m.id,{ic:'🎮',g:GR.game,t:m.a+' vs '+m.b+' is live',b:m.sa+' – '+m.sb+' · '+m.ev},{cool:48*HR}));
   (favs().length?VAL.up.filter(m=>isFav(m.a)||isFav(m.b)):VAL.up.slice(0,1)).forEach(m=>{const mins=Math.round((m.ts-nw)/6e4);if(mins>0&&mins<=16)notify('vs-'+m.id,{ic:'🎮',g:GR.game,t:m.a+' vs '+m.b,b:'Starts in '+mins+' min · '+m.ev},{cool:48*HR})});
