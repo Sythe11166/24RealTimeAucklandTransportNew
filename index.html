@@ -289,6 +289,8 @@ body.eco .vns.in-r,body.eco .vns.in-l{animation:vnU .16s linear}
 .vnr small{font-size:.78em;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vnr em{flex:none;font-style:normal;font-size:.8em;font-weight:700;color:var(--mu);font-variant-numeric:tabular-nums}
 .vnc{flex:none;width:.95em;height:.95em;color:rgba(255,255,255,.35)}
+/* results: the map-by-map scores sit under each result, like the old Results page */
+.vgs .vdrow:has(.vdmaps){flex-wrap:wrap;row-gap:.45em}.vdmaps{flex:0 0 100%}.vdmaps .vmp{justify-content:flex-start;gap:.3em}.vdmaps .vmx{font-size:.8em;padding:.2em .7em}
 .vdrow.go{cursor:pointer}.vdrow.go:active{background:rgba(255,255,255,.12)}.vdrow .vnc{margin-left:auto}.vdrow em+.vnc{margin-left:.3em}
 /* bracket in the menu: natural height and scrolls, so nothing gets cut off */
 .vdb.fill{overflow-y:auto}.vdb.fill>.vgp{flex:none;height:auto}.vdb.fill .bbw{display:flex;flex-direction:column;gap:.8em}.vdb.fill .bkw{flex:none;padding-bottom:.4em}.vdb.fill .bkb{justify-content:center;gap:.5em}.vdb.fill .swg{flex:none}
@@ -1163,7 +1165,7 @@ function vnRes(){vdHead('Results','Newest first · NZ time');const seen=new Set(
   for(const m of [...VAL.res,...VAL.fr]){if(seen.has(m.id))continue;seen.add(m.id);L.push(m)}L.sort((a,b)=>(b.et||b.ts||0)-(a.et||a.ts||0));
   let h='<div class="vdb">',day='';if(!L.length)h+='<p class="vde">No recent results.</p>';
   for(const m of L.slice(0,40)){const d=nzDay(m.ts||Date.now());if(d!==day){day=d;h+='<div class="vng">'+esc(d)+'</div>'}const A=+m.sa,B=+m.sb,st=m.sm&&m.sm.length;
-    h+='<div class="vdrow'+(st?' go':'')+(isFav(m.a)||isFav(m.b)?' fav':'')+'"'+(st?' data-go="match|'+esc(m.id)+'"':'')+'>'+'<span class="vdsc"><b class="'+(A>B?'w':'')+'">'+esc(m.sa)+'</b>–<b class="'+(B>A?'w':'')+'">'+esc(m.sb)+'</b></span>'+(st?'<span class="tnm">'+esc(sn(m.a))+'</span>':tname(m.a))+' <i>vs</i> '+(st?'<span class="tnm">'+esc(sn(m.b))+'</span>':tname(m.b))+'<em>'+esc(evNo(m.ev))+'</em>'+(st?'<svg class="vnc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>':'')+'</div>'}
+    h+='<div class="vdrow'+(st?' go':'')+(isFav(m.a)||isFav(m.b)?' fav':'')+'"'+(st?' data-go="match|'+esc(m.id)+'"':'')+'>'+'<span class="vdsc"><b class="'+(A>B?'w':'')+'">'+esc(m.sa)+'</b>–<b class="'+(B>A?'w':'')+'">'+esc(m.sb)+'</b></span>'+(st?'<span class="tnm">'+esc(sn(m.a))+'</span>':tname(m.a))+' <i>vs</i> '+(st?'<span class="tnm">'+esc(sn(m.b))+'</span>':tname(m.b))+'<em>'+esc(evNo(m.ev))+'</em>'+(st?'<svg class="vnc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>':'')+(m.mp&&m.mp.some(x=>x.a!=null)?'<div class="vdmaps">'+mapPills(m.mp,A>B?'a':B>A?'b':null)+'</div>':'')+'</div>'}
   return h+'</div>'}
 
 /* bracket: the same bracket pages as the card, full size here, with tabs when there's a Swiss stage too */
