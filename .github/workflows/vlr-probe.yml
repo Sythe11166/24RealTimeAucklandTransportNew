@@ -1,0 +1,32 @@
+name: vlr page probe (temporary)
+on:
+  push:
+    branches: [vlr-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Save sample vlr.gg pages
+        run: |
+          mkdir pages; cd pages
+          UA='Mozilla/5.0 (compatible; PersonalDashboard/1.0)'
+          g(){ curl -sSL -A "$UA" -H 'accept-language: en' "https://www.vlr.gg$1" -o "$2" -w "$1 -> %{http_code} %{size_download}\n" || true; sleep 1.5; }
+          g /795969/scarz-vs-detonation-focusme-vct-2027-pacific-kickoff-japan-qualifier-lr2 match_done.html
+          g /795970/reject-vs-fennel-vct-2027-pacific-kickoff-japan-qualifier-lr2 match_live.html
+          T=$(grep -o 'href="/team/[0-9]*/[^"]*"' match_done.html | head -1 | sed 's/href="//;s/"//'); echo "team: $T"
+          g "$T" team.html
+          g "${T/\/team\//\/team\/matches\/}" team_matches.html
+          g /event/3210/vct-2027-pacific-kickoff-japan-qualifier event.html
+          g /event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs event2.html
+          g /event/2283/valorant-champions-2025 event_champs.html
+          g /matches matches.html
+          g '/matches/?page=2' matches2.html
+          for u in /vct-2026 /vct-2027 /vct-2026/standings /vct-2027/standings /vct /rankings /rankings/asia-pacific; do g "$u" "hub_$(echo $u | tr '/?=' '___').html"; done
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages
+          path: pages
+          retention-days: 1
