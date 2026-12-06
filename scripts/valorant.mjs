@@ -96,7 +96,8 @@ async function fetchMatch(path, live, sa, sb) {
     if (rf != null && ra != null && rf !== ra) rf > ra ? hw++ : hl++;
   });
   const fsm = /(\d+)\s*:\s*(\d+)/.exec(txt($('.match-header-vs-score').first()));
-  const common = { evl, evu, bo, ...(fsm ? { fsc: [fsm[1], fsm[2]] } : {}), ...(vt.length ? { vt } : {}), ...(hw + hl ? { h2h: { a: hw, b: hl } } : {}) };
+  const tid = $('.match-header-link').map((_, l) => (/^\/team\/\d+\/[^/?#]+/.exec($(l).attr('href') || '') || [''])[0]).get();
+  const common = { evl, evu, bo, ...(tid.length === 2 && tid[0] && tid[1] ? { tid } : {}), ...(fsm ? { fsc: [fsm[1], fsm[2]] } : {}), ...(vt.length ? { vt } : {}), ...(hw + hl ? { h2h: { a: hw, b: hl } } : {}) };
   const games = [];
   $('.vm-stats-gamesnav-item').each((_, e) => {
     const id = $(e).attr('data-game-id');
@@ -118,7 +119,10 @@ async function fetchMatch(path, live, sa, sb) {
         const ag = (/agents\/([a-z0-9]+)\.(?:png|webp)/i.exec(t.find('.ovw-agents img').first().attr('src') || '') || [])[1];
         let k = val(t.find('.ovw-kda-stat[data-col="kills"]').first()), d = val(t.find('.ovw-kda-stat[data-col="deaths"]').first()), as = val(t.find('.ovw-kda-stat[data-col="assists"]').first());
         if (k == null || d == null) { const m3 = /(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)/.exec(txt(t.find('.mod-kda').first())); if (m3) { k = +m3[1]; d = +m3[2]; as = +m3[3]; } }
-        if (nm) rows.push({ n: nm, k, d, ...(as != null ? { a: as } : {}), ag: ag || '', tg: txt(t.find('.ovw-player-tag').first()) });
+        const st = col => { const c = t.find('.ovw-cell[data-col="' + col + '"]').first(); if (!c.length) return null; const v = parseFloat(txt(c.find('.mod-both').first()).replace(/[^\d.\-]/g, '')); return isNaN(v) ? null : v; };
+        const x = { r: st('rating2'), acs: st('acs'), kast: st('kast'), adr: st('adr'), hs: st('hsp'), fk: st('fb'), fd: st('fd') };
+        for (const key of Object.keys(x)) if (x[key] == null) delete x[key];
+        if (nm) rows.push({ n: nm, k, d, ...(as != null ? { a: as } : {}), ag: ag || '', ...x, tg: txt(t.find('.ovw-player-tag').first()) });
       });
     });
     return rows;
@@ -149,7 +153,8 @@ async function fetchMatch(path, live, sa, sb) {
       const w = sq.findIndex(x => $(x).hasClass('mod-win') || $(x).find('img').length);
       if (w < 0) return;
       const src = $(sq[w]).find('img').attr('src') || '';
-      rd.push([w ? 'b' : 'a', /defuse/i.test(src) ? 'd' : /boom|spike|detonat/i.test(src) ? 'b' : /time/i.test(src) ? 't' : 'e']);
+      const sd = $(sq[w]).hasClass('mod-t') ? 't' : $(sq[w]).hasClass('mod-ct') ? 'c' : '';
+      rd.push([w ? 'b' : 'a', /defuse/i.test(src) ? 'd' : /boom|spike|detonat/i.test(src) ? 'b' : /time/i.test(src) ? 't' : 'e', ...(sd ? [sd] : [])]);
     });
     return rd;
   };
@@ -184,8 +189,12 @@ async function fetchMatch(path, live, sa, sb) {
   for (let i = games.length - 1; i >= 0 && rows.length < 10; i--) rows = rowsOf(games[i].g);
   if (rows.length < 10) rows = rowsOf($('.vm-stats-game[data-game-id="all"]').first());
   const rd = li >= 0 ? rdOf(games[li].g) : [];
+  const smLive = games.filter((m, i) => m.n && (li === -1 || i < li) && started(m)).map(m => {
+    const o = { n: m.n, a: m.a, b: m.b }, r = rowsOf(m.g);
+    if (r.length >= 10) { o.pa = r.slice(0, 5).map(({ tg, ...x }) => x); o.pb = r.slice(5, 10).map(({ tg, ...x }) => x); }
+    const q = rdOf(m.g); if (q.length) o.rd = q; return o; });
   console.log('live detail', path.split('/')[1], 'bo' + bo, 'maps', games.length, 'live#', li, 'player rows:', rows.length, kd ? '-> live K/D' : rows.length >= 10 ? '-> names only (no live K/D on vlr)' : '-> no players', '| rounds:', rd.length, '| veto:', vt.length, '| h2h:', hw + '-' + hl);
-  const out = { mp, ...common };
+  const out = { mp, ...common, ...(smLive.length ? { sm: smLive } : {}) };
   if (rows.length >= 10) {
     const top = r => r.slice().sort((x, y) => y.k - x.k || x.d - y.d);
     const cut = r => r.map(({ n, ag }) => ({ n, ag: liveRows ? ag : '' }));
@@ -201,13 +210,13 @@ const oldRes = Object.fromEntries((old.results || []).map(m => [m.id, m]));
 const oldLive = Object.fromEntries((old.live || []).map(m => [m.id, m]));
 for (const m of live) {
   try { let x; try { x = await fetchMatch(m.url.replace(BASE, ''), true, m.sa, m.sb); } catch (e1) { await sleep(2500); x = await fetchMatch(m.url.replace(BASE, ''), true, m.sa, m.sb); } const { evl, fsc, ...r } = x; if (evl) evlogos[m.ev] = evl; Object.assign(m, r); if (m.vt && !m.vt.length) delete m.vt; }
-  catch (e) { console.log('LIVE DETAIL FAILED, showing older map data for', m.a, 'v', m.b, '-', e.message); const o = oldLive[m.id]; if (o) { for (const k of ['mp', 'pl', 'plm', 'nk', 'rd', 'rdm', 'bo', 'vt', 'h2h', 'evu', 'tg']) if (o[k] !== undefined) m[k] = o[k]; } }
+  catch (e) { console.log('LIVE DETAIL FAILED, showing older map data for', m.a, 'v', m.b, '-', e.message); const o = oldLive[m.id]; if (o) { for (const k of ['mp', 'pl', 'plm', 'nk', 'rd', 'rdm', 'bo', 'vt', 'h2h', 'evu', 'tg', 'sm', 'tid']) if (o[k] !== undefined) m[k] = o[k]; } }
   await sleep(600);
 }
 for (const m of results) {
   const o = oldRes[m.id];
-  if (o && o.mp && o.mp.length) { m.mp = o.mp; for (const k of ['sm', 'vt', 'h2h', 'bo', 'smt', 'et', 'tg']) if (o[k] !== undefined) m[k] = o[k]; continue; }
-  try { const x = await fetchMatch(m.url.replace(BASE, ''), false); if (x.mp.length) m.mp = x.mp; if (x.sm) m.sm = x.sm; if (x.tg) m.tg = x.tg; if (x.evl) evlogos[m.ev] = x.evl; for (const k of ['vt', 'h2h', 'bo']) if (x[k]) m[k] = x[k]; m.smt = Date.now(); }
+  if (o && o.mp && o.mp.length) { m.mp = o.mp; for (const k of ['sm', 'vt', 'h2h', 'bo', 'smt', 'et', 'tg', 'tid', 'evu']) if (o[k] !== undefined) m[k] = o[k]; continue; }
+  try { const x = await fetchMatch(m.url.replace(BASE, ''), false); if (x.mp.length) m.mp = x.mp; if (x.sm) m.sm = x.sm; if (x.tg) m.tg = x.tg; if (x.evl) evlogos[m.ev] = x.evl; for (const k of ['vt', 'h2h', 'bo', 'tid', 'evu']) if (x[k]) m[k] = x[k]; m.smt = Date.now(); }
   catch (e) { console.log('map detail skipped:', m.url, e.message); }
   await sleep(1200);
 }
@@ -232,16 +241,16 @@ for (const o of old.live || []) {
 // post-match summaries: (re)fetch until every map shows K/D, retrying at most every 8 minutes, and only for matches from the last 30 hours
 for (const m of results) {
   const o = oldRes[m.id];
-  if (o) for (const k of ['sm', 'vt', 'h2h', 'bo', 'smt', 'et', 'tg']) if (m[k] === undefined && o[k] !== undefined) m[k] = o[k];
+  if (o) for (const k of ['sm', 'vt', 'h2h', 'bo', 'smt', 'et', 'tg', 'tid', 'evu']) if (m[k] === undefined && o[k] !== undefined) m[k] = o[k];
   if (m.et === undefined && oldLive[m.id]) m.et = Date.now();   // end time: first run that saw it finished (drives the 1-hour post-match card)
-  const full = m.tg && m.sm && m.sm.length && m.sm.every(x => x.pa && x.pa.some(p => p.k != null));
+  const full = m.tg && m.sm && m.sm.length && m.sm.every(x => x.pa && x.pa.some(p => p.k != null) && x.pa.some(p => p.r != null));
   if (full || (m.smt && Date.now() - m.smt < 8 * 60000) || Date.now() - (m.ts || 0) > 30 * 36e5) continue;
   try {
     const x = await fetchMatch(m.url.replace(BASE, ''), false);
     if (x.sm && x.sm.length) m.sm = x.sm;
     if (x.tg) m.tg = x.tg;
     if (x.mp.length) m.mp = x.mp;
-    for (const k of ['vt', 'h2h', 'bo']) if (x[k]) m[k] = x[k];
+    for (const k of ['vt', 'h2h', 'bo', 'tid', 'evu']) if (x[k]) m[k] = x[k];
   } catch (e) { console.log('summary skipped:', m.url, e.message); }
   m.smt = Date.now();
   await sleep(900);
@@ -251,10 +260,10 @@ for (const m of results) {
 const oldUp = Object.fromEntries((old.upcoming || []).map(m => [m.id, m]));
 for (const m of upcoming.slice(0, 3)) {
   const o = oldUp[m.id], soon = m.ts && m.ts - Date.now() < 90 * 60000;
-  if (o && o.fz && !soon) { for (const k of ['vt', 'h2h', 'bo', 'evu']) if (o[k] !== undefined) m[k] = o[k]; m.fz = 1; continue; }
+  if (o && o.fz && !soon) { for (const k of ['vt', 'h2h', 'bo', 'evu', 'tid']) if (o[k] !== undefined) m[k] = o[k]; m.fz = 1; continue; }
   try {
     const x = await fetchMatch(m.url.replace(BASE, ''), false);
-    for (const k of ['vt', 'h2h', 'bo', 'evu']) if (x[k]) m[k] = x[k];
+    for (const k of ['vt', 'h2h', 'bo', 'evu', 'tid']) if (x[k]) m[k] = x[k];
     if (x.evl) evlogos[m.ev] = x.evl;
     m.fz = 1;
     console.log('upcoming detail', m.a, 'v', m.b, '| veto:', (x.vt || []).length, '| h2h:', x.h2h ? x.h2h.a + '-' + x.h2h.b : 'none');
@@ -331,6 +340,8 @@ for (const m of need) {
     const real = x => (!x || /\/tmp\/|vlr\.png|placeholder/i.test(x)) ? '' : (x.startsWith('//') ? 'https:' + x : x.startsWith('/') ? BASE + x : x);
     const imgs = $m('.match-header-link').map((_, l) => $m(l).find('img').first().attr('src') || '').get().map(real);
     if (imgs.length >= 2) { logos[m.a] = imgs[0]; logos[m.b] = imgs[1]; }
+    const ids = $m('.match-header-link').map((_, l) => (/^\/team\/\d+\/[^/?#]+/.exec($m(l).attr('href') || '') || [''])[0]).get();
+    if (ids.length === 2 && ids[0] && ids[1]) m.tid = ids;
     const evx = $m('.match-header-event img').first().attr('src') || '';
     if (evx) evlogos[m.ev] = evx.startsWith('//') ? 'https:' + evx : evx.startsWith('/') ? BASE + evx : evx;
   } catch (e) { console.log('logo skipped:', m.url, e.message); }
@@ -402,8 +413,113 @@ if (needAg.length) {
   } catch (e) { console.log('agent art skipped:', e.message); }
 }
 // wider, lightweight lists for the home page (favourite teams' next/last matches within a month)
-const fu = list.filter(m => !m.live && m.ts && m.ts > Date.now() - 36e5 && !isTbd(m.a) && !isTbd(m.b)).sort((x, y) => x.ts - y.ts).slice(0, 60).map(m => ({ id: m.id, a: m.a, b: m.b, ev: m.ev, ts: m.ts }));
+const fu = list.filter(m => !m.live && m.ts && m.ts > Date.now() - 36e5 && !isTbd(m.a) && !isTbd(m.b)).sort((x, y) => x.ts - y.ts).slice(0, 60).map(m => ({ id: m.id, a: m.a, b: m.b, ev: m.ev, ph: m.ph, ts: m.ts }));
 const fr = pastList.filter(m => !isTbd(m.a) && !isTbd(m.b) && m.sa !== '' && m.sb !== '' && m.ts).slice(0, 50).map(m => ({ id: m.id, a: m.a, b: m.b, sa: m.sa, sb: m.sb, ev: m.ev, ts: m.ts }));
+// ---- team pages: rank, roster, last results, map win rates (for tapping a team on the iPad) ----
+// ids come from match pages; each team is refreshed at most every 12 h (3 h while it's live), a few teams per run
+const TID = { ...(old.tid || {}) };
+for (const m of [...live, ...upcoming, ...results]) if (m.tid) { TID[m.a] = m.tid[0]; TID[m.b] = m.tid[1]; }
+const teams = { ...(old.teams || {}) };
+const liveTeams = new Set(live.flatMap(m => [m.a, m.b]));
+const wantTeams = [...new Set([...live, ...upcoming.slice(0, 8), ...results.slice(0, 6)].flatMap(m => [m.a, m.b]))].filter(n => TID[n] && !isTbd(n));
+const staleTeam = n => !teams[n] || Date.now() - (teams[n].at || 0) > (liveTeams.has(n) ? 3 : 12) * 36e5;
+async function fetchTeam(name, path) {
+  const $ = cheerio.load(await get(path));
+  const t = { u: path, at: Date.now() };
+  const ri = txt($('.team-rating-info').first());
+  const rk = /Rank\s*(\d+)\s*(.*?)\s*Rating(?:\/Peak)?\s*([\d,]+|N\/A)\s*Record\s*(\d+)W\s*(\d+)L/i.exec(ri);
+  if (rk) t.rk = { n: +rk[1], rg: rk[2].trim(), rt: rk[3], w: +rk[4], l: +rk[5] };
+  t.ro = $('.team-roster-item').map((_, x) => {
+    const al = txt($(x).find('.team-roster-item-name-alias').first()), role = txt($(x).find('.team-roster-item-name-role').first());
+    return al ? (role ? { n: al, r: role } : { n: al }) : null; }).get().filter(Boolean).slice(0, 10);
+  t.rs = [];
+  $('a.m-item').each((_, a) => {
+    const el = $(a), res = el.find('.m-item-result').first(), win = res.hasClass('mod-win'), loss = res.hasClass('mod-loss');
+    if (!win && !loss) return;
+    const nm = el.find('.m-item-team-name').map((_, x) => txt($(x))).get(), sc = /(\d+)\s*:\s*(\d+)/.exec(txt(res));
+    const dt = (/(\d{4})\/(\d{1,2})\/(\d{1,2})/.exec(txt(el.find('.m-item-date').first())) || []);
+    if (nm.length > 1 && sc) t.rs.push({ o: nm[1], s: sc[1] + '–' + sc[2], w: win ? 1 : 0, ...(dt[1] ? { d: dt[1] + '-' + dt[2].padStart(2, '0') + '-' + dt[3].padStart(2, '0') } : {}) });
+  });
+  t.rs = t.rs.slice(0, 5);
+  try {
+    await sleep(900);
+    const $s = cheerio.load(await get(path.replace(/^\/team\//, '/team/stats/')));
+    t.mp = [];
+    $s('table.mod-team-maps tbody tr').each((_, tr) => {
+      const c = $s(tr).find('td').map((_, td) => txt($s(td))).get(), mm = /^([A-Za-z][A-Za-z ]*?)\s*\((\d+)\)$/.exec(c[0] || '');
+      if (!mm) return;
+      const pc = x => { const v = parseInt(String(x || '').replace(/[^\d]/g, ''), 10); return isNaN(v) ? null : v; };
+      t.mp.push({ n: mm[1].trim(), g: +mm[2], w: pc(c[2]), at: pc(c[7]), df: pc(c[10]) });
+    });
+    t.mp.sort((x, y) => y.g - x.g); t.mp = t.mp.filter(x => x.g > 0).slice(0, 10);
+  } catch (e) { console.log('team stats skipped:', name, e.message); }
+  return t;
+}
+let tn = 0;
+for (const n of wantTeams.filter(staleTeam).sort((x, y) => (liveTeams.has(y) ? 1 : 0) - (liveTeams.has(x) ? 1 : 0))) {
+  if (tn >= 5) break; tn++;
+  try { await sleep(900); teams[n] = await fetchTeam(n, TID[n]); console.log('team', n, '| rank:', teams[n].rk ? '#' + teams[n].rk.n + ' ' + teams[n].rk.rg : 'none', '| roster', teams[n].ro.length, '| results', teams[n].rs.length, '| maps', (teams[n].mp || []).length); }
+  catch (e) { console.log('team skipped:', n, e.message); }
+}
+const keepTeams = new Set([...live, ...upcoming, ...results].flatMap(m => [m.a, m.b]));
+for (const k of Object.keys(teams)) if (!keepTeams.has(k)) delete teams[k];
+for (const k of Object.keys(TID)) if (!keepTeams.has(k)) delete TID[k];
+
+// ---- event pages: dates, prize pool, location, prize distribution (for tapping an event) ----
+const evi = { ...(old.evi || {}) };
+const evOf = u => { const mm = /^\/event\/(\d+)\/([^/?#]+)/.exec(u || ''); return mm ? { id: mm[1], u: '/event/' + mm[1] + '/' + mm[2] } : null; };
+const evNames = {};
+for (const m of [...live, ...upcoming, ...results]) { const e = evOf(m.evu); if (e) evNames[e.id] = evNames[e.id] || { ...e, n: m.ev }; }
+if (br && evOf(br.u)) { const e = evOf(br.u); evNames[e.id] = evNames[e.id] || { ...e, n: br.ev }; }
+let en = 0;
+for (const e of Object.values(evNames)) {
+  if (evi[e.id] && Date.now() - (evi[e.id].at || 0) < 6 * 36e5) continue;
+  if (en >= 3) break; en++;
+  try {
+    await sleep(900);
+    const $ = cheerio.load(await get(e.u)), o = { u: e.u, n: e.n, at: Date.now() };
+    o.t = txt($('.event-header-main-title').first()) || e.n;
+    $('.event-header-main-meta > div').each((_, d) => {
+      const l = txt($(d).find('.label').first()).toLowerCase(), v = txt($(d).find('.value').first());
+      if (/date/.test(l)) o.dt = v; else if (/prize/.test(l)) o.pz = v; else if (/location/.test(l)) o.loc = v;
+    });
+    o.pd = [];
+    $('.wf-ptable--standings [role=row]').slice(1, 9).each((_, r) => {
+      const c = $(r).find('[role=cell]'), tm = c.eq(2).find('a .text-of').first().clone(); tm.children().remove();
+      const pl = txt(c.eq(0)).replace(/\s+(st|nd|rd|th)\b/g, '$1'), pr = txt(c.eq(1)), team = txt(tm);
+      if (pl) o.pd.push([pl, pr, team]);
+    });
+    evi[e.id] = o;
+    console.log('event', o.t, '|', o.dt, '|', o.pz, '|', o.loc, '| prizes', o.pd.length);
+  } catch (err) { console.log('event skipped:', e.u, err.message); }
+}
+for (const k of Object.keys(evi)) if (!evNames[k] && Date.now() - (evi[k].at || 0) > 7 * 864e5) delete evi[k];
+
+// ---- VCT season standings (circuit points per region). Uses the newest season that has points yet. ----
+let st = old.st || null;
+if (!st || Date.now() - (st.at || 0) > 6 * 36e5) {
+  const y0 = new Date().getUTCFullYear();
+  for (const y of [y0 + 1, y0, y0 - 1]) {
+    try {
+      await sleep(900);
+      const $ = cheerio.load(await get('/vct-' + y + '/standings'));
+      const labels = $('.wf-label').map((_, l) => txt($(l))).get().filter(l => /points/i.test(l));
+      const rg = [];
+      $('table.wf-table').each((i, tb) => {
+        const t = [];
+        $(tb).find('tr').each((_, tr) => {
+          const nm = txt($(tr).find('.eg-standing-group-team .text-of > div').first()), pts = parseInt(txt($(tr).find('td').eq(1)), 10);
+          if (nm && !isNaN(pts)) t.push([nm, pts, $(tr).hasClass('mod-adv') ? 1 : 0]);
+        });
+        if (t.length) rg.push({ n: (labels[i] || 'Region ' + (i + 1)).replace(/\s*points$/i, ''), t });
+      });
+      if (rg.length) { st = { y, at: Date.now(), rg }; console.log('standings', y, rg.map(r => r.n + ':' + r.t.length).join(' ')); break; }
+      console.log('standings', y, 'not published yet');
+    } catch (e) { console.log('standings skipped:', y, e.message); }
+  }
+  if (st) st.at = Date.now();
+}
+
 // reddit: top Valorant + Auckland thread (best effort: reddit often blocks datacenter IPs, the page then asks reddit from the browser itself)
 let rd = old.rd || [], rdt = old.rdt || 0;
 if (Date.now() - rdt > 20 * 60000) {
@@ -420,8 +536,8 @@ if (Date.now() - rdt > 20 * 60000) {
   if (got.length) rd = got;
   rdt = Date.now();
 }
-const out = { live, upcoming, results: results.slice(0, 9), news, logos, colors, agents, evlogos, vct, br, fu, fr, rd, rdt };
-const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], news: old.news || [], logos: old.logos || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', br: old.br || null, fu: old.fu || [], fr: old.fr || [], rd, rdt });
+const out = { live, upcoming, results: results.slice(0, 9), news, logos, colors, agents, evlogos, vct, br, fu, fr, rd, rdt, teams, tid: TID, evi, st };
+const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], news: old.news || [], logos: old.logos || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', br: old.br || null, fu: old.fu || [], fr: old.fr || [], rd, rdt, teams: old.teams || {}, tid: old.tid || {}, evi: old.evi || {}, st: old.st || null });
 const flat = o => JSON.stringify({ ...o, br: o.br && { ...o.br, at: 0 } });
 const fresh = old.updated && Date.now() - Date.parse(old.updated) < (live.length ? 3 : 20) * 60000;
 if (fresh && flat(JSON.parse(before)) === flat(out)) { console.log('No change'); process.exit(0); }
