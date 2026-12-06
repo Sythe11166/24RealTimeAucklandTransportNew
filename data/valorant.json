@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T15:17:41.050Z",
+ "updated": "2026-12-06T15:19:18.566Z",
  "live": [
   {
    "id": "794135",
@@ -14,7 +14,7 @@
    "mp": [
     {
      "n": "Haven",
-     "a": 4,
+     "a": 5,
      "b": 0,
      "st": "l"
     },
@@ -86,41 +86,41 @@
     "a": [
      {
       "n": "Zeask",
-      "k": 7,
+      "k": 9,
       "d": 1,
-      "a": 1,
+      "a": 2,
       "ag": "neon",
-      "kast": 75,
-      "hs": 24,
+      "kast": 80,
+      "hs": 19,
       "fk": 2,
       "fd": 1
      },
      {
       "n": "Padisah",
       "k": 6,
-      "d": 1,
+      "d": 2,
       "a": 1,
       "ag": "cypher",
-      "kast": 100,
+      "kast": 80,
       "hs": 25,
       "fk": 0,
-      "fd": 0
+      "fd": 1
      },
      {
       "n": "nekky",
-      "k": 4,
+      "k": 5,
       "d": 1,
       "a": 4,
       "ag": "sova",
       "kast": 100,
-      "hs": 20,
+      "hs": 23,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "Slaughter",
-      "k": 2,
-      "d": 0,
+      "k": 3,
+      "d": 1,
       "a": 2,
       "ag": "omen",
       "kast": 100,
@@ -130,67 +130,69 @@
      },
      {
       "n": "WerlasS",
-      "k": 1,
-      "d": 1,
-      "a": 2,
+      "k": 2,
+      "d": 2,
+      "a": 4,
       "ag": "phoenix",
-      "kast": 75,
-      "hs": 25,
+      "kast": 80,
+      "hs": 29,
       "fk": 0,
       "fd": 0
      }
     ],
     "b": [
      {
+      "n": "Favian",
+      "k": 2,
+      "d": 5,
+      "a": 2,
+      "ag": "waylay",
+      "kast": 60,
+      "hs": 20,
+      "fk": 2,
+      "fd": 0
+     },
+     {
+      "n": "KROSTALY",
+      "k": 2,
+      "d": 5,
+      "a": 1,
+      "ag": "sova",
+      "kast": 60,
+      "hs": 33,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "s0pp",
       "k": 1,
-      "d": 4,
-      "a": 1,
+      "d": 5,
+      "a": 2,
       "ag": "neon",
-      "kast": 50,
+      "kast": 60,
       "hs": 0,
       "fk": 0,
       "fd": 2
      },
      {
-      "n": "KROSTALY",
-      "k": 1,
-      "d": 4,
-      "a": 1,
-      "ag": "sova",
-      "kast": 50,
-      "hs": 50,
-      "fk": 0,
-      "fd": 0
-     },
-     {
-      "n": "Favian",
-      "k": 1,
-      "d": 4,
-      "a": 1,
-      "ag": "waylay",
-      "kast": 50,
-      "hs": 14,
-      "fk": 1,
-      "fd": 0
-     },
-     {
       "n": "sociablEE",
       "k": 1,
-      "d": 4,
-      "a": 0,
+      "d": 5,
+      "a": 1,
       "ag": "omen",
-      "kast": 25,
-      "hs": 40,
+      "kast": 40,
+      "hs": 29,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "echo",
-      "k": 0,
-      "d": 4,
+      "k": 1,
+      "d": 5,
       "a": 0,
       "ag": "cypher",
+      "kast": 20,
+      "hs": 100,
       "fk": 0,
       "fd": 1
      }
@@ -220,6 +222,11 @@
     [
      "a",
      "e",
+     "c"
+    ],
+    [
+     "a",
+     "d",
      "c"
     ]
    ],
@@ -9541,7 +9548,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796570066103,
+  "at": 1796570357228,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
