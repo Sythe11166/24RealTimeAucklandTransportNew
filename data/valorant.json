@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T12:04:48.751Z",
+ "updated": "2026-12-06T12:06:28.979Z",
  "live": [
   {
    "id": "795971",
@@ -1260,14 +1260,18 @@
   },
   {
    "id": "798083",
-   "a": "BOOM Team Secret",
+   "a": "Team Secret x BOOM",
    "b": "Xipto Esports",
    "sa": "–",
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
    "ts": 1796630400000,
-   "url": "https://www.vlr.gg/798083/boom-team-secret-vs-xipto-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf"
+   "url": "https://www.vlr.gg/798083/boom-team-secret-vs-xipto-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
+   "tid": [
+    "/team/25492/team-secret-x-boom",
+    "/team/17167/xipto-esports"
+   ]
   },
   {
    "id": "798084",
@@ -10089,7 +10093,7 @@
     "b": 11
    },
    "bo": "3",
-   "smt": 1796558297784,
+   "smt": 1796558783645,
    "et": 1796475025473,
    "tg": [
     "BLG",
@@ -10168,10 +10172,10 @@
   "YFP": "https://owcdn.net/img/677826ad11d3b.png",
   "LEONES": "https://owcdn.net/img/6b08e649e523c.png",
   "9z Globant": "https://owcdn.net/img/65e447b0c2415.png",
-  "BOOM Team Secret": "",
   "Xipto Esports": "https://owcdn.net/img/67742094e5e85.png",
   "GODX": "",
-  "Oasis Gaming": "https://owcdn.net/img/629f15187dd71.png"
+  "Oasis Gaming": "https://owcdn.net/img/629f15187dd71.png",
+  "Team Secret x BOOM": ""
  },
  "colors": {
   "Shopify Rebellion Black": "",
@@ -12125,7 +12129,7 @@
   },
   {
    "id": "798083",
-   "a": "BOOM Team Secret",
+   "a": "Team Secret x BOOM",
    "b": "Xipto Esports",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
@@ -15355,59 +15359,6 @@
     }
    ]
   },
-  "BOOM Team Secret": {
-   "u": "/team/25492/boom-team-secret",
-   "at": 1796548233412,
-   "ro": [
-    {
-     "n": "NcSlasher"
-    },
-    {
-     "n": "natz"
-    },
-    {
-     "n": "Xan"
-    },
-    {
-     "n": "Iceyyy"
-    },
-    {
-     "n": "kellyS"
-    },
-    {
-     "n": "Mycroft",
-     "r": "manager"
-    },
-    {
-     "n": "Meow",
-     "r": "coach"
-    }
-   ],
-   "rs": [
-    {
-     "o": "Hertz Esport",
-     "s": "2–0",
-     "w": 1,
-     "d": "2026-11-22"
-    }
-   ],
-   "mp": [
-    {
-     "n": "Bind",
-     "g": 1,
-     "w": 100,
-     "at": 50,
-     "df": 78
-    },
-    {
-     "n": "Corrode",
-     "g": 1,
-     "w": 100,
-     "at": 83,
-     "df": 60
-    }
-   ]
-  },
   "Xipto Esports": {
    "u": "/team/17167/xipto-esports",
    "at": 1796548235331,
@@ -15931,6 +15882,59 @@
      "df": 45
     }
    ]
+  },
+  "Team Secret x BOOM": {
+   "u": "/team/25492/team-secret-x-boom",
+   "at": 1796558788035,
+   "ro": [
+    {
+     "n": "NcSlasher"
+    },
+    {
+     "n": "natz"
+    },
+    {
+     "n": "Xan"
+    },
+    {
+     "n": "Iceyyy"
+    },
+    {
+     "n": "kellyS"
+    },
+    {
+     "n": "Mycroft",
+     "r": "manager"
+    },
+    {
+     "n": "Meow",
+     "r": "coach"
+    }
+   ],
+   "rs": [
+    {
+     "o": "Hertz Esport",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-22"
+    }
+   ],
+   "mp": [
+    {
+     "n": "Bind",
+     "g": 1,
+     "w": 100,
+     "at": 50,
+     "df": 78
+    },
+    {
+     "n": "Corrode",
+     "g": 1,
+     "w": 100,
+     "at": 83,
+     "df": 60
+    }
+   ]
   }
  },
  "tid": {
@@ -15957,11 +15961,11 @@
   "FNATIC": "/team/2593/fnatic",
   "Mix My Miks": "/team/23069/mix-my-miks",
   "No Org No Problem": "/team/24602/no-org-no-problem",
-  "BOOM Team Secret": "/team/25492/boom-team-secret",
   "Xipto Esports": "/team/17167/xipto-esports",
   "2Game Esports": "/team/15072/2game-esports",
   "GODX": "/team/24631/godx",
-  "Oasis Gaming": "/team/3136/oasis-gaming"
+  "Oasis Gaming": "/team/3136/oasis-gaming",
+  "Team Secret x BOOM": "/team/25492/team-secret-x-boom"
  },
  "evi": {
   "3167": {
