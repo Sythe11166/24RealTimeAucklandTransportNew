@@ -299,6 +299,16 @@ body.eco .vns.in-r,body.eco .vns.in-l{animation:vnU .16s linear}
 .vdb.vpost{overflow:hidden;padding-bottom:.6em}.vdb.vpost>.vgp.tkp{flex:1;min-height:0;height:auto;font-size:calc(min(3.9cqh,2.3cqw))}.vgs .tkclose{display:none}.vgs .vgp.tkp{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1.45fr);column-gap:.6em}.vgs .tkp .lpc>div{gap:.35em}
 .vmore{flex:none;align-self:center;margin-top:.55em;display:inline-flex;align-items:center;gap:.35em;border:0;border-radius:999px;padding:.55em 1.2em;font:700 .9em/1 -apple-system,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .vmore svg{width:1em;height:1em}.vmore:active{transform:scale(.97);background:rgba(255,255,255,.22)}
+/* result page: live-page layout on the live background */
+#vg.vclear .vgs{background:transparent}#vg.vclear #vgb,#vg.vclear #vgd,#vg.vclear #vgm{visibility:hidden}
+#vg.vclear .vnb{background:rgba(5,6,10,.32);border-bottom-color:rgba(255,255,255,.1)}
+.vdb.fill.vpost>.vgp.vexp{flex:1 1 0;height:auto;min-height:0;font-size:calc(min(5.6cqh,3.3cqw)*var(--vf,.92));cursor:pointer;overflow:hidden}
+.vpost .lv1{justify-content:flex-start;flex:1;min-height:0;overflow:hidden}.vpost .lv1>*{flex:none}.vpost .lpl{overflow:visible;height:auto;min-height:0}.vgs .mrail{position:relative}.vgs .lsc b.lo{opacity:.45}.vgs .lpl{background:rgba(5,6,10,.5)}
+.vmvp{display:flex;align-items:center;gap:.7em;margin:.2em auto 0;padding:.45em .9em;border-radius:1em;background:rgba(5,6,10,.45);max-width:92%}
+.vmvp img{width:2.4em;height:2.4em;border-radius:.6em;object-fit:cover;background:rgba(255,255,255,.12)}.vmvp span{display:flex;flex-direction:column;min-width:0}
+.vmvp small{font-size:.62em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}.vmvp b{font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vmvp b em{font-style:normal;font-weight:600;color:var(--mu);font-size:.8em}
+.vmvp strong{margin-left:.4em;font-size:1.35em;font-variant-numeric:tabular-nums;color:#7fe3a0}.vmvp i{font-style:normal;font-size:.8em;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vpbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:.8em;margin-top:.45em}.vpbar span{font-size:.72em;color:var(--mu)}.vpbar .vmore{margin:0}
 .vdrow.go{cursor:pointer}.vdrow.go:active{background:rgba(255,255,255,.12)}.vdrow .vnc{margin-left:auto}.vdrow em+.vnc{margin-left:.3em}
 /* bracket in the menu: natural height and scrolls, so nothing gets cut off */
 .vdb.fill{overflow-y:auto}.vdb.fill>.vgp{flex:none;height:auto}.vdb.fill .bbw{display:flex;flex-direction:column;gap:.8em}.vdb.fill .bkw{flex:none;padding-bottom:.4em}.vdb.fill .bkb{justify-content:center;gap:.5em}.vdb.fill .swg{flex:none}
@@ -884,6 +894,7 @@ $('vg').addEventListener('click',e=>{
     const b=e.target.closest('[data-vt]');if(b){VD.tab=b.dataset.vt;navRender(null);return}
     const t=e.target.closest('[data-team]');if(t){navPush('team',t.dataset.team);return}
     const g=e.target.closest('[data-go]');if(g){const [v,...r]=g.dataset.go.split('|');navPush(v,r.join('|')||null);return}
+    const x=e.target.closest('.vexp');if(x){const id=x.dataset.rid;navClose();TK.man=id;delete TK.dis[id];valRender();return}
     return}
   /* team name or logo -> team page; event name -> event page; a tap inside the big match view -> full stats */
   const tm=e.target.closest('[data-team]');if(tm){vdOpen('team',tm.dataset.team);return}
@@ -1098,7 +1109,7 @@ function valRender(){
     else{TK.busy=1;TK.out=1;if(typeof ilRefreshAll==='function')ilRefreshAll();tkOut(()=>{TK.on=false;TK.busy=0;RT.nw.s='';RT.nw.items=[];newsRender();valRender()});return}
   }
   TK.seen=1;
-  if(on){setItems('vg',TP,true);return}
+  if(on){setItems('vg',TP,true);vgMenuBtn();return}
   const ch=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o},P=[];
   const LV=VAL.live,D=LV.filter(m=>m.pl||(m.mp&&m.mp.some(x=>x.st))).slice(0,3),Rst=LV.filter(m=>!D.includes(m));
   ch(Rst,4).forEach(g=>P.push({t:'ll',d:g}));D.forEach(m=>P.push({t:'l',d:m}));
@@ -1130,7 +1141,7 @@ function navSet(){const c=VN.stack[VN.stack.length-1]||{v:'home'};VD.v=c.v;VD.a=
 function navOpen(v,a){VN.stack=[{v:'home'}];if(v&&v!=='home')VN.stack.push({v,a});navSet();navRender($('vgs').hidden?'up':'r');vdTouch()}
 function navPush(v,a){navSave();VN.stack.push({v,a});navSet();navRender('r');vdTouch()}
 function navBack(){if(VN.stack.length<2){navClose();return}VN.stack.pop();navSet();navRender('l',VN.stack[VN.stack.length-1].y||0);vdTouch()}
-function navClose(){const sh=$('vgs');VN.stack=[];VD.v=null;sh.classList.remove('on');setTimeout(()=>{if(!sh.classList.contains('on')){sh.hidden=true;sh.innerHTML=''}},260)}
+function navClose(){const sh=$('vgs');VN.stack=[];VD.v=null;vsBg();sh.classList.remove('on');setTimeout(()=>{if(!sh.classList.contains('on')){sh.hidden=true;sh.innerHTML=''}},260)}
 const vdOpen=(v,a)=>$('vgs').hidden?navOpen(v,a):navPush(v,a);
 const NV_T={home:'Valorant',match:'Match',post:'Result',team:'Team',ev:'Event',week:'Schedule',res:'Results',br:'Bracket',st:'Standings',top:'Top players'};
 function navTitle(e){return e.v==='team'?sn(e.a):e.v==='match'||e.v==='post'?(()=>{const m=vdFind(e.a);return m?sn(m.a)+' v '+sn(m.b):'Match'})():NV_T[e.v]||'Valorant'}
@@ -1145,7 +1156,7 @@ function navRender(dir,y){const sh=$('vgs');if(!VD.v)return;let h='';VN.t='';VN.
   const keep=dir==null?(sh.querySelector('.vdb')||{}).scrollTop||0:y||0;
   sh.innerHTML=bar+'<div class="vns'+(dir?' in-'+dir:'')+'">'+h+'</div>';
   const b=sh.querySelector('.vdb');if(b&&keep)b.scrollTop=keep;
-  if(VD.v==='br')requestAnimationFrame(vgBk);if(VD.v==='post')requestAnimationFrame(vgRail);
+  if(VD.v==='br')requestAnimationFrame(vgBk);if(VD.v==='post')requestAnimationFrame(()=>{vgRail();vsFit()});vsBg();
   if(sh.hidden){sh.hidden=false;void sh.offsetWidth}sh.classList.add('on')}
 const vdRender=()=>navRender(null);
 /* swipe right to go back */
@@ -1180,8 +1191,25 @@ function vnRes(){vdHead('Results','Newest first · NZ time');const seen=new Set(
 
 /* a result: the post-match view first (map rail + both rosters), with More stats for the detailed screen */
 function vnPost(){const m=[...VAL.res,...VAL.liveAll].find(x=>x.id===VD.a);if(!m||!m.sm||!m.sm.length){VD.v='match';return vdMatch()}
-  const n=m.sm.length;if(VD.tab==null||!(+VD.tab>=0&&+VD.tab<n))VD.tab=String(n-1);vdHead(sn(m.a)+' v '+sn(m.b),esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph):''));
-  return '<div class="vdb fill vpost">'+tkPost(m,+VD.tab)+'<button type="button" class="vmore" data-go="match|'+esc(m.id)+'">More stats<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>'}
+  const n=m.sm.length;if(VD.tab==null||!(+VD.tab>=0&&+VD.tab<n))VD.tab=String(n-1);const i=+VD.tab,x=m.sm[i],A=+m.sa,B=+m.sb;
+  vdHead(sn(m.a)+' v '+sn(m.b),esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph):''));
+  /* the live page's layout for a finished match: score, map rail (tap a map), that map's rounds and players, head to head */
+  const rail='<div class="mrail mrs" style="--n:'+n+';--f:'+i+'" data-f="'+i+'" data-p="'+i+'"><div class="mcols">'+m.sm.map((y,k)=>'<div class="mc '+(k<i?'dn':k===i?'f':'nx')+'"><small>'+(k===n-1&&n>1&&+m.bo===n?'Decider':'Map '+(k+1))+'</small><b>'+esc(y.n)+'</b><i>'+y.a+' – '+y.b+'</i></div>').join('')+'</div><div class="mbar">'+m.sm.map((y,k)=>'<s class="'+(k<i?'dn':'')+'"></s>').join('')+'<u class="mth"></u></div><div class="mhit">'+m.sm.map((y,k)=>'<button type="button" data-mid="'+esc(m.id)+'" data-pm="'+k+'" aria-label="Map '+(k+1)+'"></button>').join('')+'</div></div>';
+  const any=[...(x.pa||[]),...(x.pb||[])].some(p=>p.ag);
+  /* the card is short, so the compact view shows the map's best player; tapping expands to both full rosters */
+  const all=[...(x.pa||[]).map(p=>({...p,t:m.a})),...(x.pb||[]).map(p=>({...p,t:m.b}))],mvp=all.sort((p,q)=>(q.r??0)-(p.r??0)||(q.k??0)-(p.k??0))[0];
+  const pl=mvp?'<div class="vmvp">'+(mvp.ag?'<img src="'+esc(agUrl(mvp.ag))+'" alt="" loading="lazy">':'')+'<span><small>Top player · '+esc(x.n)+'</small><b>'+esc(mvp.n)+' <em>'+esc(sn(mvp.t))+'</em></b></span><strong>'+(mvp.r!=null?mvp.r.toFixed(2):'')+'</strong><i>'+mvp.k+' / '+mvp.d+(mvp.a!=null?' / '+mvp.a:'')+'</i></div>':'';
+  return '<div class="vdb fill vpost"><div class="vgp vexp" data-rid="'+esc(m.id)+'">'+vhead('','Final',evNo(m.ev)+(m.ph?' · '+m.ph:''),regP(m.ev)+boTag(m))+
+    '<div class="lv1"><div class="lsr">'+side(m.a,0,B>A,'',m.ev)+'<div class="lsc"><b'+(B>A?' class="lo"':'')+'>'+esc(m.sa)+'</b><i>–</i><b'+(A>B?' class="lo"':'')+'>'+esc(m.sb)+'</b></div>'+side(m.b,1,A>B,'',m.ev)+'</div>'+rail+pl+h2hLine(m)+'</div></div>'+
+    '<div class="vpbar"><span>Tap for both teams’ players</span><button type="button" class="vmore" data-go="match|'+esc(m.id)+'">More stats<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>'}
+/* shrink the result page until it fits under the nav bar */
+function vsFit(){const g=document.querySelector('#vgs .vpost .vgp'),l=g&&g.querySelector('.lv1');if(!l)return;let v=.92;g.style.setProperty('--vf',v);
+  const need=()=>{const k=l.children,f=k[0],z=k[k.length-1];return z.offsetTop+z.offsetHeight-f.offsetTop},bad=()=>need()>l.clientHeight+1;
+  for(let k=0;k<18&&bad();k++){v-=.035;g.style.setProperty('--vf',v.toFixed(3))}}
+/* the card's live background (team colours + grain) shows through on a result page */
+function vsBg(){const e=$('vg'),m=VD.v==='post'&&!$('vgs').hidden&&[...VAL.res,...VAL.liveAll].find(x=>x.id===VD.a);
+  if(m){e.classList.add('lvg','vclear');e.style.setProperty('--ca',tcol(m.a));e.style.setProperty('--cb',tcol(m.b))}
+  else if(e.classList.contains('vclear')){e.classList.remove('vclear');vgGlow(RT.vg.items[RT.vg.i]||{})}}
 /* bracket: the same bracket pages as the card, full size here, with tabs when there's a Swiss stage too */
 function vnBr(){const P=VAL.br?brPages(VAL.br):[];vdHead('Bracket',VAL.br?esc(evNo(VAL.br.ev)):'');if(!P.length)return '<div class="vdb"><p class="vde">The bracket appears once the event starts.</p></div>';
   const tabs=P.map((p,i)=>[String(i),p.t==='bs'?'Swiss':p.t==='bl'?'Lower':p.t==='bb'?'Playoffs':'Bracket']);if(VD.tab==null||!P[+VD.tab])VD.tab=String(P.length-1);const p=P[+VD.tab];
