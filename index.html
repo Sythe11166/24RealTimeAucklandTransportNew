@@ -291,6 +291,10 @@ body.eco .vns.in-r,body.eco .vns.in-l{animation:vnU .16s linear}
 .vnc{flex:none;width:.95em;height:.95em;color:rgba(255,255,255,.35)}
 /* results: the map-by-map scores sit under each result, like the old Results page */
 .vgs .vdrow:has(.vdmaps){flex-wrap:wrap;row-gap:.45em}.vdmaps{flex:0 0 100%}.vdmaps .vmp{justify-content:flex-start;gap:.3em}.vdmaps .vmx{font-size:.8em;padding:.2em .7em}
+/* the original match rows, reused in the menu lists */
+.vgs .vml{flex:none;justify-content:flex-start;gap:.45em;padding:0}.vgs .vml>.vp{flex:none;height:3.3em}.vgs .vml>.vb{flex:none}.vgs .vml>.vb .vp{height:3.1em}
+.vgs .vml .go{cursor:pointer}.vgs .vml .go:active{filter:brightness(1.25)}.vgs .vml .fav{box-shadow:inset 0 0 0 1px rgba(255,214,10,.45)}
+.vgs .vml .vb .vmp{justify-content:center}
 .vdrow.go{cursor:pointer}.vdrow.go:active{background:rgba(255,255,255,.12)}.vdrow .vnc{margin-left:auto}.vdrow em+.vnc{margin-left:.3em}
 /* bracket in the menu: natural height and scrolls, so nothing gets cut off */
 .vdb.fill{overflow-y:auto}.vdb.fill>.vgp{flex:none;height:auto}.vdb.fill .bbw{display:flex;flex-direction:column;gap:.8em}.vdb.fill .bkw{flex:none;padding-bottom:.4em}.vdb.fill .bkb{justify-content:center;gap:.5em}.vdb.fill .swg{flex:none}
@@ -1163,10 +1167,11 @@ function vnHome(){vdHead('Valorant',VAL.liveAll.length?VAL.liveAll.length+' live
 /* results: every recent result by day; ones with full stats open them */
 function vnRes(){vdHead('Results','Newest first · NZ time');const seen=new Set(),L=[];
   for(const m of [...VAL.res,...VAL.fr]){if(seen.has(m.id))continue;seen.add(m.id);L.push(m)}L.sort((a,b)=>(b.et||b.ts||0)-(a.et||a.ts||0));
-  let h='<div class="vdb">',day='';if(!L.length)h+='<p class="vde">No recent results.</p>';
-  for(const m of L.slice(0,40)){const d=nzDay(m.ts||Date.now());if(d!==day){day=d;h+='<div class="vng">'+esc(d)+'</div>'}const A=+m.sa,B=+m.sb,st=m.sm&&m.sm.length;
-    h+='<div class="vdrow'+(st?' go':'')+(isFav(m.a)||isFav(m.b)?' fav':'')+'"'+(st?' data-go="match|'+esc(m.id)+'"':'')+'>'+'<span class="vdsc"><b class="'+(A>B?'w':'')+'">'+esc(m.sa)+'</b>–<b class="'+(B>A?'w':'')+'">'+esc(m.sb)+'</b></span>'+(st?'<span class="tnm">'+esc(sn(m.a))+'</span>':tname(m.a))+' <i>vs</i> '+(st?'<span class="tnm">'+esc(sn(m.b))+'</span>':tname(m.b))+'<em>'+esc(evNo(m.ev))+'</em>'+(st?'<svg class="vnc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>':'')+(m.mp&&m.mp.some(x=>x.a!=null)?'<div class="vdmaps">'+mapPills(m.mp,A>B?'a':B>A?'b':null)+'</div>':'')+'</div>'}
-  return h+'</div>'}
+  let h='<div class="vdb">',day='',open=false;if(!L.length)h+='<p class="vde">No recent results.</p>';
+  for(const m of L.slice(0,40)){const d=nzDay(m.ts||Date.now());if(d!==day){day=d;h+=(open?'</div>':'')+'<div class="vng">'+esc(d)+'</div><div class="vl vml">';open=true}
+    const A=+m.sa,B=+m.sb,st=m.sm&&m.sm.length;
+    h+='<div class="vb tw'+(st?' go':'')+'" style="'+tw(m,A>B?1:B>A?2:0)+'"'+(st?' data-go="match|'+esc(m.id)+'"':'')+'><div class="vp">'+side(m.a,0,B>A,'',m.ev)+scoreC(m,0)+side(m.b,1,A>B,'',m.ev)+'</div>'+mapPills(m.mp,A>B?'a':B>A?'b':null)+'</div>'}
+  return h+(open?'</div>':'')+'</div>'}
 
 /* bracket: the same bracket pages as the card, full size here, with tabs when there's a Swiss stage too */
 function vnBr(){const P=VAL.br?brPages(VAL.br):[];vdHead('Bracket',VAL.br?esc(evNo(VAL.br.ev)):'');if(!P.length)return '<div class="vdb"><p class="vde">The bracket appears once the event starts.</p></div>';
@@ -1228,11 +1233,14 @@ function vdEvent(name){name=name||vdEvName();const e=vdEvInfo(name),hd=vdHead('E
 
 /* 4. this week: live + every match in the next 7 days, by NZ day, favourites highlighted */
 function vdWeek(){const L=[...VAL.liveAll.map(m=>({...m,lv:1})),...VAL.fu.filter(m=>m.ts>Date.now()&&m.ts-Date.now()<7*864e5)];
-  let h=vdHead('Schedule','Next 7 days · '+L.length+' matches · NZ time')+'<div class="vdb">',day='';
+  let h=vdHead('Schedule','Next 7 days · '+L.length+' matches · NZ time')+'<div class="vdb">',day='',open=false;
   if(!L.length)h+='<p class="vde">No VCT matches in the next 7 days.</p>';
-  for(const m of L){const d=m.lv?'Live now':nzDay(m.ts);if(d!==day){day=d;h+='<div class="vdday">'+esc(d)+'</div>'}
-    h+='<div class="vdrow'+(isFav(m.a)||isFav(m.b)?' fav':'')+'">'+(m.lv?'<span class="ldot"></span><span class="vdtm2">'+esc(m.sa)+'–'+esc(m.sb)+'</span>':'<span class="vdtm2">'+esc(nzTime(m.ts))+'</span>')+tname(m.a)+' <i>vs</i> '+tname(m.b)+'<em>'+esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph.replace(/^.*?[–-]\s*/,'')):'')+'</em></div>'}
-  return h+'</div>'}
+  for(const m of L){const d=m.lv?'Live now':nzDay(m.ts);if(d!==day){day=d;h+=(open?'</div>':'')+'<div class="vng">'+esc(d)+'</div><div class="vl vml">';open=true}
+    const fav=isFav(m.a)||isFav(m.b);
+    if(m.lv){const mp=m.mp||[],i=mp.findIndex(x=>x.st==='l'||x.lv),c=mp[i],A=+m.sa,B=+m.sb;
+      h+='<div class="vp nx tw go'+(fav?' fav':'')+'" style="'+tw(m)+'" data-go="match|'+esc(m.id)+'">'+side(m.a,0,0,'',m.ev)+'<div class="vtc"><div class="sc2"><b class="'+(A>B?'w':'')+'">'+esc(m.sa)+'</b><b class="'+(B>A?'w':'')+'">'+esc(m.sb)+'</b></div>'+(c&&c.a!=null?'<div class="ml"><span class="ldot"></span>Map '+(i+1)+' · '+c.a+' – '+c.b+'</div>':'')+'</div>'+side(m.b,1,0,'',m.ev)+'</div>'}
+    else h+='<div class="vp nx tw'+(fav?' fav':'')+'" style="'+tw(m)+'">'+side(m.a,0,0,'',m.ev)+'<div class="vtc"><div class="vt">'+esc(nzTime(m.ts))+'</div><div class="vd cdn" data-ts="'+m.ts+'">in '+cdTxt(m.ts)+'</div></div>'+side(m.b,1,0,'',m.ev)+'</div>'}
+  return h+(open?'</div>':'')+'</div>'}
 
 /* 5. season standings (VCT circuit points) */
 function vdStand(){const S=VAL.st;if(!S)return vdHead('Standings','VCT points')+'<div class="vdb"><p class="vde">Standings appear once VLR publishes the season’s points.</p></div>';
