@@ -3,11 +3,12 @@ on:
   push:
     branches: [vlr-probe]
 permissions:
-  contents: read
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Save sample vlr.gg pages
         run: |
           mkdir pages; cd pages
@@ -25,8 +26,8 @@ jobs:
           g '/matches/?page=2' matches2.html
           for u in /vct-2026 /vct-2027 /vct-2026/standings /vct-2027/standings /vct /rankings /rankings/asia-pacific; do g "$u" "hub_$(echo $u | tr '/?=' '___').html"; done
           ls -la
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pages
-          path: pages
-          retention-days: 1
+      - name: Commit the pages to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pages && git commit -q -m "probe pages [skip ci]" && git push -q
