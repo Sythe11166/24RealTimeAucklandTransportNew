@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T11:48:22.216Z",
+ "updated": "2026-12-06T11:49:59.713Z",
  "live": [
   {
    "id": "795971",
@@ -673,7 +673,7 @@
    "id": "797266",
    "a": "FNATIC",
    "b": "Bilibili Gaming",
-   "sa": "0",
+   "sa": "1",
    "sb": "1",
    "ev": "Shanghai Esports Masters 2026",
    "ph": "Playoffs–Grand Final",
@@ -688,13 +688,15 @@
     },
     {
      "n": "Bind",
-     "a": 12,
+     "a": 13,
      "b": 9,
-     "st": "l"
+     "st": "d"
     },
     {
      "n": "Sunset",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     },
     {
      "n": "Corrode",
@@ -928,51 +930,232 @@
        "t"
       ]
      ]
+    },
+    {
+     "n": "Bind",
+     "a": 13,
+     "b": 9,
+     "pa": [
+      {
+       "n": "kaajak",
+       "k": null,
+       "d": null,
+       "ag": "waylay"
+      },
+      {
+       "n": "Cloud",
+       "k": null,
+       "d": null,
+       "ag": "skye"
+      },
+      {
+       "n": "marteen",
+       "k": null,
+       "d": null,
+       "ag": "chamber"
+      },
+      {
+       "n": "valyn",
+       "k": null,
+       "d": null,
+       "ag": "brimstone"
+      },
+      {
+       "n": "Minny",
+       "k": null,
+       "d": null,
+       "ag": "viper"
+      }
+     ],
+     "pb": [
+      {
+       "n": "whzy",
+       "k": null,
+       "d": null,
+       "ag": "chamber"
+      },
+      {
+       "n": "Knight",
+       "k": null,
+       "d": null,
+       "ag": "brimstone"
+      },
+      {
+       "n": "nephh",
+       "k": null,
+       "d": null,
+       "ag": "skye"
+      },
+      {
+       "n": "alvin",
+       "k": null,
+       "d": null,
+       "ag": "viper"
+      },
+      {
+       "n": "Smoggy",
+       "k": null,
+       "d": null,
+       "ag": "waylay"
+      }
+     ],
+     "rd": [
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "c"
+      ],
+      [
+       "a",
+       "e",
+       "c"
+      ],
+      [
+       "a",
+       "e",
+       "c"
+      ],
+      [
+       "a",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "c"
+      ],
+      [
+       "a",
+       "e",
+       "c"
+      ]
+     ]
     }
    ],
    "pl": {
     "a": [
      {
       "n": "kaajak",
-      "ag": "waylay"
+      "ag": ""
      },
      {
       "n": "Cloud",
-      "ag": "skye"
+      "ag": ""
      },
      {
       "n": "marteen",
-      "ag": "chamber"
+      "ag": ""
      },
      {
       "n": "valyn",
-      "ag": "brimstone"
+      "ag": ""
      },
      {
       "n": "Minny",
-      "ag": "viper"
+      "ag": ""
      }
     ],
     "b": [
      {
       "n": "whzy",
-      "ag": "chamber"
+      "ag": ""
      },
      {
       "n": "Knight",
-      "ag": "brimstone"
+      "ag": ""
      },
      {
       "n": "nephh",
-      "ag": "skye"
+      "ag": ""
      },
      {
       "n": "alvin",
-      "ag": "viper"
+      "ag": ""
      },
      {
       "n": "Smoggy",
-      "ag": "waylay"
+      "ag": ""
      }
     ]
    },
@@ -980,115 +1163,7 @@
     "FNC",
     "BLG"
    ],
-   "nk": 1,
-   "rd": [
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "d",
-     "c"
-    ],
-    [
-     "b",
-     "d",
-     "c"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "d",
-     "c"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "c"
-    ],
-    [
-     "a",
-     "e",
-     "c"
-    ],
-    [
-     "a",
-     "e",
-     "c"
-    ],
-    [
-     "a",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "d",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "c"
-    ]
-   ],
-   "rdm": "Bind"
+   "nk": 1
   }
  ],
  "upcoming": [
@@ -10014,7 +10089,7 @@
     "b": 11
    },
    "bo": "3",
-   "smt": 1796557311363,
+   "smt": 1796557797448,
    "et": 1796475025473,
    "tg": [
     "BLG",
@@ -12457,7 +12532,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796327400000
+   "ts": 1796323800000
   },
   {
    "id": "794136",
