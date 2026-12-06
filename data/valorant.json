@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T19:34:30.943Z",
+ "updated": "2026-12-06T19:36:09.547Z",
  "live": [
   {
    "id": "792551",
@@ -21,7 +21,7 @@
     {
      "n": "Haven",
      "a": 2,
-     "b": 2,
+     "b": 3,
      "st": "l"
     },
     {
@@ -341,7 +341,7 @@
       "d": 2,
       "a": 0,
       "ag": "cypher",
-      "kast": 75,
+      "kast": 80,
       "hs": 35,
       "fk": 0,
       "fd": 0
@@ -352,7 +352,7 @@
       "d": 2,
       "a": 1,
       "ag": "neon",
-      "kast": 75,
+      "kast": 60,
       "hs": 38,
       "fk": 2,
       "fd": 0
@@ -363,29 +363,29 @@
       "d": 4,
       "a": 1,
       "ag": "waylay",
-      "kast": 75,
+      "kast": 60,
       "hs": 44,
       "fk": 0,
       "fd": 2
      },
      {
       "n": "Yuta",
-      "k": 1,
-      "d": 2,
+      "k": 2,
+      "d": 3,
       "a": 2,
       "ag": "omen",
-      "kast": 75,
-      "hs": 20,
+      "kast": 80,
+      "hs": 33,
       "fk": 0,
       "fd": 1
      },
      {
       "n": "nysHAA",
       "k": 0,
-      "d": 2,
+      "d": 3,
       "a": 0,
       "ag": "sova",
-      "kast": 75,
+      "kast": 60,
       "fk": 0,
       "fd": 0
      }
@@ -395,43 +395,43 @@
       "n": "Avvix",
       "k": 4,
       "d": 2,
-      "a": 0,
+      "a": 1,
       "ag": "sova",
-      "kast": 50,
-      "hs": 33,
+      "kast": 60,
+      "hs": 29,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "Sand",
-      "k": 3,
+      "k": 4,
       "d": 3,
       "a": 2,
       "ag": "chamber",
-      "kast": 75,
-      "hs": 12,
+      "kast": 80,
+      "hs": 11,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "SpYzera",
       "k": 3,
-      "d": 3,
+      "d": 4,
       "a": 2,
       "ag": "neon",
-      "kast": 50,
+      "kast": 60,
       "hs": 33,
       "fk": 0,
       "fd": 2
      },
      {
       "n": "Susano",
-      "k": 2,
+      "k": 3,
       "d": 4,
       "a": 1,
       "ag": "yoru",
-      "kast": 25,
-      "hs": 40,
+      "kast": 40,
+      "hs": 50,
       "fk": 1,
       "fd": 0
      },
@@ -439,9 +439,9 @@
       "n": "AL7B",
       "k": 0,
       "d": 4,
-      "a": 1,
+      "a": 2,
       "ag": "astra",
-      "kast": 25,
+      "kast": 40,
       "hs": 0,
       "fk": 0,
       "fd": 0
@@ -472,6 +472,11 @@
     [
      "b",
      "e",
+     "t"
+    ],
+    [
+     "b",
+     "b",
      "t"
     ]
    ],
@@ -9337,7 +9342,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796585474453,
+  "at": 1796585768203,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
