@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T02:23:31.168Z",
+ "updated": "2026-12-06T02:25:07.446Z",
  "live": [
   {
    "id": "792054",
@@ -37,16 +37,24 @@
      "st": "d"
     },
     {
-     "n": "TBD",
-     "a": 0,
-     "b": 0,
-     "st": "l"
+     "n": "Bind",
+     "a": 13,
+     "b": 8,
+     "st": "d"
     }
    ],
    "evu": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs/playoffs",
    "bo": "5",
    "pl": {
     "a": [
+     {
+      "n": "Brinks",
+      "ag": ""
+     },
+     {
+      "n": "dth",
+      "ag": ""
+     },
      {
       "n": "kon4n",
       "ag": ""
@@ -56,21 +64,13 @@
       "ag": ""
      },
      {
-      "n": "dth",
-      "ag": ""
-     },
-     {
       "n": "Zap",
-      "ag": ""
-     },
-     {
-      "n": "Brinks",
       "ag": ""
      }
     ],
     "b": [
      {
-      "n": "Nilo",
+      "n": "nicksz",
       "ag": ""
      },
      {
@@ -78,15 +78,15 @@
       "ag": ""
      },
      {
-      "n": "lowz",
-      "ag": ""
-     },
-     {
-      "n": "nicksz",
+      "n": "Nilo",
       "ag": ""
      },
      {
       "n": "kramarick",
+      "ag": ""
+     },
+     {
+      "n": "lowz",
       "ag": ""
      }
     ]
@@ -135,7 +135,7 @@
     {
      "n": "Summit",
      "a": 5,
-     "b": 2,
+     "b": 5,
      "st": "l"
     }
    ],
@@ -257,6 +257,18 @@
     [
      "a",
      "e"
+    ],
+    [
+     "b",
+     "e"
+    ],
+    [
+     "b",
+     "e"
+    ],
+    [
+     "b",
+     "d"
     ]
    ],
    "rdm": "Summit"
@@ -6402,7 +6414,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796264700000
+   "ts": 1796261100000
   }
  ],
  "rd": [],
