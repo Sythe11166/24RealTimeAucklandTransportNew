@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T16:50:06.251Z",
+ "updated": "2026-12-06T16:51:42.722Z",
  "live": [
   {
    "id": "794135",
@@ -26,7 +26,7 @@
     },
     {
      "n": "Sunset",
-     "a": 0,
+     "a": 1,
      "b": 0,
      "st": "l"
     },
@@ -573,46 +573,110 @@
    "pl": {
     "a": [
      {
+      "n": "WerlasS",
+      "k": 3,
+      "d": 0,
+      "a": 0,
+      "ag": "sage",
+      "kast": 100,
+      "hs": 75,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "Zeask",
-      "ag": "neon"
+      "k": 1,
+      "d": 0,
+      "a": 3,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 0,
+      "fk": 1,
+      "fd": 0
      },
      {
       "n": "Padisah",
-      "ag": "chamber"
-     },
-     {
-      "n": "nekky",
-      "ag": "fade"
+      "k": 1,
+      "d": 0,
+      "a": 1,
+      "ag": "chamber",
+      "kast": 100,
+      "hs": 25,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Slaughter",
-      "ag": "omen"
+      "k": 1,
+      "d": 0,
+      "a": 3,
+      "ag": "omen",
+      "kast": 100,
+      "hs": 33,
+      "fk": 0,
+      "fd": 0
      },
      {
-      "n": "WerlasS",
-      "ag": "sage"
+      "n": "nekky",
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "fade",
+      "kast": 100,
+      "fk": 0,
+      "fd": 1
      }
     ],
     "b": [
      {
       "n": "s0pp",
-      "ag": "chamber"
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "chamber",
+      "kast": 100,
+      "hs": 50,
+      "fk": 1,
+      "fd": 0
      },
      {
       "n": "KROSTALY",
-      "ag": "fade"
-     },
-     {
-      "n": "Favian",
-      "ag": "neon"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "fade",
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "sociablEE",
-      "ag": "omen"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "omen",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "echo",
-      "ag": "sage"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "sage",
+      "hs": 33,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Favian",
+      "k": 0,
+      "d": 2,
+      "a": 0,
+      "ag": "neon",
+      "hs": 0,
+      "fk": 0,
+      "fd": 1
      }
     ]
    },
@@ -620,7 +684,15 @@
     "GS",
     "EF"
    ],
-   "nk": 1
+   "plm": "Sunset",
+   "rd": [
+    [
+     "a",
+     "e",
+     "t"
+    ]
+   ],
+   "rdm": "Sunset"
   },
   {
    "id": "792551",
