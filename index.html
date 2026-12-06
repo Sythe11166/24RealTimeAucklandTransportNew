@@ -309,6 +309,51 @@ body.eco .vns.in-r,body.eco .vns.in-l{animation:vnU .16s linear}
 .vmvp small{font-size:.62em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}.vmvp b{font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vmvp b em{font-style:normal;font-weight:600;color:var(--mu);font-size:.8em}
 .vmvp strong{margin-left:.4em;font-size:1.35em;font-variant-numeric:tabular-nums;color:#7fe3a0}.vmvp i{font-style:normal;font-size:.8em;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums;white-space:nowrap}
 .vpbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:.8em;margin-top:.45em}.vpbar span{font-size:.72em;color:var(--mu)}.vpbar .vmore{margin:0}
+/* ===== cohesive menu design: chips like the card, team colours, logos ===== */
+.vgs .vnb{padding:.65em .7em .5em;border:0;background:linear-gradient(rgba(5,6,10,.45),rgba(5,6,10,0))}
+#vg.vclear .vgs .vnb{background:linear-gradient(rgba(5,6,10,.45),rgba(5,6,10,0));border:0}
+.vgs .vnback{gap:.25em;padding:.4em .85em .4em .5em;border-radius:999px;background:rgba(6,7,12,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#fff;font-size:.78em;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.vgs .vnback svg{width:1.15em;height:1.15em}.vgs .vnback span{max-width:9em}
+.vgs .vnb .vsx{background:rgba(6,7,12,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.vnt{flex-direction:row;gap:.55em;align-items:center}.vnt>div{display:flex;flex-direction:column;align-items:center;min-width:0}
+.vnt b{font-size:.92em;font-weight:800;letter-spacing:.09em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.vnlg{display:flex;align-items:center}.vnlg .tb{width:1.55em;height:1.55em;margin-left:-.35em;box-shadow:0 0 0 2px rgba(10,12,20,.8)}.vnlg .tb:first-child{margin-left:0}
+/* home rows: glyph icons in their own colour, no boxes; live previews (logos, score) on the right */
+.vgs .vnl{background:rgba(6,7,12,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.vgs .vni{width:1.75em;height:1.75em;background:none;color:var(--ic);filter:drop-shadow(0 0 .5em color-mix(in srgb,var(--ic) 45%,transparent))}.vgs .vni svg{width:1.55em;height:1.55em}
+.vgs .vnr{padding:.72em .75em}.vgs .vnr+.vnr{box-shadow:inset 0 1px 0 0 rgba(255,255,255,.07)}
+.vnpv{display:inline-flex;align-items:center;gap:.3em}.vnpv .tb{width:1.6em;height:1.6em}.vnpv b{font-size:1.05em;color:#fff;font-weight:800;margin:0 .15em}
+.vnev{width:1.8em;height:1.8em;object-fit:contain}.vnag{width:1.8em;height:1.8em;border-radius:.45em;object-fit:cover;background:rgba(255,255,255,.1)}
+/* ===== More stats ===== */
+.vxs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.8em;margin:.2em 0 .8em}
+.vxt{display:flex;align-items:center;gap:.55em;min-width:0;cursor:pointer}.vxt.r{justify-content:flex-end}.vxt .tb{width:2.2em;height:2.2em;flex:none}
+.vxt b{font-size:1.02em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vxt b.lo{opacity:.55}
+.vxsc{display:flex;align-items:baseline;gap:.35em;font-size:2em;font-weight:800;font-variant-numeric:tabular-nums}.vxsc b.lo{opacity:.4}.vxsc i{font-style:normal;opacity:.35;font-size:.7em}
+.vxseg{display:flex;gap:.3em;padding:.25em;border-radius:999px;background:rgba(6,7,12,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);margin-bottom:.9em;overflow-x:auto;scrollbar-width:none}.vxseg::-webkit-scrollbar{display:none}
+.vxseg button{flex:1 0 auto;border:0;border-radius:999px;padding:.45em .9em;display:inline-flex;align-items:center;justify-content:center;gap:.45em;background:none;color:rgba(255,255,255,.75);font:700 .85em/1 -apple-system,system-ui,sans-serif;white-space:nowrap}
+.vxseg button small{font-size:.85em;opacity:.65;font-variant-numeric:tabular-nums}.vxseg button.on{background:#fff;color:#14101c}.vxseg button.on small{opacity:.7}.vxseg .ldot{width:.5em;height:.5em}
+.vxhs{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin-bottom:.9em}
+.vxh{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:.3em;padding:.6em .8em;border-radius:.9em;background:linear-gradient(120deg,color-mix(in srgb,var(--tc) 30%,rgba(6,7,12,.6)),rgba(6,7,12,.5));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.vxh>span{display:flex;align-items:center;gap:.45em;font-weight:800;font-size:.9em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vxh>span .tb{width:1.4em;height:1.4em;flex:none}
+.vxh>b{font-size:1.5em;font-weight:800;font-variant-numeric:tabular-nums;grid-row:1/3;grid-column:2;align-self:center}
+.vxh>div{display:flex;gap:.9em}.vxh i{font-style:normal;font-weight:800;font-size:.95em;font-variant-numeric:tabular-nums}.vxh i small{font-size:.66em;letter-spacing:.1em;color:var(--mu);margin-right:.35em}
+.vxsec{margin-bottom:.95em}.vxsec h6{display:flex;align-items:center;gap:.5em;margin:0 0 .5em;font-size:.72em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}.vxsec h6 .tb{width:1.5em;height:1.5em}
+.vxrd{padding:.55em .6em;border-radius:.8em;background:rgba(6,7,12,.45)}.vxrd .rds{gap:.22em}
+.vxkey{display:flex;flex-wrap:wrap;gap:.4em 1em;margin-top:.45em;font-size:.68em;color:var(--mu)}.vxkey span{display:inline-flex;align-items:center;gap:.3em}.vxkey .ri{width:1.1em;height:1.1em;color:rgba(255,255,255,.75)}
+.vxtm{padding:.5em .55em .35em;border-radius:.9em;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 22%,rgba(6,7,12,.55)),rgba(6,7,12,.45) 3.2em);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.vxtm h6{margin:.15em .2em .45em;color:#fff;font-size:.78em}
+.vxp{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto 3.1em;align-items:center;gap:.65em;padding:.42em .25em;border-top:1px solid rgba(255,255,255,.07)}
+.vxp img,.vxp .ag{width:2.2em;height:2.2em;border-radius:.55em;object-fit:cover;object-position:50% 12%;background:rgba(255,255,255,.1)}
+.vxp span{display:flex;flex-direction:column;min-width:0}.vxp b{font-size:.95em;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vxp small{font-size:.72em;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vxp em{font-style:normal;font-weight:750;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.55);font-size:.9em;white-space:nowrap}.vxp em i{font-style:normal;color:#fff}
+.vxp strong{justify-self:end;min-width:2.9em;text-align:center;padding:.22em .4em;border-radius:.5em;font-size:.95em;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.08)}
+.vxp strong.hi{background:rgba(48,209,88,.2);color:#7fe3a0}.vxp strong.lo{background:rgba(255,69,58,.16);color:#ff9a9a}
+.vxp.mvp b::after{content:'MVP';margin-left:.5em;padding:.05em .45em;border-radius:999px;font-size:.62em;letter-spacing:.08em;vertical-align:.15em;background:#ffd60a;color:#2a2000}
+.vxv{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:.45em}
+.vxv>div{display:flex;align-items:center;gap:.6em;padding:.55em .7em;border-radius:.8em;background:rgba(6,7,12,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.vxv em{font-style:normal;font-size:.72em;font-weight:800;color:var(--mu);width:1em}.vxv .tb,.vxv .vxv0{width:1.6em;height:1.6em;flex:none}
+.vxv span{display:flex;flex-direction:column}.vxv b{font-weight:800}.vxv small{font-size:.72em;font-weight:700}
+.vxv .ban small{color:#ff9a9a}.vxv .ban b{text-decoration:line-through;text-decoration-color:rgba(255,154,154,.6)}.vxv .pick small{color:#7fe3a0}.vxv .dec small{color:#ffd60a}
 .vdrow.go{cursor:pointer}.vdrow.go:active{background:rgba(255,255,255,.12)}.vdrow .vnc{margin-left:auto}.vdrow em+.vnc{margin-left:.3em}
 /* bracket in the menu: natural height and scrolls, so nothing gets cut off */
 .vdb.fill{overflow-y:auto}.vdb.fill>.vgp{flex:none;height:auto}.vdb.fill .bbw{display:flex;flex-direction:column;gap:.8em}.vdb.fill .bkw{flex:none;padding-bottom:.4em}.vdb.fill .bkb{justify-content:center;gap:.5em}.vdb.fill .swg{flex:none}
@@ -1145,39 +1190,46 @@ function navClose(){const sh=$('vgs');VN.stack=[];VD.v=null;vsBg();sh.classList.
 const vdOpen=(v,a)=>$('vgs').hidden?navOpen(v,a):navPush(v,a);
 const NV_T={home:'Valorant',match:'Match',post:'Result',team:'Team',ev:'Event',week:'Schedule',res:'Results',br:'Bracket',st:'Standings',top:'Top players'};
 function navTitle(e){return e.v==='team'?sn(e.a):e.v==='match'||e.v==='post'?(()=>{const m=vdFind(e.a);return m?sn(m.a)+' v '+sn(m.b):'Match'})():NV_T[e.v]||'Valorant'}
-const vdHead=(t,sub,chip)=>{VN.t=t;VN.sub=sub||'';VN.chip=chip||'';return ''};
-function navRender(dir,y){const sh=$('vgs');if(!VD.v)return;let h='';VN.t='';VN.sub='';VN.chip='';
+const vdHead=(t,sub,chip,lg)=>{VN.t=t;VN.sub=sub||'';VN.chip=chip||'';VN.lg=lg||'';return ''};
+function navRender(dir,y){const sh=$('vgs');if(!VD.v)return;let h='';VN.t='';VN.sub='';VN.chip='';VN.lg='';
   try{h=VD.v==='home'?vnHome():VD.v==='post'?vnPost():VD.v==='match'?vdMatch():VD.v==='team'?vdTeam(VD.a):VD.v==='ev'?vdEvent(VD.a):VD.v==='week'?vdWeek():VD.v==='res'?vnRes():VD.v==='br'?vnBr():VD.v==='st'?vdStand():vdTopHtml()}
   catch(e){logErr('Valorant screen',e);h='<div class="vdb"><p class="vde">This screen couldn’t load. It’ll try again on the next update.</p></div>'}
   const prev=VN.stack.length>1?navTitle(VN.stack[VN.stack.length-2]):'';
   const bar='<div class="vnb">'+(prev?'<button type="button" class="vnback" aria-label="Back to '+esc(prev)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>'+esc(prev)+'</span></button>':'<span></span>')+
-    '<div class="vnt"><b>'+(VN.chip==='lv'?'<span class="ldot"></span>':'')+esc(VN.t||navTitle({v:VD.v,a:VD.a}))+'</b>'+(VN.sub?'<small>'+VN.sub+'</small>':'')+'</div>'+
+    '<div class="vnt">'+(VN.lg?'<span class="vnlg">'+VN.lg+'</span>':'')+'<div><b>'+(VN.chip==='lv'?'<span class="ldot"></span>':'')+esc(VN.t||navTitle({v:VD.v,a:VD.a}))+'</b>'+(VN.sub?'<small>'+VN.sub+'</small>':'')+'</div></div>'+
     '<button type="button" class="vsx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>';
   const keep=dir==null?(sh.querySelector('.vdb')||{}).scrollTop||0:y||0;
   sh.innerHTML=bar+'<div class="vns'+(dir?' in-'+dir:'')+'">'+h+'</div>';
   const b=sh.querySelector('.vdb');if(b&&keep)b.scrollTop=keep;
-  if(VD.v==='br')requestAnimationFrame(vgBk);if(VD.v==='post')requestAnimationFrame(()=>{vgRail();vsFit()});vsBg();
+  if(VD.v==='br')requestAnimationFrame(vgBk);if(VD.v==='post')requestAnimationFrame(()=>{vgRail();vsFit()});requestAnimationFrame(vsBg);
   if(sh.hidden){sh.hidden=false;void sh.offsetWidth}sh.classList.add('on')}
 const vdRender=()=>navRender(null);
 /* swipe right to go back */
 (()=>{let x0=0,y0=0,ok=false;const sh=$('vgs');
-  sh.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;ok=!e.target.closest('.vdt,.vdsw')},{passive:true});
+  sh.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;ok=!e.target.closest('.vdt,.vdsw,.vxseg')},{passive:true});
   sh.addEventListener('touchend',e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);if(dx>70&&dy<45&&VN.stack.length>1)navBack()},{passive:true})})();
 
 /* home: list rows grouped into sections, each with a preview line and a chevron */
-const NI={live:'<circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/>',sched:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',res:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-  br:'<path d="M4 6h5v5H4zM4 13h5v5H4zM9 8.5h3.5v7H9M12.5 12H20"/>',ev:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',st:'<path d="M5 20V11M12 20V5M19 20v-6"/>',top:'<path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/>'};
-const navRow=(go,ic,col,t,sub,right)=>'<button type="button" class="vnr" data-go="'+esc(go)+'"><i class="vni" style="--ic:'+col+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+NI[ic]+'</svg></i><span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(right?'<em>'+right+'</em>':'')+'<svg class="vnc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>';
-function vnHome(){vdHead('Valorant',VAL.liveAll.length?VAL.liveAll.length+' live now':'VCT');let h='<div class="vdb">';
-  if(VAL.liveAll.length){h+='<div class="vng">Live now</div><div class="vnl">'+VAL.liveAll.map(m=>{const mp=m.mp||[],c=mp.find(x=>x.st==='l');
-    return navRow('match|'+m.id,'live','#ff4655',esc(sn(m.a))+' <i>'+esc(m.sa)+'–'+esc(m.sb)+'</i> '+esc(sn(m.b)),(c&&c.a!=null?esc(c.n)+' '+c.a+'–'+c.b+' · ':'')+esc(evNo(m.ev)),'')}).join('')+'</div>'}
+const NI={
+  sched:'<rect x="3.2" y="4.8" width="17.6" height="15.6" rx="3.2"/><path d="M3.2 9.6h17.6M8 2.8v4M16 2.8v4"/><circle cx="8.2" cy="13.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="12" cy="13.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="8.2" cy="17" r="1.05" fill="currentColor" stroke="none"/><circle cx="12" cy="17" r="1.05" fill="currentColor" stroke="none"/>',
+  res:'<path d="M7.5 3.8h9v5.4a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.6H4.6v1.2a3.3 3.3 0 0 0 3.3 3.3M16.5 5.6h2.9v1.2a3.3 3.3 0 0 1-3.3 3.3M12 13.7v3.5M8.4 20.4h7.2M9.6 20.4l.8-3.2h3.2l.8 3.2"/>',
+  br:'<path d="M3.5 5h4.5v4.6M3.5 14.4h4.5V9.6M8 9.6h4M3.5 19h4.5v-4.6M12 9.6v4.8M8 14.4h4M12 12h4.5M16.5 12v0M20.5 12h-4"/><circle cx="20" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+  ev:'<path d="M12 21s-6.6-5.6-6.6-11.1a6.6 6.6 0 0 1 13.2 0C18.6 15.4 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>',
+  st:'<path d="M8.6 20.2V9.4h6.8v10.8M2.8 20.2v-6.6h5.8M21.2 20.2v-4.4h-5.8M2 20.2h20"/><path d="M12 3.6l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3z" fill="currentColor" stroke="none"/>',
+  top:'<path d="M4 8.2l3.6 3 4.4-6.4 4.4 6.4 3.6-3-1.6 10H5.6z"/><path d="M6 20.4h12"/>'};
+const navRow=(go,ic,col,t,sub,right)=>'<button type="button" class="vnr" data-go="'+esc(go)+'" style="--ic:'+col+'"><i class="vni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+NI[ic]+'</svg></i><span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(right?'<em>'+right+'</em>':'')+'<svg class="vnc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>';
+const lg2=(a,b,mid)=>'<span class="vnpv">'+badge(a,VAL.logos[a],'','')+(mid?'<b>'+mid+'</b>':'')+badge(b,VAL.logos[b],'','')+'</span>';
+function vnHome(){vdHead('Valorant','Matches, tournaments and players');let h='<div class="vdb">';
   const nx=VAL.fu.filter(m=>m.ts>Date.now()).sort((a,b)=>a.ts-b.ts)[0],wk=VAL.fu.filter(m=>m.ts>Date.now()&&m.ts-Date.now()<7*864e5).length,lr=[...VAL.res][0];
-  h+='<div class="vng">Matches</div><div class="vnl">'+navRow('week','sched','#0a84ff','Schedule',nx?'Next: '+esc(sn(nx.a))+' vs '+esc(sn(nx.b))+' · '+esc(nzDay(nx.ts))+' '+esc(nzTime(nx.ts)):'Nothing scheduled',wk?wk+'':'')+
-    navRow('res','res','#30d158','Results',lr?esc(sn(lr.a))+' '+esc(lr.sa)+'–'+esc(lr.sb)+' '+esc(sn(lr.b)):'No recent results','')+'</div>';
-  const ev=vdEvName();
-  h+='<div class="vng">Tournament</div><div class="vnl">'+(VAL.br?navRow('br','br','#bf5af2','Bracket',esc(evNo(VAL.br.ev)),''):'')+(ev?navRow('ev|'+ev,'ev','#ff9f0a','Event',esc(evNo(ev)),''):'')+
-    navRow('st','st','#64d2ff','Standings',VAL.st?'VCT '+VAL.st.y+' circuit points':'Not published yet','')+'</div>';
-  const tp=vdTop();h+='<div class="vng">Players</div><div class="vnl">'+navRow('top','top','#ffd60a','Top players',tp.L.length?esc(tp.L[0].n)+' leads · '+tp.L[0].r.toFixed(2)+' rating':'After the next result','')+'</div>';
+  h+='<div class="vng">Matches</div><div class="vnl">'+
+    navRow('week','sched','#64d2ff','Schedule',nx?esc(sn(nx.a))+' vs '+esc(sn(nx.b))+' · '+esc(nzDay(nx.ts))+' '+esc(nzTime(nx.ts)):'Nothing scheduled',nx?lg2(nx.a,nx.b,''):'')+
+    navRow('res','res','#ffd60a','Results',lr?esc(sn(lr.a))+' vs '+esc(sn(lr.b))+' · '+esc(evNo(lr.ev)):'No recent results',lr?lg2(lr.a,lr.b,esc(lr.sa)+'–'+esc(lr.sb)):'')+'</div>';
+  const ev=vdEvName(),evl=ev&&(VAL.evl[ev]||VAL.vct);
+  h+='<div class="vng">Tournament</div><div class="vnl">'+(VAL.br?navRow('br','br','#bf8cff','Bracket',esc(evNo(VAL.br.ev)),''):'')+
+    (ev?navRow('ev|'+ev,'ev','#ff9f6b','Event',esc(evNo(ev)),evl&&!noLogo(evl)?'<img class="vnev" src="'+esc(evl)+'" alt="" loading="lazy">':''):'')+
+    navRow('st','st','#7fe3a0','Standings',VAL.st?'VCT '+VAL.st.y+' circuit points'+(VAL.st.rg[0]&&VAL.st.rg[0].t[0]?' · '+esc(VAL.st.rg[0].n)+' led by '+esc(sn(VAL.st.rg[0].t[0][0])):''):'Not published yet','')+'</div>';
+  const tp=vdTop(),ld=tp.L[0];
+  h+='<div class="vng">Players</div><div class="vnl">'+navRow('top','top','#ff8a94','Top players',ld?esc(ld.n)+' ('+esc(sn(ld.t))+') leads':'After the next result',ld?'<span class="vnpv">'+(ld.ag?'<img class="vnag" src="'+esc(agUrl(ld.ag))+'" alt="" loading="lazy">':'')+'<b>'+ld.r.toFixed(2)+'</b></span>':'')+'</div>';
   return h+'</div>'}
 
 /* results: every recent result by day; ones with full stats open them */
@@ -1207,9 +1259,11 @@ function vsFit(){const g=document.querySelector('#vgs .vpost .vgp'),l=g&&g.query
   const need=()=>{const k=l.children,f=k[0],z=k[k.length-1];return z.offsetTop+z.offsetHeight-f.offsetTop},bad=()=>need()>l.clientHeight+1;
   for(let k=0;k<18&&bad();k++){v-=.035;g.style.setProperty('--vf',v.toFixed(3))}}
 /* the card's live background (team colours + grain) shows through on a result page */
-function vsBg(){const e=$('vg'),m=VD.v==='post'&&!$('vgs').hidden&&[...VAL.res,...VAL.liveAll].find(x=>x.id===VD.a);
-  if(m){e.classList.add('lvg','vclear');e.style.setProperty('--ca',tcol(m.a));e.style.setProperty('--cb',tcol(m.b))}
-  else if(e.classList.contains('vclear')){e.classList.remove('vclear');vgGlow(RT.vg.items[RT.vg.i]||{})}}
+function vsBg(){const e=$('vg'),open=!$('vgs').hidden&&VD.v;
+  if(!open){if(e.classList.contains('vclear')){e.classList.remove('vclear');vgGlow(RT.vg.items[RT.vg.i]||{})}return}
+  const m=(VD.v==='post'||VD.v==='match')&&[...VAL.res,...VAL.liveAll].find(x=>x.id===VD.a);
+  const [a,b]=m?[tcol(m.a),tcol(m.b)]:VD.v==='team'?[tcol(VD.a),tcol(VD.a)]:['#c2303f','#26407a'];
+  e.classList.add('lvg','vclear');e.style.setProperty('--ca',a);e.style.setProperty('--cb',b)}
 /* bracket: the same bracket pages as the card, full size here, with tabs when there's a Swiss stage too */
 function vnBr(){const P=VAL.br?brPages(VAL.br):[];vdHead('Bracket',VAL.br?esc(evNo(VAL.br.ev)):'');if(!P.length)return '<div class="vdb"><p class="vde">The bracket appears once the event starts.</p></div>';
   const tabs=P.map((p,i)=>[String(i),p.t==='bs'?'Swiss':p.t==='bl'?'Lower':p.t==='bb'?'Playoffs':'Bracket']);if(VD.tab==null||!P[+VD.tab])VD.tab=String(P.length-1);const p=P[+VD.tab];
@@ -1222,28 +1276,34 @@ const tname=n=>'<span class="tnm" data-team="'+esc(n)+'">'+esc(sn(n))+(isFav(n)?
 
 /* 1. full match stats: per map scoreboard, halves, round timeline, veto */
 function vdFind(id){return [...VAL.liveAll,...VAL.res].find(m=>m.id===id)}
-function vdMatch(){const m=vdFind(VD.a);if(!m)return vdHead('Match','Finished')+'<div class="vdb"><p class="vde">This match isn’t in the latest data any more.</p></div>';
+function vdMatch(){const m=vdFind(VD.a);if(!m){vdHead('Match','Finished');return '<div class="vdb"><p class="vde">This match isn’t in the latest data any more.</p></div>'}
   const live=VAL.liveAll.includes(m),maps=(m.sm||[]).map(x=>({...x,done:1}));
   if(live){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'),c=mp[li];if(c&&!maps.some(x=>x.n===c.n))maps.push({n:c.n,a:c.a,b:c.b,pa:m.pl&&!m.nk?m.pl.a:null,pb:m.pl&&!m.nk?m.pl.b:null,rd:m.rd,lv:1})}
-  const tabs=maps.map((x,i)=>[String(i),(x.lv?'<span class="ldot"></span>':'')+esc(x.n)+(x.a!=null?' <small>'+x.a+'–'+x.b+'</small>':'')]);if(m.vt&&m.vt.length)tabs.push(['vt','Veto']);
+  const tabs=maps.map((x,i)=>[String(i),(x.lv?'<span class="ldot"></span>':'')+'<span>'+esc(x.n)+'</span>'+(x.a!=null?'<small>'+x.a+' – '+x.b+'</small>':'')]);if(m.vt&&m.vt.length)tabs.push(['vt','<span>Veto</span>']);
   if(VD.tab==null||!tabs.some(t=>t[0]===VD.tab))VD.tab=tabs.length?(maps.findIndex(x=>x.lv)>=0?String(maps.findIndex(x=>x.lv)):String(Math.max(0,maps.length-1))):'vt';
-  const A=+m.sa,B=+m.sb,hd=vdHead(live?'Live':'Result',esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph):''),live?'lv':'');
-  const top='<div class="vdm">'+tname(m.a)+'<b class="'+(A>B?'w':'')+'">'+esc(m.sa)+'</b><i>–</i><b class="'+(B>A?'w':'')+'">'+esc(m.sb)+'</b>'+tname(m.b)+'</div>';
-  if(!tabs.length)return hd+'<div class="vdb">'+top+'<p class="vde">No map stats yet. They appear as soon as VLR publishes them.</p></div>';
+  const A=+m.sa,B=+m.sb,L=n=>badge(n,VAL.logos[n],'','');
+  vdHead(live?'Live stats':'Match stats',esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph):''),live?'lv':'');
+  const top='<div class="vxs"><div class="vxt" data-team="'+esc(m.a)+'">'+badge(m.a,VAL.logos[m.a],'','',1)+'<b class="'+(B>A?'lo':'')+'">'+esc(sn(m.a))+'</b></div><div class="vxsc"><b class="'+(B>A?'lo':'')+'">'+esc(m.sa)+'</b><i>–</i><b class="'+(A>B?'lo':'')+'">'+esc(m.sb)+'</b></div><div class="vxt r" data-team="'+esc(m.b)+'"><b class="'+(A>B?'lo':'')+'">'+esc(sn(m.b))+'</b>'+badge(m.b,VAL.logos[m.b],'','',1)+'</div></div>';
+  if(!tabs.length)return '<div class="vdb">'+top+'<p class="vde">No map stats yet. They appear as soon as VLR publishes them.</p></div>';
+  const seg='<div class="vxseg">'+tabs.map(([k,l])=>'<button type="button" data-vt="'+esc(k)+'"'+(k===VD.tab?' class="on"':'')+'>'+l+'</button>').join('')+'</div>';
   let body='';
-  if(VD.tab==='vt')body='<div class="vdv">'+m.vt.map(v=>'<div class="'+(v[0]==='x'?'ban':v[0]==='p'?'pick':'dec')+'"><span>'+(v[0]==='x'?'Ban':v[0]==='p'?'Pick':'Decider')+'</span><b>'+esc(v[2])+'</b><em>'+esc(v[1]||'')+'</em></div>').join('')+'</div>';
+  if(VD.tab==='vt')body='<div class="vxv">'+m.vt.map((v,i)=>{const who=v[1]&&[m.a,m.b].find(t=>sn(t).toLowerCase().startsWith(v[1].toLowerCase())||(m.tg||[])[t===m.a?0:1]===v[1]);
+    return '<div class="'+(v[0]==='x'?'ban':v[0]==='p'?'pick':'dec')+'"><em>'+(i+1)+'</em>'+(who?badge(who,VAL.logos[who],'',''):'<i class="vxv0"></i>')+'<span><b>'+esc(v[2])+'</b><small>'+(v[0]==='x'?'Banned':v[0]==='p'?'Picked':'Decider')+(v[1]?' by '+esc(who?sn(who):v[1]):'')+'</small></span></div>'}).join('')+'</div>';
   else{const x=maps[+VD.tab],rd=x.rd||[],half=(t,sd)=>rd.filter(r=>r[0]===t&&r[2]===sd).length,hasSd=rd.some(r=>r[2]);
-    body=(hasSd?'<div class="vdh"><span>'+tdot(m.a)+esc(sn(m.a))+' <em>ATK</em> '+half('a','t')+' · <em>DEF</em> '+half('a','c')+'</span><span>'+tdot(m.b)+esc(sn(m.b))+' <em>ATK</em> '+half('b','t')+' · <em>DEF</em> '+half('b','c')+'</span></div>':'')+
-      (rd.length?'<div class="vdr">'+rd.map((r,i)=>(i===12||i===24?'<i class="sw"></i>':'')+'<i style="background:'+tcol(r[0]==='a'?m.a:m.b)+'" title="Round '+(i+1)+'"><svg class="ri"><use href="#ri-'+r[1]+'"/></svg></i>').join('')+'</div>':'')+
-      (x.pa&&x.pb?[['a',x.pa],['b',x.pb]].map(([t,P])=>{const hasR=P.some(p=>p.r!=null);
-        return '<table class="vds"><thead><tr><th>'+tdot(m[t])+esc(sn(m[t]))+'</th>'+(hasR?'<th>R</th><th>ACS</th>':'')+'<th>K / D / A</th>'+(hasR?'<th class="opt">KAST</th><th>ADR</th><th class="opt">FK</th>':'')+'</tr></thead><tbody>'+
-        P.slice().sort((p,q)=>(q.r??0)-(p.r??0)||(q.k??0)-(p.k??0)).map(p=>'<tr><td>'+(p.ag?'<img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy">':'')+esc(p.n)+'</td>'+(hasR?'<td class="'+(p.r>=1.2?'hi':p.r!=null&&p.r<.9?'lo':'')+'">'+(p.r!=null?p.r.toFixed(2):'–')+'</td><td>'+(p.acs??'–')+'</td>':'')+'<td>'+(p.k??'–')+' / '+(p.d??'–')+' / '+(p.a??'–')+'</td>'+(hasR?'<td class="opt">'+(p.kast!=null?p.kast+'%':'–')+'</td><td>'+(p.adr??'–')+'</td><td class="opt">'+(p.fk??'–')+'</td>':'')+'</tr>').join('')+'</tbody></table>'}).join(''):'<p class="vde">'+(x.lv?'VLR publishes player stats when this map ends.':'No player stats for this map.')+'</p>')}
-  return hd+'<div class="vdb">'+top+vdTabs(tabs,VD.tab)+body+'</div>'}
+    const hc=(t,n)=>'<div class="vxh" style="--tc:'+tcol(n)+'"><span>'+badge(n,VAL.logos[n],'','')+esc(sn(n))+'</span><b>'+((t==='a'?x.a:x.b)??'')+'</b><div><i><small>ATK</small>'+half(t,'t')+'</i><i><small>DEF</small>'+half(t,'c')+'</i></div></div>';
+    body=(hasSd?'<div class="vxhs">'+hc('a',m.a)+hc('b',m.b)+'</div>':'')+
+      (rd.length?'<div class="vxsec"><h6>Rounds</h6><div class="vxrd">'+rdStrip({...m,rd})+'</div><div class="vxkey"><span><svg class="ri"><use href="#ri-e"/></svg>Elimination</span><span><svg class="ri"><use href="#ri-b"/></svg>Spike detonated</span><span><svg class="ri"><use href="#ri-d"/></svg>Defused</span><span><svg class="ri"><use href="#ri-t"/></svg>Time ran out</span></div></div>':'')+
+      (x.pa&&x.pb?[[m.a,x.pa],[m.b,x.pb]].map(([n,P])=>'<div class="vxsec vxtm" style="--tc:'+tcol(n)+'"><h6>'+badge(n,VAL.logos[n],'','')+esc(sn(n))+'</h6>'+
+        P.slice().sort((p,q)=>(q.r??-1)-(p.r??-1)||(q.k??0)-(p.k??0)).map((p,i)=>'<div class="vxp'+(i===0&&p.r!=null?' mvp':'')+'">'+(p.ag?'<img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy">':'<i class="ag"></i>')+
+          '<span><b>'+esc(p.n)+'</b><small>'+[p.acs!=null?'ACS '+p.acs:'',p.adr!=null?'ADR '+p.adr:'',p.kast!=null?'KAST '+p.kast+'%':''].filter(Boolean).join(' · ')+'</small></span>'+
+          '<em><i>'+(p.k??'–')+'</i>/<i>'+(p.d??'–')+'</i>'+(p.a!=null?'/<i>'+p.a+'</i>':'')+'</em>'+(p.r!=null?'<strong class="'+(p.r>=1.15?'hi':p.r<.9?'lo':'')+'">'+p.r.toFixed(2)+'</strong>':'')+'</div>').join('')+'</div>').join('')
+        :'<p class="vde">'+(x.lv?'VLR publishes player stats when this map ends.':'No player stats for this map.')+'</p>')}
+  return '<div class="vdb">'+top+seg+body+'</div>'}
 
 /* 2. team page */
 function vdTeam(n){const t=VAL.teams[n],nx=[...VAL.liveAll.filter(m=>m.a===n||m.b===n).map(m=>({...m,lv:1})),...VAL.fu.filter(m=>(m.a===n||m.b===n)&&m.ts>Date.now())][0];
   const rk=t&&t.rk?'#'+t.rk.n+' '+esc(t.rk.rg)+' · '+t.rk.w+'W–'+t.rk.l+'L':'';
-  let h=vdHead(sn(n),rk||'Team')+'<div class="vdb"><div class="vdtm">'+badge(n,VAL.logos[n],'','',1)+'<div><b>'+esc(n)+(isFav(n)?' <em class="fv">★</em>':'')+'</b>'+(t&&t.rk?'<span>Rating '+esc(t.rk.rt)+'</span>':'')+'</div></div>';
+  let h=vdHead(sn(n),rk||'Team','',badge(n,VAL.logos[n],'',''))+'<div class="vdb"><div class="vdtm">'+badge(n,VAL.logos[n],'','',1)+'<div><b>'+esc(n)+(isFav(n)?' <em class="fv">★</em>':'')+'</b>'+(t&&t.rk?'<span>Rating '+esc(t.rk.rt)+'</span>':'')+'</div></div>';
   if(nx){const o=nx.a===n?nx.b:nx.a;h+='<h6>'+(nx.lv?'Playing now':'Next match')+'</h6><div class="vdrow">'+(nx.lv?'<span class="ldot"></span>':'<span class="vdtm2">'+esc(nzDay(nx.ts))+' '+esc(nzTime(nx.ts))+'</span>')+'vs '+tname(o)+'<em>'+esc(evNo(nx.ev))+'</em></div>'}
   if(!t)return h+'<p class="vde">The rest of this team’s page arrives with the next data update (a few minutes).</p></div>';
   if(t.rs&&t.rs.length)h+='<h6>Last '+t.rs.length+' results</h6><div class="vdrs">'+t.rs.map(r=>'<div class="'+(r.w?'w':'l')+'"><b>'+(r.w?'W':'L')+'</b><span>'+esc(r.s)+'</span>'+tname(r.o)+'</div>').join('')+'</div>';
@@ -1262,8 +1322,12 @@ function vdEvent(name){name=name||vdEvName();const e=vdEvInfo(name),hd=vdHead('E
   if(fmt.length)h+='<h6>Format</h6><p class="vdp">'+esc(fmt.join(' → ').replace(/ → (BO)/,', $1'))+(ks.has('g')||gfb?', ending in a grand final'+(gfb?' (BO'+esc(gfb)+')':''):'')+'.</p>';
   /* schedule by day (NZ time): live, upcoming, then results from the last two days */
   const all=[...VAL.liveAll.filter(m=>m.ev===name).map(m=>({...m,lv:1})),...VAL.fu.filter(m=>m.ev===name&&m.ts>Date.now()),...VAL.fr.filter(m=>m.ev===name&&Date.now()-m.ts<2*864e5).map(m=>({...m,rs:1}))].sort((a,b)=>(a.rs?1:0)-(b.rs?1:0)||(a.rs?b.ts-a.ts:a.ts-b.ts));
-  if(all.length){let day='';h+='<h6>Schedule · NZ time</h6>';for(const m of all){const d=m.lv?'Live now':m.rs?'Recent results':nzDay(m.ts);if(d!==day){day=d;h+='<div class="vdday">'+esc(d)+'</div>'}
-    h+='<div class="vdrow">'+(m.lv?'<span class="ldot"></span>':m.rs?'<span class="vdtm2">'+esc(m.sa)+'–'+esc(m.sb)+'</span>':'<span class="vdtm2">'+esc(nzTime(m.ts))+'</span>')+tname(m.a)+' <i>vs</i> '+tname(m.b)+(m.ph?'<em>'+esc(m.ph)+'</em>':'')+'</div>'}}
+  if(all.length){let day='',open=false;h+='<h6>Schedule · NZ time</h6>';for(const m of all){const d=m.lv?'Live now':m.rs?'Recent results':nzDay(m.ts);if(d!==day){day=d;h+=(open?'</div>':'')+'<div class="vng">'+esc(d)+'</div><div class="vl vml">';open=true}
+    const A=+m.sa,B=+m.sb;
+    if(m.rs)h+='<div class="vb tw" style="'+tw(m,A>B?1:B>A?2:0)+'"><div class="vp">'+side(m.a,0,B>A,'',m.ev)+scoreC(m,0)+side(m.b,1,A>B,'',m.ev)+'</div></div>';
+    else if(m.lv)h+='<div class="vp nx tw go" style="'+tw(m)+'" data-go="match|'+esc(m.id)+'">'+side(m.a,0,0,'',m.ev)+'<div class="vtc"><div class="sc2"><b class="'+(A>B?'w':'')+'">'+esc(m.sa)+'</b><b class="'+(B>A?'w':'')+'">'+esc(m.sb)+'</b></div></div>'+side(m.b,1,0,'',m.ev)+'</div>';
+    else h+='<div class="vp nx tw" style="'+tw(m)+'">'+side(m.a,0,0,'',m.ev)+'<div class="vtc"><div class="vt">'+esc(nzTime(m.ts))+'</div><div class="vd cdn" data-ts="'+m.ts+'">in '+cdTxt(m.ts)+'</div></div>'+side(m.b,1,0,'',m.ev)+'</div>'}
+    h+=(open?'</div>':'')}
   if(e&&e.pd&&e.pd.some(x=>x[2]||x[1]&&x[1]!=='-'))h+='<h6>Placements</h6><div class="vdpd">'+e.pd.map(x=>'<div><b>'+esc(x[0])+'</b>'+(x[2]?tname(x[2]):'<span class="tbd">TBD</span>')+'<em>'+esc(x[1]&&x[1]!=='-'?x[1]:'')+'</em></div>').join('')+'</div>';
   if(!e)h+='<p class="vde">Dates, prize pool and placements arrive with the next data update.</p>';
   return h+'</div>'}
