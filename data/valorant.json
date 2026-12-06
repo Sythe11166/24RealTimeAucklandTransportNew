@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T09:08:49.243Z",
+ "updated": "2026-12-06T09:10:36.381Z",
  "live": [
   {
    "id": "795642",
@@ -383,31 +383,97 @@
     "VL"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "795971",
    "a": "SCARZ",
    "b": "REJECT",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Lower Round 3",
    "ts": 1796548200000,
    "url": "https://www.vlr.gg/795971/scarz-vs-reject-vct-2027-pacific-kickoff-japan-qualifier-lr3",
-   "h2h": {
-    "a": 4,
-    "b": 7
-   },
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
+   "bo": "3",
    "tid": [
     "/team/282/scarz",
     "/team/104/reject"
    ],
-   "fz": 1
-  },
+   "h2h": {
+    "a": 4,
+    "b": 7
+   },
+   "pl": {
+    "a": [
+     {
+      "n": "SacrificE",
+      "ag": ""
+     },
+     {
+      "n": "YamadaTaroNO1",
+      "ag": ""
+     },
+     {
+      "n": "thiefy",
+      "ag": ""
+     },
+     {
+      "n": "gray",
+      "ag": ""
+     },
+     {
+      "n": "yamahamu",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Yoshiii",
+      "ag": ""
+     },
+     {
+      "n": "BRIAN",
+      "ag": ""
+     },
+     {
+      "n": "Pkm",
+      "ag": ""
+     },
+     {
+      "n": "Jremy",
+      "ag": ""
+     },
+     {
+      "n": "Dep",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "SZ",
+    "RC"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "797266",
    "a": "FNATIC",
@@ -457,7 +523,14 @@
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
    "ph": "Playoffs–Grand Final",
    "ts": 1796572800000,
-   "url": "https://www.vlr.gg/792551/mix-my-miks-vs-no-org-no-problem-vct-2027-emea-kickoff-mena-qualifier-playoffs-gf"
+   "url": "https://www.vlr.gg/792551/mix-my-miks-vs-no-org-no-problem-vct-2027-emea-kickoff-mena-qualifier-playoffs-gf",
+   "bo": "3",
+   "evu": "/event/3167/vct-2027-emea-kickoff-mena-qualifier/playoffs",
+   "tid": [
+    "/team/23069/mix-my-miks",
+    "/team/24602/no-org-no-problem"
+   ],
+   "fz": 1
   },
   {
    "id": "792055",
@@ -512,7 +585,11 @@
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
    "ts": 1796630400000,
-   "url": "https://www.vlr.gg/798083/boom-team-secret-vs-xipto-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf"
+   "url": "https://www.vlr.gg/798083/boom-team-secret-vs-xipto-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
+   "tid": [
+    "/team/25492/boom-team-secret",
+    "/team/17167/xipto-esports"
+   ]
   },
   {
    "id": "798084",
@@ -546,6 +623,17 @@
    "ph": "Main Event–Upper Quarterfinals",
    "ts": 1796713800000,
    "url": "https://www.vlr.gg/798086/jade-lions-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf"
+  },
+  {
+   "id": "795965",
+   "a": "Murash Gaming",
+   "b": "QT DIG∞",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
+   "ph": "Playoffs–Upper Final",
+   "ts": 1796965800000,
+   "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf"
   }
  ],
  "results": [
@@ -9096,7 +9184,9 @@
   "2Game Esports": "https://owcdn.net/img/67725c368d524.png",
   "YFP": "https://owcdn.net/img/677826ad11d3b.png",
   "LEONES": "https://owcdn.net/img/6b08e649e523c.png",
-  "9z Globant": "https://owcdn.net/img/65e447b0c2415.png"
+  "9z Globant": "https://owcdn.net/img/65e447b0c2415.png",
+  "BOOM Team Secret": "",
+  "Xipto Esports": "https://owcdn.net/img/67742094e5e85.png"
  },
  "colors": {
   "Shopify Rebellion Black": "",
@@ -9123,7 +9213,8 @@
   "2Game Esports": "#7a4bfb",
   "YFP": "#1031e1",
   "LEONES": "#945634",
-  "9z Globant": ""
+  "9z Globant": "",
+  "Xipto Esports": "#be0000"
  },
  "agents": {
   "gekko": {
@@ -9258,7 +9349,8 @@
   "Shanghai Esports Masters 2026": "https://owcdn.net/img/673c4d9940f93.png",
   "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
   "VCT 2027: EMEA Kickoff - Türkiye Qualifier": "https://owcdn.net/img/65ab59620a233.png",
-  "VCT 2027: EMEA Kickoff - MENA Qualifier": "https://owcdn.net/img/65ab59620a233.png"
+  "VCT 2027: EMEA Kickoff - MENA Qualifier": "https://owcdn.net/img/65ab59620a233.png",
+  "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs": "https://owcdn.net/img/640f5ae002674.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -9576,14 +9668,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "795971",
-   "a": "SCARZ",
-   "b": "REJECT",
-   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ph": "Playoffs–Lower Round 3",
-   "ts": 1796548200000
-  },
   {
    "id": "797266",
    "a": "FNATIC",
@@ -12641,6 +12725,426 @@
      "df": 50
     }
    ]
+  },
+  "Mix My Miks": {
+   "u": "/team/23069/mix-my-miks",
+   "at": 1796548229628,
+   "rk": {
+    "n": 22,
+    "rg": "Europe",
+    "rt": "1642",
+    "w": 14,
+    "l": 4
+   },
+   "ro": [
+    {
+     "n": "nysHAA"
+    },
+    {
+     "n": "ip0TT"
+    },
+    {
+     "n": "Yuta"
+    },
+    {
+     "n": "Neptunee"
+    },
+    {
+     "n": "Tr0mA"
+    },
+    {
+     "n": "fistie",
+     "r": "head coach"
+    },
+    {
+     "n": "Njoy",
+     "r": "coach"
+    }
+   ],
+   "rs": [
+    {
+     "o": "Gamax Esports",
+     "s": "2–1",
+     "w": 1,
+     "d": "2026-11-21"
+    },
+    {
+     "o": "BAAM Esports",
+     "s": "2–1",
+     "w": 1,
+     "d": "2026-11-11"
+    },
+    {
+     "o": "R8 Esports",
+     "s": "2–1",
+     "w": 1,
+     "d": "2026-11-11"
+    },
+    {
+     "o": "Homixculus",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-10"
+    },
+    {
+     "o": "Exclamationmarks",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-10"
+    }
+   ],
+   "mp": [
+    {
+     "n": "Haven",
+     "g": 11,
+     "w": 55,
+     "at": 55,
+     "df": 52
+    },
+    {
+     "n": "Lotus",
+     "g": 7,
+     "w": 71,
+     "at": 68,
+     "df": 46
+    },
+    {
+     "n": "Sunset",
+     "g": 5,
+     "w": 100,
+     "at": 58,
+     "df": 71
+    },
+    {
+     "n": "Abyss",
+     "g": 5,
+     "w": 80,
+     "at": 59,
+     "df": 55
+    },
+    {
+     "n": "Corrode",
+     "g": 5,
+     "w": 80,
+     "at": 69,
+     "df": 49
+    },
+    {
+     "n": "Bind",
+     "g": 3,
+     "w": 67,
+     "at": 62,
+     "df": 50
+    },
+    {
+     "n": "Split",
+     "g": 2,
+     "w": 50,
+     "at": 54,
+     "df": 33
+    },
+    {
+     "n": "Ascent",
+     "g": 2,
+     "w": 50,
+     "at": 26,
+     "df": 67
+    },
+    {
+     "n": "Summit",
+     "g": 1,
+     "w": 0,
+     "at": 42,
+     "df": 50
+    }
+   ]
+  },
+  "No Org No Problem": {
+   "u": "/team/24602/no-org-no-problem",
+   "at": 1796548231536,
+   "rk": {
+    "n": 2,
+    "rg": "MENA",
+    "rt": "1665",
+    "w": 6,
+    "l": 0
+   },
+   "ro": [
+    {
+     "n": "SpYzera"
+    },
+    {
+     "n": "AL7B"
+    },
+    {
+     "n": "Avvix"
+    },
+    {
+     "n": "yellowflash"
+    },
+    {
+     "n": "Sand"
+    }
+   ],
+   "rs": [
+    {
+     "o": "Stallions Esports",
+     "s": "2–1",
+     "w": 1,
+     "d": "2026-11-21"
+    },
+    {
+     "o": "The Spiders",
+     "s": "2–1",
+     "w": 1,
+     "d": "2026-11-11"
+    },
+    {
+     "o": "Authority",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-11"
+    },
+    {
+     "o": "winnable",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-10"
+    },
+    {
+     "o": "invictus",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-10"
+    }
+   ],
+   "mp": [
+    {
+     "n": "Sunset",
+     "g": 5,
+     "w": 80,
+     "at": 47,
+     "df": 70
+    },
+    {
+     "n": "Bind",
+     "g": 4,
+     "w": 75,
+     "at": 56,
+     "df": 69
+    },
+    {
+     "n": "Haven",
+     "g": 2,
+     "w": 100,
+     "at": 59,
+     "df": 57
+    },
+    {
+     "n": "Corrode",
+     "g": 2,
+     "w": 100,
+     "at": 59,
+     "df": 68
+    },
+    {
+     "n": "Lotus",
+     "g": 1,
+     "w": 100,
+     "at": 67,
+     "df": 50
+    }
+   ]
+  },
+  "BOOM Team Secret": {
+   "u": "/team/25492/boom-team-secret",
+   "at": 1796548233412,
+   "ro": [
+    {
+     "n": "NcSlasher"
+    },
+    {
+     "n": "natz"
+    },
+    {
+     "n": "Xan"
+    },
+    {
+     "n": "Iceyyy"
+    },
+    {
+     "n": "kellyS"
+    },
+    {
+     "n": "Mycroft",
+     "r": "manager"
+    },
+    {
+     "n": "Meow",
+     "r": "coach"
+    }
+   ],
+   "rs": [
+    {
+     "o": "Hertz Esport",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-22"
+    }
+   ],
+   "mp": [
+    {
+     "n": "Bind",
+     "g": 1,
+     "w": 100,
+     "at": 50,
+     "df": 78
+    },
+    {
+     "n": "Corrode",
+     "g": 1,
+     "w": 100,
+     "at": 83,
+     "df": 60
+    }
+   ]
+  },
+  "Xipto Esports": {
+   "u": "/team/17167/xipto-esports",
+   "at": 1796548235331,
+   "ro": [
+    {
+     "n": "canady"
+    },
+    {
+     "n": "doffy"
+    },
+    {
+     "n": "aLerT"
+    },
+    {
+     "n": "Surf"
+    },
+    {
+     "n": "endoist"
+    },
+    {
+     "n": "ASI",
+     "r": "coach"
+    },
+    {
+     "n": "PoomOneLove",
+     "r": "assistant coach"
+    },
+    {
+     "n": "bnwgiggs",
+     "r": "staff"
+    }
+   ],
+   "rs": [
+    {
+     "o": "GODX",
+     "s": "2–1",
+     "w": 1,
+     "d": "2026-11-30"
+    },
+    {
+     "o": "GODX",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-29"
+    },
+    {
+     "o": "MF TEAM",
+     "s": "2–0",
+     "w": 1,
+     "d": "2026-11-28"
+    },
+    {
+     "o": "MF TEAM",
+     "s": "2–1",
+     "w": 1,
+     "d": "2026-11-27"
+    },
+    {
+     "o": "GODX",
+     "s": "2–1",
+     "w": 1,
+     "d": "2026-11-27"
+    }
+   ],
+   "mp": [
+    {
+     "n": "Haven",
+     "g": 31,
+     "w": 61,
+     "at": 59,
+     "df": 53
+    },
+    {
+     "n": "Lotus",
+     "g": 23,
+     "w": 74,
+     "at": 58,
+     "df": 54
+    },
+    {
+     "n": "Split",
+     "g": 21,
+     "w": 71,
+     "at": 55,
+     "df": 67
+    },
+    {
+     "n": "Pearl",
+     "g": 17,
+     "w": 71,
+     "at": 56,
+     "df": 57
+    },
+    {
+     "n": "Icebox",
+     "g": 13,
+     "w": 69,
+     "at": 63,
+     "df": 48
+    },
+    {
+     "n": "Ascent",
+     "g": 11,
+     "w": 64,
+     "at": 46,
+     "df": 58
+    },
+    {
+     "n": "Sunset",
+     "g": 10,
+     "w": 50,
+     "at": 61,
+     "df": 45
+    },
+    {
+     "n": "Abyss",
+     "g": 10,
+     "w": 70,
+     "at": 62,
+     "df": 44
+    },
+    {
+     "n": "Corrode",
+     "g": 9,
+     "w": 78,
+     "at": 49,
+     "df": 62
+    },
+    {
+     "n": "Bind",
+     "g": 8,
+     "w": 13,
+     "at": 42,
+     "df": 32
+    }
+   ]
   }
  },
  "tid": {
@@ -12665,7 +13169,11 @@
   "M&M": "/team/26034/m-m",
   "Seventh Letter Gaming": "/team/24330/seventh-letter-gaming",
   "Jade Lions": "/team/22130/jade-lions",
-  "FNATIC": "/team/2593/fnatic"
+  "FNATIC": "/team/2593/fnatic",
+  "Mix My Miks": "/team/23069/mix-my-miks",
+  "No Org No Problem": "/team/24602/no-org-no-problem",
+  "BOOM Team Secret": "/team/25492/boom-team-secret",
+  "Xipto Esports": "/team/17167/xipto-esports"
  },
  "evi": {
   "3167": {
