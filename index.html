@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Today">
 <meta name="theme-color" content="#0a1226">
 <title>Today · Auckland</title>
@@ -20,6 +20,10 @@ body{position:fixed;inset:0;width:100%;background:radial-gradient(60% 50% at 12%
 @keyframes gl{0%{transform:translate3d(18vw,16vh,0)}22%{transform:translate3d(80vw,26vh,0) scale(1.1)}46%{transform:translate3d(62vw,82vh,0)}72%{transform:translate3d(14vw,72vh,0) scale(.94)}100%{transform:translate3d(46vw,42vh,0) scale(1.04)}}
 .stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--stars);transition:opacity 3s;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 12%,#fff,transparent),radial-gradient(1px 1px at 61% 38%,#fff,transparent),radial-gradient(1.5px 1.5px at 77% 74%,#fff,transparent),radial-gradient(1px 1px at 88% 22%,#fff,transparent),radial-gradient(1px 1px at 5% 84%,#fff,transparent),radial-gradient(1.5px 1.5px at 53% 90%,#fff,transparent),radial-gradient(1px 1px at 36% 40%,#fff,transparent),radial-gradient(1px 1px at 93% 58%,#fff,transparent)}
 #fx{position:fixed;left:0;top:0;z-index:1;pointer-events:none}
+/* Home Screen app: WebKit bug 254868 makes 100% / inset:0 / fill-available a status bar too short there, leaving a
+   blank strip at the bottom. 100vh is the true height in that mode, so the page is sized to it (see vhFit). */
+html.vhfit,html.vhfit body{height:var(--vhfit)}html.vhfit body{bottom:auto}
+html.vhfit .stars,html.vhfit #nite{bottom:auto;height:var(--vhfit)}
 /* layout: large (weather, bus, Valorant), medium (news, quote), small (Valorant tile); the island grows its own row so widgets squish instead of being covered */
 main{--ih:116px;transition:--ih .75s cubic-bezier(.22,.9,.3,1);position:absolute;inset:0;z-index:2;height:auto;display:grid;gap:var(--gap);grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr)) var(--ih);grid-template-areas:"w w w w w w w b b b b b" "w w w w w w w b b b b b" "v v v v v n n n n n n n" "v v v v v q q q q q q q" "i i i i i i i i i i i i";padding:max(32px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
 #app.ex{--ih:196px}
@@ -675,6 +679,14 @@ const DPR={k:'',force:0,n:0,t:0};
 const IS={W:null,svc:[],next:null,qs:[],qerr:'',mk:{open:false,txt:'US market'},alerts:[],news:[]},D={};
 /* ---------- error boundary: a failing widget is logged to Diagnostics and never takes the rest of the page with it ---------- */
 const ERRS=[];
+/* measure what 100vh, the safe areas and the window really are, and use 100vh only when it's the known
+   status-bar-sized shortfall (never more than 64px, so it can't push the island off screen like a guess could) */
+const STANDALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+function vhFit(){try{const p=document.createElement('div');p.style.cssText='position:fixed;top:0;left:0;width:0;height:100vh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;box-sizing:content-box';document.body.appendChild(p);
+  const vh=p.clientHeight-(parseFloat(getComputedStyle(p).paddingTop)||0)-(parseFloat(getComputedStyle(p).paddingBottom)||0),st=parseFloat(getComputedStyle(p).paddingTop)||0,sb=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
+  const gap=Math.round(vh-innerHeight),on=STANDALONE&&gap>2&&gap<=64;document.documentElement.classList.toggle('vhfit',on);document.documentElement.style.setProperty('--vhfit',(on?vh:innerHeight)+'px');
+  D['screen fit']=(STANDALONE?'Home Screen app':'Safari')+' · window '+innerWidth+'×'+innerHeight+' · 100vh '+Math.round(vh)+' · screen '+screen.width+'×'+screen.height+' · safe area top '+st+' bottom '+sb+' · '+(on?'filled '+gap+'px gap':gap>64?'gap '+gap+'px too big, left alone':'no gap')}catch(e){}}
+vhFit();
 function logErr(w,e){try{const m=String((e&&e.message)||e||'Unknown error').slice(0,160),loc=String((e&&e.stack)||'').split('\n').find(l=>/:\d+:\d+/.test(l))||'';ERRS.unshift({t:Date.now(),w,m,loc:loc.trim().replace(/^.*\//,'').slice(-40)});ERRS.length=Math.min(ERRS.length,30);D['error · '+w]=m;isoon()}catch(_){}}
 const safe=(w,f)=>{try{return f()}catch(e){logErr(w,e)}};
 const down=(box,w)=>{const b=box&&$(box);if(b&&!b.children.length)b.innerHTML='<div class="wdn"><b>'+w+' unavailable</b><small>Details in Diagnostics</small></div>'};
@@ -762,7 +774,7 @@ function applyEco(){ECO=LS.g('eco','1')==='1';document.body.classList.toggle('ec
 applyEco();
 const fxc=$('fx'),fx=fxc.getContext('2d');let FW=0,FH=0,FP=[],FM='none',FN=0,FL=0,FT=0,NX=4,raf=0;
 function fxSet(m,n){FM=m;FN=n;const k=innerWidth*innerHeight/800000*.6;FP=Array.from({length:Math.round(n*k*(ECO?.6:1))},()=>({x:Math.random()*FW,y:Math.random()*FH,v:.6+Math.random()*.8,r:Math.random()}))}
-function fxSize(){FW=fxc.width=innerWidth;FH=fxc.height=innerHeight;fxSet(FM,FN)}
+function fxSize(){FW=fxc.width=innerWidth;FH=fxc.height=document.documentElement.classList.contains('vhfit')?parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vhfit'))||innerHeight:innerHeight;fxSet(FM,FN)}
 let fxTm=0;const fxStop=()=>{cancelAnimationFrame(raf);clearTimeout(fxTm)},fxOk=()=>!ECO||LS.g('fx','0')==='1';
 function fxLoop(t){try{fxFrame(t)}catch(e){logErr('Weather effects',e);FM='none';fxStop()}}
 function fxFrame(t){
@@ -1672,7 +1684,7 @@ let stDown=null;$('dlg').addEventListener('pointerdown',e=>{stDown=e.target});$(
 $('upd').onclick=()=>openSet('diag');
 $('gear').onclick=()=>openSet();$('ngear').onclick=()=>openSet();
 function srcReport(){return Object.values(SRC).map(x=>x.bad?'⚠ '+x.n+': failing since '+hmt(x.bad/1000)+(x.msg?' ('+x.msg+')':''):x.ok?'✓ '+x.n+': OK, last '+hmt(x.ok/1000):'· '+x.n+': not loaded yet').join('\n')}
-let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{setK();fxSize();fxStart();refitAll();ilRefreshAll()},200)});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{vhFit();setK();fxSize();fxStart();refitAll();ilRefreshAll()},200)});
 fxSize();tick();schedTick();ilInit();minuteChecks();
 weather=guard('Weather',weather,'wb');reddit=guard('Reddit',reddit,'tb');tmRender=guard('Tomorrow',tmRender,'tb');stocks=guard('Stocks',stocks);buses=guard('Bus times',buses,'bl');news=guard('News',news,'nb');valData=guard('Valorant',valData,'vgb');valRender=guard('Valorant',valRender,'vgb');quote=guard('Quote',quote,'qb');newsRender=guard('News',newsRender,'nb');wxNotify=guard('Alerts',wxNotify);ilRefresh=guard('Island',ilRefresh);dimCalc=guard('Night screen',dimCalc);niteRender=guard('Night screen',niteRender);tmRender=guard('Tomorrow',tmRender,'tb');
 /* a widget that never produced anything shows a calm "unavailable" card instead of an empty hole */
