@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:08:04.422Z",
+ "updated": "2026-12-06T20:09:47.324Z",
  "live": [
   {
    "id": "792551",
@@ -345,21 +345,13 @@
        "d": 9,
        "a": 8,
        "ag": "neon",
+       "r": 2.16,
+       "acs": 403,
        "kast": 90,
+       "adr": 247,
        "hs": 43,
        "fk": 7,
        "fd": 0
-      },
-      {
-       "n": "Tr0mA",
-       "k": 18,
-       "d": 12,
-       "a": 1,
-       "ag": "waylay",
-       "kast": 70,
-       "hs": 34,
-       "fk": 2,
-       "fd": 4
       },
       {
        "n": "Neptunee",
@@ -367,10 +359,27 @@
        "d": 12,
        "a": 4,
        "ag": "cypher",
+       "r": 1.2,
+       "acs": 240,
        "kast": 80,
+       "adr": 154,
        "hs": 26,
        "fk": 0,
        "fd": 1
+      },
+      {
+       "n": "Tr0mA",
+       "k": 18,
+       "d": 12,
+       "a": 1,
+       "ag": "waylay",
+       "r": 1.17,
+       "acs": 225,
+       "kast": 70,
+       "adr": 138,
+       "hs": 34,
+       "fk": 2,
+       "fd": 4
       },
       {
        "n": "Yuta",
@@ -378,7 +387,10 @@
        "d": 12,
        "a": 7,
        "ag": "omen",
+       "r": 0.84,
+       "acs": 148,
        "kast": 70,
+       "adr": 97,
        "hs": 42,
        "fk": 1,
        "fd": 2
@@ -389,7 +401,10 @@
        "d": 14,
        "a": 4,
        "ag": "sova",
+       "r": 0.54,
+       "acs": 107,
        "kast": 70,
+       "adr": 83,
        "hs": 26,
        "fk": 2,
        "fd": 1
@@ -397,26 +412,32 @@
      ],
      "pb": [
       {
-       "n": "Susano",
-       "k": 16,
-       "d": 17,
-       "a": 4,
-       "ag": "yoru",
-       "kast": 50,
-       "hs": 40,
-       "fk": 3,
-       "fd": 1
-      },
-      {
        "n": "Avvix",
        "k": 15,
        "d": 14,
        "a": 4,
        "ag": "sova",
+       "r": 1.24,
+       "acs": 235,
        "kast": 65,
+       "adr": 160,
        "hs": 31,
        "fk": 1,
        "fd": 0
+      },
+      {
+       "n": "Susano",
+       "k": 16,
+       "d": 17,
+       "a": 4,
+       "ag": "yoru",
+       "r": 0.95,
+       "acs": 246,
+       "kast": 50,
+       "adr": 157,
+       "hs": 40,
+       "fk": 3,
+       "fd": 1
       },
       {
        "n": "Sand",
@@ -424,7 +445,10 @@
        "d": 15,
        "a": 4,
        "ag": "chamber",
+       "r": 0.94,
+       "acs": 192,
        "kast": 70,
+       "adr": 129,
        "hs": 24,
        "fk": 4,
        "fd": 3
@@ -435,7 +459,10 @@
        "d": 18,
        "a": 5,
        "ag": "astra",
+       "r": 0.61,
+       "acs": 131,
        "kast": 55,
+       "adr": 90,
        "hs": 33,
        "fk": 0,
        "fd": 0
@@ -446,7 +473,10 @@
        "d": 19,
        "a": 5,
        "ag": "neon",
+       "r": 0.23,
+       "acs": 97,
        "kast": 50,
+       "adr": 66,
        "hs": 22,
        "fk": 0,
        "fd": 8
@@ -10107,7 +10137,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796469000000
+   "ts": 1796465400000
   },
   {
    "id": "796659",
@@ -11866,7 +11896,7 @@
   },
   "DetonatioN FocusMe": {
    "u": "/team/278/detonation-focusme",
-   "at": 1796544515390,
+   "at": 1796587783059,
    "ro": [
     {
      "n": "Minty"
@@ -11907,7 +11937,7 @@
      "o": "amenochihare",
      "s": "2–1",
      "w": 1,
-     "d": "2026-12-04"
+     "d": "2026-12-03"
     },
     {
      "o": "Murash Gaming",
@@ -14987,7 +15017,7 @@
   "3183": {
    "u": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs",
    "n": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "at": 1796566083626,
+   "at": 1796587785350,
    "t": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "dt": "Nov 20 – Dec 6, 2026",
    "pz": "TBD",
@@ -15037,7 +15067,7 @@
   "3184": {
    "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs",
    "n": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "at": 1796566084547,
+   "at": 1796587786335,
    "t": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "dt": "Nov 20 – Dec 6, 2026",
    "pz": "TBD",
@@ -15055,19 +15085,19 @@
     [
      "3rd",
      "-",
-     ""
+     "Contra"
     ],
     [
      "4th",
      "-",
-     ""
+     "Chivas Esports"
     ]
    ]
   },
   "3185": {
    "u": "/event/3185/vct-2027-america-kickoff-latam-south-qualifier-playoffs",
    "n": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "at": 1796566085466,
+   "at": 1796587787317,
    "t": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
    "dt": "Nov 21 – Dec 6, 2026",
    "pz": "TBD",
@@ -15085,12 +15115,12 @@
     [
      "3rd",
      "-",
-     ""
+     "University War"
     ],
     [
      "4th",
      "-",
-     ""
+     "ARG.MIX"
     ]
    ]
   },
