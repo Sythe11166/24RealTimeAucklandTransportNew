@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T16:04:02.562Z",
+ "updated": "2026-12-06T16:05:38.984Z",
  "live": [
   {
    "id": "794135",
@@ -21,7 +21,7 @@
     {
      "n": "Corrode",
      "a": 2,
-     "b": 1,
+     "b": 2,
      "st": "l"
     },
     {
@@ -321,112 +321,112 @@
     "a": [
      {
       "n": "Zeask",
-      "k": 6,
-      "d": 2,
+      "k": 8,
+      "d": 3,
       "a": 1,
       "ag": "waylay",
-      "kast": 67,
-      "hs": 21,
+      "kast": 75,
+      "hs": 25,
       "fk": 2,
       "fd": 1
      },
      {
       "n": "Padisah",
       "k": 3,
-      "d": 2,
+      "d": 3,
       "a": 2,
       "ag": "yoru",
-      "kast": 67,
+      "kast": 75,
       "hs": 50,
       "fk": 1,
       "fd": 0
      },
      {
-      "n": "Slaughter",
+      "n": "WerlasS",
       "k": 2,
       "d": 2,
-      "a": 5,
-      "ag": "omen",
-      "kast": 67,
-      "hs": 31,
+      "a": 1,
+      "ag": "viper",
+      "kast": 100,
+      "hs": 75,
       "fk": 0,
       "fd": 0
      },
      {
-      "n": "WerlasS",
-      "k": 1,
-      "d": 1,
-      "a": 0,
-      "ag": "viper",
-      "kast": 100,
-      "hs": 100,
+      "n": "Slaughter",
+      "k": 2,
+      "d": 3,
+      "a": 5,
+      "ag": "omen",
+      "kast": 50,
+      "hs": 31,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "nekky",
       "k": 1,
-      "d": 2,
+      "d": 4,
       "a": 1,
       "ag": "fade",
-      "kast": 33,
+      "kast": 25,
       "hs": 0,
       "fk": 0,
-      "fd": 0
+      "fd": 1
      }
     ],
     "b": [
      {
       "n": "s0pp",
-      "k": 6,
+      "k": 7,
       "d": 3,
       "a": 1,
       "ag": "neon",
-      "kast": 100,
-      "hs": 70,
-      "fk": 1,
+      "kast": 75,
+      "hs": 64,
+      "fk": 2,
       "fd": 1
      },
      {
       "n": "KROSTALY",
-      "k": 3,
+      "k": 5,
       "d": 3,
-      "a": 0,
+      "a": 1,
       "ag": "fade",
-      "kast": 67,
-      "hs": 75,
+      "kast": 75,
+      "hs": 83,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Favian",
-      "k": 0,
-      "d": 2,
+      "k": 2,
+      "d": 3,
       "a": 0,
       "ag": "vyse",
-      "kast": 33,
-      "hs": 0,
+      "kast": 50,
+      "hs": 40,
       "fk": 0,
       "fd": 1
      },
      {
       "n": "sociablEE",
-      "k": 0,
-      "d": 2,
+      "k": 1,
+      "d": 3,
       "a": 3,
       "ag": "omen",
-      "kast": 67,
-      "hs": 0,
+      "kast": 75,
+      "hs": 10,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "echo",
       "k": 0,
-      "d": 3,
+      "d": 4,
       "a": 0,
       "ag": "viper",
-      "kast": 33,
+      "kast": 25,
       "hs": 0,
       "fk": 0,
       "fd": 1
@@ -448,6 +448,11 @@
      "a",
      "d",
      "c"
+    ],
+    [
+     "b",
+     "e",
+     "t"
     ],
     [
      "b",
@@ -12039,7 +12044,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796346300000
+   "ts": 1796342700000
   },
   {
    "id": "792051",
