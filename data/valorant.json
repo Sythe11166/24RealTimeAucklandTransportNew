@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T10:49:53.082Z",
+ "updated": "2026-12-06T10:51:31.457Z",
  "live": [
   {
    "id": "795642",
@@ -1300,7 +1300,7 @@
    "a": "FNATIC",
    "b": "Bilibili Gaming",
    "sa": "0",
-   "sb": "0",
+   "sb": "1",
    "ev": "Shanghai Esports Masters 2026",
    "ph": "Playoffs–Grand Final",
    "ts": 1796551200000,
@@ -1309,12 +1309,14 @@
     {
      "n": "Summit",
      "a": 4,
-     "b": 12,
-     "st": "l"
+     "b": 13,
+     "st": "d"
     },
     {
      "n": "Bind",
-     "st": "n"
+     "a": 0,
+     "b": 0,
+     "st": "l"
     },
     {
      "n": "Sunset",
@@ -1376,49 +1378,207 @@
     "a": 2,
     "b": 0
    },
+   "sm": [
+    {
+     "n": "Summit",
+     "a": 4,
+     "b": 13,
+     "pa": [
+      {
+       "n": "kaajak",
+       "k": null,
+       "d": null,
+       "ag": "hush"
+      },
+      {
+       "n": "Cloud",
+       "k": null,
+       "d": null,
+       "ag": "fade"
+      },
+      {
+       "n": "marteen",
+       "k": null,
+       "d": null,
+       "ag": "chamber"
+      },
+      {
+       "n": "valyn",
+       "k": null,
+       "d": null,
+       "ag": "omen"
+      },
+      {
+       "n": "Minny",
+       "k": null,
+       "d": null,
+       "ag": "sage"
+      }
+     ],
+     "pb": [
+      {
+       "n": "whzy",
+       "k": null,
+       "d": null,
+       "ag": "chamber"
+      },
+      {
+       "n": "Knight",
+       "k": null,
+       "d": null,
+       "ag": "fade"
+      },
+      {
+       "n": "nephh",
+       "k": null,
+       "d": null,
+       "ag": "omen"
+      },
+      {
+       "n": "alvin",
+       "k": null,
+       "d": null,
+       "ag": "sage"
+      },
+      {
+       "n": "Smoggy",
+       "k": null,
+       "d": null,
+       "ag": "neon"
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "b",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ]
+     ]
+    }
+   ],
    "pl": {
     "a": [
      {
       "n": "kaajak",
-      "ag": "hush"
+      "ag": ""
      },
      {
       "n": "Cloud",
-      "ag": "fade"
+      "ag": ""
      },
      {
       "n": "marteen",
-      "ag": "chamber"
+      "ag": ""
      },
      {
       "n": "valyn",
-      "ag": "omen"
+      "ag": ""
      },
      {
       "n": "Minny",
-      "ag": "sage"
+      "ag": ""
      }
     ],
     "b": [
      {
       "n": "whzy",
-      "ag": "chamber"
+      "ag": ""
      },
      {
       "n": "Knight",
-      "ag": "fade"
+      "ag": ""
      },
      {
       "n": "nephh",
-      "ag": "omen"
+      "ag": ""
      },
      {
-      "n": "alvinboy",
-      "ag": "sage"
+      "n": "alvin",
+      "ag": ""
      },
      {
       "n": "Smoggy",
-      "ag": "neon"
+      "ag": ""
      }
     ]
    },
@@ -1426,90 +1586,7 @@
     "FNC",
     "BLG"
    ],
-   "nk": 1,
-   "rd": [
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "d",
-     "c"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "b",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ]
-   ],
-   "rdm": "Summit"
+   "nk": 1
   }
  ],
  "upcoming": [
@@ -9343,7 +9420,7 @@
     "b": 11
    },
    "bo": "3",
-   "smt": 1796553800352,
+   "smt": 1796554289244,
    "et": 1796475025473,
    "tg": [
     "BLG",
