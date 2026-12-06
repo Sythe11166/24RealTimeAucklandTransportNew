@@ -309,7 +309,7 @@ body.eco .vgs{transition:opacity .15s linear;transform:none}
 .vdev b{font-size:1.1em}.vdev>div{display:flex;flex-wrap:wrap;gap:.4em 1.4em;margin-top:.45em}.vdev span{display:flex;flex-direction:column;font-weight:700;font-size:.92em}.vdev span em{font-style:normal;font-size:.7em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
 .vdpd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em}.vdpd>div{display:flex;align-items:center;gap:.55em;padding:.4em .7em;border-radius:.7em;background:rgba(255,255,255,.06);font-size:.88em;min-width:0}.vdpd b{min-width:3.6em;color:var(--mu)}.vdpd em{margin-left:auto;font-style:normal;font-size:.8em;color:var(--mu)}.vdpd .tbd{color:var(--mu)}
 .vdst{display:grid;gap:.25em}.vdst>div{display:flex;align-items:center;gap:.55em;padding:.42em .7em;border-radius:.7em;background:rgba(255,255,255,.05);font-size:.9em}.vdst>div.q{background:rgba(48,209,88,.09)}
-.vdst b{width:1.6em;color:var(--mu);font-variant-numeric:tabular-nums}.vdst em{margin-left:auto;font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}.vdst span{font-size:.68em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#30d158}
+.vdst b{width:1.6em;color:var(--mu);font-variant-numeric:tabular-nums}.vdst em{margin-left:auto;font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}.vdst .qf{font-size:.68em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#30d158}
 .vdtp{display:grid;gap:.3em}.vdtp>div{display:grid;grid-template-columns:1.4em 1.9em minmax(0,1fr) auto auto;grid-template-rows:auto auto;column-gap:.6em;align-items:center;padding:.4em .7em;border-radius:.7em;background:rgba(255,255,255,.06);font-size:.9em}
 .vdtp>div:first-child{background:rgba(255,214,10,.1)}.vdtp b{grid-row:1/3;color:var(--mu)}.vdtp img,.vdtp .ag{grid-row:1/3;width:1.9em;height:1.9em;border-radius:.45em;background:rgba(255,255,255,.08)}
 .vdtp span{font-weight:800}.vdtp .tnm{grid-column:3;grid-row:2;font-size:.78em;font-weight:600;color:var(--mu)}.vdtp strong{grid-column:4;grid-row:1/3;font-size:1.25em;font-variant-numeric:tabular-nums}.vdtp em{grid-column:5;grid-row:1/3;font-style:normal;font-size:.75em;color:var(--mu);text-align:right;white-space:nowrap}
@@ -1145,9 +1145,9 @@ function vdEvInfo(name){const L=Object.values(VAL.evi);return L.find(e=>e.n===na
 function vdEvent(name){name=name||vdEvName();const e=vdEvInfo(name),hd=vdHead('Event',esc(evNo(name)));let h=hd+'<div class="vdb"><div class="vdev"><b>'+esc(e&&e.t||name)+'</b>'+
     '<div>'+(e&&e.dt?'<span><em>Dates</em>'+esc(e.dt)+'</span>':'')+(e&&e.pz?'<span><em>Prize pool</em>'+esc(e.pz)+'</span>':'')+(e&&e.loc?'<span><em>Location</em>'+esc(e.loc)+'</span>':'')+'</div></div>';
   /* format, worked out from the bracket and the series lengths */
-  const br=VAL.br&&VAL.br.ev===name?VAL.br:null,ks=br?new Set(br.r.map(r=>brKind(r.r))):new Set(),bos=[...new Set([...VAL.liveAll,...VAL.up,...VAL.res].filter(m=>m.ev===name&&m.bo).map(m=>'BO'+m.bo))];
+  const br=VAL.br&&VAL.br.ev===name?VAL.br:null,ks=br?new Set(br.r.map(r=>brKind(r.r))):new Set(),evM=[...VAL.liveAll,...VAL.up,...VAL.res].filter(m=>m.ev===name&&m.bo),bos=[...new Set(evM.filter(m=>!/grand/i.test(m.ph||'')).map(m=>'BO'+m.bo))],gfb=(evM.find(m=>/grand/i.test(m.ph||''))||{}).bo;
   const fmt=[ks.has('s')?'Swiss stage':'',ks.has('l')?'double-elimination playoffs':ks.has('u')||ks.has('m')?'playoffs':'',bos.length?bos.sort().join(' and ')+' series':''].filter(Boolean);
-  if(fmt.length)h+='<h6>Format</h6><p class="vdp">'+esc(fmt.join(' → ').replace(/ → (BO)/,', $1'))+(ks.has('g')?', ending in a grand final':'')+'.</p>';
+  if(fmt.length)h+='<h6>Format</h6><p class="vdp">'+esc(fmt.join(' → ').replace(/ → (BO)/,', $1'))+(ks.has('g')||gfb?', ending in a grand final'+(gfb?' (BO'+esc(gfb)+')':''):'')+'.</p>';
   /* schedule by day (NZ time): live, upcoming, then results from the last two days */
   const all=[...VAL.liveAll.filter(m=>m.ev===name).map(m=>({...m,lv:1})),...VAL.fu.filter(m=>m.ev===name&&m.ts>Date.now()),...VAL.fr.filter(m=>m.ev===name&&Date.now()-m.ts<2*864e5).map(m=>({...m,rs:1}))].sort((a,b)=>(a.rs?1:0)-(b.rs?1:0)||(a.rs?b.ts-a.ts:a.ts-b.ts));
   if(all.length){let day='';h+='<h6>Schedule · NZ time</h6>';for(const m of all){const d=m.lv?'Live now':m.rs?'Recent results':nzDay(m.ts);if(d!==day){day=d;h+='<div class="vdday">'+esc(d)+'</div>'}
@@ -1169,7 +1169,7 @@ function vdStand(){const S=VAL.st;if(!S)return vdHead('Standings','VCT points')+
   const rgs=S.rg.map(r=>r.n),fr=regK(vdEvName()),def=fr&&rgs.find(n=>new RegExp(fr[0],'i').test(n))||rgs[0];if(!VD.tab||!rgs.includes(VD.tab))VD.tab=def;
   const R=S.rg.find(r=>r.n===VD.tab),cur=new Date().getFullYear()+(new Date().getMonth()>=10?1:0);
   return vdHead('Standings','VCT '+S.y+' circuit points'+(S.y<cur?' · '+cur+' points start after Kickoff':''))+'<div class="vdb">'+vdTabs(rgs.map(n=>[n,esc(n)]),VD.tab)+
-    '<div class="vdst">'+R.t.map((t,i)=>'<div class="'+(t[2]?'q':'')+'"><b>'+(i+1)+'</b>'+tdot(t[0])+tname(t[0])+'<em>'+t[1]+' pts</em>'+(t[2]?'<span>Qualified</span>':'')+'</div>').join('')+'</div></div>'}
+    '<div class="vdst">'+R.t.map((t,i)=>'<div class="'+(t[2]?'q':'')+'"><b>'+(i+1)+'</b>'+tdot(t[0])+tname(t[0])+'<em>'+t[1]+' pts</em>'+(t[2]?'<span class="qf">Qualified</span>':'')+'</div>').join('')+'</div></div>'}
 
 /* 6. top players: best rating across finished maps (last 24 h, or the latest results if it's been quiet) */
 function vdTop(){const now=Date.now(),src=[...VAL.res,...VAL.liveAll].filter(m=>m.sm&&m.sm.length);let win=24,M=src.filter(m=>now-(m.et||m.ts||0)<24*36e5);if(M.length<2){M=src;win=0}
