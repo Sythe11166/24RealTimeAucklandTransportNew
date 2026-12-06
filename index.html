@@ -590,17 +590,25 @@ body.eco .fi{filter:none!important}
 .nfl{position:absolute;inset:0;background:#8fa0ff;opacity:0;animation:nflash 13s linear infinite}
 @keyframes nflash{0%,95%{opacity:0}96%{opacity:.07}97%{opacity:0}98%{opacity:.05}100%{opacity:0}}
 #nmoon{inset:auto;top:6vh;right:7vw;width:min(12vw,110px);height:min(12vw,110px);opacity:calc(var(--nb)*.95);filter:sepia(.85) saturate(1.7) hue-rotate(-12deg)}#nmoon svg{width:100%;height:100%}
-#nic{position:absolute;inset:0 0 min(7vh,60px) 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(2.4vh,22px);transition:transform 4s ease;text-align:center}
-#nit{display:flex;align-items:baseline;justify-content:center;font-size:min(23vw,26vh);font-weight:200;letter-spacing:-.045em;line-height:.9;color:rgba(var(--nc),calc(.2 + var(--nb)*.75));font-variant-numeric:tabular-nums}
-.ncn{margin:0 .02em;opacity:.55}#nap{font-size:.17em;font-weight:500;letter-spacing:0;margin-left:.2em;opacity:.7;text-transform:uppercase}
-#nid{font-size:min(3.8vw,4.8vh);font-weight:500;color:rgba(var(--nc),calc(.15 + var(--nb)*.6));letter-spacing:.01em}
-#nic svg{filter:sepia(.85) saturate(1.8) hue-rotate(-14deg);opacity:calc(.3 + var(--nb)*.7)}
-#niw{display:flex;align-items:center;gap:min(2.6vw,28px);margin-top:min(1.6vh,14px);color:rgba(var(--nc),calc(.15 + var(--nb)*.7))}
-#niw svg{width:min(14vw,13vh,140px);height:min(14vw,13vh,140px)}#niw b{font-size:min(10vw,11vh,112px);font-weight:300;letter-spacing:-.03em}
-#niw .nd2{text-align:left;font-size:min(3.6vw,4.2vh);font-weight:600;line-height:1.2}#niw small{display:block;font-size:.66em;font-weight:500;color:rgba(var(--nc),calc(.1 + var(--nb)*.5))}
-#nih{display:flex;gap:min(4.6vw,48px);margin-top:min(1.6vh,14px);color:rgba(var(--nc),calc(.12 + var(--nb)*.55))}
-#nih div{display:flex;flex-direction:column;align-items:center;gap:min(1vh,8px);font-size:min(3vw,3.4vh);font-weight:500}#nih svg{width:min(9.2vw,9vh,92px);height:min(9.2vw,9vh,92px)}#nih b{font-weight:600;color:rgba(var(--nc),calc(.15 + var(--nb)*.7))}#nih i{font-style:normal;font-size:.84em;color:rgba(var(--nc),calc(.12 + var(--nb)*.55));min-height:1.1em}
-#nto{display:flex;align-items:center;gap:min(2vw,20px);margin-top:min(1.8vh,16px);padding:min(1.2vh,10px) min(3vw,30px);border-radius:999px;background:rgba(var(--nc),calc(var(--nb)*.1));color:rgba(var(--nc),calc(.12 + var(--nb)*.55));font-size:min(3vw,3.4vh);font-weight:500}.ntl{text-transform:uppercase;letter-spacing:.1em;font-size:.66em;color:rgba(var(--nc),calc(.1 + var(--nb)*.4))}#nto svg{width:2em;height:2em}#nto b{color:rgba(var(--nc),calc(.15 + var(--nb)*.7));font-weight:600}
+/* night screen: the clock is the centre of attention; one quiet info block sits at the bottom, all in dim amber */
+#nic{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(9vh,env(safe-area-inset-top)) 6vw max(calc(env(safe-area-inset-bottom) + 64px),11vh);text-align:center;transition:transform 4s ease}
+.ntop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(1.6vh,14px);min-height:0}
+#nit{display:flex;align-items:flex-start;justify-content:center;font-size:min(21vw,25vh);font-weight:200;letter-spacing:-.04em;line-height:.86;color:rgba(var(--nc),calc(.2 + var(--nb)*.75));font-variant-numeric:tabular-nums}
+.ncn{margin:0 .01em;opacity:.38;font-weight:200;transform:translateY(-.04em)}
+#nap{align-self:flex-start;margin:.12em 0 0 .3em;font-size:.15em;font-weight:500;letter-spacing:.04em;opacity:.6;text-transform:uppercase}
+#nid{font-size:clamp(18px,min(3vw,3.8vh),34px);font-weight:500;letter-spacing:.02em;color:rgba(var(--nc),calc(.14 + var(--nb)*.55))}
+.nbot{flex:none;display:flex;flex-direction:column;align-items:center;gap:min(2vh,16px);width:min(100%,760px)}
+.nbot svg,.nbot img{filter:grayscale(1) sepia(1) saturate(2.4) hue-rotate(-14deg) brightness(.9);opacity:.85}
+#niw{display:flex;align-items:center;justify-content:center;gap:.6em;font-size:clamp(19px,min(2.7vw,3.2vh),30px);font-weight:500;color:rgba(var(--nc),calc(.15 + var(--nb)*.65))}
+#niw:empty,#nih:empty,#nto:empty{display:none}
+#niw svg{width:1.5em;height:1.5em}#niw b{font-size:1.25em;font-weight:400;font-variant-numeric:tabular-nums}#niw i{font-style:normal;opacity:.65;font-size:.85em;margin-left:.3em;white-space:pre}
+#nih{display:flex;justify-content:center;gap:0;width:100%;color:rgba(var(--nc),calc(.12 + var(--nb)*.5));font-size:clamp(15px,min(2vw,2.4vh),21px)}
+#nih>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:.25em;padding:0 .4em;border-left:1px solid rgba(var(--nc),calc(var(--nb)*.12))}#nih>div:first-child{border-left:0}
+#nih span{font-size:.85em;opacity:.8}#nih svg{width:1.6em;height:1.6em}#nih b{font-weight:500;font-variant-numeric:tabular-nums}#nih i{font-style:normal;font-size:.78em;min-height:1.2em;color:rgba(130,170,255,calc(.2 + var(--nb)*.45))}
+#nto{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5em;font-size:clamp(15px,min(2vw,2.4vh),21px);color:rgba(var(--nc),calc(.12 + var(--nb)*.5))}
+#nto span{font-size:.75em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7}#nto svg{width:1.4em;height:1.4em}#nto b{font-weight:600;font-variant-numeric:tabular-nums}#nto em{font-style:normal;opacity:.8}
+#nmoon circle{display:none}#nmoon svg{filter:drop-shadow(0 0 1.2em rgba(var(--nc),calc(var(--nb)*.35)))}
+#nhint{animation:nhf 1s ease 6s forwards}@keyframes nhf{to{opacity:0}}
 #ngear{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:rgba(var(--nc),calc(var(--nb)*.5))}#ngear svg{width:22px;height:22px}
 #nhint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.22)}
 /* ---------- Settings: iPad Settings app look (split view, inset grouped lists, system controls) ---------- */
@@ -768,7 +776,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
   </section>
 </div></dialog>
 <div id="nite" aria-hidden="true"><div class="nsky" id="nsky"></div><div id="nfx"></div><div id="nmoon"></div>
-  <div id="nic"><div id="nit"><span id="nth">--</span><span class="ncn">:</span><span id="ntn">--</span><span id="nap"></span></div><div id="nid"></div><div id="niw"></div><div id="nih"></div><div id="nto"></div></div>
+  <div id="nic"><div class="ntop"><div id="nit"><span id="nth">--</span><span class="ncn">:</span><span id="ntn">--</span><span id="nap"></span></div><div id="nid"></div></div><div class="nbot"><div id="niw"></div><div id="nih"></div><div id="nto"></div></div></div>
   <button id="ngear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div id="nhint">Tap to open widgets</div></div>
 <script>
 /* ---------- core helpers (formatters are created once: Intl construction is expensive) ---------- */
@@ -1639,9 +1647,9 @@ function niteRender(){
   $('nite').style.setProperty('--nb',Math.max(.15,Math.min(1,(+LS.g('nbr','50')||50)/100)));
   const p=aklParts();$('nth').textContent=p.hour;$('ntn').textContent=p.minute;$('nap').textContent=p.dayPeriod||'';$('nid').textContent=FND.format(new Date());
   const w=IS.W;if(!w){$('niw').innerHTML='';$('nih').innerHTML='';return}
-  $('niw').innerHTML=ic(w.kind,w.day)+'<b>'+w.t+'°</b><div class="nd2">'+esc(w.lab)+'<small>H '+w.hi+'° · L '+w.lo+'° · Feels '+w.fl+'°</small></div>';
-  $('nto').innerHTML=w.tm?'<span class="ntl">Tomorrow</span>'+ic(w.tm.k,1)+'<b>'+w.tm.lo+'° – '+w.tm.hi+'°</b><span>'+esc(w.tm.txt)+'</span>':'';
-  $('nih').innerHTML=w.h.slice(0,5).map(x=>'<div><span>'+x.l+'</span>'+ic(x.k,x.d)+'<b>'+x.t+'°</b><i>'+(x.p>=20?x.p+'%':'')+'</i></div>').join('');
+  $('niw').innerHTML=ic(w.kind,w.day)+'<b>'+w.t+'°</b><span>'+esc(w.lab)+'</span><i>H '+w.hi+'°  L '+w.lo+'°</i>';
+  $('nih').innerHTML=w.h.slice(0,5).map(x=>'<div><span>'+x.l+'</span>'+ic(x.k,x.d)+'<b>'+x.t+'°</b>'+(x.p>=20?'<i>'+x.p+'%</i>':'<i></i>')+'</div>').join('');
+  $('nto').innerHTML=w.tm?'<span>Tomorrow</span>'+ic(w.tm.k,1)+'<b>'+w.tm.lo+'–'+w.tm.hi+'°</b><em>'+esc(w.tm.txt)+'</em>':'';
 }
 function niteSky(){
   const w=IS.W,k=w?w.kind:'sun',night=true,sig=k+(night?'n':'d');if(sig===DM.sig)return;DM.sig=sig;
