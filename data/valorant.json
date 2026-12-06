@@ -1,25 +1,92 @@
 {
- "updated": "2026-12-06T06:59:05.220Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-06T07:00:46.095Z",
+ "live": [
   {
    "id": "795970",
    "a": "REJECT",
    "b": "FENNEL",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Lower Round 2",
    "ts": 1796540400000,
    "url": "https://www.vlr.gg/795970/reject-vs-fennel-vct-2027-pacific-kickoff-japan-qualifier-lr2",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
+   "bo": "3",
    "h2h": {
     "a": 4,
     "b": 9
    },
-   "bo": "3",
-   "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "Pkm",
+      "ag": ""
+     },
+     {
+      "n": "Jremy",
+      "ag": ""
+     },
+     {
+      "n": "BRIAN",
+      "ag": ""
+     },
+     {
+      "n": "Yoshiii",
+      "ag": ""
+     },
+     {
+      "n": "Dep",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Hals",
+      "ag": ""
+     },
+     {
+      "n": "JoxJo",
+      "ag": ""
+     },
+     {
+      "n": "Magnyi",
+      "ag": ""
+     },
+     {
+      "n": "yutaro",
+      "ag": ""
+     },
+     {
+      "n": "muto",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "RC",
+    "FL"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "795642",
    "a": "Nongshim RedForce",
@@ -65,7 +132,14 @@
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Grand Final",
    "ts": 1796569200000,
-   "url": "https://www.vlr.gg/794135/galatasaray-esports-vs-eternal-fire-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-gf"
+   "url": "https://www.vlr.gg/794135/galatasaray-esports-vs-eternal-fire-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-gf",
+   "h2h": {
+    "a": 6,
+    "b": 9
+   },
+   "bo": "5",
+   "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs",
+   "fz": 1
   },
   {
    "id": "792551",
@@ -130,7 +204,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796630400000,
+   "ts": 1796626800000,
    "url": "https://www.vlr.gg/798083/boom-team-secret-vs-xipto-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf"
   },
   {
@@ -141,7 +215,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796637600000,
+   "ts": 1796634000000,
    "url": "https://www.vlr.gg/798084/godx-vs-oasis-gaming-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf"
   },
   {
@@ -152,8 +226,19 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796709600000,
+   "ts": 1796706000000,
    "url": "https://www.vlr.gg/798085/fancy-united-esports-vs-m-m-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf"
+  },
+  {
+   "id": "798086",
+   "a": "Jade Lions",
+   "b": "Sharper Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
+   "ph": "Main Event–Upper Quarterfinals",
+   "ts": 1796713200000,
+   "url": "https://www.vlr.gg/798086/jade-lions-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf"
   }
  ],
  "results": [
@@ -5878,7 +5963,8 @@
   "No Org No Problem": "",
   "2Game Esports": "https://owcdn.net/img/67725c368d524.png",
   "YFP": "https://owcdn.net/img/677826ad11d3b.png",
-  "LEONES": "https://owcdn.net/img/6b08e649e523c.png"
+  "LEONES": "https://owcdn.net/img/6b08e649e523c.png",
+  "9z Globant": "https://owcdn.net/img/65e447b0c2415.png"
  },
  "colors": {
   "Shopify Rebellion Black": "",
@@ -5906,7 +5992,8 @@
   "Mix My Miks": "#911318",
   "2Game Esports": "#7a4bfb",
   "YFP": "#1031e1",
-  "LEONES": "#945634"
+  "LEONES": "#945634",
+  "9z Globant": ""
  },
  "agents": {
   "gekko": {
@@ -6049,7 +6136,7 @@
   "u": "/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-  "at": 1796539744487,
+  "at": 1796540443422,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -6361,13 +6448,6 @@
  },
  "fu": [
   {
-   "id": "795970",
-   "a": "REJECT",
-   "b": "FENNEL",
-   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796540400000
-  },
-  {
    "id": "795642",
    "a": "Nongshim RedForce",
    "b": "VARREL",
@@ -6428,35 +6508,35 @@
    "a": "BOOM Team Secret",
    "b": "Xipto Esports",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796630400000
+   "ts": 1796626800000
   },
   {
    "id": "798084",
    "a": "GODX",
    "b": "Oasis Gaming",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796637600000
+   "ts": 1796634000000
   },
   {
    "id": "798085",
    "a": "Fancy United Esports",
    "b": "M&M",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796709600000
+   "ts": 1796706000000
   },
   {
    "id": "798086",
    "a": "Jade Lions",
    "b": "Sharper Esports",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796716800000
+   "ts": 1796713200000
   },
   {
    "id": "795965",
    "a": "Murash Gaming",
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796968800000
+   "ts": 1796965200000
   }
  ],
  "fr": [
