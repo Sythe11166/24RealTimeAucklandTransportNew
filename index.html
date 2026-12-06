@@ -354,6 +354,14 @@ body.eco .vns.in-r,body.eco .vns.in-l{animation:vnU .16s linear}
 .vxv em{font-style:normal;font-size:.72em;font-weight:800;color:var(--mu);width:1em}.vxv .tb,.vxv .vxv0{width:1.6em;height:1.6em;flex:none}
 .vxv span{display:flex;flex-direction:column}.vxv b{font-weight:800}.vxv small{font-size:.72em;font-weight:700}
 .vxv .ban small{color:#ff9a9a}.vxv .ban b{text-decoration:line-through;text-decoration-color:rgba(255,154,154,.6)}.vxv .pick small{color:#7fe3a0}.vxv .dec small{color:#ffd60a}
+/* flat menu backgrounds (no grain, no glow); the event screen is tinted with its region's colour */
+.vgs{background:#0f131b}
+.vgs.rgbg{background:linear-gradient(180deg,color-mix(in srgb,var(--rgc) 30%,#0f131b),color-mix(in srgb,var(--rgc) 14%,#0f131b) 55%,color-mix(in srgb,var(--rgc) 10%,#0f131b))}
+.vgs.rgbg .vng,.vgs.rgbg .vdb h6{color:color-mix(in srgb,var(--rgc) 70%,#fff)}
+.vgs:not(.rgbg) .vnb,#vg:not(.vclear) .vgs .vnb{background:#0f131b}.vgs.rgbg .vnb{background:none}
+/* top players: a highlight in the player's team colour */
+.vgs .vdtp>div{background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 34%,transparent),color-mix(in srgb,var(--tc) 8%,transparent) 55%,rgba(255,255,255,.04));box-shadow:inset 3px 0 0 var(--tc)}
+.vgs .vdtp>div:first-child{background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 45%,transparent),color-mix(in srgb,var(--tc) 12%,transparent) 55%,rgba(255,255,255,.05))}
 .vdrow.go{cursor:pointer}.vdrow.go:active{background:rgba(255,255,255,.12)}.vdrow .vnc{margin-left:auto}.vdrow em+.vnc{margin-left:.3em}
 /* bracket in the menu: natural height and scrolls, so nothing gets cut off */
 .vdb.fill{overflow-y:auto}.vdb.fill>.vgp{flex:none;height:auto}.vdb.fill .bbw{display:flex;flex-direction:column;gap:.8em}.vdb.fill .bkw{flex:none;padding-bottom:.4em}.vdb.fill .bkb{justify-content:center;gap:.5em}.vdb.fill .swg{flex:none}
@@ -1259,11 +1267,12 @@ function vsFit(){const g=document.querySelector('#vgs .vpost .vgp'),l=g&&g.query
   const need=()=>{const k=l.children,f=k[0],z=k[k.length-1];return z.offsetTop+z.offsetHeight-f.offsetTop},bad=()=>need()>l.clientHeight+1;
   for(let k=0;k<18&&bad();k++){v-=.035;g.style.setProperty('--vf',v.toFixed(3))}}
 /* the card's live background (team colours + grain) shows through on a result page */
-function vsBg(){const e=$('vg'),open=!$('vgs').hidden&&VD.v;
-  if(!open){if(e.classList.contains('vclear')){e.classList.remove('vclear');vgGlow(RT.vg.items[RT.vg.i]||{})}return}
-  const m=(VD.v==='post'||VD.v==='match')&&[...VAL.res,...VAL.liveAll].find(x=>x.id===VD.a);
-  const [a,b]=m?[tcol(m.a),tcol(m.b)]:VD.v==='team'?[tcol(VD.a),tcol(VD.a)]:['#c2303f','#26407a'];
-  e.classList.add('lvg','vclear');e.style.setProperty('--ca',a);e.style.setProperty('--cb',b)}
+function vsBg(){const e=$('vg'),sh=$('vgs'),open=!sh.hidden&&VD.v,m=open&&VD.v==='post'&&[...VAL.res,...VAL.liveAll].find(x=>x.id===VD.a);
+  /* the event screen takes its region's colour, flat */
+  const rg=open&&VD.v==='ev'&&regK(VD.a||vdEvName());sh.style.setProperty('--rgc',rg?RGC[rg[1]]:'transparent');sh.classList.toggle('rgbg',!!rg);
+  if(m){e.classList.add('lvg','vclear');e.style.setProperty('--ca',tcol(m.a));e.style.setProperty('--cb',tcol(m.b));return}
+  if(e.classList.contains('vclear')){e.classList.remove('vclear');vgGlow(RT.vg.items[RT.vg.i]||{})}}
+const RGC={am:'#ff6a2f',em:'#d4f53c',pa:'#2fd6d6',cn:'#ff4d7a',ma:'#b48cff',ch:'#ffd24a'};
 /* bracket: the same bracket pages as the card, full size here, with tabs when there's a Swiss stage too */
 function vnBr(){const P=VAL.br?brPages(VAL.br):[];vdHead('Bracket',VAL.br?esc(evNo(VAL.br.ev)):'');if(!P.length)return '<div class="vdb"><p class="vde">The bracket appears once the event starts.</p></div>';
   const tabs=P.map((p,i)=>[String(i),p.t==='bs'?'Swiss':p.t==='bl'?'Lower':p.t==='bb'?'Playoffs':'Bracket']);if(VD.tab==null||!P[+VD.tab])VD.tab=String(P.length-1);const p=P[+VD.tab];
@@ -1356,7 +1365,7 @@ function vdTop(){const now=Date.now(),src=[...VAL.res,...VAL.liveAll].filter(m=>
     o.rn+=rn;o.rs+=p.r*rn;o.k+=p.k||0;o.d+=p.d||0;o.acs+=(p.acs||0)*rn;if(p.ag)o.ag[p.ag]=(o.ag[p.ag]||0)+1}))}
   const L=Object.values(P).map(o=>({...o,r:o.rs/o.rn,acs:Math.round(o.acs/o.rn),ag:Object.entries(o.ag).sort((a,b)=>b[1]-a[1])[0]?.[0]||''})).sort((a,b)=>b.r-a.r).slice(0,10);return {L,win}}
 function vdTopHtml(){const {L,win}=vdTop();
-  return vdHead('Top players',win?'Best rating · finished maps in the last 24 h':'Best rating · latest results')+'<div class="vdb">'+(L.length?'<div class="vdtp">'+L.map((p,i)=>'<div><b>'+(i+1)+'</b>'+(p.ag?'<img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy">':'<i class="ag"></i>')+'<span>'+esc(p.n)+'</span>'+tname(p.t)+'<strong>'+p.r.toFixed(2)+'</strong><em>'+p.acs+' ACS · '+p.k+'/'+p.d+'</em></div>').join('')+'</div>':'<p class="vde">No finished maps with ratings yet.</p>')+'</div>'}
+  return vdHead('Top players',win?'Best rating · finished maps in the last 24 h':'Best rating · latest results')+'<div class="vdb">'+(L.length?'<div class="vdtp">'+L.map((p,i)=>'<div style="--tc:'+tcol(p.t)+'"><b>'+(i+1)+'</b>'+(p.ag?'<img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy">':'<i class="ag"></i>')+'<span>'+esc(p.n)+'</span>'+tname(p.t)+'<strong>'+p.r.toFixed(2)+'</strong><em>'+p.acs+' ACS · '+p.k+'/'+p.d+'</em></div>').join('')+'</div>':'<p class="vde">No finished maps with ratings yet.</p>')+'</div>'}
 
 const AR=x=>Array.isArray(x)?x:[],OB=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},MT=m=>!!m&&typeof m==='object'&&typeof m.a==='string'&&typeof m.b==='string'&&!!m.a&&!!m.b;
 async function valData(){
