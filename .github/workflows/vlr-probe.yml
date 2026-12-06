@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Save sample vlr.gg pages
         run: |
-          mkdir pages; cd pages
+          mkdir -p pages; cd pages
           UA='Mozilla/5.0 (compatible; PersonalDashboard/1.0)'
           g(){ curl -sSL -A "$UA" -H 'accept-language: en' "https://www.vlr.gg$1" -o "$2" -w "$1 -> %{http_code} %{size_download}\n" || true; sleep 1.5; }
           g /795969/scarz-vs-detonation-focusme-vct-2027-pacific-kickoff-japan-qualifier-lr2 match_done.html
