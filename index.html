@@ -24,6 +24,8 @@ body{position:fixed;inset:0;width:100%;background:radial-gradient(58% 52% at var
    blank strip at the bottom. 100vh is the true height in that mode, so the page is sized to it (see vhFit). */
 html.vhfit,html.vhfit body{height:var(--vhfit)}html.vhfit body{bottom:auto}
 html.vhfit .stars,html.vhfit #nite{bottom:auto;height:var(--vhfit)}
+@media (display-mode:standalone){#nite{bottom:auto;height:max(100%,100vh)}}
+html:has(body.nite),body.nite{background:#060a1c}
 /* layout: large (weather, bus, Valorant), medium (news, quote), small (Valorant tile); the island grows its own row so widgets squish instead of being covered */
 main{--ih:116px;transition:--ih .75s cubic-bezier(.22,.9,.3,1);position:absolute;inset:0;z-index:2;height:auto;display:grid;gap:var(--gap);grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr)) var(--ih);grid-template-areas:"w w w w w w w b b b b b" "w w w w w w w b b b b b" "v v v v v n n n n n n n" "v v v v v q q q q q q q" "i i i i i i i i i i i i";padding:max(32px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
 /* time-aware layouts: am = commute (bus first and large), day/eve = calm (bus shrinks to one row, weather and news get the room) */
@@ -689,7 +691,13 @@ body.eco .fi{filter:none!important}
 #nhint{animation:nhf 1s ease 6s forwards}@keyframes nhf{to{opacity:0}}
 #ngear{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:rgba(var(--nc),calc(var(--nb)*.5))}#ngear svg{width:22px;height:22px}
 #nrs{position:absolute;left:50%;top:max(22px,env(safe-area-inset-top));transform:translateX(-50%);display:none;align-items:center;gap:.55em;padding:.5em 1em;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap;color:rgba(var(--nc),calc(.4 + var(--nb)*.5));box-shadow:inset 0 0 0 1px rgba(var(--nc),calc(var(--nb)*.22))}#nrs svg{width:18px;height:18px}
-#nite.rsl #nrs{display:flex}
+#nite.rsl #nrs{display:none}
+/* rain sound controls: play/pause and restart (restart also restarts the 2-hour timer and the rain picture) */
+#nrc{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));display:none;align-items:center;gap:4px;padding:4px;border-radius:999px;color:rgba(var(--nc),calc(.35 + var(--nb)*.5));box-shadow:inset 0 0 0 1px rgba(var(--nc),calc(.1 + var(--nb)*.18))}
+#nite.rsc #nrc{display:flex}
+#nrc button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}#nrc button:active{background:rgba(var(--nc),.12)}
+#nrc svg{width:20px;height:20px}#nrc .ip2{display:none}#nrc.on .ip1{display:none}#nrc.on .ip2{display:block}
+#nrc span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 4px}
 #nhint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.22)}
 /* ---------- Settings: iPad Settings app look (split view, inset grouped lists, system controls) ---------- */
 #dlg{padding:0;border:0;background:transparent;color:#fff;width:min(900px,94vw);height:min(760px,86vh);max-width:none;max-height:none;overflow:visible;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -920,7 +928,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
 </div></dialog>
 <div id="nite" aria-hidden="true"><div class="nsky" id="nsky"></div><div id="nfx"></div><div id="nmoon"></div>
   <div id="nic"><div class="ntop"><div id="nit"><span id="nth">--</span><span class="ncn">:</span><span id="ntn">--</span><span id="nap"></span></div><div id="nid"></div></div><div class="nbot"><div id="niw"></div><div id="nih"></div><div id="nto"></div></div></div>
-  <button id="ngear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div id="nhint">Tap to open widgets</div><div id="nrs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg>Tap once to start the rain sound</div></div>
+  <button id="ngear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div id="nhint">Tap to open widgets</div><div id="nrc" role="group" aria-label="Rain sound"><button type="button" id="nrp" aria-label="Play rain sound"><svg class="ip1" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="ip2" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/></svg></button><span>Rain</span><button type="button" id="nrr" aria-label="Restart rain sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button></div><div id="nrs" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg>Tap once to start the rain sound</div></div>
 <script>
 /* ---------- core helpers (formatters are created once: Intl construction is expensive) ---------- */
 const TZ='Pacific/Auckland',$=id=>document.getElementById(id),arr=x=>x==null?[]:Array.isArray(x)?x:[x],REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1977,12 +1985,14 @@ function setDim(v){
 /* ---------- rain sound: a real recording (data/rain.m4a, public domain) looped without gaps through Web Audio.
    It's decoded once, then played through one filter and one volume control, which is very little work for the iPad.
    The audio engine is suspended whenever the sound isn't playing, so nothing keeps running in the background. ---------- */
-const RS={ctx:null,buf:null,src:null,f:null,g:null,lock:true,ld:0,lv:-1,vol:-1,fo:0,st:0};
+const RS={force:null,ctx:null,buf:null,src:null,f:null,g:null,lock:true,ld:0,lv:-1,vol:-1,fo:0,st:0};
 const RSV={'1':.14,'2':.26,'3':.42};
 function rsWant(){
+  if(RS.force==='off')return 0;
   const m=LS.g('rsnd','wx'),a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
   if(m==='off'||!a||!b||!inWin(a,b))return 0;
   if(DM.n0&&Date.now()-DM.n0>=2*36e5)return 0;                              /* the same 2-hour sleep timer as the picture */
+  if(RS.force==='on'){const f=fxFor(IS.W?WX.code:0);return f[0]==='rain'||f[0]==='storm'?Math.min(1,Math.max(.4,f[1]/300)):.55}
   const f=fxFor(IS.W?WX.code:0),wet=f[0]==='rain'||f[0]==='storm',rm=LS.g('nrain','wx'),shown=rm==='on'||(rm==='wx'&&wet);
   return m==='on'||shown?(wet?Math.min(1,Math.max(.4,f[1]/300)):.55):0;      /* heavier forecast rain = a little louder and brighter */
 }
@@ -2002,9 +2012,18 @@ function rsUnlock(){const c=rsCtx();if(!c)return;
   try{const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0)}catch(e){}
   const done=()=>{RS.lock=c.state!=='running';setTimeout(()=>safe('Rain sound',rsSync),200)};
   c.state==='running'?done():c.resume().then(done,()=>{})}
-['touchend','click'].forEach(t=>addEventListener(t,()=>{if(RS.lock&&LS.g('rsnd','wx')!=='off')rsUnlock()},{capture:true,passive:true}));
+['touchend','click'].forEach(t=>addEventListener(t,e=>{if(RS.lock&&(LS.g('rsnd','wx')!=='off'||(e.target.closest&&e.target.closest('#nrc'))))rsUnlock()},{capture:true,passive:true}));
+/* night-screen controls: shown whenever the rain sound isn't switched off in Settings, or you've started it yourself */
+function nrcUp(lv){const n=$('nite'),on=!!(RS.src&&!RS.fo&&lv);n.classList.toggle('rsc',LS.g('rsnd','wx')!=='off'||RS.force==='on');$('nrc').classList.toggle('on',on);$('nrp').setAttribute('aria-label',on?'Pause rain sound':'Play rain sound')}
+$('nrp').addEventListener('click',e=>{e.stopPropagation();const on=$('nrc').classList.contains('on');RS.force=on?'off':'on';
+  if(!on&&DM.n0&&Date.now()-DM.n0>=2*36e5)rsRestart();else safe('Rain sound',rsSync)});
+$('nrr').addEventListener('click',e=>{e.stopPropagation();rsRestart()});
+/* restart: the sound starts again from silence with its 20 s fade-in, and the 2-hour timer (sound and picture) starts over */
+function rsRestart(){RS.force='on';DM.n0=Date.now();$('nfx').classList.remove('nrz');clearTimeout(DM.rz);DM.rz=setTimeout(()=>{$('nfx').classList.add('nrz');safe('Rain sound',rsSync)},2*36e5);
+  if(RS.src){clearTimeout(RS.st);try{RS.src.stop()}catch(e){}RS.src=null;RS.fo=0;RS.vol=-1;if(RS.g&&RS.ctx){RS.g.gain.cancelScheduledValues(RS.ctx.currentTime);RS.g.gain.setValueAtTime(0,RS.ctx.currentTime)}}
+  safe('Rain sound',rsSync)}
 async function rsSync(){
-  const lv=rsWant(),c=RS.ctx;
+  const lv=rsWant(),c=RS.ctx;nrcUp(lv);
   $('nite').classList.toggle('rsl',!!lv&&(!c||RS.lock));
   if(!c||RS.lock){if(lv)D['rain sound']='waiting for a tap';return}
   if(lv){
@@ -2015,9 +2034,9 @@ async function rsSync(){
     if(!RS.src){const s=c.createBufferSource();s.buffer=RS.buf;s.loop=true;s.loopStart=RS.ls||0;s.loopEnd=RS.le||RS.buf.duration;s.connect(RS.f);s.start(0,(RS.ls||0)+Math.random()*((RS.le||RS.buf.duration)-(RS.ls||0))*.9);RS.src=s;
       RS.f.frequency.setValueAtTime(cut,t);RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(0,t);RS.g.gain.linearRampToValueAtTime(vol,t+20)}   /* 20 s fade in */
     else if(RS.vol!==vol){RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(RS.g.gain.value,t);RS.g.gain.linearRampToValueAtTime(vol,t+6);RS.f.frequency.setTargetAtTime(cut,t,2)}
-    RS.lv=lv;RS.vol=vol;D['rain sound']='playing · level '+lv.toFixed(2);
+    RS.lv=lv;RS.vol=vol;D['rain sound']='playing · level '+lv.toFixed(2);nrcUp(lv);
   }else if(RS.src&&!RS.fo){                                                        /* fade out over a minute, then stop and let the audio engine sleep */
-    RS.fo=1;const t=c.currentTime,quick=LS.g('rsnd','wx')==='off';RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(RS.g.gain.value,t);RS.g.gain.linearRampToValueAtTime(0,t+(quick?1.5:60));
+    RS.fo=1;nrcUp(0);const t=c.currentTime,quick=LS.g('rsnd','wx')==='off'||RS.force==='off';RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(RS.g.gain.value,t);RS.g.gain.linearRampToValueAtTime(0,t+(quick?1.5:60));
     RS.st=setTimeout(()=>{try{RS.src.stop()}catch(e){}RS.src=null;RS.fo=0;RS.vol=-1;c.suspend().catch(()=>{});D['rain sound']='stopped'},(quick?1.6:61)*1000)}
   else if(!RS.src&&c.state==='running')c.suspend().catch(()=>{});
 }
@@ -2040,12 +2059,12 @@ $('bus').addEventListener('click',()=>{if($('bus').classList.contains('quiet')){
 function dimCalc(){
   const a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
   if(!a||!b){DM.n0=0;setDim(false);return}
-  if(!inWin(a,b))DM.n0=0;                                  /* a new night starts the 2-hour rain timer afresh */
+  if(!inWin(a,b)){DM.n0=0;RS.force=null}                /* a new night: your stop/start choice from last night is forgotten */                                  /* a new night starts the 2-hour rain timer afresh */
   setDim(inWin(a,b)&&Date.now()>DM.awake);
 }
 /* a touch opens the widgets for 45 s (and keeps them open while you keep touching), then the night screen returns */
 addEventListener('pointerdown',e=>{
-  if(e.target.closest&&(e.target.closest('dialog')||e.target.closest('#ngear')))return;
+  if(e.target.closest&&(e.target.closest('dialog')||e.target.closest('#ngear')||e.target.closest('#nrc')))return;
   if(DM.on||DM.awake>Date.now()){DM.awake=Date.now()+45000;setDim(false);clearTimeout(DM.tm);DM.tm=setTimeout(dimCalc,45500)}
 },{capture:true,passive:true});
 function minuteChecks(){
