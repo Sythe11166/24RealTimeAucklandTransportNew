@@ -38,7 +38,7 @@ main[data-dp=day],main[data-dp=eve]{grid-template-areas:"w w w w w w w b b b b b
 main[data-dp=day],main[data-dp=eve]{grid-template-areas:"w w w w w w w w w w w w" "w w w w w w w w w w w w" "t t t t t t t t t t t t" "b b b b b b q q q q q q" "v v v v v v n n n n n n" "v v v v v v n n n n n n" "i i i i i i i i i i i i"}}
 @media(orientation:portrait){main{grid-template-rows:repeat(6,minmax(0,1fr)) var(--ih);grid-template-areas:"w w w w w w w w w w w w" "w w w w w w w w w w w w" "b b b b b b v v v v v v" "b b b b b b v v v v v v" "q q q q q q n n n n n n" "q q q q q q n n n n n n" "i i i i i i i i i i i i"}}
 @media(max-width:700px){html,body{overflow:auto}body{position:static}main{position:relative;grid-template-areas:none;grid-template-rows:none;grid-template-columns:1fr}main>*{grid-area:auto!important;min-height:230px}#ft{min-height:116px}}
-@media(min-width:701px){#bus.quiet{cursor:pointer}#bus.quiet .svi{padding:5cqh 3cqw;gap:7cqh;justify-content:center;font-size:min(19cqh,4.1cqw)}#bus.quiet .trk{display:none}#bus.quiet .sv:nth-child(n+2){display:none}
+@media(min-width:701px){#bus.quiet{cursor:pointer}#bus.quiet .svi{padding:5cqh 3cqw;gap:6cqh;justify-content:center;font-size:min(16.5cqh,4cqw)}#bus.quiet .hs{-webkit-line-clamp:1}#bus.quiet .svl{gap:.15em}#bus.quiet .trk{display:none}#bus.quiet .sv:nth-child(n+2){display:none}
 /* compact bus card: one grey card, no box inside it, so it sits with the other widgets */
 #bus.quiet{--c1:#1c1c1e;--c2:#1c1c1e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 22px 44px rgba(0,0,0,.3)}#bus.quiet .sv{background:transparent;border-radius:0}#bus.quiet .bnw{background:rgba(255,255,255,.07)}}
 .w-dusk{--c1:rgba(36,44,104,.96);--c2:rgba(88,62,150,.9)}
@@ -176,14 +176,14 @@ svg.wi{display:block;overflow:visible}
 .svi{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:4cqh;padding:9cqh 4.2cqw;font-size:min(14.5cqh,4.6cqw)}
 .sv1{display:flex;align-items:flex-start;justify-content:space-between;gap:.7em;min-width:0}.svl{min-width:0;display:flex;flex-direction:column;gap:.3em}.svr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.35em}
 .saw{font-size:.74em;font-weight:600;color:#8cc8ff;white-space:nowrap}
-.pdis{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.25em;min-width:1.9em;height:1.9em;padding:0 .45em;border-radius:999px;background:#3d2a05;color:#ffc24a;box-shadow:inset 0 0 0 1px rgba(255,196,74,.4);cursor:pointer;-webkit-tap-highlight-color:transparent}.pdis svg{width:1.05em;height:1.05em}.pdis b{font-size:.8em;font-weight:800}
+.pdis{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.25em;font-size:.86em;min-width:1.95em;height:1.95em;padding:0 .5em;border-radius:999px;background:#3d2a05;color:#ffc24a;box-shadow:inset 0 0 0 1px rgba(255,196,74,.4);cursor:pointer;-webkit-tap-highlight-color:transparent}.pdis svg{width:1.05em;height:1.05em}.pdis b{font-size:.8em;font-weight:800}
 .rt{flex:none;font-size:2.15em;font-weight:700;letter-spacing:-.03em;line-height:1}
 .hs{min-width:0;font-size:.82em;line-height:1.22;color:#aeaeb2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mn2{flex:none;display:flex;align-items:baseline;gap:.12em;font-size:2.2em;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
 .mn2 small{font-size:.38em;font-weight:500;color:#e5e5ea;letter-spacing:0}
 .lvi{width:.42em;height:.42em;color:#34c759;align-self:flex-start;margin:.12em .12em 0 0;flex:none}
 .a1,.a2{animation:sg 1.8s ease-in-out infinite}.a2{animation-delay:.35s}@keyframes sg{0%,100%{opacity:.3}50%{opacity:1}}
-.pls{display:flex;flex-wrap:nowrap;gap:.4em;overflow:hidden}.pil i{font-style:normal;opacity:.6;margin-left:.15em}.p-tt{color:#c7c7cc}
+.pls{flex:none;display:flex;flex-wrap:nowrap;align-items:center;gap:.4em;overflow:hidden;padding:.1em 0}.pil i{font-style:normal;opacity:.6;margin-left:.15em}.p-tt{color:#c7c7cc}
 .trk{display:flex;align-items:center;gap:.35em;font-size:.8em;color:#8cc8ff;min-width:0}.tsp{flex:1}.tbus{flex:none;display:grid}.tbus svg{width:1.3em;height:1.3em;fill:currentColor}
 .tln{flex:0 1 0;min-width:.6em;height:2px;border-radius:1px;background:linear-gradient(90deg,#8cc8ff,rgba(140,200,255,.35));display:flex;justify-content:space-evenly;align-items:center;transition:flex-basis 1.2s cubic-bezier(.3,1,.4,1)}
 .tln i{width:.38em;height:.38em;border-radius:50%;background:#1c1c1e;box-shadow:0 0 0 1.5px rgba(140,200,255,.65)}
