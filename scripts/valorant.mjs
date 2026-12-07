@@ -402,6 +402,21 @@ let news = old.news || [];
 try { await sleep(1200); const n = await fetchNews(); if (n.length) news = n; else console.log('news: no articles found'); }
 catch (e) { console.log('news skipped:', e.message); }
 
+// current game patch (valorant-api.com/v1/version), checked at most once an hour; a new patch becomes a news story
+let patch = old.patch || null;
+if (!patch || Date.now() - (patch.chk || 0) > 36e5) {
+  try {
+    const r = await fetch('https://valorant-api.com/v1/version', { headers: { 'user-agent': UA } });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const v = (await r.json()).data || {}, m = /^(\d+)\.(\d+)/.exec(v.version || '') || /release-(\d+)\.(\d+)/.exec(v.riotClientVersion || '');
+    if (m) {
+      const p = m[1] + '.' + m[2].padStart(2, '0'), same = patch && patch.p === p;
+      patch = { p, ts: same ? patch.ts : (Date.parse(v.buildDate) || Date.now()), chk: Date.now(),
+        url: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-' + m[1] + '-' + m[2].padStart(2, '0') + '/' };
+    } else patch = { ...(patch || {}), chk: Date.now() };
+  } catch (e) { console.log('patch skipped:', e.message); if (patch) patch.chk = Date.now(); }
+}
+
 // agent artwork (valorant-api.com): looked up once, cached in the JSON, so the page never calls a third-party API
 const agents = { ...(old.agents || {}) };
 const agOf = m => [...((m.pl || {}).a || []), ...((m.pl || {}).b || []), ...(m.sm || []).flatMap(x => [...(x.pa || []), ...(x.pb || [])])].map(x => x.ag);
@@ -536,9 +551,9 @@ if (Date.now() - rdt > 20 * 60000) {
   if (got.length) rd = got;
   rdt = Date.now();
 }
-const out = { live, upcoming, results: results.slice(0, 9), news, logos, colors, agents, evlogos, vct, br, fu, fr, rd, rdt, teams, tid: TID, evi, st };
-const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], news: old.news || [], logos: old.logos || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', br: old.br || null, fu: old.fu || [], fr: old.fr || [], rd, rdt, teams: old.teams || {}, tid: old.tid || {}, evi: old.evi || {}, st: old.st || null });
-const flat = o => JSON.stringify({ ...o, br: o.br && { ...o.br, at: 0 } });
+const out = { live, upcoming, results: results.slice(0, 9), news, logos, colors, agents, evlogos, vct, br, fu, fr, rd, rdt, teams, tid: TID, evi, st, patch };
+const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], news: old.news || [], logos: old.logos || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', br: old.br || null, fu: old.fu || [], fr: old.fr || [], rd, rdt, teams: old.teams || {}, tid: old.tid || {}, evi: old.evi || {}, st: old.st || null, patch: old.patch || null });
+const flat = o => JSON.stringify({ ...o, br: o.br && { ...o.br, at: 0 }, patch: o.patch && { ...o.patch, chk: 0 } });
 const fresh = old.updated && Date.now() - Date.parse(old.updated) < (live.length ? 3 : 20) * 60000;
 if (fresh && flat(JSON.parse(before)) === flat(out)) { console.log('No change'); process.exit(0); }
 fs.mkdirSync('data', { recursive: true });

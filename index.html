@@ -457,7 +457,10 @@ body.eco .vl>*,body.eco .lv1>*{animation:none}
 /* favourite takeover: the Valorant card spans the old Valorant + news + quote area and shows everything about the live match */
 @media(min-width:701px){main.tk #vg{grid-area:v-start/v-start/q-end/n-end;z-index:3}
 @media(orientation:portrait){main.tk #vg{grid-area:q-start/q-start/n-end/n-end}main.tk #bus{grid-area:b-start/b-start/v-end/v-end;z-index:2}}
-main.tkx #nw,main.tkx #q{display:none}}
+main.tkx #nw,main.tkx #q{display:none}
+main.noq.tk #vg{grid-area:v-start/v-start/n-end/n-end}@media(orientation:portrait){main.noq.tk #vg{grid-area:n-start/n-start/n-end/n-end}}}
+main.noq #q{display:none}
+.st-f.st-sh{margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em}
 .vb.vtap{cursor:pointer}.tkclose{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.tkclose svg{width:.95em;height:.95em}.tkclose:active{background:rgba(255,255,255,.3)}
 .tkp .mrail{position:relative}.mhit{position:absolute;inset:-.25em 0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));z-index:2}.mhit button{background:none;border:0;padding:0;margin:0;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .vgp.tkp{position:relative;font-size:calc(min(4.7cqh,1.6cqw)*var(--vf,1));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:1.6em;padding:0 4px;box-sizing:border-box}
@@ -547,6 +550,21 @@ body.eco .tx>*{animation:none!important}body.eco .ga{transition:none}
 #upd.warn .ui{color:#ffb340;background:rgba(255,179,64,.16)}#upd.warn .uok{display:none}#upd.warn .uwn{display:block}#upd.warn small{color:#ffb340;opacity:1}
 #upd.busy .ui{color:#4fb0ff;background:rgba(79,176,255,.16)}#upd.busy .uok,#upd.busy .uwn{display:none}#upd.busy .ubz{display:block;animation:spin .9s linear infinite}
 @media(orientation:landscape){#cap #upd{position:relative}#upd .ui{position:absolute;right:2px;top:50%;margin-top:-4px;width:8px;height:8px;background:#ffb340;box-shadow:0 0 9px rgba(255,179,64,.85);display:none}#upd .ui svg{display:none!important}#upd.warn .ui{display:block;background:#ffb340}#upd.warn small{color:rgba(255,255,255,.5)}#upd.busy .ui{display:none}}
+#upd .uof{display:none}
+#upd.off .ui{display:grid;color:#ff453a;background:rgba(255,69,58,.18)}#upd.off .ui svg{display:none}#upd.off .ui .uof{display:block!important}#upd.off small{color:#ff6961;opacity:1}
+@media(orientation:landscape){#upd.off .ui{display:block;background:#ff453a;box-shadow:0 0 9px rgba(255,69,58,.85)}}
+/* bus card footer: disruption strip (amber) and commute weather line */
+#bnote{flex:none;display:flex;flex-direction:column;gap:1.4cqh;margin-top:2.4cqh;font-size:14px;font-size:min(4.6cqh,2.9cqw)}#bnote[hidden]{display:none}
+.bna,.bnw{display:flex;align-items:center;gap:.7em;padding:.6em .9em;border-radius:1.1em;min-width:0}
+.bna{background:#3d2a05;color:#ffd479;box-shadow:inset 0 0 0 1px rgba(255,196,74,.28);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bna>i,.bnw>i{flex:none;width:1.5em;height:1.5em;display:grid;place-items:center}.bna svg,.bnw svg{width:100%;height:100%;display:block}.bna>i{color:#ffc24a}
+.bna span{min-width:0;display:flex;flex-direction:column;gap:.1em}.bna b{font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.bna small{font-size:.78em;font-weight:600;opacity:.7}
+.bnw{background:#1c1c1e;color:#e5e5ea;font-weight:600;line-height:1.25}.bnw span{min-width:0}
+.bnw.wet>i{color:#7cc0ff}.bnw.maybe>i{color:#b6d8ff}.bnw.cold>i{color:#b9dcff}.bnw.dry>i{color:#7fe3a3}
+@media(min-width:701px){#bus.hn:not(.quiet) .bk{font-size:min(4.7cqh,3.2cqw);gap:1.8cqh}#bus.hn2:not(.quiet) .bk{font-size:min(4.1cqh,3cqw);gap:1.4cqh}#bus.hn:not(.quiet) .sv{padding:.55em .9em}}
+#bus.quiet #bnote{margin-top:1.4cqh;font-size:min(7cqh,2.6cqw)}#bus.quiet .bnw{display:none}#bus.quiet .bna b{-webkit-line-clamp:1}#bus.quiet .bna small{display:none}
+.vfb{margin-left:auto;flex:none;align-self:center;padding:.5em 1em;border-radius:999px;font-size:.82em;font-weight:700;color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);cursor:pointer;-webkit-tap-highlight-color:transparent}.vfb.on{color:#1a1300;background:#ffd54a;box-shadow:none}.vfb:active{transform:scale(.96)}
+.tag.ttr{color:#0b7a55}
 #upd .t{line-height:1.1}#upd small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.5)}#updt{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 #gear svg{width:18px;height:18px;flex:none;opacity:.85}#gear .t{font-size:14px;font-weight:600;opacity:.8}
 @media(max-width:1000px){#ip-v{display:none!important}}
@@ -616,6 +634,8 @@ body.eco .fi{filter:none!important}
 #nmoon circle{display:none}#nmoon svg{filter:drop-shadow(0 0 1.2em rgba(var(--nc),calc(var(--nb)*.35)))}
 #nhint{animation:nhf 1s ease 6s forwards}@keyframes nhf{to{opacity:0}}
 #ngear{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:rgba(var(--nc),calc(var(--nb)*.5))}#ngear svg{width:22px;height:22px}
+#nrs{position:absolute;left:50%;top:max(22px,env(safe-area-inset-top));transform:translateX(-50%);display:none;align-items:center;gap:.55em;padding:.5em 1em;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap;color:rgba(var(--nc),calc(.4 + var(--nb)*.5));box-shadow:inset 0 0 0 1px rgba(var(--nc),calc(var(--nb)*.22))}#nrs svg{width:18px;height:18px}
+#nite.rsl #nrs{display:flex}
 #nhint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.22)}
 /* ---------- Settings: iPad Settings app look (split view, inset grouped lists, system controls) ---------- */
 #dlg{padding:0;border:0;background:transparent;color:#fff;width:min(900px,94vw);height:min(760px,86vh);max-width:none;max-height:none;overflow:visible;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -699,7 +719,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
 <div class="glow"></div><div class="stars"></div><canvas id="fx"></canvas>
 <main id="app">
   <section class="g w-sky" id="wx"><div class="bx" id="wb"></div><div class="dots" id="wdt"></div></section>
-  <section class="g w-at" id="bus"><div class="bx" id="bl"></div></section>
+  <section class="g w-at" id="bus"><div class="bx" id="bl"></div><div id="bnote" hidden></div></section>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ri-e" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 .8v2.3M6 8.9v2.3M.8 6h2.3M8.9 6h2.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol><symbol id="ri-b" viewBox="0 0 12 12"><path d="M6 .8l1.3 2.7 2.9-.5-1.4 2.6 2 2.1-2.9.2-.9 2.8L6 8.5l-1.9 2.2-.9-2.8-2.9-.2 2-2.1L1.8 3l2.9.5z" fill="currentColor"/></symbol><symbol id="ri-d" viewBox="0 0 12 12"><path d="M2.2 6.4l2.5 2.5 5.1-5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ri-t" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 3.4V6l1.8 1.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol></svg>
   <section class="g w-val" id="vg">
     <div class="bx" id="vgb"></div><div class="dots" id="vgd"></div><button type="button" id="vgm" class="vgm" hidden></button><div id="vgs" class="vgs" hidden></div></section>
@@ -708,7 +728,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
   <section class="g" id="tmo"><div class="tfx" id="tfx"></div><div class="bx" id="tb"></div><div class="dots" id="tmdt"></div></section>
   <div id="ft"><div id="isl"><div id="ix"></div><div class="ibody">
     <div class="itime"><div id="tm"><span class="tg" aria-hidden="true">00<i class="cn">:</i>00<i id="apg">PM</i></span><span class="tr"><span id="th">--</span><span class="cn">:</span><span id="tn">--</span><span id="ap"></span></span></div><div id="dt"></div><div id="ts"><i id="tsb"></i></div></div>
-    <div class="ipills" id="ip"><div class="ir" id="ra"></div><div class="ir" id="rb"></div></div><div id="cap"><button id="upd" aria-label="Data diagnostics"><span class="ui"><svg class="uok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5l3.8 3.8 7.2-8"/></svg><svg class="uwn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6.5v7M12 17.5v.1"/></svg><svg class="ubz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4a8 8 0 0 1 8 8"/></svg></span><span class="t"><small id="upl">Updated</small><span id="updt">—</span></span></button><i class="sep"></i><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="t">Settings</span></button></div>
+    <div class="ipills" id="ip"><div class="ir" id="ra"></div><div class="ir" id="rb"></div></div><div id="cap"><button id="upd" aria-label="Data diagnostics"><span class="ui"><svg class="uok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5l3.8 3.8 7.2-8"/></svg><svg class="uwn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6.5v7M12 17.5v.1"/></svg><svg class="ubz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4a8 8 0 0 1 8 8"/></svg><svg class="uof" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3.5 9a12.5 12.5 0 0 1 17 0M6.6 12.4a8 8 0 0 1 10.8 0M9.7 15.8a3.6 3.6 0 0 1 4.6 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/><path d="M4 4l16 16"/></svg></span><span class="t"><small id="upl">Updated</small><span id="updt">—</span></span></button><i class="sep"></i><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="t">Settings</span></button></div>
   </div></div></div>
 </main>
 <dialog id="dlg" aria-label="Settings"><div class="st-r" id="str">
@@ -718,6 +738,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
     <div class="st-list">
       <button class="st-it" data-p="conn" type="button"><i class="st-ic" style="--c:#0a84ff,#3b9bff"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></i><span>Connections</span></button>
       <button class="st-it" data-p="bus" type="button"><i class="st-ic" style="--c:#30c25a,#52dc7b"><svg viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="14" rx="3"/><path d="M4.5 11.5h15M8 20.5v-3M16 20.5v-3"/><circle cx="8.6" cy="14.6" r=".6"/><circle cx="15.4" cy="14.6" r=".6"/></svg></i><span>Bus</span></button>
+      <button class="st-it" data-p="wdg" type="button"><i class="st-ic" style="--c:#ff9f0a,#ffc04d"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2"/></svg></i><span>Widgets</span></button>
       <button class="st-it" data-p="val" type="button"><i class="st-ic" style="--c:#ff375f,#ff6482"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></i><span>Valorant</span></button>
       <button class="st-it" data-p="nite" type="button"><i class="st-ic" style="--c:#5e5ce6,#8280ff"><svg viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z"/></svg></i><span>Night screen</span></button>
       <button class="st-it" data-p="noti" type="button"><i class="st-ic" style="--c:#ff9500,#ffb340"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></i><span>Notifications</span></button>
@@ -743,6 +764,23 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
         <div class="st-g"><label class="st-row"><span class="st-l">Commute from</span><input class="st-tm" id="k12" type="time"></label><label class="st-row"><span class="st-l">Commute until</span><input class="st-tm" id="k13" type="time"></label></div>
         <p class="st-f">On weekdays in this window the bus card is large and first. The rest of the time it shrinks to one row (tap it to open it for a minute) and checks less often. A service alert opens it too.</p>
       </div>
+      <div class="st-pane" data-p="wdg" data-t="Widgets">
+        <h1 class="st-lt">Widgets</h1>
+        <p class="st-f st-sh">Weather card</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Now</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="wx" data-p="now"><i></i></span></label><label class="st-row"><span class="st-l">Next hours</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="wx" data-p="hours"><i></i></span></label><label class="st-row"><span class="st-l">5 days</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="wx" data-p="days"><i></i></span></label>
+        <div class="st-row"><span class="st-l">Each page shows for</span><span class="st-stp" data-t="rs_wx" data-min="4" data-max="60" data-u=" s"><button type="button" data-d="-2" aria-label="Shorter">−</button><b></b><button type="button" data-d="2" aria-label="Longer">+</button></span><input id="rs_wx" type="hidden"></div></div>
+        <p class="st-f"></p>
+        <p class="st-f st-sh">News card</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">RNZ news</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="rnz"><i></i></span></label><label class="st-row"><span class="st-l">Transit news</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="tr"><i></i></span></label><label class="st-row"><span class="st-l">Valorant news and patches</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="val"><i></i></span></label>
+        <div class="st-row"><span class="st-l">Each story shows for</span><span class="st-stp" data-t="rs_nw" data-min="6" data-max="60" data-u=" s"><button type="button" data-d="-2" aria-label="Shorter">−</button><b></b><button type="button" data-d="2" aria-label="Longer">+</button></span><input id="rs_nw" type="hidden"></div></div>
+        <p class="st-f">Transit news comes from Greater Auckland, RNZ and Google News (NZTA, Auckland Transport, KiwiRail, City Rail Link). Valorant news includes roster moves from VLR.gg and new game patches.</p>
+        <p class="st-f st-sh">Tomorrow card (daytime and evening)</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Tomorrow’s weather</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="tm"><i></i></span></label><label class="st-row"><span class="st-l">Transport alerts</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="al"><i></i></span></label><label class="st-row"><span class="st-l">Reddit</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="rd"><i></i></span></label>
+        <div class="st-row"><span class="st-l">Each page shows for</span><span class="st-stp" data-t="rs_tmo" data-min="4" data-max="60" data-u=" s"><button type="button" data-d="-2" aria-label="Shorter">−</button><b></b><button type="button" data-d="2" aria-label="Longer">+</button></span><input id="rs_tmo" type="hidden"></div></div>
+        <p class="st-f">Transport alerts only appear when something affects your services or stop.</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Quote card</span><span class="st-sw"><input type="checkbox" id="c_q"><i></i></span></label></div>
+        <p class="st-f">Turn the quote off and the news card takes its space.</p>
+      </div>
       <div class="st-pane" data-p="val" data-t="Valorant">
         <h1 class="st-lt">Valorant</h1>
         <div class="st-g"><label class="st-row"><span class="st-l">Favourite teams</span><input id="k10" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Paper Rex, Fnatic"></label></div>
@@ -761,6 +799,10 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
         <p class="st-f">Night screen brightness. Everything turns warm amber so it never lights the room.</p><input id="c_nb" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_nr" style="--n:3"><i class="st-th"></i><button type="button" data-v="wx">When it’s raining</button><button type="button" data-v="on">Always</button><button type="button" data-v="off">Off</button></div></div>
         <p class="st-f">Rain on the night screen. It’s drawn at a low frame rate to keep the iPad cool, and fades out by itself 2 hours after the night screen comes on.</p><input id="c_nr" type="hidden">
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_rs" style="--n:3"><i class="st-th"></i><button type="button" data-v="wx">With the rain</button><button type="button" data-v="on">Every night</button><button type="button" data-v="off">Off</button></div></div>
+        <p class="st-f">Rain sound. A real recording of rain at a window, played whenever rain is showing on the night screen (or every night). It fades in over 20 seconds, gets a little louder in heavier rain, and fades out with the picture after 2 hours. Playing a recording is very light work, and the sound system sleeps when it stops.</p><input id="c_rs" type="hidden">
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_rv" style="--n:3"><i class="st-th"></i><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
+        <p class="st-f">Rain sound volume (the iPad’s own volume still applies). iPads only let a web page start sound after a tap, so after the dashboard reloads, tap the screen once.</p><input id="c_rv" type="hidden">
       </div>
       <div class="st-pane" data-p="noti" data-t="Notifications">
         <h1 class="st-lt">Notifications</h1>
@@ -785,7 +827,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
 </div></dialog>
 <div id="nite" aria-hidden="true"><div class="nsky" id="nsky"></div><div id="nfx"></div><div id="nmoon"></div>
   <div id="nic"><div class="ntop"><div id="nit"><span id="nth">--</span><span class="ncn">:</span><span id="ntn">--</span><span id="nap"></span></div><div id="nid"></div></div><div class="nbot"><div id="niw"></div><div id="nih"></div><div id="nto"></div></div></div>
-  <button id="ngear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div id="nhint">Tap to open widgets</div></div>
+  <button id="ngear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div id="nhint">Tap to open widgets</div><div id="nrs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg>Tap once to start the rain sound</div></div>
 <script>
 /* ---------- core helpers (formatters are created once: Intl construction is expensive) ---------- */
 const TZ='Pacific/Auckland',$=id=>document.getElementById(id),arr=x=>x==null?[]:Array.isArray(x)?x:[x],REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -824,15 +866,34 @@ const guard=(w,f,box)=>function(){try{const r=f.apply(this,arguments);return r&&
 addEventListener('error',e=>logErr('Page',e.error||e.message));addEventListener('unhandledrejection',e=>logErr('Background task',e.reason));
 let BUSY=0,LR=0,isoQ=0;const _fetch=window.fetch.bind(window);
 const isoon=()=>{if(!isoQ)isoQ=requestAnimationFrame(()=>{isoQ=0;updRefresh()})};
-window.fetch=(...a)=>{BUSY++;isoon();return _fetch(...a).then(r=>{if(r.ok)LR=Date.now();return r}).finally(()=>{BUSY--;isoon()})};
+window.fetch=(...a)=>{BUSY++;isoon();return _fetch(...a).then(r=>{if(r.ok)LR=Date.now();netSet(true);return r},e=>{if(e instanceof TypeError)netProbe();throw e}).finally(()=>{BUSY--;isoon()})};
+/* ---------- connection health: a failed request triggers one tiny check of this page's own address (no CORS, no third party).
+   Only when that also fails is the connection marked down; while down it re-checks every 30 s. Nothing runs while all is well. ---------- */
+const NET={up:true,since:0,drops:[],pr:0,t:0};
+function netSet(up){if(up===NET.up)return;NET.up=up;const n=Date.now();
+  if(!up){NET.since=n;NET.drops.unshift({t:n});NET.drops.length=Math.min(NET.drops.length,12);clearInterval(NET.t);NET.t=setInterval(netProbe,3e4)}
+  else{clearInterval(NET.t);const d=NET.drops[0];if(d&&!d.e)d.e=n;
+    if(n-NET.since>45e3){setTimeout(()=>{weather();buses();news();valData()},800)}}   /* back online after a real drop: refresh everything once */
+  D.connection=(up?'online':'offline since '+hmt(n/1000))+(NET.drops.length?' · '+NET.drops.length+' drop'+(NET.drops.length>1?'s':'')+' this session, last '+hmt(NET.drops[0].t/1000)+(NET.drops[0].e?' for '+dur((NET.drops[0].e-NET.drops[0].t)/6e4):''):'');
+  isoon()}
+function netProbe(){if(NET.pr)return;NET.pr=1;
+  if(navigator.onLine===false){NET.pr=0;netSet(false);return}
+  _fetch(location.pathname+'?ping='+Date.now(),{method:'HEAD',cache:'no-store'}).then(()=>netSet(true),()=>netSet(false)).finally(()=>{NET.pr=0})}
+addEventListener('offline',()=>netSet(false));addEventListener('online',netProbe);
 
 /* ---------- rotators (with slide transitions) + auto-fit ---------- */
 function fitBox(id,max,min=10){max*=SK;min*=SK;const b=$(id),l=b.lastElementChild,f=l&&l.querySelector('.fit');if(!f)return;let s=max;f.style.fontSize=s+'px';while(s>min&&f.scrollHeight>b.clientHeight+1){s-=1;f.style.fontSize=s+'px'}}
 const SK=1,setK=()=>{};
 const RT={};
-const refitAll=()=>{['nw'].forEach(k=>{const r=RT[k];if(r&&r.o.fit)fitBox(r.box,r.o.fit)});fitBox('qb',26)};
-function rotor(key,box,dots,render,ms,o){RT[key]={i:0,items:[],box,dots,render,o:o||{}};if(o&&o.tr)$(box).classList.add(o.tr);setInterval(()=>{if(document.hidden||DM.on||(key==='nw'&&TK.on)||(key==='tmo'&&!$('tmo').offsetParent))return;
-    const R=RT[key];if(R.o.dwell&&Date.now()-(R.at||0)<R.o.dwell(R.items[R.i])-600)return;   /* some pages stay longer (live matches) */safe(key==='vg'?'Valorant':key==='nw'?'News':'Page',()=>step(key,1))},ms)}
+const fitOf=k=>RT[k].o.fit*(k==='nw'&&LS.g('cardq','1')==='0'?1.4:1);   /* news gets bigger text when it also has the quote's space */
+const refitAll=()=>{['nw'].forEach(k=>{const r=RT[k];if(r&&r.o.fit)fitBox(r.box,fitOf(k))});fitBox('qb',26)};
+/* how long each card shows a page: Settings > Widgets can change it (seconds, saved as rs_<card>) */
+const rms=(key,d)=>{const s=+LS.g('rs_'+key,'');return s>=3&&s<=120?s*1000:d};
+function rotor(key,box,dots,render,ms,o){RT[key]={i:0,items:[],box,dots,render,o:o||{},ms};if(o&&o.tr)$(box).classList.add(o.tr);
+  /* one cheap check a second: a page moves on once it has been up for its time (some pages stay longer, e.g. live matches) */
+  setInterval(()=>{if(document.hidden||DM.on||(key==='nw'&&TK.on)||(key==='tmo'&&!$('tmo').offsetParent))return;
+    const R=RT[key];if(R.items.length<2)return;const need=Math.max(rms(key,R.ms),R.o.dwell?R.o.dwell(R.items[R.i]):0);if(Date.now()-(R.at||0)<need-400)return;
+    safe(key==='vg'?'Valorant':key==='nw'?'News':'Page',()=>step(key,1))},1000)}
 function setItems(key,items,quiet){const r=RT[key],s=JSON.stringify(items);if(r.s===s)return;const same=r.items.length===items.length;
   if(quiet&&same&&r.items[r.i]&&items[r.i]&&r.items[r.i].t===items[r.i].t){const f=[...$(r.box).children].filter(o=>o.classList.contains('fi')&&!o.classList.contains('out')).pop();if(f){r.s=s;r.items=items;f.classList.add('q');const h=r.render(items[r.i],r.i,items.length);if(r.o.morph)r.o.morph(f,h);else f.innerHTML=h;return}}
   r.s=s;r.items=items;r.i=same?Math.min(r.i,items.length-1):0;paint(key)}
@@ -843,7 +904,7 @@ function paint(key){
   [...box.children].forEach(o=>{if(!o.classList.contains('fi'))return;if(o.classList.contains('out'))o.remove();else{o.classList.add('out');setTimeout(()=>o.remove(),1100)}});
   const n=document.createElement('div');n.className='fi';n.innerHTML=r.render(it,r.i,r.items.length);box.appendChild(n);
   $(r.dots).innerHTML=r.items.length>1?r.items.map((_,k)=>'<i'+(k===r.i?' class="on"':'')+'></i>').join(''):'';
-  if(r.o.fit)fitBox(r.box,r.o.fit);
+  if(r.o.fit)fitBox(r.box,fitOf(key));
 }
 
 /* ---------- quotes with meaning ---------- */
@@ -941,7 +1002,11 @@ const PG={
   days:w=>'<div class="pdays">'+w.d.map(x=>'<div><span class="ht">'+x.n+'</span>'+ic(x.k,1)+'<b>'+x.hi+'°</b><span class="lo">'+x.lo+'°</span><div class="rb"><i style="left:'+((x.lo-w.gmin)/w.gsp*100)+'%;width:'+Math.max(10,(x.hi-x.lo)/w.gsp*100)+'%"></i></div></div>').join('')+'</div>'
 };
 rotor('wx','wb','wdt',pg=>IS.W?PG[pg](IS.W):'<div class="cd">Loading weather…</div>',8000,{tr:'tr-sky'});
-setItems('wx',['now','hours','days']);
+/* pages each card rotates through: Settings > Widgets can switch any of them off (at least one always stays) */
+const PGS={wx:[['now','Now'],['hours','Next hours'],['days','5 days']],nw:[['rnz','RNZ news'],['tr','Transit news'],['val','Valorant news']],tmo:[['tm','Tomorrow'],['al','Transport alerts'],['rd','Reddit']]};
+const pgOn=(c,p)=>LS.g('pg_'+c+'_'+p,'1')!=='0';
+const wxPages=()=>{const p=PGS.wx.map(x=>x[0]).filter(x=>pgOn('wx',x));return p.length?p:['now']};
+setItems('wx',wxPages());
 async function weather(){
   try{
     const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-36.85&longitude=174.76&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,precipitation_probability,weather_code,is_day,uv_index,pressure_msl,cloud_cover&daily=sunrise,weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max,wind_speed_10m_max&timezone=Pacific%2FAuckland&forecast_days=6&wind_speed_unit=kmh');
@@ -955,21 +1020,23 @@ async function weather(){
     const tmd=d.time[1],tmh=h.time.map((t,q)=>q).filter(q=>h.time[q].startsWith(tmd)&&+h.time[q].slice(11,13)>=6&&+h.time[q].slice(11,13)<=22),rq=tmh.find(q=>(h.precipitation_probability[q]||0)>=50),tk=kind(d.weather_code[1]),pm=d.precipitation_probability_max?d.precipitation_probability_max[1]||0:0,rh=rq!=null?+h.time[rq].slice(11,13):null;
     const TM={wd:d.wind_speed_10m_max?Math.round(d.wind_speed_10m_max[1]||0):0,sr:d.sunrise&&d.sunrise[1]?d.sunrise[1].slice(11,16):null,uv:d.uv_index_max?Math.round(d.uv_index_max[1]||0):null,pm,k:tk,hi:Math.round(d.temperature_2m_max[1]),lo:Math.round(d.temperature_2m_min[1]),txt:rh!=null?'Rain from '+((rh%12||12)+(rh<12?'am':'pm')):pm>=30?'Chance of rain · '+pm+'%':LAB[tk]};
     IS.W={kind:k,day:c.is_day,t:Math.round(c.temperature_2m),fl:Math.round(c.apparent_temperature),hi:Math.round(d.temperature_2m_max[0]),lo:Math.round(d.temperature_2m_min[0]),lab:(k==='sun'&&!c.is_day)?'Clear night':LAB[k],hum:c.relative_humidity_2m,wind:Math.round(c.wind_speed_10m),deg:c.wind_direction_10m,dir:DIRS[Math.round(c.wind_direction_10m/22.5)%16],
-      h:idx.map(n=>{const hr=+h.time[n].slice(11,13);return{l:(hr%12||12)+(hr<12?'am':'pm'),k:kind(h.weather_code[n]),d:h.is_day[n],t:Math.round(h.temperature_2m[n]),p:h.precipitation_probability[n]||0}}),d:dd,gmin,gsp:Math.max(1,gmax-gmin),uv:h.uv_index?Math.round(h.uv_index[Math.max(0,i-1)]):null,uvMax:d.uv_index_max?Math.round(d.uv_index_max[0]):null,pr:h.pressure_msl?Math.round(h.pressure_msl[Math.max(0,i-1)]):null,cc:h.cloud_cover?Math.round(h.cloud_cover[Math.max(0,i-1)]):null,pd:h.pressure_msl?h.pressure_msl[Math.max(0,i-1)]-h.pressure_msl[Math.max(0,i-4)]:0,tm:TM};
+      h:idx.map(n=>{const hr=+h.time[n].slice(11,13);return{l:(hr%12||12)+(hr<12?'am':'pm'),k:kind(h.weather_code[n]),d:h.is_day[n],t:Math.round(h.temperature_2m[n]),p:h.precipitation_probability[n]||0}}),d:dd,gmin,gsp:Math.max(1,gmax-gmin),uv:h.uv_index?Math.round(h.uv_index[Math.max(0,i-1)]):null,uvMax:d.uv_index_max?Math.round(d.uv_index_max[0]):null,pr:h.pressure_msl?Math.round(h.pressure_msl[Math.max(0,i-1)]):null,cc:h.cloud_cover?Math.round(h.cloud_cover[Math.max(0,i-1)]):null,pd:h.pressure_msl?h.pressure_msl[Math.max(0,i-1)]-h.pressure_msl[Math.max(0,i-4)]:0,tm:TM,
+      hx:h.time.slice(Math.max(0,i-2),i+40).map((t,q)=>{const n=q+Math.max(0,i-2);return{d:t.slice(0,10),hr:+t.slice(11,13),p:h.precipitation_probability[n]||0,k:kind(h.weather_code[n]),t:Math.round(h.temperature_2m[n])}})};
     const sk=(c.is_day?SKYD:SKYN)[k];$('wx').style.setProperty('--c1',sk[0]+'f0');$('wx').style.setProperty('--c2',sk[1]+'d8');
-    srcOk('weather');paint('wx');const f=fxFor(c.weather_code);fxSet(f[0],f[1]);fxStart();skyBg();ilRefreshAll();wxNotify();tmRender();niteRender();niteSky();
+    srcOk('weather');paint('wx');const f=fxFor(c.weather_code);fxSet(f[0],f[1]);fxStart();skyBg();ilRefreshAll();wxNotify();tmRender();niteRender();niteSky();safe('Bus card',bNote);rsSync();
   }catch(e){srcBad('weather',e.message);$('wb').innerHTML='<div class="cd">Weather unavailable ('+esc(e.message)+')</div>'}
 }
 
 /* ---------- NZ news: all of today's general stories ---------- */
-const NW={rnz:[],val:[],err:''};
-rotor('nw','nb','nd',n=>n.err?'<div class="fit" style="font-size:16px"><p>News unavailable ('+esc(n.err)+').</p></div>':'<div class="fit" style="font-size:21px"><span class="tag">'+esc(n.src)+(n.ago?' · '+esc(n.ago):'')+'</span><h3>'+esc(n.t)+'</h3><p>'+esc(n.b)+'</p><a href="'+esc(safeUrl(n.l))+'" target="_blank" rel="noopener noreferrer">'+esc(n.cta||'Read on RNZ ↗')+'</a></div>',14000,{fit:21,tr:'tr-flip'});
+const NW={rnz:[],val:[],tr:[],err:''};
+rotor('nw','nb','nd',n=>n.err?'<div class="fit" style="font-size:16px"><p>News unavailable ('+esc(n.err)+').</p></div>':'<div class="fit" style="font-size:21px"><span class="tag'+(n.tr?' ttr':'')+'">'+esc(n.src)+(n.ago?' · '+esc(n.ago):'')+'</span><h3>'+esc(n.t)+'</h3><p>'+esc(n.b)+'</p><a href="'+esc(safeUrl(n.l))+'" target="_blank" rel="noopener noreferrer">'+esc(n.cta||'Read on RNZ ↗')+'</a></div>',14000,{fit:21,tr:'tr-flip'});
 $('vg').addEventListener('click',e=>{
   if(e.target.closest('#vgm')){e.stopPropagation();navOpen('home');return}
   if(e.target.closest('#vgs')){vdTouch();
     if(e.target.closest('.vsx')){navClose();return}if(e.target.closest('.vnback')){navBack();return}
     const pm=e.target.closest('.mhit button');if(pm){VD.tab=pm.dataset.pm;navRender(null);return}
     const b=e.target.closest('[data-vt]');if(b){VD.tab=b.dataset.vt;navRender(null);return}
+    const fb=e.target.closest('[data-fav]');if(fb){favToggle(fb.dataset.fav);navRender(null);return}
     const t=e.target.closest('[data-team]');if(t){navPush('team',t.dataset.team);return}
     const g=e.target.closest('[data-go]');if(g){const [v,...r]=g.dataset.go.split('|');navPush(v,r.join('|')||null);return}
     const x=e.target.closest('.vexp');if(x){const id=x.dataset.rid;navClose();TK.man=id;delete TK.dis[id];valRender();return}
@@ -997,18 +1064,34 @@ async function feed(u){
 }
 /* RNZ stories with a Valorant story slipped in after every third one */
 const TK={lv:null,on:false,out:0,busy:0,seen:0,man:null,dis:{},exp:0,pm:{}};
+/* sections (each can be switched off in Settings > Widgets): RNZ, with a transit story and a Valorant story slipped in after every third */
 function newsRender(){
   if(TK.on)return;
-  const R=NW.rnz,V=NW.val,L=[];let v=0;
-  R.forEach((x,i)=>{L.push(x);if((i+1)%3===0&&v<V.length)L.push(V[v++])});
-  while(v<V.length&&L.length<14)L.push(V[v++]);
-  if(L.length)setItems('nw',L);else if(NW.err)setItems('nw',[{err:NW.err}]);
+  let R=pgOn('nw','rnz')?NW.rnz:[];const T=pgOn('nw','tr')?NW.tr:[],V=pgOn('nw','val')?NW.val:[],L=[];let t=0,v=0;
+  if(T.length){const tt=new Set(T.map(x=>x.t));R=R.filter(x=>!tt.has(x.t))}
+  R.forEach((x,i)=>{L.push(x);if((i+1)%3===0){if(t<T.length)L.push(T[t++]);if(v<V.length)L.push(V[v++])}});
+  while((t<T.length||v<V.length)&&L.length<18){if(t<T.length)L.push(T[t++]);if(v<V.length)L.push(V[v++])}
+  if(L.length)setItems('nw',L);else if(NW.err)setItems('nw',[{err:NW.err}]);else if(!pgOn('nw','rnz')&&!T.length&&!V.length)setItems('nw',[{err:'no sections switched on'}]);
+}
+/* transit news: Greater Auckland, plus NZ transport stories (NZTA, Auckland Transport, KiwiRail, CRL) from RNZ and Google News */
+const TRF=['https://www.greaterauckland.org.nz/feed/','https://news.google.com/rss/search?q=%22Auckland+Transport%22+OR+NZTA+OR+KiwiRail+OR+%22City+Rail+Link%22+OR+%22Auckland+bus%22+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en'];
+const TRX=/\b(Auckland Transport|NZTA|Waka Kotahi|KiwiRail|City Rail Link|CRL|light rail|busway|bus lane|public transport|commuter|AT HOP|Northern Busway|Eastern Busway|ferr(y|ies)|rail network|train line|Transport Minister)\b/i;
+async function transitNews(rnzAll){
+  const out=[],seen=new Set(),wk=Date.now()-7*864e5;
+  const add=(x,src,cta)=>{const t=clean(x.t);if(!t||seen.has(t.toLowerCase()))return;seen.add(t.toLowerCase());const dt=pdate(x.p);if(+dt&&+dt<wk)return;let b=blurb(x.d);if(b.toLowerCase().startsWith(t.toLowerCase().slice(0,30)))b='';out.push({t,b,l:x.l,src,cta,dt:+dt||0,ago:isNaN(dt)?'':ago(dt),tr:1})};
+  (rnzAll||[]).filter(x=>TRX.test(x.t+' '+x.d)).forEach(x=>add(x,'Transit · RNZ','Read on RNZ ↗'));
+  const fs=await Promise.allSettled(TRF.map(f=>feed(f)));
+  if(fs[0].status==='fulfilled')fs[0].value.slice(0,6).forEach(x=>add(x,'Transit · Greater Auckland','Read on Greater Auckland ↗'));
+  if(fs[1].status==='fulfilled')fs[1].value.slice(0,8).forEach(x=>{const m=/^(.*)\s+-\s+([^-]{2,40})$/.exec(x.t||'');add(m?{...x,t:m[1]}:x,'Transit · '+(m?m[2]:'News'),'Read the story ↗')});
+  D['transit news']=out.length+' stories'+(fs.some(r=>r.status!=='fulfilled')?' (a source failed)':'');
+  return out.sort((a,b)=>b.dt-a.dt).slice(0,6);
 }
 async function news(){
   try{
     const fs=await Promise.allSettled(FEEDS.map(f=>feed(f)));
     let it=fs.flatMap(r=>r.status==='fulfilled'?r.value:[]);if(!it.length)throw new Error('feeds unreachable');
     D['news stories']=it.length;
+    if(pgOn('nw','tr'))transitNews(it).then(T=>{NW.tr=T;newsRender()}).catch(e=>{D['transit news']='failed: '+e.message});
     const seen=new Set(),today=F5.format(new Date());
     it=it.filter(x=>x.t&&!seen.has(x.t)&&seen.add(x.t)).map(x=>{const dt=pdate(x.p);return{t:clean(x.t),b:blurb(x.d),l:x.l,src:'RNZ',dt:+dt||0,ago:isNaN(dt)?'':ago(dt)}}).sort((a,b)=>b.dt-a.dt);
     const td=it.filter(x=>x.dt&&F5.format(new Date(x.dt))===today);
@@ -1024,6 +1107,9 @@ const tagOf=(m,r)=>(m.tg&&m.tg[r?1:0])||abbr(r?m.b:m.a);
 const abbr=n=>{n=String(n).trim();if(/^[A-Za-z0-9]{1,4}$/.test(n))return n.toUpperCase();const w=n.split(/\s+/).filter(Boolean);return (w.length>1?w.map(x=>x[0]).join('').slice(0,4):n.slice(0,3)).toUpperCase()};
 const favs=()=>LS.g('vfav','').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
 const isFav=n=>{const t=String(n).toLowerCase();return favs().some(f=>t.includes(f))};
+/* pin or unpin a team from its team page (same list as Settings > Valorant > Favourite teams) */
+function favToggle(n){const L=LS.g('vfav','').split(',').map(x=>x.trim()).filter(Boolean),low=String(n).toLowerCase();
+  LS.s('vfav',(isFav(n)?L.filter(f=>!low.includes(f.toLowerCase())):L.concat(n)).join(', '));valFilter();valRender()}
 const noLogo=x=>!x||/vlr\.png|\/tmp\/|placeholder|noimage|default/i.test(x);
 const badge=(n,logo,c,ev,big)=>{const own=noLogo(logo)?'':logo,ex=VAL.evl[ev],src=own||(noLogo(ex)?(noLogo(VAL.vct)?'':VAL.vct):ex),k='tb'+(c?' '+c:'')+(big?' big':'');return src?'<img class="'+k+(own?'':' ev')+'" src="'+esc(src)+'" alt="" loading="lazy" decoding="async">':'<i class="'+k+' vc"><b>VCT</b></i>'};
 const sn=n=>String(n).replace(/^Team\s+/i,'').replace(/\s+(Esports|eSports|Gaming)$/i,'');
@@ -1339,7 +1425,7 @@ function vdMatch(){const m=vdFind(VD.a);if(!m){vdHead('Match','Finished');return
 /* 2. team page */
 function vdTeam(n){const t=VAL.teams[n],nx=[...VAL.liveAll.filter(m=>m.a===n||m.b===n).map(m=>({...m,lv:1})),...VAL.fu.filter(m=>(m.a===n||m.b===n)&&m.ts>Date.now())][0];
   const rk=t&&t.rk?'#'+t.rk.n+' '+esc(t.rk.rg)+' · '+t.rk.w+'W–'+t.rk.l+'L':'';
-  let h=vdHead(sn(n),rk||'Team','',badge(n,VAL.logos[n],'',''))+'<div class="vdb"><div class="vdtm">'+badge(n,VAL.logos[n],'','',1)+'<div><b>'+esc(n)+(isFav(n)?' <em class="fv">★</em>':'')+'</b>'+(t&&t.rk?'<span>Rating '+esc(t.rk.rt)+'</span>':'')+'</div></div>';
+  let h=vdHead(sn(n),rk||'Team','',badge(n,VAL.logos[n],'',''))+'<div class="vdb"><div class="vdtm">'+badge(n,VAL.logos[n],'','',1)+'<div><b>'+esc(n)+(isFav(n)?' <em class="fv">★</em>':'')+'</b>'+(t&&t.rk?'<span>Rating '+esc(t.rk.rt)+'</span>':'')+'</div><button type="button" class="vfb'+(isFav(n)?' on':'')+'" data-fav="'+esc(n)+'">'+(isFav(n)?'★ Your team':'☆ Add to your teams')+'</button></div>';
   if(nx){const o=nx.a===n?nx.b:nx.a;h+='<h6>'+(nx.lv?'Playing now':'Next match')+'</h6><div class="vdrow">'+(nx.lv?'<span class="ldot"></span>':'<span class="vdtm2">'+esc(nzDay(nx.ts))+' '+esc(nzTime(nx.ts))+'</span>')+'vs '+tname(o)+'<em>'+esc(evNo(nx.ev))+'</em></div>'}
   if(!t)return h+'<p class="vde">The rest of this team’s page arrives with the next data update (a few minutes).</p></div>';
   if(t.rs&&t.rs.length)h+='<h6>Last '+t.rs.length+' results</h6><div class="vdrs">'+t.rs.map(r=>'<div class="'+(r.w?'w':'l')+'"><b>'+(r.w?'W':'L')+'</b><span>'+esc(r.s)+'</span>'+tname(r.o)+'</div>').join('')+'</div>';
@@ -1400,12 +1486,18 @@ async function valData(){
     const r=await fetch('data/valorant.json?t='+Date.now(),{cache:'no-store'});
     if(r.status===404)throw new Error('data/valorant.json not found yet. In your GitHub repo open Actions, choose “Update Valorant data” and press Run workflow once.');
     if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=OB(await r.json());RD.s=AR(j.rd).filter(p=>p&&typeof p.t==='string');tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));VAL.liveAll=fs(AR(j.live).filter(MT));valFilter();goldCheck();VAL.br=j.br&&Array.isArray(j.br.r)?j.br:null;VAL.up=fs(AR(j.upcoming).filter(MT).filter(m=>m.ts>Date.now()-36e5));VAL.res=fs(AR(j.results).filter(MT));VAL.fu=AR(j.fu).filter(MT);VAL.teams=OB(j.teams);VAL.evi=OB(j.evi);VAL.st=j.st&&Array.isArray(j.st.rg)?j.st:null;VAL.fr=AR(j.fr).filter(MT);VAL.logos=OB(j.logos);VAL.colors=OB(j.colors);VAL.agents=OB(j.agents);VAL.evl=OB(j.evlogos);VAL.vct=typeof j.vct==='string'?j.vct:'';NW.val=AR(j.news).filter(x=>x.t&&(!x.ts||Date.now()-x.ts<10*864e5)).slice(0,4).map(x=>({t:x.t,b:x.d||'',l:x.url,src:'Valorant · VLR.gg',ago:x.ts?ago(x.ts):'',cta:'Read on VLR.gg ↗'}));newsRender();VAL.err='';VAL.upd=Date.parse(j.updated)||0;const ageM=VAL.upd?Math.round((Date.now()-VAL.upd)/6e4):0;VAL.age=ageM;if(VAL.upd&&ageM>(VAL.liveAll.length?10:45))srcBad('valorant','data is '+ageM+' min old, the GitHub Action is running late');else srcOk('valorant');D['valorant data']=(j.updated||'')+' · '+VAL.live.length+' live, '+VAL.up.length+' upcoming, '+VAL.res.length+' results';
+    const j=OB(await r.json());RD.s=AR(j.rd).filter(p=>p&&typeof p.t==='string');tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));VAL.liveAll=fs(AR(j.live).filter(MT));valFilter();goldCheck();VAL.br=j.br&&Array.isArray(j.br.r)?j.br:null;VAL.up=fs(AR(j.upcoming).filter(MT).filter(m=>m.ts>Date.now()-36e5));VAL.res=fs(AR(j.results).filter(MT));VAL.fu=AR(j.fu).filter(MT);VAL.teams=OB(j.teams);VAL.evi=OB(j.evi);VAL.st=j.st&&Array.isArray(j.st.rg)?j.st:null;VAL.fr=AR(j.fr).filter(MT);VAL.logos=OB(j.logos);VAL.colors=OB(j.colors);VAL.agents=OB(j.agents);VAL.evl=OB(j.evlogos);VAL.vct=typeof j.vct==='string'?j.vct:'';{const RST=/roster|joins?\b|signs?\b|signed|parts? ways|bench|transfer|leaves?\b|departs?|re-?sign|free agent|stand-?in|retire/i;
+    const vn=AR(j.news).filter(x=>x&&x.t&&(!x.ts||Date.now()-x.ts<10*864e5)).map(x=>({t:x.t,b:x.d||'',l:x.url,src:RST.test(x.t)?'Valorant · Roster move':'Valorant · VLR.gg',ago:x.ts?ago(x.ts):'',cta:'Read on VLR.gg ↗',rs:RST.test(x.t)?1:0}));
+    vn.sort((a,b)=>b.rs-a.rs);const pt=j.patch&&typeof j.patch.p==='string'&&j.patch.ts&&Date.now()-j.patch.ts<10*864e5?[{t:'Patch '+j.patch.p+' is live',b:'A new Valorant patch is out. Agent, map and balance changes are in Riot’s patch notes.',l:j.patch.url,src:'Valorant · Patch notes',ago:ago(j.patch.ts),cta:'Read the patch notes ↗'}]:[];
+    NW.val=pt.concat(vn).slice(0,5);D['valorant news']=NW.val.length+' stories'+(pt.length?' (patch '+j.patch.p+')':'')}newsRender();VAL.err='';VAL.upd=Date.parse(j.updated)||0;const ageM=VAL.upd?Math.round((Date.now()-VAL.upd)/6e4):0;VAL.age=ageM;if(VAL.upd&&ageM>(VAL.liveAll.length?10:45))srcBad('valorant','data is '+ageM+' min old, the GitHub Action is running late');else srcOk('valorant');D['valorant data']=(j.updated||'')+' · '+VAL.live.length+' live, '+VAL.up.length+' upcoming, '+VAL.res.length+' results';
   }catch(e){srcBad('valorant',e.message);if(!VAL.live.length&&!VAL.up.length)VAL.err=e.message;D['valorant error']=e.message}
   valRender();if(VD.v&&!$('vgs').hidden)navRender(null);
   const nw=Date.now();
   (favs().length?VAL.live.filter(m=>isFav(m.a)||isFav(m.b)):VAL.live.slice(0,1)).forEach(m=>notify('vl-'+m.id,{ic:'🎮',g:GR.game,t:m.a+' vs '+m.b+' is live',b:m.sa+' – '+m.sb+' · '+m.ev},{cool:48*HR}));
   (favs().length?VAL.up.filter(m=>isFav(m.a)||isFav(m.b)):VAL.up.slice(0,1)).forEach(m=>{const mins=Math.round((m.ts-nw)/6e4);if(mins>0&&mins<=16)notify('vs-'+m.id,{ic:'🎮',g:GR.game,t:m.a+' vs '+m.b,b:'Starts in '+mins+' min · '+m.ev},{cool:48*HR})});
+  /* your teams: a result banner when their match finishes (only for matches that ended in the last 3 hours) */
+  if(favs().length)VAL.res.filter(m=>(isFav(m.a)||isFav(m.b))&&m.et&&nw-m.et<3*HR).forEach(m=>{const A=+m.sa,B=+m.sb;if(isNaN(A)||isNaN(B)||A===B)return;const w=A>B?m.a:m.b,l=A>B?m.b:m.a,me=isFav(w);
+    notify('vr-'+m.id,{ic:me?'🏆':'🎮',g:me?['#ffd54a','#e0a100']:GR.game,t:(me?w+' won ':l+' lost ')+Math.max(A,B)+'–'+Math.min(A,B),b:(me?'Beat '+sn(l):'To '+sn(w))+' · '+m.ev},{pri:1,cool:72*HR})});
 }
 
 /* ---------- dynamic island: ten pills, exactly one open at a time, staggered hand-off ---------- */
@@ -1480,7 +1572,8 @@ function ilRefresh(id){const p=PILL[id];if(!p||!p.el)return;const ok=p.ok();
     return}
 p.el.style.display=ok?'':'none';if(ok)ilFill(id,p.row.cur===id)}
 const ilRefreshAll=()=>Object.keys(PILL).forEach(ilRefresh);
-function updRefresh(){const u=$('upd');if(!u)return;const w=staleSrc().length>0||ERRS.some(x=>Date.now()-x.t<9e5);if(typeof stDot==='function')stDot();$('updt').textContent=LR?hmt(LR/1000):'—';u.classList.toggle('busy',BUSY>0);u.classList.toggle('warn',w);$('upl').textContent='Updated'}
+function updRefresh(){const u=$('upd');if(!u)return;const w=staleSrc().length>0||ERRS.some(x=>Date.now()-x.t<9e5);if(typeof stDot==='function')stDot();const off=typeof NET!=='undefined'&&!NET.up;u.classList.toggle('off',off);
+  $('updt').textContent=off?'since '+hmt(NET.since/1000):LR?hmt(LR/1000):'—';u.classList.toggle('busy',BUSY>0&&!off);u.classList.toggle('warn',w&&!off);$('upl').textContent=off?'Offline':'Updated'}
 function ilSwap(r,id){
   if(r.busy||id===r.cur)return;
   const pv=r.cur&&PILL[r.cur],nx=PILL[id];r.busy=true;
@@ -1535,7 +1628,7 @@ $('ix').onclick=hideNote;
 function notify(key,n,o){
   o=o||{};const now=Date.now();
   if(now-(NT.seen[key]||0)<(o.cool||6*36e5))return false;
-  const type=o.type||(/^(al-|bus-)/.test(key)?'transport':/^stk-/.test(key)?'stocks':/^v[ls]-/.test(key)?'valorant':'weather');
+  const type=o.type||(/^(al-|bus-)/.test(key)?'transport':/^stk-/.test(key)?'stocks':/^v[lsr]-/.test(key)?'valorant':'weather');
   if(LS.g('n_'+type,'1')==='0')return false;                 /* switched off in Settings */
   if(typeof DM!=='undefined'&&DM.on)return false;          /* quiet while the night screen is up */
   if(inWin(LS.g('qFrom','22:00'),LS.g('qTo','07:00')))return false;   /* quiet hours */
@@ -1637,10 +1730,12 @@ function tmPage(it){
 rotor('tmo','tb','tmdt',tmPage,10000,{tr:'tr-sky'});
 function tmRender(){
   if(!$('tb'))return;const W=IS.W,t=W&&W.tm,it=[];
-  if(t)it.push({t:'tm',s:JSON.stringify(t)+W.hi});
-  it.push({t:'al',s:JSON.stringify((IS.alAll||[]).map(a=>a.h+a.rel))+!!(IS.alAll)});
-  if((RD.l.length?RD.l:RD.s).length)it.push({t:'rd',s:JSON.stringify((RD.l.length?RD.l:RD.s).map(p=>p.t+p.sc))});
-  setItems('tmo',it,1);
+  if(t&&pgOn('tmo','tm'))it.push({t:'tm',s:JSON.stringify(t)+W.hi});
+  /* transport alerts only take a page when something affects your routes or stop */
+  if(pgOn('tmo','al')&&(IS.alAll||[]).some(a=>a.rel))it.push({t:'al',s:JSON.stringify((IS.alAll||[]).map(a=>a.h+a.rel))});
+  if(pgOn('tmo','rd')&&(RD.l.length?RD.l:RD.s).length)it.push({t:'rd',s:JSON.stringify((RD.l.length?RD.l:RD.s).map(p=>p.t+p.sc))});
+  if(!it.length&&t)it.push({t:'tm',s:JSON.stringify(t)+W.hi});
+  if(it.length)setItems('tmo',it,1);
 }
 async function reddit(){
   if(Date.now()-RD.t<18*6e4)return;RD.t=Date.now();
@@ -1674,9 +1769,56 @@ function niteSky(){
 }
 function setDim(v){
   if(v===DM.on)return;DM.on=v;clearTimeout(setDim.t);
-  if(v){niteRender();niteSky();$('nite').classList.add('on');$('nfx').classList.remove('nrz');clearTimeout(DM.rz);DM.rz=setTimeout(()=>$('nfx').classList.add('nrz'),2*36e5);setDim.t=setTimeout(()=>{if(DM.on)document.body.classList.add('nite')},1700)}
+  if(v){niteRender();niteSky();$('nite').classList.add('on');
+    /* 2-hour sleep timer for rain (picture and sound), counted from when the night started, so peeking at the widgets doesn't restart it */
+    if(!DM.n0)DM.n0=Date.now();const left=DM.n0+2*36e5-Date.now();$('nfx').classList.toggle('nrz',left<=0);clearTimeout(DM.rz);if(left>0)DM.rz=setTimeout(()=>{$('nfx').classList.add('nrz');safe('Rain sound',rsSync)},left);
+    setDim.t=setTimeout(()=>{if(DM.on)document.body.classList.add('nite')},1700)}
   else{document.body.classList.remove('nite');$('nite').classList.remove('on');ilRefreshAll();later(buses,600);later(()=>stocks(),1800);later(valData,3200);later(news,4400)}
-  fxStart();
+  fxStart();safe('Rain sound',rsSync);
+}
+/* ---------- rain sound: a real recording (data/rain.m4a, public domain) looped without gaps through Web Audio.
+   It's decoded once, then played through one filter and one volume control, which is very little work for the iPad.
+   The audio engine is suspended whenever the sound isn't playing, so nothing keeps running in the background. ---------- */
+const RS={ctx:null,buf:null,src:null,f:null,g:null,lock:true,ld:0,lv:-1,vol:-1,fo:0,st:0};
+const RSV={'1':.14,'2':.26,'3':.42};
+function rsWant(){
+  const m=LS.g('rsnd','wx'),a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
+  if(m==='off'||!a||!b||!inWin(a,b))return 0;
+  if(DM.n0&&Date.now()-DM.n0>=2*36e5)return 0;                              /* the same 2-hour sleep timer as the picture */
+  const f=fxFor(IS.W?WX.code:0),wet=f[0]==='rain'||f[0]==='storm',rm=LS.g('nrain','wx'),shown=rm==='on'||(rm==='wx'&&wet);
+  return m==='on'||shown?(wet?Math.min(1,Math.max(.4,f[1]/300)):.55):0;      /* heavier forecast rain = a little louder and brighter */
+}
+function rsCtx(){if(RS.ctx)return RS.ctx;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}              /* mixes with anything else playing instead of stopping it */
+  const c=new AC();RS.ctx=c;RS.f=c.createBiquadFilter();RS.f.type='lowpass';RS.f.Q.value=.4;RS.g=c.createGain();RS.g.gain.value=0;RS.f.connect(RS.g);RS.g.connect(c.destination);
+  c.onstatechange=()=>{if(c.state==='interrupted'||c.state==='suspended')D['rain sound engine']=c.state};return c}
+async function rsLoad(){if(RS.buf||RS.ld)return;RS.ld=1;
+  try{const r=await fetch('data/rain.m4a');if(!r.ok)throw new Error('HTTP '+r.status);const ab=await r.arrayBuffer();
+    RS.buf=await new Promise((ok,no)=>RS.ctx.decodeAudioData(ab,ok,no));D['rain sound']='loaded · '+Math.round(RS.buf.duration)+' s loop'}
+  catch(e){D['rain sound']='could not load: '+String(e&&e.message||e)}finally{RS.ld=0}}
+/* iPads only let a web page start sound from a tap. Any tap unlocks it for as long as the dashboard stays open. */
+function rsUnlock(){const c=rsCtx();if(!c)return;
+  try{const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0)}catch(e){}
+  const done=()=>{RS.lock=c.state!=='running';setTimeout(()=>safe('Rain sound',rsSync),200)};
+  c.state==='running'?done():c.resume().then(done,()=>{})}
+['touchend','click'].forEach(t=>addEventListener(t,()=>{if(RS.lock&&LS.g('rsnd','wx')!=='off')rsUnlock()},{capture:true,passive:true}));
+async function rsSync(){
+  const lv=rsWant(),c=RS.ctx;
+  $('nite').classList.toggle('rsl',!!lv&&(!c||RS.lock));
+  if(!c||RS.lock){if(lv)D['rain sound']='waiting for a tap';return}
+  if(lv){
+    if(!RS.buf){await rsLoad();if(!RS.buf)return}
+    if(c.state!=='running'){try{await c.resume()}catch(e){}if(c.state!=='running'){RS.lock=true;$('nite').classList.add('rsl');D['rain sound']='needs a tap to start';return}}
+    const t=c.currentTime,vol=(RSV[LS.g('rsvol','2')]||.26)*(.6+lv*.4),cut=2400+lv*6600;
+    if(RS.fo){clearTimeout(RS.st);RS.fo=0;RS.vol=-1}
+    if(!RS.src){const s=c.createBufferSource();s.buffer=RS.buf;s.loop=true;s.connect(RS.f);s.start(0,Math.random()*RS.buf.duration*.9);RS.src=s;
+      RS.f.frequency.setValueAtTime(cut,t);RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(0,t);RS.g.gain.linearRampToValueAtTime(vol,t+20)}   /* 20 s fade in */
+    else if(RS.vol!==vol){RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(RS.g.gain.value,t);RS.g.gain.linearRampToValueAtTime(vol,t+6);RS.f.frequency.setTargetAtTime(cut,t,2)}
+    RS.lv=lv;RS.vol=vol;D['rain sound']='playing · level '+lv.toFixed(2);
+  }else if(RS.src&&!RS.fo){                                                        /* fade out over a minute, then stop and let the audio engine sleep */
+    RS.fo=1;const t=c.currentTime,quick=LS.g('rsnd','wx')==='off';RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(RS.g.gain.value,t);RS.g.gain.linearRampToValueAtTime(0,t+(quick?1.5:60));
+    RS.st=setTimeout(()=>{try{RS.src.stop()}catch(e){}RS.src=null;RS.fo=0;RS.vol=-1;c.suspend().catch(()=>{});D['rain sound']='stopped'},(quick?1.6:61)*1000)}
+  else if(!RS.src&&c.state==='running')c.suspend().catch(()=>{});
 }
 function inWin(a,b){if(!a||!b)return false;const t=x=>{const q=x.split(':');return +q[0]*60+ +q[1]},m=Math.floor(nowMin()),s0=t(a),e0=t(b);return s0>e0?(m>=s0||m<e0):(m>=s0&&m<e0)}
 function dpKey(){
@@ -1684,16 +1826,20 @@ function dpKey(){
   const cm=wk&&inWin(LS.g('cmOn','06:30'),LS.g('cmOff','09:00')),hot=DPR.force>Date.now()||(cm&&IS.alerts[0]&&!IS.alerts[0].ok);
   return cm||hot?'am':m>=1020?'eve':'day';
 }
+/* quote card off: the news card takes the quote's slot (its area letter becomes the news one in whichever layout is active) */
+function areasFix(){const m=$('app');if(!m)return;const off=LS.g('cardq','1')==='0';m.classList.toggle('noq',off);m.style.gridTemplateAreas='';
+  if(!off||innerWidth<=700)return;const a=getComputedStyle(m).gridTemplateAreas;if(a&&a!=='none')m.style.gridTemplateAreas=a.replace(/\bq\b/g,'n')}
 function dpApply(){
   const k=dpKey();if(k===DPR.k)return;const first=!DPR.k,main=document.querySelector('main');DPR.k=k;
-  const go=()=>{main.dataset.dp=k;$('bus').classList.toggle('quiet',k!=='am');main.style.opacity='';setTimeout(()=>{refitAll();if(typeof vgFit==='function')vgFit();ilRefreshAll()},120)};
+  const go=()=>{main.dataset.dp=k;$('bus').classList.toggle('quiet',k!=='am');main.style.opacity='';areasFix();safe('Bus card',bNote);setTimeout(()=>{refitAll();if(typeof vgFit==='function')vgFit();ilRefreshAll()},120)};
   if(first||document.body.classList.contains('eco')||DM.on){go();return}
   main.style.opacity='0';clearTimeout(DPR.t);DPR.t=setTimeout(go,320);
 }
 $('bus').addEventListener('click',()=>{if($('bus').classList.contains('quiet')){DPR.force=Date.now()+6e4;dpApply()}});
 function dimCalc(){
   const a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
-  if(!a||!b){setDim(false);return}
+  if(!a||!b){DM.n0=0;setDim(false);return}
+  if(!inWin(a,b))DM.n0=0;                                  /* a new night starts the 2-hour rain timer afresh */
   setDim(inWin(a,b)&&Date.now()>DM.awake);
 }
 /* a touch opens the widgets for 45 s (and keeps them open while you keep touching), then the night screen returns */
@@ -1705,7 +1851,7 @@ function minuteChecks(){
   const m=nowMin(),d=aklParts().day;
   if(SS-m>25&&SS-m<=32)notify('sunset-'+d,{ic:'🌇',g:GR.sun,t:'Sunset soon',b:'The sun sets at '+fmtM(SS)+'. Golden hour is starting.'},{cool:20*HR});
   if(DM.on){niteRender();$('nic').style.transform='translate('+((Math.random()*28-14)|0)+'px,'+((Math.random()*20-10)|0)+'px)'}
-  updRefresh();dimCalc();dpApply();
+  updRefresh();dimCalc();dpApply();safe('Bus card',bNote);safe('Rain sound',rsSync);
 }
 
 /* ---------- markets ---------- */
@@ -1766,6 +1912,28 @@ function row(b){
   const dest=b.head||RN[b.route]||'';
   return '<div class="sv"><div class="sv1"><b class="rt">'+esc(b.route)+'</b><div class="mn2">'+(b.live?LIVEIC:'')+(b.mins<1?'Now':(b.approx?'~':'')+b.mins+'<small>min</small>')+'</div></div>'+(dest?'<div class="hs">'+esc(dest)+'</div>':'')+(pl.length?'<div class="pls">'+pl.join('')+'</div>':'')+'</div>';
 }
+/* ---------- bus card footer: disruptions for your routes/stop (only when there are any) + commute weather ---------- */
+const BN={i:0,h:''};
+/* the hour you'll be walking: when you need to leave for the next bus you can still catch (or now, if there's no bus data) */
+function commuteWx(){
+  const W=IS.W;if(!W||!W.hx||dpKey()!=='am')return null;
+  const wm=walkMin(),s=IS.svc.find(x=>x-wm>=0),at=new Date(Date.now()+Math.max(0,(s!=null?s-wm:0))*6e4),p=prt(F2,at),day=F5.format(at),hr=+p.hour%24;
+  const H=W.hx.find(x=>x.d===day&&x.hr===hr);if(!H)return null;
+  const nx=W.hx.find(x=>x.d===day&&x.hr===(hr+1)%24),pp=Math.max(H.p,nx&&+p.minute+wm>=50?nx.p:0),wet=H.k==='rain'||H.k==='storm',lab=(hr%12||12)+(hr<12?'am':'pm');
+  if(pp>=60||wet)return{c:'wet',ic:TMI.um,t:(H.k==='storm'?'Storms':'Rain likely')+' when you leave ('+pp+'% around '+lab+'). Take an umbrella.'};
+  if(pp>=30)return{c:'maybe',ic:TMI.um,t:'Showers possible on your walk ('+pp+'% around '+lab+'). Maybe an umbrella.'};
+  if(H.t<=9)return{c:'cold',ic:TMI.jk,t:'Dry but cold walk, '+H.t+'°. Wear a jacket.'};
+  return{c:'dry',ic:TMI.um0,t:'Dry for your walk, '+H.t+'° around '+lab+'.'};
+}
+function bNote(){
+  const el=$('bnote');if(!el)return;
+  const A=[...(IS.cx||[]).map(c=>({h:'The '+hmt(c.at)+' '+c.route+' is cancelled',s:c.head||''})),...(IS.alAll||[]).filter(a=>a.rel).map(a=>({h:a.h,s:a.rt.join(' · ')}))];
+  let h='';
+  if(A.length){const i=BN.i%A.length,a=A[i];h+='<div class="bna"><i>'+TMI.wn+'</i><span><b>'+esc(a.h)+'</b><small>'+(A.length>1?(i+1)+' of '+A.length+' · tap for the next':esc(a.s||'Auckland Transport'))+'</small></span></div>'}
+  const w=commuteWx();if(w)h+='<div class="bnw '+w.c+'"><i>'+w.ic+'</i><span>'+esc(w.t)+'</span></div>';
+  el.hidden=!h;$('bus').classList.toggle('hn',!!h);$('bus').classList.toggle('hn2',A.length>0&&!!w);if(h!==BN.h){BN.h=h;el.innerHTML=h}
+}
+$('bnote').addEventListener('click',e=>{if(!e.target.closest('.bna'))return;if(!$('bus').classList.contains('quiet'))e.stopPropagation();BN.i++;bNote()});
 let BH='',LBUS=0;
 async function buses(){
   const c=cfg(),box=$('bl');LBUS=Date.now();
@@ -1776,10 +1944,11 @@ async function buses(){
     const want=c.routes.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
     const E=ents(await first(['/realtime/legacy'],j=>ents(j).length)),trips={};
     E.forEach(e=>{const t=e.trip_update,v=e.vehicle,td=(t&&t.trip)||(v&&v.trip),id=td&&td.trip_id;if(!id)return;const k=id.split('-')[0],o=trips[k]||(trips[k]={});if(t)o.tu=t;if(v)o.v=v;if(!o.td||td.route_id)o.td=td});
-    const live=[];
+    const live=[],CXL=new Set();
     Object.entries(trips).forEach(([k,o])=>{
       const route=String((o.td&&o.td.route_id)||'').split('-')[0].toUpperCase();
-      if(want.length&&!want.includes(route)||(o.td&&o.td.schedule_relationship===3))return;
+      if(want.length&&!want.includes(route))return;
+      if(o.td&&(o.td.schedule_relationship===3||o.td.schedule_relationship==='CANCELED')){CXL.add(k);return}   /* cancelled trips are kept aside and shown, not silently dropped */
       const su=arr(o.tu&&o.tu.stop_time_update)[0]||{},dl=(o.tu&&o.tu.delay)??(su.arrival&&su.arrival.delay)??(su.departure&&su.departure.delay),pos=o.v&&o.v.position;
       let d=null,st='unk',c0=null;
       if(pos){
@@ -1793,11 +1962,12 @@ async function buses(){
     });
     let tt=null;try{tt=await timetable()}catch(e){D.timetable='unavailable: '+e.message}
     await Promise.all(want.map(routeName));
-    const now=Date.now()/1000,out=[];
+    const now=Date.now()/1000,out=[],cx=[];
     if(tt){
       const byTrip=Object.fromEntries(live.map(l=>[l.k,l])),pool={};
       live.filter(l=>l.st!=='out'&&l.dist!=null&&l.dist<6).sort((a,b)=>a.dist-b.dist).forEach(l=>(pool[l.route]=pool[l.route]||[]).push(l));
       tt.filter(r=>(!want.length||want.includes(r.route))&&r.at>now-300&&r.at<now+7500).sort((a,b)=>a.at-b.at).forEach(r=>{
+        if(r.trip&&CXL.has(r.trip)){if(r.at>now-60&&r.at<now+5400)cx.push({route:r.route,at:r.at,head:r.head,trip:r.trip});return}
         let l=r.trip?byTrip[r.trip]:null;
         if(!l&&!r.trip&&pool[r.route]&&pool[r.route].length)l=pool[r.route].shift();
         const m=(r.at+(l&&l.late!=null?l.late:0)-now)/60;
@@ -1812,7 +1982,10 @@ async function buses(){
     draw('<div class="bk">'+(two.length?two.map(row).join(''):'<div class="sv none">No '+esc(want.join(' or ')||'bus')+' due in the next 2 hours</div>')+'</div>');
     const base=String(stopPos.id).split('-')[0],al=[];
     E.forEach(e=>{const a=e.alert;if(!a)return;if(arr(a.informed_entity).some(x=>(x.route_id&&want.includes(String(x.route_id).split('-')[0].toUpperCase()))||(x.stop_id&&String(x.stop_id).split('-')[0]===base))){const h=arr(a.header_text&&a.header_text.translation)[0];if(h&&h.text&&!al.some(z=>z.h===h.text))al.push({h:h.text})}});
-    IS.alerts=al.length?al:[{ok:1,routes:want.join(' / ')||'this stop'}];
+    IS.cx=cx;const cxa=cx.map(c=>({h:'The '+hmt(c.at)+' '+c.route+' is cancelled',cx:1}));
+    IS.alerts=cxa.length||al.length?[...cxa,...al]:[{ok:1,routes:want.join(' / ')||'this stop'}];
+    cx.forEach(c=>{if(c.at-now<75*60)notify('bus-cx-'+c.trip,{ic:'🚫',g:GR.alert,t:'The '+hmt(c.at)+' '+c.route+' is cancelled',b:(two[0]?'Next: '+two[0].route+' in '+two[0].mins+' min':'No other bus due soon')+(c.head?' · '+c.head:'')},{pri:1,cool:24*HR,ms:11000})});
+    D['cancelled on your routes']=cx.length?cx.map(c=>c.route+' '+hmt(c.at)).join(', '):'none';
     {const nw2=Date.now(),all=[],hit=x=>(x.route_id&&want.includes(String(x.route_id).split('-')[0].toUpperCase()))||(x.stop_id&&String(x.stop_id).split('-')[0]===base);
     E.forEach(e=>{const a=e.alert;if(!a)return;const ap=arr(a.active_period);if(ap.length&&!ap.some(p=>(!+p.start||+p.start*1e3<=nw2)&&(!+p.end||+p.end*1e3>=nw2)))return;
       const h=arr(a.header_text&&a.header_text.translation)[0],dd=arr(a.description_text&&a.description_text.translation)[0];if(!h||!h.text||all.some(z=>z.h===h.text))return;
@@ -1820,7 +1993,7 @@ async function buses(){
     IS.alAll=all.sort((x,y)=>y.rel-x.rel).slice(0,20);tmRender()}
     const fresh=al.find(a=>!SEEN.has(a.h));al.forEach(a=>SEEN.add(a.h));if(fresh)notify('al-'+hash(fresh.h),{ic:'⚠️',g:GR.alert,t:'Service alert',b:fresh.h.slice(0,150)},{pri:1,cool:24*HR,ms:11000});
     const A=two[0];if(A&&A.live&&A.mins<=1){const k=A.route+'|'+Math.floor(now/600);if(k!==dueKey){dueKey=k;notify('bus-'+A.route,{ic:'🚌',g:GR.bus,t:A.route+' arriving now',b:(A.head||RN[A.route]||'Your stop')+(A.late>60?' · running late':'')},{cool:45*60000})}}
-    srcOk('bus');ilRefresh('l');ilRefresh('a');
+    srcOk('bus');ilRefresh('l');ilRefresh('a');bNote();
     D['live trips on your routes']=live.length;D['due per route']=want.map(r=>r+':'+out.filter(x=>x.route===r).length).join(' ');D['alerts for you']=al.length;D.mode=tt?'timetable + live':'live position only';
   }catch(e){srcBad('bus',e.message);draw('<div class="bk"><div class="sv none" style="color:#ffb4b4">'+esc(e.message)+(e instanceof TypeError?' (blocked before AT replied; often a wrong key or CORS)':'')+'</div></div>')}
 }
@@ -1853,12 +2026,20 @@ function loadSet(){const c=cfg(),set=(id,v)=>{$(id).value=v},chk=(id,v)=>{$(id).
   chk('c_n',!!LS.g('dimOn','22:00'));$('stncx').classList.toggle('off',!$('c_n').checked);
   chk('c_w',LS.g('n_weather','1')!=='0');chk('c_s',LS.g('n_stocks','1')!=='0');chk('c_v',LS.g('n_valorant','1')!=='0');chk('c_t',LS.g('n_transport','1')!=='0');
   set('c_gap',LS.g('ngap','30'));set('c_nr',LS.g('nrain','wx'));set('c_nb',LS.g('nbr','50'));set('c_qf',LS.g('qFrom','22:00'));set('c_qt',LS.g('qTo','07:00'));chk('c_dyn',LS.g('eco','1')!=='1');chk('c_fx',LS.g('fx','0')==='1');
+  document.querySelectorAll('.pgck').forEach(x=>{x.checked=pgOn(x.dataset.c,x.dataset.p)});set('rs_wx',rms('wx',8000)/1000);set('rs_nw',rms('nw',14000)/1000);set('rs_tmo',rms('tmo',10000)/1000);chk('c_q',LS.g('cardq','1')!=='0');
+  set('c_rs',LS.g('rsnd','wx'));set('c_rv',LS.g('rsvol','2'));
   document.querySelectorAll('.st-seg').forEach(s=>segSync(s,true));document.querySelectorAll('.st-stp').forEach(stpSync);stSnap=stConn();stDot()}
 function commit(){clearTimeout(stT);const g=id=>$(id).value,on=id=>$(id).checked?'1':'0';
   LS.s('at',g('k1').trim());LS.s('fh',g('k3').trim());LS.s('stop',g('k4').trim()||'8274');LS.s('routes',g('k5'));LS.s('walk',g('k7').trim()||'4');
   const f=g('k8')||'22:00';LS.s('dimOn',$('c_n').checked?f:'');LS.s('dimOn0',f);LS.s('dimOff',g('k9'));LS.s('cmOn',g('k12')||'06:30');LS.s('cmOff',g('k13')||'09:00');dpApply();LS.s('vfav',g('k10').trim());LS.s('vreg',g('k11'));LS.s('vfocus',g('k14')||'1');
   LS.s('n_weather',on('c_w'));LS.s('n_stocks',on('c_s'));LS.s('n_valorant',on('c_v'));LS.s('n_transport',on('c_t'));
   LS.s('ngap',g('c_gap'));if(LS.g('nrain','wx')!==(g('c_nr')||'wx')){LS.s('nrain',g('c_nr')||'wx');DM.sig='';if(DM.on)niteSky()}LS.s('nbr',g('c_nb')||'50');if(DM.on)niteRender();LS.s('qFrom',g('c_qf'));LS.s('qTo',g('c_qt'));LS.s('eco',$('c_dyn').checked?'0':'1');LS.s('fx',on('c_fx'));
+  /* widgets: pages per card (at least one stays on), page times, quote card */
+  const trWas=pgOn('nw','tr');
+  ['wx','nw','tmo'].forEach(c=>{const B=[...document.querySelectorAll('.pgck[data-c="'+c+'"]')];if(!B.some(x=>x.checked))B[0].checked=true;B.forEach(x=>LS.s('pg_'+c+'_'+x.dataset.p,x.checked?'1':'0'))});
+  ['wx','nw','tmo'].forEach(c=>LS.s('rs_'+c,g('rs_'+c)));LS.s('cardq',on('c_q'));
+  safe('Widgets',()=>{setItems('wx',wxPages());newsRender();tmRender();areasFix();setTimeout(refitAll,120)});if(!trWas&&pgOn('nw','tr'))news();
+  LS.s('rsnd',g('c_rs')||'wx');LS.s('rsvol',g('c_rv')||'2');safe('Rain sound',rsSync);
   valFilter();valRender();applyEco();fxSet(FM,FN);fxStart();dimCalc();
   const cs=stConn();if(cs!==stSnap){stSnap=cs;stopPos=null;buses();stocks(true)}}
 const qSave=ms=>{clearTimeout(stT);stT=setTimeout(commit,ms)};
@@ -1890,7 +2071,7 @@ let stDown=null;$('dlg').addEventListener('pointerdown',e=>{stDown=e.target});$(
 $('upd').onclick=()=>openSet('diag');
 $('gear').onclick=()=>openSet();$('ngear').onclick=()=>openSet();
 function srcReport(){return Object.values(SRC).map(x=>x.bad?'⚠ '+x.n+': failing since '+hmt(x.bad/1000)+(x.msg?' ('+x.msg+')':''):x.ok?'✓ '+x.n+': OK, last '+hmt(x.ok/1000):'· '+x.n+': not loaded yet').join('\n')}
-let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{vhFit();setK();fxSize();fxStart();refitAll();ilRefreshAll()},200)});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{vhFit();setK();areasFix();fxSize();fxStart();refitAll();ilRefreshAll()},200)});
 fxSize();tick();schedTick();ilInit();minuteChecks();
 weather=guard('Weather',weather,'wb');reddit=guard('Reddit',reddit,'tb');tmRender=guard('Tomorrow',tmRender,'tb');stocks=guard('Stocks',stocks);buses=guard('Bus times',buses,'bl');news=guard('News',news,'nb');valData=guard('Valorant',valData,'vgb');valRender=guard('Valorant',valRender,'vgb');quote=guard('Quote',quote,'qb');newsRender=guard('News',newsRender,'nb');wxNotify=guard('Alerts',wxNotify);ilRefresh=guard('Island',ilRefresh);dimCalc=guard('Night screen',dimCalc);niteRender=guard('Night screen',niteRender);tmRender=guard('Tomorrow',tmRender,'tb');
 /* a widget that never produced anything shows a calm "unavailable" card instead of an empty hole */
