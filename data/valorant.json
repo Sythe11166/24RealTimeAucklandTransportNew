@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T10:40:43.083Z",
+ "updated": "2026-12-07T10:42:20.104Z",
  "live": [
   {
    "id": "798084",
@@ -15,7 +15,7 @@
     {
      "n": "Summit",
      "a": 6,
-     "b": 9,
+     "b": 10,
      "st": "l"
     },
     {
@@ -75,21 +75,21 @@
      {
       "n": "Sushiboys",
       "k": 14,
-      "d": 10,
+      "d": 11,
       "a": 4,
       "ag": "omen",
-      "kast": 73,
-      "hs": 26,
+      "kast": 69,
+      "hs": 24,
       "fk": 0,
       "fd": 3
      },
      {
       "n": "thyy",
       "k": 11,
-      "d": 11,
+      "d": 12,
       "a": 4,
       "ag": "neon",
-      "kast": 67,
+      "kast": 63,
       "hs": 29,
       "fk": 2,
       "fd": 2
@@ -97,10 +97,10 @@
      {
       "n": "Fluky",
       "k": 10,
-      "d": 12,
+      "d": 13,
       "a": 4,
       "ag": "waylay",
-      "kast": 67,
+      "kast": 63,
       "hs": 40,
       "fk": 2,
       "fd": 0
@@ -108,13 +108,13 @@
      {
       "n": "foxz",
       "k": 7,
-      "d": 10,
+      "d": 11,
       "a": 2,
       "ag": "fade",
-      "kast": 53,
-      "hs": 39,
+      "kast": 50,
+      "hs": 37,
       "fk": 2,
-      "fd": 2
+      "fd": 3
      },
      {
       "n": "KRX",
@@ -122,7 +122,7 @@
       "d": 12,
       "a": 3,
       "ag": "chamber",
-      "kast": 60,
+      "kast": 63,
       "hs": 25,
       "fk": 0,
       "fd": 2
@@ -130,26 +130,26 @@
     ],
     "b": [
      {
-      "n": "13RD",
-      "k": 15,
-      "d": 10,
-      "a": 5,
-      "ag": "neon",
-      "kast": 80,
-      "hs": 40,
-      "fk": 6,
-      "fd": 4
-     },
-     {
       "n": "tesseract",
-      "k": 14,
+      "k": 17,
       "d": 6,
       "a": 4,
       "ag": "fade",
-      "kast": 93,
-      "hs": 70,
+      "kast": 94,
+      "hs": 74,
       "fk": 0,
       "fd": 0
+     },
+     {
+      "n": "13RD",
+      "k": 16,
+      "d": 10,
+      "a": 5,
+      "ag": "neon",
+      "kast": 81,
+      "hs": 44,
+      "fk": 7,
+      "fd": 4
      },
      {
       "n": "Hotsauz",
@@ -157,7 +157,7 @@
       "d": 9,
       "a": 4,
       "ag": "cypher",
-      "kast": 87,
+      "kast": 88,
       "hs": 41,
       "fk": 2,
       "fd": 0
@@ -168,7 +168,7 @@
       "d": 11,
       "a": 15,
       "ag": "kayo",
-      "kast": 80,
+      "kast": 81,
       "hs": 31,
       "fk": 1,
       "fd": 0
@@ -179,7 +179,7 @@
       "d": 9,
       "a": 5,
       "ag": "brimstone",
-      "kast": 73,
+      "kast": 75,
       "hs": 13,
       "fk": 0,
       "fd": 2
@@ -266,6 +266,11 @@
      "a",
      "e",
      "c"
+    ],
+    [
+     "b",
+     "b",
+     "t"
     ]
    ],
    "rdm": "Summit"
@@ -9361,7 +9366,7 @@
   "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-  "at": 1796639847714,
+  "at": 1796640138723,
   "r": [
    {
     "r": "Round 1 (0-0)",
