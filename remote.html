@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rain">
+<meta name="theme-color" content="#05070f">
+<title>Rain remote</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#05070f;color:#fff;font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;align-items:center;padding:max(28px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% 0,#13204a 0,#05070f 62%)}
+h1{margin:6px 0 2px;font-size:30px;font-weight:700;letter-spacing:-.02em}
+#st{min-height:44px;margin:4px 0 0;font-size:15px;color:#9aa3b8;text-align:center;max-width:340px}
+#st b{color:#fff;font-weight:600}
+.big{position:relative;width:180px;height:180px;margin:30px 0 22px;border-radius:50%;border:0;color:#fff;background:linear-gradient(160deg,#2a3f7a,#141d3d);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform .15s,background .4s}
+.big:active{transform:scale(.96)}.big.on{background:linear-gradient(160deg,#3d74d9,#1d3d8f)}
+.big svg{width:64px;height:64px}.big .pa{display:none}.big.on .pl{display:none}.big.on .pa{display:block}
+.ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(120,170,255,.25);opacity:0}.big.on .ring{opacity:1;animation:br 4s ease-in-out infinite}@keyframes br{50%{transform:scale(1.05);opacity:.3}}
+.row{display:flex;gap:10px;width:100%;max-width:360px;margin-bottom:14px}
+.btn{flex:1;min-height:52px;border:0;border-radius:16px;background:#1c1f2b;color:#fff;font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}.btn:active{background:#2a2e3d}.btn svg{width:20px;height:20px}
+.lab{width:100%;max-width:360px;margin:10px 4px 8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#7d859c}
+.seg{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);width:100%;max-width:360px;padding:3px;border-radius:14px;background:#1c1f2b;margin-bottom:6px}
+.seg button{position:relative;z-index:1;min-height:42px;border:0;border-radius:11px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:500}
+.seg button.on{background:#3a3f52;font-weight:650}
+.note{max-width:340px;margin:18px 0 0;font-size:13px;color:#6f778c;text-align:center}
+.err{color:#ff9f8a}
+</style>
+</head>
+<body>
+<h1 id="ttl">Rain</h1>
+<p id="st">Connecting to your iPad…</p>
+<button class="big" id="pp" aria-label="Play rain"><i class="ring"></i><svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/></svg></button>
+<div class="row"><button class="btn" id="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg>Restart</button></div>
+<p class="lab">Sound</p>
+<div class="seg" id="ty" style="--n:4"><button data-v="muffled">Muffled</button><button data-v="roof">Tin roof</button><button data-v="steady">Steady</button><button data-v="window">Window</button></div>
+<p class="lab">Volume</p>
+<div class="seg" id="vo" style="--n:3"><button data-v="1">Quiet</button><button data-v="2">Soft</button><button data-v="3">Medium</button></div>
+<p class="note">Restart starts the rain again from silence and restarts its 2-hour timer. Commands are locked with a key only this phone and your iPad have.</p>
+<script>
+/* the key and channel come in the link after "#" (never sent to any server) and are remembered on this phone */
+const $=id=>document.getElementById(id);
+const P=new URLSearchParams(location.hash.slice(1));if(P.get('t')&&P.get('k')){try{localStorage.setItem('rmt',P.get('t'));localStorage.setItem('rmk',P.get('k'))}catch(e){}}
+const T=P.get('t')||localStorage.getItem('rmt'),K=P.get('k')||localStorage.getItem('rmk');
+const b64u={e:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),d:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0))};
+let key=null,S=null,seen=0;
+const NAMES={muffled:'Muffled',roof:'Tin roof',steady:'Steady',window:'Window'};
+async function k(){if(!key)key=await crypto.subtle.importKey('raw',b64u.d(K),'AES-GCM',false,['encrypt','decrypt']);return key}
+async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await k(),new TextEncoder().encode(JSON.stringify(o)));return b64u.e(iv)+'.'+b64u.e(ct)}
+async function open_(s){const p=s.split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.d(p[0])},await k(),b64u.d(p[1]))))}
+async function send(c,v){const n=b64u.e(crypto.getRandomValues(new Uint8Array(9)));
+  try{await fetch('https://ntfy.sh/'+T,{method:'POST',body:'c:'+await seal({c,v,t:Date.now(),n})});$('st').textContent='Sent…'}catch(e){$('st').innerHTML='<span class="err">Couldn’t reach the relay. Check your connection.</span>'}}
+function show(){if(!S)return;$('pp').classList.toggle('on',S.p);$('pp').setAttribute('aria-label',S.p?'Pause rain':'Play rain');
+  document.querySelectorAll('#ty button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.ty));document.querySelectorAll('#vo button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.v));
+  $('st').innerHTML=S.lock&&!S.p?'<span class="err">Your iPad needs one tap on its screen before it can play sound (it reloaded). After that this works.</span>':S.p?'<b>Playing '+NAMES[S.ty]+'</b>'+(S.left!=null?' · fades out in '+(S.left>=60?Math.floor(S.left/60)+'h '+(S.left%60)+'m':S.left+' min'):''):'<b>Paused</b> · '+NAMES[S.ty]+' ready'}
+if(!T||!K||!crypto.subtle){$('st').innerHTML='<span class="err">This page needs the link from your iPad: Settings → Night screen → Control from your phone.</span>';document.querySelectorAll('button').forEach(b=>b.disabled=true)}
+else{
+  const es=new EventSource('https://ntfy.sh/'+T+'/sse');
+  es.onopen=()=>{send('ping')};es.onerror=()=>{if(!S)$('st').textContent='Connecting to your iPad…'};
+  es.onmessage=async ev=>{try{const m=JSON.parse(ev.data);if(m.event!=='message'||!String(m.message).startsWith('s:'))return;const o=await open_(m.message.slice(2));if(o.t<seen)return;seen=o.t;S=o;show()}catch(e){}};
+  setTimeout(()=>{if(!S)$('st').textContent='No answer yet. Your iPad listens from 7pm until its night screen ends, with the dashboard open.'},6000);
+  $('pp').onclick=()=>{const on=$('pp').classList.contains('on');$('pp').classList.toggle('on',!on);send(on?'pause':'play')};
+  $('rs').onclick=()=>send('restart');
+  $('ty').onclick=e=>{const b=e.target.closest('button');if(b){document.querySelectorAll('#ty button').forEach(x=>x.classList.toggle('on',x===b));send('type',b.dataset.v)}};
+  $('vo').onclick=e=>{const b=e.target.closest('button');if(b){document.querySelectorAll('#vo button').forEach(x=>x.classList.toggle('on',x===b));send('vol',b.dataset.v)}};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)send('ping')});
+}
+</script>
+</body>
+</html>
