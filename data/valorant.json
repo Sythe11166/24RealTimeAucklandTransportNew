@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T11:09:02.963Z",
+ "updated": "2026-12-07T11:10:38.631Z",
  "live": [
   {
    "id": "798084",
@@ -20,7 +20,7 @@
     },
     {
      "n": "Sunset",
-     "a": 2,
+     "a": 3,
      "b": 1,
      "st": "l"
     },
@@ -323,25 +323,25 @@
    "pl": {
     "a": [
      {
-      "n": "foxz",
-      "k": 4,
-      "d": 2,
-      "a": 0,
-      "ag": "fade",
-      "kast": 67,
-      "hs": 44,
-      "fk": 0,
+      "n": "thyy",
+      "k": 6,
+      "d": 3,
+      "a": 5,
+      "ag": "raze",
+      "kast": 75,
+      "hs": 17,
+      "fk": 1,
       "fd": 0
      },
      {
-      "n": "thyy",
-      "k": 3,
-      "d": 2,
-      "a": 3,
-      "ag": "raze",
-      "kast": 67,
-      "hs": 20,
-      "fk": 1,
+      "n": "foxz",
+      "k": 5,
+      "d": 3,
+      "a": 2,
+      "ag": "fade",
+      "kast": 75,
+      "hs": 38,
+      "fk": 0,
       "fd": 0
      },
      {
@@ -350,31 +350,31 @@
       "d": 2,
       "a": 0,
       "ag": "cypher",
-      "kast": 67,
+      "kast": 75,
       "hs": 29,
       "fk": 0,
       "fd": 0
      },
      {
-      "n": "Sushiboys",
-      "k": 1,
-      "d": 2,
-      "a": 1,
-      "ag": "omen",
-      "kast": 67,
-      "hs": 0,
-      "fk": 0,
+      "n": "garnetS",
+      "k": 3,
+      "d": 3,
+      "a": 3,
+      "ag": "neon",
+      "kast": 75,
+      "hs": 29,
+      "fk": 2,
       "fd": 1
      },
      {
-      "n": "garnetS",
+      "n": "Sushiboys",
       "k": 1,
       "d": 2,
-      "a": 3,
-      "ag": "neon",
-      "kast": 67,
-      "hs": 25,
-      "fk": 1,
+      "a": 2,
+      "ag": "omen",
+      "kast": 75,
+      "hs": 0,
+      "fk": 0,
       "fd": 1
      }
     ],
@@ -382,45 +382,34 @@
      {
       "n": "13RD",
       "k": 4,
-      "d": 2,
+      "d": 3,
       "a": 2,
       "ag": "neon",
-      "kast": 67,
+      "kast": 75,
       "hs": 60,
       "fk": 1,
       "fd": 1
      },
      {
       "n": "tesseract",
-      "k": 3,
-      "d": 2,
+      "k": 4,
+      "d": 4,
       "a": 0,
       "ag": "sova",
       "kast": 100,
-      "hs": 40,
-      "fk": 0,
-      "fd": 0
-     },
-     {
-      "n": "Hotsauz",
-      "k": 1,
-      "d": 2,
-      "a": 1,
-      "ag": "cypher",
-      "kast": 67,
       "hs": 50,
       "fk": 0,
       "fd": 0
      },
      {
-      "n": "marky",
-      "k": 1,
-      "d": 3,
-      "a": 0,
-      "ag": "yoru",
-      "kast": 67,
-      "hs": 100,
-      "fk": 1,
+      "n": "Hotsauz",
+      "k": 3,
+      "d": 4,
+      "a": 1,
+      "ag": "cypher",
+      "kast": 75,
+      "hs": 50,
+      "fk": 0,
       "fd": 0
      },
      {
@@ -429,9 +418,20 @@
       "d": 3,
       "a": 1,
       "ag": "omen",
-      "kast": 33,
+      "kast": 50,
       "hs": 50,
       "fk": 0,
+      "fd": 1
+     },
+     {
+      "n": "marky",
+      "k": 1,
+      "d": 4,
+      "a": 0,
+      "ag": "yoru",
+      "kast": 75,
+      "hs": 50,
+      "fk": 1,
       "fd": 1
      }
     ]
@@ -456,6 +456,11 @@
      "b",
      "e",
      "t"
+    ],
+    [
+     "a",
+     "d",
+     "c"
     ]
    ],
    "rdm": "Sunset"
@@ -8445,7 +8450,7 @@
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Lower Round 3",
-   "ts": 1796551800000,
+   "ts": 1796548200000,
    "url": "https://www.vlr.gg/795971/scarz-vs-reject-vct-2027-pacific-kickoff-japan-qualifier-lr3",
    "mp": [
     {
@@ -9823,7 +9828,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796551800000
+   "ts": 1796548200000
   },
   {
    "id": "795642",
@@ -9904,7 +9909,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796469000000
+   "ts": 1796465400000
   },
   {
    "id": "796659",
