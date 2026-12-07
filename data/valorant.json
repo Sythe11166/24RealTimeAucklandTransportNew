@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T01:49:27.038Z",
+ "updated": "2026-12-07T01:51:02.476Z",
  "live": [
   {
    "id": "793742",
@@ -32,8 +32,8 @@
     },
     {
      "n": "Bind",
-     "a": 0,
-     "b": 0,
+     "a": 1,
+     "b": 1,
      "st": "l"
     },
     {
@@ -963,7 +963,20 @@
     "YFP",
     "SRB"
    ],
-   "nk": 1
+   "nk": 1,
+   "rd": [
+    [
+     "a",
+     "e",
+     "t"
+    ],
+    [
+     "b",
+     "d",
+     "c"
+    ]
+   ],
+   "rdm": "Bind"
   }
  ],
  "upcoming": [
@@ -1777,22 +1790,22 @@
      ]
     }
    ],
-   "tg": [
-    "LEO",
-    "FUE"
-   ],
    "h2h": {
     "a": 1,
     "b": 0
    },
    "bo": "5",
+   "smt": 1796608163494,
+   "et": 1796608164695,
+   "tg": [
+    "LEO",
+    "FUE"
+   ],
    "tid": [
     "/team/23777/leones",
     "/team/17252/fuego"
    ],
-   "evu": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
-   "smt": 1796608163494,
-   "et": 1796608164695
+   "evu": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs"
   },
   {
    "id": "792055",
