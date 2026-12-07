@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T11:17:07.375Z",
+ "updated": "2026-12-07T11:18:43.070Z",
  "live": [
   {
    "id": "798084",
@@ -21,7 +21,7 @@
     {
      "n": "Sunset",
      "a": 5,
-     "b": 1,
+     "b": 2,
      "st": "l"
     },
     {
@@ -328,7 +328,7 @@
       "d": 5,
       "a": 6,
       "ag": "raze",
-      "kast": 83,
+      "kast": 86,
       "hs": 17,
       "fk": 1,
       "fd": 0
@@ -339,7 +339,7 @@
       "d": 4,
       "a": 4,
       "ag": "fade",
-      "kast": 83,
+      "kast": 71,
       "hs": 37,
       "fk": 0,
       "fd": 1
@@ -350,18 +350,18 @@
       "d": 2,
       "a": 2,
       "ag": "cypher",
-      "kast": 83,
-      "hs": 25,
+      "kast": 86,
+      "hs": 23,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "garnetS",
       "k": 5,
-      "d": 4,
+      "d": 5,
       "a": 3,
       "ag": "neon",
-      "kast": 83,
+      "kast": 86,
       "hs": 44,
       "fk": 2,
       "fd": 1
@@ -372,7 +372,7 @@
       "d": 5,
       "a": 2,
       "ag": "omen",
-      "kast": 67,
+      "kast": 57,
       "hs": 0,
       "fk": 0,
       "fd": 2
@@ -385,7 +385,7 @@
       "d": 6,
       "a": 3,
       "ag": "neon",
-      "kast": 83,
+      "kast": 71,
       "hs": 56,
       "fk": 2,
       "fd": 1
@@ -396,19 +396,19 @@
       "d": 5,
       "a": 0,
       "ag": "sova",
-      "kast": 83,
+      "kast": 86,
       "hs": 50,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Hotsauz",
-      "k": 3,
+      "k": 4,
       "d": 5,
       "a": 1,
       "ag": "cypher",
-      "kast": 83,
-      "hs": 43,
+      "kast": 86,
+      "hs": 50,
       "fk": 0,
       "fd": 0
      },
@@ -418,7 +418,7 @@
       "d": 5,
       "a": 2,
       "ag": "omen",
-      "kast": 50,
+      "kast": 57,
       "hs": 33,
       "fk": 0,
       "fd": 1
@@ -429,7 +429,7 @@
       "d": 5,
       "a": 0,
       "ag": "yoru",
-      "kast": 50,
+      "kast": 57,
       "hs": 33,
       "fk": 2,
       "fd": 1
@@ -471,6 +471,11 @@
      "a",
      "d",
      "c"
+    ],
+    [
+     "b",
+     "b",
+     "t"
     ]
    ],
    "rdm": "Sunset"
@@ -525,7 +530,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796966100000,
+   "ts": 1796966400000,
    "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf",
    "bo": "3",
    "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
@@ -7352,7 +7357,7 @@
    "sb": "2",
    "ev": "Shanghai Esports Masters 2026",
    "ph": "Playoffs–Grand Final",
-   "ts": 1796552100000,
+   "ts": 1796552400000,
    "url": "https://www.vlr.gg/797266/fnatic-vs-bilibili-gaming-shanghai-esports-masters-2026-playoffs-gf",
    "mp": [
     {
@@ -8460,7 +8465,7 @@
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Lower Round 3",
-   "ts": 1796548500000,
+   "ts": 1796548800000,
    "url": "https://www.vlr.gg/795971/scarz-vs-reject-vct-2027-pacific-kickoff-japan-qualifier-lr3",
    "mp": [
     {
@@ -9755,7 +9760,7 @@
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796966100000
+   "ts": 1796966400000
   }
  ],
  "fr": [
@@ -9829,7 +9834,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796552100000
+   "ts": 1796552400000
   },
   {
    "id": "795971",
@@ -9838,7 +9843,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796548500000
+   "ts": 1796548800000
   },
   {
    "id": "795642",
@@ -9847,7 +9852,7 @@
    "sa": "1",
    "sb": "3",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796544900000
+   "ts": 1796545200000
   },
   {
    "id": "795970",
@@ -9856,7 +9861,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796541300000
+   "ts": 1796541600000
   },
   {
    "id": "795969",
@@ -9865,7 +9870,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796530500000
+   "ts": 1796530800000
   },
   {
    "id": "793748",
@@ -9874,7 +9879,7 @@
    "sa": "2",
    "sb": "3",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796508900000
+   "ts": 1796509200000
   },
   {
    "id": "794185",
@@ -9883,7 +9888,7 @@
    "sa": "3",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796508900000
+   "ts": 1796509200000
   },
   {
    "id": "794846",
@@ -9892,7 +9897,7 @@
    "sa": "0",
    "sb": "3",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1796508900000
+   "ts": 1796509200000
   },
   {
    "id": "792054",
@@ -9901,7 +9906,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796501700000
+   "ts": 1796502000000
   },
   {
    "id": "795819",
@@ -9910,7 +9915,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796487300000
+   "ts": 1796487600000
   },
   {
    "id": "797265",
@@ -9919,7 +9924,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796465700000
+   "ts": 1796466000000
   },
   {
    "id": "796659",
@@ -9928,7 +9933,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
-   "ts": 1796465700000
+   "ts": 1796466000000
   },
   {
    "id": "796849",
@@ -9937,7 +9942,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796465700000
+   "ts": 1796466000000
   },
   {
    "id": "795964",
@@ -9946,7 +9951,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796462100000
+   "ts": 1796462400000
   },
   {
    "id": "795648",
@@ -9955,7 +9960,7 @@
    "sa": "3",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796458500000
+   "ts": 1796458800000
   },
   {
    "id": "796658",
@@ -9964,7 +9969,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
-   "ts": 1796458500000
+   "ts": 1796458800000
   },
   {
    "id": "797264",
@@ -9973,7 +9978,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796458500000
+   "ts": 1796458800000
   },
   {
    "id": "795963",
@@ -9982,7 +9987,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796454900000
+   "ts": 1796455200000
   },
   {
    "id": "796848",
@@ -9991,7 +9996,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796454900000
+   "ts": 1796455200000
   },
   {
    "id": "793747",
@@ -10000,7 +10005,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796440500000
+   "ts": 1796440800000
   },
   {
    "id": "794182",
@@ -10009,7 +10014,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796433300000
+   "ts": 1796433600000
   },
   {
    "id": "792053",
@@ -10018,7 +10023,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796426100000
+   "ts": 1796426400000
   },
   {
    "id": "793741",
@@ -10027,7 +10032,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796422500000
+   "ts": 1796422800000
   },
   {
    "id": "794184",
@@ -10036,7 +10041,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796422500000
+   "ts": 1796422800000
   },
   {
    "id": "792052",
@@ -10045,7 +10050,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796415300000
+   "ts": 1796415600000
   },
   {
    "id": "795823",
@@ -10054,7 +10059,7 @@
    "sa": "0",
    "sb": "3",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796400900000
+   "ts": 1796401200000
   },
   {
    "id": "794137",
@@ -10063,7 +10068,7 @@
    "sa": "3",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796397300000
+   "ts": 1796397600000
   },
   {
    "id": "796657",
@@ -10072,7 +10077,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
-   "ts": 1796390100000
+   "ts": 1796390400000
   },
   {
    "id": "796705",
@@ -10081,7 +10086,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
-   "ts": 1796390100000
+   "ts": 1796390400000
   },
   {
    "id": "796847",
@@ -10090,7 +10095,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796390100000
+   "ts": 1796390400000
   },
   {
    "id": "795647",
@@ -10099,7 +10104,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796386500000
+   "ts": 1796386800000
   },
   {
    "id": "796844",
@@ -10108,7 +10113,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796382900000
+   "ts": 1796383200000
   },
   {
    "id": "795968",
@@ -10117,7 +10122,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796379300000
+   "ts": 1796379600000
   },
   {
    "id": "795641",
@@ -10126,7 +10131,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796372100000
+   "ts": 1796372400000
   },
   {
    "id": "795967",
@@ -10135,7 +10140,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796368500000
+   "ts": 1796368800000
   },
   {
    "id": "794843",
@@ -10144,7 +10149,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1796346900000
+   "ts": 1796347200000
   },
   {
    "id": "793745",
@@ -10153,7 +10158,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796343300000
+   "ts": 1796343600000
   },
   {
    "id": "792051",
@@ -10162,7 +10167,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796339700000
+   "ts": 1796340000000
   },
   {
    "id": "793746",
@@ -10171,7 +10176,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796336100000
+   "ts": 1796336400000
   },
   {
    "id": "794845",
@@ -10180,7 +10185,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1796336100000
+   "ts": 1796336400000
   },
   {
    "id": "792050",
@@ -10189,7 +10194,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796328900000
+   "ts": 1796329200000
   },
   {
    "id": "795818",
@@ -10198,7 +10203,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796325300000
+   "ts": 1796325600000
   },
   {
    "id": "795822",
@@ -10207,7 +10212,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796325300000
+   "ts": 1796325600000
   }
  ],
  "rd": [],
