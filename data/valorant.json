@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:10:22.932Z",
+ "updated": "2026-12-07T08:12:00.793Z",
  "live": [
   {
    "id": "798083",
@@ -15,7 +15,7 @@
     {
      "n": "Haven",
      "a": 0,
-     "b": 1,
+     "b": 2,
      "st": "l"
     },
     {
@@ -73,10 +73,21 @@
    "pl": {
     "a": [
      {
+      "n": "Iceyyy",
+      "k": 3,
+      "d": 2,
+      "a": 1,
+      "ag": "yoru",
+      "kast": 100,
+      "hs": 60,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "natz",
       "k": 1,
-      "d": 1,
-      "a": 0,
+      "d": 2,
+      "a": 1,
       "ag": "omen",
       "kast": 100,
       "hs": 100,
@@ -84,46 +95,35 @@
       "fd": 0
      },
      {
-      "n": "Iceyyy",
-      "k": 1,
-      "d": 1,
-      "a": 1,
-      "ag": "yoru",
-      "kast": 100,
-      "hs": 50,
-      "fk": 0,
-      "fd": 0
-     },
-     {
       "n": "kellyS",
       "k": 1,
-      "d": 1,
-      "a": 0,
+      "d": 2,
+      "a": 1,
       "ag": "cypher",
       "kast": 100,
-      "hs": 33,
+      "hs": 40,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "NcSlasher",
       "k": 0,
-      "d": 1,
+      "d": 2,
       "a": 1,
       "ag": "sova",
-      "kast": 100,
+      "kast": 50,
       "hs": 0,
       "fk": 0,
-      "fd": 1
+      "fd": 2
      },
      {
       "n": "Xan",
       "k": 0,
-      "d": 1,
+      "d": 2,
       "a": 1,
       "ag": "neon",
-      "kast": 100,
-      "hs": 0,
+      "kast": 50,
+      "hs": 33,
       "fk": 0,
       "fd": 0
      }
@@ -131,20 +131,31 @@
     "b": [
      {
       "n": "aLerT",
-      "k": 1,
+      "k": 3,
       "d": 0,
-      "a": 0,
+      "a": 1,
       "ag": "omen",
       "kast": 100,
-      "hs": 0,
+      "hs": 40,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "canady",
+      "k": 2,
+      "d": 1,
+      "a": 0,
+      "ag": "sova",
+      "kast": 100,
+      "hs": 33,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "endoist",
-      "k": 1,
-      "d": 0,
-      "a": 2,
+      "k": 2,
+      "d": 1,
+      "a": 4,
       "ag": "neon",
       "kast": 100,
       "hs": 0,
@@ -152,14 +163,14 @@
       "fd": 0
      },
      {
-      "n": "canady",
-      "k": 1,
-      "d": 1,
-      "a": 0,
-      "ag": "sova",
+      "n": "Surf",
+      "k": 2,
+      "d": 2,
+      "a": 1,
+      "ag": "killjoy",
       "kast": 100,
-      "hs": 0,
-      "fk": 0,
+      "hs": 67,
+      "fk": 1,
       "fd": 0
      },
      {
@@ -171,17 +182,6 @@
       "kast": 100,
       "hs": 0,
       "fk": 1,
-      "fd": 0
-     },
-     {
-      "n": "Surf",
-      "k": 1,
-      "d": 1,
-      "a": 0,
-      "ag": "killjoy",
-      "kast": 100,
-      "hs": 100,
-      "fk": 0,
       "fd": 0
      }
     ]
@@ -195,6 +195,11 @@
     [
      "b",
      "d",
+     "c"
+    ],
+    [
+     "b",
+     "e",
      "c"
     ]
    ],
@@ -14359,7 +14364,7 @@
   "3183": {
    "u": "/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs",
    "n": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "at": 1796609453113,
+   "at": 1796631118930,
    "t": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "dt": "Nov 20 – Dec 6, 2026",
    "pz": "TBD",
@@ -14409,7 +14414,7 @@
   "3184": {
    "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs",
    "n": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "at": 1796609454097,
+   "at": 1796631119856,
    "t": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "dt": "Nov 20 – Dec 6, 2026",
    "pz": "TBD",
@@ -14417,12 +14422,12 @@
     [
      "1st",
      "-",
-     ""
+     "LEONES"
     ],
     [
      "2nd",
      "-",
-     ""
+     "FUEGO"
     ],
     [
      "3rd",
@@ -14439,7 +14444,7 @@
   "3185": {
    "u": "/event/3185/vct-2027-america-kickoff-latam-south-qualifier-playoffs",
    "n": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "at": 1796609455079,
+   "at": 1796631120785,
    "t": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
    "dt": "Nov 21 – Dec 6, 2026",
    "pz": "TBD",
