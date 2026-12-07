@@ -1,17 +1,38 @@
 {
- "updated": "2026-12-07T09:59:25.699Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-07T10:01:07.435Z",
+ "live": [
   {
    "id": "798084",
    "a": "GODX",
    "b": "Oasis Gaming",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
    "ts": 1796637600000,
    "url": "https://www.vlr.gg/798084/godx-vs-oasis-gaming-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
+   "mp": [
+    {
+     "n": "Summit",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "Sunset",
+     "st": "n"
+    },
+    {
+     "n": "Haven",
+     "st": "n"
+    }
+   ],
+   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "bo": "3",
+   "tid": [
+    "/team/24631/godx",
+    "/team/3136/oasis-gaming"
+   ],
    "vt": [
     [
      "x",
@@ -49,14 +70,60 @@
      "Haven"
     ]
    ],
-   "bo": "3",
-   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
-   "tid": [
-    "/team/24631/godx",
-    "/team/3136/oasis-gaming"
+   "pl": {
+    "a": [
+     {
+      "n": "Sushiboys",
+      "ag": ""
+     },
+     {
+      "n": "garnetS",
+      "ag": ""
+     },
+     {
+      "n": "thyy",
+      "ag": ""
+     },
+     {
+      "n": "foxz",
+      "ag": ""
+     },
+     {
+      "n": "KRX",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "marky",
+      "ag": ""
+     },
+     {
+      "n": "tesseract",
+      "ag": ""
+     },
+     {
+      "n": "Hotsauz",
+      "ag": ""
+     },
+     {
+      "n": "Wild0reoo",
+      "ag": ""
+     },
+     {
+      "n": "13RD",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "GODX",
+    "OAS"
    ],
-   "fz": 1
-  },
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "798085",
    "a": "Fancy United Esports",
@@ -105,8 +172,15 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796968800000,
-   "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf"
+   "ts": 1796965200000,
+   "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf",
+   "bo": "3",
+   "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
+   "tid": [
+    "/team/11490/murash-gaming",
+    "/team/18299/qt-dig"
+   ],
+   "fz": 1
   }
  ],
  "results": [
@@ -9139,7 +9213,7 @@
   "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-  "at": 1796635812760,
+  "at": 1796637662157,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -9307,14 +9381,6 @@
  },
  "fu": [
   {
-   "id": "798084",
-   "a": "GODX",
-   "b": "Oasis Gaming",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796637600000
-  },
-  {
    "id": "798085",
    "a": "Fancy United Esports",
    "b": "M&M",
@@ -9336,7 +9402,7 @@
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796968800000
+   "ts": 1796965200000
   }
  ],
  "fr": [
@@ -11431,14 +11497,7 @@
   },
   "GODX": {
    "u": "/team/24631/godx",
-   "at": 1796594559188,
-   "rk": {
-    "n": 9,
-    "rg": "Asia-Pacific",
-    "rt": "1704",
-    "w": 18,
-    "l": 6
-   },
+   "at": 1796637664380,
    "ro": [
     {
      "n": "Sushiboys"
@@ -11542,7 +11601,7 @@
   },
   "Oasis Gaming": {
    "u": "/team/3136/oasis-gaming",
-   "at": 1796594561417,
+   "at": 1796637666324,
    "rk": {
     "n": 11,
     "rg": "Asia-Pacific",
@@ -11598,7 +11657,7 @@
      "o": "Maxxing",
      "s": "2–0",
      "w": 1,
-     "d": "2026-11-28"
+     "d": "2026-11-29"
     },
     {
      "o": "MIO AHP",
