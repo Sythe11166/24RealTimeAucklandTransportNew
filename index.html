@@ -800,7 +800,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
         <div class="st-g st-gs"><div class="st-seg" data-t="c_nr" style="--n:3"><i class="st-th"></i><button type="button" data-v="wx">When it’s raining</button><button type="button" data-v="on">Always</button><button type="button" data-v="off">Off</button></div></div>
         <p class="st-f">Rain on the night screen. It’s drawn at a low frame rate to keep the iPad cool, and fades out by itself 2 hours after the night screen comes on.</p><input id="c_nr" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_rs" style="--n:3"><i class="st-th"></i><button type="button" data-v="wx">With the rain</button><button type="button" data-v="on">Every night</button><button type="button" data-v="off">Off</button></div></div>
-        <p class="st-f">Rain sound. A real recording of rain at a window, played whenever rain is showing on the night screen (or every night). It fades in over 20 seconds, gets a little louder in heavier rain, and fades out with the picture after 2 hours. Playing a recording is very light work, and the sound system sleeps when it stops.</p><input id="c_rs" type="hidden">
+        <p class="st-f">Rain sound. A real recording of rain at a window, played whenever rain is showing on the night screen (or every night). It fades in over 20 seconds, gets a little louder in heavier rain, and fades out with the picture after 2 hours. Playing a recording is very light work, and the sound system sleeps when it stops. Recording: “Rain (loopable)” by Ylmir, OpenGameArt, public domain.</p><input id="c_rs" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_rv" style="--n:3"><i class="st-th"></i><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
         <p class="st-f">Rain sound volume (the iPad’s own volume still applies). iPads only let a web page start sound after a tap, so after the dashboard reloads, tap the screen once.</p><input id="c_rv" type="hidden">
       </div>
@@ -1794,7 +1794,10 @@ function rsCtx(){if(RS.ctx)return RS.ctx;const AC=window.AudioContext||window.we
   c.onstatechange=()=>{if(c.state==='interrupted'||c.state==='suspended')D['rain sound engine']=c.state};return c}
 async function rsLoad(){if(RS.buf||RS.ld)return;RS.ld=1;
   try{const r=await fetch('data/rain.m4a');if(!r.ok)throw new Error('HTTP '+r.status);const ab=await r.arrayBuffer();
-    RS.buf=await new Promise((ok,no)=>RS.ctx.decodeAudioData(ab,ok,no));D['rain sound']='loaded · '+Math.round(RS.buf.duration)+' s loop'}
+    RS.buf=await new Promise((ok,no)=>RS.ctx.decodeAudioData(ab,ok,no));
+    /* AAC files carry a few milliseconds of encoder padding at the ends: loop only the real sound so there's no tiny gap */
+    const d=RS.buf.getChannelData(0),n=d.length,sr=RS.buf.sampleRate;let a=0,b=n-1;while(a<Math.min(n,sr)&&Math.abs(d[a])<1e-3)a++;while(b>n-sr&&Math.abs(d[b])<1e-3)b--;
+    RS.ls=a/sr;RS.le=(b+1)/sr;D['rain sound']='loaded · '+Math.round(RS.le-RS.ls)+' s loop'}
   catch(e){D['rain sound']='could not load: '+String(e&&e.message||e)}finally{RS.ld=0}}
 /* iPads only let a web page start sound from a tap. Any tap unlocks it for as long as the dashboard stays open. */
 function rsUnlock(){const c=rsCtx();if(!c)return;
@@ -1811,7 +1814,7 @@ async function rsSync(){
     if(c.state!=='running'){try{await c.resume()}catch(e){}if(c.state!=='running'){RS.lock=true;$('nite').classList.add('rsl');D['rain sound']='needs a tap to start';return}}
     const t=c.currentTime,vol=(RSV[LS.g('rsvol','2')]||.26)*(.6+lv*.4),cut=2400+lv*6600;
     if(RS.fo){clearTimeout(RS.st);RS.fo=0;RS.vol=-1}
-    if(!RS.src){const s=c.createBufferSource();s.buffer=RS.buf;s.loop=true;s.connect(RS.f);s.start(0,Math.random()*RS.buf.duration*.9);RS.src=s;
+    if(!RS.src){const s=c.createBufferSource();s.buffer=RS.buf;s.loop=true;s.loopStart=RS.ls||0;s.loopEnd=RS.le||RS.buf.duration;s.connect(RS.f);s.start(0,(RS.ls||0)+Math.random()*((RS.le||RS.buf.duration)-(RS.ls||0))*.9);RS.src=s;
       RS.f.frequency.setValueAtTime(cut,t);RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(0,t);RS.g.gain.linearRampToValueAtTime(vol,t+20)}   /* 20 s fade in */
     else if(RS.vol!==vol){RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(RS.g.gain.value,t);RS.g.gain.linearRampToValueAtTime(vol,t+6);RS.f.frequency.setTargetAtTime(cut,t,2)}
     RS.lv=lv;RS.vol=vol;D['rain sound']='playing · level '+lv.toFixed(2);
