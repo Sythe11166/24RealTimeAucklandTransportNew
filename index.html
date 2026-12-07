@@ -15,7 +15,7 @@
 *{box-sizing:border-box}
 html{background:#070f24}
 html,body{height:100%;margin:0;overflow:hidden;background:#070f24;font:15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{position:fixed;inset:0;width:100%;background:radial-gradient(60% 50% at 12% 8%,var(--o1),transparent 70%),radial-gradient(50% 45% at 92% 58%,var(--o2),transparent 70%),radial-gradient(55% 45% at 42% 104%,var(--o3),transparent 70%),linear-gradient(170deg,var(--b1),var(--b2) 55%,var(--b3))}
+body{position:fixed;inset:0;width:100%;background:radial-gradient(58% 52% at var(--sx,80%) var(--sy,90%),color-mix(in srgb,var(--o1) calc(var(--sun,0)*100%),transparent),transparent 72%),radial-gradient(60% 40% at calc(100% - var(--sx,80%)) 82%,color-mix(in srgb,var(--o2) 70%,transparent),transparent 70%),radial-gradient(90% 38% at 50% 106%,var(--o3),transparent 72%),linear-gradient(180deg,var(--b1) 0%,var(--b2) 52%,var(--b3) 100%);transition:background-color 2s}
 .glow{position:fixed;left:0;top:0;width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle,var(--glow) 0%,transparent 62%);opacity:.62;will-change:transform;animation:gl 64s ease-in-out infinite alternate}
 @keyframes gl{0%{transform:translate3d(18vw,16vh,0)}22%{transform:translate3d(80vw,26vh,0) scale(1.1)}46%{transform:translate3d(62vw,82vh,0)}72%{transform:translate3d(14vw,72vh,0) scale(.94)}100%{transform:translate3d(46vw,42vh,0) scale(1.04)}}
 .stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--stars);transition:opacity 3s;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 12%,#fff,transparent),radial-gradient(1px 1px at 61% 38%,#fff,transparent),radial-gradient(1.5px 1.5px at 77% 74%,#fff,transparent),radial-gradient(1px 1px at 88% 22%,#fff,transparent),radial-gradient(1px 1px at 5% 84%,#fff,transparent),radial-gradient(1.5px 1.5px at 53% 90%,#fff,transparent),radial-gradient(1px 1px at 36% 40%,#fff,transparent),radial-gradient(1px 1px at 93% 58%,#fff,transparent)}
@@ -37,7 +37,9 @@ main[data-dp=day],main[data-dp=eve]{grid-template-areas:"w w w w w w w b b b b b
 main[data-dp=day],main[data-dp=eve]{grid-template-areas:"w w w w w w w w w w w w" "w w w w w w w w w w w w" "t t t t t t t t t t t t" "b b b b b b q q q q q q" "v v v v v v n n n n n n" "v v v v v v n n n n n n" "i i i i i i i i i i i i"}}
 @media(orientation:portrait){main{grid-template-rows:repeat(6,minmax(0,1fr)) var(--ih);grid-template-areas:"w w w w w w w w w w w w" "w w w w w w w w w w w w" "b b b b b b v v v v v v" "b b b b b b v v v v v v" "q q q q q q n n n n n n" "q q q q q q n n n n n n" "i i i i i i i i i i i i"}}
 @media(max-width:700px){html,body{overflow:auto}body{position:static}main{position:relative;grid-template-areas:none;grid-template-rows:none;grid-template-columns:1fr}main>*{grid-area:auto!important;min-height:230px}#ft{min-height:116px}}
-@media(min-width:701px){#bus.quiet{cursor:pointer}#bus.quiet .bk{font-size:min(9.2cqh,3.1cqw)}#bus.quiet .hs{font-size:.95em}#bus.quiet .sv{justify-content:center;gap:.4em}#bus.quiet .pls{flex-wrap:wrap;gap:.45em}#bus.quiet .pil{font-size:1.3em;padding:.3em .85em}#bus.quiet .sv:nth-child(n+2){display:none}}
+@media(min-width:701px){#bus.quiet{cursor:pointer}#bus.quiet .bk{font-size:min(9.2cqh,3.1cqw)}#bus.quiet .hs{font-size:.95em}#bus.quiet .sv{justify-content:center;gap:.4em}#bus.quiet .pls{flex-wrap:wrap;gap:.45em}#bus.quiet .pil{font-size:1.3em;padding:.3em .85em}#bus.quiet .sv:nth-child(n+2){display:none}
+/* compact bus card: one grey card, no box inside it, so it sits with the other widgets */
+#bus.quiet{--c1:#1c1c1e;--c2:#1c1c1e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 22px 44px rgba(0,0,0,.3)}#bus.quiet .sv{background:transparent;padding:.1em .25em;border-radius:0}#bus.quiet .bnw{background:rgba(255,255,255,.07)}}
 .w-dusk{--c1:rgba(36,44,104,.96);--c2:rgba(88,62,150,.9)}
 .tmw{height:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.1em;font-size:14px;font-size:min(10.4cqh,3.6cqw);padding:.1em .2em}
 .tmi svg{width:5.6em;height:5.6em;display:block}
@@ -161,7 +163,7 @@ svg.wi{display:block;overflow:visible}
 .a1,.a2{animation:sg 1.8s ease-in-out infinite}.a2{animation-delay:.35s}@keyframes sg{0%,100%{opacity:.3}50%{opacity:1}}
 .pls{display:flex;flex-wrap:wrap;gap:.4em}
 .pil{display:inline-flex;align-items:center;gap:.45em;padding:.3em .85em;border-radius:999px;font-size:.86em;font-weight:650;white-space:nowrap;background:rgba(255,255,255,.12);color:#e5e5ea}
-.p-ok{background:rgba(52,199,89,.18);color:#34c759}.p-late{background:rgba(255,159,10,.2);color:#ff9f0a}.p-early{background:rgba(10,132,255,.22);color:#64b5ff}
+.p-away{background:rgba(100,181,255,.16);color:#8cc8ff}.p-ok{background:rgba(52,199,89,.18);color:#34c759}.p-late{background:rgba(255,159,10,.2);color:#ff9f0a}.p-early{background:rgba(10,132,255,.22);color:#64b5ff}
 .p-seat{background:rgba(52,199,89,.17);color:#34c759}.p-seat.sa{background:rgba(154,216,78,.17);color:#a3dc55}.p-seat.sb{background:rgba(255,214,10,.17);color:#ffd60a}.p-seat.sc{background:rgba(255,159,10,.2);color:#ff9f0a}.p-seat.sd,.p-seat.sf{background:rgba(255,69,58,.22);color:#ff6961}
 .ppl{display:inline-flex;gap:.12em}.pil svg{height:1em;width:.7em;fill:currentColor}.pil svg.off{opacity:.3}
 .sv.none{justify-content:center;color:#8e8e93;font-size:.9em}
@@ -889,11 +891,11 @@ const fitOf=k=>RT[k].o.fit*(k==='nw'&&LS.g('cardq','1')==='0'?1.4:1);   /* news 
 const refitAll=()=>{['nw'].forEach(k=>{const r=RT[k];if(r&&r.o.fit)fitBox(r.box,fitOf(k))});fitBox('qb',26)};
 /* how long each card shows a page: Settings > Widgets can change it (seconds, saved as rs_<card>) */
 const rms=(key,d)=>{const s=+LS.g('rs_'+key,'');return s>=3&&s<=120?s*1000:d};
-function rotor(key,box,dots,render,ms,o){RT[key]={i:0,items:[],box,dots,render,o:o||{},ms};if(o&&o.tr)$(box).classList.add(o.tr);
-  /* one cheap check a second: a page moves on once it has been up for its time (some pages stay longer, e.g. live matches) */
-  setInterval(()=>{if(document.hidden||DM.on||(key==='nw'&&TK.on)||(key==='tmo'&&!$('tmo').offsetParent))return;
-    const R=RT[key];if(R.items.length<2)return;const need=Math.max(rms(key,R.ms),R.o.dwell?R.o.dwell(R.items[R.i]):0);if(Date.now()-(R.at||0)<need-400)return;
-    safe(key==='vg'?'Valorant':key==='nw'?'News':'Page',()=>step(key,1))},1000)}
+/* every card shares one once-a-second check (one timer instead of one per card); a page moves on once it has been up for its time */
+function rotor(key,box,dots,render,ms,o){RT[key]={i:0,items:[],box,dots,render,o:o||{},ms};if(o&&o.tr)$(box).classList.add(o.tr);if(!rotor.t)rotor.t=setInterval(rotTick,1000)}
+function rotTick(){if(document.hidden||DM.on)return;for(const key in RT){if((key==='nw'&&TK.on)||(key==='tmo'&&!$('tmo').offsetParent))continue;
+  const R=RT[key];if(R.items.length<2)continue;const need=Math.max(rms(key,R.ms),R.o.dwell?R.o.dwell(R.items[R.i]):0);if(Date.now()-(R.at||0)<need-400)continue;
+  safe(key==='vg'?'Valorant':key==='nw'?'News':'Page',()=>step(key,1))}}
 function setItems(key,items,quiet){const r=RT[key],s=JSON.stringify(items);if(r.s===s)return;const same=r.items.length===items.length;
   if(quiet&&same&&r.items[r.i]&&items[r.i]&&r.items[r.i].t===items[r.i].t){const f=[...$(r.box).children].filter(o=>o.classList.contains('fi')&&!o.classList.contains('out')).pop();if(f){r.s=s;r.items=items;f.classList.add('q');const h=r.render(items[r.i],r.i,items.length);if(r.o.morph)r.o.morph(f,h);else f.innerHTML=h;return}}
   r.s=s;r.items=items;r.i=same?Math.min(r.i,items.length-1):0;paint(key)}
@@ -947,15 +949,42 @@ const TW={dawn:['#ffb9a0','#ffdca8','#b58cf0','#ff8fa3','#ffb36b','#a58bff','#ff
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>a.map((c,i)=>{const x=hx(c),y=hx(b[i]);return '#'+x.map((v,k)=>Math.round(v+(y[k]-v)*t).toString(16).padStart(2,'0')).join('')});
 let WX={kind:'sun',code:0,day:1};
 function phasePal(ph){const k=WX.kind,clear=k==='sun'||k==='part';return ph==='night'?NIGHT[k]:ph==='day'?DAY[k]:mix(DAY[k],TW[ph],clear?.8:.4)}
-function skyBg(){
-  const n=nowMin(),K=[[SR-60,'night'],[SR-5,'dawn'],[SR+50,'day'],[SS-100,'day'],[SS-5,'dusk'],[SS+30,'night']];
-  let pal=phasePal('night');const i=K.findIndex(k=>n<k[0]);
-  if(i>0){const a=K[i-1],b=K[i];pal=mix(phasePal(a[1]),phasePal(b[1]),(n-a[0])/(b[0]-a[0]))}
-  const st=document.documentElement.style,clear=WX.kind==='sun'||WX.kind==='part';
-  ['b1','b2','b3','o1','o2','o3','glow'].forEach((k,j)=>st.setProperty('--'+k,pal[j]));
-  const sf=n<SR-30||n>SS+20?1:n<SR+30?(SR+30-n)/60:n>SS-10?(n-SS+10)/30:0;
-  st.setProperty('--stars',(clear?1:.12)*sf);
+/* ---------- sky: worked out from where the sun actually is over Auckland (elevation and compass direction), not from fixed times.
+   Facing north (where the NZ sun sits), the glow rises on the right in the morning, crosses high at midday and sets on the left.
+   Twilight steps through the real phases (golden hour, sunset, civil "blue hour", nautical, night); clouds grey it in proportion
+   to the cloud cover, and a cloudy night picks up Auckland's warm city glow. It's one still gradient, repainted once a minute. ---------- */
+function sunPos(d){const R=Math.PI/180,lat=-36.85,lon=174.76,jd=d.getTime()/864e5+2440587.5,n=jd-2451545,L=(280.46+.9856474*n)%360,g=(357.528+.9856003*n)%360*R,
+  lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,eps=(23.439-4e-7*n)*R,ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam)),
+  gmst=(18.697374558+24.06570982441908*n)%24,ha=((gmst*15+lon)*R-ra),la=lat*R,el=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha)),
+  az=Math.atan2(-Math.sin(ha),Math.tan(dec)*Math.cos(la)-Math.sin(la)*Math.cos(ha));return{el:el/R,az:((az/R)+360)%360}}
+/* zenith, middle, horizon, sun glow, opposite-sky glow, horizon band, accent — keyed by the sun's elevation in degrees */
+const SKYK=[[-90,['#02040a','#050b1c','#0a142c','#0b1534','#0c1636','#101b3e','#24346e']],[-18,['#02040a','#060c1f','#0c1734','#0e1a3c','#0d173a','#141f46','#2a3a78']],
+  [-12,['#040a1c','#0b1838','#1b2d5e','#26397a','#151f48','#2c3c7c','#3a52a8']],[-6,['#0b1a3f','#1d3772','#4b5f9e','#7a72bc','#2c3672','#8670ae','#5a6cd0']],
+  [-2,['#1b3370','#4762a6','#d9927e','#ff9a5c','#a87cb4','#ffae7a','#ff8a5c']],[1,['#36639f','#7a9fd2','#ffbf86','#ffb04a','#d79ab8','#ffcf96','#ffa64d']],
+  [6,['#3f82d4','#86bbee','#ffe0b2','#ffd27a','#a8cdf2','#ffe7c4','#ffc561']],[20,['#2f7ee0','#6eb2f2','#bfe2ff','#fff1c0','#8cc8ff','#d8efff','#6ec1ff']],
+  [50,['#2873da','#5ea8ef','#b2dbff','#fffbe2','#7cbcff','#cde9ff','#79c4f4']]];
+const OVC=['#7c8796','#98a3b1','#c0c8d2','#d9dee5','#aab4c0','#d0d6de','#c7d0dc'];
+const lum=h=>{const c=hx(h);return (.2126*c[0]+.7152*c[1]+.0722*c[2])/255};
+function skyPal(el,rising){let i=SKYK.findIndex(k=>el<k[0]);if(i<0)i=SKYK.length;let p;
+  if(i===0)p=SKYK[0][1];else if(i===SKYK.length)p=SKYK[i-1][1];else{const a=SKYK[i-1],b=SKYK[i];p=mix(a[1],b[1],(el-a[0])/(b[0]-a[0]))}
+  if(!rising&&el>-8&&el<8)p=mix(p,p.map((c,j)=>j>=2&&j!==4?mix([c],['#ff7a45'],.18)[0]:c),1-Math.abs(el)/8);   /* sunsets run warmer than sunrises */
+  return p}
+function skyBg(at){
+  const now=at||new Date(),s=sunPos(now),s2=sunPos(new Date(now.getTime()+6e5)),rising=s2.el>s.el,k=WX.kind;
+  let pal=skyPal(s.el,rising);
+  const cc=IS.W&&IS.W.cc!=null?IS.W.cc/100:(k==='cloud'||k==='fog'||k==='rain'||k==='storm'?.9:k==='part'?.45:.1);
+  let cl=Math.max(0,cc-.15)/.85;if(k==='rain'||k==='fog')cl=Math.max(cl,.85);if(k==='storm')cl=1;
+  if(cl>0){const L=Math.max(.05,Math.min(1,lum(pal[1])*1.25)),grey=OVC.map(c=>mix([c],['#000000'],1-L)[0]);
+    if(s.el<-6)grey[2]=mix([grey[2]],['#3b2a22'],.55)[0],grey[5]=mix([grey[5]],['#4a3424'],.5)[0];   /* city glow under night cloud */
+    pal=mix(pal,grey,cl*.88)}
+  if(k==='rain'||k==='storm')pal=mix(pal,pal.map(()=>'#05070c'),k==='storm'?.35:.18);
+  const st=document.documentElement.style;['b1','b2','b3','o1','o2','o3','glow'].forEach((x,j)=>st.setProperty('--'+x,pal[j]));
+  const sx=50+Math.sin(s.az*Math.PI/180)*46,sy=s.el<0?100+Math.min(12,-s.el):100-Math.min(1,s.el/60)*104;
+  st.setProperty('--sx',sx.toFixed(1)+'%');st.setProperty('--sy',sy.toFixed(1)+'%');
+  st.setProperty('--sun',(Math.max(0,Math.min(1,(s.el+10)/14))*(1-cl*.75)).toFixed(2));                 /* how strong the sun glow is (fades out in deep twilight) */
+  st.setProperty('--stars',(Math.max(0,Math.min(1,(-s.el-5)/8))*(1-cl*.92)).toFixed(2));
   document.querySelector('meta[name=theme-color]').content=pal[1];
+  D.sky='sun '+s.el.toFixed(1)+'° · '+Math.round(s.az)+'° · cloud '+Math.round(cl*100)+'%';
 }
 
 /* ---------- weather effects: canvas only for rain/snow/storm, 30fps, 1x pixel ratio ---------- */
@@ -1483,15 +1512,21 @@ function vdTopHtml(){const {L,win}=vdTop();
 const AR=x=>Array.isArray(x)?x:[],OB=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},MT=m=>!!m&&typeof m==='object'&&typeof m.a==='string'&&typeof m.b==='string'&&!!m.a&&!!m.b;
 async function valData(){
   try{
-    const r=await fetch('data/valorant.json?t='+Date.now(),{cache:'no-store'});
+    /* ask GitHub 'has it changed?' (a tiny reply when it hasn't) and skip all the work if it hasn't */
+    const r=await fetch('data/valorant.json',{cache:'no-cache'});
     if(r.status===404)throw new Error('data/valorant.json not found yet. In your GitHub repo open Actions, choose “Update Valorant data” and press Run workflow once.');
     if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=OB(await r.json());RD.s=AR(j.rd).filter(p=>p&&typeof p.t==='string');tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));VAL.liveAll=fs(AR(j.live).filter(MT));valFilter();goldCheck();VAL.br=j.br&&Array.isArray(j.br.r)?j.br:null;VAL.up=fs(AR(j.upcoming).filter(MT).filter(m=>m.ts>Date.now()-36e5));VAL.res=fs(AR(j.results).filter(MT));VAL.fu=AR(j.fu).filter(MT);VAL.teams=OB(j.teams);VAL.evi=OB(j.evi);VAL.st=j.st&&Array.isArray(j.st.rg)?j.st:null;VAL.fr=AR(j.fr).filter(MT);VAL.logos=OB(j.logos);VAL.colors=OB(j.colors);VAL.agents=OB(j.agents);VAL.evl=OB(j.evlogos);VAL.vct=typeof j.vct==='string'?j.vct:'';{const RST=/roster|joins?\b|signs?\b|signed|parts? ways|bench|transfer|leaves?\b|departs?|re-?sign|free agent|stand-?in|retire/i;
+    const tag=r.headers.get('etag')||r.headers.get('last-modified')||'';
+    if(tag&&tag===VAL.etag){const ageM=VAL.upd?Math.round((Date.now()-VAL.upd)/6e4):0;VAL.age=ageM;if(VAL.upd&&ageM>(VAL.liveAll.length?10:45))srcBad('valorant','data is '+ageM+' min old, the GitHub Action is running late');else srcOk('valorant');D['valorant check']='unchanged at '+hmt(Date.now()/1000);valNotify();return}
+    const j=OB(await r.json());VAL.etag=tag;RD.s=AR(j.rd).filter(p=>p&&typeof p.t==='string');tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));VAL.liveAll=fs(AR(j.live).filter(MT));valFilter();goldCheck();VAL.br=j.br&&Array.isArray(j.br.r)?j.br:null;VAL.up=fs(AR(j.upcoming).filter(MT).filter(m=>m.ts>Date.now()-36e5));VAL.res=fs(AR(j.results).filter(MT));VAL.fu=AR(j.fu).filter(MT);VAL.teams=OB(j.teams);VAL.evi=OB(j.evi);VAL.st=j.st&&Array.isArray(j.st.rg)?j.st:null;VAL.fr=AR(j.fr).filter(MT);VAL.logos=OB(j.logos);VAL.colors=OB(j.colors);VAL.agents=OB(j.agents);VAL.evl=OB(j.evlogos);VAL.vct=typeof j.vct==='string'?j.vct:'';{const RST=/roster|joins?\b|signs?\b|signed|parts? ways|bench|transfer|leaves?\b|departs?|re-?sign|free agent|stand-?in|retire/i;
     const vn=AR(j.news).filter(x=>x&&x.t&&(!x.ts||Date.now()-x.ts<10*864e5)).map(x=>({t:x.t,b:x.d||'',l:x.url,src:RST.test(x.t)?'Valorant · Roster move':'Valorant · VLR.gg',ago:x.ts?ago(x.ts):'',cta:'Read on VLR.gg ↗',rs:RST.test(x.t)?1:0}));
     vn.sort((a,b)=>b.rs-a.rs);const pt=j.patch&&typeof j.patch.p==='string'&&j.patch.ts&&Date.now()-j.patch.ts<10*864e5?[{t:'Patch '+j.patch.p+' is live',b:'A new Valorant patch is out. Agent, map and balance changes are in Riot’s patch notes.',l:j.patch.url,src:'Valorant · Patch notes',ago:ago(j.patch.ts),cta:'Read the patch notes ↗'}]:[];
     NW.val=pt.concat(vn).slice(0,5);D['valorant news']=NW.val.length+' stories'+(pt.length?' (patch '+j.patch.p+')':'')}newsRender();VAL.err='';VAL.upd=Date.parse(j.updated)||0;const ageM=VAL.upd?Math.round((Date.now()-VAL.upd)/6e4):0;VAL.age=ageM;if(VAL.upd&&ageM>(VAL.liveAll.length?10:45))srcBad('valorant','data is '+ageM+' min old, the GitHub Action is running late');else srcOk('valorant');D['valorant data']=(j.updated||'')+' · '+VAL.live.length+' live, '+VAL.up.length+' upcoming, '+VAL.res.length+' results';
   }catch(e){srcBad('valorant',e.message);if(!VAL.live.length&&!VAL.up.length)VAL.err=e.message;D['valorant error']=e.message}
   valRender();if(VD.v&&!$('vgs').hidden)navRender(null);
+  valNotify();
+}
+function valNotify(){
   const nw=Date.now();
   (favs().length?VAL.live.filter(m=>isFav(m.a)||isFav(m.b)):VAL.live.slice(0,1)).forEach(m=>notify('vl-'+m.id,{ic:'🎮',g:GR.game,t:m.a+' vs '+m.b+' is live',b:m.sa+' – '+m.sb+' · '+m.ev},{cool:48*HR}));
   (favs().length?VAL.up.filter(m=>isFav(m.a)||isFav(m.b)):VAL.up.slice(0,1)).forEach(m=>{const mins=Math.round((m.ts-nw)/6e4);if(mins>0&&mins<=16)notify('vs-'+m.id,{ic:'🎮',g:GR.game,t:m.a+' vs '+m.b,b:'Starts in '+mins+' min · '+m.ev},{cool:48*HR})});
@@ -1893,14 +1928,16 @@ async function findStop(){
   stopPos={id:a.stop_id||d.id,lat:+a.stop_lat,lon:+a.stop_lon,code:c.stop};D.stop=stopPos.id+' ('+(a.stop_name||'')+')';
 }
 async function routeName(r){if(RN[r]!==undefined)return;RN[r]='';try{const j=await first(['/gtfs/v3/routes?filter[route_short_name]='+encodeURIComponent(r)],j=>rows(j).length),a=rows(j)[0].attributes||rows(j)[0];RN[r]=tc(a.route_long_name||'')}catch(e){}}
+/* timetable: the stop's next 3 hours (full trip ids, stop sequence, departure times), kept 5 minutes, refetched early if it runs short */
 async function timetable(){
-  if(ST.rows&&Date.now()-ST.t<240000)return ST.rows;
+  const nowS=Date.now()/1000;if(ST.rows&&Date.now()-ST.t<3e5&&ST.rows.some(r=>r.at>nowS+2400))return ST.rows;
   const p=aklParts(),hr=Math.floor(nowMin()/60),id=encodeURIComponent(stopPos.id),date=p.year+'-'+p.month+'-'+p.day;
   const j=await first(['/gtfs/v3/stops/'+id+'/stoptrips?filter[date]='+date+'&filter[start_hour]='+hr+'&filter[hour_range]=3','/gtfs/v3/stops/'+id+'/stoptrips'],j=>rows(j).length);
   const mid=Date.now()/1000-nowMin()*60,u=Date.UTC(+p.year,+p.month-1,+p.day),R=rows(j);
-  ST.rows=R.map(r=>{const a=r.attributes||r,s=secs(a.arrival_time||a.departure_time),tid=a.trip_id||(r.relationships&&r.relationships.trip&&r.relationships.trip.data&&r.relationships.trip.data.id),sd=a.service_date,off=/^\d{4}-\d\d-\d\d/.test(sd||'')?(Date.UTC(+sd.slice(0,4),+sd.slice(5,7)-1,+sd.slice(8,10))-u)/1000:0;
-    return {route:String(a.route_id||'').split('-')[0].toUpperCase(),trip:tid?String(tid).split('-')[0]:null,at:s==null?null:mid+off+s,head:tc(a.trip_headsign||'')}}).filter(r=>r.at);
-  D['timetable rows']=ST.rows.length;D['timetable trip ids']=ST.rows.some(r=>r.trip)?'yes':'no (matching by order)';D['timetable destinations']=ST.rows.some(r=>r.head)?'yes':'no (using route names)';
+  ST.rows=R.map(r=>{const a=r.attributes||r,s=secs(a.departure_time||a.arrival_time),tid=a.trip_id||(r.relationships&&r.relationships.trip&&r.relationships.trip.data&&r.relationships.trip.data.id),sd=a.service_date,off=/^\d{4}-\d\d-\d\d/.test(sd||'')?(Date.UTC(+sd.slice(0,4),+sd.slice(5,7)-1,+sd.slice(8,10))-u)/1000:0;
+    return {route:String(a.route_id||'').split('-')[0].toUpperCase(),trip:tid?String(tid):null,seq:a.stop_sequence!=null?+a.stop_sequence:null,at:s==null?null:mid+off+s,head:tc(a.trip_headsign||a.stop_headsign||''),pu:+a.pickup_type||0}})
+    .filter(r=>r.at&&r.pu!==1);                                  /* pickup_type 1 = the bus terminates here, so you can't board it */
+  D['timetable rows']=ST.rows.length;D['timetable trip ids']=ST.rows.some(r=>r.trip)?'yes':'no';
   ST.t=Date.now();return ST.rows;
 }
 const PERSON='<svg viewBox="0 0 12 16"><circle cx="6" cy="4" r="3"/><path d="M0 16v-3a6 6 0 0 1 12 0v3z"/></svg>';
@@ -1911,9 +1948,10 @@ function row(b){
   if(b.late!=null)pl.push(Math.abs(b.late)<60?'<span class="pil p-ok">On time</span>':b.late>0?'<span class="pil p-late">'+Math.round(b.late/60)+' min late</span>':'<span class="pil p-early">'+Math.round(-b.late/60)+' min early</span>');
   if(b.v&&b.v.occupancy_status!=null){const o=b.v.occupancy_status,i=typeof o==='number'?o:['EMPTY','MANY_SEATS_AVAILABLE','FEW_SEATS_AVAILABLE','STANDING_ROOM_ONLY','CRUSHED_STANDING_ROOM_ONLY','FULL','NOT_ACCEPTING_PASSENGERS'].indexOf(o),S=SEAT[i];
     if(S)pl.push('<span class="pil p-seat'+' s'+S[2]+'"><span class="ppl">'+[1,2,3,4].map(k=>PERSON.replace('<svg','<svg'+(k<=S[1]?'':' class="off"'))).join('')+'</span>'+S[0]+'</span>')}
+  if(b.away!=null&&b.away>=0&&b.away<=25)pl.push('<span class="pil p-away">'+(b.away===0?'At your stop':b.away===1?'1 stop away':b.away+' stops away')+'</span>');
   if(b.sched)pl.push('<span class="pil">Due '+hmt(b.sched)+'</span>');
   const dest=b.head||RN[b.route]||'';
-  return '<div class="sv"><div class="sv1"><b class="rt">'+esc(b.route)+'</b><div class="mn2">'+(b.live?LIVEIC:'')+(b.mins<1?'Now':(b.approx?'~':'')+b.mins+'<small>min</small>')+'</div></div>'+(dest?'<div class="hs">'+esc(dest)+'</div>':'')+(pl.length?'<div class="pls">'+pl.join('')+'</div>':'')+'</div>';
+  return '<div class="sv"><div class="sv1"><b class="rt">'+esc(b.route)+'</b><div class="mn2">'+(b.live?LIVEIC:'')+(b.mins<1?'Due':b.mins+'<small>min</small>')+'</div></div>'+(dest?'<div class="hs">'+esc(dest)+'</div>':'')+(pl.length?'<div class="pls">'+pl.join('')+'</div>':'')+'</div>';
 }
 /* ---------- bus card footer: disruptions for your routes/stop (only when there are any) + commute weather ---------- */
 const BN={i:0,h:''};
@@ -1937,7 +1975,63 @@ function bNote(){
   el.hidden=!h;$('bus').classList.toggle('hn',!!h);$('bus').classList.toggle('hn2',A.length>0&&!!w);if(h!==BN.h){BN.h=h;el.innerHTML=h}
 }
 $('bnote').addEventListener('click',e=>{if(!e.target.closest('.bna'))return;if(!$('bus').classList.contains('quiet'))e.stopPropagation();BN.i++;bNote()});
+/* ---------- live times, the way AT's own apps work them out ----------
+   1. the stop's timetable (above) gives each trip's full id, its stop number along the route and its departure time;
+   2. one small request asks AT for live updates on just the next few trips (not the whole city, which used to be ~1000x more data);
+   3. a trip's delay is taken at your stop if the bus has reported there, otherwise from its latest stop (delays carry forward);
+      a bus whose latest stop is past yours has gone; one that's cancelled is listed as cancelled;
+   4. one more small request gets how full the two shown buses are;
+   5. between refreshes the minutes count down on the iPad itself, so they're never stale. */
+const BUS={rows:[],at:0,mode:'',fail:0};
+const rtSeq=t=>t?(t.includes('-')?t.slice(0,t.lastIndexOf('-')):t):t;   /* trip id without its timetable-version suffix, a fallback for matching */
+function tuParse(E){const out={};
+  E.forEach(e=>{const tu=e.trip_update||e.tripUpdate;if(!tu||!tu.trip||!tu.trip.trip_id)return;const tr=tu.trip,id=String(tr.trip_id);
+    const U=arr(tu.stop_time_update||tu.stopTimeUpdate).map(s=>{const ev=s.departure||s.arrival||{};return{seq:s.stop_sequence!=null?+s.stop_sequence:null,dep:!!s.departure,delay:ev.delay!=null?+ev.delay:null,time:ev.time!=null?+ev.time:null,skip:s.schedule_relationship===1||s.schedule_relationship==='SKIPPED'}});
+    const o={U,delay:tu.delay!=null?+tu.delay:null,ts:+(tu.timestamp||0),cx:!!e.is_deleted||tr.schedule_relationship===3||tr.schedule_relationship==='CANCELED',vid:tu.vehicle&&tu.vehicle.id};
+    out[id]=o;out['~'+rtSeq(id)]=o});
+  return out}
+function liveFor(t,R){const u=R[t.trip]||R['~'+rtSeq(t.trip)];if(!u)return null;
+  if(u.cx)return{cx:1};
+  if(u.ts&&Date.now()/1000-u.ts>900)return null;                             /* nothing from this bus for 15 min: treat it as timetable only */
+  const vs=Math.max(-1,...u.U.filter(x=>x.seq!=null).map(x=>x.seq)),me=t.seq;
+  const ex=me!=null&&u.U.find(x=>x.seq===me);
+  if(ex&&ex.skip)return{cx:1,skip:1};
+  if(me!=null&&vs>me)return{gone:1};
+  if(ex&&ex.dep&&ex.time&&ex.time<Date.now()/1000-30)return{gone:1};       /* it has already left your stop */
+  let d=null;if(ex)d=ex.time?ex.time-t.at:ex.delay;
+  if(d==null){const b=u.U.filter(x=>x.seq!=null&&me!=null&&x.seq<=me&&(x.delay!=null)).sort((a,b)=>b.seq-a.seq)[0];d=b?b.delay:u.delay}
+  if(d==null)return null;
+  return{d,away:me!=null&&vs>=0?me-vs:null,vid:u.vid}}
+async function rtTrips(ids){
+  const q=ids.map(encodeURIComponent).join(',');
+  try{const j=await at('/realtime/legacy/tripupdates?tripid='+q);BUS.mode='just your next trips';return tuParse(ents(j))}
+  catch(e){D['realtime (small request)']='failed: '+e.message;
+    const j=await at('/realtime/legacy');BUS.mode='whole-city feed (small request failed)';return tuParse(ents(j))}}   /* fallback, as before */
+async function vehFor(ids){if(!ids.length)return{};
+  try{const j=await at('/realtime/legacy/vehiclelocations?tripid='+ids.map(encodeURIComponent).join(','));const o={};
+    ents(j).forEach(e=>{const v=e.vehicle;if(v&&v.trip&&v.trip.trip_id){o[String(v.trip.trip_id)]=v;o['~'+rtSeq(String(v.trip.trip_id))]=v}});return o}catch(e){return{}}}
+/* service alerts: their own small feed, checked every 5 minutes */
+const ALR={t:0};
+async function busAlerts(want){
+  if(Date.now()-ALR.t<3e5&&IS.alAll)return;ALR.t=Date.now();
+  let E;try{E=ents(await at('/realtime/legacy/servicealerts'))}catch(e){D['service alerts']='failed: '+e.message;return}
+  const base=String(stopPos.id).split('-')[0],nw2=Date.now(),hit=x=>(x.route_id&&want.includes(String(x.route_id).split('-')[0].toUpperCase()))||(x.stop_id&&String(x.stop_id).split('-')[0]===base),all=[];
+  E.forEach(e=>{const a=e.alert;if(!a)return;const ap=arr(a.active_period);if(ap.length&&!ap.some(p=>(!+p.start||+p.start*1e3<=nw2)&&(!+p.end||+p.end*1e3>=nw2)))return;
+    const h=arr(a.header_text&&a.header_text.translation)[0],dd=arr(a.description_text&&a.description_text.translation)[0];if(!h||!h.text||all.some(z=>z.h===h.text))return;
+    const ie=arr(a.informed_entity);all.push({h:h.text,d:dd&&dd.text||'',rel:ie.some(hit),rt:[...new Set(ie.map(x=>x.route_id&&String(x.route_id).split('-')[0].toUpperCase()).filter(Boolean))].slice(0,5)})});
+  IS.alAll=all.sort((x,y)=>y.rel-x.rel).slice(0,20);D['service alerts']=all.length+' on the network, '+all.filter(a=>a.rel).length+' for you';tmRender();
+  const fresh=all.filter(a=>a.rel).find(a=>!SEEN.has(a.h));all.filter(a=>a.rel).forEach(a=>SEEN.add(a.h));if(fresh)notify('al-'+hash(fresh.h),{ic:'⚠️',g:GR.alert,t:'Service alert',b:fresh.h.slice(0,150)},{pri:1,cool:24*HR,ms:11000})}
 let BH='',LBUS=0;
+/* draws from the saved rows, so the countdown can tick on the iPad without asking AT again */
+function busDraw(){
+  const box=$('bl'),now=Date.now()/1000,want=cfg().routes.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
+  const L=BUS.rows.filter(r=>r.exp>=now-(r.live?45:60)).sort((a,b)=>a.exp-b.exp).slice(0,2).map(r=>({...r,mins:Math.max(0,Math.floor((r.exp-now)/60))}));
+  IS.svc=L.map(x=>x.mins);
+  IS.next=L[0]?{route:L[0].route,mins:L[0].mins,st:L[0].late==null?'scheduled':Math.abs(L[0].late)<60?'on time':L[0].late>0?Math.round(L[0].late/60)+' min late':Math.round(-L[0].late/60)+' min early'}:null;
+  const h='<div class="bk">'+(L.length?L.map(row).join(''):'<div class="sv none">No '+esc(want.join(' or ')||'bus')+' due in the next 2 hours</div>')+'</div>';
+  if(h!==BH){BH=h;box.innerHTML=h}
+  const A=L[0];if(A&&A.live&&A.mins<1){const k=A.route+'|'+Math.floor(now/600);if(k!==dueKey){dueKey=k;notify('bus-'+A.route,{ic:'🚌',g:GR.bus,t:A.route+' arriving now',b:(A.head||RN[A.route]||'Your stop')+(A.late>60?' · running late':'')},{cool:45*60000})}}
+  ilRefresh('l');return L}
 async function buses(){
   const c=cfg(),box=$('bl');LBUS=Date.now();
   const draw=h=>{if(h!==BH){BH=h;box.innerHTML=h}};
@@ -1945,61 +2039,36 @@ async function buses(){
   try{
     if(!stopPos||stopPos.code!==c.stop){await findStop();ST.rows=null}
     const want=c.routes.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
-    const E=ents(await first(['/realtime/legacy'],j=>ents(j).length)),trips={};
-    E.forEach(e=>{const t=e.trip_update,v=e.vehicle,td=(t&&t.trip)||(v&&v.trip),id=td&&td.trip_id;if(!id)return;const k=id.split('-')[0],o=trips[k]||(trips[k]={});if(t)o.tu=t;if(v)o.v=v;if(!o.td||td.route_id)o.td=td});
-    const live=[],CXL=new Set();
-    Object.entries(trips).forEach(([k,o])=>{
-      const route=String((o.td&&o.td.route_id)||'').split('-')[0].toUpperCase();
-      if(want.length&&!want.includes(route))return;
-      if(o.td&&(o.td.schedule_relationship===3||o.td.schedule_relationship==='CANCELED')){CXL.add(k);return}   /* cancelled trips are kept aside and shown, not silently dropped */
-      const su=arr(o.tu&&o.tu.stop_time_update)[0]||{},dl=(o.tu&&o.tu.delay)??(su.arrival&&su.arrival.delay)??(su.departure&&su.departure.delay),pos=o.v&&o.v.position;
-      let d=null,st='unk',c0=null;
-      if(pos){
-        const la=+pos.latitude,lo=+pos.longitude;d=km(stopPos.lat,stopPos.lon,la,lo);
-        const vid=(o.v.vehicle&&o.v.vehicle.id)||k,ts=+o.v.timestamp||Date.now()/1000,h=hist[vid];c0=h?h.c:null;
-        if(!h)hist[vid]={d,t:ts,c:null};else if(ts>h.t){c0=(h.d-d)*1000/(ts-h.t);hist[vid]={d,t:ts,c:c0}}
-        if(c0!=null&&Math.abs(c0)>.8)st=c0>0?'in':'out';
-        else if(pos.bearing!=null&&pos.bearing!==''&&!isNaN(+pos.bearing))st=Math.abs(((+pos.bearing-brg(la,lo,stopPos.lat,stopPos.lon))+540)%360-180)<90?'in':'out';
-      }
-      live.push({k,route,v:o.v,dist:d,st,c0,late:dl});
-    });
-    let tt=null;try{tt=await timetable()}catch(e){D.timetable='unavailable: '+e.message}
-    await Promise.all(want.map(routeName));
-    const now=Date.now()/1000,out=[],cx=[];
-    if(tt){
-      const byTrip=Object.fromEntries(live.map(l=>[l.k,l])),pool={};
-      live.filter(l=>l.st!=='out'&&l.dist!=null&&l.dist<6).sort((a,b)=>a.dist-b.dist).forEach(l=>(pool[l.route]=pool[l.route]||[]).push(l));
-      tt.filter(r=>(!want.length||want.includes(r.route))&&r.at>now-300&&r.at<now+7500).sort((a,b)=>a.at-b.at).forEach(r=>{
-        if(r.trip&&CXL.has(r.trip)){if(r.at>now-60&&r.at<now+5400)cx.push({route:r.route,at:r.at,head:r.head,trip:r.trip});return}
-        let l=r.trip?byTrip[r.trip]:null;
-        if(!l&&!r.trip&&pool[r.route]&&pool[r.route].length)l=pool[r.route].shift();
-        const m=(r.at+(l&&l.late!=null?l.late:0)-now)/60;
-        if(m<-1||(!l&&m<0)||m>120)return;
-        out.push({route:r.route,mins:Math.max(0,Math.round(m)),sched:r.at,head:r.head,live:!!l,late:l?l.late:null,v:l&&l.v});
-      });
-    }else live.filter(l=>l.dist!=null&&l.dist<6&&l.st!=='out').forEach(l=>{const sp=l.c0>.8?Math.min(12,Math.max(3,l.c0)):6;out.push({route:l.route,mins:Math.round(l.dist*1000/sp/60),live:true,approx:1,late:l.late,v:l.v})});
-    out.sort((a,b)=>a.mins-b.mins);
-    const two=out.slice(0,2);
-    IS.svc=two.map(x=>x.mins);
-    IS.next=two[0]?{route:two[0].route,mins:two[0].mins,st:two[0].late==null?'scheduled':Math.abs(two[0].late)<60?'on time':two[0].late>0?Math.round(two[0].late/60)+' min late':Math.round(-two[0].late/60)+' min early'}:null;
-    draw('<div class="bk">'+(two.length?two.map(row).join(''):'<div class="sv none">No '+esc(want.join(' or ')||'bus')+' due in the next 2 hours</div>')+'</div>');
-    const base=String(stopPos.id).split('-')[0],al=[];
-    E.forEach(e=>{const a=e.alert;if(!a)return;if(arr(a.informed_entity).some(x=>(x.route_id&&want.includes(String(x.route_id).split('-')[0].toUpperCase()))||(x.stop_id&&String(x.stop_id).split('-')[0]===base))){const h=arr(a.header_text&&a.header_text.translation)[0];if(h&&h.text&&!al.some(z=>z.h===h.text))al.push({h:h.text})}});
-    IS.cx=cx;const cxa=cx.map(c=>({h:'The '+hmt(c.at)+' '+c.route+' is cancelled',cx:1}));
-    IS.alerts=cxa.length||al.length?[...cxa,...al]:[{ok:1,routes:want.join(' / ')||'this stop'}];
+    const tt=await timetable();await Promise.all(want.map(routeName));
+    const now=Date.now()/1000,win=tt.filter(r=>(!want.length||want.includes(r.route))&&r.at>now-1800&&r.at<now+7500).sort((a,b)=>a.at-b.at);
+    const ids=[...new Set(win.filter(r=>r.trip).map(r=>r.trip))].slice(0,12);
+    const R=ids.length?await rtTrips(ids):{};
+    const rowsOut=[],cx=[];let live=0;
+    win.forEach(t=>{const l=t.trip?liveFor(t,R):null;
+      if(l&&l.cx){if(t.at>now-60&&t.at<now+5400)cx.push({route:t.route,at:t.at,head:t.head,trip:t.trip});return}
+      if(l&&l.gone)return;
+      if(l)live++;
+      const exp=t.at+(l?l.d:0);if(exp<now-60||exp>now+7200)return;
+      rowsOut.push({route:t.route,trip:t.trip,sched:t.at,exp,head:t.head,live:!!l,late:l?l.d:null,away:l?l.away:null})});
+    rowsOut.sort((a,b)=>a.exp-b.exp);
+    const shown=rowsOut.slice(0,2),V=await vehFor(shown.filter(r=>r.live&&r.trip).map(r=>r.trip));
+    shown.forEach(r=>{r.v=V[r.trip]||V['~'+rtSeq(r.trip)]||null});
+    BUS.rows=rowsOut.slice(0,6);BUS.at=Date.now();
+    const two=busDraw();
+    IS.cx=cx;await busAlerts(want);
+    const rel=(IS.alAll||[]).filter(a=>a.rel).map(a=>({h:a.h})),cxa=cx.map(c=>({h:'The '+hmt(c.at)+' '+c.route+' is cancelled',cx:1}));
+    IS.alerts=cxa.length||rel.length?[...cxa,...rel]:[{ok:1,routes:want.join(' / ')||'this stop'}];
     cx.forEach(c=>{if(c.at-now<75*60)notify('bus-cx-'+c.trip,{ic:'🚫',g:GR.alert,t:'The '+hmt(c.at)+' '+c.route+' is cancelled',b:(two[0]?'Next: '+two[0].route+' in '+two[0].mins+' min':'No other bus due soon')+(c.head?' · '+c.head:'')},{pri:1,cool:24*HR,ms:11000})});
+    srcOk('bus');BUS.fail=0;ilRefresh('a');bNote();
     D['cancelled on your routes']=cx.length?cx.map(c=>c.route+' '+hmt(c.at)).join(', '):'none';
-    {const nw2=Date.now(),all=[],hit=x=>(x.route_id&&want.includes(String(x.route_id).split('-')[0].toUpperCase()))||(x.stop_id&&String(x.stop_id).split('-')[0]===base);
-    E.forEach(e=>{const a=e.alert;if(!a)return;const ap=arr(a.active_period);if(ap.length&&!ap.some(p=>(!+p.start||+p.start*1e3<=nw2)&&(!+p.end||+p.end*1e3>=nw2)))return;
-      const h=arr(a.header_text&&a.header_text.translation)[0],dd=arr(a.description_text&&a.description_text.translation)[0];if(!h||!h.text||all.some(z=>z.h===h.text))return;
-      const ie=arr(a.informed_entity);all.push({h:h.text,d:dd&&dd.text||'',rel:ie.some(hit),rt:[...new Set(ie.map(x=>x.route_id&&String(x.route_id).split('-')[0].toUpperCase()).filter(Boolean))].slice(0,5)})});
-    IS.alAll=all.sort((x,y)=>y.rel-x.rel).slice(0,20);tmRender()}
-    const fresh=al.find(a=>!SEEN.has(a.h));al.forEach(a=>SEEN.add(a.h));if(fresh)notify('al-'+hash(fresh.h),{ic:'⚠️',g:GR.alert,t:'Service alert',b:fresh.h.slice(0,150)},{pri:1,cool:24*HR,ms:11000});
-    const A=two[0];if(A&&A.live&&A.mins<=1){const k=A.route+'|'+Math.floor(now/600);if(k!==dueKey){dueKey=k;notify('bus-'+A.route,{ic:'🚌',g:GR.bus,t:A.route+' arriving now',b:(A.head||RN[A.route]||'Your stop')+(A.late>60?' · running late':'')},{cool:45*60000})}}
-    srcOk('bus');ilRefresh('l');ilRefresh('a');bNote();
-    D['live trips on your routes']=live.length;D['due per route']=want.map(r=>r+':'+out.filter(x=>x.route===r).length).join(' ');D['alerts for you']=al.length;D.mode=tt?'timetable + live':'live position only';
-  }catch(e){srcBad('bus',e.message);draw('<div class="bk"><div class="sv none" style="color:#ffb4b4">'+esc(e.message)+(e instanceof TypeError?' (blocked before AT replied; often a wrong key or CORS)':'')+'</div></div>')}
+    D['live trips on your routes']=live+' of '+ids.length+' checked';D['due per route']=want.map(r=>r+':'+rowsOut.filter(x=>x.route===r).length).join(' ');D['bus realtime']=BUS.mode;
+  }catch(e){BUS.fail++;srcBad('bus',e.message);if(!BUS.rows.length)draw('<div class="bk"><div class="sv none" style="color:#ffb4b4">'+esc(e.message)+(e instanceof TypeError?' (blocked before AT replied; often a wrong key or CORS)':'')+'</div></div>')}
 }
+/* how often to ask AT: every 20 s when your bus is close in the commute window, 40 s otherwise in it, once a minute the rest of the day,
+   never while the night screen is up or the screen is off (about 3,000 small requests a day, inside AT's free 35,000 a week) */
+function busNext(){if(DPR.k!=='am')return 6e4;const n=IS.svc[0];return n!=null&&n<=20?2e4:4e4}
+let busTm;function busLoop(){clearTimeout(busTm);busTm=setTimeout(async()=>{if(!document.hidden&&!DM.on&&cfg().at)await buses();busLoop()},busNext())}
+setInterval(()=>{if(!document.hidden&&!DM.on&&BUS.rows.length)safe('Bus times',busDraw)},15e3);   /* local countdown, no network */
 
 /* ---------- glue ---------- */
 /* ---------- Settings (iPad Settings app style): changes apply as you make them, Done closes ---------- */
@@ -2081,10 +2150,10 @@ weather=guard('Weather',weather,'wb');reddit=guard('Reddit',reddit,'tb');tmRende
 const WD=[['wb','Weather'],['bl','Bus times'],['vgb','Valorant'],['nb','News'],['qb','Quote']];
 setTimeout(()=>{const chk=()=>WD.forEach(([b,n])=>{const x=$(b);if(x&&!x.children.length){down(b,n);if(!ERRS.some(e=>e.w===n&&Date.now()-e.t<6e5))logErr(n,'Nothing was drawn after 15 s')}});chk();setInterval(chk,6e4)},15000);
 const later=(f,ms)=>setTimeout(f,ms);   /* every data source starts at a different moment, so work never piles up */
-later(()=>{weather();setInterval(weather,6e5)},300);
-later(()=>{stocks(true);setInterval(()=>{if(!document.hidden&&!DM.on)stocks()},6e4)},1700);
-later(()=>{buses();setInterval(()=>{if(!document.hidden&&!DM.on&&(DPR.k==='am'||Date.now()-LBUS>15e4))buses()},3e4)},3100);
-later(()=>{news();setInterval(news,9e5)},4500);
+later(()=>{weather();setInterval(()=>{if(document.hidden)return;if(DM.on&&(weather.n=(weather.n||0)+1)%2)return;weather()},6e5)},300);   /* every 10 min; every 20 at night; not while the screen is off */
+later(()=>{stocks(true);setInterval(()=>{if(!document.hidden&&!DM.on)stocks()},12e4)},1700);
+later(()=>{buses().then(busLoop,busLoop)},3100);
+later(()=>{news();setInterval(()=>{if(!document.hidden&&!DM.on)news()},9e5)},4500);   /* not while the night screen is up (it refreshes when you wake it) */
 later(()=>{reddit();setInterval(()=>{if(!document.hidden&&!DM.on)reddit()},6e5)},6000);
 const vNext=()=>VAL.live.length||VAL.up.some(m=>m.ts-Date.now()<12*6e4&&m.ts-Date.now()>-6e4)?6e4:3e5;
 let vTm;const vLoop=()=>{clearTimeout(vTm);vTm=setTimeout(async()=>{if(!document.hidden&&!DM.on)await valData();vLoop()},vNext())};
