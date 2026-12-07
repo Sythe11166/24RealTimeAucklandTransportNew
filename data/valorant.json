@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T09:28:36.678Z",
+ "updated": "2026-12-07T09:30:14.078Z",
  "live": [
   {
    "id": "798083",
@@ -338,20 +338,31 @@
    "pl": {
     "a": [
      {
+      "n": "kellyS",
+      "k": 11,
+      "d": 14,
+      "a": 2,
+      "ag": "astra",
+      "kast": 53,
+      "hs": 42,
+      "fk": 1,
+      "fd": 1
+     },
+     {
       "n": "Iceyyy",
-      "k": 10,
-      "d": 15,
+      "k": 11,
+      "d": 16,
       "a": 3,
       "ag": "hush",
       "kast": 53,
-      "hs": 50,
-      "fk": 3,
+      "hs": 52,
+      "fk": 4,
       "fd": 4
      },
      {
       "n": "NcSlasher",
       "k": 9,
-      "d": 13,
+      "d": 14,
       "a": 1,
       "ag": "sova",
       "kast": 59,
@@ -360,67 +371,56 @@
       "fd": 1
      },
      {
-      "n": "kellyS",
-      "k": 9,
-      "d": 14,
-      "a": 1,
-      "ag": "astra",
-      "kast": 53,
-      "hs": 50,
-      "fk": 1,
-      "fd": 1
-     },
-     {
       "n": "Xan",
       "k": 8,
-      "d": 15,
+      "d": 16,
       "a": 2,
       "ag": "waylay",
       "kast": 47,
-      "hs": 23,
+      "hs": 22,
       "fk": 2,
       "fd": 1
      },
      {
       "n": "natz",
       "k": 7,
-      "d": 13,
+      "d": 14,
       "a": 4,
       "ag": "omen",
       "kast": 53,
-      "hs": 41,
+      "hs": 39,
       "fk": 2,
       "fd": 1
      }
     ],
     "b": [
      {
+      "n": "doffy",
+      "k": 21,
+      "d": 11,
+      "a": 3,
+      "ag": "yoru",
+      "kast": 88,
+      "hs": 35,
+      "fk": 7,
+      "fd": 2
+     },
+     {
       "n": "canady",
       "k": 18,
-      "d": 8,
+      "d": 9,
       "a": 5,
       "ag": "sova",
       "kast": 88,
       "hs": 33,
       "fk": 1,
-      "fd": 1
-     },
-     {
-      "n": "doffy",
-      "k": 17,
-      "d": 10,
-      "a": 3,
-      "ag": "yoru",
-      "kast": 88,
-      "hs": 30,
-      "fk": 7,
       "fd": 2
      },
      {
       "n": "endoist",
       "k": 12,
       "d": 11,
-      "a": 6,
+      "a": 7,
       "ag": "waylay",
       "kast": 76,
       "hs": 17,
@@ -430,11 +430,11 @@
      {
       "n": "Surf",
       "k": 10,
-      "d": 8,
+      "d": 9,
       "a": 9,
       "ag": "omen",
       "kast": 65,
-      "hs": 45,
+      "hs": 44,
       "fk": 0,
       "fd": 3
      },
@@ -442,7 +442,7 @@
       "n": "aLerT",
       "k": 7,
       "d": 6,
-      "a": 6,
+      "a": 7,
       "ag": "astra",
       "kast": 76,
       "hs": 32,
@@ -10163,7 +10163,7 @@
   "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-  "at": 1796635519145,
+  "at": 1796635812760,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -10452,7 +10452,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796542200000
+   "ts": 1796538600000
   },
   {
    "id": "795969",
@@ -10533,7 +10533,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796466600000
+   "ts": 1796463000000
   },
   {
    "id": "795964",
@@ -10569,7 +10569,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796459400000
+   "ts": 1796455800000
   },
   {
    "id": "795963",
@@ -10695,7 +10695,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796387400000
+   "ts": 1796383800000
   },
   {
    "id": "796844",
@@ -10812,7 +10812,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796322600000
+   "ts": 1796319000000
   }
  ],
  "rd": [],
