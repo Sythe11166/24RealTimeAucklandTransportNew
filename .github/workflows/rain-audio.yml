@@ -1,0 +1,28 @@
+name: Fetch rain recording (one-off)
+# Downloads the public-domain (CC0) "Rain (loopable)" recordings by Ylmir from OpenGameArt into data/rain-src
+# so the night-screen rain sound can be built from them. Runs once on this branch; removed afterwards.
+on:
+  push:
+    branches: [widgets-plus]
+    paths: ['.github/workflows/rain-audio.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack
+        run: |
+          curl -fsSL -o /tmp/rain.zip "https://opengameart.org/sites/default/files/Rain%20MP3.zip"
+          mkdir -p /tmp/rain data/rain-src
+          unzip -o /tmp/rain.zip -d /tmp/rain
+          find /tmp/rain -type f -iname '*.mp3' -exec cp {} data/rain-src/ \;
+          ls -la data/rain-src
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rain-src
+          git commit -m "Add CC0 rain recordings (Ylmir, OpenGameArt) for processing"
+          git push
