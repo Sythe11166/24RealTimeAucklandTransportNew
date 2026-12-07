@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T10:08:05.010Z",
+ "updated": "2026-12-07T10:09:43.194Z",
  "live": [
   {
    "id": "798084",
@@ -15,7 +15,7 @@
     {
      "n": "Summit",
      "a": 0,
-     "b": 0,
+     "b": 2,
      "st": "l"
     },
     {
@@ -73,46 +73,114 @@
    "pl": {
     "a": [
      {
-      "n": "Sushiboys",
-      "ag": ""
-     },
-     {
-      "n": "garnetS",
-      "ag": ""
-     },
-     {
       "n": "thyy",
-      "ag": ""
+      "k": 3,
+      "d": 2,
+      "a": 0,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 43,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Fluky",
+      "k": 2,
+      "d": 2,
+      "a": 0,
+      "ag": "waylay",
+      "kast": 100,
+      "hs": 50,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "foxz",
-      "ag": ""
+      "k": 1,
+      "d": 2,
+      "a": 0,
+      "ag": "fade",
+      "kast": 50,
+      "hs": 33,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Sushiboys",
+      "k": 0,
+      "d": 2,
+      "a": 1,
+      "ag": "omen",
+      "kast": 50,
+      "hs": 33,
+      "fk": 0,
+      "fd": 1
      },
      {
       "n": "KRX",
-      "ag": ""
+      "k": 0,
+      "d": 3,
+      "a": 0,
+      "ag": "chamber",
+      "kast": 50,
+      "fk": 0,
+      "fd": 2
      }
     ],
     "b": [
      {
-      "n": "marky",
-      "ag": ""
+      "n": "13RD",
+      "k": 5,
+      "d": 3,
+      "a": 1,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 25,
+      "fk": 2,
+      "fd": 0
      },
      {
       "n": "tesseract",
-      "ag": ""
+      "k": 4,
+      "d": 0,
+      "a": 0,
+      "ag": "fade",
+      "kast": 100,
+      "hs": 75,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Hotsauz",
-      "ag": ""
+      "k": 2,
+      "d": 1,
+      "a": 0,
+      "ag": "cypher",
+      "kast": 100,
+      "hs": 22,
+      "fk": 1,
+      "fd": 0
+     },
+     {
+      "n": "marky",
+      "k": 0,
+      "d": 0,
+      "a": 1,
+      "ag": "brimstone",
+      "kast": 100,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Wild0reoo",
-      "ag": ""
-     },
-     {
-      "n": "13RD",
-      "ag": ""
+      "k": 0,
+      "d": 2,
+      "a": 2,
+      "ag": "kayo",
+      "kast": 100,
+      "hs": 25,
+      "fk": 0,
+      "fd": 0
      }
     ]
    },
@@ -120,7 +188,20 @@
     "GODX",
     "OAS"
    ],
-   "nk": 1
+   "plm": "Summit",
+   "rd": [
+    [
+     "b",
+     "e",
+     "c"
+    ],
+    [
+     "b",
+     "e",
+     "c"
+    ]
+   ],
+   "rdm": "Summit"
   }
  ],
  "upcoming": [
@@ -8107,7 +8188,7 @@
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Lower Round 3",
-   "ts": 1796551800000,
+   "ts": 1796548200000,
    "url": "https://www.vlr.gg/795971/scarz-vs-reject-vct-2027-pacific-kickoff-japan-qualifier-lr3",
    "mp": [
     {
@@ -9485,7 +9566,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796551800000
+   "ts": 1796548200000
   },
   {
    "id": "795642",
@@ -9566,7 +9647,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796469000000
+   "ts": 1796465400000
   },
   {
    "id": "796659",
@@ -9858,7 +9939,7 @@
   }
  ],
  "rd": [],
- "rdt": 1796636894744,
+ "rdt": 1796638183191,
  "teams": {
   "REJECT": {
    "u": "/team/104/reject",
