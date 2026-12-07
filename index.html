@@ -903,6 +903,8 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
         <div class="st-g st-gs"><div class="st-seg" data-t="c_rs" style="--n:3"><i class="st-th"></i><button type="button" data-v="wx">With the rain</button><button type="button" data-v="on">Every night</button><button type="button" data-v="off">Off</button></div></div>
         <p class="st-f">Rain sound. A real recording of rain at a window, played whenever rain is showing on the night screen (or every night). It fades in over 20 seconds, gets a little louder in heavier rain, and fades out with the picture after 2 hours. Playing a recording is very light work, and the sound system sleeps when it stops. Recording: “Rain (loopable)” by Ylmir, OpenGameArt, public domain.</p><input id="c_rs" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_rv" style="--n:3"><i class="st-th"></i><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_rt" style="--n:4"><i class="st-th"></i><button type="button" data-v="muffled">Muffled</button><button type="button" data-v="roof">Tin roof</button><button type="button" data-v="steady">Steady</button><button type="button" data-v="window">Window</button></div></div>
+        <p class="st-f">Which rain. Muffled: rain outside, heard through the window and walls. Tin roof: drops drumming on an iron roof above the ceiling. Steady: an even, soft rain with every sharp drop smoothed out, the best for sleep. Window: the original recording, clearest. All four have the deep bass and sudden loud drops taken out, since those are what carry through walls and wake people.</p><input id="c_rt" type="hidden">
         <p class="st-f">Rain sound volume (the iPad’s own volume still applies). iPads only let a web page start sound after a tap, so after the dashboard reloads, tap the screen once.</p><input id="c_rv" type="hidden">
       </div>
       <div class="st-pane" data-p="noti" data-t="Notifications">
@@ -928,7 +930,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
 </div></dialog>
 <div id="nite" aria-hidden="true"><div class="nsky" id="nsky"></div><div id="nfx"></div><div id="nmoon"></div>
   <div id="nic"><div class="ntop"><div id="nit"><span id="nth">--</span><span class="ncn">:</span><span id="ntn">--</span><span id="nap"></span></div><div id="nid"></div></div><div class="nbot"><div id="niw"></div><div id="nih"></div><div id="nto"></div></div></div>
-  <button id="ngear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div id="nhint">Tap to open widgets</div><div id="nrc" role="group" aria-label="Rain sound"><button type="button" id="nrp" aria-label="Play rain sound"><svg class="ip1" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="ip2" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/></svg></button><span>Rain</span><button type="button" id="nrr" aria-label="Restart rain sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button></div><div id="nrs" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg>Tap once to start the rain sound</div></div>
+  <button id="ngear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div id="nhint">Tap to open widgets</div><div id="nrc" role="group" aria-label="Rain sound"><button type="button" id="nrp" aria-label="Play rain sound"><svg class="ip1" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="ip2" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/></svg></button><span id="nrn">Rain</span><button type="button" id="nrr" aria-label="Restart rain sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button></div><div id="nrs" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg>Tap once to start the rain sound</div></div>
 <script>
 /* ---------- core helpers (formatters are created once: Intl construction is expensive) ---------- */
 const TZ='Pacific/Auckland',$=id=>document.getElementById(id),arr=x=>x==null?[]:Array.isArray(x)?x:[x],REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1986,7 +1988,9 @@ function setDim(v){
    It's decoded once, then played through one filter and one volume control, which is very little work for the iPad.
    The audio engine is suspended whenever the sound isn't playing, so nothing keeps running in the background. ---------- */
 const RS={force:null,ctx:null,buf:null,src:null,f:null,g:null,lock:true,ld:0,lv:-1,vol:-1,fo:0,st:0};
-const RSV={'1':.14,'2':.26,'3':.42};
+const RSV={'1':.2,'2':.35,'3':.55};
+/* the four rain sounds (all made from the same public-domain recording, equally loud, bass and sharp peaks taken out for a shared flat) */
+const RST={muffled:'Muffled',roof:'Tin roof',steady:'Steady',window:'Window'};const rsType=()=>RST[LS.g('rstype','muffled')]?LS.g('rstype','muffled'):'muffled';
 function rsWant(){
   if(RS.force==='off')return 0;
   const m=LS.g('rsnd','wx'),a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
@@ -2000,12 +2004,12 @@ function rsCtx(){if(RS.ctx)return RS.ctx;const AC=window.AudioContext||window.we
   try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}              /* mixes with anything else playing instead of stopping it */
   const c=new AC();RS.ctx=c;RS.f=c.createBiquadFilter();RS.f.type='lowpass';RS.f.Q.value=.4;RS.g=c.createGain();RS.g.gain.value=0;RS.f.connect(RS.g);RS.g.connect(c.destination);
   c.onstatechange=()=>{if(c.state==='interrupted'||c.state==='suspended')D['rain sound engine']=c.state};return c}
-async function rsLoad(){if(RS.buf||RS.ld)return;RS.ld=1;
-  try{const r=await fetch('data/rain.m4a');if(!r.ok)throw new Error('HTTP '+r.status);const ab=await r.arrayBuffer();
+async function rsLoad(){if(RS.buf&&RS.bt===rsType()||RS.ld)return;RS.ld=1;const ty=rsType();
+  try{const r=await fetch('data/rain-'+ty+'.m4a');if(!r.ok)throw new Error('HTTP '+r.status);const ab=await r.arrayBuffer();
     RS.buf=await new Promise((ok,no)=>RS.ctx.decodeAudioData(ab,ok,no));
     /* AAC files carry a few milliseconds of encoder padding at the ends: loop only the real sound so there's no tiny gap */
     const d=RS.buf.getChannelData(0),n=d.length,sr=RS.buf.sampleRate;let a=0,b=n-1;while(a<Math.min(n,sr)&&Math.abs(d[a])<1e-3)a++;while(b>n-sr&&Math.abs(d[b])<1e-3)b--;
-    RS.ls=a/sr;RS.le=(b+1)/sr;D['rain sound']='loaded · '+Math.round(RS.le-RS.ls)+' s loop'}
+    RS.ls=a/sr;RS.le=(b+1)/sr;RS.bt=ty;D['rain sound']='loaded '+RST[ty]+' · '+Math.round(RS.le-RS.ls)+' s loop'}
   catch(e){D['rain sound']='could not load: '+String(e&&e.message||e)}finally{RS.ld=0}}
 /* iPads only let a web page start sound from a tap. Any tap unlocks it for as long as the dashboard stays open. */
 function rsUnlock(){const c=rsCtx();if(!c)return;
@@ -2014,7 +2018,7 @@ function rsUnlock(){const c=rsCtx();if(!c)return;
   c.state==='running'?done():c.resume().then(done,()=>{})}
 ['touchend','click'].forEach(t=>addEventListener(t,e=>{if(RS.lock&&(LS.g('rsnd','wx')!=='off'||(e.target.closest&&e.target.closest('#nrc'))))rsUnlock()},{capture:true,passive:true}));
 /* night-screen controls: shown whenever the rain sound isn't switched off in Settings, or you've started it yourself */
-function nrcUp(lv){const n=$('nite'),on=!!(RS.src&&!RS.fo&&lv);n.classList.toggle('rsc',LS.g('rsnd','wx')!=='off'||RS.force==='on');$('nrc').classList.toggle('on',on);$('nrp').setAttribute('aria-label',on?'Pause rain sound':'Play rain sound')}
+function nrcUp(lv){$('nrn').textContent=RST[rsType()]+' rain';const n=$('nite'),on=!!(RS.src&&!RS.fo&&lv);n.classList.toggle('rsc',LS.g('rsnd','wx')!=='off'||RS.force==='on');$('nrc').classList.toggle('on',on);$('nrp').setAttribute('aria-label',on?'Pause rain sound':'Play rain sound')}
 $('nrp').addEventListener('click',e=>{e.stopPropagation();const on=$('nrc').classList.contains('on');RS.force=on?'off':'on';
   if(!on&&DM.n0&&Date.now()-DM.n0>=2*36e5)rsRestart();else safe('Rain sound',rsSync)});
 $('nrr').addEventListener('click',e=>{e.stopPropagation();rsRestart()});
@@ -2027,7 +2031,8 @@ async function rsSync(){
   $('nite').classList.toggle('rsl',!!lv&&(!c||RS.lock));
   if(!c||RS.lock){if(lv)D['rain sound']='waiting for a tap';return}
   if(lv){
-    if(!RS.buf){await rsLoad();if(!RS.buf)return}
+    if(RS.bt&&RS.bt!==rsType()&&RS.src){clearTimeout(RS.st);try{RS.src.stop()}catch(e){}RS.src=null;RS.fo=0;RS.vol=-1}   /* sound changed in Settings: swap it */
+    if(!RS.buf||RS.bt!==rsType()){await rsLoad();if(!RS.buf||RS.bt!==rsType())return}
     if(c.state!=='running'){try{await c.resume()}catch(e){}if(c.state!=='running'){RS.lock=true;$('nite').classList.add('rsl');D['rain sound']='needs a tap to start';return}}
     const t=c.currentTime,vol=(RSV[LS.g('rsvol','2')]||.26)*(.6+lv*.4),cut=2400+lv*6600;
     if(RS.fo){clearTimeout(RS.st);RS.fo=0;RS.vol=-1}
@@ -2305,7 +2310,7 @@ function loadSet(){const c=cfg(),set=(id,v)=>{$(id).value=v},chk=(id,v)=>{$(id).
   chk('c_w',LS.g('n_weather','1')!=='0');chk('c_s',LS.g('n_stocks','1')!=='0');chk('c_v',LS.g('n_valorant','1')!=='0');chk('c_t',LS.g('n_transport','1')!=='0');
   set('c_gap',LS.g('ngap','30'));set('c_nr',LS.g('nrain','wx'));set('c_nb',LS.g('nbr','50'));set('c_qf',LS.g('qFrom','22:00'));set('c_qt',LS.g('qTo','07:00'));chk('c_dyn',LS.g('eco','1')!=='1');chk('c_fx',LS.g('fx','0')==='1');
   document.querySelectorAll('.pgck').forEach(x=>{x.checked=pgOn(x.dataset.c,x.dataset.p)});set('rs_wx',rms('wx',8000)/1000);set('rs_nw',rms('nw',14000)/1000);set('rs_tmo',rms('tmo',10000)/1000);chk('c_q',LS.g('cardq','1')!=='0');
-  set('c_rs',LS.g('rsnd','wx'));set('c_rv',LS.g('rsvol','2'));
+  set('c_rs',LS.g('rsnd','wx'));set('c_rt',rsType());set('c_rv',LS.g('rsvol','2'));
   document.querySelectorAll('.st-seg').forEach(s=>segSync(s,true));document.querySelectorAll('.st-stp').forEach(stpSync);stSnap=stConn();stDot()}
 function commit(){clearTimeout(stT);const g=id=>$(id).value,on=id=>$(id).checked?'1':'0';
   LS.s('at',g('k1').trim());LS.s('fh',g('k3').trim());LS.s('stop',g('k4').trim()||'8274');LS.s('routes',g('k5'));LS.s('walk',g('k7').trim()||'4');
@@ -2317,7 +2322,7 @@ function commit(){clearTimeout(stT);const g=id=>$(id).value,on=id=>$(id).checked
   ['wx','nw','tmo'].forEach(c=>{const B=[...document.querySelectorAll('.pgck[data-c="'+c+'"]')];if(!B.some(x=>x.checked))B[0].checked=true;B.forEach(x=>LS.s('pg_'+c+'_'+x.dataset.p,x.checked?'1':'0'))});
   ['wx','nw','tmo'].forEach(c=>LS.s('rs_'+c,g('rs_'+c)));LS.s('cardq',on('c_q'));
   safe('Widgets',()=>{setItems('wx',wxPages());newsRender();tmRender();areasFix();setTimeout(refitAll,120)});if(!trWas&&pgOn('nw','tr'))news();
-  LS.s('rsnd',g('c_rs')||'wx');LS.s('rsvol',g('c_rv')||'2');safe('Rain sound',rsSync);
+  LS.s('rsnd',g('c_rs')||'wx');LS.s('rstype',g('c_rt')||'muffled');LS.s('rsvol',g('c_rv')||'2');safe('Rain sound',rsSync);
   valFilter();valRender();applyEco();fxSet(FM,FN);fxStart();dimCalc();
   const cs=stConn();if(cs!==stSnap){stSnap=cs;stopPos=null;buses();stocks(true)}}
 const qSave=ms=>{clearTimeout(stT);stT=setTimeout(commit,ms)};
