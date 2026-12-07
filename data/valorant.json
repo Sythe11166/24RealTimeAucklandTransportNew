@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:18:54.145Z",
+ "updated": "2026-12-07T08:20:33.330Z",
  "live": [
   {
    "id": "798083",
@@ -14,7 +14,7 @@
    "mp": [
     {
      "n": "Haven",
-     "a": 1,
+     "a": 2,
      "b": 5,
      "st": "l"
     },
@@ -73,56 +73,56 @@
    "pl": {
     "a": [
      {
+      "n": "Xan",
+      "k": 7,
+      "d": 6,
+      "a": 1,
+      "ag": "neon",
+      "kast": 71,
+      "hs": 53,
+      "fk": 3,
+      "fd": 0
+     },
+     {
       "n": "Iceyyy",
-      "k": 5,
-      "d": 5,
-      "a": 3,
+      "k": 6,
+      "d": 6,
+      "a": 4,
       "ag": "yoru",
-      "kast": 50,
-      "hs": 38,
+      "kast": 57,
+      "hs": 35,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "kellyS",
       "k": 5,
-      "d": 5,
-      "a": 3,
+      "d": 6,
+      "a": 4,
       "ag": "cypher",
-      "kast": 67,
+      "kast": 71,
       "hs": 28,
       "fk": 0,
       "fd": 0
      },
      {
-      "n": "Xan",
-      "k": 4,
-      "d": 6,
-      "a": 1,
-      "ag": "neon",
-      "kast": 67,
-      "hs": 42,
-      "fk": 2,
-      "fd": 0
-     },
-     {
       "n": "natz",
-      "k": 1,
+      "k": 2,
       "d": 5,
-      "a": 2,
+      "a": 4,
       "ag": "omen",
-      "kast": 50,
-      "hs": 67,
+      "kast": 57,
+      "hs": 60,
       "fk": 0,
       "fd": 1
      },
      {
       "n": "NcSlasher",
       "k": 1,
-      "d": 5,
-      "a": 3,
+      "d": 6,
+      "a": 4,
       "ag": "sova",
-      "kast": 67,
+      "kast": 71,
       "hs": 25,
       "fk": 1,
       "fd": 2
@@ -132,43 +132,43 @@
      {
       "n": "endoist",
       "k": 9,
-      "d": 3,
+      "d": 4,
       "a": 7,
       "ag": "neon",
-      "kast": 100,
+      "kast": 86,
       "hs": 20,
       "fk": 0,
       "fd": 1
      },
      {
-      "n": "aLerT",
-      "k": 6,
-      "d": 2,
-      "a": 5,
-      "ag": "omen",
-      "kast": 83,
-      "hs": 27,
-      "fk": 1,
-      "fd": 0
-     },
-     {
       "n": "doffy",
-      "k": 4,
-      "d": 3,
+      "k": 7,
+      "d": 4,
       "a": 2,
       "ag": "yoru",
-      "kast": 83,
-      "hs": 14,
+      "kast": 86,
+      "hs": 13,
+      "fk": 1,
+      "fd": 1
+     },
+     {
+      "n": "aLerT",
+      "k": 6,
+      "d": 3,
+      "a": 6,
+      "ag": "omen",
+      "kast": 86,
+      "hs": 27,
       "fk": 1,
       "fd": 1
      },
      {
       "n": "canady",
       "k": 4,
-      "d": 4,
+      "d": 5,
       "a": 6,
       "ag": "sova",
-      "kast": 100,
+      "kast": 86,
       "hs": 22,
       "fk": 0,
       "fd": 1
@@ -176,11 +176,11 @@
      {
       "n": "Surf",
       "k": 3,
-      "d": 4,
-      "a": 1,
+      "d": 5,
+      "a": 2,
       "ag": "killjoy",
-      "kast": 67,
-      "hs": 40,
+      "kast": 71,
+      "hs": 29,
       "fk": 1,
       "fd": 0
      }
@@ -221,6 +221,11 @@
      "b",
      "e",
      "c"
+    ],
+    [
+     "a",
+     "e",
+     "t"
     ]
    ],
    "rdm": "Haven"
@@ -9843,7 +9848,7 @@
   "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-  "at": 1796631314348,
+  "at": 1796631629802,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -10496,7 +10501,7 @@
   }
  ],
  "rd": [],
- "rdt": 1796630336248,
+ "rdt": 1796631633326,
  "teams": {
   "REJECT": {
    "u": "/team/104/reject",
