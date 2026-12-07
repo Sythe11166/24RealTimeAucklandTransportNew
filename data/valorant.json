@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:03:50.701Z",
+ "updated": "2026-12-07T08:05:31.072Z",
  "live": [
   {
    "id": "798083",
@@ -13,17 +13,17 @@
    "url": "https://www.vlr.gg/798083/boom-team-secret-vs-xipto-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
    "mp": [
     {
-     "n": "TBD",
+     "n": "Haven",
      "a": 0,
      "b": 0,
      "st": "l"
     },
     {
-     "n": "TBD",
+     "n": "Abyss",
      "st": "n"
     },
     {
-     "n": "TBD",
+     "n": "Lotus",
      "st": "n"
     }
    ],
@@ -32,6 +32,43 @@
    "tid": [
     "/team/25492/team-secret-x-boom",
     "/team/17167/xipto-esports"
+   ],
+   "vt": [
+    [
+     "x",
+     "XIP",
+     "Bind"
+    ],
+    [
+     "x",
+     "TSB",
+     "Summit"
+    ],
+    [
+     "p",
+     "XIP",
+     "Haven"
+    ],
+    [
+     "p",
+     "TSB",
+     "Abyss"
+    ],
+    [
+     "x",
+     "XIP",
+     "Corrode"
+    ],
+    [
+     "x",
+     "TSB",
+     "Sunset"
+    ],
+    [
+     "d",
+     "",
+     "Lotus"
+    ]
    ],
    "pl": {
     "a": [
@@ -9703,7 +9740,7 @@
   "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-  "at": 1796630432080,
+  "at": 1796630729750,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -10289,7 +10326,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796346300000
+   "ts": 1796342700000
   },
   {
    "id": "792051",
@@ -14950,5 +14987,11 @@
     ]
    }
   ]
+ },
+ "patch": {
+  "p": "13.11",
+  "ts": 1795481049000,
+  "chk": 1796630731068,
+  "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/"
  }
 }
