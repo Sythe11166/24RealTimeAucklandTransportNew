@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T09:03:42.331Z",
+ "updated": "2026-12-07T09:05:20.145Z",
  "live": [
   {
    "id": "798083",
@@ -21,7 +21,7 @@
     {
      "n": "Abyss",
      "a": 0,
-     "b": 4,
+     "b": 5,
      "st": "l"
     },
     {
@@ -343,7 +343,7 @@
       "d": 4,
       "a": 0,
       "ag": "sova",
-      "kast": 50,
+      "kast": 60,
       "hs": 100,
       "fk": 0,
       "fd": 0
@@ -354,7 +354,7 @@
       "d": 4,
       "a": 0,
       "ag": "hush",
-      "kast": 50,
+      "kast": 60,
       "hs": 67,
       "fk": 1,
       "fd": 1
@@ -362,10 +362,10 @@
      {
       "n": "kellyS",
       "k": 1,
-      "d": 4,
+      "d": 5,
       "a": 0,
       "ag": "astra",
-      "kast": 25,
+      "kast": 20,
       "hs": 17,
       "fk": 0,
       "fd": 1
@@ -376,7 +376,7 @@
       "d": 4,
       "a": 2,
       "ag": "omen",
-      "kast": 25,
+      "kast": 40,
       "hs": 20,
       "fk": 0,
       "fd": 0
@@ -384,32 +384,32 @@
      {
       "n": "Xan",
       "k": 0,
-      "d": 4,
+      "d": 5,
       "a": 1,
       "ag": "waylay",
-      "kast": 25,
+      "kast": 20,
       "hs": 0,
       "fk": 0,
-      "fd": 0
+      "fd": 1
      }
     ],
     "b": [
      {
       "n": "doffy",
-      "k": 5,
+      "k": 7,
       "d": 2,
       "a": 2,
       "ag": "yoru",
       "kast": 100,
-      "hs": 21,
-      "fk": 2,
+      "hs": 31,
+      "fk": 3,
       "fd": 0
      },
      {
       "n": "Surf",
       "k": 3,
       "d": 1,
-      "a": 4,
+      "a": 5,
       "ag": "omen",
       "kast": 100,
       "hs": 50,
@@ -420,7 +420,7 @@
       "n": "endoist",
       "k": 3,
       "d": 1,
-      "a": 1,
+      "a": 2,
       "ag": "waylay",
       "kast": 100,
       "hs": 11,
@@ -442,7 +442,7 @@
       "n": "canady",
       "k": 2,
       "d": 1,
-      "a": 2,
+      "a": 3,
       "ag": "sova",
       "kast": 100,
       "hs": 25,
@@ -475,6 +475,11 @@
     [
      "b",
      "e",
+     "t"
+    ],
+    [
+     "b",
+     "b",
      "t"
     ]
    ],
@@ -10098,7 +10103,7 @@
   "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-  "at": 1796634024252,
+  "at": 1796634318786,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -10684,7 +10689,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796346300000
+   "ts": 1796342700000
   },
   {
    "id": "792051",
