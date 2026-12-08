@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:12:38.701Z",
+ "updated": "2026-12-08T07:13:04.038Z",
  "live": [
   {
    "id": "798085",
@@ -21,7 +21,7 @@
     {
      "n": "Haven",
      "a": 3,
-     "b": 8,
+     "b": 9,
      "st": "l"
     },
     {
@@ -308,7 +308,7 @@
       "d": 10,
       "a": 7,
       "ag": "breach",
-      "kast": 82,
+      "kast": 83,
       "hs": 38,
       "fk": 2,
       "fd": 0
@@ -316,11 +316,11 @@
      {
       "n": "f1cio",
       "k": 9,
-      "d": 8,
+      "d": 9,
       "a": 5,
       "ag": "astra",
-      "kast": 73,
-      "hs": 38,
+      "kast": 75,
+      "hs": 35,
       "fk": 0,
       "fd": 1
      },
@@ -330,7 +330,7 @@
       "d": 11,
       "a": 2,
       "ag": "neon",
-      "kast": 55,
+      "kast": 58,
       "hs": 44,
       "fk": 0,
       "fd": 2
@@ -341,7 +341,7 @@
       "d": 12,
       "a": 4,
       "ag": "yoru",
-      "kast": 55,
+      "kast": 58,
       "hs": 32,
       "fk": 2,
       "fd": 2
@@ -352,7 +352,7 @@
       "d": 10,
       "a": 3,
       "ag": "cypher",
-      "kast": 64,
+      "kast": 67,
       "hs": 36,
       "fk": 0,
       "fd": 3
@@ -365,7 +365,7 @@
       "d": 6,
       "a": 5,
       "ag": "cypher",
-      "kast": 91,
+      "kast": 92,
       "hs": 24,
       "fk": 2,
       "fd": 0
@@ -376,8 +376,19 @@
       "d": 8,
       "a": 5,
       "ag": "phoenix",
-      "kast": 82,
+      "kast": 83,
       "hs": 32,
+      "fk": 1,
+      "fd": 2
+     },
+     {
+      "n": "Madelyn",
+      "k": 9,
+      "d": 8,
+      "a": 10,
+      "ag": "omen",
+      "kast": 83,
+      "hs": 27,
       "fk": 1,
       "fd": 2
      },
@@ -387,7 +398,7 @@
       "d": 6,
       "a": 3,
       "ag": "neon",
-      "kast": 91,
+      "kast": 92,
       "hs": 6,
       "fk": 2,
       "fd": 0
@@ -398,21 +409,10 @@
       "d": 8,
       "a": 1,
       "ag": "sova",
-      "kast": 73,
+      "kast": 67,
       "hs": 50,
       "fk": 2,
       "fd": 0
-     },
-     {
-      "n": "Madelyn",
-      "k": 8,
-      "d": 8,
-      "a": 10,
-      "ag": "omen",
-      "kast": 82,
-      "hs": 30,
-      "fk": 1,
-      "fd": 2
      }
     ]
    },
@@ -476,6 +476,11 @@
      "a",
      "e",
      "t"
+    ],
+    [
+     "b",
+     "d",
+     "c"
     ]
    ],
    "rdm": "Haven"
@@ -9033,7 +9038,7 @@
   {
    "t": "MIBR GC parts ways with head coach pleets",
    "d": "After just over a year with MIBR GC, pleets has departed.",
-   "ts": 1796731200000,
+   "ts": 1796644800000,
    "url": "https://www.vlr.gg/798949/mibr-gc-parts-ways-with-head-coach-pleets"
   },
   {
