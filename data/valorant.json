@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:42:54.985Z",
+ "updated": "2026-12-08T07:46:07.958Z",
  "live": [
   {
    "id": "798085",
@@ -307,25 +307,31 @@
      "b": 13,
      "pa": [
       {
-       "n": "twilight",
-       "k": 24,
-       "d": 19,
-       "a": 7,
-       "ag": "neon",
-       "kast": 71,
-       "hs": 38,
-       "fk": 2,
-       "fd": 2
-      },
-      {
        "n": "f1cio",
        "k": 21,
        "d": 15,
        "a": 12,
        "ag": "astra",
+       "r": 1.45,
+       "acs": 231,
        "kast": 75,
+       "adr": 149,
        "hs": 31,
        "fk": 1,
+       "fd": 2
+      },
+      {
+       "n": "twilight",
+       "k": 24,
+       "d": 19,
+       "a": 7,
+       "ag": "neon",
+       "r": 1.29,
+       "acs": 277,
+       "kast": 71,
+       "adr": 190,
+       "hs": 38,
+       "fk": 2,
        "fd": 2
       },
       {
@@ -334,21 +340,13 @@
        "d": 18,
        "a": 15,
        "ag": "breach",
+       "r": 1.16,
+       "acs": 225,
        "kast": 83,
+       "adr": 152,
        "hs": 42,
        "fk": 2,
        "fd": 1
-      },
-      {
-       "n": "Nia",
-       "k": 12,
-       "d": 22,
-       "a": 9,
-       "ag": "yoru",
-       "kast": 67,
-       "hs": 24,
-       "fk": 3,
-       "fd": 5
       },
       {
        "n": "deviceHP",
@@ -356,10 +354,27 @@
        "d": 17,
        "a": 8,
        "ag": "cypher",
+       "r": 0.7,
+       "acs": 123,
        "kast": 67,
+       "adr": 92,
        "hs": 29,
        "fk": 2,
        "fd": 4
+      },
+      {
+       "n": "Nia",
+       "k": 12,
+       "d": 22,
+       "a": 9,
+       "ag": "yoru",
+       "r": 0.58,
+       "acs": 160,
+       "kast": 67,
+       "adr": 112,
+       "hs": 24,
+       "fk": 3,
+       "fd": 5
       }
      ],
      "pb": [
@@ -369,21 +384,13 @@
        "d": 17,
        "a": 9,
        "ag": "cypher",
+       "r": 1.37,
+       "acs": 273,
        "kast": 79,
+       "adr": 178,
        "hs": 26,
        "fk": 2,
        "fd": 1
-      },
-      {
-       "n": "ValdyN",
-       "k": 22,
-       "d": 17,
-       "a": 9,
-       "ag": "phoenix",
-       "kast": 88,
-       "hs": 35,
-       "fk": 1,
-       "fd": 2
       },
       {
        "n": "Madelyn",
@@ -391,9 +398,26 @@
        "d": 17,
        "a": 25,
        "ag": "omen",
+       "r": 1.2,
+       "acs": 223,
        "kast": 79,
+       "adr": 138,
        "hs": 23,
        "fk": 4,
+       "fd": 2
+      },
+      {
+       "n": "ValdyN",
+       "k": 22,
+       "d": 17,
+       "a": 9,
+       "ag": "phoenix",
+       "r": 1.17,
+       "acs": 249,
+       "kast": 88,
+       "adr": 190,
+       "hs": 35,
+       "fk": 1,
        "fd": 2
       },
       {
@@ -402,7 +426,10 @@
        "d": 16,
        "a": 3,
        "ag": "sova",
+       "r": 0.93,
+       "acs": 157,
        "kast": 75,
+       "adr": 93,
        "hs": 31,
        "fk": 2,
        "fd": 0
@@ -413,7 +440,10 @@
        "d": 16,
        "a": 8,
        "ag": "neon",
+       "r": 0.7,
+       "acs": 150,
        "kast": 88,
+       "adr": 97,
        "hs": 12,
        "fk": 5,
        "fd": 5
@@ -605,7 +635,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796716800000,
+   "ts": 1796720400000,
    "url": "https://www.vlr.gg/798086/jade-lions-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
    "h2h": {
     "a": 0,
@@ -627,7 +657,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Semifinals",
-   "ts": 1796724000000,
+   "ts": 1796727600000,
    "url": "https://www.vlr.gg/798087/xipto-esports-vs-oasis-gaming-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubsf",
    "h2h": {
     "a": 1,
@@ -9540,7 +9570,7 @@
    "b": "Sharper Esports",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796716800000
+   "ts": 1796720400000
   },
   {
    "id": "798087",
@@ -9548,7 +9578,7 @@
    "b": "Oasis Gaming",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Semifinals",
-   "ts": 1796724000000
+   "ts": 1796727600000
   },
   {
    "id": "798091",
