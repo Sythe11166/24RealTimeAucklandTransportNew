@@ -1,0 +1,14 @@
+name: stock test
+on:
+  push:
+    branches: [stocktest]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/stocks.mjs --force && head -c 600 data/stocks.json
+      - run: curl -s -A "Mozilla/5.0" "https://query1.finance.yahoo.com/v8/finance/chart/VOO?range=5d&interval=15m" | head -c 300; echo; curl -s "https://stooq.com/q/l/?s=voo.us&i=5" | head -c 300
