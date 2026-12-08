@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T12:14:13.641Z",
+ "updated": "2026-12-08T12:14:37.968Z",
  "live": [
   {
    "id": "798087",
@@ -14,8 +14,8 @@
    "mp": [
     {
      "n": "Corrode",
-     "a": 0,
-     "b": 0,
+     "a": 2,
+     "b": 1,
      "st": "l"
     },
     {
@@ -77,46 +77,116 @@
    "pl": {
     "a": [
      {
-      "n": "endoist",
-      "ag": ""
-     },
-     {
       "n": "canady",
-      "ag": ""
-     },
-     {
-      "n": "aLerT",
-      "ag": ""
-     },
-     {
-      "n": "Surf",
-      "ag": ""
+      "k": 5,
+      "d": 4,
+      "a": 1,
+      "ag": "fade",
+      "kast": 100,
+      "hs": 55,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "doffy",
-      "ag": ""
+      "k": 4,
+      "d": 4,
+      "a": 2,
+      "ag": "sage",
+      "kast": 100,
+      "hs": 20,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "endoist",
+      "k": 3,
+      "d": 3,
+      "a": 2,
+      "ag": "waylay",
+      "kast": 67,
+      "hs": 25,
+      "fk": 1,
+      "fd": 3
+     },
+     {
+      "n": "Surf",
+      "k": 2,
+      "d": 3,
+      "a": 3,
+      "ag": "viper",
+      "kast": 100,
+      "hs": 50,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "aLerT",
+      "k": 1,
+      "d": 2,
+      "a": 4,
+      "ag": "omen",
+      "kast": 100,
+      "hs": 17,
+      "fk": 0,
+      "fd": 0
      }
     ],
     "b": [
      {
-      "n": "marky",
-      "ag": ""
+      "n": "Wild0reoo",
+      "k": 4,
+      "d": 2,
+      "a": 1,
+      "ag": "omen",
+      "kast": 67,
+      "hs": 50,
+      "fk": 1,
+      "fd": 0
      },
      {
       "n": "tesseract",
-      "ag": ""
+      "k": 4,
+      "d": 3,
+      "a": 0,
+      "ag": "fade",
+      "kast": 100,
+      "hs": 44,
+      "fk": 1,
+      "fd": 0
+     },
+     {
+      "n": "marky",
+      "k": 3,
+      "d": 3,
+      "a": 2,
+      "ag": "yoru",
+      "kast": 67,
+      "hs": 13,
+      "fk": 1,
+      "fd": 1
      },
      {
       "n": "Hotsauz",
-      "ag": ""
-     },
-     {
-      "n": "Wild0reoo",
-      "ag": ""
+      "k": 3,
+      "d": 3,
+      "a": 4,
+      "ag": "viper",
+      "kast": 67,
+      "hs": 14,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "13RD",
-      "ag": ""
+      "k": 2,
+      "d": 4,
+      "a": 3,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 60,
+      "fk": 0,
+      "fd": 0
      }
     ]
    },
@@ -124,7 +194,25 @@
     "XIP",
     "OAS"
    ],
-   "nk": 1
+   "plm": "Corrode",
+   "rd": [
+    [
+     "b",
+     "e",
+     "c"
+    ],
+    [
+     "a",
+     "e",
+     "t"
+    ],
+    [
+     "a",
+     "e",
+     "t"
+    ]
+   ],
+   "rdm": "Corrode"
   }
  ],
  "upcoming": [
@@ -8422,7 +8510,7 @@
   {
    "t": "MIBR GC parts ways with head coach pleets",
    "d": "After just over a year with MIBR GC, pleets has departed.",
-   "ts": 1796731200000,
+   "ts": 1796644800000,
    "url": "https://www.vlr.gg/798949/mibr-gc-parts-ways-with-head-coach-pleets"
   },
   {
