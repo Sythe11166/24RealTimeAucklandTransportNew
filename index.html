@@ -518,6 +518,29 @@ main.noq #q{display:none}
 #nw[data-src=pt]{--n1:rgba(255,70,85,.96);--n2:rgba(120,14,32,.94);--tx:#fff;--mu:rgba(255,255,255,.82);--ak:#fff;--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0 5 5L21 12.6a6 6 0 0 1-7.6 1.5l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9A6 6 0 0 1 11.9 3.5z'/%3E%3C/svg%3E")}
 #nw:is([data-src=tr],[data-src=vl],[data-src=rs],[data-src=pt])::after{opacity:.13;filter:invert(1)}
 #nw .dots{color:var(--tx)}
+/* ---------- news card redesign ---------- */
+#nw{--n1:#1b1d22;--n2:#2a1517;--tx:#fff;--mu:rgba(255,255,255,.72)}
+#nw[data-src=rnz]{--n1:#1b1d22;--n2:#3a1418;--ak:#ff6b5e}
+#nw[data-src=rnz]::after{filter:invert(1);opacity:.1}
+#nwbg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#nwbg i{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity .9s ease}#nwbg i.on{opacity:1}
+#nwbg i::after{content:"";position:absolute;inset:-24px;background:inherit;filter:blur(20px) saturate(1.25) brightness(.8);-webkit-mask-image:linear-gradient(to bottom,transparent 34%,#000 70%);mask-image:linear-gradient(to bottom,transparent 34%,#000 70%)}
+#nwbg i::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,.42) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
+#nw.img::after{opacity:0}
+#nb .nws{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:.25em}
+.nwtop{display:flex;align-items:center;justify-content:space-between;gap:1em;font-size:max(15px,min(12cqh,3.3cqw));text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.nwlg{font-weight:850;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nwtm{font-weight:600;opacity:.92;white-space:nowrap;font-variant-numeric:tabular-nums}
+#nb .nws h3{font-size:1em;font-weight:750;line-height:1.12;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.nwpl{display:flex;align-items:center;gap:.5em;margin-top:.5em;font-size:max(14px,min(10.5cqh,2.8cqw));min-width:0}
+.npl{flex:none;display:inline-flex;align-items:center;gap:.4em;padding:.32em .9em;border-radius:999px;font-weight:700;white-space:nowrap;color:color-mix(in srgb,var(--pc,#fff) 62%,#fff);background:color-mix(in srgb,var(--pc,#fff) 30%,rgba(18,18,22,.62));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc,#fff) 40%,transparent)}
+.npl.nago{color:#fff;background:rgba(18,18,22,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.nnew i{width:.5em;height:.5em;border-radius:50%;background:#ff453a;box-shadow:0 0 0 .18em rgba(255,69,58,.3)}
+#nb .nwgo{margin:0 0 0 auto;flex:none;padding:.42em 1.2em;border-radius:999px;font-size:1em;font-weight:700;color:#fff;background:rgba(58,58,64,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.25)}
+#nw .nwe{color:#fff}
+.npl.nsrc{display:none;color:#fff;background:none;box-shadow:none;padding-left:0;font-weight:850}
+/* short card (landscape): the source moves into the pill row so the headline gets the height */
+@container (max-height:190px){.nwtop{display:none}.npl.nsrc{display:inline-flex}#nb .nws{justify-content:flex-end}}#nd{display:none!important}
+
 .tag{font-size:.5em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ak,#e0301e);display:block;margin-bottom:.4em}
 #nb h3{font-size:1em;font-weight:750;line-height:1.2;letter-spacing:-.01em}
 #nb p{font-size:.64em;color:var(--mu);margin-top:.5em;line-height:1.35}
@@ -834,7 +857,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ri-e" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 .8v2.3M6 8.9v2.3M.8 6h2.3M8.9 6h2.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol><symbol id="ri-b" viewBox="0 0 12 12"><path d="M6 .8l1.3 2.7 2.9-.5-1.4 2.6 2 2.1-2.9.2-.9 2.8L6 8.5l-1.9 2.2-.9-2.8-2.9-.2 2-2.1L1.8 3l2.9.5z" fill="currentColor"/></symbol><symbol id="ri-d" viewBox="0 0 12 12"><path d="M2.2 6.4l2.5 2.5 5.1-5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ri-t" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 3.4V6l1.8 1.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol></svg>
   <section class="g w-val" id="vg">
     <div class="bx" id="vgb"></div><div class="dots" id="vgd"></div><button type="button" id="vgm" class="vgm" hidden></button><div id="vgs" class="vgs" hidden></div></section>
-  <section class="g w-white" id="nw"><div class="bx" id="nb"></div><div class="dots" id="nd"></div></section>
+  <section class="g w-white" id="nw"><div id="nwbg" aria-hidden="true"><i></i><i></i></div><div class="bx" id="nb"></div><div class="dots" id="nd" hidden></div></section>
   <section class="g w-cream" id="q"><div class="bx" id="qb"></div></section>
   <section class="g" id="tmo"><div class="tfx" id="tfx"></div><div class="bx" id="tb"></div><div class="dots" id="tmdt" hidden></div></section>
   <div id="ft"><div id="isl"><div id="ix"></div><div class="ibody">
@@ -1163,8 +1186,30 @@ async function weather(){
 }
 
 /* ---------- NZ news: all of today's general stories ---------- */
-const NW={rnz:[],val:[],tr:[],err:''};
-rotor('nw','nb','nd',n=>n.err?'<div class="fit" style="font-size:16px"><p>News unavailable ('+esc(n.err)+').</p></div>':'<div class="fit" style="font-size:21px"><span class="tag">'+esc(n.src)+(n.ago?' · '+esc(n.ago):'')+'</span><h3>'+esc(n.t)+'</h3><p>'+esc(n.b)+'</p><a href="'+esc(safeUrl(n.l))+'" target="_blank" rel="noopener noreferrer">'+esc(n.cta||'Read on RNZ ↗')+'</a></div>',14000,{fit:21,tr:'tr-flip',show:n=>{$('nw').dataset.src=n.err?'rnz':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
+const NW={rnz:[],val:[],tr:[],err:'',img:{}};
+/* ---------- news card: the headline first, readable from across the room ----------
+   The story's photo fills the card, softly blurred and darkened at the bottom so the headline sits on it clearly.
+   Top left: the source; top right: when it was published. Under the headline: coloured pills (what kind of story, how new)
+   and a Read button. A story without a photo gets a dark background in its source's colours instead. */
+const NCAT={national:['New Zealand','#40c8e0'],world:['World','#bf5af2'],business:['Business','#30d158'],political:['Politics','#ff6482'],ldr:['Local','#ffd60a']};
+const nwKind=n=>n.tr?['Transit','#2fd5b4']:/Patch/.test(n.src||'')?['Patch notes','#ffd60a']:/Roster/.test(n.src||'')?['Roster move','#ff9f0a']:/Valorant/.test(n.src||'')?['Valorant','#ff4655']:NCAT[n.cat]||['News','#8e8e93'];
+const nwLogo=n=>{const s=String(n.src||'');if(/Patch/.test(s))return'VALORANT';if(/Valorant/.test(s))return'VLR.gg';const m=/^Transit · (.+)$/.exec(s);return m?m[1]:s||'News'};
+function nwWhen(n){if(!n.dt)return n.ago||'';const d=new Date(n.dt),t=d.toLocaleTimeString('en-NZ',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).replace(' ','').toLowerCase();
+  return F5.format(d)===F5.format(new Date())?t:d.toLocaleDateString('en-NZ',{timeZone:TZ,weekday:'short'})+' '+t}
+function nwCard(n){
+  if(n.err)return '<div class="fit nwe" style="font-size:16px"><p>News unavailable ('+esc(n.err)+').</p></div>';
+  const k=nwKind(n),fresh=n.dt&&Date.now()-n.dt<30*6e4;
+  return '<div class="fit nws" style="font-size:40px"><div class="nwtop"><b class="nwlg">'+esc(nwLogo(n))+'</b><span class="nwtm">'+esc(nwWhen(n))+'</span></div>'+
+    '<div class="nwbot"><h3>'+esc(n.t)+'</h3><div class="nwpl"><span class="npl nsrc">'+esc(nwLogo(n))+'</span><span class="npl" style="--pc:'+k[1]+'">'+esc(k[0])+'</span>'+(fresh?'<span class="npl nnew" style="--pc:#ff453a"><i></i>Just in</span>':n.ago?'<span class="npl nago">'+esc(n.ago)+'</span>':'')+
+    '<a class="nwgo" href="'+esc(safeUrl(n.l))+'" target="_blank" rel="noopener">Read</a></div></div></div>';
+}
+/* the photo layer: two slots that cross-fade; a photo is only shown once it has loaded (no flash, no broken image) */
+function nwBg(u){NW.want=u;const L=[...$('nwbg').children],cur=L.find(x=>x.classList.contains('on'));if((cur?cur.dataset.u:'')===u&&(u||!cur))return;
+  if(!u){L.forEach(x=>x.classList.remove('on'));$('nw').classList.remove('img');return}
+  const im=new Image();im.onload=()=>{if(NW.want!==u)return;const nx=cur===L[0]?L[1]:L[0];nx.style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';nx.dataset.u=u;nx.classList.add('on');if(cur)cur.classList.remove('on');$('nw').classList.add('img')};
+  im.onerror=()=>{if(NW.want!==u)return;L.forEach(x=>x.classList.remove('on'));$('nw').classList.remove('img')};im.src=u}
+async function newsImg(){try{const r=await fetch('data/newsimg.json',{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};D['news photos']=Object.values(NW.img).filter(Boolean).length+' stories have a photo'}}catch(e){}}
+rotor('nw','nb','nd',nwCard,14000,{fit:40,tr:'tr-flip',show:n=>{nwBg(n.err?'':(NW.img||{})[n.l]||'');$('nw').dataset.src=n.err?'rnz':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
 $('vg').addEventListener('click',e=>{
   if(e.target.closest('#vgm')){e.stopPropagation();navOpen('home');return}
   if(e.target.closest('#vgs')){vdTouch();
@@ -1223,12 +1268,12 @@ async function transitNews(rnzAll){
 }
 async function news(){
   try{
-    const fs=await Promise.allSettled(FEEDS.map(f=>feed(f)));
-    let it=fs.flatMap(r=>r.status==='fulfilled'?r.value:[]);if(!it.length)throw new Error('feeds unreachable');
+    const [fs]=await Promise.all([Promise.allSettled(FEEDS.map(f=>feed(f))),newsImg()]);
+    let it=fs.flatMap((r,i)=>r.status==='fulfilled'?r.value.map(x=>({...x,cat:(/rss\/(\w+)\.xml/.exec(FEEDS[i])||[])[1]})):[]);if(!it.length)throw new Error('feeds unreachable');
     D['news stories']=it.length;
     if(pgOn('nw','tr'))transitNews(it).then(T=>{NW.tr=T;newsRender()}).catch(e=>{D['transit news']='failed: '+e.message});
     const seen=new Set(),today=F5.format(new Date());
-    it=it.filter(x=>x.t&&!seen.has(x.t)&&seen.add(x.t)).map(x=>{const dt=pdate(x.p);return{t:clean(x.t),b:blurb(x.d),l:x.l,src:'RNZ',dt:+dt||0,ago:isNaN(dt)?'':ago(dt)}}).sort((a,b)=>b.dt-a.dt);
+    it=it.filter(x=>x.t&&!seen.has(x.t)&&seen.add(x.t)).map(x=>{const dt=pdate(x.p);return{t:clean(x.t),b:blurb(x.d),l:x.l,src:'RNZ',cat:x.cat,dt:+dt||0,ago:isNaN(dt)?'':ago(dt)}}).sort((a,b)=>b.dt-a.dt);
     const td=it.filter(x=>x.dt&&F5.format(new Date(x.dt))===today);
     NW.rnz=(td.length>=4?td:it).slice(0,10);NW.err='';srcOk('news');newsRender();
   }catch(e){NW.err=e.message;NW.rnz=[];srcBad('news',e.message);newsRender()}
