@@ -676,6 +676,90 @@ body:not(.eco) .hw1{animation:hwv 7s ease-in-out infinite alternate}body:not(.ec
 .snn .tlh b{color:rgba(255,255,255,.85)}
 .snt{margin-top:3cqh;font-size:min(28cqh,24cqw);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}.snt small{font-size:.42em;font-weight:750;margin-left:.06em}
 .sns{font-size:max(12px,min(10cqh,9cqw));font-weight:700;color:rgba(255,255,255,.92);margin-top:.25em}
+/* ---------- Valorant redesign (Dec 2026) ---------- */
+.nvc{--A:#f0c419;--B:#22c6c9;height:100%;display:flex;flex-direction:column;gap:.72em;font-size:calc(min(4.35cqh,3.05cqw)*var(--vf,1));font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;overflow:hidden}
+.nvc .num,.nvw .num{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#vg.nvbg{--c1:#171a20;--c2:#0c0e12}#vg.nvbg::after{opacity:0!important}
+/* map pills: equal widths across the card */
+.nvmaps{flex:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.45em}
+.nvmp{display:flex;align-items:center;justify-content:center;gap:.35em;height:2.3em;padding:0 .5em;border:0;border-radius:999px;font:inherit;font-size:1em;font-weight:600;color:rgba(255,255,255,.58);background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);white-space:nowrap;overflow:hidden;min-width:0}
+.nvmaps[style*="--n:5"] .nvmp,.nvmaps[style*="--n:4"] .nvmp{font-size:.86em}
+.nvmp b{font-weight:700;color:rgba(255,255,255,.75)}.nvmp small{font-size:.8em;font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.nvmp.on,.nvmp.sel{color:#fff;background:rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.16)}.nvmp.on b,.nvmp.sel b{color:#fff}
+.nvmp .dt{flex:none;width:.55em;height:.55em;border-radius:50%;background:#ff4655;box-shadow:0 0 .6em #ff4655}
+button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* score box with the region/tournament tab cut into its top edge */
+.nvsb{--bg:#14171c;position:relative;flex:none;height:44%;min-height:0;border-radius:2.5em;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:2.1em .9em .5em;
+  background:radial-gradient(75% 130% at 0% 55%,color-mix(in srgb,var(--A) 42%,transparent),transparent 62%),radial-gradient(75% 130% at 100% 55%,color-mix(in srgb,var(--B) 42%,transparent),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),#16191f;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1)}
+.nvsb::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.5;mix-blend-mode:overlay;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.nvsb::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.06) 42%,transparent 54%)}
+.nvtab{position:absolute;left:50%;top:-1px;transform:translateX(-50%);display:flex;align-items:center;gap:.5em;height:2.25em;max-width:78%;padding:0 .5em 0 .4em;border-radius:0 0 1.35em 1.35em;background:var(--bg);z-index:2;white-space:nowrap}
+.nvtab::before,.nvtab::after{content:"";position:absolute;top:1px;width:1.35em;height:1.35em;background:radial-gradient(circle at var(--cx) 100%,transparent calc(1.35em - .5px),var(--bg) 1.35em)}
+.nvtab::before{right:100%;--cx:0}.nvtab::after{left:100%;--cx:100%}
+.nvrg{flex:none;font-size:.8em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.22em .7em;border-radius:999px;color:#3fe0c5;background:rgba(63,224,197,.14);box-shadow:inset 0 0 0 1px rgba(63,224,197,.35)}
+.nvrg.am{color:#ff8a8a;background:rgba(255,90,90,.14);box-shadow:inset 0 0 0 1px rgba(255,120,120,.35)}.nvrg.em{color:#8fb6ff;background:rgba(90,140,255,.14);box-shadow:inset 0 0 0 1px rgba(120,160,255,.35)}.nvrg.cn{color:#ffcf5a;background:rgba(255,200,60,.14);box-shadow:inset 0 0 0 1px rgba(255,200,60,.35)}.nvrg.ma,.nvrg.ch{color:#e0b3ff;background:rgba(200,130,255,.14);box-shadow:inset 0 0 0 1px rgba(200,130,255,.35)}
+.nvtab em{min-width:0;font-style:normal;font-size:.9em;font-weight:600;color:rgba(255,255,255,.72);overflow:hidden;text-overflow:ellipsis;padding-right:.3em}
+.nvtm{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.45em;min-width:0;cursor:pointer}
+.nvlg{width:4.2em;height:4.2em;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);box-shadow:0 .5em 1.4em rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden;flex:none}
+.nvlg img,.nvlg .tb{width:72%;height:72%;object-fit:contain;margin:0}
+.nvtm small{max-width:100%;font-size:1em;font-weight:650;text-align:center;line-height:1.15;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nvtm.dim .nvlg{filter:saturate(.35) brightness(.7)}.nvtm.dim small{color:rgba(255,255,255,.55)}
+.nvmid{position:relative;z-index:1;text-align:center;padding:0 .5em;min-width:0}
+.nvn{font-size:3.7em;font-weight:700;line-height:1;display:flex;align-items:center;gap:.24em;justify-content:center}.nvn i{width:.28em;height:.1em;border-radius:.05em;background:rgba(255,255,255,.4)}
+.nvph{margin-top:.5em;font-size:1em;font-weight:600;color:rgba(255,255,255,.64);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* round lanes */
+.nvrd{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.5em;padding:0 .2em}
+.nvrh{display:flex;align-items:center;justify-content:space-between;font-size:.82em;font-weight:700;letter-spacing:.07em;color:rgba(255,255,255,.5);text-transform:uppercase}
+.nvrh b{font-size:1.36em;letter-spacing:0;text-transform:none;color:#fff;font-weight:650;margin-right:.45em}.nvrh .rn{display:flex;align-items:center;gap:.45em}.nvrh .rn i{width:.6em;height:.6em;border-radius:50%;background:#ff4655;box-shadow:0 0 .6em #ff4655}
+.nvtl{display:grid;grid-template-columns:1.8em repeat(12,minmax(0,1fr)) .7em repeat(calc(12 + var(--ot)),minmax(0,1fr));grid-template-rows:repeat(2,1.2em);gap:.3em .22em;align-items:center}
+.nvcnt{font-size:1.25em;font-weight:700;line-height:1}
+.nvtl i{height:1.2em;border-radius:.38em;background:rgba(255,255,255,.08)}.nvtl i.a{background:var(--A)}.nvtl i.b{background:var(--B)}.nvtl i.nx{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.nvtl s{width:1.5px;height:100%;justify-self:center;background:rgba(255,255,255,.2)}
+.nvnote{margin:auto 0;text-align:center;font-size:.9em;font-weight:600;color:rgba(255,255,255,.5);line-height:1.4}
+/* next match */
+.nvnx .nvsb{height:52%}
+.nvwhen{font-size:.82em;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.62);white-space:nowrap}
+.nvcd{display:flex;align-items:baseline;justify-content:center;gap:.25em;margin:.25em 0 .1em;line-height:1;white-space:nowrap}
+.nvcd b{font-size:3.3em;font-weight:700;letter-spacing:-.02em}.nvcd span{font-size:1.2em;font-weight:650;color:rgba(255,255,255,.7);margin-right:.45em}.nvcd span:last-child{margin-right:0}
+.nvtape{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.45em;padding:0 .3em}
+.nvtr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7em;min-height:1.8em}
+.nvtr>*:first-child{justify-self:start}.nvtr>*:last-child{justify-self:end}
+.nvtr>em{font-style:normal;font-size:.82em;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap}
+.nvtr b{font-size:1.2em;font-weight:700}.nvtr b.trail{color:rgba(255,255,255,.55)}
+.nvdots{display:flex;gap:.3em}.nvdots i{width:1.05em;height:1.05em;border-radius:50%;background:rgba(255,255,255,.12)}.nvdots i.wA{background:var(--A)}.nvdots i.wB{background:var(--B)}.nvdots em{font-style:normal;color:rgba(255,255,255,.4)}
+/* result */
+.nvres .nvsb{height:41%}
+.nvmvp{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:1.7em;display:flex;align-items:stretch;gap:.9em;padding:.65em 1.05em .65em .65em;background:linear-gradient(110deg,var(--g1),var(--g2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.nvmvp::after{content:"";position:absolute;inset:0;opacity:.3;mix-blend-mode:overlay;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.nvagi{position:relative;z-index:1;flex:none;aspect-ratio:1;max-height:100%;border-radius:1.2em;display:grid;place-items:center;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32);overflow:hidden}.nvagi img{width:88%;height:88%;object-fit:contain}
+.nvmv{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.05em}
+.nvmv em{font-style:normal;font-size:.78em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.nvmv b{font-size:1.5em;font-weight:800;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nvmv span{font-size:.92em;font-weight:600;color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvms{position:relative;z-index:1;display:flex;align-items:center;gap:1em}
+.nvms i{display:flex;flex-direction:column;align-items:center;font-style:normal;font-size:.72em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8)}.nvms i b{font-size:2.2em;letter-spacing:0;color:#fff;line-height:1}
+/* wide live / wide summary */
+.nvw{--A:#f0c419;--B:#22c6c9;position:relative;height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr) minmax(0,.9fr);gap:1em;font-size:calc(min(3.9cqh,1.32cqw)*var(--vf,1));font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
+.nvwm{min-width:0;display:flex;flex-direction:column;gap:.7em}
+.nvw .nvsb{flex:1;height:auto;min-height:0;padding-top:2.3em}.nvw .nvlg{width:4.4em;height:4.4em}
+.nvw .nvrd{flex:none}.nvw .nvmvp{flex:none;height:5.2em}
+.nvpp{position:relative;min-width:0;border-radius:1.8em;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.03)),rgba(255,255,255,.03) 46%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);padding:.85em .9em .5em;display:flex;flex-direction:column}
+.nvpph{display:flex;align-items:center;gap:.6em;min-height:2.3em;margin-bottom:.3em}.nvtn{min-width:0;display:flex;align-items:center;gap:.6em;cursor:pointer}.nvpph .nvlg{width:2.2em;height:2.2em;box-shadow:none}.nvpph b{font-size:1.12em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nvpph .kd{margin-left:auto;flex:none;font-size:.76em;font-weight:750;letter-spacing:.08em;color:rgba(255,255,255,.45)}
+.nvpp.r .nvpph,.nvpp.r .nvtn{flex-direction:row-reverse}.nvpp.r .nvpph .kd{margin-left:0;margin-right:auto}
+.nvpph .tkclose{order:9;flex:none;width:2.3em;height:2.3em;border:0;border-radius:50%;display:grid;place-items:center;padding:0;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);cursor:pointer;-webkit-tap-highlight-color:transparent}.nvpph .tkclose svg{width:1em;height:1em}.nvpph .tkclose:active{transform:scale(.92);background:rgba(255,255,255,.26)}
+.nvpr{flex:1;min-height:0;display:grid;grid-template-columns:1.9em minmax(0,1fr) auto;align-items:center;gap:.6em;border-top:1px solid rgba(255,255,255,.06);font-size:1.06em}
+.nvpp.r .nvpr{grid-template-columns:auto minmax(0,1fr) 1.9em}.nvpp.r .nvag{order:3}.nvpp.r .nvpr em{order:2;text-align:right}.nvpp.r .k{order:1}
+.nvag{width:1.9em;height:1.9em;border-radius:.55em;overflow:hidden;background:rgba(255,255,255,.1);display:grid;place-items:center}.nvag img{width:100%;height:100%;object-fit:cover}
+.nvpr em{font-style:normal;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nvpr .k{font-weight:700;color:rgba(255,255,255,.88);white-space:nowrap}.nvpr .k s{text-decoration:none;color:rgba(255,255,255,.3)}
+.nvpr.top em{color:var(--c)}.nvpr.top .nvag{box-shadow:0 0 0 2px var(--c)}
+.nvvt{flex:none;font-size:.8em;font-weight:600;color:rgba(255,255,255,.42);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nvvt b{color:rgba(255,255,255,.7)}
+@media(orientation:portrait){.nvw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"m m" "a b";font-size:calc(min(2.6cqh,2.75cqw)*var(--vf,1))}.nvw>.nvpp:first-child{grid-area:a}.nvw>.nvwm{grid-area:m}.nvw>.nvpp.r{grid-area:b}.nvw .nvsb{flex:none;height:11em}}
+/* the map pills double as map buttons in the wide summary; undo the old rail's hit-area styling */
+.nvmaps.mhit{position:static;inset:auto;z-index:auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.nvmaps.mhit button{height:2.3em}
+/* leave room for the Menu button and page dots at the bottom of the card */
+#vgb .nvc{padding-bottom:2.7em;box-sizing:border-box}
+/* post-match page in the menu */
+.vdb.fill.vpost>.nvc{flex:1;height:auto;min-height:0;font-size:calc(min(4.6cqh,3.1cqw)*var(--vf,1));cursor:pointer}
+.nvpost .nvmaps{grid-template-columns:repeat(var(--n),minmax(0,1fr)) auto}.nvpost .vmore{margin:0;height:2.3em;padding:0 1em;font-size:.95em}
 /* bus card footer: disruption strip (amber) and commute weather line */
 #bnote{flex:none;display:flex;flex-direction:column;gap:1.4cqh;margin-top:2.4cqh;font-size:14px;font-size:min(4.6cqh,2.9cqw)}#bnote[hidden]{display:none}
 .bna,.bnw{display:flex;align-items:center;gap:.7em;padding:.6em .9em;border-radius:1.1em;min-width:0}
@@ -1465,9 +1549,69 @@ const tw=(m,w)=>'--ca:'+tcol(m.a)+';--cb:'+tcol(m.b)+';--ma:'+(w===1?34:w===2?8:
 const upHtml=L=>'<div class="vgp">'+vhead2('','Upcoming',evOf(L),regH(L))+'<div class="vl">'+L.map(m=>'<div class="vp nx tw" style="'+tw(m)+'">'+side(m.a,0,0,'',m.ev)+'<div class="vtc"><div class="vt">'+(m.ts<Date.now()?'starting':esc(tmS(m.ts)))+'</div><div class="vd cdn" data-ts="'+m.ts+'">'+(m.ts<Date.now()?'starting':'in '+cdTxt(m.ts))+'</div></div>'+side(m.b,1,0,'',m.ev)+'</div>').join('')+'</div></div>';
 const resHtml=L=>'<div class="vgp">'+vhead2('','Results',evOf(L),regH(L))+'<div class="vl">'+L.map(m=>{const A=+m.sa,B=+m.sb;return '<div class="vb tw'+(m.sm&&m.sm.length?' vtap':'')+'" style="'+tw(m,A>B?1:B>A?2:0)+'"'+(m.sm&&m.sm.length?' data-rid="'+esc(m.id)+'"':'')+'><div class="vp">'+side(m.a,0,B>A,'',m.ev)+scoreC(m,0)+side(m.b,1,A>B,'',m.ev)+'</div>'+mapPills(m.mp,A>B?'a':B>A?'b':null)+'</div>'}).join('')+'</div></div>';
 const emptyHtml=p=>'<div class="vgp vgempty">'+vhead('','Valorant','VCT')+'<b>'+esc(p.h)+'</b><span>'+esc(p.msg)+'</span></div>';
-rotor('vg','vgb','vgd',p=>(vgGlow(p),p.t==='k'?(p.pm!=null?tkPost(p.d,p.pm):tkHtml(p.d)):p.t==='l'?liveHtml(p.d):p.t==='ll'?liveList(p.d):p.t==='s'?soonHtml(p.d):p.t==='bs'?swHtml(p.d):p.t==='bb'?bbHtml(p.d):p.t==='bk'?bkHtml(p.d,'Bracket'):p.t==='bl'?bkHtml(p.d,'Lower bracket'):p.t==='u'?upHtml(p.d):p.t==='r'?resHtml(p.d):emptyHtml(p)),11000,{morph:vgMorph,dwell:p=>p&&(p.t==='l'||p.t==='ll')&&VG.focus?44000:11000});
-function vgGlow(p){requestAnimationFrame(vgPost);const e=$('vg');e.classList.toggle('lvg',p.t==='l'||p.t==='k');if(p.t==='l'||p.t==='k'){e.style.setProperty('--ca',tcol(p.d.a));e.style.setProperty('--cb',tcol(p.d.b))}}
-function tickCountdowns(){document.querySelectorAll('.cdn').forEach(e=>{const t=+e.dataset.ts;e.textContent=t<Date.now()?'starting':'in '+cdTxt(t)})}
+/* ---------- Valorant redesign (Dec 2026): Live, Next match, Result, the wide live view and the post-match summary ----------
+   One look throughout: a rounded score box with the region + tournament tab cut into its top edge, each side glowing in
+   that team's colour; three (or five) equal map pills; round lanes that start with each team's round count. */
+const nvAg=a=>{const x=VAL.agents[a];if(x&&x.g)return x.g;const h=hueOf(a||'x');return['hsl('+h+' 62% 52%)','hsl('+((h+40)%360)+' 58% 26%)']};
+const nvTab=m=>{const r=regK(m.ev);return '<div class="nvtab">'+(r?'<span class="nvrg '+r[1]+'">'+r[2]+'</span>':'')+'<em>'+esc(evNo(m.ev))+'</em></div>'};
+const nvLogo=(n,ev)=>'<span class="nvlg">'+badge(n,VAL.logos[n],'',ev,1)+'</span>';
+const nvTeam=(n,ev,dim,named)=>'<div class="nvtm'+(dim?' dim':'')+'" data-team="'+esc(n)+'">'+nvLogo(n,ev)+(named===false?'':'<small>'+esc(sn(n))+(isFav(n)?' <em class="fv">★</em>':'')+'</small>')+'</div>';
+const nvCol=m=>'--A:'+tcol(m.a)+';--B:'+tcol(m.b);
+const nvBox=(m,mid,o)=>{o=o||{};return '<div class="nvsb'+(o.cls?' '+o.cls:'')+'"'+(o.attr||'')+'>'+nvTab(m)+nvTeam(m.a,m.ev,o.dimA,o.named)+'<div class="nvmid">'+mid+'</div>'+nvTeam(m.b,m.ev,o.dimB,o.named)+'</div>'};
+const nvScore=(a,b,sub)=>'<div class="nvn num"><span>'+esc(a)+'</span><i></i><span>'+esc(b)+'</span></div>'+(sub?'<div class="nvph">'+esc(sub)+'</div>':'');
+const nvStage=m=>String(m.ph||'').replace(/^Main Event[–-]\s*/i,'').replace(/^Playoffs[–-]\s*/i,'')||evNo(m.ev);
+/* map pills: done maps show the score with the winner's number in their colour; the live one is lit; the decider is marked */
+function nvMaps(m,list,o){o=o||{};const L=list||m.mp||[],bo=+m.bo||L.length;if(!L.length)return '';
+  return '<div class="nvmaps'+(o.hit?' mhit':'')+'" style="--n:'+L.length+'">'+L.map((x,k)=>{const lv=x.st==='l'||x.lv,dn=x.a!=null&&!lv&&x.st!=='n',dec=k===L.length-1&&bo>1&&L.length===bo&&!dn&&!lv;
+    const sc=x.a==null?'':'<b class="num">'+(dn&&x.a>x.b?'<span style="color:var(--A)">'+x.a+'</span>':x.a)+'–'+(dn&&x.b>x.a?'<span style="color:var(--B)">'+x.b+'</span>':x.b)+'</b>';
+    const tag=o.hit?'button':'span',at=o.hit?' type="button" data-mid="'+esc(m.id)+'" data-pm="'+k+'"':'';
+    return '<'+tag+at+' class="nvmp'+(lv?' on':'')+(o.sel===k?' sel':'')+(x.a==null&&!lv?' todo':'')+'">'+(lv?'<i class="dt"></i>':'')+esc(x.n)+(sc?' '+sc:dec?' <small>Decider</small>':'')+'</'+tag+'>'}).join('')+'</div>'}
+/* round lanes for the map being played (or a finished one) */
+function nvRounds(m,rd,name,mapNo,live){rd=rd||[];if(!rd.length)return '';const N=Math.max(24,rd.length),ot=N-24,col=i=>i<12?i+2:i+3;
+  const lane=(t,r)=>'<b class="nvcnt num" style="grid-area:'+r+'/1;color:var(--'+t.toUpperCase()+')">'+rd.filter(x=>x[0]===t).length+'</b>'+Array.from({length:N},(_,i)=>'<i style="grid-area:'+r+'/'+col(i)+'" class="'+(rd[i]&&rd[i][0]===t?t:live&&i===rd.length?'nx':'')+'"></i>').join('');
+  return '<div class="nvrd"><div class="nvrh"><span><b>'+esc(name||'')+'</b>'+(mapNo?'Map '+mapNo:'')+'</span>'+(live?'<span class="rn"><i></i>Round '+(rd.length+1)+'</span>':ot?'<span>Overtime</span>':'')+'</div>'+
+    '<div class="nvtl" style="--ot:'+ot+'">'+lane('a',1)+lane('b',2)+'<s style="grid-area:1/14/3/15"></s></div></div>'}
+/* 1. live, compact */
+function nvLive(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp[li];
+  const rounds=nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true)||(m.vt&&m.vt.length?'<div class="nvnote">'+m.vt.map(v=>v[0]==='d'?'Decider '+esc(v[2]):esc(abbr(v[1]))+(v[0]==='x'?' ban ':' pick ')+esc(v[2])).join(' · ')+'</div>':'<div class="nvnote">Rounds appear once the map starts</div>');
+  return '<div class="vgp nvc" data-lid="'+esc(m.id)+'" style="'+nvCol(m)+'">'+nvMaps(m)+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)))+rounds+'</div>'}
+/* 2. next match: fight-card */
+const nvCdHtml=ts=>{const mn=Math.max(0,Math.round((ts-Date.now())/6e4)),d=Math.floor(mn/1440),h=Math.floor(mn%1440/60),m=mn%60;
+  return mn<=0?'<b>Starting</b>':d?'<b>'+d+'</b><span>d</span><b>'+h+'</b><span>hr</span>':h?'<b>'+h+'</b><span>hr</span><b>'+m+'</b><span>min</span>':'<b>'+m+'</b><span>min</span>'};
+const nvWhen=ts=>{const d=new Date(ts),t=d.toLocaleTimeString('en-NZ',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:TZ}).replace(/\s/g,'').toLowerCase();return nzDay(ts)+' · '+t};
+function nvForm(n){const t=VAL.teams[n];let L=t&&Array.isArray(t.rs)?t.rs.slice(0,5).map(x=>!!x.w):null;
+  if(!L||!L.length)L=[...VAL.res,...VAL.fr].filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i&&(x.a===n||x.b===n)&&x.sa!==''&&!isNaN(+x.sa)).sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)).slice(0,5).map(x=>(x.a===n?+x.sa>+x.sb:+x.sb>+x.sa));
+  return L}
+function nvNext(m){const fa=nvForm(m.a),fb=nvForm(m.b),ra=VAL.teams[m.a]&&VAL.teams[m.a].rk,rb=VAL.teams[m.b]&&VAL.teams[m.b].rk,h=m.h2h;
+  const dots=(L,t)=>'<span class="nvdots">'+(L.length?L.map(w=>'<i class="'+(w?'w'+t:'')+'"></i>').join(''):'<em>—</em>')+'</span>';
+  const row=(a,lab,b,lead)=>'<div class="nvtr"><b class="num'+(lead==='b'?' trail':'')+'">'+a+'</b><em>'+lab+'</em><b class="num'+(lead==='a'?' trail':'')+'">'+b+'</b></div>';
+  let rows='<div class="nvtr">'+dots(fa,'A')+'<em>Last 5</em>'+dots(fb,'B')+'</div>';
+  if(ra&&ra.n&&rb&&rb.n)rows+=row('#'+ra.n,'Rank · '+esc(ra.rg===rb.rg?ra.rg:'region'),'#'+rb.n,ra.n<rb.n?'a':'b');
+  if(h&&(h.a+h.b))rows+=row(h.a,'Head to head',h.b,h.a>h.b?'a':h.b>h.a?'b':'');
+  return '<div class="vgp nvc nvnx" style="'+nvCol(m)+'">'+nvBox(m,'<div class="nvwhen">'+esc(nvWhen(m.ts))+'</div><div class="nvcd num" data-ts="'+m.ts+'">'+nvCdHtml(m.ts)+'</div><div class="nvph">'+esc(nvStage(m))+(m.bo?' · Bo'+esc(m.bo):'')+'</div>')+'<div class="nvtape">'+rows+'</div></div>'}
+/* 3. result: map pills, final score, MVP in their agent's colours */
+function nvMvp(m){const P={};(m.sm||[]).forEach(s=>[['pa',m.a],['pb',m.b]].forEach(([k,t])=>(s[k]||[]).forEach(p=>{const q=P[p.n]||(P[p.n]={n:p.n,t,k:0,r:0,c:0,ag:{}});q.k+=p.k||0;if(p.r!=null){q.r+=p.r;q.c++}if(p.ag)q.ag[p.ag]=(q.ag[p.ag]||0)+1})));
+  const L=Object.values(P).filter(p=>p.c).map(p=>({...p,r:p.r/p.c,ag:Object.entries(p.ag).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0]}));
+  return L.sort((a,b)=>b.r-a.r||b.k-a.k)[0]||null}
+const nvAgName=a=>{const x=String(a||'');return x?x.charAt(0).toUpperCase()+x.slice(1).replace(/kayo/i,'KAY/O'):''};
+function nvMvpHtml(m){const p=nvMvp(m);if(!p)return '';const g=nvAg(p.ag);
+  return '<div class="nvmvp" style="--g1:'+g[0]+';--g2:'+g[1]+'">'+(p.ag?'<span class="nvagi"><img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy" decoding="async"></span>':'')+
+    '<div class="nvmv"><em>Match MVP</em><b>'+esc(p.n)+'</b><span>'+esc(sn(p.t))+(p.ag?' · '+esc(nvAgName(p.ag)):'')+'</span></div><div class="nvms"><i><b class="num">'+p.r.toFixed(2)+'</b>Rating</i><i><b class="num">'+p.k+'</b>Kills</i></div></div>'}
+function nvResult(m){const A=+m.sa,B=+m.sb,maps=m.sm&&m.sm.length?m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'})):(m.mp||[]).filter(x=>x.a!=null).map(x=>({...x,st:'d'}));
+  return '<div class="vgp nvc nvres'+(m.sm&&m.sm.length?' vtap':'')+'"'+(m.sm&&m.sm.length?' data-rid="'+esc(m.id)+'"':'')+' style="'+nvCol(m)+'">'+nvMaps(m,maps)+nvBox(m,nvScore(m.sa,m.sb,'Final · '+nvStage(m)),{dimA:B>A,dimB:A>B})+nvMvpHtml(m)+'</div>'}
+/* 4. the wide live view: both teams' players either side of the score */
+const nvPl=(p,c,r)=>{if(!p||!p.length)return '';const top=Math.max(...p.map(x=>x.k||0));
+  return p.map(x=>'<div class="nvpr'+((x.k||0)===top?' top':'')+'"><span class="nvag">'+(x.ag?'<img src="'+esc(agUrl(x.ag))+'" alt="" loading="lazy" decoding="async">':'')+'</span><em>'+esc(x.n)+'</em><span class="k num">'+(x.k??'–')+'<s> / </s>'+(x.d??'–')+(x.a!=null?'<s> / </s>'+x.a:'')+'</span></div>').join('')};
+const nvSide=(m,t,r,pl,x)=>'<div class="nvpp'+(r?' r':'')+'" style="--c:var(--'+(r?'B':'A')+')"><div class="nvpph">'+'<span class="nvtn" data-team="'+esc(t)+'">'+nvLogo(t,m.ev)+'<b>'+esc(sn(t))+(isFav(t)?' <em class="fv">★</em>':'')+'</b></span><span class="kd">K / D / A</span>'+(x||'')+'</div>'+(pl&&pl.length?nvPl(pl,0,r):'<div class="nvnote">Players appear once the map starts</div>')+'</div>';
+function nvWide(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp[li],vt=m.vt||[];
+  const vl=vt.length?'<div class="nvvt"><b>Veto</b> · '+vt.map(v=>v[0]==='d'?'Decider '+esc(v[2]):esc(abbr(v[1]))+(v[0]==='x'?' ban ':' pick ')+esc(v[2])).join(' · ')+'</div>':'';
+  return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,m.pl&&m.pl.a)+'<div class="nvwm">'+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)+(m.bo?' · Bo'+m.bo:'')),{named:false})+nvMaps(m)+nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true)+vl+'</div>'+nvSide(m,m.b,1,m.pl&&m.pl.b,TK.lv===m.id?closeBtn(m.id):'')+'</div>'}
+/* 5. the wide summary after a favourite's match (and on tap): pick a map to see its players and rounds */
+function nvWidePost(m,i){const s=m.sm[i],A=+m.sa,B=+m.sb,maps=m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'}));
+  return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,s.pa)+'<div class="nvwm">'+nvBox(m,nvScore(m.sa,m.sb,'Final · '+nvStage(m)),{named:false,dimA:B>A,dimB:A>B})+nvMaps(m,maps,{hit:1,sel:i})+nvRounds(m,s.rd,s.n,i+1,false)+nvMvpHtml(m)+'</div>'+nvSide(m,m.b,1,s.pb,closeBtn(m.id))+'</div>'}
+rotor('vg','vgb','vgd',p=>(vgGlow(p),p.t==='k'?(p.pm!=null?nvWidePost(p.d,p.pm):nvWide(p.d)):p.t==='l'?nvLive(p.d):p.t==='n'?nvNext(p.d):p.t==='f'?nvResult(p.d):p.t==='ll'?liveList(p.d):p.t==='s'?soonHtml(p.d):p.t==='bs'?swHtml(p.d):p.t==='bb'?bbHtml(p.d):p.t==='bk'?bkHtml(p.d,'Bracket'):p.t==='bl'?bkHtml(p.d,'Lower bracket'):p.t==='u'?upHtml(p.d):p.t==='r'?resHtml(p.d):emptyHtml(p)),11000,{morph:vgMorph,dwell:p=>p&&(p.t==='l'||p.t==='ll')&&VG.focus?44000:p&&(p.t==='n'||p.t==='f')?15000:11000});
+function vgGlow(p){requestAnimationFrame(vgPost);const e=$('vg'),nv=['l','n','f','k'].includes(p.t);e.classList.toggle('nvbg',nv);e.classList.toggle('lvg',false&&nv);if(p.t==='l'||p.t==='k'){e.style.setProperty('--ca',tcol(p.d.a));e.style.setProperty('--cb',tcol(p.d.b))}}
+function tickCountdowns(){document.querySelectorAll('.cdn').forEach(e=>{const t=+e.dataset.ts;e.textContent=t<Date.now()?'starting':'in '+cdTxt(t)});document.querySelectorAll('.nvcd').forEach(e=>{const h=nvCdHtml(+e.dataset.ts);if(e.innerHTML!==h)e.innerHTML=h})}
 const focusReg=()=>LS.g('vreg','');
 function valFilter(){const g=focusReg();VAL.live=!g?VAL.liveAll:VAL.liveAll.filter(m=>{const k=regK(m.ev);return isFav(m.a)||isFav(m.b)||!k||k[1]===g||k[1]==='ma'||k[1]==='ch'})}
 let goldT=0;function vgGold(){const e=$('vg');e.classList.remove('gold');void e.offsetWidth;e.classList.add('gold');clearTimeout(goldT);goldT=setTimeout(()=>e.classList.remove('gold'),3400)}
@@ -1507,19 +1651,19 @@ function valRender(){
   }
   TK.seen=1;
   if(on){setItems('vg',TP,true);vgMenuBtn();return}
-  const ch=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o},P=[];
-  const LV=VAL.live,D=LV.filter(m=>m.pl||(m.mp&&m.mp.some(x=>x.st))).slice(0,3),Rst=LV.filter(m=>!D.includes(m));
-  ch(Rst,4).forEach(g=>P.push({t:'ll',d:g}));D.forEach(m=>P.push({t:'l',d:m}));
-  const gone=new Set([...VAL.liveAll,...VAL.res].map(m=>m.id)),UPS=[...VAL.up,...VAL.fu.filter(f=>!VAL.up.some(u=>u.id===f.id))].sort((x,y)=>x.ts-y.ts),UP=UPS.filter(m=>!gone.has(m.id)&&m.ts>Date.now());
-  ch(UP.slice(0,UP.length>=4?Math.min(12,UP.length-UP.length%4):UP.length),4).forEach(g=>P.push({t:'u',d:g}));
-  if(VAL.br&&VAL.br.r)brPages(VAL.br).forEach(p=>P.push(p));
-  const cost=m=>m.mp&&m.mp.length?4.7+(m.mp.length>3?1.9:0)+.5:3.8;let cur=[],used=0;
-  VAL.res.forEach(m=>{const c=cost(m);if(cur.length&&used+c>17.9){P.push({t:'r',d:cur});cur=[];used=0}cur.push(m);used+=c});if(cur.length)P.push({t:'r',d:cur});
+  /* simplified (Dec 2026): live matches only while anything is live; otherwise the latest result and the next match */
+  const P=[],LV=VAL.live;LV.forEach(m=>P.push({t:'l',d:m}));
+  if(!LV.length){
+    const gone=new Set([...VAL.liveAll,...VAL.res].map(m=>m.id)),UPS=[...VAL.up,...VAL.fu.filter(f=>!VAL.up.some(u=>u.id===f.id))].filter(m=>!gone.has(m.id)&&m.ts>Date.now()-36e5),fv=m=>isFav(m.a)||isFav(m.b);
+    const nx=(fa&&UPS.filter(fv).sort((x,y)=>x.ts-y.ts)[0])||UPS.sort((x,y)=>x.ts-y.ts)[0];
+    const RS=VAL.res.slice().sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)),rs=(fa&&RS.find(fv))||RS[0];
+    if(rs)P.push({t:'f',d:rs});if(nx)P.push({t:'n',d:nx});
+  }
   if(!P.length)P.push({t:'e',h:VAL.err?'Valorant data unavailable':'No VCT matches scheduled',msg:VAL.err||'Probably between events. This updates automatically.'});
   /* every page gets a stable key (type + number) so the menu can jump to it */
   const cnt={};P.forEach(p=>{cnt[p.t]=(cnt[p.t]||0)+1;p.k=p.t+cnt[p.t]});VG.all=P;
   /* live focus: while matches are live the widget stays on them (about 45 s a page) and everything else waits in the menu */
-  const LP=P.filter(p=>p.t==='l'||p.t==='ll');VG.focus=LP.length>0&&LS.g('vfocus','1')==='1';
+  const LP=P.filter(p=>p.t==='l');VG.focus=LP.length>0&&LS.g('vfocus','1')==='1';
   let items=P;
   if(VG.focus)items=LP;
   setItems('vg',items,true);vgMenuBtn();
@@ -1597,17 +1741,10 @@ function vnRes(){vdHead('Results','Newest first · NZ time');const seen=new Set(
 
 /* a result: the post-match view first (map rail + both rosters), with More stats for the detailed screen */
 function vnPost(){const m=[...VAL.res,...VAL.liveAll].find(x=>x.id===VD.a);if(!m||!m.sm||!m.sm.length){VD.v='match';return vdMatch()}
-  const n=m.sm.length;if(VD.tab==null||!(+VD.tab>=0&&+VD.tab<n))VD.tab=String(n-1);const i=+VD.tab,x=m.sm[i],A=+m.sa,B=+m.sb;
-  vdHead(sn(m.a)+' v '+sn(m.b),esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph):''));
-  /* the live page's layout for a finished match: score, map rail (tap a map), that map's rounds and players, head to head */
-  const rail='<div class="mrail mrs" style="--n:'+n+';--f:'+i+'" data-f="'+i+'" data-p="'+i+'"><div class="mcols">'+m.sm.map((y,k)=>'<div class="mc '+(k<i?'dn':k===i?'f':'nx')+'"><small>'+(k===n-1&&n>1&&+m.bo===n?'Decider':'Map '+(k+1))+'</small><b>'+esc(y.n)+'</b><i>'+y.a+' – '+y.b+'</i></div>').join('')+'</div><div class="mbar">'+m.sm.map((y,k)=>'<s class="'+(k<i?'dn':'')+'"></s>').join('')+'<u class="mth"></u></div><div class="mhit">'+m.sm.map((y,k)=>'<button type="button" data-mid="'+esc(m.id)+'" data-pm="'+k+'" aria-label="Map '+(k+1)+'"></button>').join('')+'</div></div>';
-  const any=[...(x.pa||[]),...(x.pb||[])].some(p=>p.ag);
-  /* the card is short, so the compact view shows the map's best player; tapping expands to both full rosters */
-  const all=[...(x.pa||[]).map(p=>({...p,t:m.a})),...(x.pb||[]).map(p=>({...p,t:m.b}))],mvp=all.sort((p,q)=>(q.r??0)-(p.r??0)||(q.k??0)-(p.k??0))[0];
-  const pl=mvp?'<div class="vmvp">'+(mvp.ag?'<img src="'+esc(agUrl(mvp.ag))+'" alt="" loading="lazy">':'')+'<span><small>Top player · '+esc(x.n)+'</small><b>'+esc(mvp.n)+' <em>'+esc(sn(mvp.t))+'</em></b></span><strong>'+(mvp.r!=null?mvp.r.toFixed(2):'')+'</strong><i>'+mvp.k+' / '+mvp.d+(mvp.a!=null?' / '+mvp.a:'')+'</i></div>':'';
-  return '<div class="vdb fill vpost"><div class="vgp vexp" data-rid="'+esc(m.id)+'">'+vhead('','Final',evNo(m.ev)+(m.ph?' · '+m.ph:''),regP(m.ev)+boTag(m))+
-    '<div class="lv1"><div class="lsr">'+side(m.a,0,B>A,'',m.ev)+'<div class="lsc"><b'+(B>A?' class="lo"':'')+'>'+esc(m.sa)+'</b><i>–</i><b'+(A>B?' class="lo"':'')+'>'+esc(m.sb)+'</b></div>'+side(m.b,1,A>B,'',m.ev)+'</div>'+rail+pl+h2hLine(m)+'</div></div>'+
-    '<div class="vpbar"><span>Tap for both teams’ players</span><button type="button" class="vmore" data-go="match|'+esc(m.id)+'">More stats<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>'}
+  vdHead(sn(m.a)+' v '+sn(m.b),esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph):''));const A=+m.sa,B=+m.sb;
+  /* the result card's design, full size: map scores, final score (tap for the wide summary), the MVP in their agent's colours */
+  const maps=nvMaps(m,m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'}))).replace(/<\/div>$/,'<button type="button" class="vmore" data-go="match|'+esc(m.id)+'">More stats<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>');
+  return '<div class="vdb fill vpost nvpost"><div class="vgp nvc nvres vexp" data-rid="'+esc(m.id)+'" style="'+nvCol(m)+'">'+maps+nvBox(m,nvScore(m.sa,m.sb,'Final · '+nvStage(m)),{dimA:B>A,dimB:A>B})+nvMvpHtml(m)+'</div></div>'}
 /* shrink the result page until it fits under the nav bar */
 function vsFit(){const g=document.querySelector('#vgs .vpost .vgp'),l=g&&g.querySelector('.lv1');if(!l)return;let v=.92;g.style.setProperty('--vf',v);
   const need=()=>{const k=l.children,f=k[0],z=k[k.length-1];return z.offsetTop+z.offsetHeight-f.offsetTop},bad=()=>need()>l.clientHeight+1;

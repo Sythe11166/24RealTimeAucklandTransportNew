@@ -420,11 +420,11 @@ if (!patch || Date.now() - (patch.chk || 0) > 36e5) {
 // agent artwork (valorant-api.com): looked up once, cached in the JSON, so the page never calls a third-party API
 const agents = { ...(old.agents || {}) };
 const agOf = m => [...((m.pl || {}).a || []), ...((m.pl || {}).b || []), ...(m.sm || []).flatMap(x => [...(x.pa || []), ...(x.pb || [])])].map(x => x.ag);
-const needAg = [...new Set([...live, ...results].flatMap(agOf).filter(Boolean))].filter(a => !agents[a]);
+const needAg = [...new Set([...live, ...results].flatMap(agOf).filter(Boolean))].filter(a => !agents[a] || agents[a].g === undefined);
 if (needAg.length) {
   try {
     const j = await (await fetch('https://valorant-api.com/v1/agents?isPlayableCharacter=true')).json();
-    for (const a of j.data || []) agents[a.displayName.toLowerCase().replace(/[^a-z0-9]/g, '')] = { i: a.displayIcon, p: a.bustPortrait || a.fullPortraitV2 || a.displayIcon };
+    for (const a of j.data || []) agents[a.displayName.toLowerCase().replace(/[^a-z0-9]/g, '')] = { i: a.displayIcon, p: a.bustPortrait || a.fullPortraitV2 || a.displayIcon, g: (a.backgroundGradientColors || []).length >= 2 ? [a.backgroundGradientColors[0], a.backgroundGradientColors[a.backgroundGradientColors.length > 2 ? 2 : 1]].map(c => '#' + String(c).slice(0, 6)) : null };
   } catch (e) { console.log('agent art skipped:', e.message); }
 }
 // wider, lightweight lists for the home page (favourite teams' next/last matches within a month)
