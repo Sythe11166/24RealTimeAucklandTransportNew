@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T14:03:27.395Z",
+ "updated": "2026-12-08T14:06:37.020Z",
  "live": [
   {
    "id": "798087",
@@ -26,7 +26,7 @@
     },
     {
      "n": "Lotus",
-     "a": 0,
+     "a": 1,
      "b": 0,
      "st": "l"
     }
@@ -610,46 +610,115 @@
    "pl": {
     "a": [
      {
-      "n": "endoist",
-      "ag": "neon"
-     },
-     {
       "n": "canady",
-      "ag": "fade"
-     },
-     {
-      "n": "aLerT",
-      "ag": "omen"
-     },
-     {
-      "n": "Surf",
-      "ag": "vyse"
+      "k": 1,
+      "d": 0,
+      "a": 0,
+      "ag": "fade",
+      "kast": 100,
+      "hs": 50,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "doffy",
-      "ag": "hush"
+      "k": 1,
+      "d": 0,
+      "a": 1,
+      "ag": "hush",
+      "kast": 100,
+      "hs": 50,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "endoist",
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "aLerT",
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "omen",
+      "kast": 100,
+      "hs": 25,
+      "fk": 1,
+      "fd": 0
+     },
+     {
+      "n": "Surf",
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "vyse",
+      "kast": 100,
+      "hs": 100,
+      "fk": 0,
+      "fd": 0
      }
     ],
     "b": [
      {
+      "n": "13RD",
+      "k": 2,
+      "d": 1,
+      "a": 0,
+      "ag": "raze",
+      "kast": 100,
+      "hs": 13,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "marky",
-      "ag": "omen"
+      "k": 1,
+      "d": 1,
+      "a": 1,
+      "ag": "omen",
+      "kast": 100,
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "tesseract",
-      "ag": "fade"
+      "k": 0,
+      "d": 1,
+      "a": 1,
+      "ag": "fade",
+      "kast": 100,
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Hotsauz",
-      "ag": "vyse"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "vyse",
+      "kast": 100,
+      "fk": 0,
+      "fd": 1
      },
      {
       "n": "Wild0reoo",
-      "ag": "viper"
-     },
-     {
-      "n": "13RD",
-      "ag": "raze"
+      "k": 0,
+      "d": 1,
+      "a": 1,
+      "ag": "viper",
+      "kast": 100,
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      }
     ]
    },
@@ -657,7 +726,15 @@
     "XIP",
     "OAS"
    ],
-   "nk": 1
+   "plm": "Lotus",
+   "rd": [
+    [
+     "a",
+     "d",
+     "c"
+    ]
+   ],
+   "rdm": "Lotus"
   }
  ],
  "upcoming": [
@@ -13229,7 +13306,7 @@
  "patch": {
   "p": "13.11",
   "ts": 1795481049000,
-  "chk": 1796735040632,
+  "chk": 1796738797018,
   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/"
  }
 }
