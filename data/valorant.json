@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T13:20:39.234Z",
+ "updated": "2026-12-08T13:22:16.443Z",
  "live": [
   {
    "id": "798087",
@@ -20,7 +20,7 @@
     },
     {
      "n": "Haven",
-     "a": 4,
+     "a": 5,
      "b": 0,
      "st": "l"
     },
@@ -348,7 +348,7 @@
     "a": [
      {
       "n": "doffy",
-      "k": 12,
+      "k": 13,
       "d": 1,
       "a": 5,
       "ag": "yoru",
@@ -360,7 +360,7 @@
      {
       "n": "endoist",
       "k": 8,
-      "d": 1,
+      "d": 2,
       "a": 1,
       "ag": "neon",
       "kast": 100,
@@ -374,18 +374,18 @@
       "d": 1,
       "a": 0,
       "ag": "killjoy",
-      "kast": 75,
-      "hs": 29,
+      "kast": 80,
+      "hs": 25,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "canady",
-      "k": 1,
+      "k": 2,
       "d": 3,
-      "a": 3,
+      "a": 4,
       "ag": "sova",
-      "kast": 75,
+      "kast": 80,
       "hs": 43,
       "fk": 1,
       "fd": 0
@@ -393,37 +393,48 @@
      {
       "n": "aLerT",
       "k": 0,
-      "d": 1,
+      "d": 2,
       "a": 8,
       "ag": "omen",
       "kast": 100,
       "hs": 0,
       "fk": 0,
-      "fd": 0
+      "fd": 1
      }
     ],
     "b": [
      {
       "n": "Hotsauz",
-      "k": 3,
+      "k": 4,
       "d": 5,
-      "a": 0,
+      "a": 1,
       "ag": "cypher",
-      "kast": 50,
-      "hs": 29,
+      "kast": 40,
+      "hs": 38,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "13RD",
       "k": 2,
-      "d": 5,
+      "d": 6,
       "a": 1,
       "ag": "neon",
-      "kast": 25,
-      "hs": 8,
+      "kast": 20,
+      "hs": 7,
       "fk": 0,
       "fd": 3
+     },
+     {
+      "n": "marky",
+      "k": 1,
+      "d": 5,
+      "a": 0,
+      "ag": "yoru",
+      "kast": 20,
+      "hs": 17,
+      "fk": 1,
+      "fd": 1
      },
      {
       "n": "tesseract",
@@ -431,7 +442,7 @@
       "d": 5,
       "a": 1,
       "ag": "sova",
-      "kast": 50,
+      "kast": 40,
       "hs": 25,
       "fk": 0,
       "fd": 1
@@ -439,24 +450,13 @@
      {
       "n": "Wild0reoo",
       "k": 1,
-      "d": 5,
+      "d": 6,
       "a": 2,
       "ag": "omen",
-      "kast": 75,
+      "kast": 60,
       "hs": 14,
       "fk": 0,
       "fd": 0
-     },
-     {
-      "n": "marky",
-      "k": 0,
-      "d": 5,
-      "a": 0,
-      "ag": "yoru",
-      "kast": 25,
-      "hs": 0,
-      "fk": 0,
-      "fd": 1
      }
     ]
    },
@@ -479,6 +479,11 @@
     [
      "a",
      "d",
+     "c"
+    ],
+    [
+     "a",
+     "e",
      "c"
     ],
     [
@@ -553,7 +558,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796966400000,
+   "ts": 1796959200000,
    "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf"
   }
  ],
@@ -9276,7 +9281,7 @@
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796966400000
+   "ts": 1796959200000
   }
  ],
  "fr": [
