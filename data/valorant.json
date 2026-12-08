@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:09:25.347Z",
+ "updated": "2026-12-08T06:11:02.138Z",
  "live": [
   {
    "id": "798085",
@@ -14,7 +14,7 @@
    "mp": [
     {
      "n": "Lotus",
-     "a": 1,
+     "a": 2,
      "b": 0,
      "st": "l"
     },
@@ -84,10 +84,32 @@
       "fd": 0
      },
      {
+      "n": "deviceHP",
+      "k": 3,
+      "d": 2,
+      "a": 1,
+      "ag": "viper",
+      "kast": 100,
+      "hs": 0,
+      "fk": 1,
+      "fd": 0
+     },
+     {
+      "n": "f1cio",
+      "k": 2,
+      "d": 0,
+      "a": 1,
+      "ag": "omen",
+      "kast": 100,
+      "hs": 33,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "twilight",
       "k": 1,
       "d": 0,
-      "a": 0,
+      "a": 1,
       "ag": "tejo",
       "kast": 100,
       "hs": 0,
@@ -95,45 +117,36 @@
       "fd": 0
      },
      {
-      "n": "deviceHP",
-      "k": 1,
-      "d": 1,
-      "a": 0,
-      "ag": "viper",
-      "kast": 100,
-      "hs": 0,
-      "fk": 0,
-      "fd": 0
-     },
-     {
-      "n": "f1cio",
-      "k": 0,
-      "d": 0,
-      "a": 0,
-      "ag": "omen",
-      "kast": 100,
-      "fk": 0,
-      "fd": 0
-     },
-     {
       "n": "YESicaN",
-      "k": 0,
+      "k": 1,
       "d": 1,
       "a": 0,
       "ag": "breach",
       "kast": 100,
+      "hs": 100,
       "fk": 0,
       "fd": 0
      }
     ],
     "b": [
      {
+      "n": "k1ngkappa",
+      "k": 1,
+      "d": 2,
+      "a": 0,
+      "ag": "vyse",
+      "kast": 50,
+      "hs": 50,
+      "fk": 0,
+      "fd": 1
+     },
+     {
       "n": "ValdyN",
       "k": 1,
-      "d": 1,
+      "d": 2,
       "a": 0,
       "ag": "fade",
-      "kast": 100,
+      "kast": 50,
       "hs": 0,
       "fk": 0,
       "fd": 0
@@ -141,39 +154,31 @@
      {
       "n": "artaa",
       "k": 1,
-      "d": 1,
+      "d": 2,
       "a": 0,
       "ag": "neon",
-      "kast": 100,
+      "kast": 50,
       "hs": 50,
-      "fk": 0,
-      "fd": 0
-     },
-     {
-      "n": "k1ngkappa",
-      "k": 0,
-      "d": 1,
-      "a": 0,
-      "ag": "vyse",
       "fk": 0,
       "fd": 1
      },
      {
       "n": "Lilo",
       "k": 0,
-      "d": 1,
+      "d": 2,
       "a": 0,
       "ag": "waylay",
+      "hs": 0,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Madelyn",
       "k": 0,
-      "d": 1,
+      "d": 2,
       "a": 1,
       "ag": "omen",
-      "kast": 100,
+      "kast": 50,
       "fk": 0,
       "fd": 0
      }
@@ -185,6 +190,11 @@
    ],
    "plm": "Lotus",
    "rd": [
+    [
+     "a",
+     "d",
+     "c"
+    ],
     [
      "a",
      "d",
@@ -8965,7 +8975,7 @@
   "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-  "at": 1796709969975,
+  "at": 1796710260857,
   "r": [
    {
     "r": "Round 1 (0-0)",
