@@ -1,29 +1,96 @@
 {
- "updated": "2026-12-08T12:09:19.690Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-08T12:11:00.754Z",
+ "live": [
   {
    "id": "798087",
    "a": "Xipto Esports",
    "b": "Oasis Gaming",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Semifinals",
    "ts": 1796731800000,
    "url": "https://www.vlr.gg/798087/xipto-esports-vs-oasis-gaming-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubsf",
-   "h2h": {
-    "a": 1,
-    "b": 5
-   },
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "bo": "3",
    "tid": [
     "/team/17167/xipto-esports",
     "/team/3136/oasis-gaming"
    ],
-   "fz": 1
-  },
+   "h2h": {
+    "a": 1,
+    "b": 5
+   },
+   "pl": {
+    "a": [
+     {
+      "n": "endoist",
+      "ag": ""
+     },
+     {
+      "n": "canady",
+      "ag": ""
+     },
+     {
+      "n": "aLerT",
+      "ag": ""
+     },
+     {
+      "n": "Surf",
+      "ag": ""
+     },
+     {
+      "n": "doffy",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "marky",
+      "ag": ""
+     },
+     {
+      "n": "tesseract",
+      "ag": ""
+     },
+     {
+      "n": "Hotsauz",
+      "ag": ""
+     },
+     {
+      "n": "Wild0reoo",
+      "ag": ""
+     },
+     {
+      "n": "13RD",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "XIP",
+    "OAS"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "798088",
    "a": "Fancy United Esports",
@@ -69,7 +136,14 @@
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
    "ts": 1796810400000,
-   "url": "https://www.vlr.gg/798092/m-m-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1"
+   "url": "https://www.vlr.gg/798092/m-m-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
+   "bo": "3",
+   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "tid": [
+    "/team/26034/m-m",
+    "/team/623/sharper-esports"
+   ],
+   "fz": 1
   },
   {
    "id": "795965",
@@ -2311,7 +2385,7 @@
     ]
    ],
    "bo": "3",
-   "smt": 1796731279149,
+   "smt": 1796731854320,
    "et": 1796644391485,
    "tg": [
     "GODX",
@@ -8628,7 +8702,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796730181823,
+  "at": 1796731857169,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -8657,9 +8731,9 @@
      [
       "Jade Lions",
       "Sharper Esports",
+      2,
       1,
-      1,
-      "l"
+      "d"
      ]
     ]
    },
@@ -8671,11 +8745,11 @@
       "Oasis Gaming",
       0,
       0,
-      "u"
+      "l"
      ],
      [
       "Fancy United Esports",
-      "TBD",
+      "Jade Lions",
       0,
       0,
       "u"
@@ -8694,7 +8768,7 @@
      ],
      [
       "M&M",
-      "TBD",
+      "Sharper Esports",
       0,
       0,
       "u"
@@ -8772,14 +8846,6 @@
   "x": []
  },
  "fu": [
-  {
-   "id": "798087",
-   "a": "Xipto Esports",
-   "b": "Oasis Gaming",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Upper Semifinals",
-   "ts": 1796731800000
-  },
   {
    "id": "798088",
    "a": "Fancy United Esports",
@@ -9149,7 +9215,7 @@
   }
  ],
  "rd": [],
- "rdt": 1796730583711,
+ "rdt": 1796731860751,
  "teams": {
   "ELEVATE": {
    "u": "/team/18622/elevate",
