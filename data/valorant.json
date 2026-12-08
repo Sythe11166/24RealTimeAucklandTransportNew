@@ -1,11 +1,87 @@
 {
- "updated": "2026-12-08T08:39:42.188Z",
- "live": [
+ "updated": "2026-12-08T08:42:57.105Z",
+ "live": [],
+ "upcoming": [
+  {
+   "id": "798086",
+   "a": "Jade Lions",
+   "b": "Sharper Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
+   "ph": "Main Event–Upper Quarterfinals",
+   "ts": 1796721000000,
+   "url": "https://www.vlr.gg/798086/jade-lions-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
+   "h2h": {
+    "a": 0,
+    "b": 1
+   },
+   "bo": "3",
+   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "tid": [
+    "/team/22130/jade-lions",
+    "/team/623/sharper-esports"
+   ],
+   "fz": 1
+  },
+  {
+   "id": "798087",
+   "a": "Xipto Esports",
+   "b": "Oasis Gaming",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
+   "ph": "Main Event–Upper Semifinals",
+   "ts": 1796728200000,
+   "url": "https://www.vlr.gg/798087/xipto-esports-vs-oasis-gaming-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubsf",
+   "h2h": {
+    "a": 1,
+    "b": 5
+   },
+   "bo": "3",
+   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "tid": [
+    "/team/17167/xipto-esports",
+    "/team/3136/oasis-gaming"
+   ],
+   "fz": 1
+  },
+  {
+   "id": "798091",
+   "a": "Team Secret x BOOM",
+   "b": "GODX",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
+   "ph": "Main Event–Lower Round 1",
+   "ts": 1796803200000,
+   "url": "https://www.vlr.gg/798091/team-secret-x-boom-vs-godx-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
+   "bo": "3",
+   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "tid": [
+    "/team/25492/team-secret-x-boom",
+    "/team/24631/godx"
+   ],
+   "fz": 1
+  },
+  {
+   "id": "795965",
+   "a": "Murash Gaming",
+   "b": "QT DIG∞",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
+   "ph": "Playoffs–Upper Final",
+   "ts": 1796967900000,
+   "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf"
+  }
+ ],
+ "results": [
   {
    "id": "798085",
    "a": "Fancy United Esports",
    "b": "M&M",
-   "sa": "1",
+   "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
@@ -15,64 +91,18 @@
     {
      "n": "Lotus",
      "a": 13,
-     "b": 2,
-     "st": "d"
+     "b": 2
     },
     {
      "n": "Haven",
      "a": 11,
-     "b": 13,
-     "st": "d"
+     "b": 13
     },
     {
      "n": "Abyss",
-     "a": 12,
-     "b": 9,
-     "st": "l"
+     "a": 13,
+     "b": 9
     }
-   ],
-   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
-   "bo": "3",
-   "tid": [
-    "/team/4330/fancy-united-esports",
-    "/team/26034/m-m"
-   ],
-   "vt": [
-    [
-     "x",
-     "FCY",
-     "Summit"
-    ],
-    [
-     "x",
-     "MNM",
-     "Bind"
-    ],
-    [
-     "p",
-     "FCY",
-     "Lotus"
-    ],
-    [
-     "p",
-     "MNM",
-     "Haven"
-    ],
-    [
-     "x",
-     "FCY",
-     "Sunset"
-    ],
-    [
-     "x",
-     "MNM",
-     "Corrode"
-    ],
-    [
-     "d",
-     "",
-     "Abyss"
-    ]
    ],
    "sm": [
     {
@@ -123,20 +153,6 @@
        "fd": 0
       },
       {
-       "n": "f1cio",
-       "k": 9,
-       "d": 5,
-       "a": 10,
-       "ag": "omen",
-       "r": 1.26,
-       "acs": 155,
-       "kast": 80,
-       "adr": 106,
-       "hs": 31,
-       "fk": 1,
-       "fd": 0
-      },
-      {
        "n": "Nia",
        "k": 11,
        "d": 10,
@@ -149,6 +165,20 @@
        "hs": 42,
        "fk": 5,
        "fd": 2
+      },
+      {
+       "n": "f1cio",
+       "k": 9,
+       "d": 5,
+       "a": 10,
+       "ag": "omen",
+       "r": 1.26,
+       "acs": 155,
+       "kast": 80,
+       "adr": 106,
+       "hs": 31,
+       "fk": 1,
+       "fd": 0
       }
      ],
      "pb": [
@@ -195,20 +225,6 @@
        "fd": 3
       },
       {
-       "n": "Madelyn",
-       "k": 4,
-       "d": 14,
-       "a": 4,
-       "ag": "omen",
-       "r": 0.34,
-       "acs": 100,
-       "kast": 53,
-       "adr": 69,
-       "hs": 31,
-       "fk": 0,
-       "fd": 1
-      },
-      {
        "n": "artaa",
        "k": 5,
        "d": 14,
@@ -221,6 +237,20 @@
        "hs": 25,
        "fk": 1,
        "fd": 5
+      },
+      {
+       "n": "Madelyn",
+       "k": 4,
+       "d": 14,
+       "a": 4,
+       "ag": "omen",
+       "r": 0.34,
+       "acs": 100,
+       "kast": 53,
+       "adr": 69,
+       "hs": 31,
+       "fk": 0,
+       "fd": 1
       }
      ],
      "rd": [
@@ -307,20 +337,6 @@
      "b": 13,
      "pa": [
       {
-       "n": "f1cio",
-       "k": 21,
-       "d": 15,
-       "a": 12,
-       "ag": "astra",
-       "r": 1.45,
-       "acs": 231,
-       "kast": 75,
-       "adr": 149,
-       "hs": 31,
-       "fk": 1,
-       "fd": 2
-      },
-      {
        "n": "twilight",
        "k": 24,
        "d": 19,
@@ -332,6 +348,20 @@
        "adr": 190,
        "hs": 38,
        "fk": 2,
+       "fd": 2
+      },
+      {
+       "n": "f1cio",
+       "k": 21,
+       "d": 15,
+       "a": 12,
+       "ag": "astra",
+       "r": 1.45,
+       "acs": 231,
+       "kast": 75,
+       "adr": 149,
+       "hs": 31,
+       "fk": 1,
        "fd": 2
       },
       {
@@ -349,20 +379,6 @@
        "fd": 1
       },
       {
-       "n": "deviceHP",
-       "k": 9,
-       "d": 17,
-       "a": 8,
-       "ag": "cypher",
-       "r": 0.7,
-       "acs": 123,
-       "kast": 67,
-       "adr": 92,
-       "hs": 29,
-       "fk": 2,
-       "fd": 4
-      },
-      {
        "n": "Nia",
        "k": 12,
        "d": 22,
@@ -375,6 +391,20 @@
        "hs": 24,
        "fk": 3,
        "fd": 5
+      },
+      {
+       "n": "deviceHP",
+       "k": 9,
+       "d": 17,
+       "a": 8,
+       "ag": "cypher",
+       "r": 0.7,
+       "acs": 123,
+       "kast": 67,
+       "adr": 92,
+       "hs": 29,
+       "fk": 2,
+       "fd": 4
       }
      ],
      "pb": [
@@ -393,20 +423,6 @@
        "fd": 1
       },
       {
-       "n": "Madelyn",
-       "k": 17,
-       "d": 17,
-       "a": 25,
-       "ag": "omen",
-       "r": 1.2,
-       "acs": 223,
-       "kast": 79,
-       "adr": 138,
-       "hs": 23,
-       "fk": 4,
-       "fd": 2
-      },
-      {
        "n": "ValdyN",
        "k": 22,
        "d": 17,
@@ -418,6 +434,20 @@
        "adr": 190,
        "hs": 35,
        "fk": 1,
+       "fd": 2
+      },
+      {
+       "n": "Madelyn",
+       "k": 17,
+       "d": 17,
+       "a": 25,
+       "ag": "omen",
+       "r": 1.2,
+       "acs": 223,
+       "kast": 79,
+       "adr": 138,
+       "hs": 23,
+       "fk": 4,
        "fd": 2
       },
       {
@@ -571,315 +601,319 @@
        "t"
       ]
      ]
+    },
+    {
+     "n": "Abyss",
+     "a": 13,
+     "b": 9,
+     "pa": [
+      {
+       "n": "Nia",
+       "k": 24,
+       "d": 14,
+       "a": 1,
+       "ag": "waylay",
+       "r": 1.31,
+       "acs": 293,
+       "kast": 77,
+       "adr": 182,
+       "hs": 52,
+       "fk": 7,
+       "fd": 3
+      },
+      {
+       "n": "twilight",
+       "k": 20,
+       "d": 13,
+       "a": 12,
+       "ag": "tejo",
+       "r": 1.46,
+       "acs": 275,
+       "kast": 91,
+       "adr": 171,
+       "hs": 42,
+       "fk": 2,
+       "fd": 1
+      },
+      {
+       "n": "f1cio",
+       "k": 13,
+       "d": 12,
+       "a": 5,
+       "ag": "astra",
+       "r": 1.02,
+       "acs": 155,
+       "kast": 68,
+       "adr": 95,
+       "hs": 42,
+       "fk": 3,
+       "fd": 1
+      },
+      {
+       "n": "YESicaN",
+       "k": 13,
+       "d": 13,
+       "a": 17,
+       "ag": "breach",
+       "r": 1.1,
+       "acs": 170,
+       "kast": 82,
+       "adr": 95,
+       "hs": 25,
+       "fk": 2,
+       "fd": 1
+      },
+      {
+       "n": "deviceHP",
+       "k": 9,
+       "d": 17,
+       "a": 15,
+       "ag": "brimstone",
+       "r": 0.73,
+       "acs": 133,
+       "kast": 77,
+       "adr": 88,
+       "hs": 27,
+       "fk": 0,
+       "fd": 1
+      }
+     ],
+     "pb": [
+      {
+       "n": "ValdyN",
+       "k": 17,
+       "d": 16,
+       "a": 2,
+       "ag": "waylay",
+       "r": 1.05,
+       "acs": 218,
+       "kast": 59,
+       "adr": 145,
+       "hs": 32,
+       "fk": 2,
+       "fd": 4
+      },
+      {
+       "n": "k1ngkappa",
+       "k": 16,
+       "d": 18,
+       "a": 3,
+       "ag": "omen",
+       "r": 0.94,
+       "acs": 204,
+       "kast": 64,
+       "adr": 144,
+       "hs": 30,
+       "fk": 1,
+       "fd": 1
+      },
+      {
+       "n": "artaa",
+       "k": 14,
+       "d": 14,
+       "a": 4,
+       "ag": "astra",
+       "r": 0.97,
+       "acs": 170,
+       "kast": 82,
+       "adr": 116,
+       "hs": 34,
+       "fk": 1,
+       "fd": 1
+      },
+      {
+       "n": "Lilo",
+       "k": 9,
+       "d": 16,
+       "a": 3,
+       "ag": "yoru",
+       "r": 0.51,
+       "acs": 116,
+       "kast": 50,
+       "adr": 73,
+       "hs": 23,
+       "fk": 3,
+       "fd": 5
+      },
+      {
+       "n": "Madelyn",
+       "k": 8,
+       "d": 15,
+       "a": 6,
+       "ag": "sova",
+       "r": 0.62,
+       "acs": 121,
+       "kast": 68,
+       "adr": 84,
+       "hs": 13,
+       "fk": 0,
+       "fd": 3
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "b",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "c"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "b",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "c"
+      ],
+      [
+       "b",
+       "b",
+       "t"
+      ],
+      [
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "t",
+       "c"
+      ],
+      [
+       "a",
+       "e",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c"
+      ]
+     ]
     }
    ],
-   "pl": {
-    "a": [
-     {
-      "n": "Nia",
-      "k": 24,
-      "d": 14,
-      "a": 1,
-      "ag": "waylay",
-      "kast": 76,
-      "hs": 52,
-      "fk": 7,
-      "fd": 3
-     },
-     {
-      "n": "twilight",
-      "k": 20,
-      "d": 12,
-      "a": 11,
-      "ag": "tejo",
-      "kast": 90,
-      "hs": 43,
-      "fk": 2,
-      "fd": 1
-     },
-     {
-      "n": "YESicaN",
-      "k": 13,
-      "d": 13,
-      "a": 15,
-      "ag": "breach",
-      "kast": 81,
-      "hs": 25,
-      "fk": 2,
-      "fd": 1
-     },
-     {
-      "n": "f1cio",
-      "k": 12,
-      "d": 11,
-      "a": 5,
-      "ag": "astra",
-      "kast": 67,
-      "hs": 41,
-      "fk": 3,
-      "fd": 1
-     },
-     {
-      "n": "deviceHP",
-      "k": 8,
-      "d": 16,
-      "a": 15,
-      "ag": "brimstone",
-      "kast": 76,
-      "hs": 24,
-      "fk": 0,
-      "fd": 1
-     }
-    ],
-    "b": [
-     {
-      "n": "k1ngkappa",
-      "k": 16,
-      "d": 18,
-      "a": 3,
-      "ag": "omen",
-      "kast": 62,
-      "hs": 30,
-      "fk": 1,
-      "fd": 1
-     },
-     {
-      "n": "artaa",
-      "k": 14,
-      "d": 13,
-      "a": 4,
-      "ag": "astra",
-      "kast": 86,
-      "hs": 34,
-      "fk": 1,
-      "fd": 1
-     },
-     {
-      "n": "ValdyN",
-      "k": 14,
-      "d": 16,
-      "a": 2,
-      "ag": "waylay",
-      "kast": 57,
-      "hs": 31,
-      "fk": 2,
-      "fd": 4
-     },
-     {
-      "n": "Lilo",
-      "k": 9,
-      "d": 15,
-      "a": 3,
-      "ag": "yoru",
-      "kast": 52,
-      "hs": 23,
-      "fk": 3,
-      "fd": 5
-     },
-     {
-      "n": "Madelyn",
-      "k": 8,
-      "d": 15,
-      "a": 5,
-      "ag": "sova",
-      "kast": 67,
-      "hs": 14,
-      "fk": 0,
-      "fd": 3
-     }
-    ]
-   },
    "tg": [
     "FCY",
     "MNM"
    ],
-   "plm": "Abyss",
-   "rd": [
+   "vt": [
     [
-     "b",
-     "e",
-     "c"
+     "x",
+     "FCY",
+     "Summit"
     ],
     [
-     "b",
+     "x",
+     "MNM",
+     "Bind"
+    ],
+    [
+     "p",
+     "FCY",
+     "Lotus"
+    ],
+    [
+     "p",
+     "MNM",
+     "Haven"
+    ],
+    [
+     "x",
+     "FCY",
+     "Sunset"
+    ],
+    [
+     "x",
+     "MNM",
+     "Corrode"
+    ],
+    [
      "d",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "d",
-     "c"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "b",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "c"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "b",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "c"
-    ],
-    [
-     "b",
-     "b",
-     "t"
-    ],
-    [
-     "a",
-     "d",
-     "c"
-    ],
-    [
-     "a",
-     "d",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "t",
-     "c"
-    ],
-    [
-     "a",
-     "e",
-     "c"
+     "",
+     "Abyss"
     ]
    ],
-   "rdm": "Abyss"
-  }
- ],
- "upcoming": [
-  {
-   "id": "798086",
-   "a": "Jade Lions",
-   "b": "Sharper Esports",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796721000000,
-   "url": "https://www.vlr.gg/798086/jade-lions-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
-   "h2h": {
-    "a": 0,
-    "b": 1
-   },
    "bo": "3",
-   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
    "tid": [
-    "/team/22130/jade-lions",
-    "/team/623/sharper-esports"
+    "/team/4330/fancy-united-esports",
+    "/team/26034/m-m"
    ],
-   "fz": 1
-  },
-  {
-   "id": "798087",
-   "a": "Xipto Esports",
-   "b": "Oasis Gaming",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Upper Semifinals",
-   "ts": 1796728200000,
-   "url": "https://www.vlr.gg/798087/xipto-esports-vs-oasis-gaming-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubsf",
-   "h2h": {
-    "a": 1,
-    "b": 5
-   },
-   "bo": "3",
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
-   "tid": [
-    "/team/17167/xipto-esports",
-    "/team/3136/oasis-gaming"
-   ],
-   "fz": 1
+   "smt": 1796719372692,
+   "et": 1796719373893
   },
-  {
-   "id": "798091",
-   "a": "Team Secret x BOOM",
-   "b": "GODX",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Lower Round 1",
-   "ts": 1796803200000,
-   "url": "https://www.vlr.gg/798091/team-secret-x-boom-vs-godx-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
-   "bo": "3",
-   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
-   "tid": [
-    "/team/25492/team-secret-x-boom",
-    "/team/24631/godx"
-   ],
-   "fz": 1
-  },
-  {
-   "id": "795965",
-   "a": "Murash Gaming",
-   "b": "QT DIG∞",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ph": "Playoffs–Upper Final",
-   "ts": 1796967600000,
-   "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf"
-  }
- ],
- "results": [
   {
    "id": "798084",
    "a": "GODX",
@@ -1444,7 +1478,7 @@
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796632800000,
+   "ts": 1796633100000,
    "url": "https://www.vlr.gg/798083/team-secret-x-boom-vs-xipto-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
    "mp": [
     {
@@ -2025,7 +2059,7 @@
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "ph": "Playoffs–Grand Final",
-   "ts": 1796604000000,
+   "ts": 1796604300000,
    "url": "https://www.vlr.gg/794183/leones-vs-fuego-vct-2027-america-kickoff-latam-north-qualifier-playoffs-gf",
    "mp": [
     {
@@ -2774,7 +2808,7 @@
    "sb": "3",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
    "ph": "Playoffs –Grand Final",
-   "ts": 1796596800000,
+   "ts": 1796597100000,
    "url": "https://www.vlr.gg/793742/yfp-vs-shopify-rebellion-black-vct-2027-america-kickoff-north-america-qualifier-playoffs-gf",
    "mp": [
     {
@@ -3941,7 +3975,7 @@
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
    "ph": "Playoffs–Grand Final",
-   "ts": 1796589600000,
+   "ts": 1796589900000,
    "url": "https://www.vlr.gg/792055/2game-esports-vs-elevate-vct-2027-america-kickoff-brazil-qualifier-playoffs-gf",
    "mp": [
     {
@@ -4976,7 +5010,7 @@
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
    "ph": "Playoffs–Grand Final",
-   "ts": 1796586000000,
+   "ts": 1796586300000,
    "url": "https://www.vlr.gg/794844/9z-globant-vs-el-legado-vct-2027-america-kickoff-latam-south-qualifier-playoffs-gf",
    "mp": [
     {
@@ -6081,7 +6115,7 @@
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
    "ph": "Playoffs–Grand Final",
-   "ts": 1796575200000,
+   "ts": 1796575500000,
    "url": "https://www.vlr.gg/792551/mix-my-miks-vs-no-org-no-problem-vct-2027-emea-kickoff-mena-qualifier-playoffs-gf",
    "mp": [
     {
@@ -7415,7 +7449,7 @@
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
    "ph": "Playoffs–Grand Final",
-   "ts": 1796571600000,
+   "ts": 1796571900000,
    "url": "https://www.vlr.gg/794135/galatasaray-esports-vs-eternal-fire-vct-2027-emea-kickoff-t-rkiye-qualifier-playoffs-gf",
    "mp": [
     {
@@ -8242,1114 +8276,6 @@
     "/team/6392/eternal-fire"
    ],
    "evu": "/event/3177/vct-2027-emea-kickoff-t-rkiye-qualifier/playoffs"
-  },
-  {
-   "id": "797266",
-   "a": "FNATIC",
-   "b": "Bilibili Gaming",
-   "sa": "3",
-   "sb": "2",
-   "ev": "Shanghai Esports Masters 2026",
-   "ph": "Playoffs–Grand Final",
-   "ts": 1796553600000,
-   "url": "https://www.vlr.gg/797266/fnatic-vs-bilibili-gaming-shanghai-esports-masters-2026-playoffs-gf",
-   "mp": [
-    {
-     "n": "Summit",
-     "a": 4,
-     "b": 13
-    },
-    {
-     "n": "Bind",
-     "a": 13,
-     "b": 9
-    },
-    {
-     "n": "Sunset",
-     "a": 12,
-     "b": 14
-    },
-    {
-     "n": "Corrode",
-     "a": 16,
-     "b": 14
-    },
-    {
-     "n": "Haven",
-     "a": 13,
-     "b": 8
-    }
-   ],
-   "sm": [
-    {
-     "n": "Summit",
-     "a": 4,
-     "b": 13,
-     "pa": [
-      {
-       "n": "Cloud",
-       "k": 10,
-       "d": 16,
-       "a": 6,
-       "ag": "fade",
-       "acs": 186
-      },
-      {
-       "n": "valyn",
-       "k": 9,
-       "d": 13,
-       "a": 6,
-       "ag": "omen",
-       "acs": 162
-      },
-      {
-       "n": "kaajak",
-       "k": 9,
-       "d": 17,
-       "a": 7,
-       "ag": "hush",
-       "acs": 172
-      },
-      {
-       "n": "marteen",
-       "k": 9,
-       "d": 17,
-       "a": 2,
-       "ag": "chamber",
-       "acs": 141
-      },
-      {
-       "n": "Minny",
-       "k": 7,
-       "d": 15,
-       "a": 5,
-       "ag": "sage",
-       "acs": 128
-      }
-     ],
-     "pb": [
-      {
-       "n": "whzy",
-       "k": 22,
-       "d": 7,
-       "a": 3,
-       "ag": "chamber",
-       "acs": 332
-      },
-      {
-       "n": "alvin",
-       "k": 18,
-       "d": 5,
-       "a": 5,
-       "ag": "sage",
-       "acs": 263
-      },
-      {
-       "n": "nephh",
-       "k": 17,
-       "d": 12,
-       "a": 16,
-       "ag": "omen",
-       "acs": 289
-      },
-      {
-       "n": "Smoggy",
-       "k": 15,
-       "d": 11,
-       "a": 10,
-       "ag": "neon",
-       "acs": 267
-      },
-      {
-       "n": "Knight",
-       "k": 6,
-       "d": 9,
-       "a": 3,
-       "ag": "fade",
-       "acs": 115
-      }
-     ],
-     "rd": [
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ]
-     ]
-    },
-    {
-     "n": "Bind",
-     "a": 13,
-     "b": 9,
-     "pa": [
-      {
-       "n": "marteen",
-       "k": 22,
-       "d": 13,
-       "a": 2,
-       "ag": "chamber",
-       "acs": 265
-      },
-      {
-       "n": "valyn",
-       "k": 20,
-       "d": 13,
-       "a": 13,
-       "ag": "brimstone",
-       "acs": 248
-      },
-      {
-       "n": "Minny",
-       "k": 18,
-       "d": 12,
-       "a": 7,
-       "ag": "viper",
-       "acs": 221
-      },
-      {
-       "n": "kaajak",
-       "k": 17,
-       "d": 16,
-       "a": 7,
-       "ag": "waylay",
-       "acs": 218
-      },
-      {
-       "n": "Cloud",
-       "k": 11,
-       "d": 15,
-       "a": 15,
-       "ag": "skye",
-       "acs": 163
-      }
-     ],
-     "pb": [
-      {
-       "n": "nephh",
-       "k": 18,
-       "d": 16,
-       "a": 3,
-       "ag": "skye",
-       "acs": 231
-      },
-      {
-       "n": "Smoggy",
-       "k": 17,
-       "d": 18,
-       "a": 6,
-       "ag": "waylay",
-       "acs": 237
-      },
-      {
-       "n": "Knight",
-       "k": 12,
-       "d": 18,
-       "a": 12,
-       "ag": "brimstone",
-       "acs": 158
-      },
-      {
-       "n": "whzy",
-       "k": 11,
-       "d": 17,
-       "a": 0,
-       "ag": "chamber",
-       "acs": 131
-      },
-      {
-       "n": "alvin",
-       "k": 11,
-       "d": 18,
-       "a": 3,
-       "ag": "viper",
-       "acs": 155
-      }
-     ],
-     "rd": [
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "d",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ]
-     ]
-    },
-    {
-     "n": "Sunset",
-     "a": 12,
-     "b": 14,
-     "pa": [
-      {
-       "n": "Minny",
-       "k": 17,
-       "d": 20,
-       "a": 8,
-       "ag": "sage",
-       "acs": 189
-      },
-      {
-       "n": "kaajak",
-       "k": 17,
-       "d": 22,
-       "a": 5,
-       "ag": "neon",
-       "acs": 195
-      },
-      {
-       "n": "marteen",
-       "k": 15,
-       "d": 20,
-       "a": 6,
-       "ag": "chamber",
-       "acs": 171
-      },
-      {
-       "n": "Cloud",
-       "k": 12,
-       "d": 20,
-       "a": 9,
-       "ag": "skye",
-       "acs": 151
-      },
-      {
-       "n": "valyn",
-       "k": 10,
-       "d": 20,
-       "a": 9,
-       "ag": "omen",
-       "acs": 122
-      }
-     ],
-     "pb": [
-      {
-       "n": "alvin",
-       "k": 27,
-       "d": 11,
-       "a": 2,
-       "ag": "chamber",
-       "acs": 287
-      },
-      {
-       "n": "Knight",
-       "k": 25,
-       "d": 11,
-       "a": 9,
-       "ag": "fade",
-       "acs": 253
-      },
-      {
-       "n": "whzy",
-       "k": 22,
-       "d": 16,
-       "a": 5,
-       "ag": "neon",
-       "acs": 230
-      },
-      {
-       "n": "Smoggy",
-       "k": 17,
-       "d": 15,
-       "a": 11,
-       "ag": "phoenix",
-       "acs": 189
-      },
-      {
-       "n": "nephh",
-       "k": 11,
-       "d": 18,
-       "a": 14,
-       "ag": "omen",
-       "acs": 146
-      }
-     ],
-     "rd": [
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "b",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ]
-     ]
-    },
-    {
-     "n": "Corrode",
-     "a": 16,
-     "b": 14,
-     "pa": [
-      {
-       "n": "marteen",
-       "k": 28,
-       "d": 23,
-       "a": 11,
-       "ag": "phoenix",
-       "acs": 278
-      },
-      {
-       "n": "Minny",
-       "k": 24,
-       "d": 22,
-       "a": 1,
-       "ag": "viper",
-       "acs": 238
-      },
-      {
-       "n": "valyn",
-       "k": 20,
-       "d": 24,
-       "a": 9,
-       "ag": "omen",
-       "acs": 197
-      },
-      {
-       "n": "kaajak",
-       "k": 18,
-       "d": 20,
-       "a": 5,
-       "ag": "waylay",
-       "acs": 172
-      },
-      {
-       "n": "Cloud",
-       "k": 9,
-       "d": 22,
-       "a": 12,
-       "ag": "fade",
-       "acs": 95
-      }
-     ],
-     "pb": [
-      {
-       "n": "alvin",
-       "k": 28,
-       "d": 18,
-       "a": 11,
-       "ag": "viper",
-       "acs": 243
-      },
-      {
-       "n": "whzy",
-       "k": 25,
-       "d": 21,
-       "a": 6,
-       "ag": "neon",
-       "acs": 229
-      },
-      {
-       "n": "Smoggy",
-       "k": 23,
-       "d": 23,
-       "a": 9,
-       "ag": "phoenix",
-       "acs": 218
-      },
-      {
-       "n": "nephh",
-       "k": 21,
-       "d": 19,
-       "a": 17,
-       "ag": "omen",
-       "acs": 214
-      },
-      {
-       "n": "Knight",
-       "k": 14,
-       "d": 18,
-       "a": 14,
-       "ag": "fade",
-       "acs": 152
-      }
-     ],
-     "rd": [
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "t",
-       "c"
-      ],
-      [
-       "a",
-       "d",
-       "c"
-      ],
-      [
-       "b",
-       "b",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "d",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "d",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ]
-     ]
-    },
-    {
-     "n": "Haven",
-     "a": 13,
-     "b": 8,
-     "pa": [
-      {
-       "n": "kaajak",
-       "k": null,
-       "d": null,
-       "ag": "hush"
-      },
-      {
-       "n": "Cloud",
-       "k": null,
-       "d": null,
-       "ag": "sova"
-      },
-      {
-       "n": "marteen",
-       "k": null,
-       "d": null,
-       "ag": "jett"
-      },
-      {
-       "n": "valyn",
-       "k": null,
-       "d": null,
-       "ag": "omen"
-      },
-      {
-       "n": "Minny",
-       "k": null,
-       "d": null,
-       "ag": "cypher"
-      }
-     ],
-     "pb": [
-      {
-       "n": "whzy",
-       "k": null,
-       "d": null,
-       "ag": "neon"
-      },
-      {
-       "n": "Knight",
-       "k": null,
-       "d": null,
-       "ag": "sova"
-      },
-      {
-       "n": "nephh",
-       "k": null,
-       "d": null,
-       "ag": "omen"
-      },
-      {
-       "n": "alvin",
-       "k": null,
-       "d": null,
-       "ag": "cypher"
-      },
-      {
-       "n": "Smoggy",
-       "k": null,
-       "d": null,
-       "ag": "hush"
-      }
-     ],
-     "rd": [
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "d",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "d",
-       "c"
-      ]
-     ]
-    }
-   ],
-   "vt": [
-    [
-     "x",
-     "FNC",
-     "Abyss"
-    ],
-    [
-     "x",
-     "BLG",
-     "Lotus"
-    ],
-    [
-     "p",
-     "FNC",
-     "Summit"
-    ],
-    [
-     "p",
-     "BLG",
-     "Bind"
-    ],
-    [
-     "p",
-     "FNC",
-     "Sunset"
-    ],
-    [
-     "p",
-     "BLG",
-     "Corrode"
-    ],
-    [
-     "d",
-     "",
-     "Haven"
-    ]
-   ],
-   "h2h": {
-    "a": 2,
-    "b": 0
-   },
-   "bo": "5",
-   "smt": 1796660384855,
-   "et": 1796570064085,
-   "tg": [
-    "FNC",
-    "BLG"
-   ],
-   "tid": [
-    "/team/2593/fnatic",
-    "/team/12010/bilibili-gaming"
-   ],
-   "evu": "/event/3252/shanghai-esports-masters-2026/playoffs"
   }
  ],
  "news": [
@@ -9394,8 +8320,6 @@
   "Shopify Rebellion Black": "https://owcdn.net/img/679314c8ac387.png",
   "ELEVATE": "https://owcdn.net/img/65990c8ab7c2b.png",
   "FUEGO": "https://owcdn.net/img/678f90b7b65e5.png",
-  "FNATIC": "https://owcdn.net/img/62a40cc2b5e29.png",
-  "Bilibili Gaming": "https://owcdn.net/img/63f25d72216c1.png",
   "EL LEGADO": "",
   "Galatasaray Esports": "https://owcdn.net/img/61e88bf9166d3.png",
   "Eternal Fire": "https://owcdn.net/img/6628980dcdaea.png",
@@ -9420,8 +8344,6 @@
   "Shopify Rebellion Black": "",
   "ELEVATE": "#d82027",
   "FUEGO": "#d95028",
-  "FNATIC": "#ff5a00",
-  "Bilibili Gaming": "#37d5f8",
   "Galatasaray Esports": "#fca31a",
   "Eternal Fire": "#988966",
   "Mix My Miks": "#911318",
@@ -9684,7 +8606,6 @@
   "VCT 2027: Pacific Kickoff - Japan Qualifier": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: America Kickoff - Brazil Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
   "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
-  "Shanghai Esports Masters 2026": "https://owcdn.net/img/673c4d9940f93.png",
   "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
   "VCT 2027: EMEA Kickoff - Türkiye Qualifier": "https://owcdn.net/img/65ab59620a233.png",
   "VCT 2027: EMEA Kickoff - MENA Qualifier": "https://owcdn.net/img/65ab59620a233.png",
@@ -9692,98 +8613,41 @@
  },
  "vct": "https://owcdn.net/img/640f5ab71dfbb.png",
  "br": {
-  "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
-  "rg": "Americas",
-  "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-  "at": 1796719061924,
+  "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+  "rg": "Pacific",
+  "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
+  "at": 1796719375813,
   "r": [
    {
-    "r": "Round 1 (0-0)",
+    "r": "Upper Quarterfinals",
     "m": [
      [
-      "LEONES",
-      "STREAMER ARENA",
-      2,
+      "Team Secret x BOOM",
+      "Xipto Esports",
       0,
+      2,
       "d"
      ],
      [
-      "FUEGO",
-      "Chivas Esports",
+      "GODX",
+      "Oasis Gaming",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Fancy United Esports",
+      "M&M",
       2,
       1,
       "d"
      ],
      [
-      "505",
-      "Squirtle Rangers",
-      2,
+      "Jade Lions",
+      "Sharper Esports",
       0,
-      "d"
-     ],
-     [
-      "Contra",
-      "Old School Kr3w",
-      2,
       0,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Round 2 (1-0)",
-    "m": [
-     [
-      "LEONES",
-      "Contra",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "FUEGO",
-      "505",
-      2,
-      0,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Round 2 (0-1)",
-    "m": [
-     [
-      "Chivas Esports",
-      "Old School Kr3w",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "STREAMER ARENA",
-      "Squirtle Rangers",
-      2,
-      1,
-      "d"
-     ]
-    ]
-   },
-   {
-    "r": "Round 3 (1-1)",
-    "m": [
-     [
-      "Chivas Esports",
-      "505",
-      2,
-      0,
-      "d"
-     ],
-     [
-      "Contra",
-      "STREAMER ARENA",
-      2,
-      1,
-      "d"
+      "u"
      ]
     ]
    },
@@ -9791,18 +8655,18 @@
     "r": "Upper Semifinals",
     "m": [
      [
-      "LEONES",
-      "Contra",
-      2,
-      1,
-      "d"
+      "Xipto Esports",
+      "Oasis Gaming",
+      0,
+      0,
+      "u"
      ],
      [
-      "FUEGO",
-      "Chivas Esports",
-      2,
+      "Fancy United Esports",
+      "TBD",
       0,
-      "d"
+      0,
+      "u"
      ]
     ]
    },
@@ -9810,11 +8674,37 @@
     "r": "Lower Round 1",
     "m": [
      [
-      "Contra",
-      "Chivas Esports",
-      2,
+      "Team Secret x BOOM",
+      "GODX",
       0,
-      "d"
+      0,
+      "u"
+     ],
+     [
+      "M&M",
+      "TBD",
+      0,
+      0,
+      "u"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 2",
+    "m": [
+     [
+      "TBD",
+      "TBD",
+      0,
+      0,
+      "u"
+     ],
+     [
+      "TBD",
+      "TBD",
+      0,
+      0,
+      "u"
      ]
     ]
    },
@@ -9822,11 +8712,23 @@
     "r": "Upper Final",
     "m": [
      [
-      "LEONES",
-      "FUEGO",
-      2,
+      "TBD",
+      "TBD",
       0,
-      "d"
+      0,
+      "u"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 3",
+    "m": [
+     [
+      "TBD",
+      "TBD",
+      0,
+      0,
+      "u"
      ]
     ]
    },
@@ -9834,11 +8736,11 @@
     "r": "Lower Final",
     "m": [
      [
-      "FUEGO",
-      "Contra",
-      3,
-      1,
-      "d"
+      "TBD",
+      "TBD",
+      0,
+      0,
+      "u"
      ]
     ]
    },
@@ -9846,20 +8748,16 @@
     "r": "Grand Final",
     "m": [
      [
-      "LEONES",
-      "FUEGO",
-      3,
+      "TBD",
+      "TBD",
       0,
-      "d"
+      0,
+      "u"
      ]
     ]
    }
   ],
-  "x": [
-   "Contra",
-   "Chivas Esports",
-   "FUEGO"
-  ]
+  "x": []
  },
  "fu": [
   {
@@ -9892,10 +8790,19 @@
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796967600000
+   "ts": 1796967900000
   }
  ],
  "fr": [
+  {
+   "id": "798085",
+   "a": "Fancy United Esports",
+   "b": "M&M",
+   "sa": "2",
+   "sb": "1",
+   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
+   "ts": 1796709600000
+  },
   {
    "id": "798084",
    "a": "GODX",
@@ -9912,7 +8819,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796632800000
+   "ts": 1796633100000
   },
   {
    "id": "794183",
@@ -9921,7 +8828,7 @@
    "sa": "3",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796604000000
+   "ts": 1796604300000
   },
   {
    "id": "793742",
@@ -9930,7 +8837,7 @@
    "sa": "1",
    "sb": "3",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796596800000
+   "ts": 1796597100000
   },
   {
    "id": "792055",
@@ -9939,7 +8846,7 @@
    "sa": "3",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796589600000
+   "ts": 1796589900000
   },
   {
    "id": "794844",
@@ -9948,7 +8855,7 @@
    "sa": "3",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1796586000000
+   "ts": 1796586300000
   },
   {
    "id": "792551",
@@ -9957,7 +8864,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
-   "ts": 1796575200000
+   "ts": 1796575500000
   },
   {
    "id": "794135",
@@ -9966,7 +8873,7 @@
    "sa": "3",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796571600000
+   "ts": 1796571900000
   },
   {
    "id": "797266",
@@ -9975,7 +8882,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796553600000
+   "ts": 1796553900000
   },
   {
    "id": "795971",
@@ -9984,7 +8891,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796550000000
+   "ts": 1796550300000
   },
   {
    "id": "795642",
@@ -9993,7 +8900,7 @@
    "sa": "1",
    "sb": "3",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796546400000
+   "ts": 1796546700000
   },
   {
    "id": "795970",
@@ -10002,7 +8909,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796539200000
+   "ts": 1796539500000
   },
   {
    "id": "795969",
@@ -10011,7 +8918,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796532000000
+   "ts": 1796532300000
   },
   {
    "id": "793748",
@@ -10020,7 +8927,7 @@
    "sa": "2",
    "sb": "3",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796510400000
+   "ts": 1796510700000
   },
   {
    "id": "794185",
@@ -10029,7 +8936,7 @@
    "sa": "3",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796510400000
+   "ts": 1796510700000
   },
   {
    "id": "794846",
@@ -10038,7 +8945,7 @@
    "sa": "0",
    "sb": "3",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1796510400000
+   "ts": 1796510700000
   },
   {
    "id": "792054",
@@ -10047,7 +8954,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796503200000
+   "ts": 1796503500000
   },
   {
    "id": "795819",
@@ -10056,7 +8963,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796488800000
+   "ts": 1796489100000
   },
   {
    "id": "797265",
@@ -10065,7 +8972,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796467200000
+   "ts": 1796467500000
   },
   {
    "id": "796659",
@@ -10074,7 +8981,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
-   "ts": 1796463600000
+   "ts": 1796463900000
   },
   {
    "id": "796849",
@@ -10083,7 +8990,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796463600000
+   "ts": 1796463900000
   },
   {
    "id": "795964",
@@ -10092,7 +8999,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796463600000
+   "ts": 1796463900000
   },
   {
    "id": "795648",
@@ -10101,7 +9008,7 @@
    "sa": "3",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796460000000
+   "ts": 1796460300000
   },
   {
    "id": "796658",
@@ -10110,7 +9017,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
-   "ts": 1796460000000
+   "ts": 1796460300000
   },
   {
    "id": "797264",
@@ -10119,7 +9026,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796456400000
+   "ts": 1796456700000
   },
   {
    "id": "795963",
@@ -10128,7 +9035,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796456400000
+   "ts": 1796456700000
   },
   {
    "id": "796848",
@@ -10137,7 +9044,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796456400000
+   "ts": 1796456700000
   },
   {
    "id": "793747",
@@ -10146,7 +9053,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796442000000
+   "ts": 1796442300000
   },
   {
    "id": "794182",
@@ -10155,7 +9062,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796434800000
+   "ts": 1796435100000
   },
   {
    "id": "792053",
@@ -10164,7 +9071,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796427600000
+   "ts": 1796427900000
   },
   {
    "id": "793741",
@@ -10173,7 +9080,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796424000000
+   "ts": 1796424300000
   },
   {
    "id": "794184",
@@ -10182,7 +9089,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796424000000
+   "ts": 1796424300000
   },
   {
    "id": "792052",
@@ -10191,7 +9098,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796416800000
+   "ts": 1796417100000
   },
   {
    "id": "795823",
@@ -10200,7 +9107,7 @@
    "sa": "0",
    "sb": "3",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796402400000
+   "ts": 1796402700000
   },
   {
    "id": "794137",
@@ -10209,7 +9116,7 @@
    "sa": "3",
    "sb": "1",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796398800000
+   "ts": 1796399100000
   },
   {
    "id": "796657",
@@ -10218,7 +9125,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
-   "ts": 1796391600000
+   "ts": 1796391900000
   },
   {
    "id": "796705",
@@ -10227,7 +9134,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
-   "ts": 1796391600000
+   "ts": 1796391900000
   },
   {
    "id": "796847",
@@ -10236,7 +9143,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796391600000
+   "ts": 1796391900000
   },
   {
    "id": "795647",
@@ -10245,172 +9152,12 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796384400000
-  },
-  {
-   "id": "796844",
-   "a": "Jade Lions",
-   "b": "VOODOO ESPORTS",
-   "sa": "2",
-   "sb": "0",
-   "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796384400000
+   "ts": 1796384700000
   }
  ],
  "rd": [],
  "rdt": 1796718964343,
  "teams": {
-  "Bilibili Gaming": {
-   "u": "/team/12010/bilibili-gaming",
-   "at": 1796609349016,
-   "rk": {
-    "n": 11,
-    "rg": "China",
-    "rt": "1594",
-    "w": 79,
-    "l": 72
-   },
-   "ro": [
-    {
-     "n": "whzy"
-    },
-    {
-     "n": "rushia"
-    },
-    {
-     "n": "nephh"
-    },
-    {
-     "n": "Knight"
-    },
-    {
-     "n": "Smoggy"
-    },
-    {
-     "n": "alvin"
-    },
-    {
-     "n": "yilai",
-     "r": "Sub"
-    },
-    {
-     "n": "bud",
-     "r": "Sub"
-    },
-    {
-     "n": "FT",
-     "r": "Sub"
-    },
-    {
-     "n": "Levius",
-     "r": "Inactive"
-    }
-   ],
-   "rs": [
-    {
-     "o": "FNATIC",
-     "s": "2–3",
-     "w": 0,
-     "d": "2026-12-06"
-    },
-    {
-     "o": "EDward Gaming",
-     "s": "2–0",
-     "w": 1,
-     "d": "2026-12-05"
-    },
-    {
-     "o": "KeepBest Gaming",
-     "s": "0–2",
-     "w": 0,
-     "d": "2026-09-09"
-    },
-    {
-     "o": "Xi Lai Gaming",
-     "s": "2–0",
-     "w": 1,
-     "d": "2026-09-03"
-    },
-    {
-     "o": "TYLOO",
-     "s": "0–3",
-     "w": 0,
-     "d": "2026-08-22"
-    }
-   ],
-   "mp": [
-    {
-     "n": "Lotus",
-     "g": 71,
-     "w": 56,
-     "at": 54,
-     "df": 51
-    },
-    {
-     "n": "Haven",
-     "g": 56,
-     "w": 41,
-     "at": 51,
-     "df": 44
-    },
-    {
-     "n": "Bind",
-     "g": 41,
-     "w": 51,
-     "at": 49,
-     "df": 50
-    },
-    {
-     "n": "Ascent",
-     "g": 41,
-     "w": 63,
-     "at": 50,
-     "df": 57
-    },
-    {
-     "n": "Pearl",
-     "g": 40,
-     "w": 68,
-     "at": 54,
-     "df": 55
-    },
-    {
-     "n": "Split",
-     "g": 39,
-     "w": 38,
-     "at": 44,
-     "df": 48
-    },
-    {
-     "n": "Icebox",
-     "g": 29,
-     "w": 55,
-     "at": 54,
-     "df": 47
-    },
-    {
-     "n": "Sunset",
-     "g": 25,
-     "w": 52,
-     "at": 48,
-     "df": 54
-    },
-    {
-     "n": "Fracture",
-     "g": 16,
-     "w": 50,
-     "at": 60,
-     "df": 45
-    },
-    {
-     "n": "Abyss",
-     "g": 16,
-     "w": 69,
-     "at": 58,
-     "df": 46
-    }
-   ]
-  },
   "ELEVATE": {
    "u": "/team/18622/elevate",
    "at": 1796687172561,
@@ -10954,143 +9701,6 @@
      "w": 50,
      "at": 56,
      "df": 58
-    }
-   ]
-  },
-  "FNATIC": {
-   "u": "/team/2593/fnatic",
-   "at": 1796567569633,
-   "ro": [
-    {
-     "n": "valyn"
-    },
-    {
-     "n": "marteen"
-    },
-    {
-     "n": "kaajak"
-    },
-    {
-     "n": "Cloud"
-    },
-    {
-     "n": "Minny"
-    },
-    {
-     "n": "CoJo",
-     "r": "manager"
-    },
-    {
-     "n": "ANGE1",
-     "r": "head coach"
-    },
-    {
-     "n": "ShadoW",
-     "r": "assistant coach"
-    }
-   ],
-   "rs": [
-    {
-     "o": "Dragon Ranger Gaming",
-     "s": "2–0",
-     "w": 1,
-     "d": "2026-12-04"
-    },
-    {
-     "o": "Joblife",
-     "s": "0–2",
-     "w": 0,
-     "d": "2026-08-14"
-    },
-    {
-     "o": "GIANTX",
-     "s": "2–0",
-     "w": 1,
-     "d": "2026-08-13"
-    },
-    {
-     "o": "Enterprise Esports",
-     "s": "1–2",
-     "w": 0,
-     "d": "2026-08-07"
-    },
-    {
-     "o": "Team Heretics",
-     "s": "0–2",
-     "w": 0,
-     "d": "2026-08-02"
-    }
-   ],
-   "mp": [
-    {
-     "n": "Haven",
-     "g": 96,
-     "w": 63,
-     "at": 58,
-     "df": 53
-    },
-    {
-     "n": "Bind",
-     "g": 86,
-     "w": 71,
-     "at": 60,
-     "df": 53
-    },
-    {
-     "n": "Icebox",
-     "g": 73,
-     "w": 74,
-     "at": 60,
-     "df": 54
-    },
-    {
-     "n": "Ascent",
-     "g": 70,
-     "w": 57,
-     "at": 49,
-     "df": 55
-    },
-    {
-     "n": "Split",
-     "g": 69,
-     "w": 65,
-     "at": 54,
-     "df": 52
-    },
-    {
-     "n": "Lotus",
-     "g": 61,
-     "w": 67,
-     "at": 56,
-     "df": 57
-    },
-    {
-     "n": "Fracture",
-     "g": 31,
-     "w": 71,
-     "at": 55,
-     "df": 57
-    },
-    {
-     "n": "Breeze",
-     "g": 27,
-     "w": 56,
-     "at": 53,
-     "df": 50
-    },
-    {
-     "n": "Abyss",
-     "g": 21,
-     "w": 48,
-     "at": 60,
-     "df": 42
-    },
-    {
-     "n": "Sunset",
-     "g": 19,
-     "w": 47,
-     "at": 52,
-     "df": 50
     }
    ]
   },
@@ -13424,10 +12034,8 @@
   "FUEGO": "/team/17252/fuego",
   "EL LEGADO": "/team/24258/el-legado",
   "ELEVATE": "/team/18622/elevate",
-  "Bilibili Gaming": "/team/12010/bilibili-gaming",
   "M&M": "/team/26034/m-m",
   "Jade Lions": "/team/22130/jade-lions",
-  "FNATIC": "/team/2593/fnatic",
   "Mix My Miks": "/team/23069/mix-my-miks",
   "No Org No Problem": "/team/24602/no-org-no-problem",
   "Xipto Esports": "/team/17167/xipto-esports",
