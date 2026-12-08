@@ -1,25 +1,92 @@
 {
- "updated": "2026-12-08T05:59:23.060Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-08T06:01:03.193Z",
+ "live": [
   {
    "id": "798085",
    "a": "Fancy United Esports",
    "b": "M&M",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
    "ts": 1796709600000,
    "url": "https://www.vlr.gg/798085/fancy-united-esports-vs-m-m-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "bo": "3",
    "tid": [
     "/team/4330/fancy-united-esports",
     "/team/26034/m-m"
    ],
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "twilight",
+      "ag": ""
+     },
+     {
+      "n": "YESicaN",
+      "ag": ""
+     },
+     {
+      "n": "f1cio",
+      "ag": ""
+     },
+     {
+      "n": "bucute",
+      "ag": ""
+     },
+     {
+      "n": "Nia",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "k1ngkappa",
+      "ag": ""
+     },
+     {
+      "n": "ValdyN",
+      "ag": ""
+     },
+     {
+      "n": "Lilo",
+      "ag": ""
+     },
+     {
+      "n": "Madelyn",
+      "ag": ""
+     },
+     {
+      "n": "artaa",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "FCY",
+    "MNM"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "798086",
    "a": "Jade Lions",
@@ -72,8 +139,15 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
-   "ts": 1796803200000,
-   "url": "https://www.vlr.gg/798091/team-secret-x-boom-vs-godx-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1"
+   "ts": 1796799600000,
+   "url": "https://www.vlr.gg/798091/team-secret-x-boom-vs-godx-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
+   "bo": "3",
+   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "tid": [
+    "/team/25492/team-secret-x-boom",
+    "/team/24631/godx"
+   ],
+   "fz": 1
   },
   {
    "id": "795965",
@@ -83,7 +157,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796968800000,
+   "ts": 1796965200000,
    "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf"
   }
  ],
@@ -8783,7 +8857,7 @@
   "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-  "at": 1796707769805,
+  "at": 1796709659520,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -8951,14 +9025,6 @@
  },
  "fu": [
   {
-   "id": "798085",
-   "a": "Fancy United Esports",
-   "b": "M&M",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796709600000
-  },
-  {
    "id": "798086",
    "a": "Jade Lions",
    "b": "Sharper Esports",
@@ -8980,7 +9046,7 @@
    "b": "GODX",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
-   "ts": 1796803200000
+   "ts": 1796799600000
   },
   {
    "id": "795965",
@@ -8988,7 +9054,7 @@
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796968800000
+   "ts": 1796965200000
   }
  ],
  "fr": [
@@ -9444,7 +9510,7 @@
   }
  ],
  "rd": [],
- "rdt": 1796708398350,
+ "rdt": 1796709663190,
  "teams": {
   "Bilibili Gaming": {
    "u": "/team/12010/bilibili-gaming",
