@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:07:50.765Z",
+ "updated": "2026-12-08T08:09:27.961Z",
  "live": [
   {
    "id": "798085",
@@ -26,7 +26,7 @@
     },
     {
      "n": "Abyss",
-     "a": 0,
+     "a": 1,
      "b": 4,
      "st": "l"
     }
@@ -576,57 +576,57 @@
    "pl": {
     "a": [
      {
-      "n": "f1cio",
-      "k": 3,
-      "d": 4,
-      "a": 1,
-      "ag": "astra",
-      "kast": 75,
-      "hs": 60,
-      "fk": 0,
-      "fd": 0
-     },
-     {
       "n": "YESicaN",
-      "k": 3,
+      "k": 5,
       "d": 4,
-      "a": 3,
+      "a": 4,
       "ag": "breach",
       "kast": 100,
-      "hs": 29,
+      "hs": 27,
       "fk": 1,
       "fd": 0
      },
      {
+      "n": "f1cio",
+      "k": 4,
+      "d": 4,
+      "a": 1,
+      "ag": "astra",
+      "kast": 80,
+      "hs": 67,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "twilight",
-      "k": 2,
+      "k": 3,
       "d": 4,
       "a": 1,
       "ag": "tejo",
-      "kast": 75,
-      "hs": 40,
+      "kast": 80,
+      "hs": 50,
       "fk": 1,
       "fd": 1
      },
      {
       "n": "Nia",
-      "k": 1,
-      "d": 4,
+      "k": 2,
+      "d": 5,
       "a": 0,
       "ag": "waylay",
-      "kast": 75,
-      "hs": 75,
-      "fk": 0,
+      "kast": 80,
+      "hs": 80,
+      "fk": 1,
       "fd": 1
      },
      {
       "n": "deviceHP",
       "k": 0,
-      "d": 4,
-      "a": 3,
+      "d": 5,
+      "a": 5,
       "ag": "brimstone",
-      "kast": 50,
-      "hs": 33,
+      "kast": 60,
+      "hs": 25,
       "fk": 0,
       "fd": 0
      }
@@ -635,21 +635,21 @@
      {
       "n": "k1ngkappa",
       "k": 7,
-      "d": 3,
+      "d": 4,
       "a": 1,
       "ag": "omen",
-      "kast": 75,
-      "hs": 29,
+      "kast": 60,
+      "hs": 21,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Lilo",
       "k": 5,
-      "d": 1,
+      "d": 2,
       "a": 1,
       "ag": "yoru",
-      "kast": 100,
+      "kast": 80,
       "hs": 27,
       "fk": 2,
       "fd": 0
@@ -657,33 +657,33 @@
      {
       "n": "ValdyN",
       "k": 4,
-      "d": 2,
+      "d": 3,
       "a": 1,
       "ag": "waylay",
-      "kast": 75,
+      "kast": 60,
       "hs": 43,
       "fk": 0,
-      "fd": 1
+      "fd": 2
      },
      {
       "n": "artaa",
-      "k": 2,
-      "d": 1,
+      "k": 3,
+      "d": 2,
       "a": 2,
       "ag": "astra",
       "kast": 100,
-      "hs": 50,
+      "hs": 43,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Madelyn",
-      "k": 2,
-      "d": 2,
+      "k": 3,
+      "d": 3,
       "a": 0,
       "ag": "sova",
-      "kast": 75,
-      "hs": 17,
+      "kast": 80,
+      "hs": 10,
       "fk": 0,
       "fd": 1
      }
@@ -714,6 +714,11 @@
      "b",
      "d",
      "c"
+    ],
+    [
+     "a",
+     "e",
+     "t"
     ]
    ],
    "rdm": "Abyss"
@@ -9269,6 +9274,12 @@
  ],
  "news": [
   {
+   "t": "Aurora Gaming benches B1SK and chiwa",
+   "d": "Two early changes for Aurora as it looks to bounce back from a Swiss Stage elimination.",
+   "ts": 1796731200000,
+   "url": "https://www.vlr.gg/798963/aurora-gaming-benches-b1sk-and-chiwa"
+  },
+  {
    "t": "Brace yourselves: KIWOOM DRX signs winter",
    "d": "The prospect is set to make his long-awaited debut.",
    "ts": 1796731200000,
@@ -9297,12 +9308,6 @@
    "d": "The VCT season starts off with a BANG.",
    "ts": 1796472000000,
    "url": "https://www.vlr.gg/797977/vct-pacific-kickoff-heads-to-centralworld-live-in-bangkok"
-  },
-  {
-   "t": "d4v41 swaps regions, joins Xi Lai Gaming",
-   "d": "A super team is brewing in China.",
-   "ts": 1796472000000,
-   "url": "https://www.vlr.gg/797837/d4v41-swaps-regions-joins-xi-lai-gaming"
   }
  ],
  "logos": {
@@ -9899,7 +9904,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796551800000
+   "ts": 1796548200000
   },
   {
    "id": "795642",
@@ -9980,7 +9985,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796469000000
+   "ts": 1796465400000
   },
   {
    "id": "796659",
