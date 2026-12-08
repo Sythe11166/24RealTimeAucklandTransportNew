@@ -540,7 +540,7 @@ main.noq #q{display:none}
 /* frost: a pre-drawn blurred copy of the photo, masked to the lower part; tint follows the photo's brightness */
 #nwbg i::after{display:none}
 #nwbg .nfz{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 36%,rgba(0,0,0,.6) 50%,#000 64%);mask-image:linear-gradient(to bottom,transparent 36%,rgba(0,0,0,.6) 50%,#000 64%)}
-#nwbg .nfz.lo{inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);filter:blur(5px)}
+#nwbg{overflow:hidden;border-radius:inherit;-webkit-clip-path:inset(0 round 30px);clip-path:inset(0 round 30px)}#nwbg i{border-radius:inherit}
 #nwbg i::before{z-index:2;background:linear-gradient(to bottom,rgba(0,0,0,var(--ntt,.38)) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 44%,rgba(0,0,0,var(--nt,.28)) 70%,rgba(0,0,0,calc(var(--nt,.28) + .08)) 100%)}
 #nwbg i.art{background-repeat:no-repeat;background-size:auto 62%,cover;background-position:right 7% top 14%,center}
 /* the story type: a solid colour pill, readable on any photo */
@@ -1240,11 +1240,14 @@ function nwCard(n){
    then masked to the bottom of the card. The tint under the words follows how bright that part of the photo is. */
 const CANF=(()=>{try{return 'filter' in document.createElement('canvas').getContext('2d')}catch(e){return false}})();
 const imgOf=n=>{if(!n||!n.l)return null;const v=(NW.img||{})[n.l];return !v?null:typeof v==='string'?{u:v}:v.u?v:null};
-function nwFrost(slot,im){slot.querySelectorAll('canvas').forEach(c=>c.remove());const b=$('nw'),k=CANF?3:10,W=Math.max(16,Math.round(b.clientWidth/k)),H=Math.max(10,Math.round(b.clientHeight/k));
+function nwFrost(slot,im){slot.querySelectorAll('canvas').forEach(c=>c.remove());const b=$('nw'),k=CANF?3:4,W=Math.max(16,Math.round(b.clientWidth/k)),H=Math.max(10,Math.round(b.clientHeight/k));
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),iw=im.naturalWidth||1,ih=im.naturalHeight||1;
   const draw=z=>{const s=Math.max(W/iw,H/ih)*z,w=iw*s,h=ih*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h)};
-  try{draw(1);if(CANF){x.filter='blur('+Math.round(9*3/k)+'px) saturate(1.15)';draw(1.12);x.filter='none'}}catch(e){return}
-  c.className='nfz'+(CANF?'':' lo');slot.appendChild(c)}
+  try{draw(1);if(CANF){x.filter='blur('+Math.round(9*3/k)+'px) saturate(1.15)';draw(1.12);x.filter='none'}
+    else{/* older iPads have no canvas blur: shrink the photo to a few pixels and stretch it back, which blurs it without any CSS filter (a CSS filter is what spilled past the rounded corners) */
+      const t=document.createElement('canvas'),tw=Math.max(4,Math.round(W/7)),th=Math.max(3,Math.round(H/7));t.width=tw;t.height=th;const tx=t.getContext('2d'),s=Math.max(tw/iw,th/ih);
+      tx.drawImage(im,(tw-iw*s)/2,(th-ih*s)/2,iw*s,ih*s);x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high'}catch(e){}const o=W/tw*.6,E=o*2;x.drawImage(t,-E,-E,W+2*E,H+2*E);x.globalAlpha=.34;[[-o,0],[o,0],[0,-o],[0,o]].forEach(([a,b2])=>x.drawImage(t,a-E,b2-E,W+2*E,H+2*E));x.globalAlpha=1}}catch(e){return}
+  c.className='nfz';slot.appendChild(c)}
 function nwArt(n){/* Valorant story without a photo: the team it's about, as a big logo on Valorant colours */
   if(!/Valorant/.test(n.src||''))return '';const T=String(n.t||'').toLowerCase();
   const nm=Object.keys(VAL.logos||{}).filter(x=>x.length>2&&T.includes(x.toLowerCase())).sort((a,b)=>b.length-a.length)[0];return nm?VAL.logos[nm]:''}
