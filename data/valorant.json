@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T14:47:57.673Z",
+ "updated": "2026-12-08T14:49:34.404Z",
  "live": [
   {
    "id": "798087",
@@ -26,7 +26,7 @@
     },
     {
      "n": "Lotus",
-     "a": 9,
+     "a": 10,
      "b": 12,
      "st": "l"
     }
@@ -611,14 +611,25 @@
     "a": [
      {
       "n": "doffy",
-      "k": 22,
-      "d": 15,
+      "k": 24,
+      "d": 16,
       "a": 8,
       "ag": "hush",
-      "kast": 81,
-      "hs": 37,
+      "kast": 82,
+      "hs": 39,
       "fk": 1,
       "fd": 1
+     },
+     {
+      "n": "canady",
+      "k": 17,
+      "d": 15,
+      "a": 9,
+      "ag": "fade",
+      "kast": 86,
+      "hs": 70,
+      "fk": 1,
+      "fd": 0
      },
      {
       "n": "endoist",
@@ -626,29 +637,18 @@
       "d": 18,
       "a": 5,
       "ag": "neon",
-      "kast": 76,
+      "kast": 77,
       "hs": 25,
       "fk": 6,
       "fd": 9
      },
      {
-      "n": "canady",
-      "k": 16,
-      "d": 15,
-      "a": 8,
-      "ag": "fade",
-      "kast": 86,
-      "hs": 69,
-      "fk": 1,
-      "fd": 0
-     },
-     {
       "n": "Surf",
       "k": 13,
-      "d": 15,
+      "d": 16,
       "a": 3,
       "ag": "vyse",
-      "kast": 71,
+      "kast": 68,
       "hs": 24,
       "fk": 0,
       "fd": 0
@@ -656,11 +656,11 @@
      {
       "n": "aLerT",
       "k": 7,
-      "d": 16,
-      "a": 12,
+      "d": 17,
+      "a": 13,
       "ag": "omen",
-      "kast": 71,
-      "hs": 33,
+      "kast": 73,
+      "hs": 32,
       "fk": 2,
       "fd": 2
      }
@@ -668,34 +668,34 @@
     "b": [
      {
       "n": "13RD",
-      "k": 22,
-      "d": 17,
+      "k": 23,
+      "d": 18,
       "a": 3,
       "ag": "raze",
-      "kast": 71,
-      "hs": 29,
+      "kast": 73,
+      "hs": 30,
       "fk": 5,
       "fd": 1
      },
      {
       "n": "tesseract",
-      "k": 18,
-      "d": 14,
+      "k": 19,
+      "d": 15,
       "a": 7,
       "ag": "fade",
-      "kast": 67,
-      "hs": 33,
+      "kast": 68,
+      "hs": 35,
       "fk": 1,
       "fd": 1
      },
      {
       "n": "marky",
-      "k": 14,
-      "d": 12,
+      "k": 15,
+      "d": 13,
       "a": 10,
       "ag": "omen",
-      "kast": 71,
-      "hs": 27,
+      "kast": 73,
+      "hs": 29,
       "fk": 1,
       "fd": 1
      },
@@ -705,7 +705,7 @@
       "d": 14,
       "a": 12,
       "ag": "vyse",
-      "kast": 71,
+      "kast": 73,
       "hs": 26,
       "fk": 2,
       "fd": 4
@@ -714,9 +714,9 @@
       "n": "Wild0reoo",
       "k": 12,
       "d": 18,
-      "a": 6,
+      "a": 7,
       "ag": "viper",
-      "kast": 57,
+      "kast": 59,
       "hs": 30,
       "fk": 3,
       "fd": 3
@@ -828,6 +828,11 @@
      "b",
      "d",
      "c"
+    ],
+    [
+     "a",
+     "e",
+     "t"
     ],
     [
      "a",
@@ -3133,7 +3138,7 @@
     ]
    ],
    "bo": "3",
-   "smt": 1796740854138,
+   "smt": 1796741372160,
    "et": 1796644391485,
    "tg": [
     "GODX",
@@ -3734,7 +3739,7 @@
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "ph": "Playoffs–Grand Final",
-   "ts": 1796604600000,
+   "ts": 1796601000000,
    "url": "https://www.vlr.gg/794183/leones-vs-fuego-vct-2027-america-kickoff-latam-north-qualifier-playoffs-gf",
    "mp": [
     {
@@ -9671,7 +9676,7 @@
    "sa": "3",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796604600000
+   "ts": 1796601000000
   },
   {
    "id": "793742",
