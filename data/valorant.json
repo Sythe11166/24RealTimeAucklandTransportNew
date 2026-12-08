@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T10:05:04.002Z",
+ "updated": "2026-12-08T10:05:33.617Z",
  "live": [
   {
    "id": "798086",
@@ -21,7 +21,7 @@
     {
      "n": "Sunset",
      "a": 0,
-     "b": 0,
+     "b": 1,
      "st": "l"
     },
     {
@@ -337,12 +337,13 @@
    "pl": {
     "a": [
      {
-      "n": "Papi",
+      "n": "2GE",
       "k": 1,
-      "d": 0,
+      "d": 1,
       "a": 0,
-      "ag": "omen",
-      "hs": 50,
+      "ag": "sova",
+      "kast": 100,
+      "hs": 100,
       "fk": 0,
       "fd": 0
      },
@@ -352,16 +353,19 @@
       "d": 1,
       "a": 0,
       "ag": "chamber",
+      "kast": 100,
       "hs": 0,
       "fk": 0,
       "fd": 0
      },
      {
-      "n": "2GE",
-      "k": 0,
-      "d": 0,
+      "n": "Papi",
+      "k": 1,
+      "d": 1,
       "a": 0,
-      "ag": "sova",
+      "ag": "omen",
+      "kast": 100,
+      "hs": 33,
       "fk": 0,
       "fd": 0
      },
@@ -371,6 +375,7 @@
       "d": 1,
       "a": 2,
       "ag": "sage",
+      "kast": 100,
       "hs": 0,
       "fk": 0,
       "fd": 0
@@ -381,6 +386,7 @@
       "d": 1,
       "a": 0,
       "ag": "neon",
+      "kast": 100,
       "fk": 0,
       "fd": 1
      }
@@ -388,11 +394,23 @@
     "b": [
      {
       "n": "PTC",
-      "k": 1,
+      "k": 2,
       "d": 0,
       "a": 2,
       "ag": "omen",
-      "hs": 67,
+      "kast": 100,
+      "hs": 60,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Laz",
+      "k": 1,
+      "d": 0,
+      "a": 1,
+      "ag": "cypher",
+      "kast": 100,
+      "hs": 33,
       "fk": 0,
       "fd": 0
      },
@@ -402,6 +420,7 @@
       "d": 1,
       "a": 0,
       "ag": "neon",
+      "kast": 100,
       "hs": 100,
       "fk": 1,
       "fd": 0
@@ -412,25 +431,18 @@
       "d": 1,
       "a": 0,
       "ag": "sova",
+      "kast": 100,
       "hs": 100,
-      "fk": 0,
-      "fd": 0
-     },
-     {
-      "n": "Laz",
-      "k": 0,
-      "d": 0,
-      "a": 0,
-      "ag": "cypher",
       "fk": 0,
       "fd": 0
      },
      {
       "n": "NIZ",
       "k": 0,
-      "d": 0,
+      "d": 1,
       "a": 0,
       "ag": "sage",
+      "kast": 100,
       "fk": 0,
       "fd": 0
      }
@@ -440,7 +452,15 @@
     "JADE",
     "SP"
    ],
-   "plm": "Sunset"
+   "plm": "Sunset",
+   "rd": [
+    [
+     "b",
+     "d",
+     "c"
+    ]
+   ],
+   "rdm": "Sunset"
   }
  ],
  "upcoming": [
@@ -8721,7 +8741,7 @@
   {
    "t": "MIBR GC parts ways with head coach pleets",
    "d": "After just over a year with MIBR GC, pleets has departed.",
-   "ts": 1796644800000,
+   "ts": 1796731200000,
    "url": "https://www.vlr.gg/798949/mibr-gc-parts-ways-with-head-coach-pleets"
   },
   {
