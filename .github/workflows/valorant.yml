@@ -30,7 +30,8 @@ jobs:
           while true; do
             node scripts/valorant.mjs || echo 'scrape failed, will retry'
             node scripts/newsimg.mjs || echo 'news images failed, will retry'
-            git add data/valorant.json data/newsimg.json 2>/dev/null || git add data/valorant.json
+            node scripts/stocks.mjs || echo 'stock lines failed, will retry'
+            git add data/valorant.json data/newsimg.json data/stocks.json 2>/dev/null || git add data/valorant.json
             git diff --cached --quiet || (git commit -m "Update Valorant data" && git pull --rebase -q && git push -q) || echo 'push failed, will retry next loop'
             WAIT=$(node -e "try{const j=require('./data/valorant.json'),n=Date.now();console.log(j.live.length||j.upcoming.some(m=>m.ts-n<30*60000&&m.ts-n>-36e5)?90:300)}catch{console.log(300)}")
             [ $((SECONDS+WAIT+60)) -lt $END ] || break
