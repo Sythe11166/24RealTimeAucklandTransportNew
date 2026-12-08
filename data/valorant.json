@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:53:07.191Z",
+ "updated": "2026-12-08T06:54:44.251Z",
  "live": [
   {
    "id": "798085",
@@ -21,7 +21,7 @@
     {
      "n": "Haven",
      "a": 1,
-     "b": 0,
+     "b": 1,
      "st": "l"
     },
     {
@@ -303,55 +303,56 @@
    "pl": {
     "a": [
      {
+      "n": "YESicaN",
+      "k": 4,
+      "d": 1,
+      "a": 1,
+      "ag": "breach",
+      "kast": 100,
+      "hs": 44,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "twilight",
       "k": 2,
-      "d": 0,
+      "d": 1,
       "a": 0,
       "ag": "neon",
-      "kast": 100,
+      "kast": 50,
       "hs": 67,
       "fk": 0,
       "fd": 0
      },
      {
-      "n": "YESicaN",
-      "k": 2,
-      "d": 0,
-      "a": 1,
-      "ag": "breach",
+      "n": "f1cio",
+      "k": 1,
+      "d": 1,
+      "a": 2,
+      "ag": "astra",
       "kast": 100,
-      "hs": 75,
+      "hs": 0,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Nia",
       "k": 1,
-      "d": 1,
+      "d": 2,
       "a": 0,
       "ag": "yoru",
-      "kast": 100,
+      "kast": 50,
       "hs": 100,
       "fk": 1,
-      "fd": 0
-     },
-     {
-      "n": "f1cio",
-      "k": 0,
-      "d": 0,
-      "a": 2,
-      "ag": "astra",
-      "kast": 100,
-      "fk": 0,
-      "fd": 0
+      "fd": 1
      },
      {
       "n": "deviceHP",
       "k": 0,
-      "d": 0,
+      "d": 1,
       "a": 0,
       "ag": "cypher",
-      "kast": 100,
+      "kast": 50,
       "fk": 0,
       "fd": 0
      }
@@ -359,50 +360,55 @@
     "b": [
      {
       "n": "k1ngkappa",
-      "k": 1,
-      "d": 1,
-      "a": 0,
+      "k": 3,
+      "d": 2,
+      "a": 1,
       "ag": "cypher",
       "kast": 100,
-      "hs": 0,
-      "fk": 0,
+      "hs": 11,
+      "fk": 1,
       "fd": 0
      },
      {
       "n": "ValdyN",
-      "k": 0,
+      "k": 1,
       "d": 1,
       "a": 0,
       "ag": "phoenix",
-      "fk": 0,
-      "fd": 0
-     },
-     {
-      "n": "Lilo",
-      "k": 0,
-      "d": 1,
-      "a": 0,
-      "ag": "sova",
+      "kast": 50,
+      "hs": 0,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Madelyn",
-      "k": 0,
+      "k": 1,
       "d": 1,
       "a": 1,
       "ag": "omen",
       "kast": 100,
-      "hs": 0,
+      "hs": 40,
       "fk": 0,
       "fd": 1
      },
      {
+      "n": "Lilo",
+      "k": 1,
+      "d": 2,
+      "a": 0,
+      "ag": "sova",
+      "kast": 50,
+      "hs": 100,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "artaa",
       "k": 0,
-      "d": 1,
+      "d": 2,
       "a": 0,
       "ag": "neon",
+      "kast": 50,
       "fk": 0,
       "fd": 0
      }
@@ -418,6 +424,11 @@
      "a",
      "e",
      "t"
+    ],
+    [
+     "b",
+     "d",
+     "c"
     ]
    ],
    "rdm": "Haven"
@@ -9645,7 +9656,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796442900000
+   "ts": 1796439300000
   },
   {
    "id": "794182",
@@ -13788,7 +13799,7 @@
  "patch": {
   "p": "13.11",
   "ts": 1795481049000,
-  "chk": 1796709272883,
+  "chk": 1796712884247,
   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/"
  }
 }
