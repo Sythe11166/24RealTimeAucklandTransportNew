@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:04:35.266Z",
+ "updated": "2026-12-08T06:06:11.259Z",
  "live": [
   {
    "id": "798085",
@@ -14,7 +14,7 @@
    "mp": [
     {
      "n": "Lotus",
-     "a": 0,
+     "a": 1,
      "b": 0,
      "st": "l"
     },
@@ -73,46 +73,109 @@
    "pl": {
     "a": [
      {
-      "n": "twilight",
-      "ag": ""
+      "n": "Nia",
+      "k": 3,
+      "d": 0,
+      "a": 1,
+      "ag": "waylay",
+      "kast": 100,
+      "hs": 75,
+      "fk": 1,
+      "fd": 0
      },
      {
-      "n": "YESicaN",
-      "ag": ""
+      "n": "twilight",
+      "k": 1,
+      "d": 0,
+      "a": 0,
+      "ag": "tejo",
+      "kast": 100,
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "deviceHP",
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "viper",
+      "kast": 100,
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "f1cio",
-      "ag": ""
+      "k": 0,
+      "d": 0,
+      "a": 0,
+      "ag": "omen",
+      "kast": 100,
+      "fk": 0,
+      "fd": 0
      },
      {
-      "n": "bucute",
-      "ag": ""
-     },
-     {
-      "n": "Nia",
-      "ag": ""
+      "n": "YESicaN",
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "breach",
+      "kast": 100,
+      "fk": 0,
+      "fd": 0
      }
     ],
     "b": [
      {
-      "n": "k1ngkappa",
-      "ag": ""
-     },
-     {
       "n": "ValdyN",
-      "ag": ""
-     },
-     {
-      "n": "Lilo",
-      "ag": ""
-     },
-     {
-      "n": "Madelyn",
-      "ag": ""
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "fade",
+      "kast": 100,
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "artaa",
-      "ag": ""
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 50,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "k1ngkappa",
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "vyse",
+      "fk": 0,
+      "fd": 1
+     },
+     {
+      "n": "Lilo",
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "waylay",
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Madelyn",
+      "k": 0,
+      "d": 1,
+      "a": 1,
+      "ag": "omen",
+      "kast": 100,
+      "fk": 0,
+      "fd": 0
      }
     ]
    },
@@ -120,7 +183,15 @@
     "FCY",
     "MNM"
    ],
-   "nk": 1
+   "plm": "Lotus",
+   "rd": [
+    [
+     "a",
+     "d",
+     "c"
+    ]
+   ],
+   "rdm": "Lotus"
   }
  ],
  "upcoming": [
@@ -8894,7 +8965,7 @@
   "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-  "at": 1796709659520,
+  "at": 1796709969975,
   "r": [
    {
     "r": "Round 1 (0-0)",
