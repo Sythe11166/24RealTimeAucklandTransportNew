@@ -537,17 +537,25 @@ main.noq #q{display:none}
 .nnew i{width:.5em;height:.5em;border-radius:50%;background:#ff453a;box-shadow:0 0 0 .18em rgba(255,69,58,.3)}
 #nb .nwgo{margin:0 0 0 auto;flex:none;padding:.42em 1.2em;border-radius:999px;font-size:1em;font-weight:700;color:#fff;background:rgba(58,58,64,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.25)}
 #nw .nwe{color:#fff}
+/* frost: a pre-drawn blurred copy of the photo, masked to the lower part; tint follows the photo's brightness */
+#nwbg i::after{display:none}
+#nwbg .nfz{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 36%,rgba(0,0,0,.6) 50%,#000 64%);mask-image:linear-gradient(to bottom,transparent 36%,rgba(0,0,0,.6) 50%,#000 64%)}
+#nwbg .nfz.lo{inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);filter:blur(5px)}
+#nwbg i::before{z-index:2;background:linear-gradient(to bottom,rgba(0,0,0,var(--ntt,.38)) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 44%,rgba(0,0,0,var(--nt,.28)) 70%,rgba(0,0,0,calc(var(--nt,.28) + .08)) 100%)}
+#nwbg i.art{background-repeat:no-repeat;background-size:auto 62%,cover;background-position:right 7% top 14%,center}
+/* the story type: a solid colour pill, readable on any photo */
+.nwlg{align-items:center}
+.nwlg em{padding:.3em .8em;border-radius:999px;background:var(--pc);color:#fff;font-size:.86em;font-weight:750;letter-spacing:.01em;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+
 /* ---------- news card, Apollo style: photo, a soft frosted blur behind the words, moderate text ---------- */
-#nwbg i::after{-webkit-mask-image:linear-gradient(to bottom,transparent 38%,rgba(0,0,0,.55) 52%,#000 66%);mask-image:linear-gradient(to bottom,transparent 38%,rgba(0,0,0,.55) 52%,#000 66%);filter:blur(26px) saturate(1.15) brightness(.97)}
-#nwbg i::before{background:linear-gradient(to bottom,rgba(0,0,0,.36) 0,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 46%,rgba(0,0,0,.22) 100%)}
 #nb .nws{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding:.2em .25em}
-.nwtop{font-size:clamp(13px,min(6.4cqh,2.5cqw),19px);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.nwtop{font-size:clamp(13px,min(6.4cqh,2.5cqw),19px);text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35)}
 .nwlg{display:flex;align-items:baseline;gap:.7em;min-width:0}.nwlg b{font-weight:850;letter-spacing:-.01em;font-size:1.18em}.nwlg em{font-style:normal;font-weight:700;font-size:.86em;color:color-mix(in srgb,var(--pc) 55%,#fff);white-space:nowrap}
 .nwtm{font-weight:500}
 .nwbot{display:flex;align-items:flex-end;justify-content:space-between;gap:1.2em;min-width:0}
 .nwtx{min-width:0;flex:1}
 #nd{display:none!important}
-#nb .nws h3{margin:0;font-size:clamp(19px,min(10.5cqh,4.3cqw),36px);font-weight:700;line-height:1.12;letter-spacing:-.02em;text-shadow:0 1px 10px rgba(0,0,0,.28);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#nb .nws h3{margin:0;font-size:clamp(19px,min(10.5cqh,4.3cqw),36px);font-weight:700;line-height:1.12;letter-spacing:-.02em;text-shadow:0 1px 2px rgba(0,0,0,.3),0 2px 14px rgba(0,0,0,.3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #nb .nws p{margin-top:.35em;font-size:clamp(14px,min(6.6cqh,2.7cqw),22px);font-weight:500;line-height:1.25;color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,0,0,.3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #nb .nwgo{flex:none;margin:0;padding:.55em 1.35em;font-size:clamp(13px,min(6.2cqh,2.4cqw),19px);font-weight:600;color:#fff;background:rgba(110,102,110,.55);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 6px 18px rgba(0,0,0,.22)}
 @container (max-height:230px){#nb .nws p{display:none}}
@@ -1215,8 +1223,8 @@ if(LS.g('nwq_v','')!=='1'){LS.s('cardq','0');LS.s('nwq_v','1')}   /* news and qu
    The story's photo fills the card, softly blurred and darkened at the bottom so the headline sits on it clearly.
    Top left: the source; top right: when it was published. Under the headline: coloured pills (what kind of story, how new)
    and a Read button. A story without a photo gets a dark background in its source's colours instead. */
-const NCAT={national:['New Zealand','#40c8e0'],world:['World','#bf5af2'],business:['Business','#30d158'],political:['Politics','#ff6482'],ldr:['Local','#ffd60a']};
-const nwKind=n=>n.tr?['Transit','#2fd5b4']:/Patch/.test(n.src||'')?['Patch notes','#ffd60a']:/Roster/.test(n.src||'')?['Roster move','#ff9f0a']:/Valorant/.test(n.src||'')?['Valorant','#ff4655']:NCAT[n.cat]||['News','#8e8e93'];
+const NCAT={national:['New Zealand','#0a84ff'],world:['World','#8e4dff'],business:['Business','#1f9d55'],political:['Politics','#e0344c'],ldr:['Local','#c27c0e']};
+const nwKind=n=>n.tr?['Transit','#0f9d8a']:/Patch/.test(n.src||'')?['Patch notes','#c27c0e']:/Roster/.test(n.src||'')?['Roster move','#e8650f']:/Valorant/.test(n.src||'')?['Valorant','#e8303f']:NCAT[n.cat]||['News','#636366'];
 const nwLogo=n=>{const s=String(n.src||'');if(/Patch/.test(s))return'VALORANT';if(/Valorant/.test(s))return'VLR.gg';const m=/^Transit · (.+)$/.exec(s);return m?m[1]:s||'News'};
 function nwWhen(n){if(!n.dt)return n.ago||'';const d=new Date(n.dt),t=d.toLocaleTimeString('en-NZ',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).replace(' ','').toLowerCase();
   return F5.format(d)===F5.format(new Date())?(Date.now()-n.dt<36e5?n.ago:'Today, '+t):d.toLocaleDateString('en-NZ',{timeZone:TZ,weekday:'short',day:'numeric',month:'short'})}
@@ -1227,13 +1235,31 @@ function nwCard(n){
   return '<div class="nws"><div class="nwtop"><span class="nwlg"><b>'+esc(nwLogo(n))+'</b><em style="--pc:'+k[1]+'">'+esc(k[0])+'</em></span><span class="nwtm">'+esc(nwWhen(n))+'</span></div>'+
     '<div class="nwbot"><div class="nwtx"><h3>'+esc(n.t)+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div><a class="nwgo" href="'+esc(safeUrl(n.l))+'" target="_blank" rel="noopener">Read more</a></div></div>';
 }
-/* the photo layer: two slots that cross-fade; a photo is only shown once it has loaded (no flash, no broken image) */
-function nwBg(u){NW.want=u;const L=[...$('nwbg').children],cur=L.find(x=>x.classList.contains('on'));if((cur?cur.dataset.u:'')===u&&(u||!cur))return;
-  if(!u){L.forEach(x=>x.classList.remove('on'));$('nw').classList.remove('img');return}
-  const im=new Image();im.onload=()=>{if(NW.want!==u)return;const nx=cur===L[0]?L[1]:L[0];nx.style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';nx.dataset.u=u;nx.classList.add('on');if(cur)cur.classList.remove('on');$('nw').classList.add('img')};
-  im.onerror=()=>{if(NW.want!==u)return;L.forEach(x=>x.classList.remove('on'));$('nw').classList.remove('img')};im.src=u}
-async function newsImg(){try{const r=await fetch('data/newsimg.json',{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};D['news photos']=Object.values(NW.img).filter(Boolean).length+' stories have a photo'}}catch(e){}}
-rotor('nw','nb','nd',nwCard,14000,{tr:'tr-flip',show:n=>{nwBg(n.err||n.qt?'':(NW.img||{})[n.l]||'');$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
+/* the photo layer: two slots that cross-fade; a photo only appears once it has loaded (no flash, no broken image).
+   The frost is drawn once per photo onto a small canvas (blurred, with the sharp photo underneath so no edge ever fades),
+   then masked to the bottom of the card. The tint under the words follows how bright that part of the photo is. */
+const CANF=(()=>{try{return 'filter' in document.createElement('canvas').getContext('2d')}catch(e){return false}})();
+const imgOf=n=>{if(!n||!n.l)return null;const v=(NW.img||{})[n.l];return !v?null:typeof v==='string'?{u:v}:v.u?v:null};
+function nwFrost(slot,im){slot.querySelectorAll('canvas').forEach(c=>c.remove());const b=$('nw'),k=CANF?3:10,W=Math.max(16,Math.round(b.clientWidth/k)),H=Math.max(10,Math.round(b.clientHeight/k));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),iw=im.naturalWidth||1,ih=im.naturalHeight||1;
+  const draw=z=>{const s=Math.max(W/iw,H/ih)*z,w=iw*s,h=ih*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h)};
+  try{draw(1);if(CANF){x.filter='blur('+Math.round(9*3/k)+'px) saturate(1.15)';draw(1.12);x.filter='none'}}catch(e){return}
+  c.className='nfz'+(CANF?'':' lo');slot.appendChild(c)}
+function nwArt(n){/* Valorant story without a photo: the team it's about, as a big logo on Valorant colours */
+  if(!/Valorant/.test(n.src||''))return '';const T=String(n.t||'').toLowerCase();
+  const nm=Object.keys(VAL.logos||{}).filter(x=>x.length>2&&T.includes(x.toLowerCase())).sort((a,b)=>b.length-a.length)[0];return nm?VAL.logos[nm]:''}
+function nwBg(n){const P=imgOf(n),art=!P&&n?nwArt(n):'',u=P?P.u:art,key=u+(art?'|art':'');NW.want=key;
+  const L=[...$('nwbg').children],cur=L.find(x=>x.classList.contains('on'));if((cur?cur.dataset.k:'')===key&&(key||!cur))return;
+  const off=()=>{L.forEach(x=>x.classList.remove('on'));$('nw').classList.remove('img')};
+  if(!u)return off();
+  const im=new Image();im.onload=()=>{if(NW.want!==key)return;const nx=cur===L[0]?L[1]:L[0];
+    nx.classList.toggle('art',!!art);nx.style.backgroundImage=art?'url("'+u.replace(/"/g,'%22')+'"),linear-gradient(135deg,#4a0f1c,#141922 70%)':'url("'+u.replace(/"/g,'%22')+'")';
+    const bl=P&&P.b!=null?P.b:.5,tl=P&&P.t!=null?P.t:.5;nx.style.setProperty('--nt',Math.min(.68,Math.max(.2,.2+(bl-.3)*.85)).toFixed(2));nx.style.setProperty('--ntt',Math.min(.62,Math.max(.42,.42+(tl-.4)*.6)).toFixed(2));
+    if(art)nx.querySelectorAll('canvas').forEach(c=>c.remove());else nwFrost(nx,im);
+    nx.dataset.k=key;nx.classList.add('on');if(cur)cur.classList.remove('on');$('nw').classList.add('img')};
+  im.onerror=()=>{if(NW.want===key)off()};im.src=u}
+async function newsImg(){try{const r=await fetch('data/newsimg.json',{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo'}}catch(e){}}
+rotor('nw','nb','nd',nwCard,14000,{tr:'tr-flip',show:n=>{nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
 $('vg').addEventListener('click',e=>{
   if(e.target.closest('#vgm')){e.stopPropagation();navOpen('home');return}
   if(e.target.closest('#vgs')){vdTouch();
@@ -1275,7 +1301,6 @@ function newsRender(){
   if(T.length){const tt=new Set(T.map(x=>x.t));R=R.filter(x=>!tt.has(x.t))}
   R.forEach((x,i)=>{L.push(x);if((i+1)%3===0){if(t<T.length)L.push(T[t++]);if(v<V.length)L.push(V[v++])}});
   while((t<T.length||v<V.length)&&L.length<18){if(t<T.length)L.push(T[t++]);if(v<V.length)L.push(V[v++])}
-  if(LS.g('cardq','1')==='0'&&L.length){const Q2=[];L.forEach((x,i)=>{Q2.push(x);if(i%4===3)Q2.push({qt:1,t:'q'+qKey})});if(L.length<4)Q2.push({qt:1,t:'q'+qKey});L.splice(0,L.length,...Q2)}
   if(L.length)setItems('nw',L);else if(NW.err)setItems('nw',[{err:NW.err}]);else if(!pgOn('nw','rnz')&&!T.length&&!V.length)setItems('nw',[{err:'no sections switched on'}]);
 }
 /* transit news: Greater Auckland, plus NZ transport stories (NZTA, Auckland Transport, KiwiRail, CRL) from RNZ and Google News */
