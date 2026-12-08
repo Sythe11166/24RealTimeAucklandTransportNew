@@ -755,6 +755,8 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(orientation:portrait){.nvw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"m m" "a b";font-size:calc(min(2.6cqh,2.75cqw)*var(--vf,1))}.nvw>.nvpp:first-child{grid-area:a}.nvw>.nvwm{grid-area:m}.nvw>.nvpp.r{grid-area:b}.nvw .nvsb{flex:none;height:11em}}
 /* the map pills double as map buttons in the wide summary; undo the old rail's hit-area styling */
 .nvmaps.mhit{position:static;inset:auto;z-index:auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.nvmaps.mhit button{height:2.3em}
+/* nothing below the score yet: the box grows into the space, logos and score get bigger */
+.nvroom .nvsb{flex:1 1 auto;height:auto;padding-top:2.4em}.nvroom .nvlg{width:5.4em;height:5.4em}.nvroom .nvn{font-size:4.6em}.nvroom .nvph{font-size:1.1em;margin-top:.6em}.nvroom .nvtm small{font-size:1.1em}.nvroom .nvtm{gap:.6em}
 /* leave room for the Menu button and page dots at the bottom of the card */
 #vgb .nvc{padding-bottom:2.7em;box-sizing:border-box}
 /* post-match page in the menu */
@@ -1573,8 +1575,9 @@ function nvRounds(m,rd,name,mapNo,live){rd=rd||[];if(!rd.length)return '';const 
     '<div class="nvtl" style="--ot:'+ot+'">'+lane('a',1)+lane('b',2)+'<s style="grid-area:1/14/3/15"></s></div></div>'}
 /* 1. live, compact */
 function nvLive(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp[li];
-  const rounds=nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true)||(m.vt&&m.vt.length?'<div class="nvnote">'+m.vt.map(v=>v[0]==='d'?'Decider '+esc(v[2]):esc(abbr(v[1]))+(v[0]==='x'?' ban ':' pick ')+esc(v[2])).join(' · ')+'</div>':'<div class="nvnote">Rounds appear once the map starts</div>');
-  return '<div class="vgp nvc" data-lid="'+esc(m.id)+'" style="'+nvCol(m)+'">'+nvMaps(m)+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)))+rounds+'</div>'}
+  /* before the first round is in, the score box takes the room the round lanes will use */
+  const rr=nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true),rounds=rr;   /* the veto is in the wide view */
+  return '<div class="vgp nvc'+(rr?'':' nvroom')+'" data-lid="'+esc(m.id)+'" style="'+nvCol(m)+'">'+nvMaps(m)+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)))+rounds+'</div>'}
 /* 2. next match: fight-card */
 const nvCdHtml=ts=>{const mn=Math.max(0,Math.round((ts-Date.now())/6e4)),d=Math.floor(mn/1440),h=Math.floor(mn%1440/60),m=mn%60;
   return mn<=0?'<b>Starting</b>':d?'<b>'+d+'</b><span>d</span><b>'+h+'</b><span>hr</span>':h?'<b>'+h+'</b><span>hr</span><b>'+m+'</b><span>min</span>':'<b>'+m+'</b><span>min</span>'};
@@ -1598,7 +1601,8 @@ function nvMvpHtml(m){const p=nvMvp(m);if(!p)return '';const g=nvAg(p.ag);
   return '<div class="nvmvp" style="--g1:'+g[0]+';--g2:'+g[1]+'">'+(p.ag?'<span class="nvagi"><img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy" decoding="async"></span>':'')+
     '<div class="nvmv"><em>Match MVP</em><b>'+esc(p.n)+'</b><span>'+esc(sn(p.t))+(p.ag?' · '+esc(nvAgName(p.ag)):'')+'</span></div><div class="nvms"><i><b class="num">'+p.r.toFixed(2)+'</b>Rating</i><i><b class="num">'+p.k+'</b>Kills</i></div></div>'}
 function nvResult(m){const A=+m.sa,B=+m.sb,maps=m.sm&&m.sm.length?m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'})):(m.mp||[]).filter(x=>x.a!=null).map(x=>({...x,st:'d'}));
-  return '<div class="vgp nvc nvres'+(m.sm&&m.sm.length?' vtap':'')+'"'+(m.sm&&m.sm.length?' data-rid="'+esc(m.id)+'"':'')+' style="'+nvCol(m)+'">'+nvMaps(m,maps)+nvBox(m,nvScore(m.sa,m.sb,'Final · '+nvStage(m)),{dimA:B>A,dimB:A>B})+nvMvpHtml(m)+'</div>'}
+  const mv=nvMvpHtml(m);
+  return '<div class="vgp nvc nvres'+(mv?'':' nvroom')+(m.sm&&m.sm.length?' vtap':'')+'"'+(m.sm&&m.sm.length?' data-rid="'+esc(m.id)+'"':'')+' style="'+nvCol(m)+'">'+nvMaps(m,maps)+nvBox(m,nvScore(m.sa,m.sb,'Final · '+nvStage(m)),{dimA:B>A,dimB:A>B})+mv+'</div>'}
 /* 4. the wide live view: both teams' players either side of the score */
 const nvPl=(p,c,r)=>{if(!p||!p.length)return '';const top=Math.max(...p.map(x=>x.k||0));
   return p.map(x=>'<div class="nvpr'+((x.k||0)===top?' top':'')+'"><span class="nvag">'+(x.ag?'<img src="'+esc(agUrl(x.ag))+'" alt="" loading="lazy" decoding="async">':'')+'</span><em>'+esc(x.n)+'</em><span class="k num">'+(x.k??'–')+'<s> / </s>'+(x.d??'–')+(x.a!=null?'<s> / </s>'+x.a:'')+'</span></div>').join('')};
