@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T09:30:26.945Z",
+ "updated": "2026-12-08T09:32:03.674Z",
  "live": [
   {
    "id": "798086",
@@ -14,7 +14,7 @@
    "mp": [
     {
      "n": "Bind",
-     "a": 4,
+     "a": 5,
      "b": 7,
      "st": "l"
     },
@@ -78,22 +78,22 @@
     "a": [
      {
       "n": "Nexi",
-      "k": 10,
+      "k": 12,
       "d": 7,
       "a": 1,
       "ag": "chamber",
-      "kast": 73,
-      "hs": 11,
+      "kast": 75,
+      "hs": 10,
       "fk": 1,
       "fd": 2
      },
      {
       "n": "Papi",
       "k": 9,
-      "d": 6,
+      "d": 7,
       "a": 2,
       "ag": "viper",
-      "kast": 64,
+      "kast": 58,
       "hs": 47,
       "fk": 1,
       "fd": 1
@@ -101,22 +101,22 @@
      {
       "n": "2GE",
       "k": 8,
-      "d": 9,
+      "d": 10,
       "a": 1,
       "ag": "skye",
-      "kast": 82,
+      "kast": 83,
       "hs": 38,
       "fk": 1,
       "fd": 2
      },
      {
       "n": "Georggyyy",
-      "k": 6,
-      "d": 9,
+      "k": 7,
+      "d": 10,
       "a": 9,
       "ag": "brimstone",
-      "kast": 91,
-      "hs": 26,
+      "kast": 92,
+      "hs": 22,
       "fk": 0,
       "fd": 1
      },
@@ -126,7 +126,7 @@
       "d": 10,
       "a": 3,
       "ag": "waylay",
-      "kast": 73,
+      "kast": 67,
       "hs": 33,
       "fk": 1,
       "fd": 2
@@ -134,12 +134,23 @@
     ],
     "b": [
      {
+      "n": "Laz",
+      "k": 10,
+      "d": 7,
+      "a": 0,
+      "ag": "vyse",
+      "kast": 83,
+      "hs": 47,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "Kadoom",
       "k": 10,
       "d": 9,
       "a": 1,
       "ag": "raze",
-      "kast": 64,
+      "kast": 58,
       "hs": 18,
       "fk": 2,
       "fd": 1
@@ -148,9 +159,9 @@
       "n": "Apinya",
       "k": 9,
       "d": 9,
-      "a": 3,
+      "a": 4,
       "ag": "fade",
-      "kast": 82,
+      "kast": 83,
       "hs": 33,
       "fk": 1,
       "fd": 2
@@ -158,32 +169,21 @@
      {
       "n": "NIZ",
       "k": 8,
-      "d": 9,
-      "a": 4,
+      "d": 10,
+      "a": 5,
       "ag": "brimstone",
-      "kast": 82,
-      "hs": 30,
+      "kast": 83,
+      "hs": 26,
       "fk": 1,
-      "fd": 0
-     },
-     {
-      "n": "Laz",
-      "k": 7,
-      "d": 6,
-      "a": 0,
-      "ag": "vyse",
-      "kast": 82,
-      "hs": 43,
-      "fk": 0,
       "fd": 0
      },
      {
       "n": "PTC",
       "k": 7,
-      "d": 6,
+      "d": 7,
       "a": 4,
       "ag": "deadlock",
-      "kast": 82,
+      "kast": 75,
       "hs": 25,
       "fk": 4,
       "fd": 1
@@ -245,6 +245,11 @@
      "b",
      "t",
      "c"
+    ],
+    [
+     "a",
+     "e",
+     "t"
     ],
     [
      "a",
@@ -8855,7 +8860,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796722033686,
+  "at": 1796722322374,
   "r": [
    {
     "r": "Upper Quarterfinals",
