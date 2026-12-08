@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:59:35.176Z",
+ "updated": "2026-12-08T07:01:12.785Z",
  "live": [
   {
    "id": "798085",
@@ -21,7 +21,7 @@
     {
      "n": "Haven",
      "a": 1,
-     "b": 3,
+     "b": 4,
      "st": "l"
     },
     {
@@ -304,33 +304,33 @@
     "a": [
      {
       "n": "YESicaN",
-      "k": 5,
-      "d": 4,
+      "k": 7,
+      "d": 5,
       "a": 1,
       "ag": "breach",
-      "kast": 75,
-      "hs": 36,
+      "kast": 60,
+      "hs": 47,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "twilight",
       "k": 2,
-      "d": 4,
+      "d": 5,
       "a": 1,
       "ag": "neon",
-      "kast": 50,
+      "kast": 40,
       "hs": 38,
       "fk": 0,
-      "fd": 0
+      "fd": 1
      },
      {
       "n": "f1cio",
       "k": 2,
-      "d": 4,
+      "d": 5,
       "a": 2,
       "ag": "astra",
-      "kast": 75,
+      "kast": 60,
       "hs": 0,
       "fk": 0,
       "fd": 1
@@ -338,21 +338,21 @@
      {
       "n": "Nia",
       "k": 1,
-      "d": 5,
-      "a": 0,
+      "d": 6,
+      "a": 1,
       "ag": "yoru",
-      "kast": 25,
-      "hs": 67,
+      "kast": 20,
+      "hs": 75,
       "fk": 1,
       "fd": 1
      },
      {
       "n": "deviceHP",
       "k": 0,
-      "d": 3,
+      "d": 4,
       "a": 1,
       "ag": "cypher",
-      "kast": 50,
+      "kast": 60,
       "hs": 100,
       "fk": 0,
       "fd": 2
@@ -363,56 +363,56 @@
       "n": "k1ngkappa",
       "k": 8,
       "d": 2,
-      "a": 2,
+      "a": 3,
       "ag": "cypher",
       "kast": 100,
-      "hs": 28,
+      "hs": 24,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "ValdyN",
-      "k": 6,
-      "d": 1,
-      "a": 1,
+      "k": 7,
+      "d": 2,
+      "a": 2,
       "ag": "phoenix",
-      "kast": 75,
-      "hs": 30,
+      "kast": 80,
+      "hs": 36,
       "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Lilo",
+      "k": 4,
+      "d": 3,
+      "a": 1,
+      "ag": "sova",
+      "kast": 80,
+      "hs": 100,
+      "fk": 2,
+      "fd": 0
+     },
+     {
+      "n": "artaa",
+      "k": 3,
+      "d": 2,
+      "a": 0,
+      "ag": "neon",
+      "kast": 80,
+      "hs": 0,
+      "fk": 1,
       "fd": 0
      },
      {
       "n": "Madelyn",
       "k": 3,
-      "d": 2,
-      "a": 5,
+      "d": 3,
+      "a": 6,
       "ag": "omen",
       "kast": 100,
-      "hs": 38,
+      "hs": 36,
       "fk": 1,
       "fd": 1
-     },
-     {
-      "n": "Lilo",
-      "k": 2,
-      "d": 3,
-      "a": 1,
-      "ag": "sova",
-      "kast": 75,
-      "hs": 100,
-      "fk": 1,
-      "fd": 0
-     },
-     {
-      "n": "artaa",
-      "k": 1,
-      "d": 2,
-      "a": 0,
-      "ag": "neon",
-      "kast": 75,
-      "hs": 0,
-      "fk": 1,
-      "fd": 0
      }
     ]
    },
@@ -440,6 +440,11 @@
     [
      "b",
      "e",
+     "c"
+    ],
+    [
+     "b",
+     "t",
      "c"
     ]
    ],
@@ -499,7 +504,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
-   "ts": 1796803200000,
+   "ts": 1796799600000,
    "url": "https://www.vlr.gg/798091/team-secret-x-boom-vs-godx-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
    "bo": "3",
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
@@ -517,7 +522,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796968800000,
+   "ts": 1796965200000,
    "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf"
   }
  ],
@@ -9217,7 +9222,7 @@
   "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs/playoffs",
   "rg": "Americas",
   "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-  "at": 1796712980238,
+  "at": 1796713271493,
   "r": [
    {
     "r": "Round 1 (0-0)",
@@ -9406,7 +9411,7 @@
    "b": "GODX",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
-   "ts": 1796803200000
+   "ts": 1796799600000
   },
   {
    "id": "795965",
@@ -9414,7 +9419,7 @@
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796968800000
+   "ts": 1796965200000
   }
  ],
  "fr": [
