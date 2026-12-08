@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:38:02.398Z",
+ "updated": "2026-12-08T07:39:40.338Z",
  "live": [
   {
    "id": "798085",
@@ -20,7 +20,7 @@
     },
     {
      "n": "Haven",
-     "a": 9,
+     "a": 10,
      "b": 12,
      "st": "l"
     },
@@ -308,19 +308,19 @@
       "d": 14,
       "a": 10,
       "ag": "astra",
-      "kast": 76,
+      "kast": 77,
       "hs": 31,
       "fk": 1,
       "fd": 2
      },
      {
       "n": "twilight",
-      "k": 20,
+      "k": 21,
       "d": 17,
       "a": 7,
       "ag": "neon",
-      "kast": 71,
-      "hs": 38,
+      "kast": 73,
+      "hs": 39,
       "fk": 2,
       "fd": 2
      },
@@ -341,7 +341,7 @@
       "d": 21,
       "a": 7,
       "ag": "yoru",
-      "kast": 62,
+      "kast": 64,
       "hs": 25,
       "fk": 3,
       "fd": 5
@@ -352,7 +352,7 @@
       "d": 16,
       "a": 5,
       "ag": "cypher",
-      "kast": 62,
+      "kast": 64,
       "hs": 32,
       "fk": 0,
       "fd": 4
@@ -365,7 +365,7 @@
       "d": 15,
       "a": 8,
       "ag": "cypher",
-      "kast": 76,
+      "kast": 77,
       "hs": 26,
       "fk": 2,
       "fd": 1
@@ -384,10 +384,10 @@
      {
       "n": "Lilo",
       "k": 16,
-      "d": 14,
+      "d": 15,
       "a": 2,
       "ag": "sova",
-      "kast": 71,
+      "kast": 73,
       "hs": 32,
       "fk": 2,
       "fd": 0
@@ -398,7 +398,7 @@
       "d": 16,
       "a": 22,
       "ag": "omen",
-      "kast": 76,
+      "kast": 77,
       "hs": 21,
       "fk": 4,
       "fd": 2
@@ -409,7 +409,7 @@
       "d": 14,
       "a": 8,
       "ag": "neon",
-      "kast": 90,
+      "kast": 91,
       "hs": 12,
       "fk": 5,
       "fd": 3
@@ -516,6 +516,11 @@
      "b",
      "b",
      "t"
+    ],
+    [
+     "a",
+     "d",
+     "c"
     ],
     [
      "a",
@@ -1151,7 +1156,7 @@
     ]
    ],
    "bo": "3",
-   "smt": 1796715059117,
+   "smt": 1796715576992,
    "et": 1796644391485,
    "tg": [
     "GODX",
@@ -9081,6 +9086,12 @@
  ],
  "news": [
   {
+   "t": "Brace yourselves: KRX signs winter",
+   "d": "The prospect is set to make his long-awaited debut.",
+   "ts": 1796644800000,
+   "url": "https://www.vlr.gg/798959/brace-yourselves-krx-signs-winter"
+  },
+  {
    "t": "MIBR GC parts ways with head coach pleets",
    "d": "After just over a year with MIBR GC, pleets has departed.",
    "ts": 1796644800000,
@@ -9109,12 +9120,6 @@
    "d": "A super team is brewing in China.",
    "ts": 1796472000000,
    "url": "https://www.vlr.gg/797837/d4v41-swaps-regions-joins-xi-lai-gaming"
-  },
-  {
-   "t": "Cloud9 exits Valorant",
-   "d": "After six years, Cloud9 steps away from competitive Valorant.",
-   "ts": 1796472000000,
-   "url": "https://www.vlr.gg/797828/cloud9-exits-valorant"
   }
  ],
  "logos": {
@@ -9681,7 +9686,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - Indonesia Qualifier",
-   "ts": 1796467200000
+   "ts": 1796463600000
   },
   {
    "id": "796849",
