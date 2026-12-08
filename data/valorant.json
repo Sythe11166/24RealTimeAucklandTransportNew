@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T12:50:38.262Z",
+ "updated": "2026-12-08T12:52:16.363Z",
  "live": [
   {
    "id": "798087",
@@ -15,7 +15,7 @@
     {
      "n": "Corrode",
      "a": 10,
-     "b": 8,
+     "b": 10,
      "st": "l"
     },
     {
@@ -79,10 +79,10 @@
      {
       "n": "endoist",
       "k": 18,
-      "d": 14,
+      "d": 15,
       "a": 9,
       "ag": "waylay",
-      "kast": 67,
+      "kast": 65,
       "hs": 35,
       "fk": 5,
       "fd": 6
@@ -90,10 +90,10 @@
      {
       "n": "doffy",
       "k": 18,
-      "d": 15,
+      "d": 16,
       "a": 10,
       "ag": "sage",
-      "kast": 94,
+      "kast": 90,
       "hs": 19,
       "fk": 1,
       "fd": 1
@@ -101,32 +101,32 @@
      {
       "n": "canady",
       "k": 13,
-      "d": 12,
+      "d": 13,
       "a": 10,
       "ag": "fade",
-      "kast": 89,
+      "kast": 80,
       "hs": 34,
       "fk": 1,
-      "fd": 0
+      "fd": 1
      },
      {
       "n": "aLerT",
       "k": 13,
-      "d": 15,
+      "d": 16,
       "a": 5,
       "ag": "omen",
-      "kast": 72,
-      "hs": 21,
+      "kast": 65,
+      "hs": 22,
       "fk": 1,
       "fd": 1
      },
      {
       "n": "Surf",
       "k": 10,
-      "d": 14,
+      "d": 16,
       "a": 8,
       "ag": "viper",
-      "kast": 89,
+      "kast": 80,
       "hs": 32,
       "fk": 2,
       "fd": 1
@@ -135,12 +135,12 @@
     "b": [
      {
       "n": "Hotsauz",
-      "k": 19,
+      "k": 20,
       "d": 13,
       "a": 6,
       "ag": "viper",
-      "kast": 78,
-      "hs": 27,
+      "kast": 80,
+      "hs": 28,
       "fk": 2,
       "fd": 1
      },
@@ -150,21 +150,32 @@
       "d": 13,
       "a": 6,
       "ag": "fade",
-      "kast": 78,
+      "kast": 80,
       "hs": 49,
       "fk": 2,
       "fd": 3
      },
      {
       "n": "13RD",
-      "k": 12,
+      "k": 15,
       "d": 16,
-      "a": 7,
+      "a": 9,
       "ag": "neon",
-      "kast": 72,
-      "hs": 40,
-      "fk": 2,
+      "kast": 75,
+      "hs": 37,
+      "fk": 3,
       "fd": 3
+     },
+     {
+      "n": "Wild0reoo",
+      "k": 12,
+      "d": 15,
+      "a": 13,
+      "ag": "omen",
+      "kast": 80,
+      "hs": 24,
+      "fk": 1,
+      "fd": 0
      },
      {
       "n": "marky",
@@ -172,21 +183,10 @@
       "d": 15,
       "a": 2,
       "ag": "yoru",
-      "kast": 56,
+      "kast": 60,
       "hs": 22,
       "fk": 2,
       "fd": 3
-     },
-     {
-      "n": "Wild0reoo",
-      "k": 10,
-      "d": 15,
-      "a": 13,
-      "ag": "omen",
-      "kast": 78,
-      "hs": 27,
-      "fk": 1,
-      "fd": 0
      }
     ]
    },
@@ -285,6 +285,16 @@
      "a",
      "d",
      "c"
+    ],
+    [
+     "b",
+     "e",
+     "t"
+    ],
+    [
+     "b",
+     "e",
+     "t"
     ]
    ],
    "rdm": "Corrode"
@@ -2585,7 +2595,7 @@
     ]
    ],
    "bo": "3",
-   "smt": 1796733849055,
+   "smt": 1796734333127,
    "et": 1796644391485,
    "tg": [
     "GODX",
@@ -8902,7 +8912,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796734044646,
+  "at": 1796734335009,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -9403,15 +9413,6 @@
    "sb": "3",
    "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
    "ts": 1796403000000
-  },
-  {
-   "id": "794137",
-   "a": "Eternal Fire",
-   "b": "PCIFIC Esports",
-   "sa": "3",
-   "sb": "1",
-   "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796399400000
   }
  ],
  "rd": [],
