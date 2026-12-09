@@ -31,11 +31,20 @@ const dec = s => s.replace(/&amp;/g, '&').replace(/&#0?38;/g, '&').replace(/&quo
 const abs = (u, base) => { if (!u) return ''; u = dec(u); if (u.startsWith('//')) u = 'https:' + u; try { u = new URL(u, base).href; } catch { return ''; } return /^https:\/\//.test(u) ? u : ''; };
 
 // article links: newest items of each feed, the Valorant news the other script collected, and the current patch notes
-const links = new Set();
+const links = new Set(), fromFeed = {};
 for (const f of FEEDS) {
   try {
     const x = await fetchT(f);
-    [...x.matchAll(/<item>[\s\S]*?<link>([\s\S]*?)<\/link>/g)].slice(0, 12).forEach(m => links.add(dec(m[1].replace(/<!\[CDATA\[|\]\]>/g, ''))));
+    [...x.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 12).forEach(m => {
+      const lm = m[1].match(/<link>([\s\S]*?)<\/link>/); if (!lm) return;
+      const l = dec(lm[1].replace(/<!\[CDATA\[|\]\]>/g, '')); links.add(l);
+      // Greater Auckland's site blocks GitHub's servers (403), but its feed carries the post's pictures:
+      // use the feed's own image (media/enclosure, else the first <img> in the post) so the article page is never needed
+      const md = m[1].match(/<(?:media:content|media:thumbnail|enclosure)[^>]+url=["']([^"']+)["']/i);
+      const im = md ? md[1] : (m[1].match(/<img[^>]+src=["']([^"']+)["']/i) || m[1].match(/&lt;img[^&]+?src=(?:&quot;|["'])([^"&]+)/i) || [])[1];
+      const u = im && abs(im, l);
+      if (u && !/gravatar|emoji|\/smilies\/|feeds\.feedburner|\.svg(\?|$)/i.test(u)) fromFeed[l] = u;
+    });
   } catch (e) { console.log('feed failed', f, e.message); }
 }
 try {
@@ -48,11 +57,12 @@ const pick = (h, url) => {
   if (/vlr\.gg/.test(url)) {   // first real picture inside the article body (not VLR's logo, flags or avatars)
     const i = h.search(/class="[^"]*article-body/);
     if (i < 0) return '';
-    for (const m of h.slice(i, i + 120000).matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) {
-      const u = abs(m[1], url);
-      if (u && !/\/img\/(vlr|base|icons?)\/|flags?\/|avatar|emoji|\.svg(\?|$)/i.test(u)) return u;
+    const out = [];
+    for (const m of h.slice(i, i + 120000).matchAll(/<img[^>]+src=["']([^"']+)["'][^>]*>/gi)) {
+      const u = abs(m[1], url), w = +(m[0].match(/width=["']?(\d+)/i) || [])[1] || 0;
+      if (u && !/\/img\/(vlr|base|icons?)\/|flags?\/|avatar|emoji|\.svg(\?|$)/i.test(u) && !(w && w < 300) && !out.includes(u)) out.push(u);
     }
-    return '';
+    return out;   // candidates, checked for real size below
   }
   const m = h.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)(?::src)?["'][^>]*>/i);
   const c = m && m[0].match(/content=["']([^"']+)["']/i);
@@ -69,17 +79,21 @@ const measure = async u => {
 };
 
 const norm = v => typeof v === 'string' ? { u: v } : (v || { u: '' });
+// VLR articles often open with team logos: take the first candidate that is a real picture (at least 500px wide, not square-ish small)
+const bigEnough = async u => { if (!sharp) return true; try { const m = await sharp(await fetchT(u, 15000, true)).metadata(); return (m.width || 0) >= 500 && (m.width || 0) / (m.height || 1) > 1.1; } catch { return false; } };
+const choose = async c => { if (!Array.isArray(c)) return c; for (const u of c.slice(0, 5)) if (await bigEnough(u)) return u; return ''; };
 const img = {}, seen = {}, now = Date.now(), todo = [];
 for (const l of links) {
   const o = old.img[l] !== undefined ? norm(old.img[l]) : null;
   // re-read: never seen, VLR's generic card from the old version, or a picture that was never measured
-  if (!o || /vlr\.gg\/img\/vlr\/card/.test(o.u) || (o.u && o.b === undefined && sharp)) todo.push(l);
+  if (fromFeed[l] && (!o || o.u !== fromFeed[l])) { img[l] = { u: fromFeed[l], ...(await measure(fromFeed[l])), f: 1 }; seen[l] = now; continue; }
+  if (!o || (/vlr\.gg/.test(l) && o.v !== 2) || (o.u && o.b === undefined && sharp && !o.f)) todo.push(l);
   else { img[l] = o; seen[l] = old.seen[l] || now; }
 }
 const batch = todo.slice(0, 30);
 for (let i = 0; i < batch.length; i += 5) {
   await Promise.all(batch.slice(i, i + 5).map(async l => {
-    try { const u = pick(await fetchT(l), l); img[l] = { u, ...(await measure(u)) }; seen[l] = now; }
+    try { const u = await choose(pick(await fetchT(l), l)); img[l] = { u, ...(await measure(u)), ...(/vlr\.gg/.test(l) ? { v: 2 } : {}) }; seen[l] = now; if (/vlr\.gg/.test(l)) console.log('vlr picture', l.split('/')[3], u || '(none)'); }
     catch (e) { console.log('article failed', l, e.message); const o = old.img[l]; if (o !== undefined) { img[l] = norm(o); seen[l] = old.seen[l] || now; } }
   }));
 }
