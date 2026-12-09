@@ -1309,13 +1309,16 @@ main>section.g,main>section.g#bus.quiet{box-shadow:0 14px 32px -12px rgba(0,0,0,
         <p class="st-f">Rain on the night screen. It’s drawn at a low frame rate to keep the iPad cool, and fades out by itself 2 hours after the night screen comes on.</p><input id="c_nr" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_rs" style="--n:3"><i class="st-th"></i><button type="button" data-v="wx">With the rain</button><button type="button" data-v="on">Every night</button><button type="button" data-v="off">Off</button></div></div>
         <p class="st-f">Rain sound. A real recording of rain at a window, played whenever rain is showing on the night screen (or every night). It fades in over 20 seconds, gets a little louder in heavier rain, and fades out with the picture after 2 hours. Playing a recording is very light work, and the sound system sleeps when it stops. Recording: “Rain (loopable)” by Ylmir, OpenGameArt, public domain.</p><input id="c_rs" type="hidden">
-        <div class="st-g st-gs"><div class="st-seg" data-t="c_rv" style="--n:3"><i class="st-th"></i><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_rv" style="--n:4"><i class="st-th"></i><button type="button" data-v="0">Very quiet</button><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
         <div class="st-g st-gs"><div class="st-seg" data-t="c_rt" style="--n:4"><i class="st-th"></i><button type="button" data-v="muffled">Muffled</button><button type="button" data-v="roof">Tin roof</button><button type="button" data-v="steady">Steady</button><button type="button" data-v="window">Window</button></div></div>
         <p class="st-f">Which rain. Muffled: rain outside, heard through the window and walls. Tin roof: drops drumming on an iron roof above the ceiling. Steady: an even, soft rain with every sharp drop smoothed out, the best for sleep. Window: the original recording, clearest. All four have the deep bass and sudden loud drops taken out, since those are what carry through walls and wake people.</p><input id="c_rt" type="hidden">
         <p class="st-f">Rain sound volume (the iPad’s own volume still applies). iPads only let a web page start sound after a tap, so after the dashboard reloads, tap the screen once.</p><input id="c_rv" type="hidden">
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_re" style="--n:4"><i class="st-th"></i><button type="button" data-v="1">After 1 hour</button><button type="button" data-v="2">2 hours</button><button type="button" data-v="3">3 hours</button><button type="button" data-v="at">At a time</button></div></div><input id="c_re" type="hidden">
+        <div class="st-g" id="stret"><label class="st-row"><span class="st-l">Rain stops at</span><input class="st-tm" id="k_re" type="time"></label></div>
+        <p class="st-f">When the rain (sound and picture) fades out, counted from when the night screen comes on, or at a set time. You can also change it for just tonight from your phone, and Restart starts the timer again.</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Control from your phone</span><span class="st-sw"><input type="checkbox" id="c_rm"><i></i></span></label>
         <div class="st-cx" id="strmx"><div><div class="st-rmq" id="strmq"></div><button class="st-act" id="strms" type="button">Send the link to your phone</button><button class="st-act" id="strmn" type="button">Make a new link (old phones stop working)</button></div></div></div>
-        <p class="st-f">Scan the code or send the link to your phone, open it, then Share → Add to Home Screen. From bed you can then play, pause or restart the rain, change the sound and volume, put the night screen up or down, and refresh the data. Commands go through ntfy.sh, a free message relay, locked with a key only your phone and this iPad have; the iPad only listens from 7pm until the night screen ends. If the dashboard has just reloaded, the iPad needs one tap on its screen before it can play sound.</p>
+        <p class="st-f" id="strmst" style="font-weight:600"></p><p class="st-f">Scan the code or send the link to your phone, open it, then Share → Add to Home Screen. From bed you can then play, pause or restart the rain, change the sound and volume, put the night screen up or down, and refresh the data. Commands go through ntfy.sh, a free message relay, locked with a key only your phone and this iPad have; the iPad only listens from 7pm until the night screen ends. If the dashboard has just reloaded, the iPad needs one tap on its screen before it can play sound.</p>
       </div>
       <div class="st-pane" data-p="pow" data-t="Power">
         <h1 class="st-lt">Power</h1>
@@ -1364,7 +1367,9 @@ function vhFit(){try{const p=document.createElement('div');p.style.cssText='posi
   const vh=p.clientHeight-(parseFloat(getComputedStyle(p).paddingTop)||0)-(parseFloat(getComputedStyle(p).paddingBottom)||0),st=parseFloat(getComputedStyle(p).paddingTop)||0,sb=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
   const gap=Math.round(vh-innerHeight),on=STANDALONE&&gap>2&&gap<=64;document.documentElement.classList.toggle('vhfit',on);document.documentElement.style.setProperty('--vhfit',(on?vh:innerHeight)+'px');
   D['screen fit']=(STANDALONE?'Home Screen app':'Safari')+' · window '+innerWidth+'×'+innerHeight+' · 100vh '+Math.round(vh)+' · screen '+screen.width+'×'+screen.height+' · safe area top '+st+' bottom '+sb+' · '+(on?'filled '+gap+'px gap':gap>64?'gap '+gap+'px too big, left alone':'no gap')}catch(e){}}
-vhFit();
+vhFit();[60,250,700,1500,3000,6000].forEach(t=>setTimeout(vhFit,t));   /* iPadOS reports the wrong height for a moment after launch */
+addEventListener('pageshow',()=>{vhFit();setTimeout(vhFit,400)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){vhFit();setTimeout(vhFit,500)}});
+addEventListener('orientationchange',()=>setTimeout(vhFit,350));if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(vhFit,100));
 function logErr(w,e){try{const m=String((e&&e.message)||e||'Unknown error').slice(0,160),loc=String((e&&e.stack)||'').split('\n').find(l=>/:\d+:\d+/.test(l))||'';ERRS.unshift({t:Date.now(),w,m,loc:loc.trim().replace(/^.*\//,'').slice(-40)});ERRS.length=Math.min(ERRS.length,30);D['error · '+w]=m;isoon()}catch(_){}}
 const safe=(w,f)=>{try{return f()}catch(e){logErr(w,e)}};
 /* one calm empty state for everything that's loading, missing a key, unavailable or simply has nothing to show */
@@ -2499,7 +2504,7 @@ function setDim(v){
   if(v===DM.on)return;DM.on=v;clearTimeout(setDim.t);
   if(v){niteRender();niteSky();$('nite').classList.add('on');
     /* 2-hour sleep timer for rain (picture and sound), counted from when the night started, so peeking at the widgets doesn't restart it */
-    if(!DM.n0)DM.n0=Date.now();const left=DM.n0+2*36e5-Date.now();$('nfx').classList.toggle('nrz',left<=0);clearTimeout(DM.rz);if(left>0)DM.rz=setTimeout(()=>{$('nfx').classList.add('nrz');safe('Rain sound',rsSync)},left);
+    if(!DM.n0)DM.n0=Date.now();rsTimer();
     setDim.t=setTimeout(()=>{if(DM.on)document.body.classList.add('nite')},1700)}
   else{document.body.classList.remove('nite');$('nite').classList.remove('on');ilRefreshAll();later(buses,600);later(()=>stocks(),1800);later(valData,3200);later(news,4400)}
   fxStart();safe('Rain sound',rsSync);
@@ -2508,12 +2513,19 @@ function setDim(v){
    It's decoded once, then played through one filter and one volume control, which is very little work for the iPad.
    The audio engine is suspended whenever the sound isn't playing, so nothing keeps running in the background. ---------- */
 const RS={force:null,ctx:null,buf:null,src:null,f:null,g:null,lock:true,ld:0,lv:-1,vol:-1,fo:0,st:0};
-const RSV={'1':.2,'2':.35,'3':.55};
+const RSV={'0':.1,'1':.2,'2':.35,'3':.55};
+/* when tonight's rain stops: a time you set for tonight (phone or night screen) wins; otherwise Settings → Night screen
+   (after 1, 2 or 3 hours from when the night started, or at a set clock time, e.g. 1:00am) */
+function rsEndAt(){if(!DM.n0)return 0;if(DM.end)return DM.end;const v=LS.g('rsend','2');
+  if(/^\d{1,2}:\d{2}$/.test(v)){const [h,m]=v.split(':').map(Number),st=new Date(DM.n0),p=prt(F2,st),start=(+p.hour%24)*60+ +p.minute+ +p.second/60;let d=h*60+m-start;if(d<=0)d+=1440;return DM.n0+d*6e4}
+  return DM.n0+(+v||2)*36e5}
+const rsOver=()=>!!DM.n0&&Date.now()>=rsEndAt();
+function rsTimer(){clearTimeout(DM.rz);const left=rsEndAt()-Date.now();$('nfx').classList.toggle('nrz',!!DM.n0&&left<=0);if(DM.n0&&left>0)DM.rz=setTimeout(()=>{$('nfx').classList.add('nrz');safe('Rain sound',rsSync);rmStatus(1)},Math.min(left,2147e6))}
 /* the four rain sounds (all made from the same public-domain recording, equally loud, bass and sharp peaks taken out for a shared flat) */
 const RST={muffled:'Muffled',roof:'Tin roof',steady:'Steady',window:'Window'};const rsType=()=>RST[LS.g('rstype','muffled')]?LS.g('rstype','muffled'):'muffled';
 function rsWant(){
   if(RS.force==='off')return 0;
-  if(DM.n0&&Date.now()-DM.n0>=2*36e5)return 0;                              /* the same 2-hour sleep timer as the picture */
+  if(rsOver())return 0;                              /* the same sleep timer as the picture */
   const m=LS.g('rsnd','wx'),a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
   if(RS.force!=='on'&&(m==='off'||!a||!b||!inWin(a,b)))return 0;
   if(RS.force==='on'){const f=fxFor(IS.W?WX.code:0);return f[0]==='rain'||f[0]==='storm'?Math.min(1,Math.max(.4,f[1]/300)):.55}
@@ -2541,7 +2553,7 @@ function rsUnlock(){const c=rsCtx();if(!c)return;
    Your phone and this iPad share a secret key (made here, handed to the phone in a link or QR code; the key sits after the "#",
    so it's never sent to any server). Commands travel through ntfy.sh, a free message relay, encrypted with that key
    (AES-GCM): the relay only sees scrambled text, and a message that wasn't made with the key is ignored. Each command carries a
-   time and a one-off id, so an old one can't be replayed. All the phone can do is play, pause, restart, change the sound or volume, show or hide the night screen, and refresh the data.
+   time and a one-off id, so an old one can't be replayed. All the phone can do is play, pause, restart, set when the rain stops, change the sound or volume, show or hide the night screen, and refresh the data.
    The iPad only listens in the evening and at night (7pm until the night screen ends) or while rain is playing. */
 const RM={es:null,key:null,seen:new Set(),last:''};
 const b64u={e:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),d:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0))};
@@ -2551,35 +2563,50 @@ async function rmOpen(s){const p=s.split('.'),k=await rmKey();return JSON.parse(
 function rmLink(reset){if(reset||!LS.g('rmk')){const r=n=>b64u.e(crypto.getRandomValues(new Uint8Array(n)));LS.s('rmk',r(32));LS.s('rmt','tdb'+r(18).replace(/[-_]/g,'x'));RM.key=null;RM.es&&RM.es.close();RM.es=null;setTimeout(rmConnect,300)}
   return location.origin+location.pathname.replace(/[^/]*$/,'')+'remote.html#t='+LS.g('rmt')+'&k='+LS.g('rmk')}
 const rmWanted=()=>!!LS.g('rmt')&&LS.g('rmon','1')!=='0'&&(inWin('19:00',LS.g('dimOff','05:30')||'05:30')||!!RS.src);
+/* one handler for every message, whether it arrived over the live connection or the backup check */
+async function rmHandle(msg){try{if(typeof msg!=='string'||!msg.startsWith('c:'))return;
+  const c=await rmOpen(msg.slice(2));if(!c||!c.n||RM.seen.has(c.n)||Math.abs(Date.now()-c.t)>12e4)return;RM.seen.add(c.n);if(RM.seen.size>500)RM.seen=new Set([...RM.seen].slice(-200));
+  RM.lastCmd=Date.now();D['phone remote']='listening · last command '+hmt(Date.now()/1000);rmDo(c)}catch(e){D['phone remote']='ignored a message it couldn’t unlock (old link?)'}}
 function rmConnect(){
   if(!rmWanted()){if(RM.es){RM.es.close();RM.es=null}D['phone remote']=LS.g('rmt')?'paired, listens from 7pm':'not set up';return}
   if(RM.es&&RM.es.readyState!==2)return;
   const es=new EventSource('https://ntfy.sh/'+LS.g('rmt')+'/sse');RM.es=es;
-  es.onopen=()=>{D['phone remote']='listening';rmStatus(1)};es.onerror=()=>{D['phone remote']='reconnecting'};
-  es.onmessage=async ev=>{try{const m=JSON.parse(ev.data);if(m.event!=='message'||typeof m.message!=='string'||!m.message.startsWith('c:'))return;
-    const c=await rmOpen(m.message.slice(2));if(!c||!c.n||RM.seen.has(c.n)||Math.abs(Date.now()-c.t)>12e4)return;RM.seen.add(c.n);if(RM.seen.size>500)RM.seen=new Set([...RM.seen].slice(-200));rmDo(c)}catch(e){D['phone remote']='ignored a message it couldn’t unlock'}}}
+  es.onopen=()=>{if(!RM.lastCmd)D['phone remote']='listening';rmStatus(1)};
+  es.onerror=()=>{D['phone remote']='reconnecting';if(es.readyState===2){RM.es=null;clearTimeout(RM.rt);RM.rt=setTimeout(rmConnect,5000)}};
+  es.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.event==='message'){RM.since=Math.max(RM.since||0,m.time||0);rmHandle(m.message)}}catch(e){}}}
+/* backup: if the live connection isn't open (iPadOS sometimes drops it quietly), check the relay for new messages every 5 s */
+async function rmPoll(){if(!rmWanted()||(RM.es&&RM.es.readyState===1))return;
+  try{const r=await fetch('https://ntfy.sh/'+LS.g('rmt')+'/json?poll=1&since='+(RM.since?RM.since+1:'2m'));if(!r.ok)return;
+    for(const l of (await r.text()).split('\n')){if(!l.trim())continue;const m=JSON.parse(l);if(m.event==='message'){RM.since=Math.max(RM.since||0,m.time||0);await rmHandle(m.message)}}
+    if(!RM.es||RM.es.readyState===2)rmConnect();rmStatus()}catch(e){}}
+every(5e3,rmPoll);
+every(3e3,()=>{const e=$('strmst');if(e&&$('dlg').open){const t=D['phone remote']||'not set up';e.textContent='Status: '+t;e.style.color=/^listening/.test(t)?'#30d158':/reconnect|couldn/.test(t)?'#ff9f0a':'#8e8e93'}});
 function rmDo(c){
-  if(c.c==='play'){RS.force='on';if(!DM.n0||Date.now()-DM.n0>=2*36e5)return rsRestart(),setTimeout(()=>rmStatus(1),1500);}
+  if(c.c==='play'){RS.force='on';if(!DM.n0||rsOver())return rsRestart(),setTimeout(()=>rmStatus(1),1500);}
   else if(c.c==='pause')RS.force='off';
   else if(c.c==='restart'){rsRestart();setTimeout(()=>rmStatus(1),1500);return}
   else if(c.c==='vol'&&RSV[c.v])LS.s('rsvol',c.v);
   else if(c.c==='type'&&RST[c.v])LS.s('rstype',c.v);
   else if(c.c==='night'){if(c.v==='on'){DM.awake=0;clearTimeout(DM.tm);DM.force=Date.now()+8*36e5;setDim(true)}else{DM.force=0;DM.awake=Date.now()+30*6e4;setDim(false);clearTimeout(DM.tm);DM.tm=setTimeout(dimCalc,30*6e4+500)}setTimeout(()=>rmStatus(1),800);return}
+  else if(c.c==='end'){if(!DM.n0)DM.n0=Date.now();const v=String(c.v||'');
+    if(/^\d{1,3}$/.test(v))DM.end=Date.now()+(+v)*6e4;   /* minutes from now */
+    else if(/^\d{1,2}:\d{2}$/.test(v)){const [h,m]=v.split(':').map(Number),n=nowMin();let d=h*60+m-n;if(d<=0)d+=1440;DM.end=Date.now()+d*6e4}
+    else DM.end=0;RS.force=DM.end>Date.now()?'on':RS.force;rsTimer();safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),800);return}
   else if(c.c==='refresh'){weather();news();buses().catch(()=>{});stocks(true);setTimeout(()=>rmStatus(1),2500);return}
   safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),1500)}
 /* the iPad tells the phone what it's doing (also encrypted) */
-async function rmStatus(force){if(!RM.es||!(await rmKey()))return;
-  const on=!!(RS.src&&!RS.fo),left=DM.n0?Math.max(0,Math.round((DM.n0+2*36e5-Date.now())/6e4)):null,o={p:on,ty:rsType(),v:LS.g('rsvol','2'),left:on?left:null,lock:!!RS.lock,night:DM.on,up:LR||0},k=JSON.stringify(o);
+async function rmStatus(force){if(!rmWanted()||!(await rmKey()))return;
+  const on=!!(RS.src&&!RS.fo),left=DM.n0?Math.max(0,Math.round((rsEndAt()-Date.now())/6e4)):null,o={end:DM.n0?rsEndAt():0,p:on,ty:rsType(),v:LS.g('rsvol','2'),left:on?left:null,lock:!!RS.lock,night:DM.on,up:LR||0},k=JSON.stringify(o);
   if(!force&&k===RM.last)return;RM.last=k;try{await fetch('https://ntfy.sh/'+LS.g('rmt'),{method:'POST',body:'s:'+await rmSeal({...o,t:Date.now()})})}catch(e){}}
 /* night-screen controls: shown whenever the rain sound isn't switched off in Settings, or you've started it yourself */
 /* muffled rain is the main sound: switch to it once */
 if(LS.g('rst_v','')!=='1'){LS.s('rstype','muffled');LS.s('rst_v','1')}
 function nrcUp(lv){setTimeout(()=>rmStatus(),400);$('nrn').textContent=RST[rsType()]+' rain';const n=$('nite'),on=!!(RS.src&&!RS.fo&&lv);n.classList.toggle('rsc',LS.g('rsnd','wx')!=='off'||RS.force==='on');$('nrc').classList.toggle('on',on);$('nrp').setAttribute('aria-label',on?'Pause rain sound':'Play rain sound')}
 $('nrp').addEventListener('click',e=>{e.stopPropagation();const on=$('nrc').classList.contains('on');RS.force=on?'off':'on';
-  if(!on&&DM.n0&&Date.now()-DM.n0>=2*36e5)rsRestart();else safe('Rain sound',rsSync)});
+  if(!on&&rsOver())rsRestart();else safe('Rain sound',rsSync)});
 $('nrr').addEventListener('click',e=>{e.stopPropagation();rsRestart()});
 /* restart: the sound starts again from silence with its 20 s fade-in, and the 2-hour timer (sound and picture) starts over */
-function rsRestart(){RS.force='on';DM.n0=Date.now();$('nfx').classList.remove('nrz');clearTimeout(DM.rz);DM.rz=setTimeout(()=>{$('nfx').classList.add('nrz');safe('Rain sound',rsSync)},2*36e5);
+function rsRestart(){RS.force='on';DM.n0=Date.now();DM.end=0;rsTimer();
   if(RS.src){clearTimeout(RS.st);try{RS.src.stop()}catch(e){}RS.src=null;RS.fo=0;RS.vol=-1;if(RS.g&&RS.ctx){RS.g.gain.cancelScheduledValues(RS.ctx.currentTime);RS.g.gain.setValueAtTime(0,RS.ctx.currentTime)}}
   safe('Rain sound',rsSync)}
 async function rsSync(){
@@ -2627,7 +2654,7 @@ $('bus').addEventListener('click',()=>{if($('bus').classList.contains('quiet')){
 function dimCalc(){
   const a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
   if(!a||!b){DM.n0=0;setDim((DM.force||0)>Date.now()&&Date.now()>DM.awake);return}
-  if(!inWin(a,b)){if(DM.inw){DM.n0=0;RS.force=null}DM.inw=0}else DM.inw=1                /* a new night: your stop/start choice from last night is forgotten */                                  /* a new night starts the 2-hour rain timer afresh */
+  if(!inWin(a,b)){if(DM.inw){DM.n0=0;DM.end=0;RS.force=null}DM.inw=0}else DM.inw=1                /* a new night: your stop/start choice from last night is forgotten */                                  /* a new night starts the 2-hour rain timer afresh */
   setDim((inWin(a,b)||(DM.force||0)>Date.now())&&Date.now()>DM.awake);   /* the phone can also put the night screen up early (for up to 8 hours) */
 }
 /* a touch opens the widgets for 45 s (and keeps them open while you keep touching), then the night screen returns */
@@ -2639,7 +2666,7 @@ function minuteChecks(){
   const m=nowMin(),d=aklParts().day;
   if(SS-m>25&&SS-m<=32)notify('sunset-'+d,{ic:'🌇',g:GR.sun,t:'Sunset soon',b:'The sun sets at '+fmtM(SS)+'. Golden hour is starting.'},{cool:20*HR});
   if(DM.on){niteRender();$('nic').style.transform='translate('+((Math.random()*28-14)|0)+'px,'+((Math.random()*20-10)|0)+'px)'}
-  updRefresh();dimCalc();dpApply();safe('Bus card',bNote);safe('Rain sound',rsSync);safe('Phone remote',rmConnect);
+  vhFit();updRefresh();dimCalc();dpApply();safe('Bus card',bNote);safe('Rain sound',rsSync);safe('Phone remote',rmConnect);
 }
 
 /* ---------- markets ---------- */
@@ -2860,6 +2887,7 @@ $('stback').onclick=()=>stR.classList.remove('push');
 function segSync(s,instant){const t=$(s.dataset.t),bs=[...s.querySelectorAll('button')];let i=bs.findIndex(b=>b.dataset.v===t.value);if(i<0)i=0;
   if(instant)s.classList.add('i');s.style.setProperty('--i',i);bs.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});if(instant){void s.offsetWidth;s.classList.remove('i')}}
 document.querySelectorAll('.st-seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=$(s.dataset.t);if(t.value===b.dataset.v)return;t.value=b.dataset.v;segSync(s);t.dispatchEvent(new Event('change',{bubbles:true}))}));
+$('c_re').addEventListener('change',()=>{$('stret').style.display=$('c_re').value==='at'?'':'none'});
 function stpSync(s){const t=$(s.dataset.t),v=Math.min(+s.dataset.max,Math.max(+s.dataset.min,+t.value||0));t.value=v;s.querySelector('b').textContent=v+s.dataset.u;const [m,p]=s.querySelectorAll('button');m.disabled=v<=+s.dataset.min;p.disabled=v>=+s.dataset.max}
 document.querySelectorAll('.st-stp').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=$(s.dataset.t);t.value=(+t.value||0)+ +b.dataset.d;stpSync(s);t.dispatchEvent(new Event('change',{bubbles:true}))}));
 const stConn=()=>[LS.g('at'),LS.g('fh'),LS.g('stop','8274'),LS.g('routes','24R,24B'),LS.g('walk','4')].join('|');
@@ -2868,7 +2896,7 @@ function loadSet(){const c=cfg(),set=(id,v)=>{$(id).value=v},chk=(id,v)=>{$(id).
   chk('c_n',!!LS.g('dimOn','22:00'));$('stncx').classList.toggle('off',!$('c_n').checked);
   set('c_nr',LS.g('nrain','wx'));set('c_nb',LS.g('nbr','50'));chk('c_dyn',LS.g('eco','1')!=='1');chk('c_fx',LS.g('fx','0')==='1');
   document.querySelectorAll('.pgck').forEach(x=>{x.checked=pgOn(x.dataset.c,x.dataset.p)});set('rs_wx',rms('wx',12000)/1000);set('rs_nw',rms('nw',18000)/1000);set('rs_tmo',rms('tmo',12000)/1000);set('k20',LS.g('binDay','-1'));set('k21',LS.g('binRec','2'));set('k22',LS.g('binRecDate',''));set('k23',LS.g('spId',''));spStatus();chk('c_q',LS.g('cardq','1')!=='0');
-  set('c_rs',LS.g('rsnd','wx'));chk('c_rm',LS.g('rmon','1')!=='0'&&!!LS.g('rmt'));$('strmx').classList.toggle('off',!$('c_rm').checked);if($('c_rm').checked)rmQR();set('c_rt',rsType());set('c_rv',LS.g('rsvol','2'));
+  set('c_rs',LS.g('rsnd','wx'));chk('c_rm',LS.g('rmon','1')!=='0'&&!!LS.g('rmt'));$('strmx').classList.toggle('off',!$('c_rm').checked);if($('c_rm').checked)rmQR();set('c_rt',rsType());set('c_rv',LS.g('rsvol','2'));{const e=LS.g('rsend','2');set('c_re',/:/.test(e)?'at':e);set('k_re',/:/.test(e)?e:'01:00');$('stret').style.display=/:/.test(e)?'':'none'}
   document.querySelectorAll('.st-seg').forEach(s=>segSync(s,true));document.querySelectorAll('.st-stp').forEach(stpSync);stSnap=stConn();stDot()}
 function commit(){clearTimeout(stT);const g=id=>$(id).value,on=id=>$(id).checked?'1':'0';
   LS.s('at',g('k1').trim());LS.s('fh',g('k3').trim());LS.s('stop',g('k4').trim()||'8274');LS.s('routes',g('k5'));LS.s('walk',g('k7').trim()||'4');
@@ -2879,7 +2907,7 @@ function commit(){clearTimeout(stT);const g=id=>$(id).value,on=id=>$(id).checked
   ['wx','nw','tmo'].forEach(c=>{const B=[...document.querySelectorAll('.pgck[data-c="'+c+'"]')];if(!B.some(x=>x.checked))B[0].checked=true;B.forEach(x=>LS.s('pg_'+c+'_'+x.dataset.p,x.checked?'1':'0'))});
   ['wx','nw','tmo'].forEach(c=>LS.s('rs_'+c,g('rs_'+c)));LS.s('cardq',on('c_q'));LS.s('binDay',g('k20'));LS.s('binRec',g('k21'));LS.s('binRecDate',g('k22'));LS.s('spId',g('k23').trim());
   safe('Widgets',()=>{setItems('wx',wxPages());newsRender();tmRender();areasFix();setTimeout(refitAll,120)});if(!trWas&&pgOn('nw','tr'))news();
-  LS.s('rsnd',g('c_rs')||'wx');LS.s('rmon',on('c_rm'));safe('Phone remote',rmConnect);LS.s('rstype',g('c_rt')||'muffled');LS.s('rsvol',g('c_rv')||'2');safe('Rain sound',rsSync);
+  LS.s('rsnd',g('c_rs')||'wx');LS.s('rmon',on('c_rm'));safe('Phone remote',rmConnect);LS.s('rstype',g('c_rt')||'muffled');LS.s('rsvol',g('c_rv')||'2');LS.s('rsend',g('c_re')==='at'?(g('k_re')||'01:00'):(g('c_re')||'2'));if(DM.n0)rsTimer();safe('Rain sound',rsSync);
   valFilter();valRender();applyEco();fxSet(FM,FN);fxStart();dimCalc();
   const cs=stConn();if(cs!==stSnap){stSnap=cs;stopPos=null;buses();stocks(true)}}
 /* pairing: a QR code (drawn by a small library loaded only when this is opened) and a share button */
