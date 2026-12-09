@@ -1513,7 +1513,7 @@ const PG={
     return '<div class="ph"><div class="hc">'+w.h.map(x=>'<div><span class="ht">'+x.l+'</span>'+ic(x.k,x.d)+'<b>'+x.t+'°</b><span class="hr">'+(x.p>=10?x.p+'%':'')+'</span></div>').join('')+'</div><svg class="cv" viewBox="0 0 600 40" preserveAspectRatio="none"><defs><linearGradient id="gcv" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#bfe6ff"/><stop offset=".5" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffc58a"/></linearGradient></defs><path d="M'+pts.join(' L')+'" fill="none" stroke="url(#gcv)" stroke-width="3.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'},
   days:w=>'<div class="pdays">'+w.d.map(x=>'<div><span class="ht">'+x.n+'</span>'+ic(x.k,1)+'<b>'+x.hi+'°</b><span class="lo">'+x.lo+'°</span><div class="rb"><i style="left:'+((x.lo-w.gmin)/w.gsp*100)+'%;width:'+Math.max(10,(x.hi-x.lo)/w.gsp*100)+'%"></i></div></div>').join('')+'</div>'
 };
-rotor('wx','wb','wdt',pg=>IS.W&&PG[pg]?PG[pg](IS.W):IS.werr?ES('off','Weather unavailable','Trying again soon'):ES('load','Loading weather'),12000,{tr:'tr-sky'});
+rotor('wx','wb','wdt',pg=>IS.W?PG[PG[pg]?pg:'now'](IS.W):IS.werr?ES('off','Weather unavailable','Trying again soon'):ES('load','Loading weather'),12000,{tr:'tr-sky'});
 /* pages each card rotates through: Settings > Widgets can switch any of them off (at least one always stays) */
 const PGS={wx:[['now','Now'],['hours','Next hours'],['days','5 days']],nw:[['rnz','RNZ news'],['tr','Transit news'],['val','Valorant news']],tmo:[['sp','Music'],['bin','Bin night'],['wash','Washing'],['yt','New videos']]};
 const pgOn=(c,p)=>LS.g('pg_'+c+'_'+p,'1')!=='0';
@@ -1538,7 +1538,7 @@ async function weather(){
       h:idx.map(n=>{const hr=+h.time[n].slice(11,13);return{l:(hr%12||12)+(hr<12?'am':'pm'),k:kind(h.weather_code[n]),d:h.is_day[n],t:Math.round(h.temperature_2m[n]),p:h.precipitation_probability[n]||0}}),d:dd,gmin,gsp:Math.max(1,gmax-gmin),uv:h.uv_index?Math.round(h.uv_index[Math.max(0,i-1)]):null,uvMax:d.uv_index_max?Math.round(d.uv_index_max[0]):null,pr:h.pressure_msl?Math.round(h.pressure_msl[Math.max(0,i-1)]):null,cc:h.cloud_cover?Math.round(h.cloud_cover[Math.max(0,i-1)]):null,pd:h.pressure_msl?h.pressure_msl[Math.max(0,i-1)]-h.pressure_msl[Math.max(0,i-4)]:0,tm:TM,m15:j.minutely_15&&j.minutely_15.time?j.minutely_15.time.map((t,q)=>({t:akTs(t),mm:+j.minutely_15.precipitation[q]||0})):null,
       hx:h.time.slice(Math.max(0,i-2),i+40).map((t,q)=>{const n=q+Math.max(0,i-2);return{d:t.slice(0,10),hr:+t.slice(11,13),p:h.precipitation_probability[n]||0,k:kind(h.weather_code[n]),c:h.weather_code[n],t:Math.round(h.temperature_2m[n]),w:h.wind_speed_10m?Math.round(h.wind_speed_10m[n]||0):0,fl:h.apparent_temperature?Math.round(h.apparent_temperature[n]):null,day:h.is_day?h.is_day[n]:null}})};
     const sk=(c.is_day?SKYD:SKYN)[k];$('wx').style.setProperty('--c1',sk[0]+'f0');$('wx').style.setProperty('--c2',sk[1]+'d8');
-    IS.werr='';srcOk('weather');paint('wx');const f=fxFor(c.weather_code);fxSet(f[0],f[1]);fxStart();skyBg();ilRefreshAll();wxNotify();tmRender();niteRender();niteSky();safe('Bus card',bNote);rsSync();
+    IS.werr='';srcOk('weather');if(RT.wx.items[0]==='err')setItems('wx',wxPages());paint('wx');const f=fxFor(c.weather_code);fxSet(f[0],f[1]);fxStart();skyBg();ilRefreshAll();wxNotify();tmRender();niteRender();niteSky();safe('Bus card',bNote);rsSync();
   }catch(e){srcBad('weather',e.message);IS.werr=e.message;if(!IS.W){RT.wx.s='';setItems('wx',['err']);ilRefresh()}}
 }
 
