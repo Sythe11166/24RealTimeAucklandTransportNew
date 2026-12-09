@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T09:59:41.809Z",
+ "updated": "2026-12-09T10:01:19.578Z",
  "live": [
   {
    "id": "798091",
@@ -15,7 +15,7 @@
     {
      "n": "Haven",
      "a": 6,
-     "b": 9,
+     "b": 10,
      "st": "l"
     },
     {
@@ -73,34 +73,34 @@
    "pl": {
     "a": [
      {
-      "n": "natz",
-      "k": 11,
-      "d": 11,
-      "a": 5,
-      "ag": "omen",
-      "kast": 47,
-      "hs": 31,
-      "fk": 1,
-      "fd": 4
-     },
-     {
       "n": "NcSlasher",
-      "k": 10,
-      "d": 11,
+      "k": 11,
+      "d": 12,
       "a": 5,
       "ag": "sova",
-      "kast": 60,
-      "hs": 28,
+      "kast": 63,
+      "hs": 30,
       "fk": 3,
       "fd": 1
      },
      {
+      "n": "natz",
+      "k": 11,
+      "d": 12,
+      "a": 5,
+      "ag": "omen",
+      "kast": 44,
+      "hs": 27,
+      "fk": 1,
+      "fd": 4
+     },
+     {
       "n": "Iceyyy",
       "k": 9,
-      "d": 11,
-      "a": 4,
+      "d": 12,
+      "a": 5,
       "ag": "yoru",
-      "kast": 67,
+      "kast": 69,
       "hs": 33,
       "fk": 2,
       "fd": 0
@@ -108,81 +108,81 @@
      {
       "n": "kellyS",
       "k": 7,
-      "d": 10,
+      "d": 11,
       "a": 4,
       "ag": "cypher",
-      "kast": 67,
+      "kast": 63,
       "hs": 35,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Xan",
-      "k": 6,
-      "d": 13,
-      "a": 6,
+      "k": 7,
+      "d": 14,
+      "a": 7,
       "ag": "neon",
-      "kast": 67,
-      "hs": 40,
-      "fk": 1,
+      "kast": 69,
+      "hs": 41,
+      "fk": 2,
       "fd": 3
      }
     ],
     "b": [
      {
       "n": "garnetS",
-      "k": 16,
-      "d": 9,
+      "k": 17,
+      "d": 10,
       "a": 3,
       "ag": "neon",
-      "kast": 80,
+      "kast": 81,
       "hs": 43,
       "fk": 2,
       "fd": 1
      },
      {
       "n": "KRX",
-      "k": 11,
+      "k": 13,
       "d": 9,
       "a": 5,
       "ag": "cypher",
-      "kast": 73,
-      "hs": 32,
+      "kast": 75,
+      "hs": 37,
       "fk": 2,
       "fd": 2
      },
      {
       "n": "Sushiboys",
-      "k": 10,
+      "k": 11,
       "d": 8,
-      "a": 10,
+      "a": 11,
       "ag": "omen",
-      "kast": 87,
-      "hs": 26,
+      "kast": 88,
+      "hs": 28,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "foxz",
-      "k": 10,
+      "k": 11,
       "d": 8,
-      "a": 5,
+      "a": 6,
       "ag": "sova",
-      "kast": 80,
-      "hs": 30,
+      "kast": 81,
+      "hs": 24,
       "fk": 2,
       "fd": 1
      },
      {
       "n": "thyy",
       "k": 9,
-      "d": 9,
-      "a": 5,
+      "d": 10,
+      "a": 6,
       "ag": "waylay",
-      "kast": 67,
+      "kast": 69,
       "hs": 40,
       "fk": 1,
-      "fd": 3
+      "fd": 4
      }
     ]
    },
@@ -266,6 +266,11 @@
      "b",
      "e",
      "c"
+    ],
+    [
+     "b",
+     "e",
+     "c"
     ]
    ],
    "rdm": "Haven"
@@ -316,7 +321,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796961600000,
+   "ts": 1796958000000,
    "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf",
    "bo": "3",
    "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
@@ -334,7 +339,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Final",
-   "ts": 1796976000000,
+   "ts": 1796972400000,
    "url": "https://www.vlr.gg/798089/xipto-esports-vs-fancy-united-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubf"
   }
  ],
@@ -8443,7 +8448,7 @@
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796961600000
+   "ts": 1796958000000
   },
   {
    "id": "798089",
@@ -8451,7 +8456,7 @@
    "b": "Fancy United Esports",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Final",
-   "ts": 1796976000000
+   "ts": 1796972400000
   }
  ],
  "fr": [
