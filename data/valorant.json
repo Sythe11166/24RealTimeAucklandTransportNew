@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T13:35:47.168Z",
+ "updated": "2026-12-09T13:37:24.527Z",
  "live": [
   {
    "id": "798092",
@@ -26,7 +26,7 @@
     },
     {
      "n": "Sunset",
-     "a": 0,
+     "a": 1,
      "b": 2,
      "st": "l"
     }
@@ -586,89 +586,91 @@
    "pl": {
     "a": [
      {
-      "n": "ValdyN",
-      "k": 2,
-      "d": 2,
-      "a": 0,
-      "ag": "phoenix",
-      "kast": 50,
-      "hs": 40,
-      "fk": 0,
-      "fd": 0
-     },
-     {
       "n": "k1ngkappa",
-      "k": 1,
+      "k": 3,
       "d": 2,
       "a": 1,
       "ag": "cypher",
       "kast": 100,
-      "hs": 25,
+      "hs": 43,
       "fk": 1,
       "fd": 1
      },
      {
-      "n": "Lilo",
-      "k": 1,
-      "d": 2,
-      "a": 0,
-      "ag": "sova",
-      "kast": 50,
-      "hs": 0,
-      "fk": 0,
-      "fd": 0
-     },
-     {
       "n": "Madelyn",
-      "k": 1,
+      "k": 3,
       "d": 2,
       "a": 2,
       "ag": "omen",
       "kast": 100,
-      "hs": 50,
+      "hs": 63,
       "fk": 0,
       "fd": 0
      },
      {
+      "n": "ValdyN",
+      "k": 2,
+      "d": 3,
+      "a": 0,
+      "ag": "phoenix",
+      "kast": 67,
+      "hs": 40,
+      "fk": 0,
+      "fd": 1
+     },
+     {
       "n": "artaa",
-      "k": 0,
-      "d": 2,
+      "k": 1,
+      "d": 3,
       "a": 0,
       "ag": "neon",
+      "kast": 33,
+      "hs": 100,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Lilo",
+      "k": 1,
+      "d": 3,
+      "a": 1,
+      "ag": "sova",
+      "kast": 67,
+      "hs": 0,
       "fk": 0,
       "fd": 0
      }
     ],
     "b": [
      {
-      "n": "Kadoom",
-      "k": 4,
+      "n": "PTC",
+      "k": 5,
       "d": 1,
-      "a": 0,
-      "ag": "neon",
+      "a": 1,
+      "ag": "omen",
       "kast": 100,
-      "hs": 17,
+      "hs": 38,
       "fk": 0,
       "fd": 0
      },
      {
-      "n": "PTC",
-      "k": 3,
-      "d": 0,
-      "a": 1,
-      "ag": "omen",
-      "kast": 100,
-      "hs": 50,
+      "n": "Kadoom",
+      "k": 4,
+      "d": 2,
+      "a": 0,
+      "ag": "neon",
+      "kast": 67,
+      "hs": 17,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Laz",
       "k": 2,
-      "d": 1,
+      "d": 2,
       "a": 0,
       "ag": "cypher",
-      "kast": 100,
+      "kast": 67,
       "hs": 40,
       "fk": 1,
       "fd": 0
@@ -676,23 +678,23 @@
      {
       "n": "NIZ",
       "k": 1,
-      "d": 1,
+      "d": 2,
       "a": 1,
       "ag": "sage",
-      "kast": 50,
+      "kast": 33,
       "hs": 40,
       "fk": 0,
       "fd": 1
      },
      {
       "n": "Apinya",
-      "k": 0,
-      "d": 2,
+      "k": 1,
+      "d": 3,
       "a": 2,
       "ag": "sova",
       "kast": 100,
-      "hs": 0,
-      "fk": 0,
+      "hs": 25,
+      "fk": 1,
       "fd": 0
      }
     ]
@@ -712,30 +714,17 @@
      "b",
      "d",
      "c"
+    ],
+    [
+     "a",
+     "e",
+     "t"
     ]
    ],
    "rdm": "Sunset"
   }
  ],
  "upcoming": [
-  {
-   "id": "798650",
-   "a": "9z Globant",
-   "b": "LEONES",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: America Kickoff - LATAM Final",
-   "ph": "Final–Grand Final",
-   "ts": 1796823300000,
-   "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf",
-   "bo": "5",
-   "evu": "/event/3188/vct-2027-america-kickoff-latam-final/final",
-   "tid": [
-    "/team/367/9z-globant",
-    "/team/23777/leones"
-   ],
-   "fz": 1
-  },
   {
    "id": "798093",
    "a": "Jade Lions",
@@ -781,7 +770,18 @@
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Final",
    "ts": 1796974500000,
-   "url": "https://www.vlr.gg/798089/xipto-esports-vs-fancy-united-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubf"
+   "url": "https://www.vlr.gg/798089/xipto-esports-vs-fancy-united-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubf",
+   "h2h": {
+    "a": 1,
+    "b": 0
+   },
+   "bo": "3",
+   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "tid": [
+    "/team/17167/xipto-esports",
+    "/team/4330/fancy-united-esports"
+   ],
+   "fz": 1
   }
  ],
  "results": [
@@ -7938,8 +7938,7 @@
   "Jade Lions": "https://owcdn.net/img/6a0bcef0ae6ac.png",
   "Sharper Esports": "https://owcdn.net/img/698dc40a29cda.png",
   "Murash Gaming": "https://owcdn.net/img/697f337f890f1.png",
-  "QT DIG∞": "https://owcdn.net/img/67f4e2e7b3802.png",
-  "9z Globant": "https://owcdn.net/img/65e447b0c2415.png"
+  "QT DIG∞": "https://owcdn.net/img/67f4e2e7b3802.png"
  },
  "lc": {
   "Fancy United Esports": {
@@ -7998,11 +7997,6 @@
    "u": "https://owcdn.net/img/679314c8ac387.png",
    "f": "data/logos/21a9a63afcf6.png",
    "v": 2
-  },
-  "9z Globant": {
-   "u": "https://owcdn.net/img/65e447b0c2415.png",
-   "f": "data/logos/9c786c4e2ff7.png",
-   "v": 2
   }
  },
  "colors": {
@@ -8016,8 +8010,7 @@
   "Jade Lions": "#005f30",
   "Sharper Esports": "#0d2870",
   "Murash Gaming": "",
-  "QT DIG∞": "#e90012",
-  "9z Globant": ""
+  "QT DIG∞": "#e90012"
  },
  "agents": {
   "gekko": {
@@ -8265,15 +8258,14 @@
   "VCT 2027: America Kickoff - North America Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
   "VCT 2027: Pacific Kickoff - Japan Qualifier": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs": "https://owcdn.net/img/640f5ab71dfbb.png",
-  "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs": "https://owcdn.net/img/640f5ae002674.png",
-  "VCT 2027: America Kickoff - LATAM Final": "https://owcdn.net/img/640f5ab71dfbb.png"
+  "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs": "https://owcdn.net/img/640f5ae002674.png"
  },
  "vct": "https://owcdn.net/img/640f5ab71dfbb.png",
  "br": {
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796823146143,
+  "at": 1796823443222,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -10593,156 +10585,6 @@
      "df": 73
     }
    ]
-  },
-  "9z Globant": {
-   "u": "/team/367/9z-globant",
-   "at": 1796823247078,
-   "rk": {
-    "n": 5,
-    "rg": "Latin America South",
-    "rt": "1661",
-    "w": 5,
-    "l": 1
-   },
-   "ro": [
-    {
-     "n": "Siduzord"
-    },
-    {
-     "n": "Dantedeu5"
-    },
-    {
-     "n": "Tacolilla"
-    },
-    {
-     "n": "Melser"
-    },
-    {
-     "n": "rubkkoide"
-    },
-    {
-     "n": "Kimbo"
-    },
-    {
-     "n": "M1key"
-    },
-    {
-     "n": "skyppervz",
-     "r": "Inactive"
-    },
-    {
-     "n": "phonics",
-     "r": "coach"
-    },
-    {
-     "n": "Pule",
-     "r": "coach"
-    }
-   ],
-   "rs": [
-    {
-     "o": "EL LEGADO",
-     "s": "3–1",
-     "w": 1,
-     "d": "2026-12-06"
-    },
-    {
-     "o": "University War",
-     "s": "2–0",
-     "w": 1,
-     "d": "2026-12-03"
-    },
-    {
-     "o": "EL LEGADO",
-     "s": "2–0",
-     "w": 1,
-     "d": "2026-11-29"
-    },
-    {
-     "o": "fracasados ny",
-     "s": "2–0",
-     "w": 1,
-     "d": "2026-11-25"
-    },
-    {
-     "o": "MALAJUNTA",
-     "s": "2–0",
-     "w": 1,
-     "d": "2026-11-23"
-    }
-   ],
-   "mp": [
-    {
-     "n": "Haven",
-     "g": 112,
-     "w": 59,
-     "at": 58,
-     "df": 52
-    },
-    {
-     "n": "Ascent",
-     "g": 91,
-     "w": 56,
-     "at": 49,
-     "df": 53
-    },
-    {
-     "n": "Bind",
-     "g": 77,
-     "w": 52,
-     "at": 53,
-     "df": 49
-    },
-    {
-     "n": "Split",
-     "g": 65,
-     "w": 62,
-     "at": 54,
-     "df": 54
-    },
-    {
-     "n": "Lotus",
-     "g": 36,
-     "w": 56,
-     "at": 58,
-     "df": 46
-    },
-    {
-     "n": "Icebox",
-     "g": 30,
-     "w": 57,
-     "at": 56,
-     "df": 51
-    },
-    {
-     "n": "Breeze",
-     "g": 26,
-     "w": 50,
-     "at": 57,
-     "df": 43
-    },
-    {
-     "n": "Pearl",
-     "g": 21,
-     "w": 71,
-     "at": 57,
-     "df": 58
-    },
-    {
-     "n": "Fracture",
-     "g": 16,
-     "w": 69,
-     "at": 66,
-     "df": 43
-    },
-    {
-     "n": "Sunset",
-     "g": 14,
-     "w": 43,
-     "at": 54,
-     "df": 46
-    }
-   ]
   }
  },
  "tid": {
@@ -10759,8 +10601,7 @@
   "Sharper Esports": "/team/623/sharper-esports",
   "LEONES": "/team/23777/leones",
   "Murash Gaming": "/team/11490/murash-gaming",
-  "QT DIG∞": "/team/18299/qt-dig",
-  "9z Globant": "/team/367/9z-globant"
+  "QT DIG∞": "/team/18299/qt-dig"
  },
  "evi": {
   "3167": {
