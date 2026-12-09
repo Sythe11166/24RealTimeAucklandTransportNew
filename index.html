@@ -679,19 +679,19 @@ body:not(.eco) .hw1{animation:hwv 7s ease-in-out infinite alternate}body:not(.ec
 /* ---------- Valorant redesign (Dec 2026) ---------- */
 .nvc{--A:#f0c419;--B:#22c6c9;height:100%;display:flex;flex-direction:column;gap:.72em;font-size:calc(min(4.35cqh,3.05cqw)*var(--vf,1));font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;overflow:hidden}
 .nvc .num,.nvw .num{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-#vg.nvbg{--c1:#171a20;--c2:#0c0e12}#vg.nvbg::after{opacity:0!important}
+#vg.nvbg{--c1:#171a20;--c2:#0c0e12;background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.035) 38%,transparent 46%,transparent 62%,rgba(255,255,255,.03) 68%,transparent 76%),linear-gradient(118deg,color-mix(in srgb,var(--ca,#444) 36%,#0e1015) 0%,#101218 40%,#101218 60%,color-mix(in srgb,var(--cb,#444) 36%,#0e1015) 100%)!important}#vg.nvbg::after{opacity:0!important}
 /* map pills: equal widths across the card */
 .nvmaps{flex:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.45em}
-.nvmp{display:flex;align-items:center;justify-content:center;gap:.35em;height:2.3em;padding:0 .5em;border:0;border-radius:999px;font:inherit;font-size:1em;font-weight:600;color:rgba(255,255,255,.58);background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);white-space:nowrap;overflow:hidden;min-width:0}
+.nvmp{display:flex;align-items:center;justify-content:center;gap:.4em;height:2.45em;padding:0 .55em;border:0;border-radius:999px;font:inherit;font-size:1.12em;font-weight:700;color:rgba(255,255,255,.9);background:color-mix(in srgb,var(--w,#fff) 16%,rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px color-mix(in srgb,var(--w,#fff) 30%,transparent);white-space:nowrap;overflow:hidden;min-width:0}
 .nvmaps[style*="--n:5"] .nvmp,.nvmaps[style*="--n:4"] .nvmp{font-size:.86em}
-.nvmp b{font-weight:700;color:rgba(255,255,255,.75)}.nvmp small{font-size:.8em;font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-.nvmp.on,.nvmp.sel{color:#fff;background:rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.16)}.nvmp.on b,.nvmp.sel b{color:#fff}
+.nvmp b{font-weight:800;color:#fff}.nvmp b .ls{opacity:.55}.nvmp.todo{--w:#fff;color:rgba(255,255,255,.6);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.nvmp small{font-size:.8em;font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.nvmp.on,.nvmp.sel{--w:#fff;color:#fff;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.16)}.nvmp.on b,.nvmp.sel b{color:#fff}
 .nvmp .dt{flex:none;width:.55em;height:.55em;border-radius:50%;background:#ff4655;box-shadow:0 0 .6em #ff4655}
 button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* score box with the region/tournament tab cut into its top edge */
-.nvsb{--bg:#14171c;position:relative;flex:none;height:44%;min-height:0;border-radius:2.5em;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:2.1em .9em .5em;
-  background:radial-gradient(75% 130% at 0% 55%,color-mix(in srgb,var(--A) 42%,transparent),transparent 62%),radial-gradient(75% 130% at 100% 55%,color-mix(in srgb,var(--B) 42%,transparent),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),#16191f;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1)}
-.nvsb::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.5;mix-blend-mode:overlay;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.nvsb{--bg:#111318;position:relative;flex:none;height:44%;min-height:0;border-radius:2.5em;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:2.1em .9em .5em;
+  background:radial-gradient(75% 130% at 0% 55%,color-mix(in srgb,var(--A) 42%,transparent),transparent 62%),radial-gradient(75% 130% at 100% 55%,color-mix(in srgb,var(--B) 42%,transparent),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),rgba(18,20,26,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.1),0 .8em 2em rgba(0,0,0,.25)}
+.nvsb::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,transparent 18%,rgba(255,255,255,.07) 26%,transparent 34%,transparent 58%,rgba(255,255,255,.05) 64%,transparent 70%)}.nvsb::before{--old:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .nvsb::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.06) 42%,transparent 54%)}
 .nvtab{position:absolute;left:50%;top:-1px;transform:translateX(-50%);display:flex;align-items:center;gap:.5em;height:2.25em;max-width:78%;padding:0 .5em 0 .4em;border-radius:0 0 1.35em 1.35em;background:var(--bg);z-index:2;white-space:nowrap}
 .nvtab::before,.nvtab::after{content:"";position:absolute;top:1px;width:1.35em;height:1.35em;background:radial-gradient(circle at var(--cx) 100%,transparent calc(1.35em - .5px),var(--bg) 1.35em)}
@@ -700,12 +700,12 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nvrg.am{color:#ff8a8a;background:rgba(255,90,90,.14);box-shadow:inset 0 0 0 1px rgba(255,120,120,.35)}.nvrg.em{color:#8fb6ff;background:rgba(90,140,255,.14);box-shadow:inset 0 0 0 1px rgba(120,160,255,.35)}.nvrg.cn{color:#ffcf5a;background:rgba(255,200,60,.14);box-shadow:inset 0 0 0 1px rgba(255,200,60,.35)}.nvrg.ma,.nvrg.ch{color:#e0b3ff;background:rgba(200,130,255,.14);box-shadow:inset 0 0 0 1px rgba(200,130,255,.35)}
 .nvtab em{min-width:0;font-style:normal;font-size:.9em;font-weight:600;color:rgba(255,255,255,.72);overflow:hidden;text-overflow:ellipsis;padding-right:.3em}
 .nvtm{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.45em;min-width:0;cursor:pointer}
-.nvlg{width:4.2em;height:4.2em;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);box-shadow:0 .5em 1.4em rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden;flex:none}
-.nvlg img,.nvlg .tb{width:72%;height:72%;object-fit:contain;margin:0}
+.nvlg{width:4.8em;height:4.8em;display:grid;place-items:center;flex:none}
+.nvlg img,.nvlg .tb{width:100%;height:100%;object-fit:contain;margin:0;filter:drop-shadow(0 .35em .8em rgba(0,0,0,.45))}
 .nvtm small{max-width:100%;font-size:1em;font-weight:650;text-align:center;line-height:1.15;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .nvtm.dim .nvlg{filter:saturate(.35) brightness(.7)}.nvtm.dim small{color:rgba(255,255,255,.55)}
 .nvmid{position:relative;z-index:1;text-align:center;padding:0 .5em;min-width:0}
-.nvn{font-size:3.7em;font-weight:700;line-height:1;display:flex;align-items:center;gap:.24em;justify-content:center}.nvn i{width:.28em;height:.1em;border-radius:.05em;background:rgba(255,255,255,.4)}
+.nvn{font-size:4.3em;font-weight:800;letter-spacing:-.02em;line-height:1;display:flex;align-items:center;gap:.24em;justify-content:center}.nvn i{width:.28em;height:.1em;border-radius:.05em;background:rgba(255,255,255,.4)}
 .nvph{margin-top:.5em;font-size:1em;font-weight:600;color:rgba(255,255,255,.64);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* round lanes */
 .nvrd{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.5em;padding:0 .2em}
@@ -740,7 +740,7 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* wide live / wide summary */
 .nvw{--A:#f0c419;--B:#22c6c9;position:relative;height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr) minmax(0,.9fr);gap:1em;font-size:calc(min(3.9cqh,1.32cqw)*var(--vf,1));font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
 .nvwm{min-width:0;display:flex;flex-direction:column;gap:.7em}
-.nvw .nvsb{flex:1;height:auto;min-height:0;padding-top:2.3em}.nvw .nvlg{width:4.4em;height:4.4em}
+.nvw .nvsb{flex:1;height:auto;min-height:0;padding-top:2.3em}.nvw .nvlg{width:4.8em;height:4.8em}
 .nvw .nvrd{flex:none}.nvw .nvmvp{flex:none;height:5.2em}
 .nvpp{position:relative;min-width:0;border-radius:1.8em;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.03)),rgba(255,255,255,.03) 46%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);padding:.85em .9em .5em;display:flex;flex-direction:column}
 .nvpph{display:flex;align-items:center;gap:.6em;min-height:2.3em;margin-bottom:.3em}.nvtn{min-width:0;display:flex;align-items:center;gap:.6em;cursor:pointer}.nvpph .nvlg{width:2.2em;height:2.2em;box-shadow:none}.nvpph b{font-size:1.12em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nvpph .kd{margin-left:auto;flex:none;font-size:.76em;font-weight:750;letter-spacing:.08em;color:rgba(255,255,255,.45)}
@@ -757,15 +757,96 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nvmaps.mhit{position:static;inset:auto;z-index:auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.nvmaps.mhit button{height:2.3em}
 /* nothing below the score yet: the box grows into the space, logos and score get bigger */
 .nvroom .nvsb{flex:1 1 auto;height:auto;padding-top:2.4em}.nvroom .nvlg{width:5.4em;height:5.4em}.nvroom .nvn{font-size:4.6em}.nvroom .nvph{font-size:1.1em;margin-top:.6em}.nvroom .nvtm small{font-size:1.1em}.nvroom .nvtm{gap:.6em}
+/* Dec 9 touches: status-only tab, small grey line under names, progress bars for rounds */
+.nvtab.nvst{padding:0 1em;gap:.45em;font-size:.95em;font-weight:700;color:#fff}.nvtab.nvst .dt{width:.55em;height:.55em;border-radius:50%;background:#ff453a;box-shadow:0 0 .6em #ff453a}
+.nvsub{font-size:.82em;font-weight:600;color:rgba(255,255,255,.5);margin-top:-.25em;min-height:1em;white-space:nowrap}
+.nvbar{display:grid;grid-template-columns:2em minmax(0,1fr);align-items:center;gap:.5em}
+.nvbar b{font-size:1.5em;font-weight:800;line-height:1;color:var(--c)}
+.nvbar .trk{position:relative;height:.9em;border-radius:.45em;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 calc(100%/var(--t) - 2px),transparent calc(100%/var(--t) - 2px) calc(100%/var(--t)))}
+.nvbar .trk i{position:absolute;left:0;top:0;bottom:0;border-radius:.45em;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#000),var(--c));box-shadow:0 0 .8em color-mix(in srgb,var(--c) 55%,transparent)}
+.nvrd{gap:.55em}
+.nvc:not(.nvnx):not(.nvres):not(.nvroom)>.nvsb{height:50%}
+/* round Menu button beside the map pills, so the maps get the row */
+#vg.nvtop #vgm{width:calc(2.45*1.12*min(4.35cqh,3.05cqw));padding:0;justify-content:center;font-size:0!important;gap:0}#vg.nvtop #vgm svg{width:calc(1.15*min(4.35cqh,3.05cqw));height:calc(1.15*min(4.35cqh,3.05cqw))}
+#vg.nvtop #vgb .nvc>.nvmaps{margin-right:calc(2.45*1.12em + .45em)}
+#vgb .nvc .nvmp{font-size:1.2em}
+/* slim MVP pill */
+.nvmvp1{flex:none;align-self:center;display:flex;align-items:center;gap:.5em;max-width:100%;height:2.6em;padding:0 1em 0 .35em;border-radius:999px;white-space:nowrap;overflow:hidden;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--g1) 34%,rgba(255,255,255,.06)),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.1)}
+.nvmvp1 img{flex:none;width:2em;height:2em;border-radius:50%;object-fit:cover;background:rgba(0,0,0,.25)}
+.nvmvp1 em{font-style:normal;font-size:.78em;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.7)}.nvmvp1>b{font-size:1.1em;font-weight:800}
+.nvmvp1 span{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.95em;font-weight:600;color:rgba(255,255,255,.75)}.nvmvp1 span b{color:#fff;font-weight:800}
+.nvres .nvsb{flex:1 1 auto!important;max-height:none}
+.nvw .nvmvp1{align-self:stretch;justify-content:center}
+/* next match: form dots under each team */
+.nvtm .nvdots{margin-top:.1em}.nvtm .nvdots i{width:.75em;height:.75em}
+.nvnx.nvroom .nvsb{flex:1 1 auto;height:auto}
+/* a single soft glow when a round or map is won */
+.nvbar.fl .trk i{animation:nvfl 1.8s ease-out 1}.nvn .fl{animation:nvfn 1.8s ease-out 1}
+@keyframes nvfl{0%{filter:brightness(1.9);box-shadow:0 0 1.6em var(--c)}100%{filter:none}}
+@keyframes nvfn{0%{color:var(--c);text-shadow:0 0 .4em var(--c)}100%{color:#fff;text-shadow:none}}
 /* leave room for the Menu button and page dots at the bottom of the card */
 #vgb .nvc{padding-bottom:2.7em;box-sizing:border-box}
 /* live and result cards: the Menu button moves up beside the map pills, so the whole card height is theirs */
-#vg.nvtop #vgm{top:clamp(14px,1.6vw,20px);bottom:auto;height:calc(2.3*min(4.35cqh,3.05cqw));font-size:calc(.95*min(4.35cqh,3.05cqw));padding:0 1em}
-#vg.nvtop #vgb .nvc{padding-bottom:0}#vg.nvtop #vgb .nvc>.nvmaps{margin-right:6.9em}
+#vg.nvtop #vgm{top:clamp(14px,1.6vw,20px);bottom:auto;height:calc(2.45*1.12*min(4.35cqh,3.05cqw));font-size:calc(.95*min(4.35cqh,3.05cqw));padding:0 1em}
+#vg.nvtop #vgb .nvc{padding-bottom:0}#vg.nvtop #vgb .nvc>.nvmaps{margin-right:6.4em}
 #vg.nvtop #vgb .nvc>.nvmaps:only-child,#vg.nvtop #vgb .nvc:not(:has(>.nvmaps))>.nvsb{margin-right:0}
 /* post-match page in the menu */
 .vdb.fill.vpost>.nvc{flex:1;height:auto;min-height:0;font-size:calc(min(4.6cqh,3.1cqw)*var(--vf,1));cursor:pointer}
 .nvpost .nvmaps{grid-template-columns:repeat(var(--n),minmax(0,1fr)) auto}.nvpost .vmore{margin:0;height:2.3em;padding:0 1em;font-size:.95em}
+/* ---------- open layout (Dec 9): no inner box, one capsule for the maps, a race to 13 from the centre ---------- */
+/* each team's colour rises from the top corner on its side; low strength so it's easy to live with all day */
+#vg.nvbg{background:radial-gradient(85% 95% at 0% 0%,color-mix(in srgb,var(--ca,#444) 40%,transparent),transparent 70%),radial-gradient(85% 95% at 100% 0%,color-mix(in srgb,var(--cb,#444) 40%,transparent),transparent 70%),linear-gradient(180deg,#14161c,#0f1116)!important}
+/* score area sits straight on the card */
+.nvsb{background:none!important;box-shadow:none!important;border-radius:0!important;padding:2em .2em .2em!important}
+.nvsb::before,.nvsb::after{display:none!important}
+.nvtab{background:none!important;top:.1em;height:1.8em;padding:0!important;max-width:64%}
+.nvtab::before,.nvtab::after{display:none!important}
+.nvtab.nvst{font-size:.86em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.nvtab.nvst .dt{width:.6em;height:.6em}
+.nvlg{width:5em;height:5em}
+.nvtm small{font-size:1.08em;font-weight:700}
+.nvn{font-size:4.9em;font-weight:700;gap:.2em;text-shadow:0 .1em .4em rgba(0,0,0,.35)}
+.nvn .nvsep{width:.42em;height:.42em;object-fit:contain;opacity:.92;filter:brightness(0) invert(1) drop-shadow(0 .04em .12em rgba(0,0,0,.4))}
+.nvph{color:rgba(255,255,255,.6)}
+/* maps: one segmented capsule, the same height as the round Menu button */
+.nvmaps,.nvmaps.mhit{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.2em;height:2.75em;padding:.2em;box-sizing:border-box;border-radius:1.4em;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.nvmp,#vgb .nvc .nvmp,.nvmaps.mhit button{position:relative;flex-direction:column;justify-content:center;gap:.08em;height:100%;padding:0 .3em;border-radius:1.15em;font-size:1em;line-height:1.05;background:transparent!important;box-shadow:none!important;color:#fff}
+.nvmp small{display:flex;align-items:center;gap:.35em;max-width:100%;font-size:.6em;font-weight:750;letter-spacing:.08em;text-transform:uppercase;opacity:1;color:rgba(255,255,255,.55);overflow:hidden;text-overflow:ellipsis}
+.nvmp b{font-size:.98em;font-weight:750}.nvmp b .ls{opacity:1;color:rgba(255,255,255,.42)}
+.nvmp .nvdec{font-size:.72em;font-weight:650;color:rgba(255,255,255,.4)}
+.nvmp.won::after{content:"";position:absolute;left:32%;right:32%;bottom:.16em;height:.14em;border-radius:.1em;background:var(--w)}
+.nvmp.on,.nvmp.sel{background:rgba(255,255,255,.17)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 .15em .5em rgba(0,0,0,.25)!important}
+.nvmp.on small,.nvmp.sel small{color:#fff}
+.nvmp .dt{width:.75em;height:.75em;background:#ff453a;box-shadow:0 0 .6em #ff453a}
+.nvmaps[style*="--n:4"] .nvmp,.nvmaps[style*="--n:5"] .nvmp{font-size:.9em}.nvmaps[style*="--n:5"] .nvmp small{letter-spacing:.04em}
+/* rounds: both teams race outward from the centre */
+.nvrd{gap:.5em}
+.nvrh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 2.6em;font-size:.78em;font-weight:750;letter-spacing:.08em;color:rgba(255,255,255,.5)}
+.nvrh>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nvrh>span:last-child{text-align:right}
+.nvrh>b{margin:0 .8em;font-size:1em;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.88);font-weight:800}
+.nvrh em{font-style:normal}.nvrh .otb{font-style:normal;color:#ffd26a;margin-right:.3em}
+.nvrace{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6em}
+.nvrace>b{min-width:1.3em;font-size:1.55em;font-weight:800;text-align:center;line-height:1;filter:brightness(1.25)}
+.nvtrk{display:grid;grid-template-columns:minmax(0,1fr) .5em minmax(0,1fr);align-items:center;gap:.4em}
+.nvtrk>u{width:.42em;height:.42em;border-radius:50%;background:rgba(255,255,255,.45);justify-self:center}
+.nvsd{display:flex;align-items:center;gap:.22em}.nvsd.a{flex-direction:row-reverse}
+.nvsd{min-width:0}.nvsd i{flex:1;min-width:0;height:.8em;border-radius:.4em;background:rgba(255,255,255,.09)}
+.nvsd i.f{background:var(--c);box-shadow:0 0 .45em color-mix(in srgb,var(--c) 45%,transparent)}
+.nvsd i.o{flex:1.25;background:rgba(255,210,106,.14)}.nvsd i.o.f{background:var(--c)}
+.nvsd s{flex:none;width:2px;height:1.1em;border-radius:1px;background:rgba(255,210,106,.6);margin:0 .1em}
+.ot .nvsd i:not(.o){opacity:.55}
+.nvsd.fl i.f{animation:nvfl 1.8s ease-out 1}
+/* result: the losing side steps back */
+.nvtm.dim small{color:rgba(255,255,255,.5)}
+.nvmvp1{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.nvw .nvrh{padding:0 2.4em}
+#vg.nvtop #vgb .nvc>.nvmaps{margin-right:3.25em}
+.nvmp small{font-size:.7em}.nvmp b{font-size:1.14em}.nvmaps{height:2.9em}
+.nvmaps[style*="--n:4"] .nvmp,.nvmaps[style*="--n:5"] .nvmp{font-size:.88em}
+.nvc .nvrd{flex:1;justify-content:center;gap:.7em;padding-bottom:.4em}
+.nvc .nvsd i{height:1.05em;border-radius:.525em}.nvc .nvrace>b{font-size:1.9em}.nvc .nvrh{font-size:.84em}
+
 /* bus card footer: disruption strip (amber) and commute weather line */
 #bnote{flex:none;display:flex;flex-direction:column;gap:1.4cqh;margin-top:2.4cqh;font-size:14px;font-size:min(4.6cqh,2.9cqw)}#bnote[hidden]{display:none}
 .bna,.bnw{display:flex;align-items:center;gap:.7em;padding:.6em .9em;border-radius:1.1em;min-width:0}
@@ -1485,7 +1566,8 @@ function vgMorphEl(o,n){
   const root=o.classList.contains('vgp'),os=o.tagName==='IMG'?o.getAttribute('src'):null;
   [...o.attributes].forEach(a=>{if(!n.hasAttribute(a.name)&&!(root&&a.name==='style'))o.removeAttribute(a.name)});
   [...n.attributes].forEach(a=>{if(root&&a.name==='style')return;if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value)});
-  const oc=o.childNodes,nc=n.childNodes;
+  /* copies, not live lists: replacing a node moves it out of the new tree, which would shift a live list and skip siblings */
+  const oc=[...o.childNodes],nc=[...n.childNodes];
   if(oc.length!==nc.length){const had=o.children.length||nc.length;o.replaceChildren(...[...nc]);if(had)vgFade(o,300);return}
   if(!n.children.length){if(o.textContent!==n.textContent){o.textContent=n.textContent;vgFade(o,260)}else if(os!==null&&n.getAttribute('src')!==os)vgFade(o,260);return}
   let tx=false;
@@ -1559,29 +1641,48 @@ const emptyHtml=p=>'<div class="vgp vgempty">'+vhead('','Valorant','VCT')+'<b>'+
    One look throughout: a rounded score box with the region + tournament tab cut into its top edge, each side glowing in
    that team's colour; three (or five) equal map pills; round lanes that start with each team's round count. */
 const nvAg=a=>{const x=VAL.agents[a];if(x&&x.g)return x.g;const h=hueOf(a||'x');return['hsl('+h+' 62% 52%)','hsl('+((h+40)%360)+' 58% 26%)']};
-const nvTab=m=>{const r=regK(m.ev);return '<div class="nvtab">'+(r?'<span class="nvrg '+r[1]+'">'+r[2]+'</span>':'')+'<em>'+esc(evNo(m.ev))+'</em></div>'};
+const nvTab=(m,st)=>{if(st!=null)return '<div class="nvtab nvst">'+st+'</div>';const r=regK(m.ev);return '<div class="nvtab">'+(r?'<span class="nvrg '+r[1]+'">'+r[2]+'</span>':'')+'<em>'+esc(evNo(m.ev))+'</em></div>'};
+const nvLiveSt=m=>{const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),rd=m.rd||[];return '<i class="dt"></i>'+(li>=0?'Map '+(li+1):'Live')+(rd.length?' · Round '+(rd.length+1):'')};
+const nvLiveSt1=m=>'<i class="dt"></i>Live';
+const nvRegName=m=>{const r=regK(m.ev);return r?r[2].charAt(0)+r[2].slice(1).toLowerCase():''};
 const nvLogo=(n,ev)=>'<span class="nvlg">'+badge(n,VAL.logos[n],'',ev,1)+'</span>';
-const nvTeam=(n,ev,dim,named)=>'<div class="nvtm'+(dim?' dim':'')+'" data-team="'+esc(n)+'">'+nvLogo(n,ev)+(named===false?'':'<small>'+esc(sn(n))+(isFav(n)?' <em class="fv">★</em>':'')+'</small>')+'</div>';
-const nvCol=m=>'--A:'+tcol(m.a)+';--B:'+tcol(m.b);
-const nvBox=(m,mid,o)=>{o=o||{};return '<div class="nvsb'+(o.cls?' '+o.cls:'')+'"'+(o.attr||'')+'>'+nvTab(m)+nvTeam(m.a,m.ev,o.dimA,o.named)+'<div class="nvmid">'+mid+'</div>'+nvTeam(m.b,m.ev,o.dimB,o.named)+'</div>'};
-const nvScore=(a,b,sub)=>'<div class="nvn num"><span>'+esc(a)+'</span><i></i><span>'+esc(b)+'</span></div>'+(sub?'<div class="nvph">'+esc(sub)+'</div>':'');
-const nvStage=m=>String(m.ph||'').replace(/^Main Event[–-]\s*/i,'').replace(/^Playoffs[–-]\s*/i,'')||evNo(m.ev);
+const nvRk=n=>{const k=VAL.teams[n]&&VAL.teams[n].rk;return k&&k.n?'#'+k.n+(k.rg?' '+String(k.rg).replace(/^Asia-Pacific$/,'Pacific'):''):''};
+const nvTeam=(n,ev,dim,named,x)=>'<div class="nvtm'+(dim?' dim':'')+'" data-team="'+esc(n)+'">'+nvLogo(n,ev)+(named===false?'':'<small>'+esc(sn(n))+(isFav(n)?' <em class="fv">★</em>':'')+'</small><span class="nvsub">'+esc(nvRk(n))+'</span>')+(x||'')+'</div>';
+/* two teams with near-identical colours would blur together, so the second side is nudged round the colour wheel */
+const hexHsl=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(c||'').trim());if(!m){const h=/hsl\(\s*([\d.]+)/.exec(c);return h?[+h[1],60,50]:null}const n=parseInt(m[1],16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+  if(!d)return[0,0,l*100];const s2=d/(1-Math.abs(2*l-1));let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,s2*100,l*100]};
+function nvPair(m){const a=tcol(m.a),b=tcol(m.b),A=hexHsl(a),B=hexHsl(b);if(!A||!B)return[a,b];
+  const dh=Math.min(Math.abs(A[0]-B[0]),360-Math.abs(A[0]-B[0])),grey=A[1]<18||B[1]<18;
+  if(dh>=45&&!(grey&&Math.abs(A[2]-B[2])<25))return[a,b];
+  return[a,'hsl('+Math.round((A[0]+180)%360)+' '+Math.max(55,Math.round(B[1]))+'% '+Math.min(58,Math.max(46,Math.round(B[2])))+'%)']}
+const nvCol=m=>{const c=nvPair(m);return '--A:'+c[0]+';--B:'+c[1]};
+const nvBox=(m,mid,o)=>{o=o||{};return '<div class="nvsb'+(o.cls?' '+o.cls:'')+'"'+(o.attr||'')+'>'+nvTab(m,o.st)+nvTeam(m.a,m.ev,o.dimA,o.named,o.xA)+'<div class="nvmid">'+mid+'</div>'+nvTeam(m.b,m.ev,o.dimB,o.named,o.xB)+'</div>'};
+const nvScore=(a,b,sub,f)=>'<div class="nvn num"><span'+(f&&f.ma?' class="fl" style="--c:var(--A)"':'')+'>'+esc(a)+'</span>'+(noLogo(VAL.vct)?'<i></i>':'<img class="nvsep" src="'+esc(VAL.vct)+'" alt="" decoding="async">')+'<span'+(f&&f.mb?' class="fl" style="--c:var(--B)"':'')+'>'+esc(b)+'</span></div>'+(sub?'<div class="nvph">'+esc(sub)+'</div>':'');
+const nvStage0=m=>String(m.ph||'').replace(/^Main Event[–-]\s*/i,'').replace(/^Playoffs[–-]\s*/i,'')||evNo(m.ev);
+const nvStage=m=>{const a=nvStage0(m),r=nvRegName(m);return r?a+' · '+r:a};
 /* map pills: done maps show the score with the winner's number in their colour; the live one is lit; the decider is marked */
 function nvMaps(m,list,o){o=o||{};const L=list||m.mp||[],bo=+m.bo||L.length;if(!L.length)return '';
   return '<div class="nvmaps'+(o.hit?' mhit':'')+'" style="--n:'+L.length+'">'+L.map((x,k)=>{const lv=x.st==='l'||x.lv,dn=x.a!=null&&!lv&&x.st!=='n',dec=k===L.length-1&&bo>1&&L.length===bo&&!dn&&!lv;
-    const sc=x.a==null?'':'<b class="num">'+(dn&&x.a>x.b?'<span style="color:var(--A)">'+x.a+'</span>':x.a)+'–'+(dn&&x.b>x.a?'<span style="color:var(--B)">'+x.b+'</span>':x.b)+'</b>';
+    const sc=x.a==null?(dec?'<b class="nvdec">Decider</b>':'<b class="nvdec">–</b>'):'<b class="num">'+(dn&&x.a<x.b?'<span class="ls">'+x.a+'</span>':x.a)+'–'+(dn&&x.b<x.a?'<span class="ls">'+x.b+'</span>':x.b)+'</b>';
     const tag=o.hit?'button':'span',at=o.hit?' type="button" data-mid="'+esc(m.id)+'" data-pm="'+k+'"':'';
-    return '<'+tag+at+' class="nvmp'+(lv?' on':'')+(o.sel===k?' sel':'')+(x.a==null&&!lv?' todo':'')+'">'+(lv?'<i class="dt"></i>':'')+esc(x.n)+(sc?' '+sc:dec?' <small>Decider</small>':'')+'</'+tag+'>'}).join('')+'</div>'}
+    const wv=dn&&x.a!==x.b?' style="--w:var(--'+(x.a>x.b?'A':'B')+')"':'';
+    return '<'+tag+at+wv+' class="nvmp'+(lv?' on':'')+(o.sel===k?' sel':'')+(x.a==null&&!lv?' todo':'')+(wv?' won':'')+'"><small>'+(lv?'<i class="dt"></i>':'')+esc(x.n||'Map '+(k+1))+'</small>'+sc+'</'+tag+'>'}).join('')+'</div>'}
 /* round lanes for the map being played (or a finished one) */
-function nvRounds(m,rd,name,mapNo,live){rd=rd||[];if(!rd.length)return '';const N=Math.max(24,rd.length),ot=N-24,col=i=>i<12?i+2:i+3;
-  const lane=(t,r)=>'<b class="nvcnt num" style="grid-area:'+r+'/1;color:var(--'+t.toUpperCase()+')">'+rd.filter(x=>x[0]===t).length+'</b>'+Array.from({length:N},(_,i)=>'<i style="grid-area:'+r+'/'+col(i)+'" class="'+(rd[i]&&rd[i][0]===t?t:live&&i===rd.length?'nx':'')+'"></i>').join('');
-  return '<div class="nvrd"><div class="nvrh"><span><b>'+esc(name||'')+'</b>'+(mapNo?'Map '+mapNo:'')+'</span>'+(live?'<span class="rn"><i></i>Round '+(rd.length+1)+'</span>':ot?'<span>Overtime</span>':'')+'</div>'+
-    '<div class="nvtl" style="--ot:'+ot+'">'+lane('a',1)+lane('b',2)+'<s style="grid-area:1/14/3/15"></s></div></div>'}
+function nvRounds(m,rd,name,mapNo,live,f){rd=rd||[];f=f||{};if(!rd.length)return '';const ca=rd.filter(x=>x[0]==='a').length,cb=rd.filter(x=>x[0]==='b').length,ot=ca>=12&&cb>=12&&ca+cb>24,hi=Math.max(ca,cb);
+  const done=!live||(ot?Math.abs(ca-cb)>=2:hi>=13),on=ot?Math.max(2,hi-12+(done?0:1)):0;
+  const side=(t,c)=>{const d=ot?Array.from({length:12},()=>'<i class="f"></i>').join('')+'<s></s>'+Array.from({length:on},(_,i)=>'<i class="o'+(i<c-12?' f':'')+'"></i>').join(''):Array.from({length:13},(_,i)=>'<i'+(i<c?' class="f"':'')+'></i>').join('');
+    return '<span class="nvsd '+t+(f['r'+t]?' fl':'')+'" style="--c:var(--'+t.toUpperCase()+')">'+d+'</span>'};
+  const mid=live&&!done?'Round '+(ca+cb+1):'Final';
+  return '<div class="nvrd'+(ot?' ot':'')+'"><div class="nvrh"><span>'+esc(name||'')+(mapNo?'<em> · Map '+mapNo+'</em>':'')+'</span><b>'+mid+'</b><span>'+(ot?'<i class="otb">Overtime</i>Win by 2':'First to 13')+'</span></div>'+
+    '<div class="nvrace"><b class="num" style="color:var(--A)">'+ca+'</b><div class="nvtrk">'+side('a',ca)+'<u></u>'+side('b',cb)+'</div><b class="num" style="color:var(--B)">'+cb+'</b></div></div>'}
+/* what changed since the last draw of this match: a side that just won a round or a map glows once */
+const NVL={};function nvFlash(m){const rd=m.rd||[],k=[rd.filter(x=>x[0]==='a').length,rd.filter(x=>x[0]==='b').length,+m.sa||0,+m.sb||0],o=NVL[m.id];NVL[m.id]=k;
+  if(!o)return{};return{ra:k[0]>o[0],rb:k[1]>o[1],ma:k[2]>o[2],mb:k[3]>o[3]}}
 /* 1. live, compact */
 function nvLive(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp[li];
   /* before the first round is in, the score box takes the room the round lanes will use */
-  const rr=nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true),rounds=rr;   /* the veto is in the wide view */
-  return '<div class="vgp nvc'+(rr?'':' nvroom')+'" data-lid="'+esc(m.id)+'" style="'+nvCol(m)+'">'+nvMaps(m)+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)))+rounds+'</div>'}
+  const fl=nvFlash(m),rr=nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true,fl),rounds=rr;   /* the veto is in the wide view */
+  return '<div class="vgp nvc'+(rr?'':' nvroom')+'" data-lid="'+esc(m.id)+'" style="'+nvCol(m)+'">'+nvMaps(m)+nvBox(m,nvScore(m.sa,m.sb,nvStage(m),fl),{st:rr?nvLiveSt1(m):nvLiveSt(m)})+rounds+'</div>'}
 /* 2. next match: fight-card */
 const nvCdHtml=ts=>{const mn=Math.max(0,Math.round((ts-Date.now())/6e4)),d=Math.floor(mn/1440),h=Math.floor(mn%1440/60),m=mn%60;
   return mn<=0?'<b>Starting</b>':d?'<b>'+d+'</b><span>d</span><b>'+h+'</b><span>hr</span>':h?'<b>'+h+'</b><span>hr</span><b>'+m+'</b><span>min</span>':'<b>'+m+'</b><span>min</span>'};
@@ -1589,36 +1690,32 @@ const nvWhen=ts=>{const d=new Date(ts),t=d.toLocaleTimeString('en-NZ',{hour:'num
 function nvForm(n){const t=VAL.teams[n];let L=t&&Array.isArray(t.rs)?t.rs.slice(0,5).map(x=>!!x.w):null;
   if(!L||!L.length)L=[...VAL.res,...VAL.fr].filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i&&(x.a===n||x.b===n)&&x.sa!==''&&!isNaN(+x.sa)).sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)).slice(0,5).map(x=>(x.a===n?+x.sa>+x.sb:+x.sb>+x.sa));
   return L}
-function nvNext(m){const fa=nvForm(m.a),fb=nvForm(m.b),ra=VAL.teams[m.a]&&VAL.teams[m.a].rk,rb=VAL.teams[m.b]&&VAL.teams[m.b].rk,h=m.h2h;
-  const dots=(L,t)=>'<span class="nvdots">'+(L.length?L.map(w=>'<i class="'+(w?'w'+t:'')+'"></i>').join(''):'<em>—</em>')+'</span>';
-  const row=(a,lab,b,lead)=>'<div class="nvtr"><b class="num'+(lead==='b'?' trail':'')+'">'+a+'</b><em>'+lab+'</em><b class="num'+(lead==='a'?' trail':'')+'">'+b+'</b></div>';
-  let rows='<div class="nvtr">'+dots(fa,'A')+'<em>Last 5</em>'+dots(fb,'B')+'</div>';
-  if(ra&&ra.n&&rb&&rb.n)rows+=row('#'+ra.n,'Rank · '+esc(ra.rg===rb.rg?ra.rg:'region'),'#'+rb.n,ra.n<rb.n?'a':'b');
-  if(h&&(h.a+h.b))rows+=row(h.a,'Head to head',h.b,h.a>h.b?'a':h.b>h.a?'b':'');
-  return '<div class="vgp nvc nvnx" style="'+nvCol(m)+'">'+nvBox(m,'<div class="nvwhen">'+esc(nvWhen(m.ts))+'</div><div class="nvcd num" data-ts="'+m.ts+'">'+nvCdHtml(m.ts)+'</div><div class="nvph">'+esc(nvStage(m))+(m.bo?' · Bo'+esc(m.bo):'')+'</div>')+'<div class="nvtape">'+rows+'</div></div>'}
+function nvNext(m){const fa=nvForm(m.a),fb=nvForm(m.b),h=m.h2h;
+  const dots=(L,t)=>L.length?'<span class="nvdots" title="Last 5">'+L.map(w=>'<i class="'+(w?'w'+t:'')+'"></i>').join('')+'</span>':'';
+  const tape=h&&(h.a+h.b)?'<div class="nvtape"><div class="nvtr"><b class="num'+(h.b>h.a?' trail':'')+'">'+h.a+'</b><em>Head to head</em><b class="num'+(h.a>h.b?' trail':'')+'">'+h.b+'</b></div></div>':'';
+  return '<div class="vgp nvc nvnx'+(tape?'':' nvroom')+'" style="'+nvCol(m)+'">'+nvBox(m,'<div class="nvcd num" data-ts="'+m.ts+'">'+nvCdHtml(m.ts)+'</div><div class="nvph">'+esc(nvStage(m))+(m.bo?' · Bo'+esc(m.bo):'')+'</div>',{st:esc(nvWhen(m.ts)),xA:dots(fa,'A'),xB:dots(fb,'B')})+tape+'</div>'}
 /* 3. result: map pills, final score, MVP in their agent's colours */
 function nvMvp(m){const P={};(m.sm||[]).forEach(s=>[['pa',m.a],['pb',m.b]].forEach(([k,t])=>(s[k]||[]).forEach(p=>{const q=P[p.n]||(P[p.n]={n:p.n,t,k:0,r:0,c:0,ag:{}});q.k+=p.k||0;if(p.r!=null){q.r+=p.r;q.c++}if(p.ag)q.ag[p.ag]=(q.ag[p.ag]||0)+1})));
   const L=Object.values(P).filter(p=>p.c).map(p=>({...p,r:p.r/p.c,ag:Object.entries(p.ag).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0]}));
   return L.sort((a,b)=>b.r-a.r||b.k-a.k)[0]||null}
 const nvAgName=a=>{const x=String(a||'');return x?x.charAt(0).toUpperCase()+x.slice(1).replace(/kayo/i,'KAY/O'):''};
 function nvMvpHtml(m){const p=nvMvp(m);if(!p)return '';const g=nvAg(p.ag);
-  return '<div class="nvmvp" style="--g1:'+g[0]+';--g2:'+g[1]+'">'+(p.ag?'<span class="nvagi"><img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy" decoding="async"></span>':'')+
-    '<div class="nvmv"><em>Match MVP</em><b>'+esc(p.n)+'</b><span>'+esc(sn(p.t))+(p.ag?' · '+esc(nvAgName(p.ag)):'')+'</span></div><div class="nvms"><i><b class="num">'+p.r.toFixed(2)+'</b>Rating</i><i><b class="num">'+p.k+'</b>Kills</i></div></div>'}
+  return '<div class="nvmvp1" style="--g1:'+g[0]+'">'+(p.ag?'<img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy" decoding="async">':'')+'<em>MVP</em><b>'+esc(p.n)+'</b><span>'+(p.ag?esc(nvAgName(p.ag))+' · ':'')+'<b class="num">'+p.r.toFixed(2)+'</b> · <b class="num">'+p.k+'</b> kills</span></div>'}
 function nvResult(m){const A=+m.sa,B=+m.sb,maps=m.sm&&m.sm.length?m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'})):(m.mp||[]).filter(x=>x.a!=null).map(x=>({...x,st:'d'}));
   const mv=nvMvpHtml(m);
-  return '<div class="vgp nvc nvres'+(mv?'':' nvroom')+(m.sm&&m.sm.length?' vtap':'')+'"'+(m.sm&&m.sm.length?' data-rid="'+esc(m.id)+'"':'')+' style="'+nvCol(m)+'">'+nvMaps(m,maps)+nvBox(m,nvScore(m.sa,m.sb,'Final · '+nvStage(m)),{dimA:B>A,dimB:A>B})+mv+'</div>'}
+  return '<div class="vgp nvc nvres'+(m.sm&&m.sm.length?' vtap':'')+'"'+(m.sm&&m.sm.length?' data-rid="'+esc(m.id)+'"':'')+' style="'+nvCol(m)+'">'+nvMaps(m,maps)+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)),{dimA:B>A,dimB:A>B,st:'Final'})+mv+'</div>'}
 /* 4. the wide live view: both teams' players either side of the score */
 const nvPl=(p,c,r)=>{if(!p||!p.length)return '';const top=Math.max(...p.map(x=>x.k||0));
   return p.map(x=>'<div class="nvpr'+((x.k||0)===top?' top':'')+'"><span class="nvag">'+(x.ag?'<img src="'+esc(agUrl(x.ag))+'" alt="" loading="lazy" decoding="async">':'')+'</span><em>'+esc(x.n)+'</em><span class="k num">'+(x.k??'–')+'<s> / </s>'+(x.d??'–')+(x.a!=null?'<s> / </s>'+x.a:'')+'</span></div>').join('')};
 const nvSide=(m,t,r,pl,x)=>'<div class="nvpp'+(r?' r':'')+'" style="--c:var(--'+(r?'B':'A')+')"><div class="nvpph">'+'<span class="nvtn" data-team="'+esc(t)+'">'+nvLogo(t,m.ev)+'<b>'+esc(sn(t))+(isFav(t)?' <em class="fv">★</em>':'')+'</b></span><span class="kd">K / D / A</span>'+(x||'')+'</div>'+(pl&&pl.length?nvPl(pl,0,r):'<div class="nvnote">Players appear once the map starts</div>')+'</div>';
 function nvWide(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp[li],vt=m.vt||[];
   const vl=vt.length?'<div class="nvvt"><b>Veto</b> · '+vt.map(v=>v[0]==='d'?'Decider '+esc(v[2]):esc(abbr(v[1]))+(v[0]==='x'?' ban ':' pick ')+esc(v[2])).join(' · ')+'</div>':'';
-  return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,m.pl&&m.pl.a)+'<div class="nvwm">'+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)+(m.bo?' · Bo'+m.bo:'')),{named:false})+nvMaps(m)+nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true)+vl+'</div>'+nvSide(m,m.b,1,m.pl&&m.pl.b,TK.lv===m.id?closeBtn(m.id):'')+'</div>'}
+  return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,m.pl&&m.pl.a)+'<div class="nvwm">'+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)+(m.bo?' · Bo'+m.bo:'')),{named:false,st:nvLiveSt(m)})+nvMaps(m)+nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true)+vl+'</div>'+nvSide(m,m.b,1,m.pl&&m.pl.b,TK.lv===m.id?closeBtn(m.id):'')+'</div>'}
 /* 5. the wide summary after a favourite's match (and on tap): pick a map to see its players and rounds */
 function nvWidePost(m,i){const s=m.sm[i],A=+m.sa,B=+m.sb,maps=m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'}));
-  return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,s.pa)+'<div class="nvwm">'+nvBox(m,nvScore(m.sa,m.sb,'Final · '+nvStage(m)),{named:false,dimA:B>A,dimB:A>B})+nvMaps(m,maps,{hit:1,sel:i})+nvRounds(m,s.rd,s.n,i+1,false)+nvMvpHtml(m)+'</div>'+nvSide(m,m.b,1,s.pb,closeBtn(m.id))+'</div>'}
+  return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,s.pa)+'<div class="nvwm">'+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)),{named:false,dimA:B>A,dimB:A>B,st:'Final'})+nvMaps(m,maps,{hit:1,sel:i})+nvRounds(m,s.rd,s.n,i+1,false)+nvMvpHtml(m)+'</div>'+nvSide(m,m.b,1,s.pb,closeBtn(m.id))+'</div>'}
 rotor('vg','vgb','vgd',p=>(vgGlow(p),p.t==='k'?(p.pm!=null?nvWidePost(p.d,p.pm):nvWide(p.d)):p.t==='l'?nvLive(p.d):p.t==='n'?nvNext(p.d):p.t==='f'?nvResult(p.d):p.t==='ll'?liveList(p.d):p.t==='s'?soonHtml(p.d):p.t==='bs'?swHtml(p.d):p.t==='bb'?bbHtml(p.d):p.t==='bk'?bkHtml(p.d,'Bracket'):p.t==='bl'?bkHtml(p.d,'Lower bracket'):p.t==='u'?upHtml(p.d):p.t==='r'?resHtml(p.d):emptyHtml(p)),11000,{morph:vgMorph,dwell:p=>p&&(p.t==='l'||p.t==='ll')&&VG.focus?44000:p&&(p.t==='n'||p.t==='f')?15000:11000});
-function vgGlow(p){requestAnimationFrame(vgPost);const e=$('vg'),nv=['l','n','f','k'].includes(p.t);e.classList.toggle('nvbg',nv);e.classList.toggle('nvtop',p.t==='l'||p.t==='f');e.classList.toggle('lvg',false&&nv);if(p.t==='l'||p.t==='k'){e.style.setProperty('--ca',tcol(p.d.a));e.style.setProperty('--cb',tcol(p.d.b))}}
+function vgGlow(p){requestAnimationFrame(vgPost);const e=$('vg'),nv=['l','n','f','k'].includes(p.t);e.classList.toggle('nvbg',nv);e.classList.toggle('nvtop',p.t==='l'||p.t==='f');e.classList.toggle('lvg',false&&nv);if(nv&&p.d&&p.d.a){const c=nvPair(p.d);e.style.setProperty('--ca',c[0]);e.style.setProperty('--cb',c[1])}}
 function tickCountdowns(){document.querySelectorAll('.cdn').forEach(e=>{const t=+e.dataset.ts;e.textContent=t<Date.now()?'starting':'in '+cdTxt(t)});document.querySelectorAll('.nvcd').forEach(e=>{const h=nvCdHtml(+e.dataset.ts);if(e.innerHTML!==h)e.innerHTML=h})}
 const focusReg=()=>LS.g('vreg','');
 function valFilter(){const g=focusReg();VAL.live=!g?VAL.liveAll:VAL.liveAll.filter(m=>{const k=regK(m.ev);return isFav(m.a)||isFav(m.b)||!k||k[1]===g||k[1]==='ma'||k[1]==='ch'})}
