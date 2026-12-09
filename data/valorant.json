@@ -1,25 +1,92 @@
 {
- "updated": "2026-12-09T11:23:08.541Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-09T11:26:30.030Z",
+ "live": [
   {
    "id": "798092",
    "a": "M&M",
    "b": "Sharper Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
    "ts": 1796815500000,
    "url": "https://www.vlr.gg/798092/m-m-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "bo": "3",
    "tid": [
     "/team/26034/m-m",
     "/team/623/sharper-esports"
    ],
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "ValdyN",
+      "ag": ""
+     },
+     {
+      "n": "artaa",
+      "ag": ""
+     },
+     {
+      "n": "k1ngkappa",
+      "ag": ""
+     },
+     {
+      "n": "Lilo",
+      "ag": ""
+     },
+     {
+      "n": "Madelyn",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "PTC",
+      "ag": ""
+     },
+     {
+      "n": "NIZ",
+      "ag": ""
+     },
+     {
+      "n": "Laz",
+      "ag": ""
+     },
+     {
+      "n": "Apinya",
+      "ag": ""
+     },
+     {
+      "n": "Kadoom",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "MNM",
+    "SP"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "798650",
    "a": "9z Globant",
@@ -65,7 +132,14 @@
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
    "ts": 1796959500000,
-   "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf"
+   "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf",
+   "bo": "3",
+   "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
+   "tid": [
+    "/team/11490/murash-gaming",
+    "/team/18299/qt-dig"
+   ],
+   "fz": 1
   },
   {
    "id": "798089",
@@ -7568,7 +7642,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796814518503,
+  "at": 1796815584540,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -7629,15 +7703,15 @@
       "Team Secret x BOOM",
       "GODX",
       0,
-      1,
-      "l"
+      2,
+      "d"
      ],
      [
       "M&M",
       "Sharper Esports",
       0,
       0,
-      "u"
+      "l"
      ]
     ]
    },
@@ -7646,7 +7720,7 @@
     "m": [
      [
       "Jade Lions",
-      "TBD",
+      "GODX",
       0,
       0,
       "u"
@@ -7709,17 +7783,11 @@
     ]
    }
   ],
-  "x": []
+  "x": [
+   "Team Secret x BOOM"
+  ]
  },
  "fu": [
-  {
-   "id": "798092",
-   "a": "M&M",
-   "b": "Sharper Esports",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Lower Round 1",
-   "ts": 1796815500000
-  },
   {
    "id": "798650",
    "a": "9z Globant",
@@ -8071,7 +8139,7 @@
   }
  ],
  "rd": [],
- "rdt": 1796814192627,
+ "rdt": 1796815590029,
  "teams": {
   "Shopify Rebellion Black": {
    "u": "/team/9353/shopify-rebellion-black",
@@ -8977,7 +9045,7 @@
   },
   "M&M": {
    "u": "/team/26034/m-m",
-   "at": 1796796700166,
+   "at": 1796815586852,
    "rk": {
     "n": 23,
     "rg": "Asia-Pacific",
