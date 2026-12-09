@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:43:19.987Z",
+ "updated": "2026-12-09T08:46:33.995Z",
  "live": [
   {
    "id": "798088",
@@ -26,7 +26,7 @@
     },
     {
      "n": "Bind",
-     "a": 7,
+     "a": 8,
      "b": 0,
      "st": "l"
     }
@@ -642,13 +642,13 @@
     "a": [
      {
       "n": "f1cio",
-      "k": 9,
-      "d": 0,
+      "k": 11,
+      "d": 1,
       "a": 2,
       "ag": "astra",
       "kast": 100,
-      "hs": 43,
-      "fk": 1,
+      "hs": 44,
+      "fk": 2,
       "fd": 0
      },
      {
@@ -664,23 +664,23 @@
      },
      {
       "n": "Nia",
-      "k": 7,
-      "d": 4,
+      "k": 8,
+      "d": 5,
       "a": 1,
       "ag": "waylay",
-      "kast": 86,
-      "hs": 58,
+      "kast": 88,
+      "hs": 62,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "deviceHP",
-      "k": 5,
-      "d": 4,
+      "k": 6,
+      "d": 5,
       "a": 5,
       "ag": "brimstone",
-      "kast": 71,
-      "hs": 25,
+      "kast": 75,
+      "hs": 31,
       "fk": 2,
       "fd": 1
      },
@@ -690,63 +690,64 @@
       "d": 2,
       "a": 1,
       "ag": "tejo",
-      "kast": 86,
-      "hs": 38,
+      "kast": 88,
+      "hs": 33,
       "fk": 1,
       "fd": 0
      }
     ],
     "b": [
      {
-      "n": "Georggyyy",
-      "k": 4,
-      "d": 6,
-      "a": 2,
-      "ag": "brimstone",
-      "kast": 57,
-      "hs": 23,
-      "fk": 1,
-      "fd": 3
-     },
-     {
       "n": "2GE",
-      "k": 4,
+      "k": 6,
       "d": 7,
       "a": 0,
       "ag": "skye",
-      "kast": 43,
-      "hs": 36,
+      "kast": 50,
+      "hs": 40,
       "fk": 0,
       "fd": 1
      },
      {
+      "n": "Georggyyy",
+      "k": 4,
+      "d": 7,
+      "a": 3,
+      "ag": "brimstone",
+      "kast": 63,
+      "hs": 29,
+      "fk": 1,
+      "fd": 3
+     },
+     {
       "n": "Papi",
       "k": 3,
-      "d": 6,
-      "a": 5,
+      "d": 7,
+      "a": 6,
       "ag": "viper",
-      "kast": 71,
-      "hs": 27,
+      "kast": 75,
+      "hs": 24,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Mojer",
       "k": 1,
-      "d": 7,
+      "d": 8,
       "a": 0,
       "ag": "waylay",
-      "kast": 14,
+      "kast": 13,
       "hs": 50,
       "fk": 0,
-      "fd": 1
+      "fd": 2
      },
      {
       "n": "Nexi",
-      "k": 0,
-      "d": 7,
+      "k": 1,
+      "d": 8,
       "a": 0,
       "ag": "chamber",
+      "kast": 13,
       "hs": 0,
       "fk": 0,
       "fd": 1
@@ -792,6 +793,11 @@
     [
      "a",
      "e",
+     "t"
+    ],
+    [
+     "a",
+     "b",
      "t"
     ]
    ],
@@ -9027,7 +9033,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796805604666,
+  "at": 1796805992647,
   "r": [
    {
     "r": "Upper Quarterfinals",
