@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T11:53:17.435Z",
+ "updated": "2026-12-09T11:54:54.782Z",
  "live": [
   {
    "id": "798092",
@@ -15,7 +15,7 @@
     {
      "n": "Haven",
      "a": 1,
-     "b": 7,
+     "b": 8,
      "st": "l"
     },
     {
@@ -75,43 +75,43 @@
      {
       "n": "k1ngkappa",
       "k": 8,
-      "d": 7,
-      "a": 2,
+      "d": 8,
+      "a": 3,
       "ag": "cypher",
-      "kast": 75,
+      "kast": 78,
       "hs": 47,
       "fk": 1,
-      "fd": 1
+      "fd": 2
      },
      {
       "n": "artaa",
-      "k": 5,
-      "d": 6,
+      "k": 7,
+      "d": 7,
       "a": 0,
       "ag": "neon",
-      "kast": 75,
-      "hs": 19,
+      "kast": 78,
+      "hs": 25,
       "fk": 0,
       "fd": 1
      },
      {
       "n": "ValdyN",
-      "k": 3,
-      "d": 6,
+      "k": 4,
+      "d": 7,
       "a": 6,
       "ag": "phoenix",
-      "kast": 75,
-      "hs": 30,
+      "kast": 78,
+      "hs": 29,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "Lilo",
       "k": 1,
-      "d": 7,
+      "d": 8,
       "a": 0,
       "ag": "sova",
-      "kast": 38,
+      "kast": 44,
       "hs": 25,
       "fk": 0,
       "fd": 3
@@ -119,10 +119,10 @@
      {
       "n": "Madelyn",
       "k": 1,
-      "d": 7,
+      "d": 8,
       "a": 3,
       "ag": "omen",
-      "kast": 50,
+      "kast": 44,
       "hs": 27,
       "fk": 0,
       "fd": 1
@@ -132,13 +132,24 @@
      {
       "n": "Kadoom",
       "k": 12,
-      "d": 3,
+      "d": 4,
       "a": 4,
       "ag": "neon",
-      "kast": 88,
+      "kast": 78,
       "hs": 19,
       "fk": 3,
       "fd": 0
+     },
+     {
+      "n": "Apinya",
+      "k": 8,
+      "d": 6,
+      "a": 1,
+      "ag": "phoenix",
+      "kast": 89,
+      "hs": 24,
+      "fk": 1,
+      "fd": 1
      },
      {
       "n": "PTC",
@@ -146,42 +157,31 @@
       "d": 2,
       "a": 3,
       "ag": "omen",
-      "kast": 75,
+      "kast": 78,
       "hs": 33,
       "fk": 0,
       "fd": 1
      },
      {
       "n": "NIZ",
-      "k": 6,
-      "d": 3,
-      "a": 1,
+      "k": 7,
+      "d": 4,
+      "a": 2,
       "ag": "sova",
-      "kast": 75,
+      "kast": 78,
       "hs": 29,
       "fk": 1,
       "fd": 0
      },
      {
-      "n": "Apinya",
-      "k": 5,
-      "d": 6,
-      "a": 1,
-      "ag": "phoenix",
-      "kast": 88,
-      "hs": 22,
-      "fk": 1,
-      "fd": 1
-     },
-     {
       "n": "Laz",
-      "k": 3,
-      "d": 4,
+      "k": 4,
+      "d": 5,
       "a": 3,
       "ag": "killjoy",
-      "kast": 88,
-      "hs": 12,
-      "fk": 1,
+      "kast": 89,
+      "hs": 16,
+      "fk": 2,
       "fd": 0
      }
     ]
@@ -226,6 +226,11 @@
      "a",
      "e",
      "c"
+    ],
+    [
+     "b",
+     "e",
+     "t"
     ],
     [
      "b",
@@ -8267,7 +8272,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796442900000
+   "ts": 1796439300000
   },
   {
    "id": "794182",
@@ -10465,7 +10470,7 @@
   "3184": {
    "u": "/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs",
    "n": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "at": 1796795611663,
+   "at": 1796817294778,
    "t": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "dt": "Nov 20 – Dec 6, 2026",
    "pz": "TBD",
