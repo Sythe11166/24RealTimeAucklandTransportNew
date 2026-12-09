@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T07:47:41.384Z",
+ "updated": "2026-12-09T07:49:18.696Z",
  "live": [
   {
    "id": "798088",
@@ -21,7 +21,7 @@
     {
      "n": "Haven",
      "a": 9,
-     "b": 4,
+     "b": 5,
      "st": "l"
     },
     {
@@ -363,7 +363,7 @@
       "d": 10,
       "a": 4,
       "ag": "waylay",
-      "kast": 77,
+      "kast": 71,
       "hs": 41,
       "fk": 2,
       "fd": 2
@@ -374,30 +374,30 @@
       "d": 8,
       "a": 10,
       "ag": "astra",
-      "kast": 85,
+      "kast": 86,
       "hs": 26,
       "fk": 2,
       "fd": 1
      },
      {
       "n": "YESicaN",
-      "k": 10,
+      "k": 11,
       "d": 8,
       "a": 8,
       "ag": "breach",
-      "kast": 92,
-      "hs": 29,
+      "kast": 93,
+      "hs": 37,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "twilight",
-      "k": 9,
-      "d": 9,
+      "k": 10,
+      "d": 10,
       "a": 2,
       "ag": "neon",
-      "kast": 69,
-      "hs": 38,
+      "kast": 71,
+      "hs": 37,
       "fk": 1,
       "fd": 1
      },
@@ -407,7 +407,7 @@
       "d": 13,
       "a": 4,
       "ag": "cypher",
-      "kast": 62,
+      "kast": 57,
       "hs": 46,
       "fk": 2,
       "fd": 3
@@ -416,11 +416,11 @@
     "b": [
      {
       "n": "Georggyyy",
-      "k": 14,
+      "k": 15,
       "d": 9,
       "a": 3,
       "ag": "killjoy",
-      "kast": 69,
+      "kast": 71,
       "hs": 33,
       "fk": 1,
       "fd": 1
@@ -429,20 +429,20 @@
       "n": "Papi",
       "k": 10,
       "d": 10,
-      "a": 6,
+      "a": 7,
       "ag": "omen",
-      "kast": 92,
-      "hs": 35,
+      "kast": 93,
+      "hs": 33,
       "fk": 2,
       "fd": 1
      },
      {
       "n": "2GE",
       "k": 9,
-      "d": 12,
+      "d": 13,
       "a": 7,
       "ag": "sova",
-      "kast": 69,
+      "kast": 71,
       "hs": 22,
       "fk": 2,
       "fd": 1
@@ -450,10 +450,10 @@
      {
       "n": "Nexi",
       "k": 8,
-      "d": 12,
+      "d": 13,
       "a": 6,
       "ag": "viper",
-      "kast": 69,
+      "kast": 64,
       "hs": 12,
       "fk": 2,
       "fd": 1
@@ -462,10 +462,10 @@
       "n": "Mojer",
       "k": 7,
       "d": 10,
-      "a": 4,
+      "a": 5,
       "ag": "neon",
-      "kast": 85,
-      "hs": 15,
+      "kast": 86,
+      "hs": 14,
       "fk": 0,
       "fd": 3
      }
@@ -540,6 +540,11 @@
     [
      "b",
      "e",
+     "t"
+    ],
+    [
+     "b",
+     "b",
      "t"
     ]
    ],
@@ -4322,7 +4327,7 @@
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
    "ph": "Playoffs–Grand Final",
-   "ts": 1796604600000,
+   "ts": 1796601000000,
    "url": "https://www.vlr.gg/794183/leones-vs-fuego-vct-2027-america-kickoff-latam-north-qualifier-playoffs-gf",
    "mp": [
     {
@@ -8997,7 +9002,7 @@
    "sa": "3",
    "sb": "0",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796604600000
+   "ts": 1796601000000
   },
   {
    "id": "793742",
@@ -12495,7 +12500,7 @@
  "patch": {
   "p": "13.11",
   "ts": 1795481049000,
-  "chk": 1796798885652,
+  "chk": 1796802558693,
   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/"
  }
 }
