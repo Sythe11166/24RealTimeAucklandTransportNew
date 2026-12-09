@@ -379,25 +379,26 @@ const keep = new Set(show.flatMap(m => [m.a, m.b]));
 // clean logo copies for the big Valorant card: backdrop removed, margins trimmed, dark ones flagged (see logoclean.mjs)
 const lc = { ...(old.lc || {}) };
 if (sharp) {
-  const { cleanLogo } = await import('./logoclean.mjs');
+  const { cleanLogo, liftLogo } = await import('./logoclean.mjs');
   const { createHash } = await import('node:crypto');
   fs.mkdirSync('data/logos', { recursive: true });
   let n = 0;
   for (const t of keep) {
     const u = logos[t];
-    if (!u || (lc[t] && lc[t].u === u) || n >= 10) continue;
+    if (!u || (lc[t] && lc[t].u === u && lc[t].v === 2) || n >= 16) continue;
     n++;
     try {
       const r = await fetch(u, { headers: { 'user-agent': UA } });
       if (!r.ok) continue;
       const { data, info } = await sharp(Buffer.from(await r.arrayBuffer())).resize(320, 320, { fit: 'inside', withoutEnlargement: true }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
       const c = cleanLogo(data, info.width, info.height);
-      if (!c) { lc[t] = { u }; continue; }
-      const f = 'data/logos/' + createHash('sha1').update(u).digest('hex').slice(0, 12) + '.png';
-      await sharp(c.data, { raw: { width: info.width, height: info.height, channels: 4 } }).extract(c.box).resize(256, 256, { fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 9, palette: false }).toFile(f);
+      if (!c) { lc[t] = { u, v: 2 }; continue; }
       // p: still has a busy, non-flat backdrop (photo/gradient), so the page keeps a soft plate behind it
       const edgeOpaque = !c.removed && c.box.width >= info.width - 2 && c.box.height >= info.height - 2;
-      lc[t] = { u, f, ...(c.dark ? { d: 1 } : {}), ...(edgeOpaque ? { p: 1 } : {}) };
+      if (!edgeOpaque) c.data = liftLogo(c.data, info.width, info.height).data;   // readable on the dark card, no glow
+      const f = 'data/logos/' + createHash('sha1').update(u + '|v2').digest('hex').slice(0, 12) + '.png';
+      await sharp(c.data, { raw: { width: info.width, height: info.height, channels: 4 } }).extract(c.box).resize(256, 256, { fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 9, palette: false }).toFile(f);
+      lc[t] = { u, f, v: 2, ...(edgeOpaque ? { p: 1 } : {}) };
     } catch (e) { console.log('logo clean skipped:', t, e.message); }
   }
 }

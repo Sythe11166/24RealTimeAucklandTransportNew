@@ -53,3 +53,34 @@ export function cleanLogo(src, w, h) {
   const L = cov ? lum / cov : 1;
   return { data: d, box, removed, lum: +L.toFixed(3), dark: L < 0.3 };
 }
+
+// Make a cleaned logo read on the dark card without any glow:
+//  - a logo that is mostly black/charcoal (a one-colour dark mark) becomes white, like a brand's "reverse" logo;
+//  - otherwise deep colours (dark green, maroon, navy) are lifted to a readable lightness, keeping their hue.
+//    Thin black outlines are left alone (they were drawn for white backgrounds and simply fade into the card).
+export function liftLogo(src, w, h) {
+  const d = Buffer.from(src);
+  let vis = 0, blk = 0, lit = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    const a = d[i + 3]; if (a < 128) continue; vis++;
+    const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
+    if (mx < 80 && mx - mn < 30) blk++;
+    if (mx > 150) lit++;
+  }
+  const mono = vis && blk / vis > 0.55 && lit / vis < 0.12;   // mostly black and nothing bright: a one-colour dark mark
+  let lifted = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 8) continue;
+    let r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, c = mx - mn;
+    if (mono) { if (mx < 0.35 && c < 0.13) { const k = 0.93 - mx * 0.25; d[i] = d[i + 1] = d[i + 2] = Math.round(k * 255); } continue; }
+    if (c < 0.12 || l >= 0.4) continue;                          // greys/blacks and already-bright colours stay
+    const s = c / (1 - Math.abs(2 * l - 1));
+    let hh = mx === r ? ((g - b) / c + 6) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4;
+    const L = 0.4 + (l - 0.4) * 0.35 + (0.4 - l) * 0.3 * 0;     // pull up to ~0.4, keeping a little of the original depth
+    const nl = Math.max(L, l), C = (1 - Math.abs(2 * nl - 1)) * s, X = C * (1 - Math.abs(hh % 2 - 1)), m = nl - C / 2;
+    const [r1, g1, b1] = hh < 1 ? [C, X, 0] : hh < 2 ? [X, C, 0] : hh < 3 ? [0, C, X] : hh < 4 ? [0, X, C] : hh < 5 ? [X, 0, C] : [C, 0, X];
+    d[i] = Math.round((r1 + m) * 255); d[i + 1] = Math.round((g1 + m) * 255); d[i + 2] = Math.round((b1 + m) * 255); lifted++;
+  }
+  return { data: d, info: { mono, lifted: vis ? +(lifted / vis).toFixed(2) : 0 } };
+}
