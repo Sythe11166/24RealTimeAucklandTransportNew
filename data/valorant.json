@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T09:00:07.277Z",
+ "updated": "2026-12-09T09:01:50.403Z",
  "live": [
   {
    "id": "798088",
@@ -27,7 +27,7 @@
     {
      "n": "Bind",
      "a": 12,
-     "b": 0,
+     "b": 1,
      "st": "l"
     }
    ],
@@ -643,43 +643,43 @@
      {
       "n": "f1cio",
       "k": 17,
-      "d": 3,
+      "d": 4,
       "a": 4,
       "ag": "astra",
-      "kast": 92,
+      "kast": 85,
       "hs": 32,
       "fk": 2,
       "fd": 1
      },
      {
       "n": "Nia",
-      "k": 12,
-      "d": 8,
+      "k": 13,
+      "d": 9,
       "a": 3,
       "ag": "waylay",
-      "kast": 75,
-      "hs": 61,
-      "fk": 0,
+      "kast": 77,
+      "hs": 55,
+      "fk": 1,
       "fd": 1
      },
      {
       "n": "YESicaN",
       "k": 11,
-      "d": 5,
+      "d": 6,
       "a": 3,
       "ag": "breach",
-      "kast": 92,
-      "hs": 53,
+      "kast": 85,
+      "hs": 48,
       "fk": 2,
       "fd": 0
      },
      {
       "n": "deviceHP",
       "k": 11,
-      "d": 8,
+      "d": 9,
       "a": 6,
       "ag": "brimstone",
-      "kast": 75,
+      "kast": 69,
       "hs": 33,
       "fk": 3,
       "fd": 1
@@ -687,10 +687,10 @@
      {
       "n": "twilight",
       "k": 6,
-      "d": 3,
+      "d": 4,
       "a": 2,
       "ag": "tejo",
-      "kast": 92,
+      "kast": 85,
       "hs": 43,
       "fk": 1,
       "fd": 1
@@ -703,52 +703,52 @@
       "d": 11,
       "a": 0,
       "ag": "skye",
-      "kast": 58,
+      "kast": 62,
       "hs": 40,
       "fk": 0,
       "fd": 1
      },
      {
-      "n": "Papi",
-      "k": 7,
-      "d": 11,
-      "a": 7,
-      "ag": "viper",
-      "kast": 75,
-      "hs": 36,
-      "fk": 1,
-      "fd": 0
-     },
-     {
-      "n": "Georggyyy",
-      "k": 5,
-      "d": 11,
-      "a": 3,
-      "ag": "brimstone",
-      "kast": 50,
-      "hs": 38,
-      "fk": 1,
-      "fd": 3
-     },
-     {
       "n": "Nexi",
-      "k": 5,
+      "k": 8,
       "d": 12,
       "a": 0,
       "ag": "chamber",
-      "kast": 25,
-      "hs": 11,
+      "kast": 31,
+      "hs": 33,
       "fk": 1,
       "fd": 1
      },
      {
+      "n": "Papi",
+      "k": 7,
+      "d": 12,
+      "a": 7,
+      "ag": "viper",
+      "kast": 69,
+      "hs": 35,
+      "fk": 1,
+      "fd": 1
+     },
+     {
+      "n": "Georggyyy",
+      "k": 6,
+      "d": 11,
+      "a": 3,
+      "ag": "brimstone",
+      "kast": 54,
+      "hs": 41,
+      "fk": 1,
+      "fd": 3
+     },
+     {
       "n": "Mojer",
-      "k": 2,
+      "k": 3,
       "d": 12,
       "a": 1,
       "ag": "waylay",
-      "kast": 25,
-      "hs": 13,
+      "kast": 31,
+      "hs": 22,
       "fk": 1,
       "fd": 3
      }
@@ -817,6 +817,11 @@
     ],
     [
      "a",
+     "e",
+     "t"
+    ],
+    [
+     "b",
      "e",
      "t"
     ]
@@ -9053,7 +9058,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796806606346,
+  "at": 1796806904351,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -10851,7 +10856,7 @@
   },
   "Fancy United Esports": {
    "u": "/team/4330/fancy-united-esports",
-   "at": 1796796026279,
+   "at": 1796806906790,
    "rk": {
     "n": 2,
     "rg": "Asia-Pacific",
@@ -11223,7 +11228,7 @@
   },
   "Jade Lions": {
    "u": "/team/22130/jade-lions",
-   "at": 1796796028602,
+   "at": 1796806909316,
    "rk": {
     "n": 5,
     "rg": "Asia-Pacific",
