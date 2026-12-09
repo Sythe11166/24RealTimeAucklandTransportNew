@@ -2575,15 +2575,15 @@ function rmConnect(){
   if(!rmWanted()){if(RM.es){RM.es.close();RM.es=null}D['phone remote']=LS.g('rmt')?'paired, listens from 7pm':'not set up';return}
   if(RM.es&&RM.es.readyState!==2)return;
   const es=new EventSource('https://ntfy.sh/'+LS.g('rmt')+'/sse');RM.es=es;
-  es.onopen=()=>{if(!RM.lastCmd)D['phone remote']='listening';rmStatus(1)};
+  es.onopen=()=>{if(!RM.lastCmd)D['phone remote']='listening';rmStatus()};
   es.onerror=()=>{D['phone remote']='reconnecting';if(es.readyState===2){RM.es=null;clearTimeout(RM.rt);RM.rt=setTimeout(rmConnect,5000)}};
   es.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.event==='message'){RM.since=Math.max(RM.since||0,m.time||0);rmHandle(m.message)}}catch(e){}}}
 /* backup: if the live connection isn't open (iPadOS sometimes drops it quietly), check the relay for new messages every 5 s */
-async function rmPoll(){if(!rmWanted()||(RM.es&&RM.es.readyState===1))return;
-  try{const r=await fetch('https://ntfy.sh/'+LS.g('rmt')+'/json?poll=1&since='+(RM.since?RM.since+1:'2m'));if(!r.ok)return;
+async function rmPoll(){if(!rmWanted()||(RM.es&&RM.es.readyState===1)||Date.now()<(RM.wait||0))return;
+  try{const r=await fetch('https://ntfy.sh/'+LS.g('rmt')+'/json?poll=1&since='+(RM.since?RM.since+1:'2m'));if(r.status===429){RM.wait=Date.now()+12e4;return}if(!r.ok)return;
     for(const l of (await r.text()).split('\n')){if(!l.trim())continue;const m=JSON.parse(l);if(m.event==='message'){RM.since=Math.max(RM.since||0,m.time||0);await rmHandle(m.message)}}
-    if(!RM.es||RM.es.readyState===2)rmConnect();rmStatus()}catch(e){}}
-every(5e3,rmPoll);
+    if(!RM.es||RM.es.readyState===2)rmConnect()}catch(e){}}
+every(2e4,rmPoll);   /* backup only, every 20 s, and only while the live connection is down */
 every(3e3,()=>{const e=$('strmst');if(e&&$('dlg').open){const t=D['phone remote']||'not set up';e.textContent='Status: '+t;e.style.color=/^listening/.test(t)?'#30d158':/reconnect|couldn/.test(t)?'#ff9f0a':'#8e8e93'}});
 function rmDo(c){
   if(c.c==='play'){RS.force='on';if(!DM.n0||rsOver())return rsRestart(),setTimeout(()=>rmStatus(1),1500);}
@@ -2600,8 +2600,14 @@ function rmDo(c){
   safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),1500)}
 /* the iPad tells the phone what it's doing (also encrypted) */
 async function rmStatus(force){if(!rmWanted()||!(await rmKey()))return;
-  const on=!!(RS.src&&!RS.fo),left=DM.n0?Math.max(0,Math.round((rsEndAt()-Date.now())/6e4)):null,o={end:DM.n0?rsEndAt():0,p:on,ty:rsType(),v:LS.g('rsvol','2'),left:on?left:null,lock:!!RS.lock,night:DM.on,up:LR||0},k=JSON.stringify(o);
-  if(!force&&k===RM.last)return;RM.last=k;try{await fetch('https://ntfy.sh/'+LS.g('rmt'),{method:'POST',body:'s:'+await rmSeal({...o,t:Date.now()})})}catch(e){}}
+  /* the relay is free but limited (a few hundred messages a day, a request every few seconds), so the iPad only speaks when
+     something actually changed or the phone asks. The countdown isn't sent each minute: the phone works it out from the stop time. */
+  const on=!!(RS.src&&!RS.fo),o={end:DM.n0?Math.round(rsEndAt()/6e4)*6e4:0,p:on,ty:rsType(),v:LS.g('rsvol','2'),lock:!!RS.lock,night:DM.on},k=JSON.stringify(o);
+  if(!force&&k===RM.last)return;if(Date.now()<(RM.wait||0))return;
+  if(force&&Date.now()-(RM.sent||0)<1500){clearTimeout(RM.ft);RM.ft=setTimeout(()=>rmStatus(1),1600);return}   /* several replies at once become one */
+  RM.last=k;RM.sent=Date.now();
+  try{const r=await fetch('https://ntfy.sh/'+LS.g('rmt'),{method:'POST',body:'s:'+await rmSeal({...o,up:LR||0,t:Date.now()})});
+    if(r.status===429){RM.wait=Date.now()+12e4;RM.last='';D['phone remote']='relay limit reached, pausing 2 min'}}catch(e){RM.last=''}}
 /* night-screen controls: shown whenever the rain sound isn't switched off in Settings, or you've started it yourself */
 /* muffled rain is the main sound: switch to it once */
 if(LS.g('rst_v','')!=='1'){LS.s('rstype','muffled');LS.s('rst_v','1')}
