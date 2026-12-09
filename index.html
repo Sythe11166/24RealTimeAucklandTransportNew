@@ -1365,11 +1365,15 @@ const ERRS=[];
 const STANDALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 function vhFit(){try{const p=document.createElement('div');p.style.cssText='position:fixed;top:0;left:0;width:0;height:100vh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;box-sizing:content-box';document.body.appendChild(p);
   const vh=p.clientHeight-(parseFloat(getComputedStyle(p).paddingTop)||0)-(parseFloat(getComputedStyle(p).paddingBottom)||0),st=parseFloat(getComputedStyle(p).paddingTop)||0,sb=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
-  const gap=Math.round(vh-innerHeight),on=STANDALONE&&gap>2&&gap<=64;document.documentElement.classList.toggle('vhfit',on);document.documentElement.style.setProperty('--vhfit',(on?vh:innerHeight)+'px');
+  /* settle, never flip-flop: once the fix is on for this orientation it stays on (filling the gap can itself make iPadOS
+     report a different height, which used to switch it off and on again), and nothing is touched unless the number changes */
+  const gap=Math.round(vh-innerHeight),ori=innerWidth>innerHeight?'l':'p',R=vhFit.r||(vhFit.r={});if(R.ori!==ori){R.ori=ori;R.on=false;R.h=0}
+  const on=STANDALONE&&(R.on||(gap>2&&gap<=64)),h=Math.round(on?Math.max(vh,R.h||0):innerHeight);R.on=on;
+  if(on&&R.h&&Math.abs(h-R.h)<=2)return;R.h=on?h:0;const el=document.documentElement;el.classList.toggle('vhfit',on);if(el.style.getPropertyValue('--vhfit')!==h+'px')el.style.setProperty('--vhfit',h+'px');
   D['screen fit']=(STANDALONE?'Home Screen app':'Safari')+' · window '+innerWidth+'×'+innerHeight+' · 100vh '+Math.round(vh)+' · screen '+screen.width+'×'+screen.height+' · safe area top '+st+' bottom '+sb+' · '+(on?'filled '+gap+'px gap':gap>64?'gap '+gap+'px too big, left alone':'no gap')}catch(e){}}
 vhFit();[60,250,700,1500,3000,6000].forEach(t=>setTimeout(vhFit,t));   /* iPadOS reports the wrong height for a moment after launch */
 addEventListener('pageshow',()=>{vhFit();setTimeout(vhFit,400)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){vhFit();setTimeout(vhFit,500)}});
-addEventListener('orientationchange',()=>setTimeout(vhFit,350));if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(vhFit,100));
+addEventListener('orientationchange',()=>setTimeout(vhFit,350));
 function logErr(w,e){try{const m=String((e&&e.message)||e||'Unknown error').slice(0,160),loc=String((e&&e.stack)||'').split('\n').find(l=>/:\d+:\d+/.test(l))||'';ERRS.unshift({t:Date.now(),w,m,loc:loc.trim().replace(/^.*\//,'').slice(-40)});ERRS.length=Math.min(ERRS.length,30);D['error · '+w]=m;isoon()}catch(_){}}
 const safe=(w,f)=>{try{return f()}catch(e){logErr(w,e)}};
 /* one calm empty state for everything that's loading, missing a key, unavailable or simply has nothing to show */
@@ -2666,7 +2670,7 @@ function minuteChecks(){
   const m=nowMin(),d=aklParts().day;
   if(SS-m>25&&SS-m<=32)notify('sunset-'+d,{ic:'🌇',g:GR.sun,t:'Sunset soon',b:'The sun sets at '+fmtM(SS)+'. Golden hour is starting.'},{cool:20*HR});
   if(DM.on){niteRender();$('nic').style.transform='translate('+((Math.random()*28-14)|0)+'px,'+((Math.random()*20-10)|0)+'px)'}
-  vhFit();updRefresh();dimCalc();dpApply();safe('Bus card',bNote);safe('Rain sound',rsSync);safe('Phone remote',rmConnect);
+  updRefresh();dimCalc();dpApply();safe('Bus card',bNote);safe('Rain sound',rsSync);safe('Phone remote',rmConnect);
 }
 
 /* ---------- markets ---------- */
