@@ -1,25 +1,92 @@
 {
- "updated": "2026-12-09T09:29:45.569Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-09T09:31:28.041Z",
+ "live": [
   {
    "id": "798091",
    "a": "Team Secret x BOOM",
    "b": "GODX",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
    "ts": 1796808600000,
    "url": "https://www.vlr.gg/798091/team-secret-x-boom-vs-godx-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "bo": "3",
    "tid": [
     "/team/25492/team-secret-x-boom",
     "/team/24631/godx"
    ],
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "NcSlasher",
+      "ag": ""
+     },
+     {
+      "n": "kellyS",
+      "ag": ""
+     },
+     {
+      "n": "Iceyyy",
+      "ag": ""
+     },
+     {
+      "n": "Xan",
+      "ag": ""
+     },
+     {
+      "n": "natz",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Sushiboys",
+      "ag": ""
+     },
+     {
+      "n": "garnetS",
+      "ag": ""
+     },
+     {
+      "n": "thyy",
+      "ag": ""
+     },
+     {
+      "n": "foxz",
+      "ag": ""
+     },
+     {
+      "n": "KRX",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "TSB",
+    "GODX"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "798092",
    "a": "M&M",
@@ -65,7 +132,18 @@
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Final",
    "ts": 1796974200000,
-   "url": "https://www.vlr.gg/798089/xipto-esports-vs-fancy-united-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubf"
+   "url": "https://www.vlr.gg/798089/xipto-esports-vs-fancy-united-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubf",
+   "h2h": {
+    "a": 1,
+    "b": 0
+   },
+   "bo": "3",
+   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "tid": [
+    "/team/17167/xipto-esports",
+    "/team/4330/fancy-united-esports"
+   ],
+   "fz": 1
   }
  ],
  "results": [
@@ -7999,7 +8077,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796807203444,
+  "at": 1796808682794,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -8047,9 +8125,9 @@
      [
       "Fancy United Esports",
       "Jade Lions",
+      2,
       1,
-      1,
-      "l"
+      "d"
      ]
     ]
    },
@@ -8061,7 +8139,7 @@
       "GODX",
       0,
       0,
-      "u"
+      "l"
      ],
      [
       "M&M",
@@ -8076,7 +8154,7 @@
     "r": "Lower Round 2",
     "m": [
      [
-      "TBD",
+      "Jade Lions",
       "TBD",
       0,
       0,
@@ -8096,7 +8174,7 @@
     "m": [
      [
       "Xipto Esports",
-      "TBD",
+      "Fancy United Esports",
       0,
       0,
       "u"
@@ -8143,14 +8221,6 @@
   "x": []
  },
  "fu": [
-  {
-   "id": "798091",
-   "a": "Team Secret x BOOM",
-   "b": "GODX",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Lower Round 1",
-   "ts": 1796808600000
-  },
   {
    "id": "798092",
    "a": "M&M",
@@ -9210,7 +9280,7 @@
   },
   "GODX": {
    "u": "/team/24631/godx",
-   "at": 1796773285159,
+   "at": 1796808687010,
    "rk": {
     "n": 11,
     "rg": "Asia-Pacific",
@@ -9461,7 +9531,7 @@
   },
   "Team Secret x BOOM": {
    "u": "/team/25492/team-secret-x-boom",
-   "at": 1796773283258,
+   "at": 1796808685051,
    "rk": {
     "n": 29,
     "rg": "Asia-Pacific",
