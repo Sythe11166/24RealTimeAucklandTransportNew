@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T10:30:02.235Z",
+ "updated": "2026-12-09T10:31:40.150Z",
  "live": [
   {
    "id": "798091",
@@ -21,7 +21,7 @@
     {
      "n": "Sunset",
      "a": 0,
-     "b": 0,
+     "b": 1,
      "st": "l"
     },
     {
@@ -343,46 +343,109 @@
    "pl": {
     "a": [
      {
+      "n": "natz",
+      "k": 1,
+      "d": 1,
+      "a": 0,
+      "ag": "omen",
+      "kast": 100,
+      "hs": 50,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "NcSlasher",
-      "ag": "sova"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "sova",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "kellyS",
-      "ag": "cypher"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "cypher",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Iceyyy",
-      "ag": "waylay"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "waylay",
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Xan",
-      "ag": "neon"
-     },
-     {
-      "n": "natz",
-      "ag": "omen"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "neon",
+      "fk": 0,
+      "fd": 1
      }
     ],
     "b": [
      {
-      "n": "Sushiboys",
-      "ag": "omen"
-     },
-     {
-      "n": "garnetS",
-      "ag": "neon"
+      "n": "KRX",
+      "k": 3,
+      "d": 0,
+      "a": 1,
+      "ag": "cypher",
+      "kast": 100,
+      "hs": 33,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "thyy",
-      "ag": "raze"
+      "k": 1,
+      "d": 0,
+      "a": 0,
+      "ag": "raze",
+      "kast": 100,
+      "hs": 50,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "garnetS",
+      "k": 1,
+      "d": 0,
+      "a": 0,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 100,
+      "fk": 1,
+      "fd": 0
      },
      {
       "n": "foxz",
-      "ag": "fade"
+      "k": 0,
+      "d": 0,
+      "a": 0,
+      "ag": "fade",
+      "kast": 100,
+      "fk": 0,
+      "fd": 0
      },
      {
-      "n": "KRX",
-      "ag": "cypher"
+      "n": "Sushiboys",
+      "k": 0,
+      "d": 1,
+      "a": 1,
+      "ag": "omen",
+      "kast": 100,
+      "hs": 100,
+      "fk": 0,
+      "fd": 0
      }
     ]
    },
@@ -390,7 +453,15 @@
     "TSB",
     "GODX"
    ],
-   "nk": 1
+   "plm": "Sunset",
+   "rd": [
+    [
+     "b",
+     "e",
+     "c"
+    ]
+   ],
+   "rdm": "Sunset"
   }
  ],
  "upcoming": [
