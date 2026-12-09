@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T09:34:41.188Z",
+ "updated": "2026-12-09T09:36:20.185Z",
  "live": [
   {
    "id": "798091",
@@ -14,8 +14,8 @@
    "mp": [
     {
      "n": "Haven",
-     "a": 0,
-     "b": 0,
+     "a": 2,
+     "b": 1,
      "st": "l"
     },
     {
@@ -73,46 +73,116 @@
    "pl": {
     "a": [
      {
-      "n": "NcSlasher",
-      "ag": ""
-     },
-     {
-      "n": "kellyS",
-      "ag": ""
-     },
-     {
       "n": "Iceyyy",
-      "ag": ""
-     },
-     {
-      "n": "Xan",
-      "ag": ""
+      "k": 3,
+      "d": 1,
+      "a": 1,
+      "ag": "yoru",
+      "kast": 100,
+      "hs": 40,
+      "fk": 1,
+      "fd": 0
      },
      {
       "n": "natz",
-      "ag": ""
+      "k": 3,
+      "d": 1,
+      "a": 3,
+      "ag": "omen",
+      "kast": 67,
+      "hs": 60,
+      "fk": 0,
+      "fd": 1
+     },
+     {
+      "n": "NcSlasher",
+      "k": 2,
+      "d": 2,
+      "a": 2,
+      "ag": "sova",
+      "kast": 100,
+      "hs": 0,
+      "fk": 1,
+      "fd": 0
+     },
+     {
+      "n": "kellyS",
+      "k": 2,
+      "d": 2,
+      "a": 0,
+      "ag": "cypher",
+      "kast": 67,
+      "hs": 33,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Xan",
+      "k": 1,
+      "d": 3,
+      "a": 2,
+      "ag": "neon",
+      "kast": 67,
+      "hs": 25,
+      "fk": 0,
+      "fd": 0
      }
     ],
     "b": [
      {
-      "n": "Sushiboys",
-      "ag": ""
+      "n": "KRX",
+      "k": 3,
+      "d": 2,
+      "a": 1,
+      "ag": "cypher",
+      "kast": 100,
+      "hs": 43,
+      "fk": 0,
+      "fd": 0
      },
      {
-      "n": "garnetS",
-      "ag": ""
+      "n": "Sushiboys",
+      "k": 2,
+      "d": 2,
+      "a": 3,
+      "ag": "omen",
+      "kast": 100,
+      "hs": 17,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "thyy",
-      "ag": ""
+      "k": 2,
+      "d": 2,
+      "a": 0,
+      "ag": "waylay",
+      "kast": 67,
+      "hs": 67,
+      "fk": 1,
+      "fd": 1
+     },
+     {
+      "n": "garnetS",
+      "k": 1,
+      "d": 2,
+      "a": 0,
+      "ag": "neon",
+      "kast": 67,
+      "hs": 100,
+      "fk": 0,
+      "fd": 1
      },
      {
       "n": "foxz",
-      "ag": ""
-     },
-     {
-      "n": "KRX",
-      "ag": ""
+      "k": 1,
+      "d": 3,
+      "a": 0,
+      "ag": "sova",
+      "kast": 67,
+      "hs": 100,
+      "fk": 0,
+      "fd": 0
      }
     ]
    },
@@ -120,7 +190,25 @@
     "TSB",
     "GODX"
    ],
-   "nk": 1
+   "plm": "Haven",
+   "rd": [
+    [
+     "a",
+     "d",
+     "c"
+    ],
+    [
+     "a",
+     "d",
+     "c"
+    ],
+    [
+     "b",
+     "b",
+     "t"
+    ]
+   ],
+   "rdm": "Haven"
   }
  ],
  "upcoming": [
@@ -8114,7 +8202,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796808682794,
+  "at": 1796808978862,
   "r": [
    {
     "r": "Upper Quarterfinals",
