@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T09:05:04.937Z",
+ "updated": "2026-12-09T09:06:44.800Z",
  "live": [
   {
    "id": "798088",
@@ -27,7 +27,7 @@
     {
      "n": "Bind",
      "a": 12,
-     "b": 2,
+     "b": 3,
      "st": "l"
     }
    ],
@@ -642,13 +642,13 @@
     "a": [
      {
       "n": "f1cio",
-      "k": 17,
+      "k": 18,
       "d": 6,
       "a": 7,
       "ag": "astra",
-      "kast": 86,
-      "hs": 32,
-      "fk": 2,
+      "kast": 87,
+      "hs": 31,
+      "fk": 3,
       "fd": 1
      },
      {
@@ -657,7 +657,7 @@
       "d": 10,
       "a": 3,
       "ag": "waylay",
-      "kast": 79,
+      "kast": 80,
       "hs": 56,
       "fk": 2,
       "fd": 1
@@ -668,7 +668,7 @@
       "d": 7,
       "a": 4,
       "ag": "breach",
-      "kast": 86,
+      "kast": 87,
       "hs": 50,
       "fk": 2,
       "fd": 0
@@ -679,19 +679,19 @@
       "d": 11,
       "a": 6,
       "ag": "brimstone",
-      "kast": 71,
+      "kast": 67,
       "hs": 33,
       "fk": 3,
       "fd": 2
      },
      {
       "n": "twilight",
-      "k": 6,
-      "d": 5,
+      "k": 7,
+      "d": 6,
       "a": 3,
       "ag": "tejo",
-      "kast": 86,
-      "hs": 38,
+      "kast": 87,
+      "hs": 39,
       "fk": 1,
       "fd": 1
      }
@@ -703,19 +703,19 @@
       "d": 12,
       "a": 7,
       "ag": "viper",
-      "kast": 71,
+      "kast": 73,
       "hs": 43,
       "fk": 1,
       "fd": 1
      },
      {
       "n": "2GE",
-      "k": 9,
+      "k": 10,
       "d": 11,
       "a": 0,
       "ag": "skye",
-      "kast": 64,
-      "hs": 39,
+      "kast": 67,
+      "hs": 42,
       "fk": 0,
       "fd": 1
      },
@@ -725,7 +725,7 @@
       "d": 14,
       "a": 1,
       "ag": "chamber",
-      "kast": 36,
+      "kast": 40,
       "hs": 25,
       "fk": 2,
       "fd": 2
@@ -733,10 +733,10 @@
      {
       "n": "Georggyyy",
       "k": 7,
-      "d": 12,
+      "d": 13,
       "a": 4,
       "ag": "brimstone",
-      "kast": 57,
+      "kast": 60,
       "hs": 38,
       "fk": 1,
       "fd": 3
@@ -744,13 +744,13 @@
      {
       "n": "Mojer",
       "k": 3,
-      "d": 13,
+      "d": 14,
       "a": 1,
       "ag": "waylay",
-      "kast": 29,
-      "hs": 22,
+      "kast": 33,
+      "hs": 20,
       "fk": 1,
-      "fd": 3
+      "fd": 4
      }
     ]
    },
@@ -823,6 +823,11 @@
     [
      "b",
      "e",
+     "t"
+    ],
+    [
+     "b",
+     "b",
      "t"
     ],
     [
@@ -9063,7 +9068,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796806904351,
+  "at": 1796807203444,
   "r": [
    {
     "r": "Upper Quarterfinals",
