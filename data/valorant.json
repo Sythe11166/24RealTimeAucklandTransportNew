@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T07:17:36.167Z",
+ "updated": "2026-12-09T07:20:49.108Z",
  "live": [
   {
    "id": "798088",
@@ -358,46 +358,103 @@
    "pl": {
     "a": [
      {
-      "n": "f1cio",
-      "ag": "astra"
+      "n": "YESicaN",
+      "k": 2,
+      "d": 1,
+      "a": 0,
+      "ag": "breach",
+      "hs": 33,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "deviceHP",
-      "ag": "cypher"
+      "k": 1,
+      "d": 0,
+      "a": 0,
+      "ag": "cypher",
+      "hs": 50,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "f1cio",
+      "k": 1,
+      "d": 1,
+      "a": 1,
+      "ag": "astra",
+      "hs": 33,
+      "fk": 1,
+      "fd": 0
      },
      {
       "n": "twilight",
-      "ag": "neon"
-     },
-     {
-      "n": "YESicaN",
-      "ag": "breach"
+      "k": 0,
+      "d": 0,
+      "a": 1,
+      "ag": "neon",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Nia",
-      "ag": "waylay"
+      "k": 0,
+      "d": 0,
+      "a": 0,
+      "ag": "waylay",
+      "fk": 0,
+      "fd": 0
      }
     ],
     "b": [
      {
       "n": "Georggyyy",
-      "ag": "killjoy"
+      "k": 2,
+      "d": 0,
+      "a": 0,
+      "ag": "killjoy",
+      "hs": 67,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Papi",
-      "ag": "omen"
+      "k": 0,
+      "d": 1,
+      "a": 1,
+      "ag": "omen",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "2GE",
-      "ag": "sova"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "sova",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Mojer",
-      "ag": "neon"
+      "k": 0,
+      "d": 1,
+      "a": 1,
+      "ag": "neon",
+      "fk": 0,
+      "fd": 1
      },
      {
       "n": "Nexi",
-      "ag": "viper"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "viper",
+      "fk": 0,
+      "fd": 0
      }
     ]
    },
@@ -405,7 +462,7 @@
     "FCY",
     "JADE"
    ],
-   "nk": 1
+   "plm": "Haven"
   }
  ],
  "upcoming": [
@@ -9124,7 +9181,7 @@
   }
  ],
  "rd": [],
- "rdt": 1796799563096,
+ "rdt": 1796800849107,
  "teams": {
   "ELEVATE": {
    "u": "/team/18622/elevate",
