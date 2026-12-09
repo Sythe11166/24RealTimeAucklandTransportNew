@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:59:23.098Z",
+ "updated": "2026-12-09T07:01:25.895Z",
  "live": [
   {
    "id": "798088",
@@ -15,7 +15,7 @@
     {
      "n": "Lotus",
      "a": 12,
-     "b": 11,
+     "b": 12,
      "st": "l"
     },
     {
@@ -78,7 +78,7 @@
       "d": 17,
       "a": 5,
       "ag": "waylay",
-      "kast": 78,
+      "kast": 75,
       "hs": 36,
       "fk": 6,
       "fd": 2
@@ -86,44 +86,44 @@
      {
       "n": "f1cio",
       "k": 22,
-      "d": 14,
+      "d": 15,
       "a": 9,
       "ag": "omen",
-      "kast": 78,
+      "kast": 79,
       "hs": 33,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "deviceHP",
-      "k": 13,
-      "d": 13,
+      "k": 14,
+      "d": 14,
       "a": 7,
       "ag": "viper",
-      "kast": 74,
-      "hs": 28,
+      "kast": 75,
+      "hs": 29,
       "fk": 4,
       "fd": 3
      },
      {
       "n": "YESicaN",
-      "k": 11,
-      "d": 19,
+      "k": 12,
+      "d": 20,
       "a": 18,
       "ag": "breach",
-      "kast": 91,
-      "hs": 29,
+      "kast": 92,
+      "hs": 30,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "twilight",
       "k": 9,
-      "d": 17,
+      "d": 18,
       "a": 8,
       "ag": "tejo",
-      "kast": 74,
-      "hs": 25,
+      "kast": 71,
+      "hs": 24,
       "fk": 3,
       "fd": 3
      }
@@ -132,24 +132,35 @@
      {
       "n": "Georggyyy",
       "k": 21,
-      "d": 17,
+      "d": 18,
       "a": 1,
       "ag": "waylay",
-      "kast": 70,
+      "kast": 71,
       "hs": 26,
       "fk": 3,
       "fd": 5
      },
      {
       "n": "Mojer",
-      "k": 19,
-      "d": 18,
-      "a": 6,
+      "k": 20,
+      "d": 19,
+      "a": 8,
       "ag": "raze",
-      "kast": 65,
+      "kast": 67,
       "hs": 23,
       "fk": 1,
       "fd": 3
+     },
+     {
+      "n": "2GE",
+      "k": 16,
+      "d": 16,
+      "a": 12,
+      "ag": "fade",
+      "kast": 83,
+      "hs": 33,
+      "fk": 2,
+      "fd": 2
      },
      {
       "n": "Nexi",
@@ -157,19 +168,8 @@
       "d": 17,
       "a": 5,
       "ag": "viper",
-      "kast": 78,
+      "kast": 79,
       "hs": 39,
-      "fk": 2,
-      "fd": 2
-     },
-     {
-      "n": "2GE",
-      "k": 13,
-      "d": 16,
-      "a": 12,
-      "ag": "fade",
-      "kast": 83,
-      "hs": 32,
       "fk": 2,
       "fd": 2
      },
@@ -179,7 +179,7 @@
       "d": 14,
       "a": 7,
       "ag": "omen",
-      "kast": 61,
+      "kast": 63,
       "hs": 44,
       "fk": 0,
       "fd": 3
@@ -306,6 +306,11 @@
      "b",
      "e",
      "c"
+    ],
+    [
+     "b",
+     "d",
+     "c"
     ]
    ],
    "rdm": "Lotus"
@@ -356,7 +361,7 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796961600000,
+   "ts": 1796958000000,
    "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf",
    "bo": "3",
    "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
@@ -8540,7 +8545,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796799367461,
+  "at": 1796799684598,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -8706,7 +8711,7 @@
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796961600000
+   "ts": 1796958000000
   }
  ],
  "fr": [
