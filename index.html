@@ -230,7 +230,7 @@ svg.wi{display:block;overflow:visible}
 .hs{min-width:0;font-size:.82em;line-height:1.22;color:#aeaeb2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mn2{flex:none;display:flex;align-items:baseline;gap:.12em;font-size:2.2em;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
 .mn2 small{font-size:.38em;font-weight:500;color:#e5e5ea;letter-spacing:0}
-.lvi{align-self:flex-start;margin:.12em .12em 0 0;flex:none}
+.lvi{width:.42em;height:.42em;color:#34c759;align-self:flex-start;margin:.12em .12em 0 0;flex:none}
 .a1,.a2{animation:sg 1.8s ease-in-out infinite}.a2{animation-delay:.35s}@keyframes sg{0%,100%{opacity:.3}50%{opacity:1}}
 .pls{flex:none;display:flex;flex-wrap:nowrap;align-items:center;gap:.4em;overflow:hidden;padding:.1em 0}.pil i{font-style:normal;opacity:.6;margin-left:.15em}.p-tt{color:#c7c7cc}
 
@@ -677,8 +677,8 @@ body.eco #ts{display:none}
 .lvb1{grid-column:4/7;justify-self:center;color:#e8650f}
 .lvbus{display:inline-flex;align-items:center;gap:.2em;padding:.14em .42em .14em .28em;border-radius:.45em;background:#ff8a00;color:#fff;font-weight:800}.lvbus svg{width:1.05em;height:1.05em}
 .lvx{grid-row:2;height:.3em;background:radial-gradient(circle,rgba(13,20,32,.3) 40%,transparent 46%) 0 50%/.62em .3em repeat-x}.lvx.r{grid-column:7;background:linear-gradient(90deg,#ff8a00,rgba(255,138,0,.25));height:.26em;border-radius:0}
-.lvi{grid-row:2;width:1.55em;height:1.55em;border-radius:50%;background:#fff;box-shadow:0 0 0 .14em #0d1420;display:grid;place-items:center;color:#0d1420;z-index:1}.lvi svg{width:.95em;height:.95em}
-.lvi.wk{box-shadow:0 0 0 .14em #ff8a00;color:#e8650f}
+.lvh{grid-row:2;width:1.55em;height:1.55em;border-radius:50%;background:#fff;box-shadow:0 0 0 .14em #0d1420;display:grid;place-items:center;color:#0d1420;z-index:1}.lvh svg{width:.95em;height:.95em}
+.lvh.lvwk{box-shadow:0 0 0 .14em #ff8a00;color:#e8650f}
 .lvdots{grid-row:2;height:.34em;margin:0 .15em;background:radial-gradient(circle,rgba(13,20,32,.5) 42%,transparent 48%) 0 50%/.62em .34em repeat-x}
 .lvs{grid-row:2;width:.85em;height:.85em;border-radius:50%;background:#fff;box-shadow:0 0 0 .2em #ff8a00;z-index:1}
 .lvr{grid-row:2;height:.26em;margin:0 -.1em;background:#ff8a00;display:flex;align-items:center;justify-content:space-evenly}
@@ -2146,7 +2146,7 @@ function tlLeave(){
   /* journey band: home, the walk (dotted), your stop, the bus (orange, with its stops), work; the line runs off both edges */
   tlSet('tlv','<div class="lvt"><span class="lvb '+st+'">'+big+'</span><span class="lvd"><small>'+(lv<=0?'Walk now':'Walk')+'</small><b>→ '+sn+'</b>'+late+'</span></div>'+
     '<div class="lvj"><span class="lvw1">'+TI.walk+wm+' min</span><span class="lvb1"><span class="lvbus">'+TI.bus+esc(b.route)+'</span>'+(a==null?'Scheduled':a===0?'At your stop':a+' stop'+(a===1?'':'s')+' away')+'</span>'+
-    '<span class="lvx"></span><span class="lvi">'+TI.home+'</span><span class="lvdots"></span><span class="lvs"></span><span class="lvr'+(a==null?' sch':'')+'">'+'<i></i>'.repeat(nd)+'</span><span class="lvi wk">'+TI.work+'</span><span class="lvx r"></span></div>')}
+    '<span class="lvx"></span><span class="lvh">'+TI.home+'</span><span class="lvdots"></span><span class="lvs"></span><span class="lvr'+(a==null?' sch':'')+'">'+'<i></i>'.repeat(nd)+'</span><span class="lvh lvwk">'+TI.work+'</span><span class="lvx r"></span></div>')}
 /* Stocks: the reference's look (ticker, big price, change pills, the day's line), swapping between VOO and VEU */
 /* Stocks: ticker, big price, change pills and the day's line, swapping between VOO and VEU.
    The free price service has no history, so the iPad keeps its own: a price every couple of minutes through the US session
@@ -2259,6 +2259,8 @@ function stItems(){const m=$('app'),dp=m&&m.dataset.dp;
   return it}
 function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k=it.map(x=>x.t).join(',');
   if(it.length){m.dataset.st=k;setItems('tmo',it,1)}else{delete m.dataset.st;RT.tmo.items=[];RT.tmo.s=''}
+  /* the bus card only goes compact when the stack is showing something; when it fills the slot it's the full card (same as mornings) */
+  const bus=$('bus'),quiet=m.dataset.dp!=='am'&&!!k;if(bus&&bus.classList.contains('quiet')!==quiet){bus.classList.toggle('quiet',quiet);safe('Bus card',busDraw)}
   if(STK.on!==(k?'1':'')){STK.on=k?'1':'';areasFix();setTimeout(()=>{refitAll();safe('Bus card',bNote)},120)}}
 function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;delete s.dataset.fx;
   return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='yt'?ytPage(ytPick()):''}
@@ -2309,7 +2311,7 @@ function washPage(w){if(!w)return '';const sc=w.mode==='wk'?w.best.s:w.s,lb=wash
 /* New videos: from data/yt.json (the GitHub Action reads the channels' public feeds and measures each thumbnail's colour) */
 const YT={v:[],t:0};
 async function ytLoad(){if(Date.now()-YT.t<9e5)return;YT.t=Date.now();try{const r=await fetch('data/yt.json',{cache:'no-cache'});if(r.ok){const j=await r.json();YT.v=AR(j.v);D['new videos']=YT.v.length+' recent';tmRender()}}catch(e){D['new videos']='failed: '+e.message}}
-const ytPick=()=>YT.v.filter(v=>v&&v.id&&Date.now()-v.ts<48*36e5).sort((a,b)=>b.ts-a.ts)[0]||null;
+const ytPick=()=>YT.v.filter(v=>v&&v.id&&Date.now()-v.ts<96*36e5).sort((a,b)=>b.ts-a.ts)[0]||null;
 function ytPage(v){if(!v)return '';const c=AR(v.c).length===3?v.c:[40,44,56],mix=(k,f)=>'rgb('+c.map(x=>Math.round(x*f+k*(1-f))).join(',')+')';
   stBg(mix(8,.42),mix(18,.62));const fresh=Date.now()-v.ts<6*36e5;
   return '<div class="stc yt"><div class="ytl"><div class="yth">'+(v.av?'<img class="yta" src="'+esc(v.av)+'" alt="" decoding="async">':'')+'<span>'+esc(v.ch)+'</span></div><div class="ytt">'+esc(v.t)+'</div><div class="yts">'+(fresh?'<b>New</b>':'')+ago(v.ts)+'</div></div>'+

@@ -43,7 +43,7 @@ for (const [key, info] of Object.entries(ch)) {
     const x = await (await get('https://www.youtube.com/feeds/videos.xml?channel_id=' + info.id)).text();
     for (const m of [...x.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].slice(0, 5)) {
       const e = m[1], id = (e.match(/<yt:videoId>([^<]+)/) || [])[1]; if (!id) continue;
-      const ts = Date.parse((e.match(/<published>([^<]+)/) || [])[1] || ''); if (!ts || Date.now() - ts > 4 * 864e5) continue;
+      const ts = Date.parse((e.match(/<published>([^<]+)/) || [])[1] || ''); if (!ts || Date.now() - ts > 7 * 864e5) continue;
       if (known.has(id)) { out.push({ ...known.get(id), ch: info.n, av: info.av }); continue; }
       // Shorts answer on /shorts/<id>; normal videos redirect away from it
       try { const r = await get('https://www.youtube.com/shorts/' + id, { redirect: 'manual' }); if (r.status === 200) { console.log('videos: skipping short', id); continue; } } catch {}
