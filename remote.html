@@ -88,8 +88,13 @@ const NAMES={muffled:'Muffled',roof:'Tin roof',steady:'Steady',window:'Window'};
 async function k(){if(!key)key=await crypto.subtle.importKey('raw',b64u.d(K),'AES-GCM',false,['encrypt','decrypt']);return key}
 async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await k(),new TextEncoder().encode(JSON.stringify(o)));return b64u.e(iv)+'.'+b64u.e(ct)}
 async function open_(s){const p=s.split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.d(p[0])},await k(),b64u.d(p[1]))))}
-async function send(c,v){const n=b64u.e(crypto.getRandomValues(new Uint8Array(9)));$('dot').className='dot wait';
-  try{await fetch('https://ntfy.sh/'+T,{method:'POST',body:'c:'+await seal({c,v,t:Date.now(),n})})}catch(e){$('st').innerHTML='<span class="err">Couldn’t reach the relay. Check your connection.</span>'}}
+let wait=0;
+async function send(c,v){if(Date.now()<wait){$('st').innerHTML='<span class="err">The free relay is limiting requests. Try again in a minute.</span>';return}
+  const n=b64u.e(crypto.getRandomValues(new Uint8Array(9)));$('dot').className='dot wait';
+  try{const r=await fetch('https://ntfy.sh/'+T,{method:'POST',body:'c:'+await seal({c,v,t:Date.now(),n})});
+    if(r.status===429){wait=Date.now()+6e4;$('st').innerHTML='<span class="err">The free relay is limiting requests. Try again in a minute.</span>'}
+    else if(!r.ok)$('st').innerHTML='<span class="err">The relay said no ('+r.status+'). Try again shortly.</span>'}
+  catch(e){$('st').innerHTML='<span class="err">Couldn’t reach the relay. Check your connection.</span>'}}
 const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m+' min ago'};
 const fmtT=t=>new Date(t).toLocaleTimeString('en-NZ',{hour:'numeric',minute:'2-digit'}).replace(' ','').toLowerCase();
 function show(){if(!S)return;$('dot').className='dot ok';
@@ -97,7 +102,8 @@ function show(){if(!S)return;$('dot').className='dot ok';
   document.querySelectorAll('#ty button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.ty));document.querySelectorAll('#vo button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.v));
   $('nt').classList.toggle('on',!!S.night);$('ntl').textContent=S.night?'Night on':'Night screen';
   $('rt').textContent=S.p?'Playing':'Paused';
-  $('rsub').textContent=NAMES[S.ty]+(S.end?(S.p?' · stops at ':' · would stop at ')+fmtT(S.end):'');
+  const lf=S.end?Math.round((S.end-Date.now())/6e4):null;
+  $('rsub').textContent=NAMES[S.ty]+(S.end?(S.p?(lf>0?' · stops at '+fmtT(S.end)+(lf<120?' ('+lf+' min)':''):' · stopping'):' · would stop at '+fmtT(S.end)):'');
   $('ent').textContent=S.end?fmtT(S.end):'At…';
   $('st').innerHTML=S.lock&&!S.p?'<span class="err">Tap the iPad once so it can play sound.</span>':'<b>Connected</b>'+(S.up?' · data '+ago(S.up):'')}
 let es=null,since=0,lastS=0,pollT=0;
@@ -108,13 +114,14 @@ function connect(){try{es&&es.close()}catch(e){}
   es.onerror=()=>{if(!S)$('st').textContent='Connecting to your iPad…';if(es.readyState===2)setTimeout(connect,3000)};
   es.onmessage=ev=>{try{handle(JSON.parse(ev.data))}catch(e){}}}
 /* backup check: phones drop live connections when they sleep, so while there's no fresh answer we also ask the relay directly */
-async function poll(){if(document.hidden)return;if(es&&es.readyState===1&&Date.now()-lastS<20000)return;
-  try{const r=await fetch('https://ntfy.sh/'+T+'/json?poll=1&since='+(since?since+1:'2m'));if(r.ok)for(const l of (await r.text()).split('\n'))if(l.trim())await handle(JSON.parse(l))}catch(e){}
+async function poll(){if(document.hidden||Date.now()<wait)return;if(es&&es.readyState===1)return;   /* only while the live connection is down */
+  try{const r=await fetch('https://ntfy.sh/'+T+'/json?poll=1&since='+(since?since+1:'2m'));if(r.status===429)wait=Date.now()+6e4;else if(r.ok)for(const l of (await r.text()).split('\n'))if(l.trim())await handle(JSON.parse(l))}catch(e){}
   if(!es||es.readyState===2)connect()}
 if(!T||!K||!crypto.subtle){$('st').innerHTML='<span class="err">Open the link from your iPad: Settings → Night screen → Control from your phone.</span>';document.querySelectorAll('button').forEach(b=>b.disabled=true)}
 else{
-  connect();setInterval(poll,4000);
-  setTimeout(()=>{if(!S)$('st').textContent='No answer yet. The iPad listens from 7pm until morning, with Glance open on it.'},8000);
+  connect();setInterval(poll,15000);
+  setTimeout(()=>{if(!S){$('st').textContent='No answer yet. The iPad listens from 7pm until morning, with Glance open on it.';poll()}},8000);
+  setTimeout(()=>{if(!S&&Date.now()>=wait)send('ping')},20000);   /* one more ask, in case the first went out before the iPad was listening */
   $('pp').onclick=()=>{const on=$('pp').classList.contains('on');$('pp').classList.toggle('on',!on);send(on?'pause':'play')};
   $('rs').onclick=()=>send('restart');
   $('rf').onclick=()=>{$('st').textContent='Refreshing…';send('refresh')};
@@ -123,7 +130,7 @@ else{
   $('ent2').onchange=()=>{const v=$('ent2').value;if(v){document.querySelectorAll('#en button').forEach(x=>x.classList.toggle('on',x.id==='ent'));send('end',v)}};
   $('ty').onclick=e=>{const b=e.target.closest('button');if(b){document.querySelectorAll('#ty button').forEach(x=>x.classList.toggle('on',x===b));send('type',b.dataset.v)}};
   $('vo').onclick=e=>{const b=e.target.closest('button');if(b){document.querySelectorAll('#vo button').forEach(x=>x.classList.toggle('on',x===b));send('vol',b.dataset.v)}};
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!es||es.readyState===2)connect();else send('ping');poll()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!es||es.readyState===2)connect();else if(Date.now()-lastS>6e4)send('ping')}});
   setInterval(()=>{if(S)show()},3e4);
 }
 </script>
