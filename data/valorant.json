@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:10:02.851Z",
+ "updated": "2026-12-09T06:11:41.158Z",
  "live": [
   {
    "id": "798088",
@@ -15,7 +15,7 @@
     {
      "n": "Lotus",
      "a": 0,
-     "b": 0,
+     "b": 1,
      "st": "l"
     },
     {
@@ -78,6 +78,7 @@
       "d": 1,
       "a": 0,
       "ag": "breach",
+      "kast": 100,
       "hs": 67,
       "fk": 0,
       "fd": 0
@@ -88,6 +89,7 @@
       "d": 1,
       "a": 1,
       "ag": "omen",
+      "kast": 100,
       "hs": 0,
       "fk": 0,
       "fd": 0
@@ -128,6 +130,7 @@
       "d": 0,
       "a": 0,
       "ag": "waylay",
+      "kast": 100,
       "hs": 33,
       "fk": 1,
       "fd": 0
@@ -138,6 +141,7 @@
       "d": 0,
       "a": 1,
       "ag": "omen",
+      "kast": 100,
       "hs": 100,
       "fk": 0,
       "fd": 0
@@ -148,6 +152,7 @@
       "d": 1,
       "a": 0,
       "ag": "raze",
+      "kast": 100,
       "hs": 50,
       "fk": 0,
       "fd": 0
@@ -158,6 +163,7 @@
       "d": 0,
       "a": 1,
       "ag": "fade",
+      "kast": 100,
       "hs": 0,
       "fk": 0,
       "fd": 0
@@ -168,6 +174,7 @@
       "d": 1,
       "a": 1,
       "ag": "viper",
+      "kast": 100,
       "hs": 0,
       "fk": 0,
       "fd": 0
@@ -178,7 +185,15 @@
     "FCY",
     "JADE"
    ],
-   "plm": "Lotus"
+   "plm": "Lotus",
+   "rd": [
+    [
+     "b",
+     "e",
+     "t"
+    ]
+   ],
+   "rdm": "Lotus"
   }
  ],
  "upcoming": [
@@ -8410,7 +8425,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796796410467,
+  "at": 1796796697855,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -10347,7 +10362,7 @@
   },
   "M&M": {
    "u": "/team/26034/m-m",
-   "at": 1796753472021,
+   "at": 1796796700166,
    "rk": {
     "n": 23,
     "rg": "Asia-Pacific",
@@ -10377,7 +10392,7 @@
      "o": "Fancy United Esports",
      "s": "1–2",
      "w": 0,
-     "d": "2026-12-08"
+     "d": "2026-12-07"
     },
     {
      "o": "Seventh Letter Gaming",
