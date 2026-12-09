@@ -18,7 +18,6 @@ AUDIT="""()=>{const out=[];const vis=e=>{const s=getComputedStyle(e);return s.di
    const over=Math.max(b.left-r.left,r.right-b.right,b.top-r.top,r.bottom-b.bottom);
    if(over>1.5){out.push({el:(e.id?'#'+e.id:'')+'.'+[...e.classList].join('.')+'<'+e.tagName.toLowerCase()+'> '+(e.textContent||'').trim().slice(0,30),in:(a.id?'#'+a.id:'')+'.'+[...a.classList].join('.'),by:Math.round(over)});break}}a=a.parentElement}});
  return out}"""
-# Layout guard for Glance: run `python3 tests/guard.py` (needs playwright + chromium) before shipping.
 # every size x layout x bus/leave state; fails on anything cut off, overflowing, or a leave-now line that isn't drawn
 import asyncio,os,sys,json
 SIZES=[('L11',1112,834),('P11',834,1112),('L13',1366,1024),('P13',1024,1366),('L10',1080,810),('mini',1133,744),('Pmini',744,1133),('L11M',1180,820),('P11M',820,1180)]
