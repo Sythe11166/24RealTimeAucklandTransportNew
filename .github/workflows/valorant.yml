@@ -31,7 +31,8 @@ jobs:
             node scripts/valorant.mjs || echo 'scrape failed, will retry'
             node scripts/newsimg.mjs || echo 'news images failed, will retry'
             node scripts/yt.mjs || echo 'videos failed, will retry'
-            git add data/valorant.json; for f in data/newsimg.json data/logos data/yt.json; do [ -e "$f" ] && git add "$f"; done
+            node scripts/brand.mjs || echo 'brand icon failed'
+            git add data/valorant.json; for f in data/newsimg.json data/logos data/yt.json icons/spotify.png; do [ -e "$f" ] && git add "$f"; done
             git diff --cached --quiet || (git commit -m "Update Valorant data" && git pull --rebase -q && git push -q) || echo 'push failed, will retry next loop'
             WAIT=$(node -e "try{const j=require('./data/valorant.json'),n=Date.now();console.log(j.live.length||j.upcoming.some(m=>m.ts-n<30*60000&&m.ts-n>-36e5)?90:300)}catch{console.log(300)}")
             [ $((SECONDS+WAIT+60)) -lt $END ] || break
