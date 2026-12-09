@@ -6,42 +6,74 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Rain">
-<meta name="theme-color" content="#05070f">
-<link rel="apple-touch-icon" href="icons/rain-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/rain-192.png">
-<title>Rain remote</title>
+<meta name="apple-mobile-web-app-title" content="Glance">
+<meta name="theme-color" content="#0a1226">
+<link rel="apple-touch-icon" href="icons/glance-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/glance-192.png">
+<title>Glance remote</title>
 <style>
+/* the Glance look: one corner radius, one glass edge, one label style, the sky bands from the icon */
+:root{--r:22px;--edge:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.12);--card:rgba(255,255,255,.06);--mut:#8e97ad}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#05070f;color:#fff;font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{display:flex;flex-direction:column;align-items:center;padding:max(28px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% 0,#13204a 0,#05070f 62%)}
-h1{margin:6px 0 2px;font-size:30px;font-weight:700;letter-spacing:-.02em}
-#st{min-height:44px;margin:4px 0 0;font-size:15px;color:#9aa3b8;text-align:center;max-width:340px}
-#st b{color:#fff;font-weight:600}
-.big{position:relative;width:180px;height:180px;margin:30px 0 22px;border-radius:50%;border:0;color:#fff;background:linear-gradient(160deg,#2a3f7a,#141d3d);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform .15s,background .4s}
-.big:active{transform:scale(.96)}.big.on{background:linear-gradient(160deg,#3d74d9,#1d3d8f)}
-.big svg{width:64px;height:64px}.big .pa{display:none}.big.on .pl{display:none}.big.on .pa{display:block}
-.ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(120,170,255,.25);opacity:0}.big.on .ring{opacity:1;animation:br 4s ease-in-out infinite}@keyframes br{50%{transform:scale(1.05);opacity:.3}}
-.row{display:flex;gap:10px;width:100%;max-width:360px;margin-bottom:14px}
-.btn{flex:1;min-height:52px;border:0;border-radius:16px;background:#1c1f2b;color:#fff;font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}.btn:active{background:#2a2e3d}.btn svg{width:20px;height:20px}
-.lab{width:100%;max-width:360px;margin:10px 4px 8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#7d859c}
-.seg{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);width:100%;max-width:360px;padding:3px;border-radius:14px;background:#1c1f2b;margin-bottom:6px}
-.seg button{position:relative;z-index:1;min-height:42px;border:0;border-radius:11px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:500}
-.seg button.on{background:#3a3f52;font-weight:650}
-.note{max-width:340px;margin:18px 0 0;font-size:13px;color:#6f778c;text-align:center}
-.err{color:#ff9f8a}
+html,body{margin:0;min-height:100%;background:#0a1226;color:#fff;font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#0f2148 0,#0a1226 46%)}
+.wrap{max-width:420px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.wrap>*{min-width:0}.seg button{min-width:0;padding:0 4px}
+.lab{margin:10px 6px -2px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.card{border-radius:var(--r);background:var(--card);box-shadow:var(--edge)}
+/* header: the icon and where things stand */
+.hd{display:flex;align-items:center;gap:12px;padding:4px 4px 2px}
+.hd img{width:44px;height:44px;border-radius:12px;box-shadow:var(--edge)}
+.hd b{display:block;font-size:22px;font-weight:750;letter-spacing:-.01em}
+#st{font-size:14px;color:var(--mut);min-height:19px}#st b{display:inline;font-size:inherit;color:#fff;font-weight:650}
+.dot{width:9px;height:9px;border-radius:50%;background:#5a6273;margin-left:auto;flex:none;box-shadow:0 0 0 4px rgba(255,255,255,.05)}.dot.ok{background:#30d158}.dot.wait{background:#ffd60a}
+/* the rain card: sky bands like the dashboard's night tile */
+.rain{position:relative;overflow:hidden;padding:18px;min-height:170px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
+  background:linear-gradient(180deg,#13285c 0,#1f4a8e 52%,#3d6db3 78%,#6f8fc4 100%)}
+.rain::before,.rain::after{content:"";position:absolute;left:-10%;right:-10%;border-radius:50%;pointer-events:none}
+.rain::before{bottom:-58%;height:90%;background:rgba(10,18,38,.35)}.rain::after{bottom:-74%;height:90%;background:rgba(10,18,38,.5)}
+.rain>*{position:relative;z-index:1}
+.rain .t small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.rain .t b{display:block;font-size:26px;font-weight:750;letter-spacing:-.01em;margin-top:2px}
+.rain .t span{display:block;font-size:14px;opacity:.8;margin-top:2px}
+.pp{width:76px;height:76px;flex:none;border:0;border-radius:50%;color:#0a1226;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
+.pp:active{transform:scale(.94)}.pp svg{width:30px;height:30px}.pp .pa{display:none}.pp.on .pl{display:none}.pp.on .pa{display:block}
+/* quick controls: square tiles */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.q{aspect-ratio:1/.86;border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--edge);color:#fff;font:inherit;font-size:14px;font-weight:650;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:13px;text-align:left;transition:transform .15s}
+.q:active{transform:scale(.96)}.q i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}.q svg{width:19px;height:19px}
+.q.on{background:#fff;color:#0a1226}.q.on i{background:#0a1226;color:#fff}
+.q.nt i{color:#a7a4ff}.q.rf i{color:#64d2ff}.q.rs i{color:#ffd60a}.q.on i{color:#fff}
+.q:disabled{opacity:.45}
+/* segmented choices */
+.seg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;padding:4px;border-radius:var(--r)}
+.seg button{min-height:44px;border:0;border-radius:18px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:550}
+.seg button.on{background:rgba(255,255,255,.16);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.note{margin:8px 8px 0;font-size:13px;color:#6f7890;line-height:1.4}
+.err{color:#ff9f6b}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<h1 id="ttl">Rain</h1>
-<p id="st">Connecting to your iPad…</p>
-<button class="big" id="pp" aria-label="Play rain"><i class="ring"></i><svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/></svg></button>
-<div class="row"><button class="btn" id="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg>Restart</button></div>
-<p class="lab">Sound</p>
-<div class="seg" id="ty" style="--n:4"><button data-v="muffled">Muffled</button><button data-v="roof">Tin roof</button><button data-v="steady">Steady</button><button data-v="window">Window</button></div>
-<p class="lab">Volume</p>
-<div class="seg" id="vo" style="--n:3"><button data-v="1">Quiet</button><button data-v="2">Soft</button><button data-v="3">Medium</button></div>
-<p class="note">Restart starts the rain again from silence and restarts its 2-hour timer. Commands are locked with a key only this phone and your iPad have.</p>
+<div class="wrap">
+  <div class="hd"><img src="icons/glance-180.png" alt=""><div><b>Glance</b><div id="st">Connecting to your iPad…</div></div><i class="dot" id="dot"></i></div>
+
+  <div class="card rain"><div class="t"><small>Rain</small><b id="rt">Paused</b><span id="rsub">Muffled ready</span></div>
+    <button class="pp" id="pp" aria-label="Play rain"><svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/></svg></button></div>
+
+  <p class="lab">Quick controls</p>
+  <div class="grid">
+    <button class="q nt" id="nt"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"/></svg></i><span id="ntl">Night screen</span></button>
+    <button class="q rf" id="rf"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></i><span>Refresh data</span></button>
+    <button class="q rs" id="rs"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></i><span>Restart rain</span></button>
+  </div>
+
+  <p class="lab">Sound</p>
+  <div class="card seg" id="ty" style="--n:4"><button data-v="muffled">Muffled</button><button data-v="roof">Tin roof</button><button data-v="steady">Steady</button><button data-v="window">Window</button></div>
+  <p class="lab">Volume</p>
+  <div class="card seg" id="vo" style="--n:3"><button data-v="1">Quiet</button><button data-v="2">Soft</button><button data-v="3">Medium</button></div>
+
+  <p class="note">Night screen puts the clock up now (it comes back down for half an hour if you turn it off). Restart starts the rain from silence and restarts its 2-hour timer. Commands are locked with a key only this phone and your iPad have, and this page can't do anything else on the iPad.</p>
+</div>
 <script>
 /* the key and channel come in the link after "#" (never sent to any server) and are remembered on this phone */
 const $=id=>document.getElementById(id);
@@ -53,22 +85,30 @@ const NAMES={muffled:'Muffled',roof:'Tin roof',steady:'Steady',window:'Window'};
 async function k(){if(!key)key=await crypto.subtle.importKey('raw',b64u.d(K),'AES-GCM',false,['encrypt','decrypt']);return key}
 async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await k(),new TextEncoder().encode(JSON.stringify(o)));return b64u.e(iv)+'.'+b64u.e(ct)}
 async function open_(s){const p=s.split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.d(p[0])},await k(),b64u.d(p[1]))))}
-async function send(c,v){const n=b64u.e(crypto.getRandomValues(new Uint8Array(9)));
-  try{await fetch('https://ntfy.sh/'+T,{method:'POST',body:'c:'+await seal({c,v,t:Date.now(),n})});$('st').textContent='Sent…'}catch(e){$('st').innerHTML='<span class="err">Couldn’t reach the relay. Check your connection.</span>'}}
-function show(){if(!S)return;$('pp').classList.toggle('on',S.p);$('pp').setAttribute('aria-label',S.p?'Pause rain':'Play rain');
+async function send(c,v){const n=b64u.e(crypto.getRandomValues(new Uint8Array(9)));$('dot').className='dot wait';
+  try{await fetch('https://ntfy.sh/'+T,{method:'POST',body:'c:'+await seal({c,v,t:Date.now(),n})})}catch(e){$('st').innerHTML='<span class="err">Couldn’t reach the relay. Check your connection.</span>'}}
+const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m+' min ago'};
+function show(){if(!S)return;$('dot').className='dot ok';
+  $('pp').classList.toggle('on',S.p);$('pp').setAttribute('aria-label',S.p?'Pause rain':'Play rain');
   document.querySelectorAll('#ty button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.ty));document.querySelectorAll('#vo button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.v));
-  $('st').innerHTML=S.lock&&!S.p?'<span class="err">Your iPad needs one tap on its screen before it can play sound (it reloaded). After that this works.</span>':S.p?'<b>Playing '+NAMES[S.ty]+'</b>'+(S.left!=null?' · fades out in '+(S.left>=60?Math.floor(S.left/60)+'h '+(S.left%60)+'m':S.left+' min'):''):'<b>Paused</b> · '+NAMES[S.ty]+' ready'}
-if(!T||!K||!crypto.subtle){$('st').innerHTML='<span class="err">This page needs the link from your iPad: Settings → Night screen → Control from your phone.</span>';document.querySelectorAll('button').forEach(b=>b.disabled=true)}
+  $('nt').classList.toggle('on',!!S.night);$('ntl').textContent=S.night?'Night on':'Night screen';
+  $('rt').textContent=S.p?'Playing':'Paused';
+  $('rsub').textContent=S.p?NAMES[S.ty]+(S.left!=null?' · fades in '+(S.left>=60?Math.floor(S.left/60)+'h '+(S.left%60)+'m':S.left+' min'):''):NAMES[S.ty]+' ready';
+  $('st').innerHTML=S.lock&&!S.p?'<span class="err">Tap the iPad once so it can play sound.</span>':'<b>Connected</b>'+(S.up?' · data '+ago(S.up):'')}
+if(!T||!K||!crypto.subtle){$('st').innerHTML='<span class="err">Open the link from your iPad: Settings → Night screen → Control from your phone.</span>';document.querySelectorAll('button').forEach(b=>b.disabled=true)}
 else{
   const es=new EventSource('https://ntfy.sh/'+T+'/sse');
   es.onopen=()=>{send('ping')};es.onerror=()=>{if(!S)$('st').textContent='Connecting to your iPad…'};
   es.onmessage=async ev=>{try{const m=JSON.parse(ev.data);if(m.event!=='message'||!String(m.message).startsWith('s:'))return;const o=await open_(m.message.slice(2));if(o.t<seen)return;seen=o.t;S=o;show()}catch(e){}};
-  setTimeout(()=>{if(!S)$('st').textContent='No answer yet. Your iPad listens from 7pm until its night screen ends, with the dashboard open.'},6000);
+  setTimeout(()=>{if(!S)$('st').textContent='No answer yet. The iPad listens from 7pm until morning, with Glance open.'},6000);
   $('pp').onclick=()=>{const on=$('pp').classList.contains('on');$('pp').classList.toggle('on',!on);send(on?'pause':'play')};
   $('rs').onclick=()=>send('restart');
+  $('rf').onclick=()=>{$('st').textContent='Refreshing…';send('refresh')};
+  $('nt').onclick=()=>{const on=$('nt').classList.contains('on');$('nt').classList.toggle('on',!on);send('night',on?'off':'on')};
   $('ty').onclick=e=>{const b=e.target.closest('button');if(b){document.querySelectorAll('#ty button').forEach(x=>x.classList.toggle('on',x===b));send('type',b.dataset.v)}};
   $('vo').onclick=e=>{const b=e.target.closest('button');if(b){document.querySelectorAll('#vo button').forEach(x=>x.classList.toggle('on',x===b));send('vol',b.dataset.v)}};
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)send('ping')});
+  setInterval(()=>{if(S)show()},3e4);
 }
 </script>
 </body>
