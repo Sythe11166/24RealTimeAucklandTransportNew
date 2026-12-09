@@ -1,25 +1,7 @@
 {
- "updated": "2026-12-09T19:59:39.797Z",
+ "updated": "2026-12-09T20:01:15.546Z",
  "live": [],
  "upcoming": [
-  {
-   "id": "798650",
-   "a": "9z Globant",
-   "b": "LEONES",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: America Kickoff - LATAM Final",
-   "ph": "Final–Grand Final",
-   "ts": 1796846400000,
-   "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf",
-   "bo": "5",
-   "evu": "/event/3188/vct-2027-america-kickoff-latam-final/final",
-   "tid": [
-    "/team/367/9z-globant",
-    "/team/23777/leones"
-   ],
-   "fz": 1
-  },
   {
    "id": "798093",
    "a": "Jade Lions",
@@ -68,8 +50,15 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796961600000,
-   "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf"
+   "ts": 1796958000000,
+   "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf",
+   "bo": "3",
+   "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
+   "tid": [
+    "/team/11490/murash-gaming",
+    "/team/18299/qt-dig"
+   ],
+   "fz": 1
   },
   {
    "id": "798089",
@@ -79,8 +68,19 @@
    "sb": "–",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Final",
-   "ts": 1796976000000,
+   "ts": 1796972400000,
    "url": "https://www.vlr.gg/798089/xipto-esports-vs-fancy-united-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubf"
+  },
+  {
+   "id": "798650",
+   "a": "9z Globant",
+   "b": "LEONES",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - LATAM Final",
+   "ph": "Final–Grand Final",
+   "ts": 1797447600000,
+   "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf"
   }
  ],
  "results": [
@@ -7359,14 +7359,6 @@
  },
  "fu": [
   {
-   "id": "798650",
-   "a": "9z Globant",
-   "b": "LEONES",
-   "ev": "VCT 2027: America Kickoff - LATAM Final",
-   "ph": "Final–Grand Final",
-   "ts": 1796846400000
-  },
-  {
    "id": "798093",
    "a": "Jade Lions",
    "b": "GODX",
@@ -7388,7 +7380,7 @@
    "b": "QT DIG∞",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
-   "ts": 1796961600000
+   "ts": 1796958000000
   },
   {
    "id": "798089",
@@ -7396,7 +7388,15 @@
    "b": "Fancy United Esports",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Final",
-   "ts": 1796976000000
+   "ts": 1796972400000
+  },
+  {
+   "id": "798650",
+   "a": "9z Globant",
+   "b": "LEONES",
+   "ev": "VCT 2027: America Kickoff - LATAM Final",
+   "ph": "Final–Grand Final",
+   "ts": 1797447600000
   }
  ],
  "fr": [
