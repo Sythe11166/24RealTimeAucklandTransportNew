@@ -842,6 +842,19 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nvmvp1{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .nvw .nvrh{padding:0 2.4em}
 #vg.nvtop #vgb .nvc>.nvmaps{margin-right:3.25em}
+/* team logos: cleaned copies sit straight on the card, larger; dark marks get a soft light halo so they read on the dark card */
+.nvlg{width:6em;height:6em}.nvroom .nvlg{width:6.4em;height:6.4em}.nvw .nvlg{width:5.4em;height:5.4em}.nvpph .nvlg{width:2.4em;height:2.4em}
+.nvlg img.nvli{width:100%;height:100%;object-fit:contain;background:none;padding:0;border-radius:0;filter:drop-shadow(0 .3em .6em rgba(0,0,0,.5))}
+.nvlg img.nvli.d{filter:drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 0 .7em rgba(255,255,255,.3))}
+.nvlg img.nvli.p{border-radius:22%;filter:drop-shadow(0 .3em .6em rgba(0,0,0,.5))}
+.nvtm{gap:.35em}
+/* countdown */
+.nvcd{display:flex;align-items:flex-start;justify-content:center;gap:.35em;margin:.2em 0 .15em;line-height:1}
+.nvcd .cu{display:flex;flex-direction:column;align-items:center;gap:.3em}
+.nvcd .cu b{color:#fff;font-size:3.7em;font-weight:800;letter-spacing:-.045em;line-height:.9}
+.nvcd .cu small{font-family:-apple-system,system-ui,sans-serif;font-size:.74em;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.nvcd .cc{font-style:normal;font-size:3em;font-weight:600;line-height:.9;color:rgba(255,255,255,.35);margin-top:-.02em}
+.nvcd .cs{font-size:2.6em;font-weight:800;letter-spacing:-.03em}
 /* scorelines in the sharp system face (SF Pro Display), not the rounded one: crisp corners, tight tracking */
 .nvn,.nvn.num,.nvmp b.num,.nvrace>b.num,.nvcd{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
 .nvn{font-weight:800;letter-spacing:-.045em;text-shadow:none}.nvn>span{display:inline-block}
@@ -1649,7 +1662,8 @@ const nvTab=(m,st)=>{if(st!=null)return '<div class="nvtab nvst">'+st+'</div>';c
 const nvLiveSt=m=>{const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),rd=m.rd||[];return '<i class="dt"></i>'+(li>=0?'Map '+(li+1):'Live')+(rd.length?' · Round '+(rd.length+1):'')};
 const nvLiveSt1=m=>'<i class="dt"></i>Live';
 const nvRegName=m=>{const r=regK(m.ev);return r?r[2].charAt(0)+r[2].slice(1).toLowerCase():''};
-const nvLogo=(n,ev)=>'<span class="nvlg">'+badge(n,VAL.logos[n],'',ev,1)+'</span>';
+/* the Action's cleaned copy (no backdrop, trimmed) sits straight on the card; until it exists, the original keeps its plate */
+const nvLogo=(n,ev)=>{const c=VAL.lc&&VAL.lc[n];return '<span class="nvlg">'+(c&&c.f&&VAL.logos[n]===c.u?'<img class="nvli'+(c.d?' d':'')+(c.p?' p':'')+'" src="'+esc(c.f)+'" alt="" decoding="async">':badge(n,VAL.logos[n],'',ev,1))+'</span>'};
 const nvRk=n=>{const k=VAL.teams[n]&&VAL.teams[n].rk;return k&&k.n?'#'+k.n+(k.rg?' '+String(k.rg).replace(/^Asia-Pacific$/,'Pacific'):''):''};
 const nvTeam=(n,ev,dim,named,x)=>'<div class="nvtm'+(dim?' dim':'')+'" data-team="'+esc(n)+'">'+nvLogo(n,ev)+(named===false?'':'<small>'+esc(sn(n))+(isFav(n)?' <em class="fv">★</em>':'')+'</small><span class="nvsub">'+esc(nvRk(n))+'</span>')+(x||'')+'</div>';
 /* two teams with near-identical colours would blur together, so the second side is nudged round the colour wheel */
@@ -1688,8 +1702,10 @@ function nvLive(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp
   const fl=nvFlash(m),rr=nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true,fl),rounds=rr;   /* the veto is in the wide view */
   return '<div class="vgp nvc'+(rr?'':' nvroom')+'" data-lid="'+esc(m.id)+'" style="'+nvCol(m)+'">'+nvMaps(m)+nvBox(m,nvScore(m.sa,m.sb,nvStage(m),fl),{st:rr?nvLiveSt1(m):nvLiveSt(m)})+rounds+'</div>'}
 /* 2. next match: fight-card */
+/* countdown as a scoreboard clock: sharp numbers, unit labels underneath */
 const nvCdHtml=ts=>{const mn=Math.max(0,Math.round((ts-Date.now())/6e4)),d=Math.floor(mn/1440),h=Math.floor(mn%1440/60),m=mn%60;
-  return mn<=0?'<b>Starting</b>':d?'<b>'+d+'</b><span>d</span><b>'+h+'</b><span>hr</span>':h?'<b>'+h+'</b><span>hr</span><b>'+m+'</b><span>min</span>':'<b>'+m+'</b><span>min</span>'};
+  const u=(v,l)=>'<span class="cu"><b>'+v+'</b><small>'+l+'</small></span>',c='<i class="cc">:</i>';
+  return mn<=0?'<span class="cs">Starting</span>':d?u(d,d===1?'Day':'Days')+c+u(String(h).padStart(2,'0'),'Hrs'):h?u(h,h===1?'Hr':'Hrs')+c+u(String(m).padStart(2,'0'),'Min'):u(m,'Min')};
 const nvWhen=ts=>{const d=new Date(ts),t=d.toLocaleTimeString('en-NZ',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:TZ}).replace(/\s/g,'').toLowerCase();return nzDay(ts)+' · '+t};
 function nvForm(n){const t=VAL.teams[n];let L=t&&Array.isArray(t.rs)?t.rs.slice(0,5).map(x=>!!x.w):null;
   if(!L||!L.length)L=[...VAL.res,...VAL.fr].filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i&&(x.a===n||x.b===n)&&x.sa!==''&&!isNaN(+x.sa)).sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)).slice(0,5).map(x=>(x.a===n?+x.sa>+x.sb:+x.sb>+x.sa));
@@ -1968,7 +1984,7 @@ async function valData(){
     if(!r.ok)throw new Error('HTTP '+r.status);
     const tag=r.headers.get('etag')||r.headers.get('last-modified')||'';
     if(tag&&tag===VAL.etag){const ageM=VAL.upd?Math.round((Date.now()-VAL.upd)/6e4):0;VAL.age=ageM;if(VAL.upd&&ageM>(VAL.liveAll.length?10:45))srcBad('valorant','data is '+ageM+' min old, the GitHub Action is running late');else srcOk('valorant');D['valorant check']='unchanged at '+hmt(Date.now()/1000);valNotify();return}
-    const j=OB(await r.json());VAL.etag=tag;RD.s=AR(j.rd).filter(p=>p&&typeof p.t==='string');tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));VAL.liveAll=fs(AR(j.live).filter(MT));valFilter();goldCheck();VAL.br=j.br&&Array.isArray(j.br.r)?j.br:null;VAL.up=fs(AR(j.upcoming).filter(MT).filter(m=>m.ts>Date.now()-36e5));VAL.res=fs(AR(j.results).filter(MT));VAL.fu=AR(j.fu).filter(MT);VAL.teams=OB(j.teams);VAL.evi=OB(j.evi);VAL.st=j.st&&Array.isArray(j.st.rg)?j.st:null;VAL.fr=AR(j.fr).filter(MT);VAL.logos=OB(j.logos);VAL.colors=OB(j.colors);VAL.agents=OB(j.agents);VAL.evl=OB(j.evlogos);VAL.vct=typeof j.vct==='string'?j.vct:'';{const RST=/roster|joins?\b|signs?\b|signed|parts? ways|bench|transfer|leaves?\b|departs?|re-?sign|free agent|stand-?in|retire/i;
+    const j=OB(await r.json());VAL.etag=tag;RD.s=AR(j.rd).filter(p=>p&&typeof p.t==='string');tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));VAL.liveAll=fs(AR(j.live).filter(MT));valFilter();goldCheck();VAL.br=j.br&&Array.isArray(j.br.r)?j.br:null;VAL.up=fs(AR(j.upcoming).filter(MT).filter(m=>m.ts>Date.now()-36e5));VAL.res=fs(AR(j.results).filter(MT));VAL.fu=AR(j.fu).filter(MT);VAL.teams=OB(j.teams);VAL.evi=OB(j.evi);VAL.st=j.st&&Array.isArray(j.st.rg)?j.st:null;VAL.fr=AR(j.fr).filter(MT);VAL.logos=OB(j.logos);VAL.lc=OB(j.lc);VAL.colors=OB(j.colors);VAL.agents=OB(j.agents);VAL.evl=OB(j.evlogos);VAL.vct=typeof j.vct==='string'?j.vct:'';{const RST=/roster|joins?\b|signs?\b|signed|parts? ways|bench|transfer|leaves?\b|departs?|re-?sign|free agent|stand-?in|retire/i;
     const vn=AR(j.news).filter(x=>x&&x.t&&(!x.ts||Date.now()-x.ts<10*864e5)).map(x=>({t:x.t,b:x.d||'',l:x.url,src:RST.test(x.t)?'Valorant · Roster move':'Valorant · VLR.gg',ago:x.ts?ago(x.ts):'',cta:'Read on VLR.gg ↗',rs:RST.test(x.t)?1:0}));
     vn.sort((a,b)=>b.rs-a.rs);const pt=j.patch&&typeof j.patch.p==='string'&&j.patch.ts&&Date.now()-j.patch.ts<10*864e5?[{t:'Patch '+j.patch.p+' is live',b:'A new Valorant patch is out. Agent, map and balance changes are in Riot’s patch notes.',l:j.patch.url,src:'Valorant · Patch notes',ago:ago(j.patch.ts),cta:'Read the patch notes ↗'}]:[];
     NW.val=pt.concat(vn).slice(0,5);D['valorant news']=NW.val.length+' stories'+(pt.length?' (patch '+j.patch.p+')':'')}newsRender();VAL.err='';VAL.upd=Date.parse(j.updated)||0;const ageM=VAL.upd?Math.round((Date.now()-VAL.upd)/6e4):0;VAL.age=ageM;if(VAL.upd&&ageM>(VAL.liveAll.length?10:45))srcBad('valorant','data is '+ageM+' min old, the GitHub Action is running late');else srcOk('valorant');D['valorant data']=(j.updated||'')+' · '+VAL.live.length+' live, '+VAL.up.length+' upcoming, '+VAL.res.length+' results';

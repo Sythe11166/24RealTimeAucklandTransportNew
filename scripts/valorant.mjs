@@ -376,6 +376,33 @@ if (sharp) {
   }
 }
 const keep = new Set(show.flatMap(m => [m.a, m.b]));
+// clean logo copies for the big Valorant card: backdrop removed, margins trimmed, dark ones flagged (see logoclean.mjs)
+const lc = { ...(old.lc || {}) };
+if (sharp) {
+  const { cleanLogo } = await import('./logoclean.mjs');
+  const { createHash } = await import('node:crypto');
+  fs.mkdirSync('data/logos', { recursive: true });
+  let n = 0;
+  for (const t of keep) {
+    const u = logos[t];
+    if (!u || (lc[t] && lc[t].u === u) || n >= 10) continue;
+    n++;
+    try {
+      const r = await fetch(u, { headers: { 'user-agent': UA } });
+      if (!r.ok) continue;
+      const { data, info } = await sharp(Buffer.from(await r.arrayBuffer())).resize(320, 320, { fit: 'inside', withoutEnlargement: true }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      const c = cleanLogo(data, info.width, info.height);
+      if (!c) { lc[t] = { u }; continue; }
+      const f = 'data/logos/' + createHash('sha1').update(u).digest('hex').slice(0, 12) + '.png';
+      await sharp(c.data, { raw: { width: info.width, height: info.height, channels: 4 } }).extract(c.box).resize(256, 256, { fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 9, palette: false }).toFile(f);
+      // p: still has a busy, non-flat backdrop (photo/gradient), so the page keeps a soft plate behind it
+      const edgeOpaque = !c.removed && c.box.width >= info.width - 2 && c.box.height >= info.height - 2;
+      lc[t] = { u, f, ...(c.dark ? { d: 1 } : {}), ...(edgeOpaque ? { p: 1 } : {}) };
+    } catch (e) { console.log('logo clean skipped:', t, e.message); }
+  }
+}
+for (const k of Object.keys(lc)) if (!keep.has(k)) delete lc[k];
+try { const used = new Set(Object.values(lc).map(x => x.f).filter(Boolean)); for (const f of fs.readdirSync('data/logos')) if (!used.has('data/logos/' + f)) fs.unlinkSync('data/logos/' + f); } catch {}
 for (const k of Object.keys(colors)) if (!keep.has(k)) delete colors[k];
 for (const k of Object.keys(logos)) if (!keep.has(k)) delete logos[k];
 const evKeep = new Set(show.map(m => m.ev));
@@ -551,8 +578,8 @@ if (Date.now() - rdt > 20 * 60000) {
   if (got.length) rd = got;
   rdt = Date.now();
 }
-const out = { live, upcoming, results: results.slice(0, 9), news, logos, colors, agents, evlogos, vct, br, fu, fr, rd, rdt, teams, tid: TID, evi, st, patch };
-const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], news: old.news || [], logos: old.logos || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', br: old.br || null, fu: old.fu || [], fr: old.fr || [], rd, rdt, teams: old.teams || {}, tid: old.tid || {}, evi: old.evi || {}, st: old.st || null, patch: old.patch || null });
+const out = { live, upcoming, results: results.slice(0, 9), news, logos, lc, colors, agents, evlogos, vct, br, fu, fr, rd, rdt, teams, tid: TID, evi, st, patch };
+const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], news: old.news || [], logos: old.logos || {}, lc: old.lc || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', br: old.br || null, fu: old.fu || [], fr: old.fr || [], rd, rdt, teams: old.teams || {}, tid: old.tid || {}, evi: old.evi || {}, st: old.st || null, patch: old.patch || null });
 const flat = o => JSON.stringify({ ...o, br: o.br && { ...o.br, at: 0 }, patch: o.patch && { ...o.patch, chk: 0 } });
 const fresh = old.updated && Date.now() - Date.parse(old.updated) < (live.length ? 3 : 20) * 60000;
 if (fresh && flat(JSON.parse(before)) === flat(out)) { console.log('No change'); process.exit(0); }
