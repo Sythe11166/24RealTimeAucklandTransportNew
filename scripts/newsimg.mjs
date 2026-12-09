@@ -58,7 +58,7 @@ const pick = (h, url) => {
     const i = h.search(/class="[^"]*article-body/);
     if (i < 0) return '';
     const out = [];
-    for (const m of h.slice(i, i + 120000).matchAll(/<img[^>]+src=["']([^"']+)["'][^>]*>/gi)) {
+    for (const m of h.slice(i, i + 120000).matchAll(/<img[^>]+?(?:data-src|src)=["']([^"']+)["'][^>]*>/gi)) {
       const u = abs(m[1], url), w = +(m[0].match(/width=["']?(\d+)/i) || [])[1] || 0;
       if (u && !/\/img\/(vlr|base|icons?)\/|flags?\/|avatar|emoji|\.svg(\?|$)/i.test(u) && !(w && w < 300) && !out.includes(u)) out.push(u);
     }
@@ -80,20 +80,20 @@ const measure = async u => {
 
 const norm = v => typeof v === 'string' ? { u: v } : (v || { u: '' });
 // VLR articles often open with team logos: take the first candidate that is a real picture (at least 500px wide, not square-ish small)
-const bigEnough = async u => { if (!sharp) return true; try { const m = await sharp(await fetchT(u, 15000, true)).metadata(); return (m.width || 0) >= 500 && (m.width || 0) / (m.height || 1) > 1.1; } catch { return false; } };
+const bigEnough = async u => { if (!sharp) return true; try { const m = await sharp(await fetchT(u, 15000, true)).metadata(); console.log('  candidate', u, (m.width || 0) + 'x' + (m.height || 0)); return (m.width || 0) >= 500 && (m.width || 0) / (m.height || 1) > 1.1; } catch (e) { console.log('  candidate failed', u, e.message); return false; } };
 const choose = async c => { if (!Array.isArray(c)) return c; for (const u of c.slice(0, 5)) if (await bigEnough(u)) return u; return ''; };
 const img = {}, seen = {}, now = Date.now(), todo = [];
 for (const l of links) {
   const o = old.img[l] !== undefined ? norm(old.img[l]) : null;
   // re-read: never seen, VLR's generic card from the old version, or a picture that was never measured
   if (fromFeed[l] && (!o || o.u !== fromFeed[l])) { img[l] = { u: fromFeed[l], ...(await measure(fromFeed[l])), f: 1 }; seen[l] = now; continue; }
-  if (!o || (/vlr\.gg/.test(l) && o.v !== 2) || (o.u && o.b === undefined && sharp && !o.f)) todo.push(l);
+  if (!o || (/vlr\.gg/.test(l) && o.v !== 3) || (o.u && o.b === undefined && sharp && !o.f)) todo.push(l);
   else { img[l] = o; seen[l] = old.seen[l] || now; }
 }
 const batch = todo.slice(0, 30);
 for (let i = 0; i < batch.length; i += 5) {
   await Promise.all(batch.slice(i, i + 5).map(async l => {
-    try { const u = await choose(pick(await fetchT(l), l)); img[l] = { u, ...(await measure(u)), ...(/vlr\.gg/.test(l) ? { v: 2 } : {}) }; seen[l] = now; if (/vlr\.gg/.test(l)) console.log('vlr picture', l.split('/')[3], u || '(none)'); }
+    try { const u = await choose(pick(await fetchT(l), l)); img[l] = { u, ...(await measure(u)), ...(/vlr\.gg/.test(l) ? { v: 3 } : {}) }; seen[l] = now; if (/vlr\.gg/.test(l)) console.log('vlr picture', l.split('/')[3], u || '(none)'); }
     catch (e) { console.log('article failed', l, e.message); const o = old.img[l]; if (o !== undefined) { img[l] = norm(o); seen[l] = old.seen[l] || now; } }
   }));
 }
