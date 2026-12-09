@@ -869,6 +869,14 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nvmp .mt{display:flex;flex-direction:column;align-items:flex-start;gap:.08em;min-width:0;line-height:1.05}
 .nvmp .mt small{max-width:100%}
 .nvmaps[style*="--n:5"] .nvmp .ms,.nvmaps[style*="--n:4"] .nvmp .ms{width:1.55em;height:1.55em}.nvmaps[style*="--n:5"] .nvmp,.nvmaps[style*="--n:4"] .nvmp{column-gap:.28em;padding:0 .15em}.nvmaps[style*="--n:5"] .nvmp small,.nvmaps[style*="--n:4"] .nvmp small{letter-spacing:.02em}.nvmaps[style*="--n:5"] .nvmp .ms:empty{display:none}
+/* map strip: logo is exactly as tall as the name + score block; scores get room either side of the dash */
+.nvmp .mt{gap:.14em;line-height:1}.nvmp .mt small{line-height:1}.nvmp .mt b{line-height:1}
+.nvmp .ms{width:1.98em;height:1.98em;border-radius:.4em}.nvmp .ms:empty{border-radius:50%}
+.nvmp .ms img{width:100%;height:100%;object-fit:contain;object-position:center}
+.nvmp b.num,#vgb .nvc .nvmp b.num{letter-spacing:.02em}.nvmp b .sd{font-style:normal;margin:0 .16em;color:rgba(255,255,255,.45);font-weight:600}
+.nvmaps[style*="--n:5"] .nvmp .ms,.nvmaps[style*="--n:4"] .nvmp .ms{width:1.98em;height:1.98em}.nvmaps[style*="--n:5"] .nvmp b .sd,.nvmaps[style*="--n:4"] .nvmp b .sd{margin:0 .1em}
+.nvmaps[style*="--n:5"] .nvmp small,.nvmaps[style*="--n:4"] .nvmp small{font-size:.64em;letter-spacing:0}.nvmaps[style*="--n:5"] .nvmp,.nvmaps[style*="--n:4"] .nvmp{column-gap:.22em}
+#vg .nvmp.on,#vg #vgb .nvc .nvmp.on,#vg .nvmp.sel,#vg .nvmaps.mhit button.sel{background:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 .15em .5em rgba(0,0,0,.25)!important}
 /* scorelines in the sharp system face (SF Pro Display), not the rounded one: crisp corners, tight tracking */
 .nvn,.nvn.num,.nvmp b.num,.nvrace>b.num,.nvcd{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
 .nvn{font-weight:800;letter-spacing:-.045em;text-shadow:none}.nvn>span{display:inline-block}
@@ -1697,7 +1705,7 @@ const nvStage=m=>{const a=nvStage0(m),r=nvRegName(m);return r?a+' · '+r:a};
 function nvMaps(m,list,o){o=o||{};const L=list||m.mp||[],bo=+m.bo||L.length;if(!L.length)return '';
   return '<div class="nvmaps'+(o.hit?' mhit':'')+'" style="--n:'+L.length+'">'+L.map((x,k)=>{const lv=x.st==='l'||x.lv,dn=x.a!=null&&!lv&&x.st!=='n',dec=k===L.length-1&&bo>1&&L.length===bo&&!dn&&!lv;
     const wA=dn&&x.a>x.b,wB=dn&&x.b>x.a,wt=wA?m.a:wB?m.b:'',wl=wt?nvLogoSrc(wt):'';
-    const sc=x.a==null?(dec?'<b class="nvdec">Decider</b>':'<b class="nvdec">–</b>'):'<b class="num"><span'+(wB?' class="ls"':'')+'>'+x.a+'</span>–<span'+(wA?' class="ls"':'')+'>'+x.b+'</span></b>';
+    const sc=x.a==null?(dec?'<b class="nvdec">Decider</b>':'<b class="nvdec">–</b>'):'<b class="num"><span'+(wB?' class="ls"':'')+'>'+x.a+'</span><i class="sd">–</i><span'+(wA?' class="ls"':'')+'>'+x.b+'</span></b>';
     /* the slot left of the name: the map winner's logo, the live dot, or an empty ring for maps still to come */
     const slot='<span class="ms'+(lv?' lv':wt?' w':'')+'"'+(wt&&!wl?' style="--c:var(--'+(wA?'A':'B')+')"':'')+'>'+(lv?'<i class="dt"></i>':wl?'<img src="'+esc(wl)+'" alt="" decoding="async">':wt?'<i class="wd"></i>':'')+'</span>';
     const tag=o.hit?'button':'span',at=o.hit?' type="button" data-mid="'+esc(m.id)+'" data-pm="'+k+'"':'';
