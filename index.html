@@ -541,16 +541,15 @@ main.noq #q{display:none}
 #nwbg i::after{display:none}
 #nwbg .nfz{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 36%,rgba(0,0,0,.6) 50%,#000 64%);mask-image:linear-gradient(to bottom,transparent 36%,rgba(0,0,0,.6) 50%,#000 64%)}
 #nwbg{overflow:hidden;border-radius:inherit;-webkit-clip-path:inset(0 round 30px);clip-path:inset(0 round 30px)}#nwbg i{border-radius:inherit}
-#nwbg i::before{z-index:2;background:linear-gradient(to bottom,rgba(0,0,0,var(--ntt,.38)) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 44%,rgba(0,0,0,var(--nt,.28)) 70%,rgba(0,0,0,calc(var(--nt,.28) + .08)) 100%)}
+#nwbg i::before{z-index:2;background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 44%,rgba(0,0,0,var(--nt,.28)) 70%,rgba(0,0,0,calc(var(--nt,.28) + .08)) 100%)}
 #nwbg i.art{background-repeat:no-repeat;background-size:auto 62%,cover;background-position:right 7% top 14%,center}
 /* the story type: a solid colour pill, readable on any photo */
 .nwlg{align-items:center}
-.nwlg em{padding:.3em .8em;border-radius:999px;background:var(--pc);color:#fff;font-size:.86em;font-weight:750;letter-spacing:.01em;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 
 /* ---------- news card, Apollo style: photo, a soft frosted blur behind the words, moderate text ---------- */
 #nb .nws{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding:.2em .25em}
-.nwtop{font-size:clamp(13px,min(6.4cqh,2.5cqw),19px);text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35)}
-.nwlg{display:flex;align-items:baseline;gap:.7em;min-width:0}.nwlg b{font-weight:850;letter-spacing:-.01em;font-size:1.18em}.nwlg em{font-style:normal;font-weight:700;font-size:.86em;color:color-mix(in srgb,var(--pc) 55%,#fff);white-space:nowrap}
+.nwtop{font-size:clamp(13px,min(6.4cqh,2.5cqw),19px);text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.45)}
+.nwlg{display:flex;align-items:baseline;gap:.7em;min-width:0}.nwlg b{font-weight:850;letter-spacing:-.01em;font-size:1.18em}
 .nwtm{font-weight:500}
 .nwbot{display:flex;align-items:flex-end;justify-content:space-between;gap:1.2em;min-width:0}
 .nwtx{min-width:0;flex:1}
@@ -654,24 +653,24 @@ body.eco #ts{display:none}
 body:not(.eco) .hw1{animation:hwv 7s ease-in-out infinite alternate}body:not(.eco) .hw2{animation:hwv 5s ease-in-out -2s infinite alternate-reverse}@keyframes hwv{to{transform:translateX(12.5px)}}
 /* Rain: blue when rain is coming, pale sky when it's dry */
 #trn{background:linear-gradient(160deg,#2a7bf0,#0d3a8c)}#trn.lt{background:linear-gradient(160deg,#f2f8ff,#d6e8fb)}#trn.lt.maybe{background:linear-gradient(160deg,#e7eef7,#c9d8ea)}
-.rnh{margin-top:3cqh;font-size:min(17cqh,10.4cqw);font-weight:800;letter-spacing:-.015em;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rns{font-size:max(11px,min(9cqh,6.4cqw));font-weight:650;color:var(--mu);margin-top:.15em;white-space:nowrap}
-.rnb{margin-top:auto;flex:none;height:30cqh;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3.5%;align-items:end}
-.rnb i{height:max(4px,calc(var(--f)*100%));border-radius:3px;background:var(--chip)}.rnb i.l{background:rgba(255,255,255,.55)}.rnb i.w{background:#fff}
-.lt .rnb i{background:rgba(13,40,80,.14)}.lt .rnb i.l{background:#7fb2f0}.lt .rnb i.w{background:#2a7bf0}
-.rnt{position:relative;height:1.3em;margin-top:.35em;font-size:max(11px,min(8.4cqh,5.8cqw));font-weight:650;color:var(--mu)}.rnt span{position:absolute;left:calc(var(--i)/var(--n)*100%);white-space:nowrap}.rnt span:not([style="--i:0"]){transform:translateX(-25%)}
+.rnh{margin-top:auto;font-size:min(38cqh,22cqw);font-weight:800;letter-spacing:-.035em;line-height:.95;white-space:nowrap;font-variant-numeric:tabular-nums}.rnh small{font-size:.42em;font-weight:750;letter-spacing:0;margin-left:.06em}
+.rns{font-size:max(12px,min(10.5cqh,7cqw));font-weight:700;color:var(--mu);margin-top:.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rnb{margin-top:auto;flex:none;height:max(9px,9cqh);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px}
+.rnb i{border-radius:99px;background:var(--chip)}.rnb i.l{background:rgba(255,255,255,.5)}.rnb i.w{background:#fff}
+.lt .rnb i{background:rgba(13,40,80,.12)}.lt .rnb i.l{background:#7fb2f0}.lt .rnb i.w{background:#2a7bf0}
+.rnt{display:flex;justify-content:space-between;margin-top:.3em;font-size:max(11px,min(8.4cqh,5.8cqw));font-weight:700;color:var(--mu)}
 /* Sunrise / sunset: a little sky that follows the real one */
 #tsn{padding:0;background:#0b1430}
-.sky{position:absolute;inset:0;background:var(--sky);transition:background 1.2s}
-.sky.day{--sky:linear-gradient(180deg,#2f86e6 0,#6fb6f5 55%,#cfe8ff 74%)}
-.sky.gold{--sky:linear-gradient(180deg,#3a2f7a 0,#b44f86 34%,#ff7a59 58%,#ffc069 74%)}
-.sky.dawn{--sky:linear-gradient(180deg,#1d2763 0,#7a4f9a 36%,#f08a6b 60%,#ffd59a 74%)}
-.sky.nite{--sky:linear-gradient(180deg,#040817 0,#0c1838 55%,#1b2b5a 74%)}
-.sky .sun{position:absolute;width:min(30cqw,24cqh);height:min(30cqw,24cqh);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff6cf 0,#ffd75e 42%,#ffb340 62%,rgba(255,179,64,0) 64%);box-shadow:0 0 22cqw 6cqw rgba(255,190,90,.45)}
-.sky.gold .sun,.sky.dawn .sun{background:radial-gradient(circle,#fff0c4 0,#ffb347 40%,#ff7a3d 62%,rgba(255,122,61,0) 64%);box-shadow:0 0 26cqw 10cqw rgba(255,120,60,.5)}
-.sky .moon{position:absolute;right:12%;top:50%;width:16cqw;height:16cqw;border-radius:50%;box-shadow:inset -4cqw -1.5cqw 0 0 #f4ecc8;transform:rotate(-20deg)}
-.sky .st{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 18% 20%,#fff,transparent),radial-gradient(1px 1px at 42% 12%,#fff,transparent),radial-gradient(1.4px 1.4px at 70% 30%,#fff,transparent),radial-gradient(1px 1px at 30% 44%,rgba(255,255,255,.7),transparent),radial-gradient(1.2px 1.2px at 86% 52%,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 56% 50%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 10% 60%,rgba(255,255,255,.6),transparent)}
-.sky svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%}
+/* sky: a base gradient with three soft, see-through colour bands over each other (Apple-wallpaper style, no filters) */
+.sky{position:absolute;inset:0;overflow:hidden;background:var(--sky)}
+.sky i{position:absolute;left:-35%;width:170%;border-radius:50%;pointer-events:none}
+.sky i:nth-child(1){top:46%;height:70%;background:radial-gradient(closest-side,var(--b1),transparent)}
+.sky i:nth-child(2){top:62%;height:60%;left:-55%;background:radial-gradient(closest-side,var(--b2),transparent)}
+.sky i:nth-child(3){top:24%;height:46%;left:-10%;background:radial-gradient(closest-side,var(--b3),transparent)}
+.sky.day{--sky:linear-gradient(180deg,#0f4fb0 0,#2f7fd8 38%,#79b5ec 70%,#cfe6f8 100%);--b1:rgba(255,255,255,.5);--b2:rgba(150,215,255,.55);--b3:rgba(60,130,230,.45)}
+.sky.gold{--sky:linear-gradient(180deg,#0b3c7a 0,#2a6aac 34%,#8fb0cc 58%,#f2c7a3 74%,#f7953a 88%,#e5582a 100%);--b1:rgba(255,214,180,.6);--b2:rgba(255,120,40,.65);--b3:rgba(110,160,210,.4)}
+.sky.dawn{--sky:linear-gradient(180deg,#18235f 0,#4c4b98 36%,#c98bb4 64%,#f7b99a 84%,#ffd3a1 100%);--b1:rgba(255,190,200,.5);--b2:rgba(255,170,110,.6);--b3:rgba(120,110,200,.4)}
+.sky.nite{--sky:linear-gradient(180deg,#040a1e 0,#0b1a44 50%,#1e2a68 82%,#2c2f7a 100%);--b1:rgba(90,80,190,.4);--b2:rgba(50,70,160,.45);--b3:rgba(20,40,110,.5)}
 .snn{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:clamp(11px,1.35vw,17px) clamp(12px,1.45vw,18px);text-shadow:0 1px 6px rgba(0,0,0,.28)}
 .snn .tlh b{color:rgba(255,255,255,.85)}
 .snt{margin-top:3cqh;font-size:min(28cqh,24cqw);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}.snt small{font-size:.42em;font-weight:750;margin-left:.06em}
@@ -816,7 +815,7 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nvmp b{font-size:.98em;font-weight:750}.nvmp b .ls{opacity:1;color:rgba(255,255,255,.42)}
 .nvmp .nvdec{font-size:.72em;font-weight:650;color:rgba(255,255,255,.4)}
 .nvmp.won::after{content:"";position:absolute;left:32%;right:32%;bottom:.16em;height:.14em;border-radius:.1em;background:var(--w)}
-.nvmp.on,.nvmp.sel{background:rgba(255,255,255,.17)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 .15em .5em rgba(0,0,0,.25)!important}
+.nvmp.sel{background:rgba(255,255,255,.17)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 .15em .5em rgba(0,0,0,.25)!important}
 .nvmp.on small,.nvmp.sel small{color:#fff}
 .nvmp .dt{width:.75em;height:.75em;background:#ff453a;box-shadow:0 0 .6em #ff453a}
 .nvmaps[style*="--n:4"] .nvmp,.nvmaps[style*="--n:5"] .nvmp{font-size:.9em}.nvmaps[style*="--n:5"] .nvmp small{letter-spacing:.04em}
@@ -872,11 +871,11 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* map strip: logo is exactly as tall as the name + score block; scores get room either side of the dash */
 .nvmp .mt{gap:.14em;line-height:1}.nvmp .mt small{line-height:1}.nvmp .mt b{line-height:1}
 .nvmp .ms{width:1.98em;height:1.98em;border-radius:.4em}.nvmp .ms:empty{border-radius:50%}
-.nvmp .ms img{width:100%;height:100%;object-fit:contain;object-position:center}
+.nvmp .ms{position:relative}.nvmp .ms img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
 .nvmp b.num,#vgb .nvc .nvmp b.num{letter-spacing:.02em}.nvmp b .sd{font-style:normal;margin:0 .16em;color:rgba(255,255,255,.45);font-weight:600}
 .nvmaps[style*="--n:5"] .nvmp .ms,.nvmaps[style*="--n:4"] .nvmp .ms{width:1.98em;height:1.98em}.nvmaps[style*="--n:5"] .nvmp b .sd,.nvmaps[style*="--n:4"] .nvmp b .sd{margin:0 .1em}
 .nvmaps[style*="--n:5"] .nvmp small,.nvmaps[style*="--n:4"] .nvmp small{font-size:.64em;letter-spacing:0}.nvmaps[style*="--n:5"] .nvmp,.nvmaps[style*="--n:4"] .nvmp{column-gap:.22em}
-#vg .nvmp.on,#vg #vgb .nvc .nvmp.on,#vg .nvmp.sel,#vg .nvmaps.mhit button.sel{background:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 .15em .5em rgba(0,0,0,.25)!important}
+#vg .nvmp.sel,#vg .nvmaps.mhit button.sel{background:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 .15em .5em rgba(0,0,0,.25)!important}
 /* scorelines in the sharp system face (SF Pro Display), not the rounded one: crisp corners, tight tracking */
 .nvn,.nvn.num,.nvmp b.num,.nvrace>b.num,.nvcd{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
 .nvn{font-weight:800;letter-spacing:-.045em;text-shadow:none}.nvn>span{display:inline-block}
@@ -1433,16 +1432,14 @@ if(LS.g('nwq_v','')!=='1'){LS.s('cardq','0');LS.s('nwq_v','1')}   /* news and qu
    The story's photo fills the card, softly blurred and darkened at the bottom so the headline sits on it clearly.
    Top left: the source; top right: when it was published. Under the headline: coloured pills (what kind of story, how new)
    and a Read button. A story without a photo gets a dark background in its source's colours instead. */
-const NCAT={national:['New Zealand','#0a84ff'],world:['World','#8e4dff'],business:['Business','#1f9d55'],political:['Politics','#e0344c'],ldr:['Local','#c27c0e']};
-const nwKind=n=>n.tr?['Transit','#0f9d8a']:/Patch/.test(n.src||'')?['Patch notes','#c27c0e']:/Roster/.test(n.src||'')?['Roster move','#e8650f']:/Valorant/.test(n.src||'')?['Valorant','#e8303f']:NCAT[n.cat]||['News','#636366'];
 const nwLogo=n=>{const s=String(n.src||'');if(/Patch/.test(s))return'VALORANT';if(/Valorant/.test(s))return'VLR.gg';const m=/^Transit · (.+)$/.exec(s);return m?m[1]:s||'News'};
 function nwWhen(n){if(!n.dt)return n.ago||'';const d=new Date(n.dt),t=d.toLocaleTimeString('en-NZ',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).replace(' ','').toLowerCase();
   return F5.format(d)===F5.format(new Date())?(Date.now()-n.dt<36e5?n.ago:'Today, '+t):d.toLocaleDateString('en-NZ',{timeZone:TZ,weekday:'short',day:'numeric',month:'short'})}
 function nwCard(n){
   if(n.err)return '<div class="fit nwe" style="font-size:16px"><p>News unavailable ('+esc(n.err)+').</p></div>';
   if(n.qt){const q=qCur();return '<div class="nqt"><p class="nqq">“'+esc(q[0])+'”</p><p class="nqa">'+esc(q[1])+'</p><p class="nqm">'+esc(q[2])+'</p></div>'}
-  const k=nwKind(n),sub=n.b&&n.b.toLowerCase().slice(0,40)!==String(n.t).toLowerCase().slice(0,40)?n.b:'';
-  return '<div class="nws"><div class="nwtop"><span class="nwlg"><b>'+esc(nwLogo(n))+'</b><em style="--pc:'+k[1]+'">'+esc(k[0])+'</em></span><span class="nwtm">'+esc(nwWhen(n))+'</span></div>'+
+  const sub=n.b&&n.b.toLowerCase().slice(0,40)!==String(n.t).toLowerCase().slice(0,40)?n.b:'';
+  return '<div class="nws"><div class="nwtop"><span class="nwlg"><b>'+esc(nwLogo(n))+'</b></span><span class="nwtm">'+esc(nwWhen(n))+'</span></div>'+
     '<div class="nwbot"><div class="nwtx"><h3>'+esc(n.t)+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div><a class="nwgo" href="'+esc(safeUrl(n.l))+'" target="_blank" rel="noopener">Read more</a></div></div>';
 }
 /* the photo layer: two slots that cross-fade; a photo only appears once it has loaded (no flash, no broken image).
@@ -1467,7 +1464,7 @@ function nwBg(n){const P=imgOf(n),art=!P&&n?nwArt(n):'',u=P?P.u:art,key=u+(art?'
   if(!u)return off();
   const im=new Image();im.onload=()=>{if(NW.want!==key)return;const nx=cur===L[0]?L[1]:L[0];
     nx.classList.toggle('art',!!art);nx.style.backgroundImage=art?'url("'+u.replace(/"/g,'%22')+'"),linear-gradient(135deg,#4a0f1c,#141922 70%)':'url("'+u.replace(/"/g,'%22')+'")';
-    const bl=P&&P.b!=null?P.b:.5,tl=P&&P.t!=null?P.t:.5;nx.style.setProperty('--nt',Math.min(.68,Math.max(.2,.2+(bl-.3)*.85)).toFixed(2));nx.style.setProperty('--ntt',Math.min(.62,Math.max(.42,.42+(tl-.4)*.6)).toFixed(2));
+    const bl=P&&P.b!=null?P.b:.5;nx.style.setProperty('--nt',Math.min(.68,Math.max(.2,.2+(bl-.3)*.85)).toFixed(2));
     if(art)nx.querySelectorAll('canvas').forEach(c=>c.remove());else nwFrost(nx,im);
     nx.dataset.k=key;nx.classList.add('on');if(cur)cur.classList.remove('on');$('nw').classList.add('img')};
   im.onerror=()=>{if(NW.want===key)off()};im.src=u}
@@ -2133,24 +2130,20 @@ function tlRain(){const W=IS.W,e=$('trn');if(!W){tlSet('trn',tlHd('Rain',TI.rain
   if(W.m15&&W.m15.length){const M=W.m15.filter(x=>x.t>=q0-1).slice(0,12);if(M.length>=8)B=M.map(x=>({t:x.t,v:x.mm,w:x.mm>=.1}))}
   if(!B&&W.hx){prob=true;B=[];W.hx.forEach(x=>{const t=akTs(x.d+'T'+String(x.hr).padStart(2,'0')+':00');for(let k=0;k<4;k++)B.push({t:t+k*9e5,v:x.p/100,w:x.p>=50})});B=B.filter(x=>x.t>=q0-1).slice(0,12)}
   if(!B||!B.length){tlSet('trn',tlHd('Rain',TI.rain)+'<div class="tle">No forecast</div>');return}
-  const fw=B.findIndex(x=>x.w),fd=B.findIndex(x=>!x.w),tm=t=>hmt(t/1000).replace(':00','');let head,sub;
-  const pmax=W.hx?Math.max(0,...W.hx.slice(0,5).map(x=>x.p)):0;
-  if(fw<0){head=pmax>=40?'Showers possible':'Dry for 3 hours';sub=pmax>=40?pmax+'% chance':'No rain expected'}
-  else if(fw===0){head=fd<0?'Rain for 3 hours':'Rain easing';sub=fd<0?'Heaviest '+tm(B.reduce((a,x)=>x.v>a.v?x:a,B[0]).t):'Stops around '+tm(B[fd].t)}
-  else{head='Rain from '+tm(B[fw].t);sub='In '+dur((B[fw].t-now)/6e4)}
+  const fw=B.findIndex(x=>x.w),fd=B.findIndex(x=>!x.w),tm=t=>hmt(t/1000).replace(':00',''),big=t=>tm(t).replace(/(am|pm)$/,'<small>$1</small>');
+  const pmax=W.hx?Math.max(0,...W.hx.slice(0,5).map(x=>x.p)):0;let hero,sub;
+  if(fw<0){hero=pmax>=40?pmax+'<small>%</small>':'Dry';sub=pmax>=40?'Chance of showers':'Next 3 hours'}
+  else if(fw===0){hero='Raining';sub=fd<0?'For 3+ hours':'Easing by '+tm(B[fd].t)}
+  else{hero=big(B[fw].t);sub='Rain in '+dur((B[fw].t-now)/6e4)}
   if(e){e.classList.toggle('lt',fw<0);e.classList.toggle('maybe',fw<0&&pmax>=40)}
   const mx=prob?1:Math.max(.6,...B.map(x=>x.v));
-  const bars=B.map(x=>{const f=x.v<=0?0:Math.max(.12,Math.pow(Math.min(1,x.v/mx),.65));return '<i class="'+(x.w?'w':f>0?'l':'')+'" style="--f:'+f.toFixed(2)+'"></i>'}).join('');
-  const ticks=B.map((x,i)=>{const p=prt(F2,new Date(x.t));return i===0?'<span style="--i:0">Now</span>':p.minute==='00'&&i>=3&&i<=B.length-2?'<span style="--i:'+i+'">'+tm(x.t)+'</span>':''}).join('');
-  tlSet('trn',tlHd('Rain',TI.rain)+'<div class="rnh">'+head+'</div><div class="rns">'+sub+'</div><div class="rnb" style="--n:'+B.length+'">'+bars+'</div><div class="rnt" style="--n:'+B.length+'">'+ticks+'</div>')}
+  const seg=B.map(x=>{const f=x.v<=0?0:Math.min(1,x.v/mx);return '<i class="'+(x.w?'w':f>.15?'l':'')+'"></i>'}).join('');
+  tlSet('trn',tlHd('Rain',TI.rain)+'<div class="rnh">'+hero+'</div><div class="rns">'+sub+'</div><div class="rnb" style="--n:'+B.length+'">'+seg+'</div><div class="rnt"><span>Now</span><span>'+tm(B[B.length-1].t+9e5)+'</span></div>')}
 /* Sunrise / sunset: a small sky that follows the real one: blue by day, gold in the last hour, dawn colours before sunrise,
    stars and the moon at night. The sun rides its arc and sinks behind the hills. */
 function tlSun(){const m=nowMin(),day=m>=SR&&m<SS,un=day?SS-m:m<SR?SR-m:1440-m+SR,nx=day?SS:SR,t=fmtM(nx);
-  const ph=day?(un<=60?'gold':m-SR<45?'dawn':'day'):(un<=50?'dawn':'nite');
-  const f=day?(m-SR)/(SS-SR):0,el=day?Math.sin(Math.PI*f):-.2,x=(20+60*f).toFixed(1),y=(77-el*25).toFixed(1);
-  const hill=ph==='day'?'#245a3c':ph==='nite'?'#060a18':'#2a1430',hill2=ph==='day'?'#2f7a4d':ph==='nite'?'#0b1230':'#4a1d3d';
-  tlSet('tsn','<div class="sky '+ph+'">'+(ph==='nite'?'<i class="st"></i><i class="moon"></i>':'')+(day||ph==='dawn'?'<i class="sun" style="left:'+(day?x:50)+'%;top:'+(day?y:76)+'%"></i>':'')+
-    '<svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q14 4 28 11 T56 9 T84 12 T100 8 V34 H0Z" fill="'+hill2+'"/><path d="M0 22 Q18 13 36 19 T70 17 T100 20 V34 H0Z" fill="'+hill+'"/></svg></div>'+
+  const ph=day?(un<=75?'gold':m-SR<45?'dawn':'day'):(un<=50?'dawn':'nite');
+  tlSet('tsn','<div class="sky '+ph+'"><i></i><i></i><i></i></div>'+
     '<div class="snn">'+tlHd(day?'Sunset':'Sunrise')+'<div class="snt">'+t.replace(/(am|pm)$/,'<small>$1</small>')+'</div><div class="sns">in '+dur(un)+'</div></div>')}
 /* shrink the Leave now tile's text in small steps until nothing in it is cut off or spills out */
 function lvFit(){const t=$('tlv');if(!t||!t.clientWidth)return;let k=1;t.style.setProperty('--k',1);
