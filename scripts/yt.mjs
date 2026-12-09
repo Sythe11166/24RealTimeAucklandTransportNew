@@ -40,7 +40,14 @@ for (const h of chans) {
 const known = new Map(old.v.map(v => [v.id, v])), out = [];
 for (const [key, info] of Object.entries(ch)) {
   try {
-    const x = await (await get('https://www.youtube.com/feeds/videos.xml?channel_id=' + info.id)).text();
+    // the long-form uploads playlist (UULF…) leaves Shorts out; the plain channel feed is the fallback. Both are sometimes
+    // refused for a while, so each is tried and the reason is logged
+    let x = '';
+    for (const u of ['https://www.youtube.com/feeds/videos.xml?playlist_id=UULF' + info.id.slice(2), 'https://www.youtube.com/feeds/videos.xml?channel_id=' + info.id]) {
+      const r = await get(u); const t = r.ok ? await r.text() : '';
+      if (t.includes('<entry>')) { x = t; break; }
+      console.log('videos: feed', r.status, u.includes('playlist') ? '(long-form)' : '(channel)', t ? 'had no entries' : '');
+    }
     for (const m of [...x.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].slice(0, 5)) {
       const e = m[1], id = (e.match(/<yt:videoId>([^<]+)/) || [])[1]; if (!id) continue;
       const ts = Date.parse((e.match(/<published>([^<]+)/) || [])[1] || ''); if (!ts || Date.now() - ts > 7 * 864e5) continue;

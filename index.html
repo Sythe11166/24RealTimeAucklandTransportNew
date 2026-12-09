@@ -37,6 +37,9 @@ main[data-dp=am],main[data-dp=day]:not([data-st]),main[data-dp=eve]:not([data-st
 main[data-dp][data-st]{grid-template-areas:"w w w w w w w b b b b b" "w w w w w w w t t t t t" "v v v v v n n n n n n n" "v v v v v q q q q q q q" "i i i i i i i i i i i i"}
 #tmo{grid-area:t;display:none}main[data-st] #tmo{display:flex}
 #wx{grid-area:w}#bus{grid-area:b}#vg{grid-area:v}#nw{grid-area:n}#q{grid-area:q}#ft{grid-area:i}
+/* names for the smooth layout changes */
+#wx{view-transition-name:wx}#bus{view-transition-name:bus}#vg{view-transition-name:vg}#nw{view-transition-name:nw}#q{view-transition-name:q}#tmo{view-transition-name:tmo}#ft{view-transition-name:ft}
+::view-transition-group(*){animation-duration:.7s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
 @media(orientation:portrait){main[data-dp=am],main[data-dp=day]:not([data-st]),main[data-dp=eve]:not([data-st]){grid-template-areas:"w w w w w w w w w w w w" "w w w w w w w w w w w w" "b b b b b b q q q q q q" "b b b b b b q q q q q q" "v v v v v v n n n n n n" "v v v v v v n n n n n n" "i i i i i i i i i i i i"}
 main[data-dp][data-st]{grid-template-areas:"w w w w w w w w w w w w" "w w w w w w w w w w w w" "t t t t t t t t t t t t" "b b b b b b q q q q q q" "v v v v v v n n n n n n" "v v v v v v n n n n n n" "i i i i i i i i i i i i"}}
 @media(orientation:portrait){main{--ih:clamp(236px,23vh,280px);grid-template-rows:repeat(6,minmax(0,1fr)) var(--ih);grid-template-areas:"w w w w w w w w w w w w" "w w w w w w w w w w w w" "b b b b b b v v v v v v" "b b b b b b v v v v v v" "q q q q q q n n n n n n" "q q q q q q n n n n n n" "i i i i i i i i i i i i"}}
@@ -61,7 +64,7 @@ main[data-dp][data-st]{grid-template-areas:"w w w w w w w w w w w w" "w w w w w 
 @keyframes tsn{to{transform:translate(18px,calc(100cqh + 16px))}}
 
 @keyframes tsu{to{opacity:.55;transform:scale(1.08)}}
-.tfx .tc{width:55%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.26),transparent);filter:blur(6px);animation:tcl 16s ease-in-out infinite alternate}
+.tfx .tc{width:55%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.24),rgba(255,255,255,.1) 55%,transparent);animation:tcl 16s ease-in-out infinite alternate}
 @keyframes tcl{to{transform:translateX(26%)}}
 
 @keyframes tfl{0%,92%,96%,100%{opacity:0}93%,97%{opacity:1}}
@@ -79,8 +82,6 @@ body.eco .tfx i{animation:none!important}
 
 
 
-/* Tonight → Tomorrow card: night colours on the left melting into the day's on the right */
-#tmo[data-split]{background:linear-gradient(90deg,var(--t1) 0 40%,var(--t2) 60%)}
 
 
 
@@ -99,6 +100,13 @@ body.eco .tfx i{animation:none!important}
 #tmdt{display:none!important}#tmo{padding:clamp(12px,1.4vw,18px) clamp(16px,1.8vw,22px)}
 .tab{font-size:min(9.6cqh,3.6cqw)}
 @media(max-width:700px){#tmo{min-height:150px}}
+/* ---------- empty states: one design everywhere (icon in a soft circle, a short title, a quiet line) ---------- */
+.es{margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.35em;max-width:92%;padding:.4em 0;font-size:max(12px,min(10.5cqh,6.5cqw))}
+.es i{width:2.3em;height:2.3em;margin-bottom:.15em;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,currentColor 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 14%,transparent)}.es i svg{width:52%;height:52%}
+.es b{font-weight:750;line-height:1.2}.es small{font-size:.86em;font-weight:600;opacity:.6;line-height:1.25}
+.es-key i{color:#ffd60a}.lt .es-key i{color:#e8a000}.es-off i{color:#ff9f6b}.es-quiet i{color:#30d158}
+.es-load i svg{animation:esr 2.4s linear infinite}@keyframes esr{to{transform:rotate(360deg)}}body.eco .es-load i svg{animation:none}
+.sv.none{background:none!important;box-shadow:none!important}.sv.none .es{font-size:clamp(15px,2.1vw,24px);color:#fff}.vgempty .es{font-size:1.15em;height:100%}#wb .es{font-size:min(9cqh,3.6cqw);height:100%}
 /* ---------- smart stack cards ---------- */
 #tmo[data-pg]{padding:0}#tmo[data-pg] .bx{border-radius:inherit}
 #tmo .stc{position:absolute;inset:0;padding:clamp(12px,1.4vw,18px) clamp(16px,1.8vw,22px);display:flex;flex-direction:column;container-type:size;color:#fff}
@@ -165,8 +173,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7dd3
 /* weather: each page dissolves up into the sky and the next one emerges from the haze */
 .tr-sky .fi{animation:skyIn 1.15s cubic-bezier(.2,.75,.2,1) .35s both}
 .tr-sky .fi.out{animation:skyOut .95s cubic-bezier(.45,0,.9,.55) both}
-@keyframes skyIn{from{opacity:0;transform:translateY(16px) scale(.93);filter:blur(12px)}55%{filter:blur(0)}}
-@keyframes skyOut{to{opacity:0;transform:translateY(-20px) scale(1.08);filter:blur(14px)}}
+@keyframes skyIn{from{opacity:0;transform:translateY(16px) scale(.93)}}
+@keyframes skyOut{to{opacity:0;transform:translateY(-20px) scale(1.08)}}
 /* news: the page turns away to the left and the next one swings in from the right */
 .tr-flip{perspective:1400px}
 .tr-flip .fi{transform-origin:0 50%;backface-visibility:hidden;animation:flipIn .95s cubic-bezier(.2,.8,.2,1) .38s both}
@@ -176,8 +184,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7dd3
 /* quote: a soft rise */
 .tr-rise .fi{animation:riseIn .9s cubic-bezier(.2,.8,.2,1) .2s both}
 .tr-rise .fi.out{animation:riseOut .6s ease-in both}
-@keyframes riseIn{from{opacity:0;transform:translateY(14px);filter:blur(5px)}}
-@keyframes riseOut{to{opacity:0;transform:translateY(-10px);filter:blur(4px)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes riseOut{to{opacity:0;transform:translateY(-10px)}}
 .dots{display:flex;gap:5px;justify-content:center;padding-top:6px;min-height:13px;flex:none}
 .dots i{width:5px;height:5px;border-radius:3px;background:currentColor;opacity:.25;transition:width .4s,opacity .4s}.dots i.on{opacity:.85;width:15px}
 /* weather and tomorrow cards: their page dots sit on bright skies, so they're bigger and get a soft shadow to stay visible */
@@ -1074,7 +1082,10 @@ body.eco .fi{filter:none!important}
 .st-pane{display:none}.st-pane.on{display:block;animation:stPane .42s cubic-bezier(.22,1,.36,1)}.st-pane.out{display:block;animation:stPaneOut .14s ease-in forwards;pointer-events:none}
 @keyframes stPane{from{opacity:0;transform:translateY(12px)}}@keyframes stPaneOut{to{opacity:0}}
 .st-lt{margin:0 4px 18px;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.st-g{overflow:hidden}.st-gs{background:transparent;overflow:visible;margin-top:14px}
+.st-g{overflow:hidden}
+.sch{position:relative;height:30px;border-radius:9px;overflow:hidden;background:#3a3a3c;margin:0 0 14px}.sch i{position:absolute;top:0;bottom:0}.sch s{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#fff;border-radius:1px;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.sch i.night,.schl i.night{background:#3a3a8c}.sch i.am,.schl i.am{background:#ff9f0a}.sch i.day,.schl i.day{background:#0a84ff}.sch i.eve,.schl i.eve{background:#bf5af2}
+.schl{display:grid;gap:7px;font-size:14px;font-weight:600;color:#fff;padding:0 4px}.schl span{display:flex;align-items:center;gap:8px}.schl i{width:10px;height:10px;border-radius:3px}.schl em{font-style:normal;color:#8e8e93;font-weight:500;margin-left:auto}.st-gs{background:transparent;overflow:visible;margin-top:14px}
 .st-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:17px;margin:0;-webkit-tap-highlight-color:transparent;transition:background .15s}
 .st-row+.st-row::before,.st-cx .st-row::before{content:"";position:absolute;top:0;height:1px;background:rgba(84,84,88,.6)}
 label.st-row:active{background:#2c2c2e}
@@ -1195,7 +1206,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
   <nav class="st-side" aria-label="Settings sections" tabindex="-1" autofocus>
     <h2 class="st-h">Settings</h2>
     <div class="st-prof"><span class="st-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="12" rx="2.2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="st-pt"><b>Dashboard</b><small>Saved only on this iPad</small></span></div>
-    <label class="st-srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="stq" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label><div id="stres" class="st-res" hidden></div><div id="stgr"><p class="st-gl">Dashboard</p><div class="st-list"><button class="st-it" data-p="conn" type="button"><i class="st-ic ai-conn" style="--c:#0a84ff,#3b9bff"><svg viewBox="0 0 24 24"><g class="a1"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/></g><g class="a2"><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></g></svg></i><span>Connections</span></button><button class="st-it" data-p="bus" type="button"><i class="st-ic ai-bus" style="--c:#30c25a,#52dc7b"><svg viewBox="0 0 24 24"><g class="a1"><rect x="4.5" y="3.5" width="15" height="13.5" rx="3"/><path d="M4.5 11h15"/><circle cx="8.6" cy="14.2" r=".6"/><circle cx="15.4" cy="14.2" r=".6"/></g><g class="a2"><path d="M8 20.5v-3.5M16 20.5v-3.5"/></g></svg></i><span>Bus</span></button><button class="st-it" data-p="wdg" type="button"><i class="st-ic ai-wdg" style="--c:#ff9f0a,#ffc04d"><svg viewBox="0 0 24 24"><rect class="t1" x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect class="t2" x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect class="t3" x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect class="t4" x="13" y="13" width="7.5" height="7.5" rx="2"/></svg></i><span>Widgets</span></button><button class="st-it" data-p="val" type="button"><i class="st-ic ai-val" style="--c:#ff375f,#ff6482"><svg viewBox="0 0 24 24"><g class="a1"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></g><circle class="a2" cx="12" cy="12" r="1.6" fill="currentColor"/></svg></i><span>Valorant</span></button></div><p class="st-gl">Display</p><div class="st-list"><button class="st-it" data-p="nite" type="button"><i class="st-ic ai-nite" style="--c:#5e5ce6,#8280ff"><svg viewBox="0 0 24 24"><path class="a1" d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/><path class="a2" d="M17 3.5v3M15.5 5h3"/><path class="a3" d="M21 9v2M20 10h2"/></svg></i><span>Night screen</span></button><button class="st-it" data-p="pow" type="button"><i class="st-ic ai-pow" style="--c:#2fb8a8,#4fd6c6"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="16" height="9" rx="2.4"/><path d="M21.5 10.8v2.4"/><rect class="a1" x="5.2" y="9.7" width="11.6" height="4.6" rx="1" fill="currentColor" stroke="none"/></svg></i><span>Power</span></button></div><p class="st-gl">Alerts &amp; system</p><div class="st-list"><button class="st-it" data-p="diag" type="button"><i class="st-ic ai-diag" style="--c:#7d7d85,#a0a0a8"><svg viewBox="0 0 24 24"><path class="a1" d="M3 12h4l2.2-6 4 12 2.3-6H21" pathLength="1"/></svg></i><span>Diagnostics</span><em class="st-dot" id="stdot"></em></button></div></div>
+    <label class="st-srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="stq" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label><div id="stres" class="st-res" hidden></div><div id="stgr"><p class="st-gl">Everyday</p><div class="st-list"><button class="st-it" data-p="bus" type="button"><i class="st-ic ai-bus" style="--c:#30c25a,#52dc7b"><svg viewBox="0 0 24 24"><g class="a1"><rect x="4.5" y="3.5" width="15" height="13.5" rx="3"/><path d="M4.5 11h15"/><circle cx="8.6" cy="14.2" r=".6"/><circle cx="15.4" cy="14.2" r=".6"/></g><g class="a2"><path d="M8 20.5v-3.5M16 20.5v-3.5"/></g></svg></i><span>Bus</span></button><button class="st-it" data-p="sch" type="button"><i class="st-ic" style="--c:#ff9f0a,#ffc04d"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></i><span>Schedule</span></button><button class="st-it" data-p="val" type="button"><i class="st-ic ai-val" style="--c:#ff375f,#ff6482"><svg viewBox="0 0 24 24"><g class="a1"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></g><circle class="a2" cx="12" cy="12" r="1.6" fill="currentColor"/></svg></i><span>Valorant</span></button><button class="st-it" data-p="stk" type="button"><i class="st-ic" style="--c:#bf5af2,#d48cff"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="9" width="14" height="10" rx="2.5"/><path d="M7 6h10M9 3.5h6" stroke-linecap="round"/></svg></i><span>Smart stack</span></button></div><p class="st-gl">Setup</p><div class="st-list"><button class="st-it" data-p="conn" type="button"><i class="st-ic ai-conn" style="--c:#0a84ff,#3b9bff"><svg viewBox="0 0 24 24"><g class="a1"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/></g><g class="a2"><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></g></svg></i><span>Connections</span></button><button class="st-it" data-p="wdg" type="button"><i class="st-ic ai-wdg" style="--c:#ff9f0a,#ffc04d"><svg viewBox="0 0 24 24"><rect class="t1" x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect class="t2" x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect class="t3" x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect class="t4" x="13" y="13" width="7.5" height="7.5" rx="2"/></svg></i><span>Widgets</span></button><button class="st-it" data-p="nite" type="button"><i class="st-ic ai-nite" style="--c:#5e5ce6,#8280ff"><svg viewBox="0 0 24 24"><path class="a1" d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/><path class="a2" d="M17 3.5v3M15.5 5h3"/><path class="a3" d="M21 9v2M20 10h2"/></svg></i><span>Night screen</span></button><button class="st-it" data-p="pow" type="button"><i class="st-ic ai-pow" style="--c:#2fb8a8,#4fd6c6"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="16" height="9" rx="2.4"/><path d="M21.5 10.8v2.4"/><rect class="a1" x="5.2" y="9.7" width="11.6" height="4.6" rx="1" fill="currentColor" stroke="none"/></svg></i><span>Power</span></button><button class="st-it" data-p="diag" type="button"><i class="st-ic ai-diag" style="--c:#7d7d85,#a0a0a8"><svg viewBox="0 0 24 24"><path class="a1" d="M3 12h4l2.2-6 4 12 2.3-6H21" pathLength="1"/></svg></i><span>Diagnostics</span><em class="st-dot" id="stdot"></em></button></div></div>
   </nav>
   <section class="st-main">
     <header class="st-bar"><button class="st-back" id="stback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Settings</button><b class="st-nt" id="stnt">Connections</b><button class="st-done" id="sdone" type="button">Done</button></header>
@@ -1204,7 +1215,11 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
         <h1 class="st-lt">Connections</h1>
         <div class="st-g"><label class="st-row"><span class="st-l">AT API key</span><input id="k1" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Required"></label>
         <label class="st-row"><span class="st-l">Finnhub key</span><input id="k3" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Optional"></label></div>
-        <p class="st-f">The AT key (free from dev-portal.at.govt.nz) powers bus times. The Finnhub key (free from finnhub.io) powers the VOO and VEU stock pill. Keys stay on this iPad.</p>
+        <p class="st-f">The AT key (free from dev-portal.at.govt.nz) powers bus times. The Finnhub key (free from finnhub.io) powers the VOO and VEU stock pill. Keys stay on this iPad and are only sent to the service they belong to.</p>
+        <p class="st-f st-sh">Spotify</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Client ID</span><input id="k23" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="from developer.spotify.com"></label>
+        <div class="st-row"><span class="st-l" id="spst">Not connected</span><span><button type="button" class="st-btn" id="spgo">Connect</button> <button type="button" class="st-btn" id="spno">Disconnect</button></span></div></div>
+        <p class="st-f" id="sphelp">Read-only: the card can see what's playing but can't control anything. Create a free app at developer.spotify.com (needs Spotify Premium), add this exact address as its Redirect URI: <b id="spuri"></b> <button type="button" class="st-btn" id="spcp">Copy</button>, then paste the app's Client ID here and press Connect.</p>
       </div>
       <div class="st-pane" data-p="bus" data-t="Bus">
         <h1 class="st-lt">Bus</h1>
@@ -1212,8 +1227,6 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
         <label class="st-row"><span class="st-l">Services</span><input id="k5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="24R, 24B"></label>
         <div class="st-row"><span class="st-l">Walk to the stop</span><span class="st-stp" data-t="k7" data-min="0" data-max="30" data-u=" min"><button type="button" data-d="-1" aria-label="Less">−</button><b></b><button type="button" data-d="1" aria-label="More">+</button></span><input id="k7" type="hidden"></div></div>
         <p class="st-f">The walking time is taken off each bus so the island shows when to leave.</p>
-        <div class="st-g"><label class="st-row"><span class="st-l">Commute from</span><input class="st-tm" id="k12" type="time"></label><label class="st-row"><span class="st-l">Commute until</span><input class="st-tm" id="k13" type="time"></label></div>
-        <p class="st-f">On weekdays in this window the bus card is large and first. The rest of the time it shrinks to one row (tap it to open it for a minute) and checks less often. A service alert opens it too.</p>
       </div>
       <div class="st-pane" data-p="wdg" data-t="Widgets">
         <h1 class="st-lt">Widgets</h1>
@@ -1225,7 +1238,22 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
         <div class="st-g"><label class="st-row"><span class="st-l">RNZ news</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="rnz"><i></i></span></label><label class="st-row"><span class="st-l">Transit news</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="tr"><i></i></span></label><label class="st-row"><span class="st-l">Valorant news and patches</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="val"><i></i></span></label>
         <div class="st-row"><span class="st-l">Each story shows for</span><span class="st-stp" data-t="rs_nw" data-min="6" data-max="60" data-u=" s"><button type="button" data-d="-2" aria-label="Shorter">−</button><b></b><button type="button" data-d="2" aria-label="Longer">+</button></span><input id="rs_nw" type="hidden"></div></div>
         <p class="st-f">Transit news comes from Greater Auckland, RNZ and Google News (NZTA, Auckland Transport, KiwiRail, City Rail Link). Valorant news includes roster moves from VLR.gg and new game patches.</p>
-        <p class="st-f st-sh">Smart stack (under the bus card)</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Quote card</span><span class="st-sw"><input type="checkbox" id="c_q"><i></i></span></label></div>
+        <p class="st-f">Turn the quote off and the news card takes its space.</p>
+      </div>
+      <div class="st-pane" data-p="sch" data-t="Schedule">
+        <h1 class="st-lt">Schedule</h1>
+        <div class="st-g" id="stsch" style="padding:14px 14px 12px"></div>
+        <p class="st-f">The screen reshapes itself on this schedule: the bus card leads in the morning commute (weekdays), the smart stack fills the day and evening, and the night screen takes over overnight. A favourite team's match takes over on top of any of these.</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Commute from</span><input class="st-tm" id="k12" type="time"></label><label class="st-row"><span class="st-l">Commute until</span><input class="st-tm" id="k13" type="time"></label></div>
+        <p class="st-f">On weekdays in this window the bus card fills the right side. Outside it, the bus card makes room for the smart stack whenever there's something to show. A service alert opens the commute layout too.</p>
+<div class="st-g"><label class="st-row"><span class="st-l">Night screen</span><span class="st-sw"><input type="checkbox" id="c_n"><i></i></span></label>
+        <div class="st-cx" id="stncx"><div><label class="st-row"><span class="st-l">From</span><input class="st-tm" id="k8" type="time"></label><label class="st-row"><span class="st-l">Back to widgets at</span><input class="st-tm" id="k9" type="time"></label></div></div></div>
+        <p class="st-f">The clock goes full screen and dim between these times. Tap the screen to bring the widgets back for 45 seconds.</p>
+      </div>
+      <div class="st-pane" data-p="stk" data-t="Smart stack">
+        <h1 class="st-lt">Smart stack</h1>
+        
         <div class="st-g"><label class="st-row"><span class="st-l">Music playing (Spotify)</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="sp"><i></i></span></label><label class="st-row"><span class="st-l">Bin night</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="bin"><i></i></span></label><label class="st-row"><span class="st-l">Washing weather (Thursday to Sunday)</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="wash"><i></i></span></label><label class="st-row"><span class="st-l">New videos</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="yt"><i></i></span></label>
         <div class="st-row"><span class="st-l">Each card shows for</span><span class="st-stp" data-t="rs_tmo" data-min="4" data-max="60" data-u=" s"><button type="button" data-d="-2" aria-label="Shorter">−</button><b></b><button type="button" data-d="2" aria-label="Longer">+</button></span><input id="rs_tmo" type="hidden"></div></div>
         <p class="st-f">It picks by itself: music that's playing comes first; in the morning commute the bus card fills the space; otherwise it shows whichever of the cards is useful right now. New videos come from the channels in data/yt-channels.json.</p>
@@ -1234,12 +1262,6 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
         <label class="st-row"><span class="st-l">Recycling</span><select id="k21"><option value="2">Every second week</option><option value="1">Every week</option></select></label>
         <label class="st-row"><span class="st-l">A recycling day</span><input id="k22" type="date"></label></div>
         <p class="st-f">Rubbish goes out every week. For fortnightly recycling, pick any date it was (or will be) collected, and the card works out which weeks are recycling weeks.</p>
-        <p class="st-f st-sh">Spotify</p>
-        <div class="st-g"><label class="st-row"><span class="st-l">Client ID</span><input id="k23" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="from developer.spotify.com"></label>
-        <div class="st-row"><span class="st-l" id="spst">Not connected</span><span><button type="button" class="st-btn" id="spgo">Connect</button> <button type="button" class="st-btn" id="spno">Disconnect</button></span></div></div>
-        <p class="st-f" id="sphelp">Read-only: the card can see what's playing but can't control anything. Create a free app at developer.spotify.com (needs Spotify Premium), add this exact address as its Redirect URI: <b id="spuri"></b> <button type="button" class="st-btn" id="spcp">Copy</button>, then paste the app's Client ID here and press Connect.</p>
-        <div class="st-g"><label class="st-row"><span class="st-l">Quote card</span><span class="st-sw"><input type="checkbox" id="c_q"><i></i></span></label></div>
-        <p class="st-f">Turn the quote off and the news card takes its space.</p>
       </div>
       <div class="st-pane" data-p="val" data-t="Valorant">
         <h1 class="st-lt">Valorant</h1>
@@ -1252,10 +1274,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
       </div>
       <div class="st-pane" data-p="nite" data-t="Night screen">
         <h1 class="st-lt">Night screen</h1>
-        <div class="st-g"><label class="st-row"><span class="st-l">Night screen</span><span class="st-sw"><input type="checkbox" id="c_n"><i></i></span></label>
-        <div class="st-cx" id="stncx"><div><label class="st-row"><span class="st-l">From</span><input class="st-tm" id="k8" type="time"></label><label class="st-row"><span class="st-l">Back to widgets at</span><input class="st-tm" id="k9" type="time"></label></div></div></div>
-        <p class="st-f">The clock goes full screen and dim between these times. Tap the screen to bring the widgets back for 45 seconds.</p>
-        <div class="st-g st-gs"><div class="st-seg" data-t="c_nb" style="--n:4"><i class="st-th"></i><button type="button" data-v="25">Dimmest</button><button type="button" data-v="50">Dim</button><button type="button" data-v="75">Medium</button><button type="button" data-v="100">Bright</button></div></div>
+                <div class="st-g st-gs"><div class="st-seg" data-t="c_nb" style="--n:4"><i class="st-th"></i><button type="button" data-v="25">Dimmest</button><button type="button" data-v="50">Dim</button><button type="button" data-v="75">Medium</button><button type="button" data-v="100">Bright</button></div></div>
         <p class="st-f">Night screen brightness. Everything turns warm amber so it never lights the room.</p><input id="c_nb" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_nr" style="--n:3"><i class="st-th"></i><button type="button" data-v="wx">When it’s raining</button><button type="button" data-v="on">Always</button><button type="button" data-v="off">Off</button></div></div>
         <p class="st-f">Rain on the night screen. It’s drawn at a low frame rate to keep the iPad cool, and fades out by itself 2 hours after the night screen comes on.</p><input id="c_nr" type="hidden">
@@ -1267,7 +1286,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
         <p class="st-f">Rain sound volume (the iPad’s own volume still applies). iPads only let a web page start sound after a tap, so after the dashboard reloads, tap the screen once.</p><input id="c_rv" type="hidden">
         <div class="st-g"><label class="st-row"><span class="st-l">Control from your phone</span><span class="st-sw"><input type="checkbox" id="c_rm"><i></i></span></label>
         <div class="st-cx" id="strmx"><div><div class="st-rmq" id="strmq"></div><button class="st-act" id="strms" type="button">Send the link to your phone</button><button class="st-act" id="strmn" type="button">Make a new link (old phones stop working)</button></div></div></div>
-        <p class="st-f">Scan the code or send the link to your phone, open it, then Share → Add to Home Screen. You can then play, pause or restart the rain and change the sound and volume from bed. Commands go through ntfy.sh, a free message relay, locked with a key only your phone and this iPad have; the iPad only listens from 7pm until the night screen ends. If the dashboard has just reloaded, the iPad needs one tap on its screen before it can play sound.</p>
+        <p class="st-f">Scan the code or send the link to your phone, open it, then Share → Add to Home Screen. From bed you can then play, pause or restart the rain, change the sound and volume, put the night screen up or down, and refresh the data. Commands go through ntfy.sh, a free message relay, locked with a key only your phone and this iPad have; the iPad only listens from 7pm until the night screen ends. If the dashboard has just reloaded, the iPad needs one tap on its screen before it can play sound.</p>
       </div>
       <div class="st-pane" data-p="pow" data-t="Power">
         <h1 class="st-lt">Power</h1>
@@ -1300,9 +1319,11 @@ const LS={g(k,d=''){try{return localStorage.getItem(k)??d}catch(e){return d}},s(
 /* Silas has moved off the iPad: clear anything it saved here (its PC link code, Spotify tokens, reminders) */
 try{Object.keys(localStorage).filter(k=>k.startsWith('as_')||k==='n_silas').forEach(k=>localStorage.removeItem(k))}catch(e){}
 const cfg=()=>({at:LS.g('at'),fh:LS.g('fh'),walk:LS.g('walk','4'),stop:LS.g('stop','8274'),routes:LS.g('routes','24R,24B')});
-const SRC={weather:{n:'Weather'},bus:{n:'Bus times'},stocks:{n:'Stocks'},news:{n:'RNZ news'},valorant:{n:'Valorant data'}};
+const SRC={weather:{n:'Weather'},bus:{n:'Bus times'},stocks:{n:'Stocks'},news:{n:'News'},valorant:{n:'Valorant data'}};
 const srcOk=k=>{const x=SRC[k];x.ok=Date.now();x.bad=0;x.msg=''},srcBad=(k,m)=>{const x=SRC[k];if(!x.bad)x.bad=Date.now();x.msg=m};
-const staleSrc=()=>Object.values(SRC).filter(x=>x.bad&&Date.now()-x.bad>=9e5);   /* failing for 15+ minutes */
+/* stale: failing for 15+ minutes, or last good data older than it should be (bus only while the bus card is in use) */
+const MAXAGE={weather:36*6e4,bus:5*6e4,news:50*6e4,valorant:25*6e4};
+const staleSrc=()=>Object.entries(SRC).filter(([k,x])=>(x.bad&&Date.now()-x.bad>=9e5)||(x.ok&&MAXAGE[k]&&Date.now()-x.ok>MAXAGE[k]&&!(k==='bus'&&(DM.on||!cfg().at)))).map(([k,x])=>({...x,k,age:x.ok?Math.round((Date.now()-x.ok)/6e4):null}));
 const DPR={k:'',force:0,n:0,t:0};
 const IS={W:null,svc:[],next:null,qs:[],qerr:'',mk:{open:false,txt:'US market'},alerts:[],news:[]},D={};
 /* ---------- error boundary: a failing widget is logged to Diagnostics and never takes the rest of the page with it ---------- */
@@ -1317,6 +1338,12 @@ function vhFit(){try{const p=document.createElement('div');p.style.cssText='posi
 vhFit();
 function logErr(w,e){try{const m=String((e&&e.message)||e||'Unknown error').slice(0,160),loc=String((e&&e.stack)||'').split('\n').find(l=>/:\d+:\d+/.test(l))||'';ERRS.unshift({t:Date.now(),w,m,loc:loc.trim().replace(/^.*\//,'').slice(-40)});ERRS.length=Math.min(ERRS.length,30);D['error · '+w]=m;isoon()}catch(_){}}
 const safe=(w,f)=>{try{return f()}catch(e){logErr(w,e)}};
+/* one calm empty state for everything that's loading, missing a key, unavailable or simply has nothing to show */
+const ESI={key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></svg>',
+  load:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" opacity=".3"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/></svg>',
+  off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.3 1.3A3.8 3.8 0 0 1 17 18.5z"/><path d="M12 10.5v3.5M12 16.3v.2"/></svg>',
+  quiet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 4 4 9-9"/></svg>'};
+const ES=(k,t,sub)=>'<div class="es es-'+k+'"><i>'+ESI[k]+'</i><b>'+esc(t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>';
 const down=(box,w)=>{const b=box&&$(box);if(b&&!b.children.length)b.innerHTML='<div class="wdn"><b>'+w+' unavailable</b><small>Details in Diagnostics</small></div>'};
 const guard=(w,f,box)=>function(){try{const r=f.apply(this,arguments);return r&&typeof r.then==='function'?r.catch(e=>{logErr(w,e);down(box,w)}):r}catch(e){logErr(w,e);down(box,w)}};
 addEventListener('error',e=>logErr('Page',e.error||e.message));addEventListener('unhandledrejection',e=>logErr('Background task',e.reason));
@@ -1346,11 +1373,16 @@ const refitAll=()=>{['nw'].forEach(k=>{const r=RT[k];if(r&&r.o.fit)fitBox(r.box,
 /* how long each card shows a page: Settings > Widgets can change it (seconds, saved as rs_<card>) */
 const rms=(key,d)=>{const s=+LS.g('rs_'+key,'');return s>=3&&s<=120?s*1000:d};
 /* every card shares one once-a-second check (one timer instead of one per card); a page moves on once it has been up for its time */
-function rotor(key,box,dots,render,ms,o){RT[key]={i:0,items:[],box,dots,render,o:o||{},ms};if(o&&o.tr)$(box).classList.add(o.tr);if(!rotor.t)rotor.t=setInterval(rotTick,1000)}
+/* one heartbeat for the whole page: card rotation each second, and every repeating job (data refreshes, the bus countdown,
+   Spotify, the stack) hangs off it instead of keeping a timer of its own, so the iPad wakes up once a second at most */
+const EV=[],every=(ms,f)=>{EV.push({ms,f,nx:Date.now()+ms})};
+function beat(){rotTick();const n=Date.now();for(const e of EV)if(n>=e.nx){e.nx=n+e.ms;try{e.f()}catch(x){logErr('timer',x)}}}
+setInterval(beat,1000);
+function rotor(key,box,dots,render,ms,o){RT[key]={i:0,items:[],box,dots,render,o:o||{},ms};if(o&&o.tr)$(box).classList.add(o.tr)}
 function rotTick(){if(document.hidden||DM.on)return;for(const key in RT){if((key==='nw'&&TK.on)||(key==='tmo'&&!$('tmo').offsetParent))continue;
-  const R=RT[key];if(R.items.length<2)continue;const need=Math.max(rms(key,R.ms),R.o.dwell?R.o.dwell(R.items[R.i]):0);if(Date.now()-(R.at||0)<need-400)continue;
+  const R=RT[key];if(R.items.length<2)continue;const base=Math.max(rms(key,R.ms),R.o.dwell?R.o.dwell(R.items[R.i]):0),calm=Date.now()-(R.chg||0)>base*R.items.length?2:1,need=base*calm;   /* nothing new for a full round: each page stays twice as long */if(Date.now()-(R.at||0)<need-400)continue;
   safe(key==='vg'?'Valorant':key==='nw'?'News':'Page',()=>step(key,1))}}
-function setItems(key,items,quiet){const r=RT[key],s=JSON.stringify(items);if(r.s===s)return;const same=r.items.length===items.length;
+function setItems(key,items,quiet){const r=RT[key],s=JSON.stringify(items);if(r.s===s)return;r.chg=Date.now();const same=r.items.length===items.length;
   if(quiet&&same&&r.items[r.i]&&items[r.i]&&r.items[r.i].t===items[r.i].t){const f=[...$(r.box).children].filter(o=>o.classList.contains('fi')&&!o.classList.contains('out')).pop();if(f){r.s=s;r.items=items;f.classList.add('q');const h=r.render(items[r.i],r.i,items.length);if(r.o.morph)r.o.morph(f,h);else f.innerHTML=h;return}}
   r.s=s;r.items=items;r.i=same?Math.min(r.i,items.length-1):0;paint(key)}
 function step(key,d){const r=RT[key];if(r.items.length>1){r.i=(r.i+d+r.items.length)%r.items.length;paint(key)}}
@@ -1481,7 +1513,7 @@ const PG={
     return '<div class="ph"><div class="hc">'+w.h.map(x=>'<div><span class="ht">'+x.l+'</span>'+ic(x.k,x.d)+'<b>'+x.t+'°</b><span class="hr">'+(x.p>=10?x.p+'%':'')+'</span></div>').join('')+'</div><svg class="cv" viewBox="0 0 600 40" preserveAspectRatio="none"><defs><linearGradient id="gcv" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#bfe6ff"/><stop offset=".5" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffc58a"/></linearGradient></defs><path d="M'+pts.join(' L')+'" fill="none" stroke="url(#gcv)" stroke-width="3.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'},
   days:w=>'<div class="pdays">'+w.d.map(x=>'<div><span class="ht">'+x.n+'</span>'+ic(x.k,1)+'<b>'+x.hi+'°</b><span class="lo">'+x.lo+'°</span><div class="rb"><i style="left:'+((x.lo-w.gmin)/w.gsp*100)+'%;width:'+Math.max(10,(x.hi-x.lo)/w.gsp*100)+'%"></i></div></div>').join('')+'</div>'
 };
-rotor('wx','wb','wdt',pg=>IS.W?PG[pg](IS.W):'<div class="cd">Loading weather…</div>',8000,{tr:'tr-sky'});
+rotor('wx','wb','wdt',pg=>IS.W&&PG[pg]?PG[pg](IS.W):IS.werr?ES('off','Weather unavailable','Trying again soon'):ES('load','Loading weather'),12000,{tr:'tr-sky'});
 /* pages each card rotates through: Settings > Widgets can switch any of them off (at least one always stays) */
 const PGS={wx:[['now','Now'],['hours','Next hours'],['days','5 days']],nw:[['rnz','RNZ news'],['tr','Transit news'],['val','Valorant news']],tmo:[['sp','Music'],['bin','Bin night'],['wash','Washing'],['yt','New videos']]};
 const pgOn=(c,p)=>LS.g('pg_'+c+'_'+p,'1')!=='0';
@@ -1506,8 +1538,8 @@ async function weather(){
       h:idx.map(n=>{const hr=+h.time[n].slice(11,13);return{l:(hr%12||12)+(hr<12?'am':'pm'),k:kind(h.weather_code[n]),d:h.is_day[n],t:Math.round(h.temperature_2m[n]),p:h.precipitation_probability[n]||0}}),d:dd,gmin,gsp:Math.max(1,gmax-gmin),uv:h.uv_index?Math.round(h.uv_index[Math.max(0,i-1)]):null,uvMax:d.uv_index_max?Math.round(d.uv_index_max[0]):null,pr:h.pressure_msl?Math.round(h.pressure_msl[Math.max(0,i-1)]):null,cc:h.cloud_cover?Math.round(h.cloud_cover[Math.max(0,i-1)]):null,pd:h.pressure_msl?h.pressure_msl[Math.max(0,i-1)]-h.pressure_msl[Math.max(0,i-4)]:0,tm:TM,m15:j.minutely_15&&j.minutely_15.time?j.minutely_15.time.map((t,q)=>({t:akTs(t),mm:+j.minutely_15.precipitation[q]||0})):null,
       hx:h.time.slice(Math.max(0,i-2),i+40).map((t,q)=>{const n=q+Math.max(0,i-2);return{d:t.slice(0,10),hr:+t.slice(11,13),p:h.precipitation_probability[n]||0,k:kind(h.weather_code[n]),c:h.weather_code[n],t:Math.round(h.temperature_2m[n]),w:h.wind_speed_10m?Math.round(h.wind_speed_10m[n]||0):0,fl:h.apparent_temperature?Math.round(h.apparent_temperature[n]):null,day:h.is_day?h.is_day[n]:null}})};
     const sk=(c.is_day?SKYD:SKYN)[k];$('wx').style.setProperty('--c1',sk[0]+'f0');$('wx').style.setProperty('--c2',sk[1]+'d8');
-    srcOk('weather');paint('wx');const f=fxFor(c.weather_code);fxSet(f[0],f[1]);fxStart();skyBg();ilRefreshAll();wxNotify();tmRender();niteRender();niteSky();safe('Bus card',bNote);rsSync();
-  }catch(e){srcBad('weather',e.message);$('wb').innerHTML='<div class="cd">Weather unavailable ('+esc(e.message)+')</div>'}
+    IS.werr='';srcOk('weather');paint('wx');const f=fxFor(c.weather_code);fxSet(f[0],f[1]);fxStart();skyBg();ilRefreshAll();wxNotify();tmRender();niteRender();niteSky();safe('Bus card',bNote);rsSync();
+  }catch(e){srcBad('weather',e.message);IS.werr=e.message;if(!IS.W){RT.wx.s='';setItems('wx',['err']);ilRefresh()}}
 }
 
 /* ---------- NZ news: all of today's general stories ---------- */
@@ -1521,7 +1553,7 @@ const nwLogo=n=>{const s=String(n.src||'');if(/Patch/.test(s))return'VALORANT';i
 function nwWhen(n){if(!n.dt)return n.ago||'';const d=new Date(n.dt),t=d.toLocaleTimeString('en-NZ',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).replace(' ','').toLowerCase();
   return F5.format(d)===F5.format(new Date())?(Date.now()-n.dt<36e5?n.ago:'Today, '+t):d.toLocaleDateString('en-NZ',{timeZone:TZ,weekday:'short',day:'numeric',month:'short'})}
 function nwCard(n){
-  if(n.err)return '<div class="fit nwe" style="font-size:16px"><p>News unavailable ('+esc(n.err)+').</p></div>';
+  if(n.err)return ES('off','News unavailable','Trying again soon');
   if(n.qt){const q=qCur();return '<div class="nqt"><p class="nqq">“'+esc(q[0])+'”</p><p class="nqa">'+esc(q[1])+'</p><p class="nqm">'+esc(q[2])+'</p></div>'}
   const sub=n.b&&n.b.toLowerCase().slice(0,40)!==String(n.t).toLowerCase().slice(0,40)?n.b:'';
   return '<div class="nws"><div class="nwtop"><span class="nwlg"><b>'+esc(nwLogo(n))+'</b></span><span class="nwtm">'+esc(nwWhen(n))+'</span></div>'+
@@ -1554,7 +1586,7 @@ function nwBg(n){const P=imgOf(n),art=!P&&n?nwArt(n):'',u=P?P.u:art,key=u+(art?'
     nx.dataset.k=key;nx.classList.add('on');if(cur)cur.classList.remove('on');$('nw').classList.add('img')};
   im.onerror=()=>{if(NW.want===key)off()};im.src=u}
 async function newsImg(){try{const r=await fetch('data/newsimg.json',{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo'}}catch(e){}}
-rotor('nw','nb','nd',nwCard,14000,{tr:'tr-flip',show:n=>{nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
+rotor('nw','nb','nd',nwCard,18000,{tr:'tr-flip',show:n=>{nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
 $('vg').addEventListener('click',e=>{
   if(e.target.closest('#vgm')){e.stopPropagation();navOpen('home');return}
   if(e.target.closest('#vgs')){vdTouch();
@@ -1722,7 +1754,7 @@ const swHtml=d=>{const T=3,st=t=>t.w>=T?0:t.l>=T?2:1,B={};d.tm.forEach(t=>{(B[t.
   return '<div class="vgp">'+bkHead('Swiss stage',d)+'<div class="swg" style="grid-template-columns:'+ks.map(k=>Math.max(1,Math.ceil(B[k].length/6))+'fr').join(' ')+'">'+ks.map(k=>{const t=B[k],z=st(t[0]);return '<div class="swc '+(z===0?'q':z===2?'e':'')+'"><h5>'+t[0].w+' – '+t[0].l+'<small>'+(z===0?'Qualified':z===2?'Out':'')+'</small></h5><div class="swl" style="--k:'+Math.max(1,Math.ceil(t.length/6))+'">'+t.sort((x,y)=>x.n.localeCompare(y.n)).map(x=>'<div class="swt" style="--tc:'+tcol(x.n)+'"><span>'+esc(sn(x.n))+'</span>'+(x.lv?'<i class="ldot"></i>':'')+'</div>').join('')+'</div></div>'}).join('')+'</div></div>'};
 /* a faint, even team-colour tint on both sides (echoes the match summary without adding anything to read) */
 const tw=(m,w)=>'--ca:'+tcol(m.a)+';--cb:'+tcol(m.b)+';--ma:'+(w===1?34:w===2?8:13)+'%;--mb:'+(w===2?34:w===1?8:13)+'%';
-const emptyHtml=p=>'<div class="vgp vgempty">'+vhead('','Valorant','VCT')+'<b>'+esc(p.h)+'</b><span>'+esc(p.msg)+'</span></div>';
+const emptyHtml=p=>'<div class="vgp vgempty">'+ES(VAL.err?'off':'quiet',p.h,p.msg)+'</div>';
 /* ---------- Valorant redesign (Dec 2026): Live, Next match, Result, the wide live view and the post-match summary ----------
    One look throughout: a rounded score box with the region + tournament tab cut into its top edge, each side glowing in
    that team's colour; three (or five) equal map pills; round lanes that start with each team's round count. */
@@ -2143,7 +2175,7 @@ const TI={
 /* Leave now: when to walk out the door for the next bus you can still catch, and where that bus is */
 function tlLeave(){
   const L=(IS.bus||[]).filter(Boolean),wm=walkMin(),b=L.find(x=>x.mins-wm>=0),sn=esc((stopPos&&stopPos.name)||('Stop '+(cfg().stop||'')));
-  if(!cfg().at){tlSet('tlv','<div class="tle">Add your AT key in Settings</div>');return}
+  if(!cfg().at){tlSet('tlv',ES('key','Add your AT key','Settings → Connections'));return}
   if(!b){const n=L[0];tlSet('tlv','<div class="lvt"><span class="lvb na">—</span><span class="lvd"><small>'+(n?'Too late for':'No bus soon')+'</small><b>'+(n?esc(n.route)+' in '+n.mins+' min':'None in 2 hours')+'</b></span></div>');return}
   const lv=b.mins-wm,st=lv<=0?'go':lv<=2?'soon':'',big=lv<=0?'Go':lv+'<small>min</small>';
   const a=b.live&&b.away!=null&&b.away>=0&&b.away<=40?b.away:null,nd=a==null?5:Math.max(1,Math.min(a,8));
@@ -2176,8 +2208,8 @@ function skLine(pts,pc,up){if(!pts||pts.length<2)return '';const all=pc?pts.conc
 function skRange(q){if(!(q.h>q.l))return '';const f=v=>Math.max(0,Math.min(100,(v-q.l)/(q.h-q.l)*100)).toFixed(1);
   return '<div class="skr"><div class="bar">'+(q.o?'<s style="left:'+f(q.o)+'%"></s>':'')+'<i style="left:'+f(q.c)+'%"></i></div><div><span>Low $'+q.l.toFixed(2)+'</span><span>High $'+q.h.toFixed(2)+'</span></div></div>'}
 function tlStock(){const e=$('tsk');
-  if(!cfg().fh){tlSet('tsk',tlHd('Stocks')+'<div class="tle">Add a Finnhub key in Settings</div>');return}
-  const L=IS.qs.filter(x=>x.q&&x.q.c);if(!L.length){tlSet('tsk',tlHd('Stocks')+'<div class="tle">'+(IS.qerr?'Prices unavailable':'Loading…')+'</div>');return}
+  if(!cfg().fh){tlSet('tsk',tlHd('Stocks')+ES('key','Add a Finnhub key','For VOO and VEU'));return}
+  const L=IS.qs.filter(x=>x.q&&x.q.c);if(!L.length){tlSet('tsk',tlHd('Stocks')+(IS.qerr?ES('off','Prices unavailable','Trying again soon'):ES('load','Loading prices')));return}
   const ago=LSTK?Math.round((Date.now()-LSTK)/6e4):0,stt=(IS.mk.open?'Open':'Closed')+' · '+(ago<1?'just now':ago+'m ago'),cur=L[TL.sk%L.length];
   if(e)e.classList.toggle('dn',cur.q.d<0);
   tlSet('tsk',L.map((x,i)=>{const q=x.q,up=q.d>=0,a=TL.sl[x.s],pts=a&&a.c&&a.c.length>1?a.c:null,p=q.c.toFixed(2).split('.');
@@ -2186,18 +2218,18 @@ function tlStock(){const e=$('tsk');
       (pts?skLine(pts,a.pc||q.pc,up):skRange(q))+'</div>'}).join(''))}
 function skSwap(){const e=$('tsk'),L=e?e.querySelectorAll('.sk'):[];if(L.length<2||document.hidden||(typeof DM!=='undefined'&&DM.on))return;TL.sk++;L.forEach((x,i)=>x.classList.toggle('on',i===TL.sk%L.length));const c=L[TL.sk%L.length];e.classList.toggle('dn',c.dataset.d==='dn')}
 /* Humidity: the tile fills with water to the humidity level (Charging UI reference) */
-function tlHum(){const W=IS.W;if(!W){tlSet('thm',tlHd('Humidity'));return}
+function tlHum(){const W=IS.W;if(!W){tlSet('thm',tlHd('Humidity')+(IS.werr?ES('off','Unavailable'):ES('load','Loading')));return}
   const h=Math.round(W.hum),lv=h<30?['Dry','#ffb340','#ff8a1f','#3a2410']:h<60?['Comfortable','#5ac8fa','#0a84ff','#12304f']:h<75?['Humid','#409cff','#1e5fe0','#142a5c']:['Very humid','#8e8bff','#4b44d6','#221d55'],y=(100-h).toFixed(1);
   $('thm').style.setProperty('--hb',lv[3]);
   const wave=(o,a)=>'M'+(-100+o)+' '+y+' '+[0,1,2,3,4,5,6,7,8,9,10,11].map(k=>'q12.5 '+(k%2?a:-a)+' 25 0').join(' ')+' V100 H-100Z';
   tlSet('thm','<svg class="hmw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="hw1" d="'+wave(6,3.6)+'" fill="'+lv[2]+'" opacity=".55"/><path class="hw2" d="'+wave(-6,2.8)+'" fill="'+lv[1]+'"/></svg>'+
     tlHd('Humidity')+'<div class="hms">'+lv[0]+'</div><div class="hmv" style="--ac:'+lv[1]+'"><i>'+TI.drop+'</i>'+h+'<small>%</small></div>')}
 /* Rain: 15-minute bars for the next 3 hours, with a plain sentence on top */
-function tlRain(){const W=IS.W,e=$('trn');if(!W){tlSet('trn',tlHd('Rain',TI.rain));return}
+function tlRain(){const W=IS.W,e=$('trn');if(!W){tlSet('trn',tlHd('Rain',TI.rain)+(IS.werr?ES('off','Unavailable'):ES('load','Loading')));return}
   const now=Date.now(),q0=Math.floor(now/9e5)*9e5;let B=null,prob=false;
   if(W.m15&&W.m15.length){const M=W.m15.filter(x=>x.t>=q0-1).slice(0,12);if(M.length>=8)B=M.map(x=>({t:x.t,v:x.mm,w:x.mm>=.1}))}
   if(!B&&W.hx){prob=true;B=[];W.hx.forEach(x=>{const t=akTs(x.d+'T'+String(x.hr).padStart(2,'0')+':00');for(let k=0;k<4;k++)B.push({t:t+k*9e5,v:x.p/100,w:x.p>=50})});B=B.filter(x=>x.t>=q0-1).slice(0,12)}
-  if(!B||!B.length){tlSet('trn',tlHd('Rain',TI.rain)+'<div class="tle">No forecast</div>');return}
+  if(!B||!B.length){tlSet('trn',tlHd('Rain',TI.rain)+ES('load','Waiting for the forecast'));return}
   const fw=B.findIndex(x=>x.w),fd=B.findIndex(x=>!x.w),tm=t=>hmt(t/1000).replace(':00',''),big=t=>tm(t).replace(/(am|pm)$/,'<small>$1</small>');
   const pmax=W.hx?Math.max(0,...W.hx.slice(0,5).map(x=>x.p)):0;let hero,sub;
   if(fw<0){hero=pmax>=40?pmax+'<small>%</small>':'Dry';sub=pmax>=40?'Chance of showers':'Next 3 hours'}
@@ -2220,10 +2252,10 @@ function lvFit(){const t=$('tlv');if(!t||!t.clientWidth)return;let k=1;t.style.s
 function tlAll(){safe('Leave now',tlLeave);safe('Leave fit',lvFit);safe('Stocks tile',tlStock);safe('Humidity',tlHum);safe('Rain tile',tlRain);safe('Sun tile',tlSun)}
 function ilRefresh(){if(TL.q)return;TL.q=setTimeout(()=>{TL.q=0;tlAll()},80)}
 const ilRefreshAll=ilRefresh;
-function ilInit(){tlAll();updRefresh();clearInterval(TL.skT);TL.skT=setInterval(skSwap,12000);skData();
+function ilInit(){tlAll();updRefresh();if(!TL.skT){TL.skT=1;every(12000,skSwap)}skData();
   $('tsk').onclick=skSwap}
 function updRefresh(){const u=$('upd');if(!u)return;const w=staleSrc().length>0||ERRS.some(x=>Date.now()-x.t<9e5);if(typeof stDot==='function')stDot();const off=typeof NET!=='undefined'&&!NET.up;u.classList.toggle('off',off);
-  $('updt').textContent=off?'since '+hmt(NET.since/1000):LR?hmt(LR/1000):'—';u.classList.toggle('busy',BUSY>0&&!off);u.classList.toggle('warn',w&&!off);$('upl').textContent=off?'Offline':'Updated'}
+  $('updt').textContent=off?'since '+hmt(NET.since/1000):LR?hmt(LR/1000):'—';u.classList.toggle('busy',BUSY>0&&!off);u.classList.toggle('warn',w&&!off);const st=staleSrc()[0];$('upl').textContent=off?'Offline':st?st.n:'Updated';if(st&&!off)$('updt').textContent=st.bad?'not updating':st.age+' min old'}
 /* notifications were removed (Dec 2026): these stay as no-ops so older call sites keep working */
 const hash=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
 function notify(){return false}function showNote(){}function hideNote(){}
@@ -2270,6 +2302,7 @@ function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k
   /* the bus card only goes compact when the stack is showing something; when it fills the slot it's the full card (same as mornings) */
   const bus=$('bus'),quiet=m.dataset.dp!=='am'&&!!k;if(bus&&bus.classList.contains('quiet')!==quiet){bus.classList.toggle('quiet',quiet);safe('Bus card',busDraw)}
   if(STK.on!==(k?'1':'')){STK.on=k?'1':'';areasFix();setTimeout(()=>{refitAll();safe('Bus card',bNote)},120)}}
+const tmRenderTx=()=>{const was=$('app').dataset.st||'';const k=stItems().map(x=>x.t).join(',');if(!!was!==!!k)layoutTx(tmRender);else tmRender()};
 function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;delete s.dataset.fx;
   return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='yt'?ytPage(ytPick()):''}
 const stBg=(a,b)=>{const s=$('tmo');s.style.setProperty('--t1',a);s.style.setProperty('--t2',b)};
@@ -2443,7 +2476,7 @@ function rsUnlock(){const c=rsCtx();if(!c)return;
    Your phone and this iPad share a secret key (made here, handed to the phone in a link or QR code; the key sits after the "#",
    so it's never sent to any server). Commands travel through ntfy.sh, a free message relay, encrypted with that key
    (AES-GCM): the relay only sees scrambled text, and a message that wasn't made with the key is ignored. Each command carries a
-   time and a one-off id, so an old one can't be replayed. All the phone can do is play, pause, restart, change the sound or volume.
+   time and a one-off id, so an old one can't be replayed. All the phone can do is play, pause, restart, change the sound or volume, show or hide the night screen, and refresh the data.
    The iPad only listens in the evening and at night (7pm until the night screen ends) or while rain is playing. */
 const RM={es:null,key:null,seen:new Set(),last:''};
 const b64u={e:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),d:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0))};
@@ -2466,10 +2499,12 @@ function rmDo(c){
   else if(c.c==='restart'){rsRestart();setTimeout(()=>rmStatus(1),1500);return}
   else if(c.c==='vol'&&RSV[c.v])LS.s('rsvol',c.v);
   else if(c.c==='type'&&RST[c.v])LS.s('rstype',c.v);
+  else if(c.c==='night'){if(c.v==='on'){DM.awake=0;clearTimeout(DM.tm);DM.force=Date.now()+8*36e5;setDim(true)}else{DM.force=0;DM.awake=Date.now()+30*6e4;setDim(false);clearTimeout(DM.tm);DM.tm=setTimeout(dimCalc,30*6e4+500)}setTimeout(()=>rmStatus(1),800);return}
+  else if(c.c==='refresh'){weather();news();buses().catch(()=>{});stocks(true);setTimeout(()=>rmStatus(1),2500);return}
   safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),1500)}
 /* the iPad tells the phone what it's doing (also encrypted) */
 async function rmStatus(force){if(!RM.es||!(await rmKey()))return;
-  const on=!!(RS.src&&!RS.fo),left=DM.n0?Math.max(0,Math.round((DM.n0+2*36e5-Date.now())/6e4)):null,o={p:on,ty:rsType(),v:LS.g('rsvol','2'),left:on?left:null,lock:!!RS.lock,night:DM.on},k=JSON.stringify(o);
+  const on=!!(RS.src&&!RS.fo),left=DM.n0?Math.max(0,Math.round((DM.n0+2*36e5-Date.now())/6e4)):null,o={p:on,ty:rsType(),v:LS.g('rsvol','2'),left:on?left:null,lock:!!RS.lock,night:DM.on,up:LR||0},k=JSON.stringify(o);
   if(!force&&k===RM.last)return;RM.last=k;try{await fetch('https://ntfy.sh/'+LS.g('rmt'),{method:'POST',body:'s:'+await rmSeal({...o,t:Date.now()})})}catch(e){}}
 /* night-screen controls: shown whenever the rain sound isn't switched off in Settings, or you've started it yourself */
 /* muffled rain is the main sound: switch to it once */
@@ -2510,18 +2545,25 @@ function dpKey(){
 /* quote card off: the news card takes the quote's slot (its area letter becomes the news one in whichever layout is active) */
 function areasFix(){const m=$('app');if(!m)return;const off=LS.g('cardq','1')==='0';m.classList.toggle('noq',off);m.style.gridTemplateAreas='';
   if(!off||innerWidth<=700)return;const a=getComputedStyle(m).gridTemplateAreas;if(a&&a!=='none')m.style.gridTemplateAreas=a.replace(/\bq\b/g,'n')}
+/* the day in one place: night screen, morning commute, day, evening (5pm) and back to night; match takeovers sit on top */
+function schedToday(){const t=x=>{const q=String(x||'').split(':');return +q[0]*60+(+q[1]||0)},on=LS.g('dimOn','22:00'),off=LS.g('dimOff','05:30'),cm=[LS.g('cmOn','06:30'),LS.g('cmOff','09:00')],dow=nowDow(),wk=dow>0&&dow<6;
+  const S=[];if(on)S.push({k:'night',a:0,b:t(off),n:'Night screen'});if(wk)S.push({k:'am',a:t(cm[0]),b:t(cm[1]),n:'Morning commute'});S.push({k:'day',a:wk?t(cm[1]):on?t(off):0,b:1020,n:'Day'});S.push({k:'eve',a:1020,b:on?t(on):1440,n:'Evening'});if(on)S.push({k:'night',a:t(on),b:1440,n:'Night screen'});return S}
+function schedDraw(){const e=$('stsch');if(!e)return;const S=schedToday(),m=Math.round(nowMin()),f=x=>{const h=Math.floor(x/60)%24,mm=x%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm')};
+  e.innerHTML='<div class="sch">'+S.map(x=>'<i class="'+x.k+'" style="left:'+(x.a/14.4)+'%;width:'+((x.b-x.a)/14.4)+'%"></i>').join('')+'<s style="left:'+(m/14.4)+'%"></s></div><div class="schl">'+S.filter(x=>x.b>x.a).map(x=>'<span><i class="'+x.k+'"></i>'+x.n+' <em>'+f(x.a)+' – '+f(x.b)+'</em></span>').join('')+'</div>'}
+/* layout changes morph smoothly where the browser can (cards slide to their new places); otherwise they swap instantly */
+const layoutTx=fn=>{if(document.startViewTransition&&!document.hidden&&!document.body.classList.contains('eco')&&!DM.on){try{document.startViewTransition(fn);return}catch(e){}}fn()};
 function dpApply(){
   const k=dpKey();if(k===DPR.k)return;const first=!DPR.k,main=document.querySelector('main');DPR.k=k;
   const go=()=>{main.dataset.dp=k;$('bus').classList.toggle('quiet',k!=='am');main.style.opacity='';safe('Smart stack',tmRender);areasFix();safe('Bus card',bNote);setTimeout(()=>{refitAll();if(typeof vgFit==='function')vgFit();ilRefreshAll()},120)};
-  if(first||document.body.classList.contains('eco')||DM.on){go();return}
-  main.style.opacity='0';clearTimeout(DPR.t);DPR.t=setTimeout(go,320);
+  if(first){go();return}
+  layoutTx(go);
 }
 $('bus').addEventListener('click',()=>{if($('bus').classList.contains('quiet')){DPR.force=Date.now()+6e4;dpApply()}});
 function dimCalc(){
   const a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
-  if(!a||!b){DM.n0=0;setDim(false);return}
+  if(!a||!b){DM.n0=0;setDim((DM.force||0)>Date.now()&&Date.now()>DM.awake);return}
   if(!inWin(a,b)){if(DM.inw){DM.n0=0;RS.force=null}DM.inw=0}else DM.inw=1                /* a new night: your stop/start choice from last night is forgotten */                                  /* a new night starts the 2-hour rain timer afresh */
-  setDim(inWin(a,b)&&Date.now()>DM.awake);
+  setDim((inWin(a,b)||(DM.force||0)>Date.now())&&Date.now()>DM.awake);   /* the phone can also put the night screen up early (for up to 8 hours) */
 }
 /* a touch opens the widgets for 45 s (and keeps them open while you keep touching), then the night screen returns */
 addEventListener('pointerdown',e=>{
@@ -2676,14 +2718,14 @@ function busDraw(){
   const nd=(IS.cx||[]).length+(IS.alAll||[]).filter(a=>a.rel).length;if(L[0])L[0].dis=nd;
   IS.svc=L.map(x=>x.mins);IS.bus=L;
   IS.next=L[0]?{route:L[0].route,mins:L[0].mins,st:L[0].late==null?'scheduled':Math.abs(L[0].late)<60?'on time':L[0].late>0?Math.round(L[0].late/60)+' min late':Math.round(-L[0].late/60)+' min early'}:null;
-  const h='<div class="bk">'+(L.length?L.map(row).join(''):'<div class="sv none">No '+esc(want.join(' or ')||'bus')+' due in the next 2 hours</div>')+'</div>';
+  const h='<div class="bk">'+(L.length?L.map(row).join(''):'<div class="sv none">'+ES('quiet','No '+(want.join(' or ')||'bus')+' due','in the next 2 hours')+'</div>')+'</div>';
   if(h!==BH){BH=h;box.innerHTML=h}
   const A=L[0];if(A&&A.live&&A.mins<1){const k=A.route+'|'+Math.floor(now/600);if(k!==dueKey){dueKey=k;notify('bus-'+A.route,{ic:'🚌',g:GR.bus,t:A.route+' arriving now',b:(A.head||RN[A.route]||'Your stop')+(A.late>60?' · running late':'')},{cool:45*60000})}}
   ilRefresh('l');return L}
 async function buses(){
   const c=cfg(),box=$('bl');LBUS=Date.now();
   const draw=h=>{if(h!==BH){BH=h;box.innerHTML=h}};
-  if(!c.at){draw('<div class="bk"><div class="sv none">Add your free AT key in Settings (the gear in the island).</div></div>');return}
+  if(!c.at){draw('<div class="bk"><div class="sv none">'+ES('key','Add your free AT key','Settings → Connections')+'</div></div>');return}
   try{
     if(!stopPos||stopPos.code!==c.stop){await findStop();ST.rows=null}
     const want=c.routes.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
@@ -2716,7 +2758,7 @@ async function buses(){
    never while the night screen is up or the screen is off (about 3,000 small requests a day, inside AT's free 35,000 a week) */
 function busNext(){if(DPR.k!=='am')return 6e4;const n=IS.svc[0];return n!=null&&n<=20?2e4:4e4}
 let busTm;function busLoop(){clearTimeout(busTm);busTm=setTimeout(async()=>{if(!document.hidden&&!DM.on&&cfg().at)await buses();busLoop()},busNext())}
-setInterval(()=>{if(!document.hidden&&!DM.on&&BUS.rows.length)safe('Bus times',busDraw)},15e3);   /* local countdown, no network */
+every(15e3,()=>{if(!document.hidden&&!DM.on&&BUS.rows.length)safe('Bus times',busDraw)});   /* local countdown, no network */
 
 /* ---------- glue ---------- */
 /* ---------- Settings (iPad Settings app style): changes apply as you make them, Done closes ---------- */
@@ -2728,7 +2770,7 @@ function stShow(id,instant){
   if(!stPn.some(p=>p.dataset.p===id))id='conn';
   const cur=stPn.find(p=>p.classList.contains('on')),nx=stPn.find(p=>p.dataset.p===id);
   stIt.forEach(b=>{const on=b.dataset.p===id;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});
-  stPane=id;LS.s('stp',id);$('stnt').textContent=nx.dataset.t;stHero(nx);
+  stPane=id;LS.s('stp',id);if(id==='sch')schedDraw();$('stnt').textContent=nx.dataset.t;stHero(nx);
   const ic=document.querySelector('.st-it[data-p="'+id+'"] .st-ic');[ic,nx.querySelector('.st-hero .st-ic')].forEach(e=>{if(!e)return;e.classList.remove('go');void e.offsetWidth;e.classList.add('go')});
   if(cur===nx)return;
   const tk=++stTok,go=()=>{if(tk!==stTok)return;stPn.forEach(p=>p.classList.remove('on','out'));nx.classList.add('on');stSc.scrollTop=0;stBarUp();if(id==='diag')stDiag()};
@@ -2736,7 +2778,7 @@ function stShow(id,instant){
 }
 stIt.forEach(b=>b.addEventListener('click',()=>{stShow(b.dataset.p);stR.classList.add('push')}));
 /* every page opens with a header: its icon (which animates), name and a line about what's in it */
-const STD={conn:'Keys for Auckland Transport and stock prices. They stay on this iPad.',bus:'Your stop, your services, your walk and when commute mode is on.',wdg:'Which pages each card shows, how long each stays, and the quote card.',val:'Your teams, which region’s live games to follow, and how live matches show.',nite:'When the clock goes dim, how bright it is, rain on screen and the rain sound.',pow:'Eco keeps the iPad cool. Dynamic adds motion.',diag:'Whether each data source is working, and anything that went wrong.'};
+const STD={sch:'How the screen reshapes itself through the day.',stk:'The cards that appear under the bus card, and your bin day.',conn:'Keys for Auckland Transport, stock prices and Spotify. They stay on this iPad.',bus:'Your stop, your services and your walk.',wdg:'Which pages each card shows, how long each stays, and the quote card.',val:'Your teams, which region’s live games to follow, and how live matches show.',nite:'When the clock goes dim, how bright it is, rain on screen and the rain sound.',pow:'Eco keeps the iPad cool. Dynamic adds motion.',diag:'Whether each data source is working, and anything that went wrong.'};
 function stHero(pn){if(pn.querySelector('.st-hero'))return;const b=document.querySelector('.st-it[data-p="'+pn.dataset.p+'"]');if(!b)return;
   const h=document.createElement('div');h.className='st-hero';h.innerHTML=b.querySelector('.st-ic').outerHTML.replace(' go','')+'<b>'+esc(pn.dataset.t)+'</b><small>'+esc(STD[pn.dataset.p]||'')+'</small>';pn.insertBefore(h,pn.firstChild)}
 /* search: finds any setting by name or description and jumps straight to it */
@@ -2760,7 +2802,7 @@ function loadSet(){const c=cfg(),set=(id,v)=>{$(id).value=v},chk=(id,v)=>{$(id).
   set('k1',c.at);set('k3',c.fh);set('k4',c.stop);set('k5',c.routes);set('k7',c.walk);set('k8',LS.g('dimOn','22:00')||LS.g('dimOn0','22:00'));set('k9',LS.g('dimOff','05:30'));set('k12',LS.g('cmOn','06:30'));set('k13',LS.g('cmOff','09:00'));set('k10',LS.g('vfav',''));set('k11',LS.g('vreg',''));set('k14',LS.g('vfocus','1'));
   chk('c_n',!!LS.g('dimOn','22:00'));$('stncx').classList.toggle('off',!$('c_n').checked);
   set('c_nr',LS.g('nrain','wx'));set('c_nb',LS.g('nbr','50'));chk('c_dyn',LS.g('eco','1')!=='1');chk('c_fx',LS.g('fx','0')==='1');
-  document.querySelectorAll('.pgck').forEach(x=>{x.checked=pgOn(x.dataset.c,x.dataset.p)});set('rs_wx',rms('wx',8000)/1000);set('rs_nw',rms('nw',14000)/1000);set('rs_tmo',rms('tmo',12000)/1000);set('k20',LS.g('binDay','-1'));set('k21',LS.g('binRec','2'));set('k22',LS.g('binRecDate',''));set('k23',LS.g('spId',''));spStatus();chk('c_q',LS.g('cardq','1')!=='0');
+  document.querySelectorAll('.pgck').forEach(x=>{x.checked=pgOn(x.dataset.c,x.dataset.p)});set('rs_wx',rms('wx',12000)/1000);set('rs_nw',rms('nw',18000)/1000);set('rs_tmo',rms('tmo',12000)/1000);set('k20',LS.g('binDay','-1'));set('k21',LS.g('binRec','2'));set('k22',LS.g('binRecDate',''));set('k23',LS.g('spId',''));spStatus();chk('c_q',LS.g('cardq','1')!=='0');
   set('c_rs',LS.g('rsnd','wx'));chk('c_rm',LS.g('rmon','1')!=='0'&&!!LS.g('rmt'));$('strmx').classList.toggle('off',!$('c_rm').checked);if($('c_rm').checked)rmQR();set('c_rt',rsType());set('c_rv',LS.g('rsvol','2'));
   document.querySelectorAll('.st-seg').forEach(s=>segSync(s,true));document.querySelectorAll('.st-stp').forEach(stpSync);stSnap=stConn();stDot()}
 function commit(){clearTimeout(stT);const g=id=>$(id).value,on=id=>$(id).checked?'1':'0';
@@ -2815,14 +2857,14 @@ fxSize();tick();schedTick();ilInit();minuteChecks();
 weather=guard('Weather',weather,'wb');tmRender=guard('Smart stack',tmRender,'tb');stocks=guard('Stocks',stocks);buses=guard('Bus times',buses,'bl');news=guard('News',news,'nb');valData=guard('Valorant',valData,'vgb');valRender=guard('Valorant',valRender,'vgb');quote=guard('Quote',quote,'qb');newsRender=guard('News',newsRender,'nb');wxNotify=guard('Alerts',wxNotify);ilRefresh=guard('Island',ilRefresh);dimCalc=guard('Night screen',dimCalc);niteRender=guard('Night screen',niteRender);tmRender=guard('Tomorrow',tmRender,'tb');
 /* a widget that never produced anything shows a calm "unavailable" card instead of an empty hole */
 const WD=[['wb','Weather'],['bl','Bus times'],['vgb','Valorant'],['nb','News'],['qb','Quote']];
-setTimeout(()=>{const chk=()=>WD.forEach(([b,n])=>{const x=$(b);if(x&&!x.children.length){down(b,n);if(!ERRS.some(e=>e.w===n&&Date.now()-e.t<6e5))logErr(n,'Nothing was drawn after 15 s')}});chk();setInterval(chk,6e4)},15000);
+setTimeout(()=>{const chk=()=>WD.forEach(([b,n])=>{const x=$(b);if(x&&!x.children.length){down(b,n);if(!ERRS.some(e=>e.w===n&&Date.now()-e.t<6e5))logErr(n,'Nothing was drawn after 15 s')}});chk();every(6e4,chk);every(6e4,updRefresh)},15000);
 const later=(f,ms)=>setTimeout(f,ms);   /* every data source starts at a different moment, so work never piles up */
-later(()=>{weather();setInterval(()=>{if(document.hidden)return;if(DM.on&&(weather.n=(weather.n||0)+1)%2)return;weather()},6e5)},300);   /* every 10 min; every 20 at night; not while the screen is off */
-later(()=>{stocks(true);setInterval(()=>{if(document.hidden)return;if(!DM.on)stocks();else if(MKT_OPEN&&Date.now()-LSTK>=29e4)stocks(true)},12e4)},1700);
+later(()=>{weather();every(6e5,()=>{if(document.hidden)return;if(DM.on&&(weather.n=(weather.n||0)+1)%2)return;weather()})},300);   /* every 10 min; every 20 at night; not while the screen is off */
+later(()=>{stocks(true);every(12e4,()=>{if(document.hidden)return;if(!DM.on)stocks();else if(MKT_OPEN&&Date.now()-LSTK>=29e4)stocks(true)})},1700);
 later(()=>{buses().then(busLoop,busLoop)},3100);
-later(()=>{news();setInterval(()=>{if(!document.hidden&&!DM.on)news()},9e5)},4500);   /* not while the night screen is up (it refreshes when you wake it) */
+later(()=>{news();every(9e5,()=>{if(!document.hidden&&!DM.on)news()})},4500);   /* not while the night screen is up (it refreshes when you wake it) */
 /* smart stack: Spotify every 8 s while playing (30 s otherwise), the progress line each second, videos every 15 min, and a minute tick for bin/washing windows */
-later(()=>{spReturn().catch(e=>logErr('Spotify',e)).finally(()=>{spStatus();tmRender()});ytLoad();setInterval(()=>{if(document.hidden||DM.on)return;spPoll();spTick()},1000);setInterval(()=>{if(document.hidden||DM.on)return;ytLoad();safe('Smart stack',tmRender)},6e4)},2500);
+later(()=>{spReturn().catch(e=>logErr('Spotify',e)).finally(()=>{spStatus();tmRender()});ytLoad();every(1000,()=>{if(document.hidden||DM.on)return;spPoll();spTick()});every(6e4,()=>{if(document.hidden||DM.on)return;ytLoad();safe('Smart stack',tmRenderTx)})},2500);
 $('spgo').onclick=()=>safe('Spotify',spConnect);$('spcp').onclick=()=>{try{navigator.clipboard.writeText(SPR).then(()=>{$('spcp').textContent='Copied'},()=>{})}catch(e){}};$('spno').onclick=()=>safe('Spotify',spForget);
 const vNext=()=>VAL.live.length||VAL.up.some(m=>m.ts-Date.now()<12*6e4&&m.ts-Date.now()>-6e4)?6e4:3e5;
 let vTm;const vLoop=()=>{clearTimeout(vTm);vTm=setTimeout(async()=>{if(!document.hidden&&!DM.on)await valData();vLoop()},vNext())};
