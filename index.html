@@ -1232,7 +1232,7 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
         <p class="st-f st-sh">Spotify</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Client ID</span><input id="k23" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="from developer.spotify.com"></label>
         <div class="st-row"><span class="st-l" id="spst">Not connected</span><span><button type="button" class="st-btn" id="spgo">Connect</button> <button type="button" class="st-btn" id="spno">Disconnect</button></span></div></div>
-        <p class="st-f" id="sphelp">Read-only: the card can see what's playing but can't control anything. Create a free app at developer.spotify.com (needs Spotify Premium), add <b id="spuri"></b> as its Redirect URI, then paste the app's Client ID here and press Connect.</p>
+        <p class="st-f" id="sphelp">Read-only: the card can see what's playing but can't control anything. Create a free app at developer.spotify.com (needs Spotify Premium), add this exact address as its Redirect URI: <b id="spuri"></b> <button type="button" class="st-btn" id="spcp">Copy</button>, then paste the app's Client ID here and press Connect.</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Quote card</span><span class="st-sw"><input type="checkbox" id="c_q"><i></i></span></label></div>
         <p class="st-f">Turn the quote off and the news card takes its space.</p>
       </div>
@@ -2318,7 +2318,8 @@ function ytPage(v){if(!v)return '';const c=AR(v.c).length===3?v.c:[40,44,56],mix
 /* ---------- Spotify: what's playing on any of your devices (read-only; nothing here can control playback) ----------
    Sign-in is Spotify's PKCE flow: no secret is stored, only a token that can read playback state. */
 const SP={now:null,t:0,busy:0,col:{}};
-const SPR=location.origin+location.pathname;
+/* always the same form (folder address with a trailing slash), so it matches the Redirect URI saved in the Spotify app */
+const SPR=location.origin+location.pathname.replace(/index\.html$/i,'').replace(/\/?$/,'/');
 function spStatus(){const e=$('spst');if(e)e.textContent=LS.g('spRt')?'Connected'+(D.spotify?' · '+D.spotify:''):LS.g('spId')?'Not connected':'Add a Client ID';const u=$('spuri');if(u)u.textContent=SPR}
 async function spConnect(){const id=($('k23').value||LS.g('spId','')).trim();if(!id){$('spst').textContent='Add the Client ID first';return}LS.s('spId',id);
   const v=b64u.e(crypto.getRandomValues(new Uint8Array(48))),c=b64u.e(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));LS.s('spVer',v);
@@ -2812,7 +2813,7 @@ later(()=>{buses().then(busLoop,busLoop)},3100);
 later(()=>{news();setInterval(()=>{if(!document.hidden&&!DM.on)news()},9e5)},4500);   /* not while the night screen is up (it refreshes when you wake it) */
 /* smart stack: Spotify every 8 s while playing (30 s otherwise), the progress line each second, videos every 15 min, and a minute tick for bin/washing windows */
 later(()=>{spReturn().catch(e=>logErr('Spotify',e)).finally(()=>{spStatus();tmRender()});ytLoad();setInterval(()=>{if(document.hidden||DM.on)return;spPoll();spTick()},1000);setInterval(()=>{if(document.hidden||DM.on)return;ytLoad();safe('Smart stack',tmRender)},6e4)},2500);
-$('spgo').onclick=()=>safe('Spotify',spConnect);$('spno').onclick=()=>safe('Spotify',spForget);
+$('spgo').onclick=()=>safe('Spotify',spConnect);$('spcp').onclick=()=>{try{navigator.clipboard.writeText(SPR).then(()=>{$('spcp').textContent='Copied'},()=>{})}catch(e){}};$('spno').onclick=()=>safe('Spotify',spForget);
 const vNext=()=>VAL.live.length||VAL.up.some(m=>m.ts-Date.now()<12*6e4&&m.ts-Date.now()>-6e4)?6e4:3e5;
 let vTm;const vLoop=()=>{clearTimeout(vTm);vTm=setTimeout(async()=>{if(!document.hidden&&!DM.on)await valData();vLoop()},vNext())};
 later(()=>{valData();vLoop()},350);
