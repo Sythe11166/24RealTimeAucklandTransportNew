@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:14:52.307Z",
+ "updated": "2026-12-09T06:16:30.869Z",
  "live": [
   {
    "id": "798088",
@@ -15,7 +15,7 @@
     {
      "n": "Lotus",
      "a": 0,
-     "b": 2,
+     "b": 3,
      "st": "l"
     },
     {
@@ -75,10 +75,10 @@
      {
       "n": "deviceHP",
       "k": 2,
-      "d": 1,
+      "d": 2,
       "a": 0,
       "ag": "viper",
-      "kast": 50,
+      "kast": 67,
       "hs": 100,
       "fk": 0,
       "fd": 0
@@ -100,7 +100,7 @@
       "d": 2,
       "a": 0,
       "ag": "waylay",
-      "kast": 50,
+      "kast": 67,
       "hs": 67,
       "fk": 0,
       "fd": 0
@@ -122,7 +122,7 @@
       "d": 2,
       "a": 1,
       "ag": "tejo",
-      "kast": 50,
+      "kast": 67,
       "hs": 0,
       "fk": 0,
       "fd": 2
@@ -142,12 +142,12 @@
      },
      {
       "n": "Georggyyy",
-      "k": 3,
+      "k": 4,
       "d": 0,
       "a": 0,
       "ag": "waylay",
       "kast": 100,
-      "hs": 33,
+      "hs": 43,
       "fk": 1,
       "fd": 0
      },
@@ -166,7 +166,7 @@
       "n": "2GE",
       "k": 0,
       "d": 1,
-      "a": 1,
+      "a": 2,
       "ag": "fade",
       "kast": 100,
       "hs": 0,
@@ -200,6 +200,11 @@
     [
      "b",
      "b",
+     "t"
+    ],
+    [
+     "b",
+     "e",
      "t"
     ]
    ],
@@ -8435,7 +8440,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796796697855,
+  "at": 1796796987329,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -8922,7 +8927,7 @@
   }
  ],
  "rd": [],
- "rdt": 1796795710290,
+ "rdt": 1796796990866,
  "teams": {
   "ELEVATE": {
    "u": "/team/18622/elevate",
