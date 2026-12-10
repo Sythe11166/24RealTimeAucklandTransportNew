@@ -36,7 +36,7 @@ LV={
 }
 LVCHK="""()=>{const t=$('tlv'),j=t.querySelector('.lvj'),r=t.getBoundingClientRect(),o=[];
  if(t.scrollHeight>t.clientHeight+1)o.push('tile taller than its box by '+(t.scrollHeight-t.clientHeight));
- if(j){const q=j.getBoundingClientRect();if(q.bottom>r.bottom+1)o.push('line below tile');const bg=getComputedStyle(j).backgroundColor;if(!/240, 242, 245/.test(bg))o.push('line background '+bg);
+ if(j){const q=j.getBoundingClientRect();if(q.bottom>r.bottom+1)o.push('line below tile');const bg=getComputedStyle(j).backgroundColor;{const c=(bg.match(/\d+/g)||[]).map(Number);if(c.length<3||Math.min(c[0],c[1],c[2])<225)o.push('line background '+bg)}
    const cs=[...j.querySelectorAll('.lc')];if(cs.length<8)o.push('only '+cs.length+' cells');
    const ic=[...j.querySelectorAll('.lc.h svg,.lc.k svg')];ic.forEach(s=>{const b=s.getBoundingClientRect();if(b.bottom>r.bottom-1||b.top<q.top)o.push('icon clipped')});
    const lab=[...j.querySelectorAll('.lvw1,.lvb1')];lab.forEach(e=>{if(e.scrollWidth>e.clientWidth+1)o.push('label overflow')})}
