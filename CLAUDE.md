@@ -1,0 +1,70 @@
+# GlanceOS (Glance) — project handbook for Claude
+
+Read this first. It replaces re-reading old chats.
+
+## What this is
+- An always-on iPad dashboard ("Glance", becoming **GlanceOS**) for one person's flat in Auckland, NZ.
+- Device: iPad Pro 12.9", added to the Home Screen, read from about **5 ft away**. Landscape and portrait.
+- Hosted on GitHub Pages from this repo (`Sythe11166/24RealTimeAucklandTransportNew`): https://sythe11166.github.io/24RealTimeAucklandTransportNew/
+- Plan: "GlanceOS: the plan" (Claude Doc) https://claude.ai/artifact/TTpxSQG8BZfNTHjew8EAhs
+- Brand book: GlanceOS design system https://claude.ai/artifact/Az9u3TZaRCYjM8mNX9J4Zc (logo concepts canvas: https://claude.ai/artifact/NjCsMnEFp2m3HuWykkpqHw)
+
+## Files
+| Path | What |
+| --- | --- |
+| `index.html` | The whole dashboard (~3,100 lines, one file: CSS, HTML, JS) |
+| `remote.html` | Phone remote for rain sounds (ntfy.sh relay) |
+| `scripts/valorant.mjs` | VCT/VLR data → `data/valorant.json` (`v` = VCT flag; `xl/xu/xr` = non-VCT) |
+| `scripts/newsimg.mjs` | News photos + transport news (`tr`, photo stories only) → `data/newsimg.json` |
+| `scripts/yt.mjs` | YouTube via `data/yt-channels.json` (string = group main, `{h,g}` = group e.g. `transit`) → `data/yt.json` |
+| `scripts/brand.mjs`, `scripts/logoclean.mjs` | Team logos/colours |
+| `.github/workflows/valorant.yml` | Data loop: ~23 min run that re-queues itself; `git pull --rebase` each pass, so merged script changes are picked up mid-run |
+| `icons/` | App icons (`glance-*.png`, `rain-*.png`), `vct-mark.png` fallback |
+| `tests/tools/` | Playwright checks (see Testing) |
+
+## Hard rules (from the owner — never break)
+- **Security:** nobody may control the iPad or PC through this. The iPad never sends commands to the PC. Never print or commit secrets/keys (AT key, Finnhub, Spotify live in iPad localStorage only).
+- **Free:** no paid per-use services or run-time AI calls.
+- **Heat > features.** Keep CPU/network low; render only on change.
+- **Quiet at night:** flatmate is a light sleeper. No sound after dark unless the user starts it.
+- **Nothing ever clips or overflows**, any size/orientation/data state.
+- **No low-res or poorly designed visuals** (especially news). Brand logos only from official files, never redrawn, never upscaled.
+- **Spotify read-only.** Keep existing design unless asked; show concepts/mockups before redesigns.
+- Silas (voice assistant) lives on the **PC only**; never add him back to the iPad.
+
+## Design (GlanceOS brand — concept 1 "Horizon")
+- Cards float with no rims/borders; the **dock is the only liquid glass**. Card radius 28, dock 36, pills 999, 8 pt spacing, 16 px gutters.
+- Palette: sky-900 #0A1F4A, sky-700 #0D2A5C, sky-500 #1D4F9A, sky-400 #3B82D6, sky-200 #6AA6E6, sun #FFD9A6, horizon #FF8A00, ember #E8650F, ember-800 #C24A0A, night #0B1426. Orange = "now" only (~10%). Only vertical sky/ground gradients.
+- Type: Inter Display (≥28 px) + Inter. Far-view labels ≥30 px, hero numbers ≥72 px, nothing under 15 px. Tabular numerals, sentence case, NZ English, no emoji.
+
+## Key code concepts in index.html
+- `svFit()` bus-card fitting (hide scheduled time → drop pills → clamp dest → scale `--k` ≥0.62), ResizeObserver.
+- `vhFit` screen-height fix with hysteresis (no visualViewport listener — it caused popping).
+- `sepCards()` keeps cards ≥16 L* from the sky (10 when both dark) with a hue-preserving inset overlay.
+- `tlLeave()` Leave now tile; `busDraw()` keeps only the next **2** buses (`IS.bus`) — known gap: may say "Too late" when a 3rd bus is catchable.
+- Global `fetch` wrapper with 20 s abort; 4am reload (`rld`), never during rain or Settings.
+- Phone remote: status posts only on real change, 429 → 2 min back-off; `rmPoll` fallback every 20 s when SSE is down. ntfy.sh limits: 250 messages/day per IP.
+- localStorage keys of note: `at fh walk stop routes vfilt vfav binF_* binA_* rsend rsvol cmOn cmOff dimOn eco`.
+
+## Workflow
+1. `git fetch && git checkout -B <branch> origin/main`
+2. Edit; `node --check` any changed .mjs; run the checks below.
+3. Push, open a PR with `gh api`, squash-merge. Commits end with the session's Co-Authored-By/Claude-Session lines; PR bodies with the 🤖 line.
+4. For data-script changes, wait for the next loop and confirm `data/*.json` on origin/main.
+
+## Testing (`tests/tools/`, Python + Playwright Chromium; screenshots go to `$OUT`, default /tmp/glance-shots)
+| Command (run inside tests/tools) | Checks |
+| --- | --- |
+| `python3 guard.py` | Layout guard: 9 iPad sizes × 3 modes × bus × Leave now states — must print `checks 243 failures 0` |
+| `python3 err.py` | No page errors on load — must print `[]` |
+| `python3 atmock.py` | Full page with a mocked AT API (real bus flow) + screenshots |
+| `python3 full.py` | Full-page checks |
+| `python3 soak.py` | 24-hour fast-forward: errors, node counts |
+| `python3 leave_now.py`, `stack.py` | Leave now states; stack cards (YouTube etc.) screenshots |
+| `python3 ntfy_srv.py PORT` + `python3 ntfy_e2e.py PORT` | Phone remote end-to-end against a mock relay |
+`clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import.
+
+## Open items (Dec 2026)
+- Ship the GlanceOS brand to the iPad (icons, tokens, Inter Display/Inter).
+- Leave now: consider all buses in the next 2 hours, not just 2.
+- Transport news: NZ Herald, Stuff, Bike Auckland feeds return 0 stories (logging added in newsimg.mjs).

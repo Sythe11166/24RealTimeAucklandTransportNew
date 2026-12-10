@@ -1,0 +1,51 @@
+import os as _os
+ROOT=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..'))+'/'
+OUT=_os.environ.get('OUT','/tmp/glance-shots');_os.makedirs(OUT,exist_ok=True)
+HERE=_os.path.dirname(_os.path.abspath(__file__))
+import asyncio,os,re,json,time,datetime
+
+def nz(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=13)))
+def at_resp(path):
+  n=nz()
+  if '/gtfs/v3/stops?' in path: return {'data':[{'type':'stops','id':'8274-20241105','attributes':{'stop_id':'8274-20241105','stop_code':'8274','stop_lat':-36.887,'stop_lon':174.745,'stop_name':'Roseville Street'}}]}
+  if '/routes' in path: return {'data':[{'attributes':{'route_long_name':'BRITOMART TO NEW LYNN'}}]}
+  if '/stoptrips' in path:
+    rows=[]
+    for k in range(12):
+      t=n+datetime.timedelta(minutes=4+k*9)
+      rows.append({'type':'stoptrips','id':str(k),'attributes':{'route_id':('24R' if k%2==0 else '24B')+'-202','trip_id':'trip%d-2024'%k,'stop_sequence':12,'departure_time':t.strftime('%H:%M:%S'),'arrival_time':t.strftime('%H:%M:%S'),'service_date':n.strftime('%Y-%m-%d'),'trip_headsign':'BRITOMART','pickup_type':0}})
+    return {'data':rows}
+  if 'tripupdates' in path:
+    ids=re.search(r'tripid=([^&]*)',path);ids=ids.group(1).split(',') if ids else []
+    ents=[{'id':i,'trip_update':{'trip':{'trip_id':i,'schedule_relationship':0},'stop_time_update':{'stop_sequence':8,'departure':{'delay':60}},'vehicle':{'id':'v'+i}}} for i in ids[:4]]
+    return {'status':'OK','response':{'entity':ents}}
+  if 'vehiclelocations' in path:
+    ids=re.search(r'tripid=([^&]*)',path);ids=ids.group(1).split(',') if ids else []
+    return {'status':'OK','response':{'entity':[{'id':i,'vehicle':{'trip':{'trip_id':i},'position':{'latitude':-36.88,'longitude':174.74},'occupancy_status':1}} for i in ids]}}
+  if 'servicealerts' in path: return {'status':'OK','response':{'entity':[]}}
+  return {'response':{'entity':[]}}
+async def route(r):
+  u=r.request.url
+  if u.startswith('https://ipad.test/'):
+    pth=ROOT+u.split('https://ipad.test/')[1].split('?')[0]
+    return await (r.fulfill(path=pth) if os.path.exists(pth) else r.fulfill(status=404,body=''))
+  if 'api.at.govt.nz' in u:
+    return await r.fulfill(body=json.dumps(at_resp(u.split('api.at.govt.nz')[1])),content_type='application/json',headers={'access-control-allow-origin':'*'})
+  await r.abort()
+async def main():
+  from playwright.async_api import async_playwright
+  async with async_playwright() as p:
+    b=await p.chromium.launch()
+    for lab,w,hh,mode in [('L',1112,834,'day'),('L',1112,834,'am'),('P',834,1112,'day')]:
+      pg=await b.new_page(viewport={'width':w,'height':hh});errs=[]
+      pg.on('pageerror',lambda e:errs.append(str(e)))
+      await pg.route('**/*',route);await pg.goto('https://ipad.test/index.html')
+      ls={'at':'x','dimOn':''};ls.update({'cmOn':'00:00','cmOff':'23:59'} if mode=='am' else {'cmOn':'05:00','cmOff':'05:01'})
+      await pg.evaluate("o=>{for(const k in o)localStorage.setItem(k,o[k])}",ls);await pg.reload();await pg.wait_for_timeout(9000)
+      print(lab,mode,'pageerrors',errs[:4])
+      print(' ERRS',await pg.evaluate("()=>JSON.stringify((typeof ERRS!=='undefined'?ERRS:[]).map(e=>[e.w,String(e.m||e.e||e.msg||'').slice(0,200)]))"))
+      print(' D',(await pg.evaluate("()=>JSON.stringify(Object.fromEntries(Object.entries(D).filter(([k])=>/bus|stop|timetable|fail|empty|spotify|video|stack/i.test(k))))"))[:700])
+      print(' st',await pg.evaluate("()=>[$('app').dataset.dp,$('app').dataset.st,getComputedStyle($('tmo')).display,$('bus').innerText.replace(/\\s+/g,' ').slice(0,160),$('tlv').innerText.replace(/\\s+/g,' ').slice(0,100)]"))
+      await pg.screenshot(path=fOUT+'/atm_{lab}_{mode}.png');await pg.close()
+    await b.close()
+asyncio.run(main())
