@@ -54,21 +54,29 @@ function parse(html, past) {
       if (past) { const e = agoMs(etaTxt); ts = e != null ? Math.round((Date.now() - e) / 3e5) * 3e5 : (oldTs[id] || null); }
       else { const e = etaMs(etaTxt); ts = e != null ? Math.round((Date.now() + e) / 3e5) * 3e5 : (oldTs[id] || null); }
     }
-    if (names.length < 2 || !VCT.test(ev + ' ' + href)) return;
-    out.push({ id, a: names[0], b: names[1], sa: scores[0] || '0', sb: scores[1] || '0', ev, ph: series, ts, live, url: BASE + href });
+    if (names.length < 2) return;
+    // every match is kept; v marks VCT ones (the dashboard shows only those unless Settings → Valorant → Matches is set to All)
+    out.push({ id, a: names[0], b: names[1], sa: scores[0] || '0', sb: scores[1] || '0', ev, ph: series, ts, live, url: BASE + href, v: VCT.test(ev + ' ' + href) ? 1 : 0 });
   });
   return out;
 }
-const list = parse(await get('/matches'), false);
-let pastList = [];
-try { await sleep(1200); pastList = parse(await get('/matches/results'), true); }
-catch (e) { console.log('results skipped:', e.message); pastList = (old.results || []).map(m => ({ ...m })); }
+const listAll = parse(await get('/matches'), false);
+let pastAll = [];
+try { await sleep(1200); pastAll = parse(await get('/matches/results'), true); }
+catch (e) { console.log('results skipped:', e.message); pastAll = [...(old.results || []), ...(old.xr || [])].map(m => ({ ...m, v: (old.xr || []).includes(m) ? 0 : 1 })); }
+const strip = ({ live, v, ...m }) => m;
+const list = listAll.filter(m => m.v), pastList = pastAll.filter(m => m.v);
+// other (non-VCT) matches: lighter, no per-map detail, only shown when the dashboard asks for All
+const xl = listAll.filter(m => !m.v && m.live).slice(0, 4).map(strip);
+const xu = listAll.filter(m => !m.v && !m.live && m.ts && m.ts > Date.now() - 2 * 6e4 && !isTbd(m.a) && !isTbd(m.b)).sort((x, y) => x.ts - y.ts).slice(0, 10).map(strip);
+const xr = pastAll.filter(m => !m.v && !isTbd(m.a) && !isTbd(m.b) && m.sa !== '' && m.sb !== '').slice(0, 8).map(strip);
+console.log('other matches:', xl.length, 'live,', xu.length, 'upcoming,', xr.length, 'results');
 
-const live = list.filter(m => m.live).slice(0, 8).map(({ live, ...m }) => ({ ...m, ts: m.ts || oldTs[m.id] || null }));
+const live = list.filter(m => m.live).slice(0, 8).map(({ live, v, ...m }) => ({ ...m, ts: m.ts || oldTs[m.id] || null }));
 const upcoming = list.filter(m => !m.live && m.ts && m.ts > Date.now() - 2 * 6e4 && !isTbd(m.a) && !isTbd(m.b))
-  .sort((x, y) => x.ts - y.ts).slice(0, 12).map(({ live, ...m }) => m);
+  .sort((x, y) => x.ts - y.ts).slice(0, 12).map(({ live, v, ...m }) => m);
 
-const results = pastList.filter(m => !isTbd(m.a) && !isTbd(m.b) && m.sa !== '' && m.sb !== '').slice(0, 9).map(({ live, ...m }) => m);
+const results = pastList.filter(m => !isTbd(m.a) && !isTbd(m.b) && m.sa !== '' && m.sb !== '').slice(0, 9).map(({ live, v, ...m }) => m);
 
 
 // ---- per-map scores + live player K/D from a match page (all defensive: any miss just means "no detail") ----
@@ -332,7 +340,7 @@ try {
 
 // team logos: one match page per match with a missing logo, cached in the JSON so it rarely repeats
 const logos = { ...(old.logos || {}) };
-const show = [...live, ...upcoming.slice(0, 8), ...results.slice(0, 9)];
+const show = [...live, ...upcoming.slice(0, 8), ...results.slice(0, 9), ...xl, ...xu.slice(0, 4), ...xr.slice(0, 4)];   // VCT first, so the 8-per-run cap favours them
 const need = show.filter(m => !((m.a in logos) && (m.b in logos)) || !(m.ev in evlogos)).slice(0, 8);
 for (const m of need) {
   try {
@@ -579,7 +587,7 @@ if (Date.now() - rdt > 20 * 60000) {
   if (got.length) rd = got;
   rdt = Date.now();
 }
-const out = { live, upcoming, results: results.slice(0, 9), news, logos, lc, colors, agents, evlogos, vct, br, fu, fr, rd, rdt, teams, tid: TID, evi, st, patch };
+const out = { live, upcoming, results: results.slice(0, 9), xl, xu, xr, news, logos, lc, colors, agents, evlogos, vct, br, fu, fr, rd, rdt, teams, tid: TID, evi, st, patch };
 const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], news: old.news || [], logos: old.logos || {}, lc: old.lc || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', br: old.br || null, fu: old.fu || [], fr: old.fr || [], rd, rdt, teams: old.teams || {}, tid: old.tid || {}, evi: old.evi || {}, st: old.st || null, patch: old.patch || null });
 const flat = o => JSON.stringify({ ...o, br: o.br && { ...o.br, at: 0 }, patch: o.patch && { ...o.patch, chk: 0 } });
 const fresh = old.updated && Date.now() - Date.parse(old.updated) < (live.length ? 3 : 20) * 60000;

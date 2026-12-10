@@ -117,7 +117,11 @@ body.eco .tfx i{animation:none!important}
 .stc .sts{margin-top:.35em;font-size:max(12px,min(12.5cqh,3.7cqw));font-weight:650;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stc .stm>div:first-child{min-width:0}
 /* bins */
-.bns{flex:none;display:flex;align-items:flex-end;gap:2.4cqw;height:78cqh;margin:-6cqh 0 -3cqh}.bnb{height:100%;width:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}.bnb.gh{opacity:.28;filter:grayscale(.6)}
+.bns{flex:none;display:flex;align-items:flex-end;gap:max(4px,1.6cqw);height:82cqh;margin:-6cqh 0 -4cqh}
+.bns{position:relative}.bns::after{content:"";position:absolute;left:-8%;right:-8%;bottom:calc(max(10px,min(7cqh,3.4cqw))*1.25 + .35em);height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 15%,rgba(255,255,255,.14) 85%,transparent);z-index:-1}
+.bnm{position:absolute;right:-2%;top:-30%;width:min(12cqh,5cqw);height:auto;opacity:.9;filter:drop-shadow(0 0 8px rgba(255,236,170,.5))}
+.bnf{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;gap:.25em}.bnf figcaption{font-size:max(10px,min(7cqh,3.4cqw));font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.78;white-space:nowrap}
+.bnf.off figcaption{opacity:.35}.bnf svg{flex:1;min-height:0}.bnb{height:100%;width:auto}.bnb.gh{opacity:.3}
 
 /* washing */
 #tmo .wash.great{color:#3a2203}.wash.great .sts{opacity:.8}
@@ -694,33 +698,38 @@ body.eco #ts{display:none}
 .tlh b{font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tli{flex:none;width:1.9em;height:1.9em;margin:-.3em -.15em -.3em 0;border-radius:50%;display:grid;place-items:center;color:var(--ac,var(--fg));background:var(--chip)}.tli svg{width:58%;height:58%}
 .tle{margin:auto 0;font-size:max(13px,min(11cqh,8.6cqw));font-weight:650;color:var(--mu)}
-/* Leave now: white, like the 2 min reference, with the bus in orange */
-#tlv{--tp:clamp(11px,1.35vw,17px);padding:var(--tp);background:#fff}#tlv .tli{color:#0d1420}
-.lvt{flex:1;display:flex;align-items:center;gap:.55em;min-width:0}
-.lvb{flex:none;font-size:calc(min(34cqh,20cqw)*var(--k));font-weight:800;letter-spacing:-.035em;line-height:1;padding:.1em .24em .12em;border-radius:.2em;background:#0d1420;color:#fff;font-variant-numeric:tabular-nums;font-family:"SF Pro Display",-apple-system,system-ui,sans-serif}.lvb small{font-size:.42em;font-weight:750;letter-spacing:0;margin-left:.08em}
-.lvb.soon{background:#ff9f0a;color:#1a0d00}.lvb.go{background:#ff3b30;color:#fff}.lvb.na{background:rgba(13,20,32,.1);color:rgba(13,20,32,.6)}
-.lvd{min-width:0;display:flex;flex-direction:column;gap:.12em}.lvd small{font-size:calc(max(11px,min(8.6cqh,5.8cqw))*var(--k));font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6b7585}
-.lvd b{font-size:calc(min(14cqh,8.2cqw)*var(--k));font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lvl{font-style:normal;white-space:nowrap;font-size:calc(max(11px,min(8.4cqh,5.8cqw))*var(--k));font-weight:750;color:#e8650f}
-/* the journey band: a touch darker than the card, edge to edge; a grid of equal cells so every stop is evenly spaced */
-.lvj{flex:none;margin:0 calc(-1*var(--tp,16px)) calc(-1*var(--tp,16px));padding:.45em 0 .85em;background:#f0f2f5;border-top:1px solid rgba(13,20,32,.06);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto 1.7em;align-items:center;row-gap:.3em;font-size:calc(max(12px,min(10.5cqh,7cqw))*var(--k))}
-.lvw1,.lvb1{grid-row:1;justify-self:center;display:flex;align-items:center;gap:.3em;font-weight:750;color:#5b6576;white-space:nowrap;font-size:.92em}
-.lvw1 svg{width:1.1em;height:1.1em;color:#0d1420}.lvb1{color:#e8650f}
-.lvbus{display:inline-flex;align-items:center;gap:.2em;padding:.14em .42em .14em .28em;border-radius:.45em;background:#ff8a00;color:#fff;font-weight:800}.lvbus svg{width:1.05em;height:1.05em}
+/* Leave now: one white card. The top half is the countdown and where to walk, sitting high; the lower half is the journey,
+   on a barely-off-white band (no border, so it reads as part of the card, not a layer on it).
+   One set of weights everywhere: the line, the ring on your stop and the icon strokes are all the same thickness (--lw). */
+#tlv{--tp:clamp(11px,1.35vw,17px);--band:#f6f7f9;--ink:#0d1420;--or:#ff8a00;padding:var(--tp) var(--tp) 0;background:#fff}#tlv .tli{color:var(--ink)}
+.lvt{flex:none;display:flex;align-items:center;gap:.5em;min-width:0;padding:.05em 0 .45em}
+.lvb{flex:none;font-size:calc(min(27cqh,17cqw)*var(--k));font-weight:800;letter-spacing:-.035em;line-height:1;padding:.1em .22em .12em;border-radius:.2em;background:var(--ink);color:#fff;font-variant-numeric:tabular-nums;font-family:"SF Pro Display",-apple-system,system-ui,sans-serif}
+.lvb small{font-size:.42em;font-weight:750;letter-spacing:0;margin-left:.08em}
+.lvb.soon{background:#ff9f0a;color:#1a0d00}.lvb.go{background:#ff3b30;color:#fff}.lvb.na{background:rgba(13,20,32,.08);color:rgba(13,20,32,.55)}
+.lvd{min-width:0;display:flex;flex-direction:column;gap:.1em}.lvd small{font-size:calc(max(11px,min(7.6cqh,5.2cqw))*var(--k));font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7585}
+.lvd b{font-size:calc(min(12.5cqh,7.6cqw)*var(--k));font-weight:800;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.lvl{font-style:normal;white-space:nowrap;font-size:calc(max(11px,min(7.6cqh,5.2cqw))*var(--k));font-weight:750;color:#e8650f}
+/* the journey: equal cells so every stop is evenly spaced; it takes all the room left, labels above the line */
+.lvj{--lw:.2em;flex:1 1 auto;min-height:0;margin:0 calc(-1*var(--tp,16px));padding:.35em 0 .55em;background:var(--band);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto 2.1em;align-content:center;align-items:center;row-gap:.45em;font-size:calc(max(12px,min(10cqh,6.6cqw))*var(--k))}
+.lvw1,.lvb1{grid-row:1;justify-self:center;display:flex;align-items:center;gap:.35em;font-weight:750;color:#5b6576;white-space:nowrap}
+.lvw1 svg{width:1.15em;height:1.15em;color:var(--ink)}.lvb1{color:#e8650f;font-size:.95em}
+.lvbus{display:inline-flex;align-items:center;gap:.22em;font-size:1.3em;line-height:1;padding:.2em .46em .2em .34em;border-radius:.34em;background:var(--or);color:#fff;font-weight:850;letter-spacing:-.01em}.lvbus svg{width:1em;height:1em}
 .lc{grid-row:2;position:relative;height:100%;display:grid;place-items:center}
 .lc::before,.lc::after{content:"";position:absolute;top:50%}
-/* the line itself: orange from your stop to work, then off the right edge */
-.lc.s::after,.lc.b::after,.lc.k::after,.lc.x::after{height:.24em;margin-top:-.12em;background:#ff8a00}
-.lc.s::after{left:50%;right:0}.lc.b::after{left:0;right:0}.lc.k::after{left:0;right:50%}.lc.x::after{left:0;right:0;background:linear-gradient(90deg,#ff8a00,rgba(255,138,0,0))}
-.lc.k::after{right:auto;width:50%}.lc.k{z-index:0}
-/* dots: walk = small grey, faint one off the left edge; bus stops = filled orange with a thin outline */
-.lc.w::before,.lc.e::before{left:50%;width:.36em;height:.36em;margin:-.18em 0 0 -.18em;border-radius:50%;background:#8a93a2}.lc.e::before{opacity:.35}
-.lc.b::before{left:50%;width:.6em;height:.6em;margin:-.3em 0 0 -.3em;border-radius:50%;background:#ff8a00;box-shadow:0 0 0 .1em #f0f2f5;z-index:1}
-.lc.s::before{left:50%;width:.9em;height:.9em;margin:-.45em 0 0 -.45em;border-radius:50%;background:#fff;box-shadow:0 0 0 .2em #ff8a00;z-index:1}
-.lc.h svg,.lc.k svg{position:relative;z-index:1;width:1.5em;height:1.5em;padding:.27em;box-sizing:border-box;border-radius:50%;background:#fff;color:#0d1420;box-shadow:0 0 0 .13em #0d1420}
-.lc.k svg{color:#e8650f;box-shadow:0 0 0 .13em #ff8a00}
+.lc.s::after,.lc.b::after,.lc.k::after,.lc.x::after{height:var(--lw);margin-top:calc(var(--lw)/-2);background:var(--or);border-radius:var(--lw)}
+.lc.s::after{left:50%;right:0;border-radius:0}.lc.b::after{left:0;right:0;border-radius:0}.lc.k::after{left:0;width:50%;border-radius:0}.lc.x::after{left:0;right:0;background:linear-gradient(90deg,var(--or),rgba(255,138,0,0));border-radius:0}
+.lc.k{z-index:0}
+/* walk: small grey dots (a faint one off the left edge); bus stops: filled orange, cut out of the line by a thin ring in the band colour */
+.lc.w::before,.lc.e::before{left:50%;width:.34em;height:.34em;margin:-.17em 0 0 -.17em;border-radius:50%;background:#9aa3b1}.lc.e::before{opacity:.35}
+.lc.b::before{left:50%;width:.56em;height:.56em;margin:-.28em 0 0 -.28em;border-radius:50%;background:var(--or);box-shadow:0 0 0 calc(var(--lw)*.6) var(--band);z-index:1}
+.lc.s::before{left:50%;width:.86em;height:.86em;margin:-.43em 0 0 -.43em;border-radius:50%;background:#fff;box-shadow:0 0 0 var(--lw) var(--or),0 0 0 calc(var(--lw)*1.8) var(--band);z-index:1}
+/* home and work: just the glyphs, centred in their cells, on a knock-out of the band colour so the line stops cleanly beside them */
+.lc.h svg,.lc.k svg{position:relative;z-index:1;display:block;width:1.75em;height:1.75em;padding:.08em;box-sizing:content-box;background:var(--band);color:var(--ink);stroke-width:2.3}
+.lc.k svg{color:#e8650f}
 /* no live position: the bus part is dashed and has no stops */
-.lvj.sch .lc.b::after,.lvj.sch .lc.s::after,.lvj.sch .lc.k::after{background:repeating-linear-gradient(90deg,#ff8a00 0 .45em,transparent .45em .75em)}.lvj.sch .lc.b::before{display:none}
+.lvj.sch .lc.b::after,.lvj.sch .lc.s::after,.lvj.sch .lc.k::after{background:repeating-linear-gradient(90deg,var(--or) 0 .5em,transparent .5em .8em)}.lvj.sch .lc.b::before{display:none}
+/* no bus soon: the top row only, centred */
+#tlv:not(:has(.lvj)) .lvt{flex:1;padding-bottom:var(--tp)}
 /* Stocks: tinted green or red with the day's move */
 #tsk{cursor:pointer;background:linear-gradient(165deg,#173d24,#0c1a11 70%)}#tsk.dn{background:linear-gradient(165deg,#4a161b,#1c0b0d 70%)}
 .sk{position:absolute;inset:0;display:flex;flex-direction:column;padding:inherit;opacity:0;transition:opacity .7s ease}.sk.on{opacity:1}
@@ -941,7 +950,7 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nvcd .cu{display:flex;flex-direction:column;align-items:center;gap:.3em}
 .nvcd .cu b{color:#fff;font-size:3.7em;font-weight:800;letter-spacing:-.045em;line-height:.9}
 .nvcd .cu small{font-family:-apple-system,system-ui,sans-serif;font-size:.74em;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-.nvcd .cc{font-style:normal;font-size:3em;font-weight:600;line-height:.9;color:rgba(255,255,255,.35);margin-top:-.02em}
+.nvcd .cc{font-style:normal;font-size:3em;font-weight:700;line-height:.9;color:rgba(255,255,255,.82);margin-top:-.02em}
 .nvcd .cs{font-size:2.6em;font-weight:800;letter-spacing:-.03em}
 /* logos are drawn inside a fixed square whatever their shape, so tall or wide marks never spill onto the names */
 .nvlg{position:relative}.nvlg img.nvli{position:absolute;inset:0;width:100%;height:100%}
@@ -952,7 +961,7 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nvmp .ms{display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
 .nvmp .ms.w,.nvmp .ms.lv{box-shadow:none}
 .nvmp .ms img{filter:drop-shadow(0 .08em .2em rgba(0,0,0,.45))}
-.nvmp .ms .wd{width:.9em;height:.9em;border-radius:50%;background:var(--c)}
+.nvmp .ms .wm{font-size:.62em;font-weight:850;letter-spacing:-.02em;line-height:1;color:color-mix(in srgb,var(--c) 55%,#fff)}
 .nvmp .ms .dt{width:.8em;height:.8em;border-radius:50%;background:#ff453a;box-shadow:0 0 0 .3em rgba(255,69,58,.18),0 0 .7em #ff453a}
 .nvmp .mt{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .nvmp .mt small{max-width:100%}
@@ -1200,7 +1209,8 @@ input{width:100%;font:inherit;color:#eaf1fb;background:#08101f;border:1px solid 
 @media(prefers-reduced-motion:reduce){.glow,svg.wi *,.cn,.vl>*,.lv1>*{animation:none!important}.fi,.pf{animation:none}}
 
 /* ---------- edges: the cards are floating widgets (no rim, one soft shadow); only the dock keeps the liquid-glass rim ---------- */
-main>section.g,main>section.g#bus.quiet{box-shadow:0 14px 32px -12px rgba(0,0,0,.55)}
+main>section.g,main>section.g#bus.quiet{box-shadow:inset 0 0 0 200vmax var(--tone,transparent),0 14px 32px -12px rgba(0,0,0,var(--sha,.5))}
+#tmo .stc,#nwbg i{box-shadow:inset 0 0 0 200vmax var(--tone,transparent)}
 #ft>.tl{box-shadow:none}
 .tb.fbk{background:none!important;box-shadow:none!important;border-radius:0!important;padding:14%!important;object-fit:contain;opacity:.9}
 </style>
@@ -1288,9 +1298,14 @@ main>section.g,main>section.g#bus.quiet{box-shadow:0 14px 32px -12px rgba(0,0,0,
         <p class="st-f">It picks by itself: music that's playing comes first; in the morning commute the bus card fills the space; otherwise it shows whichever of the cards is useful right now. New videos come from the channels in data/yt-channels.json.</p>
         <p class="st-f st-sh">Bins</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Collection day</span><select id="k20"><option value="-1">Off</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></label>
-        <label class="st-row"><span class="st-l">Recycling</span><select id="k21"><option value="2">Every second week</option><option value="1">Every week</option></select></label>
-        <label class="st-row"><span class="st-l">A recycling day</span><input id="k22" type="date"></label></div>
-        <p class="st-f">Rubbish goes out every week. For fortnightly recycling, pick any date it was (or will be) collected, and the card works out which weeks are recycling weeks.</p>
+        <label class="st-row"><span class="st-l">Rubbish</span><select id="k25"><option value="1">Every week</option><option value="2">Every second week</option></select></label>
+        <label class="st-row" id="k26r"><span class="st-l">A rubbish day</span><input id="k26" type="date"></label>
+        <label class="st-row"><span class="st-l">Recycling</span><select id="k21"><option value="2">Every second week</option><option value="1">Every week</option><option value="0">Off</option></select></label>
+        <label class="st-row"><span class="st-l">A recycling day</span><input id="k22" type="date"></label>
+        <label class="st-row"><span class="st-l">Food scraps</span><select id="k27"><option value="0">Off</option><option value="1">Every week</option></select></label>
+        <label class="st-row"><span class="st-l">Garden bin</span><select id="k28"><option value="0">Off</option><option value="2">Every second week</option><option value="4">Every 4 weeks</option></select></label>
+        <label class="st-row"><span class="st-l">A garden bin day</span><input id="k29" type="date"></label></div>
+        <p class="st-f">The card shows every bin you have, with the ones going out this time in full colour. For anything that isn't weekly, pick any date it was (or will be) collected and the card works out the weeks from there.</p>
       </div>
       <div class="st-pane" data-p="val" data-t="Valorant">
         <h1 class="st-lt">Valorant</h1>
@@ -1299,6 +1314,8 @@ main>section.g,main>section.g#bus.quiet{box-shadow:0 14px 32px -12px rgba(0,0,0,
         <div class="st-g st-gs"><div class="st-seg" data-t="k11" style="--n:5"><i class="st-th"></i><button type="button" data-v="">All</button><button type="button" data-v="am">Americas</button><button type="button" data-v="em">EMEA</button><button type="button" data-v="pa">Pacific</button><button type="button" data-v="cn">China</button></div></div>
         <p class="st-f">Live matches. A region limits Live to it plus your favourites. Upcoming and Results always show every region, and Masters and Champions are always included.</p><input id="k11" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="k14" style="--n:2"><i class="st-th"></i><button type="button" data-v="1">Focus on live</button><button type="button" data-v="0">Rotate everything</button></div></div>
+        <div class="st-g st-gs"><div class="st-seg" data-t="k24" style="--n:2"><i class="st-th"></i><button type="button" data-v="vct">VCT only</button><button type="button" data-v="all">All matches</button></div></div><input id="k24" type="hidden">
+        <p class="st-f">Which matches the Valorant card shows. VCT only is the official league (Kickoff, Masters, Champions and the four regions). All matches adds Challengers, Game Changers and other tournaments to Live, Upcoming and Results; those show the score but not map-by-map detail.</p>
         <p class="st-f">While matches are live. Focus keeps the card on the live games (about 45 seconds a page) and puts Upcoming, Results and the bracket in the menu button; anything you pick shows for a minute, then it goes back to live. Once nothing is live the card rotates through everything again.</p><input id="k14" type="hidden">
       </div>
       <div class="st-pane" data-p="nite" data-t="Night screen">
@@ -1507,6 +1524,54 @@ function skyPal(el,rising){let i=SKYK.findIndex(k=>el<k[0]);if(i<0)i=SKYK.length
   if(i===0)p=SKYK[0][1];else if(i===SKYK.length)p=SKYK[i-1][1];else{const a=SKYK[i-1],b=SKYK[i];p=mix(a[1],b[1],(el-a[0])/(b[0]-a[0]))}
   if(!rising&&el>-8&&el<8)p=mix(p,p.map((c,j)=>j>=2&&j!==4?mix([c],['#ff7a45'],.18)[0]:c),1-Math.abs(el)/8);   /* sunsets run warmer than sunrises */
   return p}
+/* ---------- keeping every card distinct from the sky behind it ----------
+   The cards float with no rims, so what separates a card from the page is only its tone. For each card this measures
+   the lightness (CIE L*, the scale the eye perceives as even steps) of the card and of the sky right behind it, and if
+   they're too close it moves the card's tone away from the sky: darker if the card is the darker of the two, lighter if
+   it's the lighter, never by more than it needs. On a dark sky a smaller step is enough (the eye is more sensitive to
+   differences in the dark), and shadows are made stronger on bright skies, where they actually show. */
+const sRGB=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+const Yof=c=>.2126*sRGB(c[0])+.7152*sRGB(c[1])+.0722*sRGB(c[2]);
+const Lof=Y=>Y>.008856?116*Math.cbrt(Y)-16:903.3*Y,YofL=L=>L>8?Math.pow((L+16)/116,3):L/903.3;
+const rgb2hsl=c=>{const [r,g,b]=c.map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(!d)return[0,0,l];
+  const s2=d/(1-Math.abs(2*l-1));let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,s2,l]};
+const hsl2rgb=(h,s2,l)=>{const c=(1-Math.abs(2*l-1))*s2,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,[r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return[r,g,b].map(v=>(v+m)*255)};
+const pcol=str=>{const out=[];String(str).replace(/rgba?\(([^)]+)\)/g,(_,a)=>{const p=a.split(/[ ,\/]+/).filter(Boolean).map(Number);out.push([p[0],p[1],p[2],p.length>3?p[3]:1])});return out};
+/* the sky is drawn again, small, on a canvas with the same layers as the page background (base gradient, the sun's glow,
+   the opposite glow, the horizon), so the colour behind each card is measured rather than guessed */
+function skyCanvas(){const P=WX.pal,W=64,H=Math.round(64*innerHeight/innerWidth),cv=skyCanvas.c||(skyCanvas.c=document.createElement('canvas'));cv.width=W;cv.height=H;
+  const x=cv.getContext('2d',{willReadFrequently:true}),cs=getComputedStyle(document.documentElement),num=v=>parseFloat(cs.getPropertyValue(v))||0;
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,P[0]);g.addColorStop(.52,P[1]);g.addColorStop(1,P[2]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  const rad=(cx,cy,rx,ry,col,a,stop)=>{if(a<=0)return;x.save();x.translate(cx,cy);x.scale(1,ry/rx);const r=x.createRadialGradient(0,0,0,0,0,rx);const c=hx(col);
+    r.addColorStop(0,'rgba('+c+','+a+')');r.addColorStop(stop,'rgba('+c+',0)');x.fillStyle=r;x.fillRect(-rx*2,-rx*2,rx*4,rx*4);x.restore()};
+  const sx=num('--sx')/100||.8,sy=num('--sy')/100||.9;
+  rad(sx*W,sy*H,.58*W,.52*H,P[3],num('--sun'),.72);rad((1-sx)*W,.82*H,.6*W,.4*H,P[4],.7,.7);rad(.5*W,1.06*H,.9*W,.38*H,P[5],1,.72);
+  const gl=document.querySelector('.glow');if(gl&&getComputedStyle(gl).display!=='none'){const q=gl.getBoundingClientRect(),k=W/innerWidth;rad((q.left+q.width/2)*k,(q.top+q.height/2)*k,q.width/2*k,q.height/2*k,P[6],.62,.62)}
+  return {x,W,H}}
+function sepCards(){const P=WX.pal;if(!P)return;const K=skyCanvas(),sc=K.W/innerWidth;
+  const avg=r=>{const x0=Math.max(0,Math.floor(r.left*sc)),y0=Math.max(0,Math.floor(r.top*sc)),w=Math.max(1,Math.min(K.W-x0,Math.ceil(r.width*sc))),h=Math.max(1,Math.min(K.H-y0,Math.ceil(r.height*sc)));
+    const d=K.x.getImageData(x0,y0,w,h).data;let m=[0,0,0],n=0;for(let i=0;i<d.length;i+=4){m[0]+=d[i];m[1]+=d[i+1];m[2]+=d[i+2];n++}return m.map(v=>v/n)};
+  const at=y=>avg({left:0,top:y-2,width:innerWidth,height:4});
+  const Lsky=Lof(Yof(at(innerHeight*.5)));document.documentElement.style.setProperty('--sha',Lsky>55?'.42':Lsky>30?'.5':'.6');
+  const out=[];
+  document.querySelectorAll('main>section.g').forEach(c=>{if(!c.offsetParent)return;const r=c.getBoundingClientRect(),B=avg(r);
+    /* the card's own colour: its background, or the layer that covers it (stack card, news cover or photo) */
+    let src=c;const big=[...c.querySelectorAll('.stc.on,.stc,#nwbg i.on')].find(e=>e.offsetWidth>=c.offsetWidth*.8&&e.offsetHeight>=c.offsetHeight*.8);
+    let cs=getComputedStyle(big||c),cols=pcol(cs.backgroundImage).concat(pcol(cs.backgroundColor)).filter(x=>x[3]>0);
+    if(!cols.length&&big){cs=getComputedStyle(c);cols=pcol(cs.backgroundImage).concat(pcol(cs.backgroundColor)).filter(x=>x[3]>0)}
+    if(!cols.length||(big&&/url\(/.test(cs.backgroundImage))){c.style.removeProperty('--tone');return}   /* photos look after themselves */
+    let w=0;const m=[0,0,0];cols.forEach(x=>{const a=x[3];for(let j=0;j<3;j++)m[j]+=(x[j]*a+B[j]*(1-a));w++});for(let j=0;j<3;j++)m[j]/=w;
+    const Lc=Lof(Yof(m)),Lb=Lof(Yof(B)),need=(Lb<25&&Lc<25?10:16),d=Lc-Lb;let tone='';
+    if(Math.abs(d)<need){
+      /* bright sky: cards go deeper (richer, never washed out); dark sky: cards lift; in between, away from the sky */
+      let up=Lb<30?true:Lb>50?false:d>=0;if(up&&Lb+need>97)up=false;if(!up&&Lb-need<3)up=true;
+      /* the overlay is the card's own hue, very deep or very light, so the card gets richer or paler, never greyer */
+      const tL=up?Lb+need:Lb-need,[h,sa]=rgb2hsl(m),O=hsl2rgb(h,Math.min(1,sa*1.15+.05),up?.9:.13),L=a=>Lof(Yof(m.map((v,j)=>v+(O[j]-v)*a)));
+      let lo=0,hi=.6;for(let i=0;i<14;i++){const mid=(lo+hi)/2;(up?L(mid)<tL:L(mid)>tL)?lo=mid:hi=mid}
+      tone='rgba('+O.map(Math.round).join(',')+','+hi.toFixed(3)+')'}
+    if(tone){c.style.setProperty('--tone',tone);if(big)big.style.setProperty('--tone',tone)}else{c.style.removeProperty('--tone');if(big)big.style.removeProperty('--tone')}
+    out.push((c.id||'?')+' '+Math.round(Lc)+'/'+Math.round(Lb)+(tone?' → '+tone:''))});
+  D['card separation']=out.join(' · ')}
 function skyBg(at){
   const now=at||new Date(),s=sunPos(now),s2=sunPos(new Date(now.getTime()+6e5)),rising=s2.el>s.el,k=WX.kind;
   let pal=skyPal(s.el,rising);
@@ -1516,13 +1581,14 @@ function skyBg(at){
     if(s.el<-6)grey[2]=mix([grey[2]],['#3b2a22'],.55)[0],grey[5]=mix([grey[5]],['#4a3424'],.5)[0];   /* city glow under night cloud */
     pal=mix(pal,grey,cl*.88)}
   if(k==='rain'||k==='storm')pal=mix(pal,pal.map(()=>'#05070c'),k==='storm'?.35:.18);
-  const st=document.documentElement.style;['b1','b2','b3','o1','o2','o3','glow'].forEach((x,j)=>st.setProperty('--'+x,pal[j]));
+  WX.pal=pal;const st=document.documentElement.style;['b1','b2','b3','o1','o2','o3','glow'].forEach((x,j)=>st.setProperty('--'+x,pal[j]));
   const sx=50+Math.sin(s.az*Math.PI/180)*46,sy=s.el<0?100+Math.min(12,-s.el):100-Math.min(1,s.el/60)*104;
   st.setProperty('--sx',sx.toFixed(1)+'%');st.setProperty('--sy',sy.toFixed(1)+'%');
   st.setProperty('--sun',(Math.max(0,Math.min(1,(s.el+10)/14))*(1-cl*.75)).toFixed(2));                 /* how strong the sun glow is (fades out in deep twilight) */
   st.setProperty('--stars',(Math.max(0,Math.min(1,(-s.el-5)/8))*(1-cl*.92)).toFixed(2));
   document.querySelector('meta[name=theme-color]').content=pal[1];
   D.sky='sun '+s.el.toFixed(1)+'° · '+Math.round(s.az)+'° · cloud '+Math.round(cl*100)+'%';
+  setTimeout(()=>safe('Card separation',sepCards),60);
 }
 
 /* ---------- weather effects: canvas only for rain/snow/storm, 30fps, 1x pixel ratio ---------- */
@@ -1592,7 +1658,7 @@ async function weather(){
     IS.W={dd:DD,kind:k,day:c.is_day,t:Math.round(c.temperature_2m),fl:Math.round(c.apparent_temperature),hi:Math.round(d.temperature_2m_max[0]),lo:Math.round(d.temperature_2m_min[0]),lab:(k==='sun'&&!c.is_day)?'Clear night':LAB[k],hum:c.relative_humidity_2m,wind:Math.round(c.wind_speed_10m),deg:c.wind_direction_10m,dir:DIRS[Math.round(c.wind_direction_10m/22.5)%16],
       h:idx.map(n=>{const hr=+h.time[n].slice(11,13);return{l:(hr%12||12)+(hr<12?'am':'pm'),k:kind(h.weather_code[n]),d:h.is_day[n],t:Math.round(h.temperature_2m[n]),p:h.precipitation_probability[n]||0}}),d:dd,gmin,gsp:Math.max(1,gmax-gmin),uv:h.uv_index?Math.round(h.uv_index[Math.max(0,i-1)]):null,uvMax:d.uv_index_max?Math.round(d.uv_index_max[0]):null,pr:h.pressure_msl?Math.round(h.pressure_msl[Math.max(0,i-1)]):null,cc:h.cloud_cover?Math.round(h.cloud_cover[Math.max(0,i-1)]):null,pd:h.pressure_msl?h.pressure_msl[Math.max(0,i-1)]-h.pressure_msl[Math.max(0,i-4)]:0,tm:TM,m15:j.minutely_15&&j.minutely_15.time?j.minutely_15.time.map((t,q)=>({t:akTs(t),mm:+j.minutely_15.precipitation[q]||0})):null,
       hx:h.time.slice(Math.max(0,i-2),i+40).map((t,q)=>{const n=q+Math.max(0,i-2);return{d:t.slice(0,10),hr:+t.slice(11,13),p:h.precipitation_probability[n]||0,k:kind(h.weather_code[n]),c:h.weather_code[n],t:Math.round(h.temperature_2m[n]),w:h.wind_speed_10m?Math.round(h.wind_speed_10m[n]||0):0,fl:h.apparent_temperature?Math.round(h.apparent_temperature[n]):null,day:h.is_day?h.is_day[n]:null}})};
-    const sk=(c.is_day?SKYD:SKYN)[k];$('wx').style.setProperty('--c1',sk[0]+'f0');$('wx').style.setProperty('--c2',sk[1]+'d8');
+    const sk=(c.is_day?SKYD:SKYN)[k];$('wx').style.setProperty('--c1',sk[0]);$('wx').style.setProperty('--c2',sk[1]);WX.sk=sk;
     IS.werr='';srcOk('weather');if(RT.wx.items[0]==='err')setItems('wx',wxPages());paint('wx');const f=fxFor(c.weather_code);fxSet(f[0],f[1]);fxStart();skyBg();ilRefreshAll();wxNotify();tmRender();niteRender();niteSky();safe('Bus card',bNote);rsSync();
   }catch(e){srcBad('weather',e.message);IS.werr=e.message;if(!IS.W){RT.wx.s='';setItems('wx',['err']);ilRefresh()}}
 }
@@ -1854,12 +1920,14 @@ const nvScore=(a,b,sub,f)=>'<div class="nvn num"><span'+(f&&f.ma?' class="fl" st
 const nvStage0=m=>String(m.ph||'').replace(/^Main Event[–-]\s*/i,'').replace(/^Playoffs[–-]\s*/i,'')||evNo(m.ev);
 const nvStage=m=>{const a=nvStage0(m),r=nvRegName(m);return r?a+' · '+r:a};
 /* map pills: done maps show the score with the winner's number in their colour; the live one is lit; the decider is marked */
+/* a team's short name for tight spots: its tag if it has one (all caps, up to 4), otherwise the initials of its words */
+const nvAbbr=n=>{n=String(n||'').trim();const w=n.split(/\s+/).filter(Boolean);if(w.length===1)return n.slice(0,3).toUpperCase();return w.slice(0,3).map(x=>x[0]).join('').toUpperCase()};
 function nvMaps(m,list,o){o=o||{};const L=list||m.mp||[],bo=+m.bo||L.length;if(!L.length)return '';
   return '<div class="nvmaps'+(o.hit?' mhit':'')+'" style="--n:'+L.length+'">'+L.map((x,k)=>{const lv=x.st==='l'||x.lv,dn=x.a!=null&&!lv&&x.st!=='n',dec=k===L.length-1&&bo>1&&L.length===bo&&!dn&&!lv;
     const wA=dn&&x.a>x.b,wB=dn&&x.b>x.a,wt=wA?m.a:wB?m.b:'',wl=wt?nvLogoSrc(wt):'';
     const sc=x.a==null?(dec?'<b class="nvdec">Decider</b>':'<b class="nvdec">–</b>'):'<b class="num"><span'+(wB?' class="ls"':'')+'>'+x.a+'</span><i class="sd">–</i><span'+(wA?' class="ls"':'')+'>'+x.b+'</span></b>';
     /* the slot left of the name: the map winner's logo, the live dot, or an empty ring for maps still to come */
-    const slot='<span class="ms'+(lv?' lv':wt?' w':'')+'"'+(wt&&!wl?' style="--c:var(--'+(wA?'A':'B')+')"':'')+'>'+(lv?'<i class="dt"></i>':wl?'<img src="'+esc(wl)+'" alt="" decoding="async">':wt?'<i class="wd"></i>':'')+'</span>';
+    const slot='<span class="ms'+(lv?' lv':wt?' w':'')+'"'+(wt&&!wl?' style="--c:var(--'+(wA?'A':'B')+')"':'')+'>'+(lv?'<i class="dt"></i>':wl?'<img src="'+esc(wl)+'" alt="" decoding="async">':wt?'<b class="wm">'+esc(nvAbbr(wt))+'</b>':'')+'</span>';
     const tag=o.hit?'button':'span',at=o.hit?' type="button" data-mid="'+esc(m.id)+'" data-pm="'+k+'"':'';
     const wv=dn&&x.a!==x.b?' style="--w:var(--'+(x.a>x.b?'A':'B')+')"':'';
     return '<'+tag+at+wv+' class="nvmp'+(lv?' on':'')+(o.sel===k?' sel':'')+(x.a==null&&!lv?' todo':'')+(wv?' won':'')+'">'+slot+'<span class="mt"><small>'+esc(x.n||'Map '+(k+1))+'</small>'+sc+'</span></'+tag+'>'}).join('')+'</div>'}
@@ -2178,7 +2246,8 @@ async function valData(){
     if(!r.ok)throw new Error('HTTP '+r.status);
     const tag=r.headers.get('etag')||r.headers.get('last-modified')||'';
     if(tag&&tag===VAL.etag){const ageM=VAL.upd?Math.round((Date.now()-VAL.upd)/6e4):0;VAL.age=ageM;if(VAL.upd&&ageM>(VAL.liveAll.length?10:45))srcBad('valorant','data is '+ageM+' min old, the GitHub Action is running late');else srcOk('valorant');D['valorant check']='unchanged at '+hmt(Date.now()/1000);valNotify();return}
-    const j=OB(await r.json());VAL.etag=tag;tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));VAL.liveAll=fs(AR(j.live).filter(MT));valFilter();goldCheck();VAL.br=j.br&&Array.isArray(j.br.r)?j.br:null;VAL.up=fs(AR(j.upcoming).filter(MT).filter(m=>m.ts>Date.now()-36e5));VAL.res=fs(AR(j.results).filter(MT));VAL.fu=AR(j.fu).filter(MT);VAL.teams=OB(j.teams);VAL.evi=OB(j.evi);VAL.st=j.st&&Array.isArray(j.st.rg)?j.st:null;VAL.fr=AR(j.fr).filter(MT);VAL.logos=OB(j.logos);VAL.lc=OB(j.lc);VAL.colors=OB(j.colors);VAL.agents=OB(j.agents);VAL.evl=OB(j.evlogos);VAL.vct=typeof j.vct==='string'?j.vct:'';{const RST=/roster|joins?\b|signs?\b|signed|parts? ways|bench|transfer|leaves?\b|departs?|re-?sign|free agent|stand-?in|retire/i;
+    const j=OB(await r.json());VAL.etag=tag;tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));const ALL=LS.g('vfilt','vct')==='all',byT=(a,d)=>a.slice().sort((x,y)=>d*((x.ts||0)-(y.ts||0)));
+    VAL.liveAll=fs(AR(j.live).concat(ALL?AR(j.xl):[]).filter(MT));valFilter();goldCheck();VAL.br=j.br&&Array.isArray(j.br.r)?j.br:null;VAL.up=fs((ALL?byT(AR(j.upcoming).concat(AR(j.xu)),1):AR(j.upcoming)).filter(MT).filter(m=>m.ts>Date.now()-36e5));VAL.res=fs((ALL?byT(AR(j.results).concat(AR(j.xr)),-1).slice(0,12):AR(j.results)).filter(MT));VAL.fu=AR(j.fu).filter(MT);VAL.teams=OB(j.teams);VAL.evi=OB(j.evi);VAL.st=j.st&&Array.isArray(j.st.rg)?j.st:null;VAL.fr=AR(j.fr).filter(MT);VAL.logos=OB(j.logos);VAL.lc=OB(j.lc);VAL.colors=OB(j.colors);VAL.agents=OB(j.agents);VAL.evl=OB(j.evlogos);VAL.vct=typeof j.vct==='string'?j.vct:'';{const RST=/roster|joins?\b|signs?\b|signed|parts? ways|bench|transfer|leaves?\b|departs?|re-?sign|free agent|stand-?in|retire/i;
     const vn=AR(j.news).filter(x=>x&&x.t&&(!x.ts||Date.now()-x.ts<10*864e5)).map(x=>({t:x.t,b:x.d||'',l:x.url,src:RST.test(x.t)?'Valorant · Roster move':'Valorant · VLR.gg',ago:x.ts?ago(x.ts):'',cta:'Read on VLR.gg ↗',rs:RST.test(x.t)?1:0}));
     vn.sort((a,b)=>b.rs-a.rs);const pt=j.patch&&typeof j.patch.p==='string'&&j.patch.ts&&Date.now()-j.patch.ts<10*864e5?[{t:'Patch '+j.patch.p+' is live',b:'A new Valorant patch is out. Agent, map and balance changes are in Riot’s patch notes.',l:j.patch.url,src:'Valorant · Patch notes',ago:ago(j.patch.ts),cta:'Read the patch notes ↗'}]:[];
     NW.val=pt.concat(vn).slice(0,5);D['valorant news']=NW.val.length+' stories'+(pt.length?' (patch '+j.patch.p+')':'')}newsRender();VAL.err='';VAL.upd=Date.parse(j.updated)||0;const ageM=VAL.upd?Math.round((Date.now()-VAL.upd)/6e4):0;VAL.age=ageM;if(VAL.upd&&ageM>(VAL.liveAll.length?10:45))srcBad('valorant','data is '+ageM+' min old, the GitHub Action is running late');else srcOk('valorant');D['valorant data']=(j.updated||'')+' · '+VAL.live.length+' live, '+VAL.up.length+' upcoming, '+VAL.res.length+' results';
@@ -2383,20 +2452,47 @@ const nowDow=()=>new Date(F5.format(new Date())+'T12:00:00Z').getUTCDay();
 
 /* Bins: the evening before collection (from 4pm) and the morning of it (until 10am). Rubbish every week, recycling every week or
    every second week, counted from a date it was collected. Auckland Council bins: dark body, red lid rubbish, yellow lid recycling. */
+/* Bins (Auckland kerbside): rubbish (red lid), recycling (yellow), food scraps (lime caddy) and an optional garden bin
+   (green). Each can be every week, every second week (or every 4 weeks for garden), worked out from a date it was collected. */
+const BINS=[{k:'rub',n:'Rubbish',lid:'#d7332f',lid2:'#a8201d'},{k:'rec',n:'Recycling',lid:'#f3c300',lid2:'#c99700'},{k:'food',n:'Food scraps',lid:'#8cc83c',lid2:'#5f9a22',caddy:1},{k:'gar',n:'Garden',lid:'#2f8a45',lid2:'#1d5e2e'}];
+const binEvery=(k,day)=>{const f=+LS.g('binF_'+k,k==='rec'?'2':k==='rub'?'1':'0');if(!f)return false;if(f===1)return true;
+  const anc=LS.g(k==='rec'?'binRecDate':'binA_'+k,'');if(!anc)return true;const wk=Math.round((Date.parse(day)-Date.parse(anc))/6048e5);return ((wk%f)+f)%f===0};
 function binInfo(){const d=+LS.g('binDay','-1');if(!(d>=0))return null;const dow=nowDow(),m=nowMin();
   const when=dow===d&&m<600?(m<420?'early':'today'):(dow+1)%7===d&&m>=960?'tonight':'';if(!when)return null;
-  const day=F5.format(new Date(Date.now()+(when==='tonight'?864e5:0))),anc=LS.g('binRecDate','');
-  let rec=true;if(LS.g('binRec','2')==='2'&&anc){const wk=Math.round((Date.parse(day)-Date.parse(anc))/6048e5);rec=Math.abs(wk)%2===0}
-  return{when,rec}}
-const binSvg=(lid,on)=>'<svg class="bnb'+(on?'':' gh')+'" viewBox="0 0 64 92"><defs><linearGradient id="bg'+lid.slice(1)+'" x1="0" x2="1"><stop offset="0" stop-color="#3a3f48"/><stop offset=".55" stop-color="#262a31"/><stop offset="1" stop-color="#1b1e23"/></linearGradient></defs>'+
-  '<path d="M10 16h44l-4.6 62.5a4 4 0 0 1-4 3.7H18.6a4 4 0 0 1-4-3.7z" fill="url(#bg'+lid.slice(1)+')"/><path d="M15.5 26h33M16.2 38h31.6" stroke="rgba(255,255,255,.07)" stroke-width="2"/>'+
-  '<rect x="5" y="8" width="54" height="10" rx="3.5" fill="'+lid+'"/><rect x="5" y="8" width="54" height="3.5" rx="1.75" fill="rgba(255,255,255,.28)"/><rect x="20" y="3" width="24" height="7" rx="2.5" fill="'+lid+'"/>'+
-  '<circle cx="17" cy="84" r="6" fill="#121418"/><circle cx="17" cy="84" r="2.3" fill="#4a4f58"/><circle cx="47" cy="84" r="6" fill="#121418"/><circle cx="47" cy="84" r="2.3" fill="#4a4f58"/></svg>';
+  if(LS.g('binF_rec')==null&&LS.g('binRec'))LS.s('binF_rec',LS.g('binRec'));   /* older setting */
+  const day=F5.format(new Date(Date.now()+(when==='tonight'?864e5:0)));
+  const L=BINS.filter(b=>+LS.g('binF_'+b.k,b.k==='rec'?'2':b.k==='rub'?'1':'0')>0).map(b=>({...b,out:binEvery(b.k,day)}));
+  return L.some(b=>b.out)?{when,L}:null}
+/* a wheelie bin drawn properly: ground shadow, a tapered body with side shading and ribs, a lid with a lip, hinge and
+   handle, a printed label with the bin's own symbol, and two wheels. The food caddy is its own small shape. */
+const BSYM={rub:'<path d="M-5 -3.5h10l-1 9.5h-8z" fill="#fff"/><path d="M-6.5 -5.5h13" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-2 -7h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  rec:'<g fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6-1.6A6 6 0 0 0-4.6-3.6"/><path d="M-5.6 1.6A6 6 0 0 0 4.6 3.6"/><path d="M-4.9-6.6-4.6-3.6-1.6-3.9M4.9 6.6 4.6 3.6 1.6 3.9"/></g>',
+  food:'<path d="M0-3.5c-3.8-2.6-7.4.4-6.4 4.4.8 3.2 3.4 5.6 6.4 4.4 3 1.2 5.6-1.2 6.4-4.4 1-4-2.6-7-6.4-4.4z" fill="#fff"/><path d="M0-3.5c0-2 .8-3.4 2.4-4.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+  gar:'<path d="M-5.5 5.5C-6 -2 -.5-6.5 6-6.5 6 1-1 6.5-5.5 5.5z" fill="#fff"/><path d="M-5.5 5.5 2.5-2.5" stroke="rgba(0,0,0,.35)" stroke-width="1.6" stroke-linecap="round"/>'};
+const binSvg=(b,on)=>{const id='bn'+b.k;
+  if(b.caddy)return '<svg class="bnb bnc'+(on?'':' gh')+'" viewBox="0 0 64 96"><defs><linearGradient id="'+id+'b" x1="0" x2="1"><stop offset="0" stop-color="#3d434d"/><stop offset=".5" stop-color="#2a2f37"/><stop offset="1" stop-color="#1a1d22"/></linearGradient><linearGradient id="'+id+'l" y2="1"><stop offset="0" stop-color="'+b.lid+'"/><stop offset="1" stop-color="'+b.lid2+'"/></linearGradient></defs>'+
+    '<ellipse cx="32" cy="91" rx="22" ry="3.2" fill="rgba(0,0,0,.35)"/><path d="M13 50h38l-3 36.5a4 4 0 0 1-4 3.5H20a4 4 0 0 1-4-3.5z" fill="url(#'+id+'b)"/><path d="M17 58h30M17.6 66h28.8" stroke="rgba(255,255,255,.06)" stroke-width="1.6"/>'+
+    '<path d="M18 46c0-10 28-10 28 0" fill="none" stroke="#2a2f37" stroke-width="3.2" stroke-linecap="round"/><rect x="10" y="44" width="44" height="9" rx="3" fill="url(#'+id+'l)"/><rect x="10" y="44" width="44" height="3" rx="1.5" fill="rgba(255,255,255,.35)"/>'+
+    '<g transform="translate(32 71)"><rect x="-9.5" y="-9.5" width="19" height="19" rx="5" fill="'+b.lid2+'"/>'+BSYM[b.k]+'</g></svg>';
+  return '<svg class="bnb'+(on?'':' gh')+'" viewBox="0 0 64 96"><defs><linearGradient id="'+id+'b" x1="0" x2="1"><stop offset="0" stop-color="#424852"/><stop offset=".35" stop-color="#30353d"/><stop offset=".75" stop-color="#23272e"/><stop offset="1" stop-color="#181b20"/></linearGradient>'+
+    '<linearGradient id="'+id+'l" y2="1"><stop offset="0" stop-color="'+b.lid+'"/><stop offset="1" stop-color="'+b.lid2+'"/></linearGradient></defs>'+
+    '<ellipse cx="32" cy="91.5" rx="26" ry="3.4" fill="rgba(0,0,0,.38)"/>'+
+    '<path d="M9 17h46l-4.4 63.5a4.5 4.5 0 0 1-4.5 4.2H17.9a4.5 4.5 0 0 1-4.5-4.2z" fill="url(#'+id+'b)"/>'+
+    '<path d="M14.4 24.5h35.2l-.6 9H15z" fill="rgba(255,255,255,.05)"/><path d="M15.4 40h33.2M15.9 48h32.2M16.4 56h31.2" stroke="rgba(255,255,255,.05)" stroke-width="1.4"/>'+
+    '<path d="M11 18.2 15 80.8" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>'+
+    '<rect x="5" y="9" width="54" height="10.5" rx="3.5" fill="url(#'+id+'l)"/><rect x="5" y="9" width="54" height="3.4" rx="1.7" fill="rgba(255,255,255,.34)"/><rect x="7" y="18" width="50" height="2" rx="1" fill="rgba(0,0,0,.22)"/>'+
+    '<rect x="18" y="3.6" width="28" height="7" rx="3" fill="url(#'+id+'l)"/><rect x="21" y="5.2" width="22" height="2" rx="1" fill="rgba(255,255,255,.3)"/>'+
+    '<g transform="translate(32 47)"><rect x="-10.5" y="-10.5" width="21" height="21" rx="5.5" fill="'+b.lid2+'"/><rect x="-10.5" y="-10.5" width="21" height="7" rx="5.5" fill="rgba(255,255,255,.12)"/>'+BSYM[b.k]+'</g>'+
+    '<circle cx="16.5" cy="86" r="6.2" fill="#121418"/><circle cx="16.5" cy="86" r="2.6" fill="#59606b"/><circle cx="47.5" cy="86" r="6.2" fill="#121418"/><circle cx="47.5" cy="86" r="2.6" fill="#59606b"/></svg>'};
 function binPage(b){if(!b)return '';
   const P={tonight:['#132a4a','#2c2a66'],early:['#b4580c','#e8862a'],today:['#155c3a','#1f8a52']}[b.when];stBg(P[0]+'f4',P[1]+'e6');
   const h=b.when==='tonight'?'Bin night':'Bins today',big=b.when==='tonight'?'Tonight':b.when==='early'?'Out by 7am':'Collection day';
-  const sub=b.rec?'Rubbish + recycling':'Rubbish only · recycling next week';
-  return '<div class="stc bin '+b.when+'"><div class="sth">'+h+'</div><div class="stm"><div><div class="stb">'+big+'</div><div class="sts">'+sub+'</div></div><div class="bns">'+binSvg('#d7332f',1)+binSvg('#f3c300',b.rec)+'</div></div></div>'}
+  const out=b.L.filter(x=>x.out),not=b.L.filter(x=>!x.out),nm=x=>x.n.toLowerCase();
+  /* short enough to always fit: two bins are named, more are summed up */
+  const sub=out.length<=2?out.map((x,i)=>i?nm(x):x.n).join(' + ')+(out.length===1&&not.length?' only':'')+(not.length===1&&out.length<=2?' · '+nm(not[0])+' next time':''):
+    !not.length?'All '+out.length+' bins':'All but '+not.map(nm).join(' and ');
+  return '<div class="stc bin '+b.when+'"><div class="sth">'+h+'</div><div class="stm"><div><div class="stb">'+big+'</div><div class="sts">'+esc(sub)+'</div></div><div class="bns" style="--bn:'+b.L.length+'">'+(b.when==='tonight'?'<svg class="bnm" viewBox="0 0 24 24"><path d="M15.5 3.2a8.6 8.6 0 1 0 5.3 15.1A7.6 7.6 0 0 1 15.5 3.2z" fill="#fff2c4"/></svg>':'')+
+    b.L.map(x=>'<figure class="bnf'+(x.out?'':' off')+'">'+binSvg(x,x.out)+'<figcaption>'+esc(x.n.split(' ')[0])+'</figcaption></figure>').join('')+'</div></div></div>'}
 
 /* Washing: Thursday afternoon to Sunday afternoon. Each day is scored from its 9am-4pm forecast: rain chance, humidity,
    cloud and a breeze (which helps). Thursday/Friday: the best day this weekend. Saturday/Sunday: today, and until when. */
@@ -2902,20 +2998,20 @@ function stpSync(s){const t=$(s.dataset.t),v=Math.min(+s.dataset.max,Math.max(+s
 document.querySelectorAll('.st-stp').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=$(s.dataset.t);t.value=(+t.value||0)+ +b.dataset.d;stpSync(s);t.dispatchEvent(new Event('change',{bubbles:true}))}));
 const stConn=()=>[LS.g('at'),LS.g('fh'),LS.g('stop','8274'),LS.g('routes','24R,24B'),LS.g('walk','4')].join('|');
 function loadSet(){const c=cfg(),set=(id,v)=>{$(id).value=v},chk=(id,v)=>{$(id).checked=v};
-  set('k1',c.at);set('k3',c.fh);set('k4',c.stop);set('k5',c.routes);set('k7',c.walk);set('k8',LS.g('dimOn','22:00')||LS.g('dimOn0','22:00'));set('k9',LS.g('dimOff','05:30'));set('k12',LS.g('cmOn','06:30'));set('k13',LS.g('cmOff','09:00'));set('k10',LS.g('vfav',''));set('k11',LS.g('vreg',''));set('k14',LS.g('vfocus','1'));
+  set('k1',c.at);set('k3',c.fh);set('k4',c.stop);set('k5',c.routes);set('k7',c.walk);set('k8',LS.g('dimOn','22:00')||LS.g('dimOn0','22:00'));set('k24',LS.g('vfilt','vct'));set('k9',LS.g('dimOff','05:30'));set('k12',LS.g('cmOn','06:30'));set('k13',LS.g('cmOff','09:00'));set('k10',LS.g('vfav',''));set('k11',LS.g('vreg',''));set('k14',LS.g('vfocus','1'));
   chk('c_n',!!LS.g('dimOn','22:00'));$('stncx').classList.toggle('off',!$('c_n').checked);
   set('c_nr',LS.g('nrain','wx'));set('c_nb',LS.g('nbr','50'));chk('c_dyn',LS.g('eco','1')!=='1');chk('c_fx',LS.g('fx','0')==='1');
-  document.querySelectorAll('.pgck').forEach(x=>{x.checked=pgOn(x.dataset.c,x.dataset.p)});set('rs_wx',rms('wx',12000)/1000);set('rs_nw',rms('nw',18000)/1000);set('rs_tmo',rms('tmo',12000)/1000);set('k20',LS.g('binDay','-1'));set('k21',LS.g('binRec','2'));set('k22',LS.g('binRecDate',''));set('k23',LS.g('spId',''));spStatus();chk('c_q',LS.g('cardq','1')!=='0');
+  document.querySelectorAll('.pgck').forEach(x=>{x.checked=pgOn(x.dataset.c,x.dataset.p)});set('rs_wx',rms('wx',12000)/1000);set('rs_nw',rms('nw',18000)/1000);set('rs_tmo',rms('tmo',12000)/1000);set('k20',LS.g('binDay','-1'));set('k21',LS.g('binF_rec',LS.g('binRec','2')));set('k25',LS.g('binF_rub','1'));set('k26',LS.g('binA_rub',''));set('k27',LS.g('binF_food','0'));set('k28',LS.g('binF_gar','0'));set('k29',LS.g('binA_gar',''));set('k22',LS.g('binRecDate',''));set('k23',LS.g('spId',''));spStatus();chk('c_q',LS.g('cardq','1')!=='0');
   set('c_rs',LS.g('rsnd','wx'));chk('c_rm',LS.g('rmon','1')!=='0'&&!!LS.g('rmt'));$('strmx').classList.toggle('off',!$('c_rm').checked);if($('c_rm').checked)rmQR();set('c_rt',rsType());set('c_rv',LS.g('rsvol','2'));{const e=LS.g('rsend','2');set('c_re',/:/.test(e)?'at':e);set('k_re',/:/.test(e)?e:'01:00');$('stret').style.display=/:/.test(e)?'':'none'}
   document.querySelectorAll('.st-seg').forEach(s=>segSync(s,true));document.querySelectorAll('.st-stp').forEach(stpSync);stSnap=stConn();stDot()}
 function commit(){clearTimeout(stT);const g=id=>$(id).value,on=id=>$(id).checked?'1':'0';
   LS.s('at',g('k1').trim());LS.s('fh',g('k3').trim());LS.s('stop',g('k4').trim()||'8274');LS.s('routes',g('k5'));LS.s('walk',g('k7').trim()||'4');
-  const f=g('k8')||'22:00';LS.s('dimOn',$('c_n').checked?f:'');LS.s('dimOn0',f);LS.s('dimOff',g('k9'));LS.s('cmOn',g('k12')||'06:30');LS.s('cmOff',g('k13')||'09:00');dpApply();LS.s('vfav',g('k10').trim());LS.s('vreg',g('k11'));LS.s('vfocus',g('k14')||'1');
+  const f=g('k8')||'22:00';LS.s('dimOn',$('c_n').checked?f:'');LS.s('dimOn0',f);LS.s('dimOff',g('k9'));LS.s('cmOn',g('k12')||'06:30');LS.s('cmOff',g('k13')||'09:00');dpApply();LS.s('vfav',g('k10').trim());LS.s('vreg',g('k11'));LS.s('vfocus',g('k14')||'1');if(LS.g('vfilt','vct')!==(g('k24')||'vct')){LS.s('vfilt',g('k24')||'vct');VAL.etag='';safe('Valorant',valData)};
   if(LS.g('nrain','wx')!==(g('c_nr')||'wx')){LS.s('nrain',g('c_nr')||'wx');DM.sig='';if(DM.on)niteSky()}LS.s('nbr',g('c_nb')||'50');if(DM.on)niteRender();LS.s('eco',$('c_dyn').checked?'0':'1');LS.s('fx',on('c_fx'));
   /* widgets: pages per card (at least one stays on), page times, quote card */
   const trWas=pgOn('nw','tr');
   ['wx','nw','tmo'].forEach(c=>{const B=[...document.querySelectorAll('.pgck[data-c="'+c+'"]')];if(!B.some(x=>x.checked))B[0].checked=true;B.forEach(x=>LS.s('pg_'+c+'_'+x.dataset.p,x.checked?'1':'0'))});
-  ['wx','nw','tmo'].forEach(c=>LS.s('rs_'+c,g('rs_'+c)));LS.s('cardq',on('c_q'));LS.s('binDay',g('k20'));LS.s('binRec',g('k21'));LS.s('binRecDate',g('k22'));LS.s('spId',g('k23').trim());
+  ['wx','nw','tmo'].forEach(c=>LS.s('rs_'+c,g('rs_'+c)));LS.s('cardq',on('c_q'));LS.s('binDay',g('k20'));LS.s('binRec',g('k21'));LS.s('binF_rec',g('k21'));LS.s('binF_rub',g('k25'));LS.s('binA_rub',g('k26'));LS.s('binF_food',g('k27'));LS.s('binF_gar',g('k28'));LS.s('binA_gar',g('k29'));LS.s('binRecDate',g('k22'));LS.s('spId',g('k23').trim());
   safe('Widgets',()=>{setItems('wx',wxPages());newsRender();tmRender();areasFix();setTimeout(refitAll,120)});if(!trWas&&pgOn('nw','tr'))news();
   LS.s('rsnd',g('c_rs')||'wx');LS.s('rmon',on('c_rm'));safe('Phone remote',rmConnect);LS.s('rstype',g('c_rt')||'muffled');LS.s('rsvol',g('c_rv')||'2');LS.s('rsend',g('c_re')==='at'?(g('k_re')||'01:00'):(g('c_re')||'2'));if(DM.n0)rsTimer();safe('Rain sound',rsSync);
   valFilter();valRender();applyEco();fxSet(FM,FN);fxStart();dimCalc();
