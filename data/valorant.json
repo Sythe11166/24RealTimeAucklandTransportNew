@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T13:22:39.953Z",
+ "updated": "2026-12-10T13:24:15.329Z",
  "live": [
   {
    "id": "798094",
@@ -27,7 +27,7 @@
     {
      "n": "Abyss",
      "a": 1,
-     "b": 2,
+     "b": 3,
      "st": "l"
     }
    ],
@@ -572,65 +572,98 @@
      {
       "n": "13RD",
       "k": 4,
-      "d": 3,
-      "a": 0,
+      "d": 4,
+      "a": 1,
       "ag": "waylay",
-      "kast": 67,
+      "kast": 75,
       "hs": 50,
       "fk": 1,
       "fd": 0
      },
      {
-      "n": "tesseract",
-      "k": 2,
-      "d": 2,
-      "a": 1,
-      "ag": "sova",
-      "kast": 100,
-      "hs": 83,
-      "fk": 0,
-      "fd": 0
-     },
-     {
       "n": "Hotsauz",
-      "k": 2,
-      "d": 2,
+      "k": 3,
+      "d": 4,
       "a": 0,
       "ag": "cypher",
-      "kast": 67,
-      "hs": 25,
+      "kast": 50,
+      "hs": 33,
       "fk": 0,
       "fd": 1
      },
      {
+      "n": "tesseract",
+      "k": 2,
+      "d": 4,
+      "a": 2,
+      "ag": "sova",
+      "kast": 100,
+      "hs": 71,
+      "fk": 0,
+      "fd": 0
+     },
+     {
       "n": "Wild0reoo",
       "k": 2,
-      "d": 3,
+      "d": 5,
       "a": 0,
       "ag": "astra",
-      "kast": 33,
-      "hs": 20,
+      "kast": 25,
+      "hs": 14,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "marky",
-      "k": 1,
-      "d": 3,
-      "a": 0,
+      "k": 2,
+      "d": 5,
+      "a": 1,
       "ag": "yoru",
-      "kast": 67,
-      "hs": 20,
+      "kast": 75,
+      "hs": 17,
       "fk": 0,
-      "fd": 1
+      "fd": 2
      }
     ],
     "b": [
      {
+      "n": "Kadoom",
+      "k": 7,
+      "d": 3,
+      "a": 0,
+      "ag": "waylay",
+      "kast": 100,
+      "hs": 43,
+      "fk": 1,
+      "fd": 0
+     },
+     {
+      "n": "NIZ",
+      "k": 4,
+      "d": 2,
+      "a": 0,
+      "ag": "omen",
+      "kast": 75,
+      "hs": 50,
+      "fk": 1,
+      "fd": 1
+     },
+     {
+      "n": "Laz",
+      "k": 4,
+      "d": 3,
+      "a": 0,
+      "ag": "vyse",
+      "kast": 75,
+      "hs": 43,
+      "fk": 1,
+      "fd": 0
+     },
+     {
       "n": "PTC",
       "k": 3,
       "d": 1,
-      "a": 1,
+      "a": 2,
       "ag": "harbor",
       "kast": 100,
       "hs": 80,
@@ -638,46 +671,13 @@
       "fd": 0
      },
      {
-      "n": "NIZ",
-      "k": 3,
-      "d": 2,
-      "a": 0,
-      "ag": "omen",
-      "kast": 67,
-      "hs": 43,
-      "fk": 1,
-      "fd": 1
-     },
-     {
-      "n": "Kadoom",
-      "k": 3,
-      "d": 2,
-      "a": 0,
-      "ag": "waylay",
-      "kast": 100,
-      "hs": 60,
-      "fk": 0,
-      "fd": 0
-     },
-     {
-      "n": "Laz",
-      "k": 2,
-      "d": 2,
-      "a": 0,
-      "ag": "vyse",
-      "kast": 67,
-      "hs": 40,
-      "fk": 1,
-      "fd": 0
-     },
-     {
       "n": "Apinya",
-      "k": 0,
+      "k": 2,
       "d": 4,
-      "a": 0,
+      "a": 1,
       "ag": "sova",
-      "kast": 33,
-      "hs": 100,
+      "kast": 50,
+      "hs": 29,
       "fk": 0,
       "fd": 1
      }
@@ -703,6 +703,11 @@
      "a",
      "d",
      "c"
+    ],
+    [
+     "b",
+     "e",
+     "t"
     ]
    ],
    "rdm": "Abyss"
@@ -1659,7 +1664,7 @@
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
-   "ts": 1796819100000,
+   "ts": 1796815500000,
    "url": "https://www.vlr.gg/798092/m-m-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
    "mp": [
     {
@@ -8503,7 +8508,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796819100000
+   "ts": 1796815500000
   },
   {
    "id": "798091",
