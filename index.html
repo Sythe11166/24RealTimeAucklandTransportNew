@@ -2463,8 +2463,8 @@ function binInfo(){const d=+LS.g('binDay','-1');if(!(d>=0))return null;const dow
   const day=F5.format(new Date(Date.now()+(when==='tonight'?864e5:0)));
   const L=BINS.filter(b=>+LS.g('binF_'+b.k,b.k==='rec'?'2':b.k==='rub'?'1':'0')>0).map(b=>({...b,out:binEvery(b.k,day)}));
   return L.some(b=>b.out)?{when,L}:null}
-/* a wheelie bin drawn properly: ground shadow, a tapered body with side shading and ribs, a lid with a lip, hinge and
-   handle, a printed label with the bin's own symbol, and two wheels. The food caddy is its own small shape. */
+/* a bin drawn properly: ground shadow, a tapered body with side shading and ribs, a lid with a lip, hinge and
+   handle, and a printed label with the bin's own symbol. The food caddy is its own small shape. */
 const BSYM={rub:'<path d="M-5 -3.5h10l-1 9.5h-8z" fill="#fff"/><path d="M-6.5 -5.5h13" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-2 -7h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
   rec:'<g fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6-1.6A6 6 0 0 0-4.6-3.6"/><path d="M-5.6 1.6A6 6 0 0 0 4.6 3.6"/><path d="M-4.9-6.6-4.6-3.6-1.6-3.9M4.9 6.6 4.6 3.6 1.6 3.9"/></g>',
   food:'<path d="M0-3.5c-3.8-2.6-7.4.4-6.4 4.4.8 3.2 3.4 5.6 6.4 4.4 3 1.2 5.6-1.2 6.4-4.4 1-4-2.6-7-6.4-4.4z" fill="#fff"/><path d="M0-3.5c0-2 .8-3.4 2.4-4.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
@@ -2476,14 +2476,14 @@ const binSvg=(b,on)=>{const id='bn'+b.k;
     '<g transform="translate(32 71)"><rect x="-9.5" y="-9.5" width="19" height="19" rx="5" fill="'+b.lid2+'"/>'+BSYM[b.k]+'</g></svg>';
   return '<svg class="bnb'+(on?'':' gh')+'" viewBox="0 0 64 96"><defs><linearGradient id="'+id+'b" x1="0" x2="1"><stop offset="0" stop-color="#424852"/><stop offset=".35" stop-color="#30353d"/><stop offset=".75" stop-color="#23272e"/><stop offset="1" stop-color="#181b20"/></linearGradient>'+
     '<linearGradient id="'+id+'l" y2="1"><stop offset="0" stop-color="'+b.lid+'"/><stop offset="1" stop-color="'+b.lid2+'"/></linearGradient></defs>'+
-    '<ellipse cx="32" cy="91.5" rx="26" ry="3.4" fill="rgba(0,0,0,.38)"/>'+
+    '<g transform="translate(0 5)"><ellipse cx="32" cy="86" rx="24" ry="3.2" fill="rgba(0,0,0,.38)"/>'+
     '<path d="M9 17h46l-4.4 63.5a4.5 4.5 0 0 1-4.5 4.2H17.9a4.5 4.5 0 0 1-4.5-4.2z" fill="url(#'+id+'b)"/>'+
     '<path d="M14.4 24.5h35.2l-.6 9H15z" fill="rgba(255,255,255,.05)"/><path d="M15.4 40h33.2M15.9 48h32.2M16.4 56h31.2" stroke="rgba(255,255,255,.05)" stroke-width="1.4"/>'+
     '<path d="M11 18.2 15 80.8" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>'+
     '<rect x="5" y="9" width="54" height="10.5" rx="3.5" fill="url(#'+id+'l)"/><rect x="5" y="9" width="54" height="3.4" rx="1.7" fill="rgba(255,255,255,.34)"/><rect x="7" y="18" width="50" height="2" rx="1" fill="rgba(0,0,0,.22)"/>'+
     '<rect x="18" y="3.6" width="28" height="7" rx="3" fill="url(#'+id+'l)"/><rect x="21" y="5.2" width="22" height="2" rx="1" fill="rgba(255,255,255,.3)"/>'+
     '<g transform="translate(32 47)"><rect x="-10.5" y="-10.5" width="21" height="21" rx="5.5" fill="'+b.lid2+'"/><rect x="-10.5" y="-10.5" width="21" height="7" rx="5.5" fill="rgba(255,255,255,.12)"/>'+BSYM[b.k]+'</g>'+
-    '<circle cx="16.5" cy="86" r="6.2" fill="#121418"/><circle cx="16.5" cy="86" r="2.6" fill="#59606b"/><circle cx="47.5" cy="86" r="6.2" fill="#121418"/><circle cx="47.5" cy="86" r="2.6" fill="#59606b"/></svg>'};
+    '</g></svg>'};
 function binPage(b){if(!b)return '';
   const P={tonight:['#132a4a','#2c2a66'],early:['#b4580c','#e8862a'],today:['#155c3a','#1f8a52']}[b.when];stBg(P[0]+'f4',P[1]+'e6');
   const h=b.when==='tonight'?'Bin night':'Bins today',big=b.when==='tonight'?'Tonight':b.when==='early'?'Out by 7am':'Collection day';
