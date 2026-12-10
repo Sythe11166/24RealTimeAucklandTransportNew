@@ -124,7 +124,7 @@ body.eco .tfx i{animation:none!important}
 .bnf.off figcaption{opacity:.35}.bnf svg{flex:1;min-height:0}.bnb{height:100%;width:auto}.bnb.gh{opacity:.3}
 
 /* washing */
-#tmo .wash.great{color:#3a2203}.wash.great .sts{opacity:.8}
+
 .wdy{flex:none;display:flex;gap:1.6cqw;height:62cqh;align-items:flex-end}.wdy>div{width:7.5cqw;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.35em}
 .wdy i{width:100%;height:var(--h);border-radius:.5em;background:currentColor;opacity:.35}.wdy .on i{opacity:.95}.wdy small{font-size:max(11px,min(10cqh,3cqw));font-weight:800;opacity:.75}.wdy .on small{opacity:1}
 .whr{flex:none;position:relative;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:1fr auto;column-gap:.35cqw;width:36cqw;height:52cqh}
@@ -322,7 +322,7 @@ img.tb{background:#fff;padding:.2em}
 .sc2{display:flex;gap:.32em}
 .sc2 b{display:grid;place-items:center;min-width:1.55em;height:1.65em;border-radius:.55em;background:rgba(255,255,255,.1);font-size:1.1em;font-weight:800;font-variant-numeric:tabular-nums;opacity:.85}.sc2 b.w{background:rgba(255,255,255,.22);opacity:1}
 .ml{display:flex;align-items:center;justify-content:center;gap:.4em;font-size:.66em;font-weight:650;color:#ff9aa3;white-space:nowrap;font-variant-numeric:tabular-nums}.ml .ldot{width:6px;height:6px}
-.fv{font-style:normal;color:#ffd24a;font-size:.8em;margin-left:.2em}
+.fv{font-style:normal;color:#ffd24a;font-size:.8em;margin-left:.2em}.fv svg{width:1em;height:1em;vertical-align:-.1em}
 .vrg.bo{color:#c9cfdb;box-shadow:inset 0 0 1px 1px rgba(201,207,219,.35)}
 .tb.ev{padding:.3em}.tb.vc{background:#3a1f28;color:#ff8f99}.tb.vc b{font-size:.46em;letter-spacing:.03em}.tb.big.vc b{font-size:.8em}.tb.big{width:3.6em;height:3.6em}
 
@@ -975,7 +975,8 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nvmaps[style*="--n:5"] .nvmp small,.nvmaps[style*="--n:4"] .nvmp small{font-size:.64em;letter-spacing:0}.nvmaps[style*="--n:5"] .nvmp,.nvmaps[style*="--n:4"] .nvmp{column-gap:.22em}
 #vg .nvmp.sel,#vg .nvmaps.mhit button.sel{background:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 .15em .5em rgba(0,0,0,.25)!important}
 /* your teams: rows on the card itself, split by hairlines (no boxes) */
-.nvfav{display:flex;flex-direction:column}.nvfav .nvtab{position:static;margin:0 auto .2em;transform:none;left:auto}.nvfav .fvs{color:#ffd60a;margin-right:.4em}
+.nvfav{display:flex;flex-direction:column}.nvfav .nvtab{position:static;margin:0 auto .2em;transform:none;left:auto}.nvfav .fvs{display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-right:.45em;vertical-align:-.25em}.nvfav .fvs svg{width:100%;height:100%;color:currentColor;opacity:.85}
+.fvb{position:absolute;right:-.15em;bottom:-.08em;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--fc,#888) 85%,#0b0d12);box-shadow:0 0 0 .2em #10131a,0 .2em .5em rgba(0,0,0,.4);color:#fff}.fvb svg{width:62%;height:62%}
 .nvfl{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
 .nvfr{display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;align-items:center;gap:1em;padding:.75em .4em;border-top:1px solid rgba(255,255,255,.08)}.nvfr:first-child{border-top:0}
 .nvfr .nvlg{width:3.6em;height:3.6em}
@@ -1213,6 +1214,7 @@ main>section.g,main>section.g#bus.quiet{box-shadow:inset 0 0 0 200vmax var(--ton
 #tmo .stc,#nwbg i{box-shadow:inset 0 0 0 200vmax var(--tone,transparent)}
 #ft>.tl{box-shadow:none}
 .tb.fbk{background:none!important;box-shadow:none!important;border-radius:0!important;padding:14%!important;object-fit:contain;opacity:.9}
+.fvi{display:inline-grid;width:1.1em;height:1.1em;margin-right:.35em;vertical-align:-.18em}.fvi svg{width:100%;height:100%}.fvi.o path{fill:none;stroke:currentColor;stroke-width:1.8}
 </style>
 </head>
 <body>
@@ -1816,7 +1818,7 @@ const evNo=e=>evS(e).replace(/^(Americas?|EMEA|Pacific|China)\s+/i,'').trim()||e
 const tcol=t=>VAL.colors[t]||'hsl('+hueOf(t)+' 60% 50%)';
 const nz=n=>n.length>14?' s2':n.length>11?' s1':'';
 const agUrl=a=>{const x=VAL.agents[a];return x?x.i||x.p:'https://www.vlr.gg/img/vlr/game/agents/'+encodeURIComponent(a)+'.png'};
-const side=(n,r,lo,c,ev)=>{const nm='<span class="'+nz(sn(n)).trim()+'">'+esc(sn(n))+(isFav(n)?' <em class="fv">★</em>':'')+'</span>',bd=badge(n,VAL.logos[n],c,ev);return '<div class="vk'+(r?' r':'')+(lo?' lo':'')+'" data-team="'+esc(n)+'">'+(r?nm+bd:bd+nm)+'</div>'};
+const side=(n,r,lo,c,ev)=>{const nm='<span class="'+nz(sn(n)).trim()+'">'+esc(sn(n))+(isFav(n)?' <em class="fv">'+FSTAR+'</em>':'')+'</span>',bd=badge(n,VAL.logos[n],c,ev);return '<div class="vk'+(r?' r':'')+(lo?' lo':'')+'" data-team="'+esc(n)+'">'+(r?nm+bd:bd+nm)+'</div>'};
 const scoreC=(m,live)=>{const A=+m.sa,B=+m.sb;return '<div class="vm"><b'+(!live&&B>A?' class="lo"':'')+'>'+esc(m.sa)+'</b><i>–</i><b'+(!live&&A>B?' class="lo"':'')+'>'+esc(m.sb)+'</b></div>'};
 const mapPills=(mp,sw,big,rg)=>(!mp||!mp.length)&&!rg?'':'<div class="vmp'+(big?' big':'')+'">'+(rg||'')+(mp||[]).filter(x=>x.a!=null).map(x=>{const w=x.lv?'lv':sw&&(x.a>x.b?'a':'b')!==sw?'dm':'',A=x.a>x.b,B=x.b>x.a;return '<span class="vmx '+w+'">'+(x.lv?'<span class="ldot"></span>':'')+esc(x.n)+' <b'+(!x.lv&&B?' class="lo"':'')+'>'+x.a+'</b><span class="lo">–</span><b'+(!x.lv&&A?' class="lo"':'')+'>'+x.b+'</b>'+(!x.lv&&x.a+x.b>24?'<sup>OT</sup>':'')+'</span>'}).join('')+'</div>';
 const kda=x=>'<b class="kda'+(x.a!=null?'':' nA')+(x.k<x.d?' dn':'')+'"><i>'+x.k+'</i><s>/</s><i>'+x.d+'</i>'+(x.a!=null?'<s>/</s><i>'+x.a+'</i>':'')+'</b>';
@@ -1906,7 +1908,7 @@ const nvLogoSrc=n=>{const c=VAL.lc&&VAL.lc[n],u=VAL.logos[n];return c&&c.f&&u===
 /* the Action's cleaned copy (no backdrop, trimmed) sits straight on the card; until it exists, the original keeps its plate */
 const nvLogo=(n,ev)=>{const c=VAL.lc&&VAL.lc[n];return '<span class="nvlg">'+(c&&c.f&&VAL.logos[n]===c.u?'<img class="nvli'+(c.p?' p':'')+'" src="'+esc(c.f)+'" alt="" decoding="async">':badge(n,VAL.logos[n],'',ev,1))+'</span>'};
 const nvRk=n=>{const k=VAL.teams[n]&&VAL.teams[n].rk;return k&&k.n?'#'+k.n+(k.rg?' '+String(k.rg).replace(/^Asia-Pacific$/,'Pacific'):''):''};
-const nvTeam=(n,ev,dim,named,x)=>'<div class="nvtm'+(dim?' dim':'')+'" data-team="'+esc(n)+'">'+nvLogo(n,ev)+(named===false?'':'<small>'+esc(sn(n))+(isFav(n)?' <em class="fv">★</em>':'')+'</small><span class="nvsub">'+esc(nvRk(n))+'</span>')+(x||'')+'</div>';
+const nvTeam=(n,ev,dim,named,x)=>'<div class="nvtm'+(dim?' dim':'')+'" data-team="'+esc(n)+'">'+nvLogo(n,ev)+(named===false?'':'<small>'+esc(sn(n))+(isFav(n)?' <em class="fv">'+FSTAR+'</em>':'')+'</small><span class="nvsub">'+esc(nvRk(n))+'</span>')+(x||'')+'</div>';
 /* two teams with near-identical colours would blur together, so the second side is nudged round the colour wheel */
 const hexHsl=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(c||'').trim());if(!m){const h=/hsl\(\s*([\d.]+)/.exec(c);return h?[+h[1],60,50]:null}const n=parseInt(m[1],16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
   if(!d)return[0,0,l*100];const s2=d/(1-Math.abs(2*l-1));let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,s2*100,l*100]};
@@ -1973,11 +1975,13 @@ const nvFavSt=(s,big)=>!s?'<small>No matches soon</small>':s.k==='live'?'<span c
   s.k==='next'?'<b class="num">'+esc(favWhen(s.ts))+'</b><small>vs '+esc(sn(s.o))+'</small>':'<b class="num '+(s.w?'fw':'fl')+'">'+(s.w?'Won ':'Lost ')+s.x+'–'+s.y+'</b><small>vs '+esc(sn(s.o))+(s.ts?' · '+esc(nzDay(s.ts)):'')+'</small>';
 const favWhen=ts=>{const d=nzDay(ts),t=new Date(ts).toLocaleTimeString('en-NZ',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:TZ}).replace(/\s/g,'').toLowerCase().replace(/:00(?=[ap]m)/,'');return (d==='Today'||d==='Tomorrow'?d:new Date(ts).toLocaleDateString('en-NZ',{weekday:'short',timeZone:TZ}))+' '+t};
 const nvFavDots=f=>f.length?'<span class="nvfd">'+f.map(w=>'<i class="'+(w?'w':'l')+'"></i>').join('')+'</span>':'';
+/* the favourite mark: a soft, rounded star drawn to match the other icons (not the ★ character) */
+const FSTAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6c.4 0 .8.2 1 .6l2.1 4.3 4.7.7c.9.1 1.2 1.2.6 1.8l-3.4 3.3.8 4.7c.2.9-.8 1.5-1.6 1.1L12 18l-4.2 2.2c-.8.4-1.8-.2-1.6-1.1l.8-4.7-3.4-3.3c-.6-.6-.3-1.7.6-1.8l4.7-.7L11 4.2c.2-.4.6-.6 1-.6z" fill="currentColor"/></svg>';
 function nvFav(L){const one=L.length===1;
   if(one){const t=L[0],s=t.st,lab=!s?'':s.k==='live'?'Live now':s.k==='next'?'Next':'Last match';
-    return '<div class="vgp nvc nvfav one"><div class="nvtab nvst"><b class="fvs">★</b>Your team</div><div class="nvf1"><span class="nvlg" data-team="'+esc(t.n)+'">'+nvLogo(t.n)+'</span><div class="nvf1t"><b>'+esc(sn(t.n))+'</b><small>'+esc(t.rk)+nvFavDots(t.f)+'</small>'+
+    return '<div class="vgp nvc nvfav one" style="--fc:'+tcol(t.n)+'"><div class="nvtab nvst"><b class="fvs">'+FSTAR+'</b>Your team</div><div class="nvf1"><span class="nvlg" data-team="'+esc(t.n)+'">'+nvLogo(t.n)+'<i class="fvb">'+FSTAR+'</i></span><div class="nvf1t"><b>'+esc(sn(t.n))+'</b><small>'+esc(t.rk)+nvFavDots(t.f)+'</small>'+
       (s?'<div class="nvf1s"><em>'+lab+'</em><div>'+nvFavSt(s,1)+'</div></div>':'')+'</div></div></div>'}
-  return '<div class="vgp nvc nvfav"><div class="nvtab nvst"><b class="fvs">★</b>Your teams</div><div class="nvfl">'+L.map(t=>'<div class="nvfr'+(t.st&&t.st.k==='live'?' lv':'')+'" data-team="'+esc(t.n)+'">'+nvLogo(t.n)+'<div class="nvfn"><b>'+esc(sn(t.n))+'</b><small>'+esc(t.rk)+nvFavDots(t.f)+'</small></div><div class="nvfs">'+nvFavSt(t.st)+'</div></div>').join('')+'</div></div>'}
+  return '<div class="vgp nvc nvfav"><div class="nvtab nvst"><b class="fvs">'+FSTAR+'</b>Your teams</div><div class="nvfl">'+L.map(t=>'<div class="nvfr'+(t.st&&t.st.k==='live'?' lv':'')+'" data-team="'+esc(t.n)+'">'+nvLogo(t.n)+'<div class="nvfn"><b>'+esc(sn(t.n))+'</b><small>'+esc(t.rk)+nvFavDots(t.f)+'</small></div><div class="nvfs">'+nvFavSt(t.st)+'</div></div>').join('')+'</div></div>'}
 /* 3. result: map pills, final score, MVP in their agent's colours */
 function nvMvp(m){const P={};(m.sm||[]).forEach(s=>[['pa',m.a],['pb',m.b]].forEach(([k,t])=>(s[k]||[]).forEach(p=>{const q=P[p.n]||(P[p.n]={n:p.n,t,k:0,r:0,c:0,ag:{}});q.k+=p.k||0;if(p.r!=null){q.r+=p.r;q.c++}if(p.ag)q.ag[p.ag]=(q.ag[p.ag]||0)+1})));
   const L=Object.values(P).filter(p=>p.c).map(p=>({...p,r:p.r/p.c,ag:Object.entries(p.ag).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0]}));
@@ -1991,7 +1995,7 @@ function nvResult(m){const A=+m.sa,B=+m.sb,maps=m.sm&&m.sm.length?m.sm.map(x=>({
 /* 4. the wide live view: both teams' players either side of the score */
 const nvPl=(p,c,r)=>{if(!p||!p.length)return '';const top=Math.max(...p.map(x=>x.k||0));
   return p.map(x=>'<div class="nvpr'+((x.k||0)===top?' top':'')+'"><span class="nvag">'+(x.ag?'<img src="'+esc(agUrl(x.ag))+'" alt="" loading="lazy" decoding="async">':'')+'</span><em>'+esc(x.n)+'</em><span class="k num">'+(x.k??'–')+'<s> / </s>'+(x.d??'–')+(x.a!=null?'<s> / </s>'+x.a:'')+'</span></div>').join('')};
-const nvSide=(m,t,r,pl,x)=>'<div class="nvpp'+(r?' r':'')+'" style="--c:var(--'+(r?'B':'A')+')"><div class="nvpph">'+'<span class="nvtn" data-team="'+esc(t)+'">'+nvLogo(t,m.ev)+'<b>'+esc(sn(t))+(isFav(t)?' <em class="fv">★</em>':'')+'</b></span><span class="kd">K / D / A</span>'+(x||'')+'</div>'+(pl&&pl.length?nvPl(pl,0,r):'<div class="nvnote">Players appear once the map starts</div>')+'</div>';
+const nvSide=(m,t,r,pl,x)=>'<div class="nvpp'+(r?' r':'')+'" style="--c:var(--'+(r?'B':'A')+')"><div class="nvpph">'+'<span class="nvtn" data-team="'+esc(t)+'">'+nvLogo(t,m.ev)+'<b>'+esc(sn(t))+(isFav(t)?' <em class="fv">'+FSTAR+'</em>':'')+'</b></span><span class="kd">K / D / A</span>'+(x||'')+'</div>'+(pl&&pl.length?nvPl(pl,0,r):'<div class="nvnote">Players appear once the map starts</div>')+'</div>';
 function nvWide(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp[li],vt=m.vt||[];
   const vl=vt.length?'<div class="nvvt"><b>Veto</b> · '+vt.map(v=>v[0]==='d'?'Decider '+esc(v[2]):esc(abbr(v[1]))+(v[0]==='x'?' ban ':' pick ')+esc(v[2])).join(' · ')+'</div>':'';
   return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,m.pl&&m.pl.a)+'<div class="nvwm">'+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)+(m.bo?' · Bo'+m.bo:'')),{named:false,st:nvLiveSt(m)})+nvMaps(m)+nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true)+vl+'</div>'+nvSide(m,m.b,1,m.pl&&m.pl.b,TK.lv===m.id?closeBtn(m.id):'')+'</div>'}
@@ -1999,7 +2003,7 @@ function nvWide(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp
 function nvWidePost(m,i){const s=m.sm[i],A=+m.sa,B=+m.sb,maps=m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'}));
   return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,s.pa)+'<div class="nvwm">'+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)),{named:false,dimA:B>A,dimB:A>B,st:'Final'})+nvMaps(m,maps,{hit:1,sel:i})+nvRounds(m,s.rd,s.n,i+1,false)+nvMvpHtml(m)+'</div>'+nvSide(m,m.b,1,s.pb,closeBtn(m.id))+'</div>'}
 rotor('vg','vgb','vgd',p=>(vgGlow(p),p.t==='k'?(p.pm!=null?nvWidePost(p.d,p.pm):nvWide(p.d)):p.t==='l'?nvLive(p.d):p.t==='n'?nvNext(p.d):p.t==='f'?nvResult(p.d):p.t==='y'?nvFav(p.d):emptyHtml(p)),11000,{morph:vgMorph,dwell:p=>p&&p.t==='l'&&VG.focus?44000:p&&(p.t==='n'||p.t==='f')?15000:11000});
-function vgGlow(p){requestAnimationFrame(vgPost);const e=$('vg'),nv=['l','n','f','k','y'].includes(p.t);if(p.t==='y'&&p.d&&p.d[0]){e.style.setProperty('--ca','#c9a227');e.style.setProperty('--cb',tcol(p.d[(p.d.length>1?1:0)].n))}e.classList.toggle('nvbg',nv);e.classList.toggle('nvtop',p.t==='l'||p.t==='f');e.classList.toggle('lvg',false&&nv);if(nv&&p.d&&p.d.a){const c=nvPair(p.d);e.style.setProperty('--ca',c[0]);e.style.setProperty('--cb',c[1])}}
+function vgGlow(p){requestAnimationFrame(vgPost);const e=$('vg'),nv=['l','n','f','k','y'].includes(p.t);if(p.t==='y'&&p.d&&p.d[0]){const c0=tcol(p.d[0].n);e.style.setProperty('--ca',c0);e.style.setProperty('--cb',p.d.length>1?tcol(p.d[1].n):c0)}e.classList.toggle('nvbg',nv);e.classList.toggle('nvtop',p.t==='l'||p.t==='f');e.classList.toggle('lvg',false&&nv);if(nv&&p.d&&p.d.a){const c=nvPair(p.d);e.style.setProperty('--ca',c[0]);e.style.setProperty('--cb',c[1])}}
 function tickCountdowns(){document.querySelectorAll('.cdn').forEach(e=>{const t=+e.dataset.ts;e.textContent=t<Date.now()?'starting':'in '+cdTxt(t)});document.querySelectorAll('.nvcd').forEach(e=>{const h=nvCdHtml(+e.dataset.ts);if(e.innerHTML!==h)e.innerHTML=h})}
 const focusReg=()=>LS.g('vreg','');
 function valFilter(){const g=focusReg();VAL.live=!g?VAL.liveAll:VAL.liveAll.filter(m=>{const k=regK(m.ev);return isFav(m.a)||isFav(m.b)||!k||k[1]===g||k[1]==='ma'||k[1]==='ch'})}
@@ -2046,7 +2050,8 @@ function valRender(){
     const gone=new Set([...VAL.liveAll,...VAL.res].map(m=>m.id)),UPS=[...VAL.up,...VAL.fu.filter(f=>!VAL.up.some(u=>u.id===f.id))].filter(m=>!gone.has(m.id)&&m.ts>Date.now()-36e5),fv=m=>isFav(m.a)||isFav(m.b);
     const nx=(fa&&UPS.filter(fv).sort((x,y)=>x.ts-y.ts)[0])||UPS.sort((x,y)=>x.ts-y.ts)[0];
     const RS=VAL.res.slice().sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)),rs=(fa&&RS.find(fv))||RS[0];
-    if(rs)P.push({t:'f',d:rs});if(nx)P.push({t:'n',d:nx});
+    const nxAll=UPS.slice().sort((x,y)=>x.ts-y.ts)[0];
+    if(rs)P.push({t:'f',d:rs});if(nx)P.push({t:'n',d:nx});if(nxAll&&nx&&nxAll.id!==nx.id)P.push({t:'n',d:nxAll});
     const fd=favData(UPS,RS);if(fd.length)P.push({t:'y',d:fd});
   }
   if(!P.length)P.push({t:'e',h:VAL.err?'Valorant data unavailable':'No VCT matches scheduled',msg:VAL.err||'Probably between events. This updates automatically.'});
@@ -2151,7 +2156,7 @@ const vdTabs=(tabs,cur)=>'<div class="vdt">'+tabs.map(([k,l])=>'<button type="bu
 const nzDay=ts=>{const d=F5.format(new Date(ts)),t=F5.format(new Date()),tm=F5.format(new Date(Date.now()+864e5));return d===t?'Today':d===tm?'Tomorrow':new Date(ts).toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'short',timeZone:TZ})};
 const nzTime=ts=>new Date(ts).toLocaleTimeString('en-NZ',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:TZ}).replace(/\s/g,'').toLowerCase();
 const tdot=n=>'<i class="tdt" style="background:'+tcol(n)+'"></i>';
-const tname=n=>'<span class="tnm" data-team="'+esc(n)+'">'+esc(sn(n))+(isFav(n)?' <em class="fv">★</em>':'')+'</span>';
+const tname=n=>'<span class="tnm" data-team="'+esc(n)+'">'+esc(sn(n))+(isFav(n)?' <em class="fv">'+FSTAR+'</em>':'')+'</span>';
 
 /* 1. full match stats: per map scoreboard, halves, round timeline, veto */
 function vdFind(id){return [...VAL.liveAll,...VAL.res].find(m=>m.id===id)}
@@ -2182,7 +2187,7 @@ function vdMatch(){const m=vdFind(VD.a);if(!m){vdHead('Match','Finished');return
 /* 2. team page */
 function vdTeam(n){const t=VAL.teams[n],nx=[...VAL.liveAll.filter(m=>m.a===n||m.b===n).map(m=>({...m,lv:1})),...VAL.fu.filter(m=>(m.a===n||m.b===n)&&m.ts>Date.now())][0];
   const rk=t&&t.rk?'#'+t.rk.n+' '+esc(t.rk.rg)+' · '+t.rk.w+'W–'+t.rk.l+'L':'';
-  let h=vdHead(sn(n),rk||'Team','',badge(n,VAL.logos[n],'',''))+'<div class="vdb"><div class="vdtm">'+badge(n,VAL.logos[n],'','',1)+'<div><b>'+esc(n)+(isFav(n)?' <em class="fv">★</em>':'')+'</b>'+(t&&t.rk?'<span>Rating '+esc(t.rk.rt)+'</span>':'')+'</div><button type="button" class="vfb'+(isFav(n)?' on':'')+'" data-fav="'+esc(n)+'">'+(isFav(n)?'★ Your team':'☆ Add to your teams')+'</button></div>';
+  let h=vdHead(sn(n),rk||'Team','',badge(n,VAL.logos[n],'',''))+'<div class="vdb"><div class="vdtm">'+badge(n,VAL.logos[n],'','',1)+'<div><b>'+esc(n)+(isFav(n)?' <em class="fv">'+FSTAR+'</em>':'')+'</b>'+(t&&t.rk?'<span>Rating '+esc(t.rk.rt)+'</span>':'')+'</div><button type="button" class="vfb'+(isFav(n)?' on':'')+'" data-fav="'+esc(n)+'">'+(isFav(n)?'<i class="fvi">'+FSTAR+'</i>Your team':'<i class="fvi o">'+FSTAR+'</i>Add to your teams')+'</button></div>';
   if(nx){const o=nx.a===n?nx.b:nx.a;h+='<h6>'+(nx.lv?'Playing now':'Next match')+'</h6><div class="vdrow">'+(nx.lv?'<span class="ldot"></span>':'<span class="vdtm2">'+esc(nzDay(nx.ts))+' '+esc(nzTime(nx.ts))+'</span>')+'vs '+tname(o)+'<em>'+esc(evNo(nx.ev))+'</em></div>'}
   if(!t)return h+'<p class="vde">The rest of this team’s page arrives with the next data update (a few minutes).</p></div>';
   if(t.rs&&t.rs.length)h+='<h6>Last '+t.rs.length+' results</h6><div class="vdrs">'+t.rs.map(r=>'<div class="'+(r.w?'w':'l')+'"><b>'+(r.w?'W':'L')+'</b><span>'+esc(r.s)+'</span>'+tname(r.o)+'</div>').join('')+'</div>';
@@ -2510,7 +2515,7 @@ function washInfo(){const W=IS.W;if(!W||!W.dd)return null;const dow=nowDow(),m=n
   if(m>=960)return null;return{mode:'day',s:sc,w:windW(t.w),until,H:H.map(x=>({hr:x.hr,q:dry(x)?(x.hu<65?2:1):0})),hrNow}}
 const teeSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.6 3.2 4 5.4a1 1 0 0 0-.5 1.2l1 3a1 1 0 0 0 1.3.6l1.2-.5V19a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 17 19v-9.3l1.2.5a1 1 0 0 0 1.3-.6l1-3a1 1 0 0 0-.5-1.2l-4.6-2.2a3.6 3.6 0 0 1-6.8 0z"/></svg>';
 function washPage(w){if(!w)return '';const sc=w.mode==='wk'?w.best.s:w.s,lb=washLab(sc);
-  const P={great:['#f6b53a','#ff8f2c'],good:['#2f86d8','#58b4f0'],slow:['#5d6f85','#8597ad'],poor:['#2a3445','#46546a']}[lb[1]];stBg(P[0]+'f4',P[1]+'e6');
+  const P={great:['#0f6b6e','#2aa39b'],good:['#245c9e','#4a8fd0'],slow:['#4b5a6e','#6f8096'],poor:['#262f3e','#3d4859']}[lb[1]];   /* fresh teal for great, sky for good, slate for slow */stBg(P[0]+'f4',P[1]+'e6');
   if(w.mode==='wk'){const L=w.L;
     return '<div class="stc wash '+lb[1]+'"><div class="sth">'+teeSvg+'Washing this weekend</div><div class="stm"><div><div class="stb">'+(w.best.s>=55?esc(w.best.n):'Indoors')+'</div><div class="sts">'+(w.best.s>=55?lb[0]+' · '+w.best.w:'No good drying days')+'</div></div>'+
       '<div class="wdy">'+L.map(x=>'<div class="'+(x===w.best&&x.s>=55?'on':'')+'"><i style="--h:'+Math.max(8,x.s)+'%"></i><small>'+x.n.slice(0,3)+'</small></div>').join('')+'</div></div></div>'}
