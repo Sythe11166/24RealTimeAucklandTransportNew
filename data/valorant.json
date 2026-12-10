@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:54:24.386Z",
+ "updated": "2026-12-10T12:56:01.605Z",
  "live": [
   {
    "id": "798094",
@@ -323,41 +323,41 @@
     "a": [
      {
       "n": "13RD",
-      "k": 17,
-      "d": 11,
+      "k": 18,
+      "d": 12,
       "a": 7,
       "ag": "neon",
       "kast": 80,
-      "hs": 40,
+      "hs": 36,
       "fk": 4,
       "fd": 2
      },
      {
       "n": "tesseract",
       "k": 13,
-      "d": 9,
-      "a": 1,
+      "d": 10,
+      "a": 2,
       "ag": "sova",
       "kast": 73,
-      "hs": 67,
+      "hs": 63,
       "fk": 2,
       "fd": 1
      },
      {
       "n": "Hotsauz",
       "k": 12,
-      "d": 5,
+      "d": 6,
       "a": 1,
       "ag": "cypher",
       "kast": 80,
-      "hs": 50,
+      "hs": 48,
       "fk": 0,
       "fd": 1
      },
      {
       "n": "marky",
       "k": 12,
-      "d": 8,
+      "d": 9,
       "a": 7,
       "ag": "brimstone",
       "kast": 87,
@@ -368,37 +368,48 @@
      {
       "n": "Wild0reoo",
       "k": 7,
-      "d": 9,
-      "a": 8,
+      "d": 10,
+      "a": 9,
       "ag": "kayo",
       "kast": 67,
-      "hs": 64,
+      "hs": 60,
       "fk": 2,
-      "fd": 1
+      "fd": 2
      }
     ],
     "b": [
      {
       "n": "Kadoom",
-      "k": 16,
+      "k": 19,
       "d": 14,
       "a": 2,
       "ag": "neon",
       "kast": 73,
-      "hs": 30,
+      "hs": 31,
       "fk": 4,
       "fd": 0
      },
      {
       "n": "Apinya",
-      "k": 8,
-      "d": 12,
-      "a": 2,
+      "k": 9,
+      "d": 13,
+      "a": 3,
       "ag": "sage",
       "kast": 53,
-      "hs": 29,
-      "fk": 1,
+      "hs": 28,
+      "fk": 2,
       "fd": 5
+     },
+     {
+      "n": "Laz",
+      "k": 8,
+      "d": 12,
+      "a": 3,
+      "ag": "cypher",
+      "kast": 67,
+      "hs": 39,
+      "fk": 0,
+      "fd": 2
      },
      {
       "n": "PTC",
@@ -410,17 +421,6 @@
       "hs": 50,
       "fk": 1,
       "fd": 0
-     },
-     {
-      "n": "Laz",
-      "k": 7,
-      "d": 12,
-      "a": 3,
-      "ag": "cypher",
-      "kast": 67,
-      "hs": 42,
-      "fk": 0,
-      "fd": 2
      },
      {
       "n": "NIZ",
@@ -8125,7 +8125,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796907065450,
+  "at": 1796907360252,
   "r": [
    {
     "r": "Upper Quarterfinals",
