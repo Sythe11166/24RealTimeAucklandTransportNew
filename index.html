@@ -123,6 +123,12 @@ body.eco .tfx i{animation:none!important}
 .bnf{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;gap:.25em}.bnf figcaption{font-size:max(10px,min(7cqh,3.4cqw));font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.78;white-space:nowrap}
 .bnf.off figcaption{opacity:.35}.bnf svg{flex:1;min-height:0}.bnb{height:100%;width:auto}.bnb.gh{opacity:.3}
 
+/* washing: a great drying day is deep blue with the orange as the accent (the drying hours, the subtitle, the icon)
+   and a faint warm wash from the top-right, instead of a whole card of orange. */
+#tmo .wash.great::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(200deg,rgba(255,150,60,.16),transparent 55%)}
+#tmo .wash.great>*{position:relative;z-index:1}
+#tmo .wash.great .sts{color:#ffcf9e}#tmo .wash.great .sth svg{color:#ffb25c}
+#tmo .wash.great .whr i,#tmo .wash.great .wdy i{background:#c9d4f0}#tmo .wash.great .whr i.q2,#tmo .wash.great .wdy .on i{background:linear-gradient(#ffc27a,#ff9a3c)}
 /* washing */
 
 .wdy{flex:none;display:flex;gap:1.6cqw;height:62cqh;align-items:flex-end}.wdy>div{width:7.5cqw;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.35em}
@@ -2515,7 +2521,7 @@ function washInfo(){const W=IS.W;if(!W||!W.dd)return null;const dow=nowDow(),m=n
   if(m>=960)return null;return{mode:'day',s:sc,w:windW(t.w),until,H:H.map(x=>({hr:x.hr,q:dry(x)?(x.hu<65?2:1):0})),hrNow}}
 const teeSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.6 3.2 4 5.4a1 1 0 0 0-.5 1.2l1 3a1 1 0 0 0 1.3.6l1.2-.5V19a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 17 19v-9.3l1.2.5a1 1 0 0 0 1.3-.6l1-3a1 1 0 0 0-.5-1.2l-4.6-2.2a3.6 3.6 0 0 1-6.8 0z"/></svg>';
 function washPage(w){if(!w)return '';const sc=w.mode==='wk'?w.best.s:w.s,lb=washLab(sc);
-  const P={great:['#a8571a','#dc8f3d'],good:['#2f86d8','#58b4f0'],slow:['#5d6f85','#8597ad'],poor:['#2a3445','#46546a']}[lb[1]];   /* great: the same warm orange, deeper and softer so it sits with the page instead of glaring */stBg(P[0]+'f4',P[1]+'e6');
+  const P={great:['#121a33','#1d2a52'],good:['#2f86d8','#58b4f0'],slow:['#5d6f85','#8597ad'],poor:['#2a3445','#46546a']}[lb[1]];   /* great: the same warm orange, deeper and softer so it sits with the page instead of glaring */stBg(P[0]+'f4',P[1]+'e6');
   if(w.mode==='wk'){const L=w.L;
     return '<div class="stc wash '+lb[1]+'"><div class="sth">'+teeSvg+'Washing this weekend</div><div class="stm"><div><div class="stb">'+(w.best.s>=55?esc(w.best.n):'Indoors')+'</div><div class="sts">'+(w.best.s>=55?lb[0]+' · '+w.best.w:'No good drying days')+'</div></div>'+
       '<div class="wdy">'+L.map(x=>'<div class="'+(x===w.best&&x.s>=55?'on':'')+'"><i style="--h:'+Math.max(8,x.s)+'%"></i><small>'+x.n.slice(0,3)+'</small></div>').join('')+'</div></div></div>'}
