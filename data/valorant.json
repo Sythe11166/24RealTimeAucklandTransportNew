@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:39:57.004Z",
+ "updated": "2026-12-10T09:41:34.963Z",
  "live": [
   {
    "id": "798093",
@@ -20,7 +20,7 @@
     },
     {
      "n": "Sunset",
-     "a": 2,
+     "a": 3,
      "b": 8,
      "st": "l"
     },
@@ -350,43 +350,43 @@
      {
       "n": "Nexi",
       "k": 11,
-      "d": 9,
+      "d": 10,
       "a": 0,
       "ag": "chamber",
-      "kast": 70,
+      "kast": 64,
       "hs": 37,
       "fk": 1,
       "fd": 0
      },
      {
-      "n": "Georggyyy",
-      "k": 7,
-      "d": 9,
-      "a": 4,
-      "ag": "sage",
-      "kast": 60,
-      "hs": 25,
-      "fk": 1,
-      "fd": 2
-     },
-     {
       "n": "Mojer",
-      "k": 6,
+      "k": 9,
       "d": 10,
       "a": 2,
       "ag": "neon",
-      "kast": 70,
-      "hs": 29,
+      "kast": 73,
+      "hs": 37,
       "fk": 3,
       "fd": 0
+     },
+     {
+      "n": "Georggyyy",
+      "k": 7,
+      "d": 10,
+      "a": 4,
+      "ag": "sage",
+      "kast": 64,
+      "hs": 24,
+      "fk": 1,
+      "fd": 2
      },
      {
       "n": "Papi",
       "k": 3,
       "d": 10,
-      "a": 1,
+      "a": 2,
       "ag": "omen",
-      "kast": 20,
+      "kast": 27,
       "hs": 13,
       "fk": 1,
       "fd": 2
@@ -394,10 +394,10 @@
      {
       "n": "2GE",
       "k": 2,
-      "d": 9,
+      "d": 10,
       "a": 3,
       "ag": "sova",
-      "kast": 50,
+      "kast": 45,
       "hs": 7,
       "fk": 1,
       "fd": 0
@@ -410,19 +410,19 @@
       "d": 6,
       "a": 2,
       "ag": "cypher",
-      "kast": 80,
+      "kast": 82,
       "hs": 33,
       "fk": 2,
       "fd": 0
      },
      {
       "n": "thyy",
-      "k": 11,
-      "d": 7,
+      "k": 13,
+      "d": 8,
       "a": 1,
       "ag": "raze",
-      "kast": 90,
-      "hs": 45,
+      "kast": 91,
+      "hs": 39,
       "fk": 0,
       "fd": 0
      },
@@ -432,32 +432,32 @@
       "d": 8,
       "a": 3,
       "ag": "neon",
-      "kast": 60,
+      "kast": 64,
       "hs": 48,
       "fk": 1,
       "fd": 5
      },
      {
-      "n": "Sushiboys",
-      "k": 5,
-      "d": 4,
-      "a": 1,
-      "ag": "omen",
-      "kast": 80,
-      "hs": 33,
-      "fk": 0,
-      "fd": 0
-     },
-     {
       "n": "foxz",
-      "k": 4,
-      "d": 4,
+      "k": 5,
+      "d": 5,
       "a": 4,
       "ag": "fade",
-      "kast": 60,
-      "hs": 36,
+      "kast": 64,
+      "hs": 38,
       "fk": 1,
       "fd": 2
+     },
+     {
+      "n": "Sushiboys",
+      "k": 5,
+      "d": 5,
+      "a": 2,
+      "ag": "omen",
+      "kast": 82,
+      "hs": 27,
+      "fk": 0,
+      "fd": 0
      }
     ]
    },
@@ -516,6 +516,11 @@
      "b",
      "e",
      "t"
+    ],
+    [
+     "a",
+     "e",
+     "c"
     ]
    ],
    "rdm": "Sunset"
@@ -8035,7 +8040,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796895393877,
+  "at": 1796895693602,
   "r": [
    {
     "r": "Upper Quarterfinals",
