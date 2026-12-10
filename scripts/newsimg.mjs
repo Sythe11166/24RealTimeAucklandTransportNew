@@ -47,7 +47,7 @@ const links = new Set(), fromFeed = {};
 for (const f of FEEDS) {
   try {
     const x = await fetchT(f);
-    [...x.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 12).forEach(m => {
+    [...x.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)].slice(0, 12).forEach(m => {
       const lm = m[1].match(/<link>([\s\S]*?)<\/link>/); if (!lm) return;
       const l = dec(lm[1].replace(/<!\[CDATA\[|\]\]>/g, '')); links.add(l);
       // Greater Auckland's site blocks GitHub's servers (403), but its feed carries the post's pictures:
@@ -63,7 +63,7 @@ for (const [f, src, all] of TFEEDS) {
   try {
     const x = await fetchT(f);
     let n = 0;
-    for (const m of [...x.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 40)) {
+    for (const m of [...x.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)].slice(0, 40)) {
       const g = re => { const r = m[1].match(re); return r ? dec(r[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim() : ''; };
       const l = g(/<link>([\s\S]*?)<\/link>/), t = g(/<title>([\s\S]*?)<\/title>/), d = g(/<description>([\s\S]*?)<\/description>/), p = Date.parse(g(/<pubDate>([\s\S]*?)<\/pubDate>/)) || 0;
       if (!l || !t || (p && Date.now() - p > 7 * 864e5)) continue;
@@ -74,7 +74,8 @@ for (const [f, src, all] of TFEEDS) {
       if (u && !/gravatar|emoji|\/smilies\/|feeds\.feedburner|\.svg(\?|$)/i.test(u)) fromFeed[l] = u;
       links.add(l); tItems.push({ t, d: d.slice(0, 300), l, src, ts: p }); n++;
     }
-    console.log('transport:', src, n, 'stories');
+    const all = (x.match(/<item[\s>]/g) || []).length;
+    console.log('transport:', src, n, 'stories of', all, 'in the feed', all ? '' : '(not a feed: ' + x.slice(0, 80).replace(/\s+/g, ' ') + ')');
   } catch (e) { console.log('transport feed failed', src, e.message); }
 }
 try {
