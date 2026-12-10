@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T08:34:32.582Z",
+ "updated": "2026-12-10T08:36:12.305Z",
  "live": [
   {
    "id": "798093",
@@ -14,7 +14,7 @@
    "mp": [
     {
      "n": "Haven",
-     "a": 8,
+     "a": 9,
      "b": 4,
      "st": "l"
     },
@@ -78,10 +78,21 @@
       "d": 8,
       "a": 2,
       "ag": "killjoy",
-      "kast": 67,
+      "kast": 69,
       "hs": 26,
       "fk": 1,
       "fd": 2
+     },
+     {
+      "n": "Papi",
+      "k": 12,
+      "d": 7,
+      "a": 10,
+      "ag": "omen",
+      "kast": 85,
+      "hs": 33,
+      "fk": 2,
+      "fd": 1
      },
      {
       "n": "Mojer",
@@ -89,7 +100,7 @@
       "d": 10,
       "a": 1,
       "ag": "neon",
-      "kast": 58,
+      "kast": 54,
       "hs": 18,
       "fk": 1,
       "fd": 0
@@ -98,32 +109,21 @@
       "n": "2GE",
       "k": 9,
       "d": 7,
-      "a": 1,
+      "a": 2,
       "ag": "sova",
-      "kast": 75,
-      "hs": 39,
+      "kast": 77,
+      "hs": 37,
       "fk": 2,
       "fd": 0
      },
      {
-      "n": "Papi",
-      "k": 8,
-      "d": 7,
-      "a": 10,
-      "ag": "omen",
-      "kast": 83,
-      "hs": 27,
-      "fk": 1,
-      "fd": 1
-     },
-     {
       "n": "Nexi",
       "k": 8,
-      "d": 8,
-      "a": 3,
+      "d": 9,
+      "a": 4,
       "ag": "viper",
-      "kast": 67,
-      "hs": 26,
+      "kast": 69,
+      "hs": 24,
       "fk": 2,
       "fd": 3
      }
@@ -135,29 +135,29 @@
       "d": 9,
       "a": 5,
       "ag": "omen",
-      "kast": 75,
+      "kast": 69,
       "hs": 30,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "garnetS",
-      "k": 11,
-      "d": 9,
+      "k": 12,
+      "d": 11,
       "a": 1,
       "ag": "neon",
-      "kast": 83,
+      "kast": 85,
       "hs": 21,
       "fk": 3,
-      "fd": 2
+      "fd": 3
      },
      {
       "n": "thyy",
       "k": 9,
-      "d": 11,
+      "d": 12,
       "a": 2,
       "ag": "waylay",
-      "kast": 67,
+      "kast": 69,
       "hs": 50,
       "fk": 3,
       "fd": 0
@@ -165,11 +165,11 @@
      {
       "n": "KRX",
       "k": 4,
-      "d": 10,
+      "d": 11,
       "a": 7,
       "ag": "cypher",
-      "kast": 92,
-      "hs": 33,
+      "kast": 85,
+      "hs": 31,
       "fk": 0,
       "fd": 2
      },
@@ -179,7 +179,7 @@
       "d": 9,
       "a": 5,
       "ag": "sova",
-      "kast": 58,
+      "kast": 54,
       "hs": 33,
       "fk": 0,
       "fd": 3
@@ -251,6 +251,11 @@
      "a",
      "e",
      "t"
+    ],
+    [
+     "a",
+     "e",
+     "c"
     ]
    ],
    "rdm": "Haven"
@@ -7744,7 +7749,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796891472304,
+  "at": 1796891768672,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -8242,7 +8247,7 @@
   }
  ],
  "rd": [],
- "rdt": 1796890480737,
+ "rdt": 1796891772302,
  "teams": {
   "FUEGO": {
    "u": "/team/17252/fuego",
@@ -10829,7 +10834,7 @@
  "patch": {
   "p": "13.11",
   "ts": 1795481049000,
-  "chk": 1796888132689,
+  "chk": 1796891770095,
   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/"
  }
 }
