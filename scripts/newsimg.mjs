@@ -22,7 +22,7 @@ const TFEEDS = [
   ['https://www.stuff.co.nz/rss', 'Stuff'],
   ['https://www.rnz.co.nz/rss/national.xml', 'RNZ'], ['https://www.rnz.co.nz/rss/ldr.xml', 'RNZ'], ['https://www.rnz.co.nz/rss/business.xml', 'RNZ'],
 ];
-const TRX = /\b(Auckland Transport|NZTA|Waka Kotahi|KiwiRail|City Rail Link|CRL|light rail|busway|bus(es)?\b|bus lane|bus stop|public transport|commuter|AT HOP|Motu Move|train(s)?\b|rail(way)?\b|ferr(y|ies)|cycleway|cycle lane|bike lane|motorway|road toll|congestion charg|Interislander|transport minister|Chris Bishop|transport)\b/i;
+const TRX = /\b(Auckland Transport|NZTA|Waka Kotahi|KiwiRail|City Rail Link|CRL|light rail|busway|bus lanes?|bus stops?|bus drivers?|bus services?|bus routes?|buses|public transport|commuters?|AT HOP|Motu Move|railway|rail (line|network|link|service)s?|passenger rail|trains\b|train (station|line|service)s?|ferr(y|ies)|cycleways?|cycle lanes?|bike lanes?|motorways?|road tolls?|congestion charg\w*|Interislander|transport minister|transport agency|transport plan)\b/i;
 const tItems = [];
 const MARK = '/tmp/newsimg.last';
 try { if (Date.now() - +fs.readFileSync(MARK, 'utf8') < 8 * 60e3 && !process.argv.includes('--force')) { console.log('news images: checked recently'); process.exit(0); } } catch {}
@@ -39,7 +39,7 @@ const fetchT = async (u, ms = 12000, bin = false) => {
   try { const r = await fetch(u, { headers: { 'user-agent': UA, accept: bin ? 'image/*' : 'text/html,application/xml;q=0.9,*/*;q=0.8' }, signal: c.signal, redirect: 'follow' });
     if (!r.ok) throw new Error('HTTP ' + r.status); return bin ? Buffer.from(await r.arrayBuffer()) : await r.text(); } finally { clearTimeout(t); }
 };
-const dec = s => s.replace(/&amp;/g, '&').replace(/&#0?38;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").trim();
+const dec = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, '&').replace(/&#0?38;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").trim();
 const abs = (u, base) => { if (!u) return ''; u = dec(u); if (u.startsWith('//')) u = 'https:' + u; try { u = new URL(u, base).href; } catch { return ''; } return /^https:\/\//.test(u) ? u : ''; };
 
 // article links: newest items of each feed, the Valorant news the other script collected, and the current patch notes
