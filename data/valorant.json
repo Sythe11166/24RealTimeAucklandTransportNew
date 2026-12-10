@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T10:30:09.283Z",
+ "updated": "2026-12-10T10:31:47.067Z",
  "live": [
   {
    "id": "798093",
@@ -639,13 +639,13 @@
      },
      {
       "n": "Papi",
-      "k": 4,
-      "d": 4,
+      "k": 5,
+      "d": 5,
       "a": 3,
       "ag": "omen",
       "kast": 67,
-      "hs": 27,
-      "fk": 0,
+      "hs": 29,
+      "fk": 1,
       "fd": 0
      },
      {
@@ -662,7 +662,7 @@
      {
       "n": "2GE",
       "k": 0,
-      "d": 4,
+      "d": 5,
       "a": 3,
       "ag": "fade",
       "kast": 67,
@@ -676,7 +676,7 @@
       "n": "thyy",
       "k": 9,
       "d": 4,
-      "a": 0,
+      "a": 1,
       "ag": "neon",
       "kast": 83,
       "hs": 8,
@@ -685,14 +685,25 @@
      },
      {
       "n": "garnetS",
-      "k": 5,
-      "d": 4,
+      "k": 6,
+      "d": 5,
       "a": 1,
       "ag": "raze",
       "kast": 83,
-      "hs": 33,
+      "hs": 31,
       "fk": 1,
-      "fd": 0
+      "fd": 1
+     },
+     {
+      "n": "KRX",
+      "k": 3,
+      "d": 3,
+      "a": 0,
+      "ag": "cypher",
+      "kast": 67,
+      "hs": 30,
+      "fk": 0,
+      "fd": 2
      },
      {
       "n": "foxz",
@@ -704,17 +715,6 @@
       "hs": 30,
       "fk": 0,
       "fd": 0
-     },
-     {
-      "n": "KRX",
-      "k": 2,
-      "d": 3,
-      "a": 0,
-      "ag": "cypher",
-      "kast": 67,
-      "hs": 33,
-      "fk": 0,
-      "fd": 2
      },
      {
       "n": "Sushiboys",
@@ -8283,7 +8283,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796898415180,
+  "at": 1796898705775,
   "r": [
    {
     "r": "Upper Quarterfinals",
