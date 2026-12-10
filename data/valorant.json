@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:34:56.828Z",
+ "updated": "2026-12-10T09:36:39.412Z",
  "live": [
   {
    "id": "798093",
@@ -21,7 +21,7 @@
     {
      "n": "Sunset",
      "a": 2,
-     "b": 5,
+     "b": 6,
      "st": "l"
     },
     {
@@ -349,44 +349,44 @@
     "a": [
      {
       "n": "Nexi",
-      "k": 9,
-      "d": 6,
+      "k": 10,
+      "d": 7,
       "a": 0,
       "ag": "chamber",
-      "kast": 71,
-      "hs": 38,
-      "fk": 0,
+      "kast": 63,
+      "hs": 33,
+      "fk": 1,
       "fd": 0
      },
      {
       "n": "Georggyyy",
       "k": 7,
-      "d": 6,
+      "d": 7,
       "a": 4,
       "ag": "sage",
-      "kast": 86,
-      "hs": 28,
+      "kast": 75,
+      "hs": 25,
       "fk": 1,
       "fd": 1
      },
      {
       "n": "Mojer",
-      "k": 4,
-      "d": 7,
+      "k": 5,
+      "d": 8,
       "a": 2,
       "ag": "neon",
-      "kast": 71,
-      "hs": 19,
+      "kast": 75,
+      "hs": 25,
       "fk": 3,
       "fd": 0
      },
      {
       "n": "2GE",
       "k": 2,
-      "d": 6,
+      "d": 7,
       "a": 2,
       "ag": "sova",
-      "kast": 57,
+      "kast": 50,
       "hs": 10,
       "fk": 1,
       "fd": 0
@@ -394,48 +394,48 @@
      {
       "n": "Papi",
       "k": 1,
-      "d": 6,
+      "d": 7,
       "a": 1,
       "ag": "omen",
-      "kast": 29,
+      "kast": 25,
       "hs": 13,
       "fk": 0,
-      "fd": 1
+      "fd": 2
      }
     ],
     "b": [
      {
       "n": "KRX",
-      "k": 11,
+      "k": 13,
       "d": 5,
       "a": 0,
       "ag": "cypher",
-      "kast": 71,
-      "hs": 40,
+      "kast": 75,
+      "hs": 34,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "thyy",
       "k": 9,
-      "d": 4,
+      "d": 5,
       "a": 1,
       "ag": "raze",
-      "kast": 86,
-      "hs": 47,
+      "kast": 88,
+      "hs": 45,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "garnetS",
-      "k": 6,
-      "d": 6,
+      "k": 8,
+      "d": 7,
       "a": 3,
       "ag": "neon",
-      "kast": 57,
-      "hs": 82,
-      "fk": 0,
-      "fd": 3
+      "kast": 63,
+      "hs": 85,
+      "fk": 1,
+      "fd": 4
      },
      {
       "n": "foxz",
@@ -443,19 +443,19 @@
       "d": 4,
       "a": 0,
       "ag": "fade",
-      "kast": 43,
+      "kast": 50,
       "hs": 50,
       "fk": 1,
       "fd": 2
      },
      {
       "n": "Sushiboys",
-      "k": 2,
+      "k": 3,
       "d": 4,
       "a": 1,
       "ag": "omen",
-      "kast": 71,
-      "hs": 25,
+      "kast": 75,
+      "hs": 40,
       "fk": 0,
       "fd": 0
      }
@@ -481,6 +481,11 @@
      "a",
      "e",
      "c"
+    ],
+    [
+     "b",
+     "e",
+     "t"
     ],
     [
      "b",
@@ -8020,7 +8025,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796895101146,
+  "at": 1796895393877,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -8518,7 +8523,7 @@
   }
  ],
  "rd": [],
- "rdt": 1796894192117,
+ "rdt": 1796895399408,
  "teams": {
   "FUEGO": {
    "u": "/team/17252/fuego",
@@ -9061,7 +9066,7 @@
   },
   "Team Secret x BOOM": {
    "u": "/team/25492/team-secret-x-boom",
-   "at": 1796852102755,
+   "at": 1796895396266,
    "rk": {
     "n": 46,
     "rg": "Asia-Pacific",
@@ -11105,7 +11110,7 @@
  "patch": {
   "p": "13.11",
   "ts": 1795481049000,
-  "chk": 1796891770095,
+  "chk": 1796895395278,
   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/"
  }
 }
