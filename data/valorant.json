@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T10:28:32.721Z",
+ "updated": "2026-12-10T10:30:09.283Z",
  "live": [
   {
    "id": "798093",
@@ -27,7 +27,7 @@
     {
      "n": "Lotus",
      "a": 3,
-     "b": 2,
+     "b": 3,
      "st": "l"
     }
    ],
@@ -618,10 +618,10 @@
      {
       "n": "Nexi",
       "k": 8,
-      "d": 4,
+      "d": 5,
       "a": 2,
       "ag": "viper",
-      "kast": 80,
+      "kast": 67,
       "hs": 17,
       "fk": 2,
       "fd": 0
@@ -629,21 +629,21 @@
      {
       "n": "Mojer",
       "k": 5,
-      "d": 3,
+      "d": 4,
       "a": 0,
       "ag": "raze",
-      "kast": 60,
-      "hs": 25,
+      "kast": 50,
+      "hs": 23,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "Papi",
       "k": 4,
-      "d": 3,
+      "d": 4,
       "a": 3,
       "ag": "omen",
-      "kast": 80,
+      "kast": 67,
       "hs": 27,
       "fk": 0,
       "fd": 0
@@ -654,7 +654,7 @@
       "d": 4,
       "a": 0,
       "ag": "waylay",
-      "kast": 60,
+      "kast": 50,
       "hs": 100,
       "fk": 0,
       "fd": 3
@@ -662,10 +662,10 @@
      {
       "n": "2GE",
       "k": 0,
-      "d": 3,
+      "d": 4,
       "a": 3,
       "ag": "fade",
-      "kast": 80,
+      "kast": 67,
       "hs": 0,
       "fk": 0,
       "fd": 0
@@ -673,26 +673,26 @@
     ],
     "b": [
      {
+      "n": "thyy",
+      "k": 9,
+      "d": 4,
+      "a": 0,
+      "ag": "neon",
+      "kast": 83,
+      "hs": 8,
+      "fk": 2,
+      "fd": 1
+     },
+     {
       "n": "garnetS",
       "k": 5,
       "d": 4,
       "a": 1,
       "ag": "raze",
-      "kast": 80,
+      "kast": 83,
       "hs": 33,
       "fk": 1,
       "fd": 0
-     },
-     {
-      "n": "thyy",
-      "k": 5,
-      "d": 4,
-      "a": 0,
-      "ag": "neon",
-      "kast": 80,
-      "hs": 8,
-      "fk": 2,
-      "fd": 1
      },
      {
       "n": "foxz",
@@ -711,7 +711,7 @@
       "d": 3,
       "a": 0,
       "ag": "cypher",
-      "kast": 60,
+      "kast": 67,
       "hs": 33,
       "fk": 0,
       "fd": 2
@@ -720,7 +720,7 @@
       "n": "Sushiboys",
       "k": 2,
       "d": 4,
-      "a": 3,
+      "a": 4,
       "ag": "omen",
       "kast": 100,
       "hs": 15,
@@ -758,6 +758,11 @@
     [
      "b",
      "e",
+     "t"
+    ],
+    [
+     "b",
+     "b",
      "t"
     ]
    ],
@@ -1670,7 +1675,7 @@
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
-   "ts": 1796812200000,
+   "ts": 1796808600000,
    "url": "https://www.vlr.gg/798091/team-secret-x-boom-vs-godx-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
    "mp": [
     {
@@ -8475,7 +8480,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796812200000
+   "ts": 1796808600000
   },
   {
    "id": "798088",
@@ -8619,7 +8624,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796542200000
+   "ts": 1796538600000
   },
   {
    "id": "795969",
@@ -8700,7 +8705,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796466600000
+   "ts": 1796463000000
   },
   {
    "id": "795964",
@@ -8736,7 +8741,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796459400000
+   "ts": 1796455800000
   },
   {
    "id": "795963",
