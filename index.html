@@ -712,7 +712,7 @@ body.eco #ts{display:none}
 /* the journey: equal cells so every stop is evenly spaced; it takes all the room left, labels above the line */
 .lvj{--lw:.2em;flex:1 1 auto;min-height:0;margin:0 calc(-1*var(--tp,16px));padding:.35em 0 .55em;background:var(--band);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto 2.1em;align-content:center;align-items:center;row-gap:.45em;font-size:calc(max(12px,min(10cqh,6.6cqw))*var(--k))}
 .lvw1,.lvb1{grid-row:1;justify-self:center;display:flex;align-items:center;gap:.35em;font-weight:750;color:#5b6576;white-space:nowrap}
-.lvw1 svg{width:1.15em;height:1.15em;color:var(--ink)}.lvb1{color:#e8650f;font-size:.95em}
+.lvw1 svg{width:1.5em;height:1.5em;color:currentColor}.lvb1{color:#e8650f;font-size:.95em}
 .lvbus{display:inline-flex;align-items:center;gap:.22em;font-size:1.3em;line-height:1;padding:.2em .46em .2em .34em;border-radius:.34em;background:var(--or);color:#fff;font-weight:850;letter-spacing:-.01em}.lvbus svg{width:1em;height:1em}
 .lc{grid-row:2;position:relative;height:100%;display:grid;place-items:center}
 .lc::before,.lc::after{content:"";position:absolute;top:50%}
@@ -724,7 +724,7 @@ body.eco #ts{display:none}
 .lc.b::before{left:50%;width:.56em;height:.56em;margin:-.28em 0 0 -.28em;border-radius:50%;background:var(--or);box-shadow:0 0 0 calc(var(--lw)*.6) var(--band);z-index:1}
 .lc.s::before{left:50%;width:.86em;height:.86em;margin:-.43em 0 0 -.43em;border-radius:50%;background:#fff;box-shadow:0 0 0 var(--lw) var(--or),0 0 0 calc(var(--lw)*1.8) var(--band);z-index:1}
 /* home and work: just the glyphs, centred in their cells, on a knock-out of the band colour so the line stops cleanly beside them */
-.lc.h svg,.lc.k svg{position:relative;z-index:1;display:block;width:1.75em;height:1.75em;padding:.08em;box-sizing:content-box;background:var(--band);color:var(--ink);stroke-width:2.3}
+.lc.h svg,.lc.k svg{position:relative;z-index:1;display:block;width:1.75em;height:1.75em;padding:.08em;box-sizing:content-box;background:var(--band);color:#4a5363;stroke-width:2.3}
 .lc.k svg{color:#e8650f}
 /* no live position: the bus part is dashed and has no stops */
 .lvj.sch .lc.b::after,.lvj.sch .lc.s::after,.lvj.sch .lc.k::after{background:repeating-linear-gradient(90deg,var(--or) 0 .5em,transparent .5em .8em)}.lvj.sch .lc.b::before{display:none}
@@ -2310,7 +2310,7 @@ const TI={
   bus:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5h12a2.5 2.5 0 0 1 2.5 2.5v10.5a2 2 0 0 1-1.5 1.94V20a1 1 0 0 1-1 1h-1.2a1 1 0 0 1-1-1v-1.5H8.2V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-1.56A2 2 0 0 1 3.5 16.5V6A2.5 2.5 0 0 1 6 3.5zm.3 3v5.2h11.4V6.5zm1.2 8.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm9 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>',
   drop:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6s-6.8 7.2-6.8 12.2a6.8 6.8 0 0 0 13.6 0C18.8 9.8 12 2.6 12 2.6z"/></svg>',
   rain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 15.5a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 7.6a4 4 0 0 1-.6 7.9z" fill="currentColor" stroke="none" opacity=".9"/><path d="M8.5 18.2 7.6 20.6M12.5 18.2l-.9 2.4M16.5 18.2l-.9 2.4"/></svg>',
-  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.6V19.5h11V9.6"/><path d="M10.2 19.5v-5h3.6v5"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.6V19.5h11V9.6"/></svg>',
   work:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.8A1.8 1.8 0 0 1 10.8 4h2.4A1.8 1.8 0 0 1 15 5.8v1.7M3.5 12.5h17"/></svg>',
   sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 18h18M7.5 18a4.5 4.5 0 0 1 9 0" /><path d="M12 6.5v2.4M5.7 10.2l1.6 1.4M18.3 10.2l-1.6 1.4"/></svg>',
 };
@@ -2327,7 +2327,7 @@ function tlLeave(){
   const w=3,bs=5,n=w+bs+5,sch=a==null?' sch':'';   /* the same rhythm on every card: 3 walk dots, 5 stops; the label says how far the bus really is */
   const C=(k,h)=>'<span class="lc '+k+'">'+(h||'')+'</span>';
   tlSet('tlv','<div class="lvt"><span class="lvb '+st+'">'+big+'</span><span class="lvd"><small>'+(lv<=0?'Walk now':'Walk')+'</small><b>→ '+sn+'</b>'+late+'</span></div>'+
-    '<div class="lvj'+sch+'" style="--n:'+n+'"><span class="lvw1" style="grid-column:2/span '+(w+1)+'">'+TI.walk+wm+' min</span><span class="lvb1" style="grid-column:'+(w+3)+'/span '+(bs+2)+'"><span class="lvbus">'+TI.bus+esc(b.route)+'</span>'+(a==null?'Scheduled':a===0?'At your stop':a+' stop'+(a===1?'':'s')+' away')+'</span>'+
+    '<div class="lvj'+sch+'" style="--n:'+n+'"><span class="lvw1" style="grid-column:2/span '+(w+1)+'">'+TI.walk+wm+' min</span><span class="lvb1" style="grid-column:'+(w+3)+'/span '+(bs+2)+'"><span class="lvbus">'+TI.bus+esc(b.route)+'</span></span>'+
     C('e')+C('h',TI.home)+C('w').repeat(w)+C('s')+C('b').repeat(bs)+C('k',TI.work)+C('x')+'</div>')}
 /* Stocks: the reference's look (ticker, big price, change pills, the day's line), swapping between VOO and VEU */
 /* Stocks: ticker, big price, change pills and the day's line, swapping between VOO and VEU.
