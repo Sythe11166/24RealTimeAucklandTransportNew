@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:27:56.130Z",
+ "updated": "2026-12-10T12:29:32.657Z",
  "live": [
   {
    "id": "798094",
@@ -21,7 +21,7 @@
     {
      "n": "Summit",
      "a": 2,
-     "b": 0,
+     "b": 1,
      "st": "l"
     },
     {
@@ -322,98 +322,102 @@
    "pl": {
     "a": [
      {
+      "n": "13RD",
+      "k": 5,
+      "d": 2,
+      "a": 2,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 36,
+      "fk": 2,
+      "fd": 0
+     },
+     {
+      "n": "Wild0reoo",
+      "k": 4,
+      "d": 2,
+      "a": 1,
+      "ag": "kayo",
+      "kast": 100,
+      "hs": 86,
+      "fk": 1,
+      "fd": 0
+     },
+     {
       "n": "tesseract",
       "k": 3,
-      "d": 0,
+      "d": 1,
       "a": 0,
       "ag": "sova",
-      "kast": 100,
+      "kast": 67,
       "hs": 75,
       "fk": 0,
       "fd": 0
      },
      {
-      "n": "13RD",
-      "k": 3,
-      "d": 0,
-      "a": 1,
-      "ag": "neon",
-      "kast": 100,
-      "hs": 43,
-      "fk": 1,
-      "fd": 0
-     },
-     {
-      "n": "Wild0reoo",
-      "k": 3,
-      "d": 2,
-      "a": 1,
-      "ag": "kayo",
-      "kast": 100,
-      "hs": 80,
-      "fk": 1,
-      "fd": 0
-     },
-     {
       "n": "marky",
-      "k": 2,
+      "k": 3,
       "d": 1,
       "a": 2,
       "ag": "brimstone",
-      "kast": 100,
-      "hs": 13,
+      "kast": 67,
+      "hs": 10,
       "fk": 0,
       "fd": 1
      },
      {
       "n": "Hotsauz",
-      "k": 1,
-      "d": 0,
+      "k": 2,
+      "d": 1,
       "a": 0,
       "ag": "cypher",
       "kast": 100,
-      "hs": 0,
+      "hs": 40,
       "fk": 0,
       "fd": 0
      }
     ],
     "b": [
      {
+      "n": "Apinya",
+      "k": 3,
+      "d": 3,
+      "a": 1,
+      "ag": "sage",
+      "kast": 33,
+      "hs": 22,
+      "fk": 0,
+      "fd": 2
+     },
+     {
       "n": "Kadoom",
       "k": 2,
       "d": 3,
       "a": 0,
       "ag": "neon",
-      "kast": 50,
+      "kast": 67,
       "hs": 25,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "Laz",
-      "k": 1,
-      "d": 3,
+      "k": 2,
+      "d": 4,
       "a": 0,
       "ag": "cypher",
-      "hs": 33,
-      "fk": 0,
-      "fd": 1
-     },
-     {
-      "n": "Apinya",
-      "k": 0,
-      "d": 2,
-      "a": 0,
-      "ag": "sage",
+      "kast": 33,
+      "hs": 40,
       "fk": 0,
       "fd": 1
      },
      {
       "n": "NIZ",
       "k": 0,
-      "d": 2,
+      "d": 3,
       "a": 0,
       "ag": "fade",
+      "kast": 33,
       "hs": 0,
       "fk": 0,
       "fd": 0
@@ -421,9 +425,10 @@
      {
       "n": "PTC",
       "k": 0,
-      "d": 2,
-      "a": 0,
+      "d": 4,
+      "a": 1,
       "ag": "astra",
+      "kast": 33,
       "hs": 0,
       "fk": 0,
       "fd": 0
@@ -445,6 +450,11 @@
      "a",
      "e",
      "c"
+    ],
+    [
+     "b",
+     "e",
+     "t"
     ]
    ],
    "rdm": "Summit"
@@ -2223,7 +2233,7 @@
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
-   "ts": 1796812200000,
+   "ts": 1796808600000,
    "url": "https://www.vlr.gg/798091/team-secret-x-boom-vs-godx-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
    "mp": [
     {
@@ -8254,7 +8264,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796812200000
+   "ts": 1796808600000
   },
   {
    "id": "798088",
@@ -8398,7 +8408,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796542200000
+   "ts": 1796538600000
   },
   {
    "id": "795969",
@@ -8479,7 +8489,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
-   "ts": 1796466600000
+   "ts": 1796463000000
   },
   {
    "id": "795964",
@@ -8515,7 +8525,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796459400000
+   "ts": 1796455800000
   },
   {
    "id": "795963",
