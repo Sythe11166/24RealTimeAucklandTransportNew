@@ -1,83 +1,109 @@
 {
- "updated": "2026-12-10T14:04:01.001Z",
- "live": [
+ "updated": "2026-12-10T14:05:39.718Z",
+ "live": [],
+ "upcoming": [
+  {
+   "id": "795965",
+   "a": "Murash Gaming",
+   "b": "QT DIG∞",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
+   "ph": "Playoffs–Upper Final",
+   "ts": 1796961600000,
+   "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf",
+   "bo": "3",
+   "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
+   "tid": [
+    "/team/11490/murash-gaming",
+    "/team/18299/qt-dig"
+   ],
+   "fz": 1
+  },
+  {
+   "id": "798089",
+   "a": "Xipto Esports",
+   "b": "Fancy United Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
+   "ph": "Main Event–Upper Final",
+   "ts": 1796976000000,
+   "url": "https://www.vlr.gg/798089/xipto-esports-vs-fancy-united-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubf",
+   "h2h": {
+    "a": 1,
+    "b": 0
+   },
+   "bo": "3",
+   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "tid": [
+    "/team/17167/xipto-esports",
+    "/team/4330/fancy-united-esports"
+   ],
+   "fz": 1
+  },
+  {
+   "id": "798095",
+   "a": "GODX",
+   "b": "Sharper Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
+   "ph": "Main Event–Lower Round 3",
+   "ts": 1796983200000,
+   "url": "https://www.vlr.gg/798095/godx-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr3",
+   "h2h": {
+    "a": 0,
+    "b": 1
+   },
+   "bo": "3",
+   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "tid": [
+    "/team/24631/godx",
+    "/team/623/sharper-esports"
+   ],
+   "fz": 1
+  },
+  {
+   "id": "798650",
+   "a": "9z Globant",
+   "b": "LEONES",
+   "sa": "–",
+   "sb": "–",
+   "ev": "VCT 2027: America Kickoff - LATAM Final",
+   "ph": "Final–Grand Final",
+   "ts": 1797447900000,
+   "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf"
+  }
+ ],
+ "results": [
   {
    "id": "798094",
    "a": "Oasis Gaming",
    "b": "Sharper Esports",
    "sa": "1",
-   "sb": "1",
+   "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 2",
-   "ts": 1796902800000,
+   "ts": 1796902500000,
    "url": "https://www.vlr.gg/798094/oasis-gaming-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr2",
    "mp": [
     {
      "n": "Haven",
      "a": 5,
-     "b": 13,
-     "st": "d"
+     "b": 13
     },
     {
      "n": "Summit",
      "a": 13,
-     "b": 6,
-     "st": "d"
+     "b": 6
     },
     {
      "n": "Abyss",
      "a": 8,
-     "b": 12,
-     "st": "l"
+     "b": 13
     }
    ],
-   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
-   "bo": "3",
-   "tid": [
-    "/team/3136/oasis-gaming",
-    "/team/623/sharper-esports"
-   ],
-   "vt": [
-    [
-     "x",
-     "SP",
-     "Lotus"
-    ],
-    [
-     "x",
-     "OAS",
-     "Bind"
-    ],
-    [
-     "p",
-     "SP",
-     "Haven"
-    ],
-    [
-     "p",
-     "OAS",
-     "Summit"
-    ],
-    [
-     "x",
-     "SP",
-     "Corrode"
-    ],
-    [
-     "x",
-     "OAS",
-     "Sunset"
-    ],
-    [
-     "d",
-     "",
-     "Abyss"
-    ]
-   ],
-   "h2h": {
-    "a": 0,
-    "b": 1
-   },
    "sm": [
     {
      "n": "Haven",
@@ -113,20 +139,6 @@
        "fd": 3
       },
       {
-       "n": "tesseract",
-       "k": 8,
-       "d": 14,
-       "a": 3,
-       "ag": "sova",
-       "r": 0.76,
-       "acs": 143,
-       "kast": 56,
-       "adr": 101,
-       "hs": 43,
-       "fk": 1,
-       "fd": 2
-      },
-      {
        "n": "Hotsauz",
        "k": 8,
        "d": 13,
@@ -139,6 +151,20 @@
        "hs": 31,
        "fk": 0,
        "fd": 4
+      },
+      {
+       "n": "tesseract",
+       "k": 8,
+       "d": 14,
+       "a": 3,
+       "ag": "sova",
+       "r": 0.76,
+       "acs": 143,
+       "kast": 56,
+       "adr": 101,
+       "hs": 43,
+       "fk": 1,
+       "fd": 2
       },
       {
        "n": "Wild0reoo",
@@ -340,6 +366,20 @@
        "fd": 2
       },
       {
+       "n": "tesseract",
+       "k": 15,
+       "d": 11,
+       "a": 3,
+       "ag": "sova",
+       "r": 1.13,
+       "acs": 196,
+       "kast": 79,
+       "adr": 142,
+       "hs": 62,
+       "fk": 2,
+       "fd": 1
+      },
+      {
        "n": "Hotsauz",
        "k": 14,
        "d": 6,
@@ -365,20 +405,6 @@
        "adr": 108,
        "hs": 35,
        "fk": 1,
-       "fd": 1
-      },
-      {
-       "n": "tesseract",
-       "k": 15,
-       "d": 11,
-       "a": 3,
-       "ag": "sova",
-       "r": 1.13,
-       "acs": 196,
-       "kast": 79,
-       "adr": 142,
-       "hs": 62,
-       "fk": 2,
        "fd": 1
       },
       {
@@ -412,20 +438,6 @@
        "fd": 0
       },
       {
-       "n": "PTC",
-       "k": 7,
-       "d": 14,
-       "a": 7,
-       "ag": "astra",
-       "r": 0.8,
-       "acs": 107,
-       "kast": 58,
-       "adr": 73,
-       "hs": 47,
-       "fk": 1,
-       "fd": 0
-      },
-      {
        "n": "Apinya",
        "k": 11,
        "d": 15,
@@ -452,6 +464,20 @@
        "hs": 35,
        "fk": 0,
        "fd": 2
+      },
+      {
+       "n": "PTC",
+       "k": 7,
+       "d": 14,
+       "a": 7,
+       "ag": "astra",
+       "r": 0.8,
+       "acs": 107,
+       "kast": 58,
+       "adr": 73,
+       "hs": 47,
+       "fk": 1,
+       "fd": 0
       },
       {
        "n": "NIZ",
@@ -565,295 +591,318 @@
        "t"
       ]
      ]
+    },
+    {
+     "n": "Abyss",
+     "a": 8,
+     "b": 13,
+     "pa": [
+      {
+       "n": "13RD",
+       "k": 16,
+       "d": 17,
+       "a": 2,
+       "ag": "waylay",
+       "r": 0.77,
+       "acs": 214,
+       "kast": 62,
+       "adr": 124,
+       "hs": 47,
+       "fk": 6,
+       "fd": 1
+      },
+      {
+       "n": "marky",
+       "k": 13,
+       "d": 14,
+       "a": 2,
+       "ag": "yoru",
+       "r": 0.98,
+       "acs": 164,
+       "kast": 76,
+       "adr": 110,
+       "hs": 17,
+       "fk": 1,
+       "fd": 4
+      },
+      {
+       "n": "tesseract",
+       "k": 12,
+       "d": 13,
+       "a": 3,
+       "ag": "sova",
+       "r": 0.9,
+       "acs": 159,
+       "kast": 71,
+       "adr": 112,
+       "hs": 41,
+       "fk": 1,
+       "fd": 1
+      },
+      {
+       "n": "Hotsauz",
+       "k": 10,
+       "d": 17,
+       "a": 4,
+       "ag": "cypher",
+       "r": 0.66,
+       "acs": 167,
+       "kast": 67,
+       "adr": 123,
+       "hs": 27,
+       "fk": 2,
+       "fd": 1
+      },
+      {
+       "n": "Wild0reoo",
+       "k": 7,
+       "d": 15,
+       "a": 4,
+       "ag": "astra",
+       "r": 0.44,
+       "acs": 103,
+       "kast": 52,
+       "adr": 69,
+       "hs": 32,
+       "fk": 2,
+       "fd": 2
+      }
+     ],
+     "pb": [
+      {
+       "n": "NIZ",
+       "k": 19,
+       "d": 8,
+       "a": 6,
+       "ag": "omen",
+       "r": 1.5,
+       "acs": 238,
+       "kast": 86,
+       "adr": 139,
+       "hs": 55,
+       "fk": 3,
+       "fd": 2
+      },
+      {
+       "n": "Kadoom",
+       "k": 18,
+       "d": 13,
+       "a": 2,
+       "ag": "waylay",
+       "r": 1.21,
+       "acs": 222,
+       "kast": 81,
+       "adr": 145,
+       "hs": 41,
+       "fk": 2,
+       "fd": 2
+      },
+      {
+       "n": "PTC",
+       "k": 13,
+       "d": 11,
+       "a": 13,
+       "ag": "harbor",
+       "r": 1.19,
+       "acs": 175,
+       "kast": 81,
+       "adr": 105,
+       "hs": 54,
+       "fk": 0,
+       "fd": 2
+      },
+      {
+       "n": "Laz",
+       "k": 13,
+       "d": 14,
+       "a": 3,
+       "ag": "vyse",
+       "r": 0.87,
+       "acs": 159,
+       "kast": 62,
+       "adr": 114,
+       "hs": 36,
+       "fk": 2,
+       "fd": 2
+      },
+      {
+       "n": "Apinya",
+       "k": 11,
+       "d": 16,
+       "a": 7,
+       "ag": "sova",
+       "r": 0.76,
+       "acs": 171,
+       "kast": 62,
+       "adr": 112,
+       "hs": 24,
+       "fk": 2,
+       "fd": 4
+      }
+     ],
+     "rd": [
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "b",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "b",
+       "t"
+      ],
+      [
+       "b",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "b",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "b",
+       "t"
+      ],
+      [
+       "a",
+       "b",
+       "t"
+      ],
+      [
+       "a",
+       "b",
+       "t"
+      ],
+      [
+       "a",
+       "e",
+       "t"
+      ],
+      [
+       "a",
+       "b",
+       "t"
+      ],
+      [
+       "b",
+       "d",
+       "c"
+      ]
+     ]
     }
    ],
-   "pl": {
-    "a": [
-     {
-      "n": "13RD",
-      "k": 16,
-      "d": 16,
-      "a": 2,
-      "ag": "waylay",
-      "kast": 60,
-      "hs": 47,
-      "fk": 6,
-      "fd": 1
-     },
-     {
-      "n": "marky",
-      "k": 13,
-      "d": 13,
-      "a": 2,
-      "ag": "yoru",
-      "kast": 80,
-      "hs": 17,
-      "fk": 1,
-      "fd": 4
-     },
-     {
-      "n": "tesseract",
-      "k": 12,
-      "d": 12,
-      "a": 3,
-      "ag": "sova",
-      "kast": 75,
-      "hs": 41,
-      "fk": 1,
-      "fd": 1
-     },
-     {
-      "n": "Hotsauz",
-      "k": 10,
-      "d": 16,
-      "a": 4,
-      "ag": "cypher",
-      "kast": 65,
-      "hs": 27,
-      "fk": 2,
-      "fd": 1
-     },
-     {
-      "n": "Wild0reoo",
-      "k": 6,
-      "d": 14,
-      "a": 3,
-      "ag": "astra",
-      "kast": 50,
-      "hs": 28,
-      "fk": 2,
-      "fd": 2
-     }
-    ],
-    "b": [
-     {
-      "n": "NIZ",
-      "k": 17,
-      "d": 8,
-      "a": 5,
-      "ag": "omen",
-      "kast": 85,
-      "hs": 54,
-      "fk": 3,
-      "fd": 2
-     },
-     {
-      "n": "Kadoom",
-      "k": 17,
-      "d": 12,
-      "a": 2,
-      "ag": "waylay",
-      "kast": 80,
-      "hs": 40,
-      "fk": 2,
-      "fd": 2
-     },
-     {
-      "n": "Laz",
-      "k": 13,
-      "d": 14,
-      "a": 3,
-      "ag": "vyse",
-      "kast": 65,
-      "hs": 36,
-      "fk": 2,
-      "fd": 2
-     },
-     {
-      "n": "PTC",
-      "k": 11,
-      "d": 11,
-      "a": 10,
-      "ag": "harbor",
-      "kast": 80,
-      "hs": 50,
-      "fk": 0,
-      "fd": 2
-     },
-     {
-      "n": "Apinya",
-      "k": 11,
-      "d": 16,
-      "a": 7,
-      "ag": "sova",
-      "kast": 60,
-      "hs": 24,
-      "fk": 2,
-      "fd": 4
-     }
-    ]
-   },
    "tg": [
     "OAS",
     "SP"
    ],
-   "plm": "Abyss",
-   "rd": [
+   "vt": [
     [
-     "b",
-     "e",
-     "t"
+     "x",
+     "SP",
+     "Lotus"
     ],
     [
-     "b",
-     "e",
-     "t"
+     "x",
+     "OAS",
+     "Bind"
     ],
     [
-     "a",
+     "p",
+     "SP",
+     "Haven"
+    ],
+    [
+     "p",
+     "OAS",
+     "Summit"
+    ],
+    [
+     "x",
+     "SP",
+     "Corrode"
+    ],
+    [
+     "x",
+     "OAS",
+     "Sunset"
+    ],
+    [
      "d",
-     "c"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "b",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "b",
-     "t"
-    ],
-    [
-     "b",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "b",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "b",
-     "d",
-     "c"
-    ],
-    [
-     "a",
-     "b",
-     "t"
-    ],
-    [
-     "a",
-     "b",
-     "t"
-    ],
-    [
-     "a",
-     "b",
-     "t"
-    ],
-    [
-     "a",
-     "e",
-     "t"
-    ],
-    [
-     "a",
-     "b",
-     "t"
+     "",
+     "Abyss"
     ]
    ],
-   "rdm": "Abyss"
-  }
- ],
- "upcoming": [
-  {
-   "id": "795965",
-   "a": "Murash Gaming",
-   "b": "QT DIG∞",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ph": "Playoffs–Upper Final",
-   "ts": 1796961600000,
-   "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf",
-   "bo": "3",
-   "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
-   "tid": [
-    "/team/11490/murash-gaming",
-    "/team/18299/qt-dig"
-   ],
-   "fz": 1
-  },
-  {
-   "id": "798089",
-   "a": "Xipto Esports",
-   "b": "Fancy United Esports",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Upper Final",
-   "ts": 1796976000000,
-   "url": "https://www.vlr.gg/798089/xipto-esports-vs-fancy-united-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubf",
    "h2h": {
-    "a": 1,
-    "b": 0
+    "a": 0,
+    "b": 1
    },
    "bo": "3",
+   "tid": [
+    "/team/3136/oasis-gaming",
+    "/team/623/sharper-esports"
+   ],
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
-   "tid": [
-    "/team/17167/xipto-esports",
-    "/team/4330/fancy-united-esports"
-   ],
-   "fz": 1
+   "smt": 1796911534952,
+   "et": 1796911536153
   },
-  {
-   "id": "798650",
-   "a": "9z Globant",
-   "b": "LEONES",
-   "sa": "–",
-   "sb": "–",
-   "ev": "VCT 2027: America Kickoff - LATAM Final",
-   "ph": "Final–Grand Final",
-   "ts": 1797447900000,
-   "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf",
-   "bo": "5",
-   "evu": "/event/3188/vct-2027-america-kickoff-latam-final/final",
-   "tid": [
-    "/team/367/9z-globant",
-    "/team/23777/leones"
-   ],
-   "fz": 1
-  }
- ],
- "results": [
   {
    "id": "798093",
    "a": "Jade Lions",
@@ -7160,587 +7209,6 @@
     "/team/3136/oasis-gaming"
    ],
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event"
-  },
-  {
-   "id": "798083",
-   "a": "Team Secret x BOOM",
-   "b": "Xipto Esports",
-   "sa": "0",
-   "sb": "2",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796630700000,
-   "url": "https://www.vlr.gg/798083/team-secret-x-boom-vs-xipto-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
-   "mp": [
-    {
-     "n": "Haven",
-     "a": 9,
-     "b": 13
-    },
-    {
-     "n": "Abyss",
-     "a": 6,
-     "b": 13
-    }
-   ],
-   "sm": [
-    {
-     "n": "Haven",
-     "a": 9,
-     "b": 13,
-     "pa": [
-      {
-       "n": "Xan",
-       "k": 17,
-       "d": 17,
-       "a": 9,
-       "ag": "neon",
-       "r": 1.12,
-       "acs": 251,
-       "kast": 82,
-       "adr": 171,
-       "hs": 37,
-       "fk": 7,
-       "fd": 4
-      },
-      {
-       "n": "Iceyyy",
-       "k": 17,
-       "d": 17,
-       "a": 12,
-       "ag": "yoru",
-       "r": 1.07,
-       "acs": 210,
-       "kast": 73,
-       "adr": 142,
-       "hs": 30,
-       "fk": 2,
-       "fd": 1
-      },
-      {
-       "n": "natz",
-       "k": 14,
-       "d": 15,
-       "a": 9,
-       "ag": "omen",
-       "r": 0.95,
-       "acs": 179,
-       "kast": 82,
-       "adr": 114,
-       "hs": 35,
-       "fk": 1,
-       "fd": 1
-      },
-      {
-       "n": "kellyS",
-       "k": 14,
-       "d": 16,
-       "a": 4,
-       "ag": "cypher",
-       "r": 0.86,
-       "acs": 178,
-       "kast": 73,
-       "adr": 104,
-       "hs": 21,
-       "fk": 0,
-       "fd": 1
-      },
-      {
-       "n": "NcSlasher",
-       "k": 11,
-       "d": 14,
-       "a": 8,
-       "ag": "sova",
-       "r": 0.79,
-       "acs": 153,
-       "kast": 82,
-       "adr": 92,
-       "hs": 20,
-       "fk": 2,
-       "fd": 3
-      }
-     ],
-     "pb": [
-      {
-       "n": "doffy",
-       "k": 21,
-       "d": 13,
-       "a": 5,
-       "ag": "yoru",
-       "r": 1.31,
-       "acs": 259,
-       "kast": 73,
-       "adr": 154,
-       "hs": 24,
-       "fk": 2,
-       "fd": 4
-      },
-      {
-       "n": "endoist",
-       "k": 20,
-       "d": 16,
-       "a": 11,
-       "ag": "neon",
-       "r": 1.29,
-       "acs": 255,
-       "kast": 73,
-       "adr": 151,
-       "hs": 35,
-       "fk": 1,
-       "fd": 3
-      },
-      {
-       "n": "aLerT",
-       "k": 14,
-       "d": 14,
-       "a": 11,
-       "ag": "omen",
-       "r": 1.11,
-       "acs": 163,
-       "kast": 82,
-       "adr": 109,
-       "hs": 17,
-       "fk": 2,
-       "fd": 1
-      },
-      {
-       "n": "canady",
-       "k": 13,
-       "d": 14,
-       "a": 12,
-       "ag": "sova",
-       "r": 1.09,
-       "acs": 174,
-       "kast": 77,
-       "adr": 125,
-       "hs": 30,
-       "fk": 1,
-       "fd": 1
-      },
-      {
-       "n": "Surf",
-       "k": 11,
-       "d": 16,
-       "a": 6,
-       "ag": "killjoy",
-       "r": 0.71,
-       "acs": 136,
-       "kast": 73,
-       "adr": 97,
-       "hs": 30,
-       "fk": 4,
-       "fd": 3
-      }
-     ],
-     "rd": [
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ]
-     ]
-    },
-    {
-     "n": "Abyss",
-     "a": 6,
-     "b": 13,
-     "pa": [
-      {
-       "n": "kellyS",
-       "k": 13,
-       "d": 15,
-       "a": 2,
-       "ag": "astra",
-       "r": 0.95,
-       "acs": 198,
-       "kast": 53,
-       "adr": 135,
-       "hs": 45,
-       "fk": 1,
-       "fd": 1
-      },
-      {
-       "n": "NcSlasher",
-       "k": 11,
-       "d": 15,
-       "a": 1,
-       "ag": "sova",
-       "r": 0.76,
-       "acs": 153,
-       "kast": 58,
-       "adr": 100,
-       "hs": 69,
-       "fk": 0,
-       "fd": 1
-      },
-      {
-       "n": "Iceyyy",
-       "k": 11,
-       "d": 17,
-       "a": 4,
-       "ag": "hush",
-       "r": 0.58,
-       "acs": 175,
-       "kast": 58,
-       "adr": 115,
-       "hs": 50,
-       "fk": 4,
-       "fd": 4
-      },
-      {
-       "n": "Xan",
-       "k": 8,
-       "d": 17,
-       "a": 2,
-       "ag": "waylay",
-       "r": 0.4,
-       "acs": 142,
-       "kast": 42,
-       "adr": 96,
-       "hs": 22,
-       "fk": 2,
-       "fd": 2
-      },
-      {
-       "n": "natz",
-       "k": 7,
-       "d": 15,
-       "a": 4,
-       "ag": "omen",
-       "r": 0.57,
-       "acs": 121,
-       "kast": 47,
-       "adr": 74,
-       "hs": 37,
-       "fk": 2,
-       "fd": 1
-      }
-     ],
-     "pb": [
-      {
-       "n": "doffy",
-       "k": 21,
-       "d": 12,
-       "a": 4,
-       "ag": "yoru",
-       "r": 1.5,
-       "acs": 298,
-       "kast": 89,
-       "adr": 181,
-       "hs": 31,
-       "fk": 7,
-       "fd": 2
-      },
-      {
-       "n": "canady",
-       "k": 18,
-       "d": 9,
-       "a": 5,
-       "ag": "sova",
-       "r": 1.48,
-       "acs": 252,
-       "kast": 84,
-       "adr": 153,
-       "hs": 33,
-       "fk": 1,
-       "fd": 2
-      },
-      {
-       "n": "Surf",
-       "k": 13,
-       "d": 9,
-       "a": 10,
-       "ag": "omen",
-       "r": 1.26,
-       "acs": 186,
-       "kast": 63,
-       "adr": 136,
-       "hs": 48,
-       "fk": 1,
-       "fd": 3
-      },
-      {
-       "n": "endoist",
-       "k": 13,
-       "d": 13,
-       "a": 7,
-       "ag": "waylay",
-       "r": 0.99,
-       "acs": 201,
-       "kast": 79,
-       "adr": 142,
-       "hs": 20,
-       "fk": 0,
-       "fd": 1
-      },
-      {
-       "n": "aLerT",
-       "k": 8,
-       "d": 7,
-       "a": 7,
-       "ag": "astra",
-       "r": 0.94,
-       "acs": 114,
-       "kast": 79,
-       "adr": 72,
-       "hs": 26,
-       "fk": 0,
-       "fd": 1
-      }
-     ],
-     "rd": [
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "b",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "t"
-      ],
-      [
-       "a",
-       "d",
-       "c"
-      ],
-      [
-       "a",
-       "b",
-       "t"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "b",
-       "d",
-       "c"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ],
-      [
-       "a",
-       "e",
-       "t"
-      ],
-      [
-       "b",
-       "e",
-       "c"
-      ]
-     ]
-    }
-   ],
-   "vt": [
-    [
-     "x",
-     "XIP",
-     "Bind"
-    ],
-    [
-     "x",
-     "TSB",
-     "Summit"
-    ],
-    [
-     "p",
-     "XIP",
-     "Haven"
-    ],
-    [
-     "p",
-     "TSB",
-     "Abyss"
-    ],
-    [
-     "x",
-     "XIP",
-     "Corrode"
-    ],
-    [
-     "x",
-     "TSB",
-     "Sunset"
-    ],
-    [
-     "d",
-     "",
-     "Lotus"
-    ]
-   ],
-   "bo": "3",
-   "smt": 1796636004124,
-   "et": 1796636005326,
-   "tg": [
-    "TSB",
-    "XIP"
-   ],
-   "tid": [
-    "/team/25492/team-secret-x-boom",
-    "/team/17167/xipto-esports"
-   ],
-   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event"
   }
  ],
  "xl": [],
@@ -8395,38 +7863,421 @@
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
-  "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+  "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
-  "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796911210713,
+  "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
+  "at": 1796911538367,
   "r": [
    {
-    "r": "Upper Quarterfinals",
+    "r": "Upper Round of 16 (A)",
     "m": [
      [
-      "Team Secret x BOOM",
-      "Xipto Esports",
+      "IcePlanetFuture",
+      "Rescue Center",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "Acris",
+      "QwQhegdgdew",
       0,
       2,
       "d"
      ],
      [
-      "GODX",
-      "Oasis Gaming",
+      "BIG J",
+      "TEAM LFT",
       0,
       2,
       "d"
      ],
      [
-      "Fancy United Esports",
-      "M&M",
+      "IGZIST Academy",
+      "ちゃったーず",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Fishing Gang",
+      "Soleil Gaming",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "CR創造性開発",
+      "記念受験",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "Nathan",
+      "OSW",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Round of 16 (B)",
+    "m": [
+     [
+      "Neo Prime Aegis Esports",
+      "吉川Q.B.チャレンジャーズ",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "AMORIS Vega",
+      "RAVEN",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "BlueOceanGaming",
+      "どこのどいつ",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "CREST GAMING Academy",
+      "Vibe For Win",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "ECS e-Sports",
+      "sovereign",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "JG GAP",
+      "OZE",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "TEAM Teshirogi",
+      "FUNCTION KYOTO",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Round of 16 (C)",
+    "m": [
+     [
+      "Next innovation",
+      "SuNFlower Field",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Bounty Seekers",
+      "ping diff",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Elafi",
+      "手つなぎエントリー",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Delight",
+      "Re:AUTH",
       2,
       1,
       "d"
      ],
      [
-      "Jade Lions",
-      "Sharper Esports",
+      "gents",
+      "TeamKonamon",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "KADOKAWA FAV Academy",
+      "WhiteFox",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Kirihana Academy",
+      "へべれけバニーホップ",
+      0,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Round of 16 (D)",
+    "m": [
+     [
+      "NEXTナウマンゾウ",
+      "中卒ゲーミング",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "Amplify PEANUTS ACADEMY",
+      "The weakest",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "carry or feed",
+      "Pippi Wars",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "LFT",
+      "RE:IAM",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "HAL Gaming PoT",
+      "Heroes",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "ENJOY",
+      "もずくファイターズ",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "北海道大学esportsサークル",
+      "zzz",
+      0,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Round of 16 (E)",
+    "m": [
+     [
+      "Pxlarized",
+      "ガッポイコーポレーションDX",
+      2,
+      1,
+      "d"
+     ],
+     [
+      "AuraGaming",
+      "TEAM FRIEND",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "MicareX",
+      "SBG(青春バスガイド)",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "SCARZ",
+      "ワニワニふれあいランド",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Cat Aggression",
+      "熱血デイヨンッ",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "HELIX",
+      "NIX VISION",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "FA CLUB",
+      "thirst for victory",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Round of 16 (F)",
+    "m": [
+     [
+      "FANCY Esports",
+      "Question",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "AXELIA NOVA",
+      "amenochihare",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Ho Lu",
+      "八女学 in Pride",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "ASTREVA",
+      "Team KAMASHI",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "MKC",
+      "SETOUCHI SPARKS",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Crazy Cats",
+      "UNCHAIN",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "OCS HIROSHIMA",
+      "Team SEIBI",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Quarterfinals (A)",
+    "m": [
+     [
+      "REJECT",
+      "Rescue Center",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "QwQhegdgdew",
+      "TEAM LFT",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "IGZIST Academy",
+      "Soleil Gaming",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "記念受験",
+      "Nathan",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 1 (A)",
+    "m": [
+     [
+      "Acris",
+      "BIG J",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "ちゃったーず",
+      "Fishing Gang",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "CR創造性開発",
+      "OSW",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Quarterfinals (B)",
+    "m": [
+     [
+      "FENNEL",
+      "Neo Prime Aegis Esports",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "RAVEN",
+      "どこのどいつ",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "CREST GAMING Academy",
+      "ECS e-Sports",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "OZE",
+      "FUNCTION KYOTO",
       2,
       1,
       "d"
@@ -8434,20 +8285,1124 @@
     ]
    },
    {
-    "r": "Upper Semifinals",
+    "r": "Lower Round 1 (B)",
     "m": [
      [
-      "Xipto Esports",
-      "Oasis Gaming",
+      "AMORIS Vega",
+      "BlueOceanGaming",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Vibe For Win",
+      "sovereign",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "JG GAP",
+      "TEAM Teshirogi",
+      0,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Quarterfinals (C)",
+    "m": [
+     [
+      "Murash Gaming",
+      "SuNFlower Field",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "ping diff",
+      "手つなぎエントリー",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Delight",
+      "gents",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "KADOKAWA FAV Academy",
+      "Kirihana Academy",
+      2,
+      1,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 1 (C)",
+    "m": [
+     [
+      "Bounty Seekers",
+      "Elafi",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Re:AUTH",
+      "TeamKonamon",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "WhiteFox",
+      "へべれけバニーホップ",
+      0,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Quarterfinals (D)",
+    "m": [
+     [
+      "Insomnia",
+      "NEXTナウマンゾウ",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "The weakest",
+      "carry or feed",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "LFT",
+      "Heroes",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "ENJOY",
+      "zzz",
+      2,
+      1,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 1 (D)",
+    "m": [
+     [
+      "Amplify PEANUTS ACADEMY",
+      "Pippi Wars",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "RE:IAM",
+      "HAL Gaming PoT",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "もずくファイターズ",
+      "北海道大学esportsサークル",
+      0,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Quarterfinals (E)",
+    "m": [
+     [
+      "TEAM Z",
+      "Pxlarized",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "AuraGaming",
+      "SBG(青春バスガイド)",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "SCARZ",
+      "熱血デイヨンッ",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "HELIX",
+      "FA CLUB",
+      1,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 1 (E)",
+    "m": [
+     [
+      "TEAM FRIEND",
+      "MicareX",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "ワニワニふれあいランド",
+      "Cat Aggression",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "NIX VISION",
+      "thirst for victory",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Quarterfinals (F)",
+    "m": [
+     [
+      "WEC C",
+      "Question",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "amenochihare",
+      "八女学 in Pride",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "ASTREVA",
+      "SETOUCHI SPARKS",
       2,
       1,
       "d"
      ],
      [
-      "Fancy United Esports",
-      "Jade Lions",
+      "UNCHAIN",
+      "Team SEIBI",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 1 (F)",
+    "m": [
+     [
+      "AXELIA NOVA",
+      "Ho Lu",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Team KAMASHI",
+      "MKC",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Crazy Cats",
+      "OCS HIROSHIMA",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Semifinals (A)",
+    "m": [
+     [
+      "REJECT",
+      "TEAM LFT",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "IGZIST Academy",
+      "Nathan",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 2 (A)",
+    "m": [
+     [
+      "記念受験",
+      "IcePlanetFuture",
       2,
       1,
+      "d"
+     ],
+     [
+      "Soleil Gaming",
+      "Acris",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "QwQhegdgdew",
+      "Fishing Gang",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Rescue Center",
+      "OSW",
+      0,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Semifinals (B)",
+    "m": [
+     [
+      "FENNEL",
+      "どこのどいつ",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "CREST GAMING Academy",
+      "OZE",
+      2,
+      1,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 2 (B)",
+    "m": [
+     [
+      "FUNCTION KYOTO",
+      "吉川Q.B.チャレンジャーズ",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "ECS e-Sports",
+      "AMORIS Vega",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "RAVEN",
+      "Vibe For Win",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Neo Prime Aegis Esports",
+      "TEAM Teshirogi",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Semifinals (C)",
+    "m": [
+     [
+      "Murash Gaming",
+      "手つなぎエントリー",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "gents",
+      "KADOKAWA FAV Academy",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 2 (C)",
+    "m": [
+     [
+      "Kirihana Academy",
+      "Next innovation",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Delight",
+      "Elafi",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "ping diff",
+      "Re:AUTH",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "SuNFlower Field",
+      "WhiteFox",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Semifinals (D)",
+    "m": [
+     [
+      "Insomnia",
+      "carry or feed",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "LFT",
+      "ENJOY",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 2 (D)",
+    "m": [
+     [
+      "zzz",
+      "中卒ゲーミング",
+      0,
+      0,
+      "d"
+     ],
+     [
+      "Heroes",
+      "Pippi Wars",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "The weakest",
+      "RE:IAM",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "NEXTナウマンゾウ",
+      "もずくファイターズ",
+      1,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Semifinals (E)",
+    "m": [
+     [
+      "TEAM Z",
+      "SBG(青春バスガイド)",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "SCARZ",
+      "FA CLUB",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 2 (E)",
+    "m": [
+     [
+      "HELIX",
+      "ガッポイコーポレーションDX",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "熱血デイヨンッ",
+      "MicareX",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "AuraGaming",
+      "ワニワニふれあいランド",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "Pxlarized",
+      "NIX VISION",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Semifinals (F)",
+    "m": [
+     [
+      "Question",
+      "amenochihare",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "ASTREVA",
+      "Team SEIBI",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 2 (F)",
+    "m": [
+     [
+      "UNCHAIN",
+      "FANCY Esports",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "SETOUCHI SPARKS",
+      "AXELIA NOVA",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "八女学 in Pride",
+      "Team KAMASHI",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "WEC C",
+      "OCS HIROSHIMA",
+      0,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Final (A)",
+    "m": [
+     [
+      "REJECT",
+      "IGZIST Academy",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 3 (A)",
+    "m": [
+     [
+      "記念受験",
+      "Acris",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "QwQhegdgdew",
+      "OSW",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Final (B)",
+    "m": [
+     [
+      "FENNEL",
+      "CREST GAMING Academy",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 3 (B)",
+    "m": [
+     [
+      "FUNCTION KYOTO",
+      "AMORIS Vega",
+      2,
+      1,
+      "d"
+     ],
+     [
+      "RAVEN",
+      "Neo Prime Aegis Esports",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Final (C)",
+    "m": [
+     [
+      "Murash Gaming",
+      "KADOKAWA FAV Academy",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 3 (C)",
+    "m": [
+     [
+      "Kirihana Academy",
+      "Delight",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Re:AUTH",
+      "WhiteFox",
+      2,
+      1,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Final (D)",
+    "m": [
+     [
+      "Insomnia",
+      "LFT",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 3 (D)",
+    "m": [
+     [
+      "zzz",
+      "Heroes",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "RE:IAM",
+      "もずくファイターズ",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Final (E)",
+    "m": [
+     [
+      "TEAM Z",
+      "SCARZ",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 3 (E)",
+    "m": [
+     [
+      "HELIX",
+      "熱血デイヨンッ",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "ワニワニふれあいランド",
+      "Pxlarized",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Final (F)",
+    "m": [
+     [
+      "amenochihare",
+      "ASTREVA",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 3 (F)",
+    "m": [
+     [
+      "UNCHAIN",
+      "SETOUCHI SPARKS",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Team KAMASHI",
+      "OCS HIROSHIMA",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 4 (A)",
+    "m": [
+     [
+      "TEAM LFT",
+      "Acris",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "Nathan",
+      "QwQhegdgdew",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 4 (B)",
+    "m": [
+     [
+      "どこのどいつ",
+      "FUNCTION KYOTO",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "OZE",
+      "Neo Prime Aegis Esports",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 4 (C)",
+    "m": [
+     [
+      "手つなぎエントリー",
+      "Delight",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "gents",
+      "Re:AUTH",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 4 (D)",
+    "m": [
+     [
+      "carry or feed",
+      "Heroes",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "ENJOY",
+      "RE:IAM",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 4 (E)",
+    "m": [
+     [
+      "SBG(青春バスガイド)",
+      "HELIX",
+      2,
+      0,
+      "d"
+     ],
+     [
+      "FA CLUB",
+      "ワニワニふれあいランド",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 4 (F)",
+    "m": [
+     [
+      "Question",
+      "SETOUCHI SPARKS",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "Team SEIBI",
+      "OCS HIROSHIMA",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 5 (A)",
+    "m": [
+     [
+      "TEAM LFT",
+      "QwQhegdgdew",
+      1,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 5 (B)",
+    "m": [
+     [
+      "どこのどいつ",
+      "Neo Prime Aegis Esports",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 5 (C)",
+    "m": [
+     [
+      "Delight",
+      "Re:AUTH",
+      1,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 5 (D)",
+    "m": [
+     [
+      "carry or feed",
+      "RE:IAM",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 5 (E)",
+    "m": [
+     [
+      "SBG(青春バスガイド)",
+      "FA CLUB",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Round 5 (F)",
+    "m": [
+     [
+      "SETOUCHI SPARKS",
+      "Team SEIBI",
+      1,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Final (A)",
+    "m": [
+     [
+      "IGZIST Academy",
+      "QwQhegdgdew",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Final (B)",
+    "m": [
+     [
+      "CREST GAMING Academy",
+      "どこのどいつ",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Final (C)",
+    "m": [
+     [
+      "KADOKAWA FAV Academy",
+      "Re:AUTH",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Final (D)",
+    "m": [
+     [
+      "LFT",
+      "carry or feed",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Final (E)",
+    "m": [
+     [
+      "TEAM Z",
+      "FA CLUB",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Lower Final (F)",
+    "m": [
+     [
+      "ASTREVA",
+      "Team SEIBI",
+      2,
+      1,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Grand Final (A)",
+    "m": [
+     [
+      "REJECT",
+      "IGZIST Academy",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Grand Final (C)",
+    "m": [
+     [
+      "Murash Gaming",
+      "KADOKAWA FAV Academy",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Grand Final (B)",
+    "m": [
+     [
+      "FENNEL",
+      "CREST GAMING Academy",
+      2,
+      0,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Grand Final (D)",
+    "m": [
+     [
+      "Insomnia",
+      "LFT",
+      0,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Grand Final (E)",
+    "m": [
+     [
+      "SCARZ",
+      "TEAM Z",
+      2,
+      1,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Grand Final (F)",
+    "m": [
+     [
+      "amenochihare",
+      "ASTREVA",
+      2,
+      1,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Quarterfinals",
+    "m": [
+     [
+      "amenochihare",
+      "REJECT",
+      0,
+      2,
+      "d"
+     ],
+     [
+      "DetonatioN FocusMe",
+      "Murash Gaming",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "QT DIG∞",
+      "LFT",
+      2,
+      1,
+      "d"
+     ],
+     [
+      "FENNEL",
+      "SCARZ",
+      1,
+      2,
       "d"
      ]
     ]
@@ -8456,17 +9411,36 @@
     "r": "Lower Round 1",
     "m": [
      [
-      "Team Secret x BOOM",
-      "GODX",
+      "amenochihare",
+      "DetonatioN FocusMe",
+      1,
+      2,
+      "d"
+     ],
+     [
+      "LFT",
+      "FENNEL",
+      1,
+      2,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Semifinals",
+    "m": [
+     [
+      "REJECT",
+      "Murash Gaming",
       0,
       2,
       "d"
      ],
      [
-      "M&M",
-      "Sharper Esports",
-      1,
+      "QT DIG∞",
+      "SCARZ",
       2,
+      1,
       "d"
      ]
     ]
@@ -8475,30 +9449,18 @@
     "r": "Lower Round 2",
     "m": [
      [
-      "Jade Lions",
-      "GODX",
-      1,
+      "SCARZ",
+      "DetonatioN FocusMe",
       2,
+      0,
       "d"
      ],
      [
-      "Oasis Gaming",
-      "Sharper Esports",
-      1,
-      1,
-      "l"
-     ]
-    ]
-   },
-   {
-    "r": "Upper Final",
-    "m": [
-     [
-      "Xipto Esports",
-      "Fancy United Esports",
+      "REJECT",
+      "FENNEL",
+      2,
       0,
-      0,
-      "u"
+      "d"
      ]
     ]
    },
@@ -8506,8 +9468,20 @@
     "r": "Lower Round 3",
     "m": [
      [
-      "GODX",
-      "TBD",
+      "SCARZ",
+      "REJECT",
+      2,
+      1,
+      "d"
+     ]
+    ]
+   },
+   {
+    "r": "Upper Final",
+    "m": [
+     [
+      "Murash Gaming",
+      "QT DIG∞",
       0,
       0,
       "u"
@@ -8519,7 +9493,7 @@
     "m": [
      [
       "TBD",
-      "TBD",
+      "SCARZ",
       0,
       0,
       "u"
@@ -8540,9 +9514,90 @@
    }
   ],
   "x": [
-   "Team Secret x BOOM",
-   "M&M",
-   "Jade Lions"
+   "BIG J",
+   "ちゃったーず",
+   "CR創造性開発",
+   "ECS e-Sports",
+   "BlueOceanGaming",
+   "Vibe For Win",
+   "JG GAP",
+   "Kirihana Academy",
+   "Bounty Seekers",
+   "TeamKonamon",
+   "WhiteFox",
+   "NEXTナウマンゾウ",
+   "Amplify PEANUTS ACADEMY",
+   "HAL Gaming PoT",
+   "もずくファイターズ",
+   "AuraGaming",
+   "TEAM FRIEND",
+   "Cat Aggression",
+   "thirst for victory",
+   "Ho Lu",
+   "MKC",
+   "Crazy Cats",
+   "IcePlanetFuture",
+   "Soleil Gaming",
+   "Fishing Gang",
+   "Rescue Center",
+   "FUNCTION KYOTO",
+   "TEAM Teshirogi",
+   "gents",
+   "Next innovation",
+   "Elafi",
+   "ping diff",
+   "SuNFlower Field",
+   "zzz",
+   "Pippi Wars",
+   "The weakest",
+   "ガッポイコーポレーションDX",
+   "MicareX",
+   "NIX VISION",
+   "FANCY Esports",
+   "AXELIA NOVA",
+   "八女学 in Pride",
+   "WEC C",
+   "記念受験",
+   "OSW",
+   "AMORIS Vega",
+   "RAVEN",
+   "熱血デイヨンッ",
+   "Pxlarized",
+   "UNCHAIN",
+   "Team KAMASHI",
+   "Acris",
+   "Nathan",
+   "OZE",
+   "手つなぎエントリー",
+   "Heroes",
+   "ENJOY",
+   "HELIX",
+   "ワニワニふれあいランド",
+   "Question",
+   "OCS HIROSHIMA",
+   "TEAM LFT",
+   "Neo Prime Aegis Esports",
+   "Delight",
+   "RE:IAM",
+   "SBG(青春バスガイド)",
+   "SETOUCHI SPARKS",
+   "QwQhegdgdew",
+   "どこのどいつ",
+   "Re:AUTH",
+   "carry or feed",
+   "FA CLUB",
+   "Team SEIBI",
+   "IGZIST Academy",
+   "KADOKAWA FAV Academy",
+   "CREST GAMING Academy",
+   "Insomnia",
+   "TEAM Z",
+   "ASTREVA",
+   "LFT",
+   "amenochihare",
+   "DetonatioN FocusMe",
+   "FENNEL",
+   "REJECT"
   ]
  },
  "fu": [
@@ -8563,6 +9618,14 @@
    "ts": 1796976000000
   },
   {
+   "id": "798095",
+   "a": "GODX",
+   "b": "Sharper Esports",
+   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
+   "ph": "Main Event–Lower Round 3",
+   "ts": 1796983200000
+  },
+  {
    "id": "798650",
    "a": "9z Globant",
    "b": "LEONES",
@@ -8572,6 +9635,15 @@
   }
  ],
  "fr": [
+  {
+   "id": "798094",
+   "a": "Oasis Gaming",
+   "b": "Sharper Esports",
+   "sa": "1",
+   "sb": "2",
+   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
+   "ts": 1796902500000
+  },
   {
    "id": "798093",
    "a": "Jade Lions",
@@ -8867,15 +9939,6 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796454300000
-  },
-  {
-   "id": "796848",
-   "a": "VOODOO ESPORTS",
-   "b": "MIO AHP",
-   "sa": "0",
-   "sb": "2",
-   "ev": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
    "ts": 1796454300000
   }
  ],
