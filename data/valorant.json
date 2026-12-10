@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:23:05.781Z",
+ "updated": "2026-12-10T12:24:42.771Z",
  "live": [
   {
    "id": "798094",
@@ -20,7 +20,7 @@
     },
     {
      "n": "Summit",
-     "a": 0,
+     "a": 1,
      "b": 0,
      "st": "l"
     },
@@ -322,46 +322,109 @@
    "pl": {
     "a": [
      {
-      "n": "Wild0reoo",
-      "ag": "kayo"
+      "n": "tesseract",
+      "k": 2,
+      "d": 0,
+      "a": 0,
+      "ag": "sova",
+      "kast": 100,
+      "hs": 100,
+      "fk": 0,
+      "fd": 0
      },
      {
-      "n": "tesseract",
-      "ag": "sova"
+      "n": "Wild0reoo",
+      "k": 1,
+      "d": 0,
+      "a": 0,
+      "ag": "kayo",
+      "kast": 100,
+      "hs": 100,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "13RD",
-      "ag": "neon"
+      "k": 1,
+      "d": 0,
+      "a": 1,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 25,
+      "fk": 1,
+      "fd": 0
      },
      {
       "n": "marky",
-      "ag": "brimstone"
+      "k": 1,
+      "d": 0,
+      "a": 2,
+      "ag": "brimstone",
+      "kast": 100,
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Hotsauz",
-      "ag": "cypher"
+      "k": 0,
+      "d": 0,
+      "a": 0,
+      "ag": "cypher",
+      "kast": 100,
+      "fk": 0,
+      "fd": 0
      }
     ],
     "b": [
      {
       "n": "Apinya",
-      "ag": "sage"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "sage",
+      "fk": 0,
+      "fd": 1
      },
      {
       "n": "NIZ",
-      "ag": "fade"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "fade",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "PTC",
-      "ag": "astra"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "astra",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Kadoom",
-      "ag": "neon"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "neon",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      },
      {
       "n": "Laz",
-      "ag": "cypher"
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "cypher",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      }
     ]
    },
@@ -369,7 +432,15 @@
     "OAS",
     "SP"
    ],
-   "nk": 1
+   "plm": "Summit",
+   "rd": [
+    [
+     "a",
+     "e",
+     "c"
+    ]
+   ],
+   "rdm": "Summit"
   }
  ],
  "upcoming": [
@@ -1323,7 +1394,7 @@
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
-   "ts": 1796819100000,
+   "ts": 1796815500000,
    "url": "https://www.vlr.gg/798092/m-m-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
    "mp": [
     {
@@ -8167,7 +8238,7 @@
    "sa": "1",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796819100000
+   "ts": 1796815500000
   },
   {
    "id": "798091",
@@ -10451,7 +10522,7 @@
   "3210": {
    "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier",
    "n": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "at": 1796883802510,
+   "at": 1796905482760,
    "t": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "dt": "Nov 21 – Dec 12, 2026",
    "pz": "$0",
