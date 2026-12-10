@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T13:44:04.517Z",
+ "updated": "2026-12-10T13:45:40.953Z",
  "live": [
   {
    "id": "798094",
@@ -576,9 +576,20 @@
       "a": 1,
       "ag": "yoru",
       "kast": 75,
-      "hs": 23,
+      "hs": 20,
       "fk": 0,
       "fd": 3
+     },
+     {
+      "n": "13RD",
+      "k": 7,
+      "d": 11,
+      "a": 1,
+      "ag": "waylay",
+      "kast": 42,
+      "hs": 54,
+      "fk": 2,
+      "fd": 1
      },
      {
       "n": "tesseract",
@@ -598,18 +609,7 @@
       "a": 2,
       "ag": "cypher",
       "kast": 58,
-      "hs": 32,
-      "fk": 1,
-      "fd": 1
-     },
-     {
-      "n": "13RD",
-      "k": 5,
-      "d": 11,
-      "a": 1,
-      "ag": "waylay",
-      "kast": 42,
-      "hs": 45,
+      "hs": 29,
       "fk": 1,
       "fd": 1
      },
@@ -662,7 +662,7 @@
      {
       "n": "PTC",
       "k": 7,
-      "d": 4,
+      "d": 5,
       "a": 7,
       "ag": "harbor",
       "kast": 92,
@@ -673,13 +673,13 @@
      {
       "n": "Apinya",
       "k": 7,
-      "d": 9,
+      "d": 10,
       "a": 5,
       "ag": "sova",
       "kast": 67,
       "hs": 23,
       "fk": 1,
-      "fd": 2
+      "fd": 3
      }
     ]
    },
@@ -8358,7 +8358,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796910052397,
+  "at": 1796910339651,
   "r": [
    {
     "r": "Upper Quarterfinals",
