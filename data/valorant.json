@@ -1,29 +1,183 @@
 {
- "updated": "2026-12-10T11:35:12.172Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-10T11:36:55.906Z",
+ "live": [
   {
    "id": "798094",
    "a": "Oasis Gaming",
    "b": "Sharper Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 2",
    "ts": 1796902800000,
    "url": "https://www.vlr.gg/798094/oasis-gaming-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr2",
-   "h2h": {
-    "a": 0,
-    "b": 1
-   },
-   "bo": "3",
+   "mp": [
+    {
+     "n": "Haven",
+     "a": 1,
+     "b": 2,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "bo": "3",
    "tid": [
     "/team/3136/oasis-gaming",
     "/team/623/sharper-esports"
    ],
-   "fz": 1
-  },
+   "h2h": {
+    "a": 0,
+    "b": 1
+   },
+   "pl": {
+    "a": [
+     {
+      "n": "13RD",
+      "k": 4,
+      "d": 2,
+      "a": 1,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 18,
+      "fk": 0,
+      "fd": 1
+     },
+     {
+      "n": "Wild0reoo",
+      "k": 1,
+      "d": 2,
+      "a": 2,
+      "ag": "omen",
+      "kast": 100,
+      "hs": 33,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "marky",
+      "k": 1,
+      "d": 2,
+      "a": 0,
+      "ag": "yoru",
+      "kast": 67,
+      "hs": 67,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Hotsauz",
+      "k": 1,
+      "d": 2,
+      "a": 0,
+      "ag": "cypher",
+      "kast": 67,
+      "hs": 33,
+      "fk": 0,
+      "fd": 1
+     },
+     {
+      "n": "tesseract",
+      "k": 0,
+      "d": 3,
+      "a": 0,
+      "ag": "sova",
+      "hs": 50,
+      "fk": 0,
+      "fd": 1
+     }
+    ],
+    "b": [
+     {
+      "n": "Apinya",
+      "k": 4,
+      "d": 2,
+      "a": 1,
+      "ag": "phoenix",
+      "kast": 67,
+      "hs": 25,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "PTC",
+      "k": 3,
+      "d": 1,
+      "a": 5,
+      "ag": "omen",
+      "kast": 67,
+      "hs": 67,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Kadoom",
+      "k": 2,
+      "d": 1,
+      "a": 0,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 100,
+      "fk": 2,
+      "fd": 0
+     },
+     {
+      "n": "NIZ",
+      "k": 1,
+      "d": 1,
+      "a": 1,
+      "ag": "sova",
+      "kast": 67,
+      "hs": 25,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Laz",
+      "k": 1,
+      "d": 2,
+      "a": 1,
+      "ag": "killjoy",
+      "kast": 67,
+      "hs": 27,
+      "fk": 1,
+      "fd": 0
+     }
+    ]
+   },
+   "tg": [
+    "OAS",
+    "SP"
+   ],
+   "plm": "Haven",
+   "rd": [
+    [
+     "b",
+     "e",
+     "c"
+    ],
+    [
+     "b",
+     "e",
+     "c"
+    ],
+    [
+     "a",
+     "e",
+     "t"
+    ]
+   ],
+   "rdm": "Haven"
+  }
+ ],
+ "upcoming": [
   {
    "id": "795965",
    "a": "Murash Gaming",
@@ -73,7 +227,14 @@
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
    "ts": 1797449700000,
-   "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf"
+   "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf",
+   "bo": "5",
+   "evu": "/event/3188/vct-2027-america-kickoff-latam-final/final",
+   "tid": [
+    "/team/367/9z-globant",
+    "/team/23777/leones"
+   ],
+   "fz": 1
   }
  ],
  "results": [
@@ -7640,7 +7801,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796901122167,
+  "at": 1796902608734,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -7721,14 +7882,14 @@
       "GODX",
       1,
       2,
-      "l"
+      "d"
      ],
      [
       "Oasis Gaming",
       "Sharper Esports",
       0,
       0,
-      "u"
+      "l"
      ]
     ]
    },
@@ -7748,7 +7909,7 @@
     "r": "Lower Round 3",
     "m": [
      [
-      "TBD",
+      "GODX",
       "TBD",
       0,
       0,
@@ -7783,18 +7944,11 @@
   ],
   "x": [
    "Team Secret x BOOM",
-   "M&M"
+   "M&M",
+   "Jade Lions"
   ]
  },
  "fu": [
-  {
-   "id": "798094",
-   "a": "Oasis Gaming",
-   "b": "Sharper Esports",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Lower Round 2",
-   "ts": 1796902800000
-  },
   {
    "id": "795965",
    "a": "Murash Gaming",
@@ -8397,9 +8551,9 @@
   },
   "Oasis Gaming": {
    "u": "/team/3136/oasis-gaming",
-   "at": 1796870721532,
+   "at": 1796902611293,
    "rk": {
-    "n": 9,
+    "n": 10,
     "rg": "Asia-Pacific",
     "rt": "1699",
     "w": 16,
@@ -9010,7 +9164,7 @@
   },
   "Sharper Esports": {
    "u": "/team/623/sharper-esports",
-   "at": 1796862621291,
+   "at": 1796902613674,
    "rk": {
     "n": 4,
     "rg": "Asia-Pacific",
@@ -9960,7 +10114,7 @@
   "3188": {
    "u": "/event/3188/vct-2027-america-kickoff-latam-final",
    "n": "VCT 2027: America Kickoff - LATAM Final",
-   "at": 1796831354010,
+   "at": 1796902615903,
    "t": "VCT 2027: America Kickoff - LATAM Final",
    "dt": "Dec 16, 2026",
    "pz": "TBD",
@@ -10580,7 +10734,7 @@
  "patch": {
   "p": "13.11",
   "ts": 1795481049000,
-  "chk": 1796898999857,
+  "chk": 1796902610212,
   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/"
  }
 }
