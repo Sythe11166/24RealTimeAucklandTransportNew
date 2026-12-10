@@ -137,15 +137,20 @@ body.eco .tfx i{animation:none!important}
 .whr i{grid-row:1;align-self:end;border-radius:.4em;height:30%;background:currentColor;opacity:.2}.whr i.q1{height:65%;opacity:.55}.whr i.q2{height:100%;opacity:.95}.whr i.past{opacity:.12}
 .whr small{grid-row:2;font-size:max(10px,min(9cqh,2.6cqw));font-weight:750;opacity:.7;margin-top:.3em}.whr small:first-of-type{grid-column:1/4}.whr small:last-of-type{grid-column:8/11;text-align:right}
 /* new video */
-#tmo .stc.yt{flex-direction:row;align-items:stretch;gap:3.2cqw;color:#0d1420;padding:max(10px,6.5cqh) max(10px,6.5cqh) max(10px,6.5cqh) max(14px,3.4cqw)}
-.ytl{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:.6em;padding:.15em 0}
-.ytt{font-size:max(14px,min(16.5cqh,4.3cqw));font-weight:800;line-height:1.14;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.ytm{display:flex;align-items:center;gap:.6em;min-width:0;font-size:max(11px,min(10.5cqh,3.1cqw))}
-.yta{flex:none;width:2.7em;height:2.7em;border-radius:50%;object-fit:cover;background:#e3e6eb;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(13,20,32,.08)}
-.ytn{min-width:0;display:flex;flex-direction:column;gap:.1em}.ytn b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ytn span{display:flex;align-items:center;gap:.45em;color:#6b7585;font-weight:650;white-space:nowrap}.ytn em{font-style:normal;padding:.08em .45em;border-radius:.4em;background:#ff3b30;color:#fff;font-weight:800;font-size:.9em}
-.ytv{flex:none;position:relative;height:100%;aspect-ratio:16/9;max-width:62cqw;border-radius:max(10px,min(9cqh,3cqw));overflow:hidden;background:#e3e6eb;box-shadow:0 6px 16px rgba(13,20,32,.14)}
-.ytv img{width:100%;height:100%;object-fit:cover;display:block}
+#tmo .stc.yt{flex-direction:row;align-items:stretch;gap:3cqw;color:#fff}
+.ytl{flex:1;min-width:0;display:flex;flex-direction:column;padding:.1em 0}
+.ytm{display:flex;align-items:center;gap:.55em;min-width:0;font-size:max(12px,min(11cqh,3.3cqw));font-weight:750}.ytm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ytm em{flex:none;font-style:normal;padding:.06em .45em;border-radius:.4em;background:#ff3b30;color:#fff;font-weight:800;font-size:.85em}
+.yta{flex:none;width:2.1em;height:2.1em;border-radius:50%;object-fit:cover;background:#2a3040;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.ytt{margin-top:auto;font-size:max(14px,min(15cqh,4.3cqw));font-weight:850;line-height:1.1;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.yts{margin-top:.35em;font-size:max(11px,min(9.5cqh,2.9cqw));font-weight:650;color:#8e97ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ytdots{display:flex;gap:5px;margin-top:.6em}.ytdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.28)}.ytdots i.on{width:18px;background:#fff}
+/* the deck: three thumbnails, the older two fanned out behind and dimmed */
+.ytd{flex:none;position:relative;align-self:center;height:84%;aspect-ratio:16/9;max-width:52cqw;margin:0 1.5% 0 6%}
+.ytk{position:absolute;inset:0;border-radius:max(10px,min(10cqh,3.2cqw));overflow:hidden;background:#2a3040;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.ytk img{width:100%;height:100%;object-fit:cover;display:block}
+.ytk.k1{transform:translate(-9%,-2%) rotate(-5deg) scale(.94);filter:brightness(.6) saturate(.7)}
+.ytk.k2{transform:translate(-17%,-3%) rotate(-10deg) scale(.88);filter:brightness(.42) saturate(.5)}
 .ytp{position:absolute;right:.55em;bottom:.55em;width:2.3em;height:1.6em;border-radius:.45em;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;font-size:max(11px,min(10cqh,3cqw))}
 .ytp svg{width:1.05em;height:1.05em}
 /* Spotify: album art fills the right, its colour tints the rest; logo, device pill and icons take a pale tint of the art */
@@ -2536,12 +2541,15 @@ function washPage(w){if(!w)return '';const sc=w.mode==='wk'?w.best.s:w.s,lb=wash
 const YT={v:[],t:0};
 async function ytLoad(){if(Date.now()-YT.t<9e5)return;YT.t=Date.now();try{const r=await fetch('data/yt.json',{cache:'no-cache'});if(r.ok){const j=await r.json();YT.v=AR(j.v);D['new videos']=YT.v.length+' recent';tmRender()}}catch(e){D['new videos']='failed: '+e.message}}
 const ytPick=()=>YT.v.filter(v=>v&&v.id&&Date.now()-v.ts<96*36e5).sort((a,b)=>b.ts-a.ts)[0]||null;
-/* New video: a white card like the YouWidget reference: the thumbnail big on the right with rounded corners, the title in
-   bold on the left, and the channel's round picture with its name and how long ago at the bottom */
-function ytPage(v){if(!v)return '';stBg('#ffffff','#f3f4f7');const fresh=Date.now()-v.ts<6*36e5;
-  return '<div class="stc yt"><div class="ytl"><div class="ytt">'+esc(v.t)+'</div><div class="ytm">'+(v.av?'<img class="yta" src="'+esc(v.av)+'" alt="" decoding="async">':'<i class="yta"></i>')+
-    '<div class="ytn"><b>'+esc(v.ch)+'</b><span>'+(fresh?'<em>New</em>':'')+ago(v.ts)+'</span></div></div></div>'+
-    '<div class="ytv"><img src="'+esc(v.th)+'" alt="" decoding="async"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div></div>'}
+/* New video: the newest video on top of the two before it, fanned like a hand of cards (so you can see there's more
+   than one), on a dark card that sits with the bus and Valorant cards. The title and channel are the top video's. */
+function ytPage(v){if(!v)return '';stBg('#1b1f2bf4','#10131be6');
+  const wk=YT.v.filter(x=>x&&x.id&&x.th&&Date.now()-x.ts<7*864e5).sort((a,b)=>b.ts-a.ts),D3=[v,...wk.filter(x=>x.id!==v.id)].slice(0,3),fresh=Date.now()-v.ts<6*36e5;
+  const card=(x,i)=>'<div class="ytk k'+i+'"><img src="'+esc(x.th)+'" alt="" decoding="async">'+(i===0?'<span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>':'')+'</div>';
+  return '<div class="stc yt"><div class="ytl"><div class="ytm">'+(v.av?'<img class="yta" src="'+esc(v.av)+'" alt="" decoding="async">':'<i class="yta"></i>')+'<b>'+esc(v.ch)+'</b>'+(fresh?'<em>New</em>':'')+'</div>'+
+    '<div class="ytt">'+esc(v.t)+'</div><div class="yts">'+ago(v.ts)+(wk.length>1?' · '+wk.length+' new this week':'')+'</div>'+
+    (D3.length>1?'<div class="ytdots">'+D3.map((x,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+'</div>'+
+    '<div class="ytd n'+D3.length+'">'+D3.map(card).reverse().join('')+'</div></div>'}
 
 /* ---------- Spotify: what's playing on any of your devices (read-only; nothing here can control playback) ----------
    Sign-in is Spotify's PKCE flow: no secret is stored, only a token that can read playback state. */
