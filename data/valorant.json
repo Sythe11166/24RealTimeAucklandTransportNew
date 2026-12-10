@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T08:49:43.593Z",
+ "updated": "2026-12-10T08:51:21.416Z",
  "live": [
   {
    "id": "798093",
@@ -14,7 +14,7 @@
    "mp": [
     {
      "n": "Haven",
-     "a": 10,
+     "a": 11,
      "b": 10,
      "st": "l"
     },
@@ -78,7 +78,7 @@
       "d": 14,
       "a": 4,
       "ag": "killjoy",
-      "kast": 55,
+      "kast": 57,
       "hs": 24,
       "fk": 1,
       "fd": 3
@@ -89,10 +89,21 @@
       "d": 15,
       "a": 7,
       "ag": "viper",
-      "kast": 75,
+      "kast": 76,
       "hs": 31,
       "fk": 4,
       "fd": 4
+     },
+     {
+      "n": "2GE",
+      "k": 14,
+      "d": 13,
+      "a": 2,
+      "ag": "sova",
+      "kast": 76,
+      "hs": 43,
+      "fk": 2,
+      "fd": 1
      },
      {
       "n": "Papi",
@@ -100,21 +111,10 @@
       "d": 14,
       "a": 12,
       "ag": "omen",
-      "kast": 75,
+      "kast": 71,
       "hs": 33,
       "fk": 2,
       "fd": 2
-     },
-     {
-      "n": "2GE",
-      "k": 13,
-      "d": 13,
-      "a": 2,
-      "ag": "sova",
-      "kast": 75,
-      "hs": 43,
-      "fk": 2,
-      "fd": 1
      },
      {
       "n": "Mojer",
@@ -122,7 +122,7 @@
       "d": 16,
       "a": 7,
       "ag": "neon",
-      "kast": 65,
+      "kast": 67,
       "hs": 17,
       "fk": 1,
       "fd": 1
@@ -135,7 +135,7 @@
       "d": 13,
       "a": 6,
       "ag": "omen",
-      "kast": 70,
+      "kast": 71,
       "hs": 34,
       "fk": 0,
       "fd": 0
@@ -146,7 +146,7 @@
       "d": 14,
       "a": 3,
       "ag": "neon",
-      "kast": 80,
+      "kast": 81,
       "hs": 29,
       "fk": 6,
       "fd": 4
@@ -157,7 +157,7 @@
       "d": 19,
       "a": 4,
       "ag": "waylay",
-      "kast": 70,
+      "kast": 67,
       "hs": 44,
       "fk": 3,
       "fd": 1
@@ -168,7 +168,7 @@
       "d": 13,
       "a": 8,
       "ag": "sova",
-      "kast": 60,
+      "kast": 57,
       "hs": 36,
       "fk": 1,
       "fd": 3
@@ -176,10 +176,10 @@
      {
       "n": "KRX",
       "k": 6,
-      "d": 17,
+      "d": 18,
       "a": 7,
       "ag": "cypher",
-      "kast": 70,
+      "kast": 67,
       "hs": 30,
       "fk": 1,
       "fd": 2
@@ -291,6 +291,11 @@
      "b",
      "e",
      "t"
+    ],
+    [
+     "a",
+     "e",
+     "c"
     ]
    ],
    "rdm": "Haven"
@@ -7784,7 +7789,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796892388521,
+  "at": 1796892680056,
   "r": [
    {
     "r": "Upper Quarterfinals",
