@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T08:09:47.077Z",
+ "updated": "2026-12-10T08:11:27.320Z",
  "live": [
   {
    "id": "798093",
@@ -15,7 +15,7 @@
     {
      "n": "Haven",
      "a": 0,
-     "b": 0,
+     "b": 1,
      "st": "l"
     },
     {
@@ -74,26 +74,29 @@
     "a": [
      {
       "n": "Georggyyy",
-      "k": 0,
-      "d": 0,
+      "k": 1,
+      "d": 2,
       "a": 0,
       "ag": "killjoy",
+      "kast": 100,
+      "hs": 0,
       "fk": 0,
-      "fd": 0
+      "fd": 1
      },
      {
       "n": "Papi",
       "k": 0,
-      "d": 0,
+      "d": 1,
       "a": 0,
       "ag": "omen",
+      "hs": 0,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "2GE",
       "k": 0,
-      "d": 0,
+      "d": 1,
       "a": 0,
       "ag": "sova",
       "fk": 0,
@@ -102,18 +105,20 @@
      {
       "n": "Mojer",
       "k": 0,
-      "d": 0,
+      "d": 1,
       "a": 0,
       "ag": "neon",
+      "hs": 0,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Nexi",
       "k": 0,
-      "d": 1,
-      "a": 0,
+      "d": 2,
+      "a": 1,
       "ag": "viper",
+      "kast": 100,
       "hs": 0,
       "fk": 0,
       "fd": 1
@@ -121,22 +126,36 @@
     ],
     "b": [
      {
-      "n": "thyy",
-      "k": 1,
+      "n": "Sushiboys",
+      "k": 3,
       "d": 0,
       "a": 0,
-      "ag": "waylay",
-      "hs": 0,
-      "fk": 1,
+      "ag": "omen",
+      "kast": 100,
+      "hs": 100,
+      "fk": 0,
       "fd": 0
      },
      {
       "n": "garnetS",
-      "k": 0,
+      "k": 2,
       "d": 0,
       "a": 0,
       "ag": "neon",
+      "kast": 100,
+      "hs": 33,
       "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "thyy",
+      "k": 2,
+      "d": 1,
+      "a": 0,
+      "ag": "waylay",
+      "kast": 100,
+      "hs": 0,
+      "fk": 2,
       "fd": 0
      },
      {
@@ -145,6 +164,7 @@
       "d": 0,
       "a": 0,
       "ag": "cypher",
+      "kast": 100,
       "fk": 0,
       "fd": 0
      },
@@ -154,16 +174,8 @@
       "d": 0,
       "a": 1,
       "ag": "sova",
+      "kast": 100,
       "hs": 0,
-      "fk": 0,
-      "fd": 0
-     },
-     {
-      "n": "Sushiboys",
-      "k": 0,
-      "d": 0,
-      "a": 0,
-      "ag": "omen",
       "fk": 0,
       "fd": 0
      }
@@ -173,7 +185,15 @@
     "JADE",
     "GODX"
    ],
-   "plm": "Haven"
+   "plm": "Haven",
+   "rd": [
+    [
+     "b",
+     "d",
+     "c"
+    ]
+   ],
+   "rdm": "Haven"
   }
  ],
  "upcoming": [
@@ -7664,7 +7684,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796889994656,
+  "at": 1796890285999,
   "r": [
    {
     "r": "Upper Quarterfinals",
