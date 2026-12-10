@@ -1,25 +1,92 @@
 {
- "updated": "2026-12-10T08:00:03.562Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-10T08:01:45.106Z",
+ "live": [
   {
    "id": "798093",
    "a": "Jade Lions",
    "b": "GODX",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 2",
    "ts": 1796889600000,
    "url": "https://www.vlr.gg/798093/jade-lions-vs-godx-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr2",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "bo": "3",
    "tid": [
     "/team/22130/jade-lions",
     "/team/24631/godx"
    ],
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "Georggyyy",
+      "ag": ""
+     },
+     {
+      "n": "Nexi",
+      "ag": ""
+     },
+     {
+      "n": "Papi",
+      "ag": ""
+     },
+     {
+      "n": "2GE",
+      "ag": ""
+     },
+     {
+      "n": "Mojer",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "garnetS",
+      "ag": ""
+     },
+     {
+      "n": "KRX",
+      "ag": ""
+     },
+     {
+      "n": "thyy",
+      "ag": ""
+     },
+     {
+      "n": "foxz",
+      "ag": ""
+     },
+     {
+      "n": "Sushiboys",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "JADE",
+    "GODX"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "798094",
    "a": "Oasis Gaming",
@@ -69,7 +136,18 @@
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Final",
    "ts": 1796976000000,
-   "url": "https://www.vlr.gg/798089/xipto-esports-vs-fancy-united-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubf"
+   "url": "https://www.vlr.gg/798089/xipto-esports-vs-fancy-united-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubf",
+   "h2h": {
+    "a": 1,
+    "b": 0
+   },
+   "bo": "3",
+   "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "tid": [
+    "/team/17167/xipto-esports",
+    "/team/4330/fancy-united-esports"
+   ],
+   "fz": 1
   },
   {
    "id": "798650",
@@ -79,7 +157,7 @@
    "sb": "–",
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
-   "ts": 1797451200000,
+   "ts": 1797447600000,
    "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf"
   }
  ],
@@ -7496,7 +7574,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796889407935,
+  "at": 1796889699795,
   "r": [
    {
     "r": "Upper Quarterfinals",
@@ -7577,7 +7655,7 @@
       "GODX",
       0,
       0,
-      "u"
+      "l"
      ],
      [
       "Oasis Gaming",
@@ -7644,14 +7722,6 @@
  },
  "fu": [
   {
-   "id": "798093",
-   "a": "Jade Lions",
-   "b": "GODX",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Lower Round 2",
-   "ts": 1796889600000
-  },
-  {
    "id": "798094",
    "a": "Oasis Gaming",
    "b": "Sharper Esports",
@@ -7681,7 +7751,7 @@
    "b": "LEONES",
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
-   "ts": 1797451200000
+   "ts": 1797447600000
   }
  ],
  "fr": [
@@ -8294,7 +8364,7 @@
   },
   "GODX": {
    "u": "/team/24631/godx",
-   "at": 1796852100697,
+   "at": 1796889704091,
    "rk": {
     "n": 11,
     "rg": "Asia-Pacific",
@@ -8874,7 +8944,7 @@
   },
   "Jade Lions": {
    "u": "/team/22130/jade-lions",
-   "at": 1796850232609,
+   "at": 1796889702111,
    "rk": {
     "n": 5,
     "rg": "Asia-Pacific",
@@ -8916,7 +8986,7 @@
      "o": "Fancy United Esports",
      "s": "1–2",
      "w": 0,
-     "d": "2026-12-08"
+     "d": "2026-12-09"
     },
     {
      "o": "Sharper Esports",
