@@ -11,7 +11,9 @@ fs.writeFileSync(MARK, String(Date.now()));
 let sharp = null; try { sharp = (await import('sharp')).default; } catch {}
 
 let chans = ['@atrioc'];
-try { const j = JSON.parse(fs.readFileSync('data/yt-channels.json', 'utf8')); if (Array.isArray(j) && j.length) chans = j.map(String); } catch {}
+try { const j = JSON.parse(fs.readFileSync('data/yt-channels.json', 'utf8')); if (Array.isArray(j) && j.length) chans = j; } catch {}
+// an entry is a handle ("@atrioc", the main group) or { h: handle, g: group } (e.g. "transit"); each group gets its own card
+const GRP = {}; chans = chans.map(x => { const h = typeof x === 'string' ? x : x && x.h; if (h) GRP[String(h).trim()] = (x && x.g) || 'main'; return String(h || ''); });
 let old = { ch: {}, v: [] };
 try { old = { ...old, ...JSON.parse(fs.readFileSync(OUT, 'utf8')) }; } catch {}
 
@@ -19,7 +21,7 @@ const get = async (u, opt = {}) => {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
   try { return await fetch(u, { headers: { 'user-agent': UA, 'accept-language': 'en-NZ,en;q=0.9', cookie: 'CONSENT=YES+1' }, signal: c.signal, ...opt }); } finally { clearTimeout(t); }
 };
-const dec = s => String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const dec = s => String(s || '').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
 const ch = {};
 for (const h of chans) {
@@ -51,7 +53,7 @@ for (const [key, info] of Object.entries(ch)) {
     for (const m of [...x.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].slice(0, 5)) {
       const e = m[1], id = (e.match(/<yt:videoId>([^<]+)/) || [])[1]; if (!id) continue;
       const ts = Date.parse((e.match(/<published>([^<]+)/) || [])[1] || ''); if (!ts || Date.now() - ts > 7 * 864e5) continue;
-      if (known.has(id)) { out.push({ ...known.get(id), ch: info.n, av: info.av }); continue; }
+      if (known.has(id)) { out.push({ ...known.get(id), ch: info.n, av: info.av, g: GRP[key] || 'main' }); continue; }
       // Shorts answer on /shorts/<id>; normal videos redirect away from it
       try { const r = await get('https://www.youtube.com/shorts/' + id, { redirect: 'manual' }); if (r.status === 200) { console.log('videos: skipping short', id); continue; } } catch {}
       let th = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg', c = null;
@@ -63,13 +65,15 @@ for (const [key, info] of Object.entries(ch)) {
           for (let i = 0; i < data.length; i += 3) { const p = [data[i], data[i + 1], data[i + 2]], mx = Math.max(...p), mn = Math.min(...p), sat = mx ? (mx - mn) / mx : 0, sc = sat * (mx > 50 ? 1 : .2); S[0] += p[0]; S[1] += p[1]; S[2] += p[2]; if (sc > bs) { bs = sc; best = p; } }
           const n = data.length / 3, avg = S.map(v => v / n); c = (bs > .25 ? best.map((v, i) => v * .6 + avg[i] * .4) : avg).map(Math.round); }
       } catch (er) { console.log('videos: thumbnail failed', id, er.message); }
-      out.push({ id, t: dec((e.match(/<title>([^<]*)/) || [])[1]), ch: info.n, av: info.av, ts, th, ...(c ? { c } : {}) });
+      out.push({ id, t: dec((e.match(/<title>([^<]*)/) || [])[1]), ch: info.n, av: info.av, ts, th, g: GRP[key] || 'main', ...(c ? { c } : {}) });
       console.log('videos: new', info.n, '·', id);
     }
   } catch (e) { console.log('videos: feed failed', key, e.message); }
 }
 out.sort((a, b) => b.ts - a.ts);
-const res = { at: Date.now(), ch, v: out.slice(0, 8) };
+// the newest 8 of each group, so the daily clips never push the weekly transit videos out
+const per = {}, kept = out.filter(v => (per[v.g] = (per[v.g] || 0) + 1) <= 8);
+const res = { at: Date.now(), ch, v: kept };
 const same = JSON.stringify({ ch: old.ch, v: old.v }) === JSON.stringify({ ch: res.ch, v: res.v });
 if (!same || Date.now() - (old.at || 0) > 6 * 36e5) fs.writeFileSync(OUT, JSON.stringify(res));
 console.log('videos:', res.v.length, 'recent from', Object.keys(ch).length, 'channel(s)');

@@ -141,6 +141,7 @@ body.eco .tfx i{animation:none!important}
 .ytl{flex:1;min-width:0;display:flex;flex-direction:column;padding:.1em 0}
 .ytm{display:flex;align-items:center;gap:.55em;min-width:0;font-size:max(12px,min(11cqh,3.3cqw));font-weight:750}.ytm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ytm em{flex:none;font-style:normal;padding:.06em .45em;border-radius:.4em;background:#ff3b30;color:#fff;font-weight:800;font-size:.85em}
+.ytg{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:.3em;font-style:normal;font-size:.78em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7cc4ff}.ytg svg{width:1.2em;height:1.2em}
 .yta{flex:none;width:2.1em;height:2.1em;border-radius:50%;object-fit:cover;background:#2a3040;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
 .ytt{margin-top:auto;font-size:max(14px,min(15cqh,4.3cqw));font-weight:850;line-height:1.1;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .yts{margin-top:.35em;font-size:max(11px,min(9.5cqh,2.9cqw));font-weight:650;color:#8e97ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2457,7 +2458,7 @@ function stItems(){const m=$('app'),dp=m&&m.dataset.dp;
   if(dp==='am')return[];const it=[];
   const b=pgOn('tmo','bin')&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
   const w=pgOn('tmo','wash')&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
-  const v=pgOn('tmo','yt')&&ytPick();if(v)it.push({t:'yt',s:v.id+'|'+ago(v.ts)});
+  if(pgOn('tmo','yt'))['main','transit'].forEach(g=>{const v=ytPick(g);if(v)it.push({t:'yt',g,s:g+'|'+v.id+'|'+ago(v.ts)})});
   return it}
 function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k=it.map(x=>x.t).join(',');
   if(it.length){m.dataset.st=k;setItems('tmo',it,1)}else{delete m.dataset.st;RT.tmo.items=[];RT.tmo.s=''}
@@ -2466,7 +2467,7 @@ function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k
   if(STK.on!==(k?'1':'')){STK.on=k?'1':'';areasFix();setTimeout(()=>{refitAll();safe('Bus card',bNote)},120)}}
 const tmRenderTx=()=>{const was=$('app').dataset.st||'';const k=stItems().map(x=>x.t).join(',');if(!!was!==!!k)layoutTx(tmRender);else tmRender()};
 function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;delete s.dataset.fx;
-  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='yt'?ytPage(ytPick()):''}
+  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='yt'?ytPage(ytPick(it.g||'main'),it.g||'main'):''}
 const stBg=(a,b)=>{const s=$('tmo');s.style.setProperty('--t1',a);s.style.setProperty('--t2',b)};
 const nowDow=()=>new Date(F5.format(new Date())+'T12:00:00Z').getUTCDay();
 
@@ -2541,13 +2542,15 @@ function washPage(w){if(!w)return '';const sc=w.mode==='wk'?w.best.s:w.s,lb=wash
 /* New videos: from data/yt.json (the GitHub Action reads the channels' public feeds and measures each thumbnail's colour) */
 const YT={v:[],t:0};
 async function ytLoad(){if(Date.now()-YT.t<9e5)return;YT.t=Date.now();try{const r=await fetch('data/yt.json',{cache:'no-cache'});if(r.ok){const j=await r.json();YT.v=AR(j.v);D['new videos']=YT.v.length+' recent';tmRender()}}catch(e){D['new videos']='failed: '+e.message}}
-const ytPick=()=>YT.v.filter(v=>v&&v.id&&Date.now()-v.ts<96*36e5).sort((a,b)=>b.ts-a.ts)[0]||null;
+/* two groups, each its own card: Atrioc and Big A (shown for 4 days), and the public transport channels (they post weekly, so 7 days) */
+const ytG=v=>v&&v.g==='transit'?'transit':'main',ytWin=g=>(g==='transit'?7*24:96)*36e5;
+const ytPick=(g='main')=>YT.v.filter(v=>v&&v.id&&ytG(v)===g&&Date.now()-v.ts<ytWin(g)).sort((a,b)=>b.ts-a.ts)[0]||null;
 /* New video: the newest video on top of the two before it, fanned like a hand of cards (so you can see there's more
    than one), on a dark card that sits with the bus and Valorant cards. The title and channel are the top video's. */
-function ytPage(v){if(!v)return '';stBg('#1b1f2bf4','#10131be6');
-  const wk=YT.v.filter(x=>x&&x.id&&x.th&&Date.now()-x.ts<7*864e5).sort((a,b)=>b.ts-a.ts),D3=[v,...wk.filter(x=>x.id!==v.id)].slice(0,3),fresh=Date.now()-v.ts<6*36e5;
+function ytPage(v,g){if(!v)return '';g=g||'main';stBg(g==='transit'?'#132640f4':'#1b1f2bf4',g==='transit'?'#0c1a2ce6':'#10131be6');
+  const wk=YT.v.filter(x=>x&&x.id&&x.th&&ytG(x)===g&&Date.now()-x.ts<7*864e5).sort((a,b)=>b.ts-a.ts),D3=[v,...wk.filter(x=>x.id!==v.id)].slice(0,3),fresh=Date.now()-v.ts<6*36e5;
   const card=(x,i)=>'<div class="ytk k'+i+'"><img src="'+esc(x.th)+'" alt="" decoding="async">'+(i===0?'<span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>':'')+'</div>';
-  return '<div class="stc yt"><div class="ytl"><div class="ytm">'+(v.av?'<img class="yta" src="'+esc(v.av)+'" alt="" decoding="async">':'<i class="yta"></i>')+'<b>'+esc(v.ch)+'</b>'+(fresh?'<em>New</em>':'')+'</div>'+
+  return '<div class="stc yt"><div class="ytl"><div class="ytm">'+(v.av?'<img class="yta" src="'+esc(v.av)+'" alt="" decoding="async">':'<i class="yta"></i>')+'<b>'+esc(v.ch)+'</b>'+(fresh?'<em>New</em>':'')+(g==='transit'?'<i class="ytg">'+TI.bus+'Transit</i>':'')+'</div>'+
     '<div class="ytt">'+esc(v.t)+'</div><div class="yts">'+ago(v.ts)+(wk.length>1?' · '+wk.length+' new this week':'')+'</div>'+
     (D3.length>1?'<div class="ytdots">'+D3.map((x,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+'</div>'+
     '<div class="ytd n'+D3.length+'">'+D3.map(card).reverse().join('')+'</div></div>'}
