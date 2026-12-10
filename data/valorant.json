@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:18:08.816Z",
+ "updated": "2026-12-10T09:19:45.830Z",
  "live": [
   {
    "id": "798093",
@@ -21,7 +21,7 @@
     {
      "n": "Sunset",
      "a": 0,
-     "b": 0,
+     "b": 1,
      "st": "l"
     },
     {
@@ -353,6 +353,7 @@
       "d": 1,
       "a": 0,
       "ag": "sova",
+      "kast": 100,
       "hs": 25,
       "fk": 1,
       "fd": 0
@@ -360,20 +361,11 @@
      {
       "n": "Mojer",
       "k": 1,
-      "d": 0,
+      "d": 1,
       "a": 0,
       "ag": "neon",
+      "kast": 100,
       "hs": 100,
-      "fk": 0,
-      "fd": 0
-     },
-     {
-      "n": "Papi",
-      "k": 0,
-      "d": 0,
-      "a": 0,
-      "ag": "omen",
-      "hs": 0,
       "fk": 0,
       "fd": 0
      },
@@ -383,6 +375,7 @@
       "d": 1,
       "a": 1,
       "ag": "sage",
+      "kast": 100,
       "hs": 0,
       "fk": 0,
       "fd": 0
@@ -395,6 +388,16 @@
       "ag": "chamber",
       "fk": 0,
       "fd": 0
+     },
+     {
+      "n": "Papi",
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "ag": "omen",
+      "hs": 0,
+      "fk": 0,
+      "fd": 0
      }
     ],
     "b": [
@@ -404,16 +407,19 @@
       "d": 1,
       "a": 0,
       "ag": "cypher",
+      "kast": 100,
       "hs": 29,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "thyy",
-      "k": 0,
+      "k": 2,
       "d": 0,
       "a": 0,
       "ag": "raze",
+      "kast": 100,
+      "hs": 100,
       "fk": 0,
       "fd": 0
      },
@@ -423,6 +429,7 @@
       "d": 0,
       "a": 0,
       "ag": "omen",
+      "kast": 100,
       "fk": 0,
       "fd": 0
      },
@@ -450,7 +457,15 @@
     "JADE",
     "GODX"
    ],
-   "plm": "Sunset"
+   "plm": "Sunset",
+   "rd": [
+    [
+     "b",
+     "e",
+     "t"
+    ]
+   ],
+   "rdm": "Sunset"
   }
  ],
  "upcoming": [
@@ -7452,7 +7467,7 @@
    "sb": "13",
    "ev": "Radiant International Invitational 2026",
    "ph": "Main Event–Round 3",
-   "ts": 1796725200000,
+   "ts": 1796721600000,
    "url": "https://www.vlr.gg/797968/trace-esports-vs-gen-g-radiant-international-invitational-2026-main-event-r3"
   },
   {
