@@ -12,6 +12,18 @@ const OUT = 'data/newsimg.json';
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
 const FEEDS = ['national', 'world', 'business', 'political', 'ldr'].map(f => `https://www.rnz.co.nz/rss/${f}.xml`)
   .concat(['https://www.greaterauckland.org.nz/feed/']);
+// transport news from several places (all of these give a picture, in the feed or on the article page). Stories only
+// count if they're about transport; the two transport sites count whole. Only stories with a picture reach the dashboard.
+const TFEEDS = [
+  ['https://www.greaterauckland.org.nz/feed/', 'Greater Auckland', 1],
+  ['https://www.bikeauckland.org.nz/feed/', 'Bike Auckland', 1],
+  ['https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/nz/?outputType=xml&_website=nzh', 'NZ Herald'],
+  ['https://www.1news.co.nz/arc/outboundfeeds/rss/?outputType=xml', '1News'],
+  ['https://www.stuff.co.nz/rss', 'Stuff'],
+  ['https://www.rnz.co.nz/rss/national.xml', 'RNZ'], ['https://www.rnz.co.nz/rss/ldr.xml', 'RNZ'], ['https://www.rnz.co.nz/rss/business.xml', 'RNZ'],
+];
+const TRX = /\b(Auckland Transport|NZTA|Waka Kotahi|KiwiRail|City Rail Link|CRL|light rail|busway|bus(es)?\b|bus lane|bus stop|public transport|commuter|AT HOP|Motu Move|train(s)?\b|rail(way)?\b|ferr(y|ies)|cycleway|cycle lane|bike lane|motorway|road toll|congestion charg|Interislander|transport minister|Chris Bishop|transport)\b/i;
+const tItems = [];
 const MARK = '/tmp/newsimg.last';
 try { if (Date.now() - +fs.readFileSync(MARK, 'utf8') < 8 * 60e3 && !process.argv.includes('--force')) { console.log('news images: checked recently'); process.exit(0); } } catch {}
 fs.writeFileSync(MARK, String(Date.now()));
@@ -46,6 +58,24 @@ for (const f of FEEDS) {
       if (u && !/gravatar|emoji|\/smilies\/|feeds\.feedburner|\.svg(\?|$)/i.test(u)) fromFeed[l] = u;
     });
   } catch (e) { console.log('feed failed', f, e.message); }
+}
+for (const [f, src, all] of TFEEDS) {
+  try {
+    const x = await fetchT(f);
+    let n = 0;
+    for (const m of [...x.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 40)) {
+      const g = re => { const r = m[1].match(re); return r ? dec(r[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim() : ''; };
+      const l = g(/<link>([\s\S]*?)<\/link>/), t = g(/<title>([\s\S]*?)<\/title>/), d = g(/<description>([\s\S]*?)<\/description>/), p = Date.parse(g(/<pubDate>([\s\S]*?)<\/pubDate>/)) || 0;
+      if (!l || !t || (p && Date.now() - p > 7 * 864e5)) continue;
+      if (!all && !TRX.test(t + ' ' + d)) continue;
+      const md = m[1].match(/<(?:media:content|media:thumbnail|enclosure)[^>]+url=["']([^"']+)["']/i);
+      const im = md ? md[1] : (m[1].match(/<img[^>]+src=["']([^"']+)["']/i) || m[1].match(/&lt;img[^&]+?src=(?:&quot;|["'])([^"&]+)/i) || [])[1];
+      const u = im && abs(im, l);
+      if (u && !/gravatar|emoji|\/smilies\/|feeds\.feedburner|\.svg(\?|$)/i.test(u)) fromFeed[l] = u;
+      links.add(l); tItems.push({ t, d: d.slice(0, 300), l, src, ts: p }); n++;
+    }
+    console.log('transport:', src, n, 'stories');
+  } catch (e) { console.log('transport feed failed', src, e.message); }
 }
 try {
   const v = JSON.parse(fs.readFileSync('data/valorant.json', 'utf8'));
@@ -90,7 +120,7 @@ for (const l of links) {
   if (!o || (/vlr\.gg/.test(l) && o.v !== 3) || (o.u && o.b === undefined && sharp && !o.f)) todo.push(l);
   else { img[l] = o; seen[l] = old.seen[l] || now; }
 }
-const batch = todo.slice(0, 30);
+const batch = todo.slice(0, 40);
 for (let i = 0; i < batch.length; i += 5) {
   await Promise.all(batch.slice(i, i + 5).map(async l => {
     try { const u = await choose(pick(await fetchT(l), l)); img[l] = { u, ...(await measure(u)), ...(/vlr\.gg/.test(l) ? { v: 3 } : {}) }; seen[l] = now; if (/vlr\.gg/.test(l)) console.log('vlr picture', l.split('/')[3], u || '(none)'); }
@@ -100,6 +130,10 @@ for (let i = 0; i < batch.length; i += 5) {
 // keep what's been seen in the last 3 days
 for (const [l, u] of Object.entries(old.img)) if (!(l in img) && now - (old.seen[l] || 0) < 3 * 864e5) { img[l] = norm(u); seen[l] = old.seen[l]; }
 
+// transport stories that have a picture, newest first, one per headline
+const tSeen = new Set(), tr = tItems.filter(x => img[x.l] && img[x.l].u).sort((a, b) => b.ts - a.ts)
+  .filter(x => { const k = x.t.toLowerCase().slice(0, 60); if (tSeen.has(k)) return false; tSeen.add(k); return true; }).slice(0, 10);
+console.log('transport with pictures:', tr.length, 'of', tItems.length, tr.map(x => x.src).join(', '));
 const key = o => JSON.stringify(Object.keys(o).sort().map(k => [k, norm(o[k])]));
-if (key(img) !== key(old.img) || now - old.at > 6 * 36e5) fs.writeFileSync(OUT, JSON.stringify({ at: now, img, seen }));
+if (key(img) !== key(old.img) || JSON.stringify(tr) !== JSON.stringify(old.tr || []) || now - old.at > 6 * 36e5) fs.writeFileSync(OUT, JSON.stringify({ at: now, img, seen, tr }));
 console.log('news images:', Object.values(img).filter(v => v.u).length, 'with a picture of', Object.keys(img).length, '·', batch.length, 'articles read');

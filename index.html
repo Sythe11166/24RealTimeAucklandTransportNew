@@ -1740,7 +1740,7 @@ function nwBg(n){const P=imgOf(n);const L=[...$('nwbg').children],cur=L.find(x=>
     im.onload=()=>show(key,nx=>{nx.style.backgroundImage='url("'+src.replace(/"/g,'%22')+'")';const bl=P.b!=null?P.b:.5;nx.style.setProperty('--nt',Math.min(.68,Math.max(.2,.2+(bl-.3)*.85)).toFixed(2));nwFrost(nx,im);$('nw').classList.remove('cv');$('nw').classList.add('img')});
     im.onerror=next;im.src=src};
   next()}
-async function newsImg(){try{const r=await fetch('data/newsimg.json',{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo'}}catch(e){}}
+async function newsImg(){try{const r=await fetch('data/newsimg.json',{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};NW.trA=Array.isArray(j&&j.tr)?j.tr:null;D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo'}}catch(e){}}
 rotor('nw','nb','nd',nwCard,18000,{tr:'tr-flip',show:n=>{nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
 $('vg').addEventListener('click',e=>{
   if(e.target.closest('#vgm')){e.stopPropagation();navOpen('home');return}
@@ -1784,17 +1784,17 @@ function newsRender(){
   while((t<T.length||v<V.length)&&L.length<18){if(t<T.length)L.push(T[t++]);if(v<V.length)L.push(V[v++])}
   if(L.length)setItems('nw',L);else if(NW.err)setItems('nw',[{err:NW.err}]);else if(!pgOn('nw','rnz')&&!T.length&&!V.length)setItems('nw',[{err:'no sections switched on'}]);
 }
-/* transit news: Greater Auckland, plus NZ transport stories (NZTA, Auckland Transport, KiwiRail, CRL) from RNZ and Google News */
-const TRF=['https://www.greaterauckland.org.nz/feed/','https://news.google.com/rss/search?q=%22Auckland+Transport%22+OR+NZTA+OR+KiwiRail+OR+%22City+Rail+Link%22+OR+%22Auckland+bus%22+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en'];
+/* transit news: gathered by the GitHub Action from Greater Auckland, Bike Auckland, the NZ Herald, 1News, Stuff and RNZ
+   (transport stories only), keeping only stories that have a photo. Older data without that list falls back to RNZ's
+   transport stories, again only the ones with a photo. */
 const TRX=/\b(Auckland Transport|NZTA|Waka Kotahi|KiwiRail|City Rail Link|CRL|light rail|busway|bus lane|public transport|commuter|AT HOP|Northern Busway|Eastern Busway|ferr(y|ies)|rail network|train line|Transport Minister)\b/i;
 async function transitNews(rnzAll){
-  const out=[],seen=new Set(),wk=Date.now()-7*864e5;
-  const add=(x,src,cta)=>{const t=clean(x.t);if(!t||seen.has(t.toLowerCase()))return;seen.add(t.toLowerCase());const dt=pdate(x.p);if(+dt&&+dt<wk)return;let b=blurb(x.d);if(b.toLowerCase().startsWith(t.toLowerCase().slice(0,30)))b='';out.push({t,b,l:x.l,src,cta,dt:+dt||0,ago:isNaN(dt)?'':ago(dt),tr:1})};
-  (rnzAll||[]).filter(x=>TRX.test(x.t+' '+x.d)).forEach(x=>add(x,'Transit · RNZ','Read on RNZ ↗'));
-  const fs=await Promise.allSettled(TRF.map(f=>feed(f)));
-  if(fs[0].status==='fulfilled')fs[0].value.slice(0,6).forEach(x=>add(x,'Transit · Greater Auckland','Read on Greater Auckland ↗'));
-  if(fs[1].status==='fulfilled')fs[1].value.slice(0,8).forEach(x=>{const m=/^(.*)\s+-\s+([^-]{2,40})$/.exec(x.t||'');add(m?{...x,t:m[1]}:x,'Transit · '+(m?m[2]:'News'),'Read the story ↗')});
-  D['transit news']=out.length+' stories'+(fs.some(r=>r.status!=='fulfilled')?' (a source failed)':'');
+  const wk=Date.now()-7*864e5,seen=new Set(),out=[];
+  const add=(x,src,cta)=>{const t=clean(x.t);if(!t||seen.has(t.toLowerCase()))return;const dt=x.ts||+pdate(x.p)||0;if(dt&&dt<wk)return;if(!imgOf({l:x.l}))return;seen.add(t.toLowerCase());
+    let b=blurb(x.d);if(b.toLowerCase().startsWith(t.toLowerCase().slice(0,30)))b='';out.push({t,b,l:x.l,src:'Transit · '+src,cta:cta||'Read the story ↗',dt,ago:dt?ago(dt):'',tr:1})};
+  if(NW.trA)NW.trA.forEach(x=>add(x,x.src,x.src==='Greater Auckland'?'Read on Greater Auckland ↗':'Read on '+x.src+' ↗'));
+  else(rnzAll||[]).filter(x=>TRX.test(x.t+' '+x.d)).forEach(x=>add(x,'RNZ','Read on RNZ ↗'));
+  D['transit news']=out.length+' stories with photos'+(NW.trA?' from '+[...new Set(NW.trA.map(x=>x.src))].join(', '):'');
   return out.sort((a,b)=>b.dt-a.dt).slice(0,6);
 }
 async function news(){
@@ -1806,7 +1806,8 @@ async function news(){
     const seen=new Set(),today=F5.format(new Date());
     it=it.filter(x=>x.t&&!seen.has(x.t)&&seen.add(x.t)).map(x=>{const dt=pdate(x.p);return{t:clean(x.t),b:blurb(x.d),l:x.l,src:'RNZ',cat:x.cat,dt:+dt||0,ago:isNaN(dt)?'':ago(dt)}}).sort((a,b)=>b.dt-a.dt);
     const td=it.filter(x=>x.dt&&F5.format(new Date(x.dt))===today);
-    NW.rnz=(td.length>=4?td:it).slice(0,10);NW.err='';srcOk('news');newsRender();
+    const ph=it.filter(x=>imgOf(x)),tdp=td.filter(x=>imgOf(x));   /* only stories with a photo */
+    NW.rnz=(tdp.length>=4?tdp:ph).slice(0,10);NW.err='';srcOk('news');newsRender();
   }catch(e){NW.err=e.message;NW.rnz=[];srcBad('news',e.message);newsRender()}
 }
 
