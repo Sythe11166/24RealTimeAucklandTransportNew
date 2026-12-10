@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T11:44:59.952Z",
+ "updated": "2026-12-10T11:46:36.601Z",
  "live": [
   {
    "id": "798094",
@@ -15,7 +15,7 @@
     {
      "n": "Haven",
      "a": 2,
-     "b": 3,
+     "b": 4,
      "st": "l"
     },
     {
@@ -77,24 +77,24 @@
    "pl": {
     "a": [
      {
-      "n": "13RD",
+      "n": "Hotsauz",
       "k": 6,
       "d": 4,
-      "a": 2,
-      "ag": "neon",
-      "kast": 100,
-      "hs": 24,
+      "a": 0,
+      "ag": "cypher",
+      "kast": 67,
+      "hs": 60,
       "fk": 0,
       "fd": 2
      },
      {
-      "n": "Hotsauz",
-      "k": 4,
-      "d": 3,
-      "a": 0,
-      "ag": "cypher",
-      "kast": 60,
-      "hs": 50,
+      "n": "13RD",
+      "k": 6,
+      "d": 5,
+      "a": 3,
+      "ag": "neon",
+      "kast": 100,
+      "hs": 22,
       "fk": 0,
       "fd": 2
      },
@@ -115,7 +115,7 @@
       "d": 5,
       "a": 1,
       "ag": "yoru",
-      "kast": 80,
+      "kast": 67,
       "hs": 38,
       "fk": 0,
       "fd": 0
@@ -126,7 +126,7 @@
       "d": 6,
       "a": 1,
       "ag": "sova",
-      "kast": 20,
+      "kast": 17,
       "hs": 20,
       "fk": 0,
       "fd": 2
@@ -135,23 +135,23 @@
     "b": [
      {
       "n": "Kadoom",
-      "k": 6,
-      "d": 2,
-      "a": 2,
+      "k": 7,
+      "d": 3,
+      "a": 3,
       "ag": "neon",
       "kast": 100,
-      "hs": 15,
+      "hs": 25,
       "fk": 4,
       "fd": 0
      },
      {
       "n": "Apinya",
-      "k": 6,
+      "k": 7,
       "d": 4,
       "a": 2,
       "ag": "phoenix",
-      "kast": 60,
-      "hs": 21,
+      "kast": 67,
+      "hs": 19,
       "fk": 0,
       "fd": 0
      },
@@ -161,7 +161,7 @@
       "d": 4,
       "a": 1,
       "ag": "sova",
-      "kast": 60,
+      "kast": 67,
       "hs": 56,
       "fk": 1,
       "fd": 0
@@ -169,10 +169,10 @@
      {
       "n": "PTC",
       "k": 4,
-      "d": 2,
+      "d": 3,
       "a": 5,
       "ag": "omen",
-      "kast": 60,
+      "kast": 67,
       "hs": 71,
       "fk": 0,
       "fd": 0
@@ -183,7 +183,7 @@
       "d": 3,
       "a": 1,
       "ag": "killjoy",
-      "kast": 80,
+      "kast": 83,
       "hs": 29,
       "fk": 1,
       "fd": 0
@@ -220,6 +220,11 @@
      "a",
      "e",
      "t"
+    ],
+    [
+     "b",
+     "d",
+     "c"
     ]
    ],
    "rdm": "Haven"
@@ -7849,7 +7854,7 @@
   "u": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-  "at": 1796902907397,
+  "at": 1796903195258,
   "r": [
    {
     "r": "Upper Quarterfinals",
