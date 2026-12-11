@@ -163,13 +163,13 @@ function wxNext(w){const td=F5.format(new Date()),nh=Math.floor(nowMin()/60),H=(
 const PG={
   now:w=>{const n=wxNext(w);return '<div class="w2n"><div class="w2l"><div class="w2t">'+w.t+'°</div><div class="w2c">'+w.lab+'</div><div class="w2h">H '+w.hi+'° · L '+w.lo+'° · Feels '+w.fl+'°</div>'+
     '<div class="w2x">'+ic(n.k,n.d==null?1:n.d)+'<span>'+esc(n.t)+'</span></div></div><div class="w2i">'+ic(w.kind,w.day)+'</div></div>'},
-  hours:w=>{const H=[{l:'Now',k:w.kind,d:w.day,t:w.t,p:(w.hx&&w.hx[0]?0:0)}].concat(w.h).slice(0,7),mx=Math.max(...H.map(x=>x.t)),mn=Math.min(...H.map(x=>x.t)),sp=Math.max(mx-mn,1),
-      y=x=>(18+(mx-x.t)/sp*58),n=H.length,pts=H.map((x,q)=>((q+.5)/n*1000).toFixed(1)+' '+y(x).toFixed(1));
+  hours:w=>{const H=[{l:'Now',k:w.kind,d:w.day,t:w.t,p:0}].concat(w.h).slice(0,5),t0=Math.max(...H.map(x=>x.t)),t1=Math.min(...H.map(x=>x.t)),sp=Math.max(t0-t1,6),mx=(t0+t1)/2+sp/2,
+      y=x=>(30+(mx-x.t)/sp*50),n=H.length,pts=H.map((x,q)=>((q+.5)/n*1000).toFixed(1)+' '+y(x).toFixed(1));
     const L=q=>((q+.5)/n*100).toFixed(2)+'%';
-    return '<div class="w2hr" style="--n:'+n+'"><i class="w2hi"></i><div class="w2top">'+H.map((x,q)=>'<div class="w2col'+(q?'':' on')+'"><span class="w2lb">'+x.l+'</span>'+ic(x.k,x.d)+'<span class="w2p">'+(x.p>=20?x.p+'%':'')+'</span></div>').join('')+'</div>'+
+    return '<div class="w2hr" style="--n:'+n+'"><div class="w2top">'+H.map((x,q)=>'<div class="w2col'+(q?'':' on')+'"><span class="w2lb">'+x.l+'</span>'+ic(x.k,x.d)+'<span class="w2p">'+(x.p>=20?x.p+'%':'')+'</span></div>').join('')+'</div>'+
       '<div class="w2pl"><svg class="w2ln" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M'+pts.join(' L')+'" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>'+
       H.map((x,q)=>'<b style="left:'+L(q)+';top:'+y(x).toFixed(1)+'%">'+x.t+'°</b><i class="'+(q?'':'on')+'" style="left:'+L(q)+';top:'+y(x).toFixed(1)+'%"></i>').join('')+'</div></div>'},
-  days:w=>{const D=[{n:'Today',k:w.kind==='sun'&&!w.day?'sun':w.kind,hi:w.hi,lo:w.lo}].concat(w.d).slice(0,6),mn=Math.min(...D.map(x=>x.lo)),mx=Math.max(...D.map(x=>x.hi)),sp=Math.max(1,mx-mn);
+  days:w=>{const D=[{n:'Today',k:w.kind,hi:w.hi,lo:w.lo}].concat(w.d).slice(0,5),mn=Math.min(...D.map(x=>x.lo)),mx=Math.max(...D.map(x=>x.hi)),sp=Math.max(1,mx-mn);
     return '<div class="w2dy">'+D.map((x,q)=>{const p=w.dd&&w.dd[q]?w.dd[q].p:0;return '<div class="w2col'+(q?'':' on')+'"><span class="w2lb">'+x.n+'</span>'+ic(x.k,1)+'<span class="w2p">'+(p>=30?p+'%':'')+'</span><b>'+x.hi+'°</b><div class="w2bar"><i style="top:'+((mx-x.hi)/sp*100).toFixed(0)+'%;bottom:'+((x.lo-mn)/sp*100).toFixed(0)+'%"></i></div><small>'+x.lo+'°</small></div>'}).join('')+'</div>'}
 };
 rotor('wx','wb','wdt',pg=>IS.W?PG[PG[pg]?pg:'now'](IS.W):IS.werr?ES('off','Weather unavailable','Trying again soon'):ES('load','Loading weather'),12000,{tr:'tr-sky'});
