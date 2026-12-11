@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T00:00:04.079Z",
+ "updated": "2026-12-11T00:00:36.622Z",
  "live": [],
  "upcoming": [
   {
@@ -72,7 +72,7 @@
    "sb": "–",
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
-   "ts": 1797451200000,
+   "ts": 1797447600000,
    "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf"
   }
  ],
@@ -7211,41 +7211,42 @@
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event"
   }
  ],
- "xl": [],
- "xu": [
+ "xl": [
   {
    "id": "799355",
    "a": "T1",
    "b": "G2 Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "Red Bull Home Ground 2026",
    "ph": "Main Event–Day 1",
-   "ts": 1796947200000,
+   "ts": null,
    "url": "https://www.vlr.gg/799355/t1-vs-g2-esports-red-bull-home-ground-2026-d1"
   },
   {
    "id": "799356",
    "a": "YFP",
    "b": "FNATIC",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "Red Bull Home Ground 2026",
    "ph": "Main Event–Day 1",
-   "ts": 1796947200000,
+   "ts": null,
    "url": "https://www.vlr.gg/799356/yfp-vs-fnatic-red-bull-home-ground-2026-d1"
   },
   {
    "id": "799361",
    "a": "LOUD",
    "b": "100 Thieves",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "Red Bull Home Ground 2026",
    "ph": "Main Event–Day 1",
-   "ts": 1796947200000,
+   "ts": null,
    "url": "https://www.vlr.gg/799361/loud-vs-100-thieves-red-bull-home-ground-2026-d1"
-  },
+  }
+ ],
+ "xu": [
   {
    "id": "799357",
    "a": "ENVY",
@@ -7266,7 +7267,11 @@
    "ev": "Red Bull Home Ground 2026",
    "ph": "Main Event–Day 1",
    "ts": 1796958000000,
-   "url": "https://www.vlr.gg/799362/shopify-rebellion-black-vs-zeta-division-red-bull-home-ground-2026-d1"
+   "url": "https://www.vlr.gg/799362/shopify-rebellion-black-vs-zeta-division-red-bull-home-ground-2026-d1",
+   "tid": [
+    "/team/9353/shopify-rebellion-black",
+    "/team/5448/zeta-division"
+   ]
   },
   {
    "id": "797973",
@@ -7277,7 +7282,11 @@
    "ev": "Radiant International Invitational 2026",
    "ph": "Main Event–Semifinals",
    "ts": 1796979600000,
-   "url": "https://www.vlr.gg/797973/all-gamers-vs-team-vitality-radiant-international-invitational-2026-main-event-sf"
+   "url": "https://www.vlr.gg/797973/all-gamers-vs-team-vitality-radiant-international-invitational-2026-main-event-sf",
+   "tid": [
+    "/team/1119/all-gamers",
+    "/team/2059/team-vitality"
+   ]
   },
   {
    "id": "799364",
@@ -7322,6 +7331,39 @@
    "ph": "Main Event–Day 2",
    "ts": 1797022800000,
    "url": "https://www.vlr.gg/799366/t1-vs-fnatic-red-bull-home-ground-2026-d2"
+  },
+  {
+   "id": "799370",
+   "a": "100 Thieves",
+   "b": "Sentinels",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Red Bull Home Ground 2026",
+   "ph": "Main Event–Day 2",
+   "ts": 1797022800000,
+   "url": "https://www.vlr.gg/799370/100-thieves-vs-sentinels-red-bull-home-ground-2026-d2"
+  },
+  {
+   "id": "799367",
+   "a": "ENVY",
+   "b": "G2 Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Red Bull Home Ground 2026",
+   "ph": "Main Event–Day 2",
+   "ts": 1797033600000,
+   "url": "https://www.vlr.gg/799367/envy-vs-g2-esports-red-bull-home-ground-2026-d2"
+  },
+  {
+   "id": "799371",
+   "a": "ZETA DIVISION",
+   "b": "LOUD",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Red Bull Home Ground 2026",
+   "ph": "Main Event–Day 2",
+   "ts": 1797033600000,
+   "url": "https://www.vlr.gg/799371/zeta-division-vs-loud-red-bull-home-ground-2026-d2"
   }
  ],
  "xr": [
@@ -7473,7 +7515,10 @@
   "ENVY": "https://owcdn.net/img/5f3ca822464a3.png",
   "FNATIC": "https://owcdn.net/img/62a40cc2b5e29.png",
   "ZETA DIVISION": "https://owcdn.net/img/62a411783d94d.png",
-  "T1": "https://owcdn.net/img/62fe0b8f6b084.png"
+  "T1": "https://owcdn.net/img/62fe0b8f6b084.png",
+  "Shopify Rebellion Black": "https://owcdn.net/img/679314c8ac387.png",
+  "All Gamers": "https://owcdn.net/img/6549c2b905061.png",
+  "Team Vitality": "https://owcdn.net/img/6466d79e1ed40.png"
  },
  "lc": {
   "Fancy United Esports": {
@@ -7569,6 +7614,21 @@
    "u": "https://owcdn.net/img/62fe0b8f6b084.png",
    "f": "data/logos/7ce597a633ed.png",
    "v": 2
+  },
+  "Shopify Rebellion Black": {
+   "u": "https://owcdn.net/img/679314c8ac387.png",
+   "f": "data/logos/21a9a63afcf6.png",
+   "v": 2
+  },
+  "All Gamers": {
+   "u": "https://owcdn.net/img/6549c2b905061.png",
+   "f": "data/logos/bb2edd090b0b.png",
+   "v": 2
+  },
+  "Team Vitality": {
+   "u": "https://owcdn.net/img/6466d79e1ed40.png",
+   "f": "data/logos/3a2fa16e9770.png",
+   "v": 2
   }
  },
  "colors": {
@@ -7589,7 +7649,10 @@
   "ENVY": "",
   "FNATIC": "#ff5a00",
   "ZETA DIVISION": "",
-  "T1": "#e9012e"
+  "T1": "#e9012e",
+  "Shopify Rebellion Black": "",
+  "All Gamers": "#dd251c",
+  "Team Vitality": ""
  },
  "agents": {
   "gekko": {
@@ -7837,7 +7900,8 @@
   "VCT 2027: Pacific Kickoff - Japan Qualifier": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: America Kickoff - LATAM Final": "https://owcdn.net/img/640f5ab71dfbb.png",
-  "Red Bull Home Ground 2026": "https://owcdn.net/img/615f3ad99dbe3.png"
+  "Red Bull Home Ground 2026": "https://owcdn.net/img/615f3ad99dbe3.png",
+  "Radiant International Invitational 2026": "https://owcdn.net/img/670fa99fa7d7b.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -9609,7 +9673,7 @@
    "b": "LEONES",
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
-   "ts": 1797451200000
+   "ts": 1797447600000
   }
  ],
  "fr": [
