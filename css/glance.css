@@ -1115,7 +1115,7 @@ body.eco .fi{filter:none!important}
 .st-it span{flex:1;min-width:0;white-space:nowrap}
 .st-it:active{background:rgba(255,255,255,.08);transform:scale(.985)}
 .st-it.on:active{background:#0a78e8}
-.st-ic{flex:none;width:30px;height:30px;display:grid;place-items:center;color:#fff;background:linear-gradient(340deg,var(--c))}
+.st-ic{flex:none;width:30px;height:30px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,var(--c))}
 .st-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .st-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#ff9f0a;opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}.st-dot.on{opacity:1;transform:none}
 .st-main{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
@@ -1248,7 +1248,7 @@ main>section.g,main>section.g#bus.quiet{box-shadow:inset 0 0 0 200vmax var(--ton
 @media (prefers-reduced-motion:reduce){#boot *{animation-duration:.01s!important;animation-delay:0s!important}#boot{transform:none!important}}
 /* Settings: the GlanceOS card at the top of the sidebar */
 .st-os{gap:14px}
-.st-ic{flex:none;width:52px;height:52px;border-radius:12px}
+.st-osic{flex:none;width:52px;height:52px;border-radius:12px}
 .st-wm{display:block;width:150px;max-width:100%;height:auto;margin:3px 0 5px}
 .st-os .st-pt small{font-size:15px;line-height:1.25}
 
@@ -1259,3 +1259,37 @@ main>section.g,main>section.g#bus.quiet{box-shadow:inset 0 0 0 200vmax var(--ton
 html.warm #upd .uwm{filter:brightness(0) invert(1)}
 /* night screen: a faint wordmark in the night amber under the clock (it drifts with the clock) */
 .nwm{display:block;flex:none;width:min(20vw,180px);aspect-ratio:8828/1550;margin-top:min(4vh,32px);background:rgb(var(--nc));opacity:.38;-webkit-mask:url(../brand/glanceos-wordmark-mono-white.svg) center/contain no-repeat;mask:url(../brand/glanceos-wordmark-mono-white.svg) center/contain no-repeat}
+/* ---------- weather card, GlanceOS rework (Dec 2026): a vertical sky with a warm glow low down, the GlanceOS weather icons,
+   Now = temperature left + big icon right + the next thing worth knowing; Hours = a temperature line through the hours; Days = today + 5 on one scale ---------- */
+#wx{background:radial-gradient(45% 75% at 82% 38%,rgba(255,230,180,.22),transparent 70%),linear-gradient(180deg,var(--c1),var(--c2))}
+.w2n{height:100%;position:relative;display:flex;align-items:stretch;gap:2cqw}
+.w2l{flex:1;min-width:0;display:flex;flex-direction:column;padding:1cqh 0 0 1.5cqw}
+.w2t{font:300 min(46cqh,20cqw)/.95 var(--fd);letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-left:-.04em}
+.w2c{font:600 max(17px,min(11cqh,4.7cqw))/1.15 var(--fd);margin-top:1.5cqh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w2h{font:500 max(15px,min(7cqh,3cqw))/1.2 var(--ft);opacity:.9;margin-top:1cqh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w2x{margin-top:auto;align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:.45em;height:max(34px,min(14cqh,6cqw));padding:0 1em 0 .5em;border-radius:999px;background:rgba(255,255,255,.2);
+  font:600 max(15px,min(6.4cqh,2.7cqw))/1 var(--ft);white-space:nowrap;overflow:hidden}
+.w2x span{overflow:hidden;text-overflow:ellipsis}
+.w2x svg{flex:none;width:1.9em;height:1.9em}
+.w2i{flex:none;width:min(78cqh,34cqw);display:flex;align-items:center;justify-content:center;margin-top:-4cqh}
+.w2i svg{width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 1.2cqh 2cqh rgba(30,40,80,.22))}
+.w2hr{height:100%;display:flex;flex-direction:column;position:relative}
+.w2hi{position:absolute;left:0;top:0;bottom:0;width:calc(100% / var(--n));border-radius:min(7cqh,3cqw);background:rgba(255,255,255,.16)}
+.w2top{display:grid;grid-template-columns:repeat(var(--n),1fr);position:relative}
+.w2col{display:flex;flex-direction:column;align-items:center;min-height:0;border-radius:min(7cqh,3cqw);padding-top:2.5cqh}
+.w2dy .w2col.on{background:rgba(255,255,255,.16)}
+.w2lb{font:500 max(15px,min(7cqh,3cqw))/1 var(--ft);opacity:.88;white-space:nowrap}.w2col.on .w2lb{font-weight:700;opacity:1}
+.w2col>svg{width:min(21cqh,8.5cqw);height:min(21cqh,8.5cqw);margin-top:1.2cqh}
+.w2p{font:600 max(15px,min(6cqh,2.6cqw))/1 var(--ft);color:#e1f0ff;min-height:1em;margin-top:.6cqh}
+.w2pl{flex:1;position:relative;min-height:0;margin:1cqh 0 3cqh}
+.w2pl b{position:absolute;transform:translate(-50%,calc(-100% - 2.6cqh));font:600 max(16px,min(10cqh,4.2cqw))/1 var(--fd);font-variant-numeric:tabular-nums;white-space:nowrap}
+.w2pl i{position:absolute;width:min(3cqh,1.3cqw);height:min(3cqh,1.3cqw);border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.w2pl i.on{background:var(--horizon);box-shadow:0 0 0 2px rgba(255,255,255,.85);width:min(4cqh,1.7cqw);height:min(4cqh,1.7cqw)}
+.w2ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.w2dy{height:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:0 .8cqw}
+.w2dy .w2col{padding:2.2cqh 0 2.2cqh}
+.w2dy .w2col>svg{width:min(18cqh,7.5cqw);height:min(18cqh,7.5cqw);margin-top:1cqh}
+.w2dy b{font:600 max(16px,min(9cqh,3.8cqw))/1 var(--fd);margin-top:.8cqh;font-variant-numeric:tabular-nums}
+.w2dy small{font:500 max(15px,min(7cqh,3cqw))/1 var(--ft);opacity:.78;font-variant-numeric:tabular-nums}
+.w2bar{flex:1;min-height:8px;width:max(6px,min(2.6cqh,1.1cqw));border-radius:999px;background:rgba(255,255,255,.22);position:relative;margin:1.2cqh 0}
+.w2bar i{position:absolute;left:0;right:0;border-radius:999px;background:linear-gradient(180deg,#ffe2a8,#fff)}
