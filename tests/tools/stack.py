@@ -26,7 +26,7 @@ async def main():
       pg=await b.new_page(viewport={'width':w,'height':hh},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)));await pg.clock.install();await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
       await pg.evaluate("()=>{localStorage.setItem('dimOn','');localStorage.setItem('cmOn','05:00');localStorage.setItem('cmOff','05:01');LS.s('at','x')}");await pg.reload();await pg.wait_for_timeout(3000)
       await pg.evaluate(SETUP);await pg.wait_for_timeout(500)
-      shot=lambda n:pg.locator('#tmo').screenshot(path=fOUT+'/st_{lab}_{n}.png')
+      shot=lambda n:pg.locator('#tmo').screenshot(path=OUT+f'/st_{lab}_{n}.png')
       # weather days for washing
       await pg.evaluate("()=>{const dd=[];for(let k=0;k<6;k++){const dt=F5.format(new Date(Date.now()+k*864e5));const g=[[5,55,18,30],[10,62,22,40],[60,85,12,90],[15,60,26,30],[30,70,10,60],[5,50,20,20]][k];dd.push({d:dt,p:g[0],hu:g[1],w:g[2],cc:g[3],hr:[8,9,10,11,12,13,14,15,16,17].map(h=>({hr:h,p:h>=14?40:5,hu:h<11?75:58}))})}IS.W.dd=dd}")
       # force each card by faking the clock-based checks
@@ -47,10 +47,10 @@ async def main():
       await pg.clock.resume()
       for n,o in SPS:
         await pg.evaluate("()=>{spSet("+o+");RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(1600);await pg.evaluate("spTick()");await pg.wait_for_timeout(1100);await shot('sp_'+n)
-      await pg.screenshot(path=fOUT+'/st_{lab}_page_sp.png')
+      await pg.screenshot(path=OUT+f'/st_{lab}_page_sp.png')
       # nothing playing, morning: bus card takes the slot
       await pg.evaluate("()=>{SP.now=null;YT.v=[];$('app').dataset.dp='am';$('bus').classList.remove('quiet');tmRender();refitAll()}");await pg.wait_for_timeout(1200)
-      await pg.screenshot(path=fOUT+'/st_{lab}_page_am.png')
+      await pg.screenshot(path=OUT+f'/st_{lab}_page_am.png')
       await pg.close()
     print('errors',errs[:5])
     await b.close()

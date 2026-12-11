@@ -7,17 +7,34 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Glance">
+<meta name="apple-mobile-web-app-title" content="GlanceOS">
 <link rel="apple-touch-icon" href="icons/glance-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/glance-192.png">
-<meta name="theme-color" content="#0a1226">
-<title>Glance</title>
+<meta name="theme-color" content="#0b1426">
+<link rel="preload" href="fonts/Inter-SemiBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/InterDisplay-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<title>GlanceOS</title>
 <style>
+@font-face{font-family:"Inter";src:url(fonts/Inter-ExtraLight.woff) format("woff");font-weight:100 300;font-display:block}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Regular.woff) format("woff");font-weight:400;font-display:block}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Medium.woff) format("woff");font-weight:500;font-display:block}
+@font-face{font-family:"Inter";src:url(fonts/Inter-SemiBold.woff) format("woff");font-weight:600 650;font-display:block}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Bold.woff) format("woff");font-weight:700 750;font-display:block}
+@font-face{font-family:"Inter";src:url(fonts/Inter-ExtraBold.woff) format("woff");font-weight:800 900;font-display:block}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Light.woff) format("woff");font-weight:100 400;font-display:block}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Medium.woff) format("woff");font-weight:500;font-display:block}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-SemiBold.woff) format("woff");font-weight:600 650;font-display:block}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Bold.woff) format("woff");font-weight:700 750;font-display:block}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-ExtraBold.woff) format("woff");font-weight:800 849;font-display:block}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Black.woff) format("woff");font-weight:850 900;font-display:block}
+/* GlanceOS tokens (brand book: Horizon). Fonts: Inter Display for big type, Inter for text; SF Pro is the fallback. */
+:root{--ft:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;--fd:"Inter Display","Inter",-apple-system,"SF Pro Display",system-ui,sans-serif;
+--sky-900:#0a1f4a;--sky-700:#0d2a5c;--sky-500:#1d4f9a;--sky-400:#3b82d6;--sky-200:#6aa6e6;--sun:#ffd9a6;--horizon:#ff8a00;--ember:#e8650f;--ember-800:#c24a0a;--night:#0b1426}
 @property --ih{syntax:'<length>';inherits:true;initial-value:116px}
 :root{--b1:#02040a;--b2:#070f24;--b3:#0c1b40;--o1:#1c2f7a;--o2:#0f3b6b;--o3:#35246b;--glow:#3f63f0;--stars:1;--gap:clamp(16px,2.2vw,24px)}
 *{box-sizing:border-box}
 html{background:#070f24}
-html,body{height:100%;margin:0;overflow:hidden;background:#070f24;font:15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{height:100%;margin:0;overflow:hidden;background:#070f24;font:15px/1.35 var(--ft);-webkit-font-smoothing:antialiased}
 body{position:fixed;inset:0;width:100%;background:radial-gradient(58% 52% at var(--sx,80%) var(--sy,90%),color-mix(in srgb,var(--o1) calc(var(--sun,0)*100%),transparent),transparent 72%),radial-gradient(60% 40% at calc(100% - var(--sx,80%)) 82%,color-mix(in srgb,var(--o2) 70%,transparent),transparent 70%),radial-gradient(90% 38% at 50% 106%,var(--o3),transparent 72%),linear-gradient(180deg,var(--b1) 0%,var(--b2) 52%,var(--b3) 100%);transition:background-color 2s}
 .glow{position:fixed;left:0;top:0;width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle,var(--glow) 0%,transparent 62%);opacity:.62;will-change:transform;animation:gl 64s ease-in-out infinite alternate}
 @keyframes gl{0%{transform:translate3d(18vw,16vh,0)}22%{transform:translate3d(80vw,26vh,0) scale(1.1)}46%{transform:translate3d(62vw,82vh,0)}72%{transform:translate3d(14vw,72vh,0) scale(.94)}100%{transform:translate3d(46vw,42vh,0) scale(1.04)}}
@@ -113,7 +130,7 @@ body.eco .tfx i{animation:none!important}
 #tmo .stc{position:absolute;inset:0;padding:clamp(12px,1.4vw,18px) clamp(16px,1.8vw,22px);display:flex;flex-direction:column;container-type:size;color:#fff}
 .stc .sth{display:flex;align-items:center;gap:.4em;font-size:max(11px,min(11cqh,3.3cqw));font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.8}.stc .sth svg{width:1.25em;height:1.25em}
 .stc .stm{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:space-between;gap:4cqw}
-.stc .stb{font-size:min(30cqh,8.8cqw);font-weight:800;letter-spacing:-.03em;line-height:1;font-family:"SF Pro Display",-apple-system,system-ui,sans-serif;white-space:nowrap}
+.stc .stb{font-size:min(30cqh,8.8cqw);font-weight:800;letter-spacing:-.03em;line-height:1;font-family:var(--fd);white-space:nowrap}
 .stc .sts{margin-top:.35em;font-size:max(12px,min(12.5cqh,3.7cqw));font-weight:650;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stc .stm>div:first-child{min-width:0}
 /* bins */
@@ -368,7 +385,7 @@ img.tb{background:#fff;padding:.2em}
 .bbs h6::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.12)}
 .bbs.lo h6{color:rgba(255,255,255,.6)}
 /* menu button (bottom-right, beside the page dots) and the section menu */
-.vgm{position:absolute;right:clamp(14px,2.4cqw,22px);bottom:clamp(10px,2.2cqh,16px);z-index:4;display:inline-flex;align-items:center;gap:.45em;height:2.1em;padding:0 .85em;border:0;border-radius:999px;font:700 clamp(11px,2.1cqw,13px)/1 -apple-system,system-ui,sans-serif;letter-spacing:.02em;color:#fff;background:rgba(6,7,12,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);-webkit-tap-highlight-color:transparent}
+.vgm{position:absolute;right:clamp(14px,2.4cqw,22px);bottom:clamp(10px,2.2cqh,16px);z-index:4;display:inline-flex;align-items:center;gap:.45em;height:2.1em;padding:0 .85em;border:0;border-radius:999px;font:700 clamp(11px,2.1cqw,13px)/1 var(--ft);letter-spacing:.02em;color:#fff;background:rgba(6,7,12,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);-webkit-tap-highlight-color:transparent}
 .vgm svg{width:1.05em;height:1.05em;opacity:.85}.vgm small{font-size:.85em;font-weight:800;min-width:1.5em;height:1.5em;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.18);margin-right:-.4em}
 .vgm.back{background:rgba(255,70,85,.2);color:#ff9aa2;box-shadow:inset 0 0 0 1px rgba(255,70,85,.55)}.vgm .ldot{width:7px;height:7px}
 .vgm:active{transform:scale(.96)}
@@ -378,7 +395,7 @@ img.tb{background:#fff;padding:.2em}
 /* ---- Valorant menu: a navigation stack (nav bar + screen), sized to read comfortably in the small card ---- */
 .vgs{padding:0;font-size:clamp(13px,min(4.6cqh,3.5cqw),17px)}
 .vnb{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.5em;padding:.7em .75em .55em;border-bottom:1px solid rgba(255,255,255,.08)}
-.vnback{justify-self:start;max-width:100%;display:inline-flex;align-items:center;gap:.15em;border:0;background:none;padding:.35em .4em .35em 0;color:#ff8a94;font:600 .95em/1.1 -apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.vnback{justify-self:start;max-width:100%;display:inline-flex;align-items:center;gap:.15em;border:0;background:none;padding:.35em .4em .35em 0;color:#ff8a94;font:600 .95em/1.1 var(--ft);-webkit-tap-highlight-color:transparent}
 .vnback svg{width:1.25em;height:1.25em;flex:none}.vnback span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vnback:active{opacity:.5}
 .vnt{display:flex;min-width:0;text-align:center;max-width:16em}
 .vnt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:flex;align-items:center;gap:.4em}.vnt b .ldot{width:.5em;height:.5em}
@@ -408,7 +425,7 @@ body.eco .vns.in-r,body.eco .vns.in-l{animation:vnU .16s linear}
 .vgs .vml .vb .vmp{justify-content:center}
 /* post-match view inside the menu: same design, sized for the small card */
 .vdb.vpost{overflow:hidden;padding-bottom:.6em}.vdb.vpost>.vgp.tkp{flex:1;min-height:0;height:auto;font-size:calc(min(3.9cqh,2.3cqw))}.vgs .tkclose{display:none}.vgs .vgp.tkp{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1.45fr);column-gap:.6em}
-.vmore{flex:none;align-self:center;margin-top:.55em;display:inline-flex;align-items:center;gap:.35em;border:0;border-radius:999px;padding:.55em 1.2em;font:700 .9em/1 -apple-system,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.vmore{flex:none;align-self:center;margin-top:.55em;display:inline-flex;align-items:center;gap:.35em;border:0;border-radius:999px;padding:.55em 1.2em;font:700 .9em/1 var(--ft);color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .vmore svg{width:1em;height:1em}.vmore:active{transform:scale(.97);background:rgba(255,255,255,.22)}
 /* result page: live-page layout on the live background */
 #vg.vclear .vgs{background:transparent}#vg.vclear #vgb,#vg.vclear #vgd,#vg.vclear #vgm{visibility:hidden}
@@ -441,7 +458,7 @@ body.eco .vns.in-r,body.eco .vns.in-l{animation:vnU .16s linear}
 .vxt b{font-size:1.02em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vxt b.lo{opacity:.55}
 .vxsc{display:flex;align-items:baseline;gap:.35em;font-size:2em;font-weight:800;font-variant-numeric:tabular-nums}.vxsc b.lo{opacity:.4}.vxsc i{font-style:normal;opacity:.35;font-size:.7em}
 .vxseg{display:flex;gap:.3em;padding:.25em;border-radius:999px;background:rgba(6,7,12,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);margin-bottom:.9em;overflow-x:auto;scrollbar-width:none}.vxseg::-webkit-scrollbar{display:none}
-.vxseg button{flex:1 0 auto;border:0;border-radius:999px;padding:.45em .9em;display:inline-flex;align-items:center;justify-content:center;gap:.45em;background:none;color:rgba(255,255,255,.75);font:700 .85em/1 -apple-system,system-ui,sans-serif;white-space:nowrap}
+.vxseg button{flex:1 0 auto;border:0;border-radius:999px;padding:.45em .9em;display:inline-flex;align-items:center;justify-content:center;gap:.45em;background:none;color:rgba(255,255,255,.75);font:700 .85em/1 var(--ft);white-space:nowrap}
 .vxseg button small{font-size:.85em;opacity:.65;font-variant-numeric:tabular-nums}.vxseg button.on{background:#fff;color:#14101c}.vxseg button.on small{opacity:.7}.vxseg .ldot{width:.5em;height:.5em}
 .vxhs{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin-bottom:.9em}
 .vxh{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:.3em;padding:.6em .8em;border-radius:.9em;background:linear-gradient(120deg,color-mix(in srgb,var(--tc) 30%,rgba(6,7,12,.6)),rgba(6,7,12,.5));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
@@ -512,7 +529,7 @@ body.eco .vgs{transition:opacity .15s linear;transform:none}
 .tdt{display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.4em;vertical-align:.05em;flex:none}
 .tnm{font-weight:700;color:#fff}.tnm .fv{color:#ffd60a;font-style:normal}
 .vdt{display:flex;gap:.35em;overflow-x:auto;margin:.2em 0 .7em;scrollbar-width:none}.vdt::-webkit-scrollbar{display:none}
-.vdt button{flex:none;border:0;border-radius:999px;padding:.45em .9em;font:700 .82em/1 -apple-system,system-ui,sans-serif;color:rgba(255,255,255,.8);background:rgba(255,255,255,.08);display:inline-flex;align-items:center;gap:.35em}
+.vdt button{flex:none;border:0;border-radius:999px;padding:.45em .9em;font:700 .82em/1 var(--ft);color:rgba(255,255,255,.8);background:rgba(255,255,255,.08);display:inline-flex;align-items:center;gap:.35em}
 .vdt button small{font-size:.85em;opacity:.65}.vdt button.on{background:#fff;color:#1a1020}.vdt .ldot{width:.5em;height:.5em}
 
 
@@ -622,7 +639,7 @@ main.noq #q{display:none}
 #nwbg .nfz{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 36%,rgba(0,0,0,.6) 50%,#000 64%);mask-image:linear-gradient(to bottom,transparent 36%,rgba(0,0,0,.6) 50%,#000 64%)}
 #nwbg{overflow:hidden;border-radius:inherit;-webkit-clip-path:inset(0 round 30px);clip-path:inset(0 round 30px)}#nwbg i{border-radius:inherit}
 #nwbg i::before{z-index:2;background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 44%,rgba(0,0,0,var(--nt,.28)) 70%,rgba(0,0,0,calc(var(--nt,.28) + .08)) 100%)}
-#nwbg i.cv{overflow:hidden}#nwbg i.cv::before{z-index:2;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.22) 100%)}
+#nwbg i.cv{overflow:hidden;margin:0;width:auto;flex:none}#nwbg i.cv::before{z-index:2;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.22) 100%)}
 #nw.cv::after{opacity:0!important}
 /* transit: AT-blue layers, route line in from the top-right edge */
 #nwbg i.cv-tr{background:linear-gradient(165deg,#0a3a8a 0,#0d58b0 48%,#1597c9 100%)}
@@ -718,7 +735,7 @@ body.eco #ts{display:none}
    One set of weights everywhere: the line, the ring on your stop and the icon strokes are all the same thickness (--lw). */
 #tlv{--tp:clamp(11px,1.35vw,17px);--band:#f6f7f9;--ink:#0d1420;--or:#ff8a00;padding:var(--tp) var(--tp) 0;background:#fff}#tlv .tli{color:var(--ink)}
 .lvt{flex:none;display:flex;align-items:center;gap:.5em;min-width:0;padding:.05em 0 .45em}
-.lvb{flex:none;font-size:calc(min(27cqh,17cqw)*var(--k));font-weight:800;letter-spacing:-.035em;line-height:1;padding:.1em .22em .12em;border-radius:.2em;background:var(--ink);color:#fff;font-variant-numeric:tabular-nums;font-family:"SF Pro Display",-apple-system,system-ui,sans-serif}
+.lvb{flex:none;font-size:calc(min(27cqh,17cqw)*var(--k));font-weight:800;letter-spacing:-.035em;line-height:1;padding:.1em .22em .12em;border-radius:.2em;background:var(--ink);color:#fff;font-variant-numeric:tabular-nums;font-family:var(--fd)}
 .lvb small{font-size:.42em;font-weight:750;letter-spacing:0;margin-left:.08em}
 .lvb.soon{background:#ff9f0a;color:#1a0d00}.lvb.go{background:#ff3b30;color:#fff}.lvb.na{background:rgba(13,20,32,.08);color:rgba(13,20,32,.55)}
 .lvd{min-width:0;display:flex;flex-direction:column;gap:.1em}.lvd small{font-size:calc(max(11px,min(7.6cqh,5.2cqw))*var(--k));font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7585}
@@ -791,8 +808,8 @@ body:not(.eco) .hw1{animation:hwv 7s ease-in-out infinite alternate}body:not(.ec
 .snt{margin-top:3cqh;font-size:min(28cqh,24cqw);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}.snt small{font-size:.42em;font-weight:750;margin-left:.06em}
 .sns{font-size:max(12px,min(10cqh,9cqw));font-weight:700;color:rgba(255,255,255,.92);margin-top:.25em}
 /* ---------- Valorant redesign (Dec 2026) ---------- */
-.nvc{--A:#f0c419;--B:#22c6c9;height:100%;display:flex;flex-direction:column;gap:.72em;font-size:calc(min(4.35cqh,3.05cqw)*var(--vf,1));font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;overflow:hidden}
-.nvc .num,.nvw .num{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.nvc{--A:#f0c419;--B:#22c6c9;height:100%;display:flex;flex-direction:column;gap:.72em;font-size:calc(min(4.35cqh,3.05cqw)*var(--vf,1));font-family:var(--ft);overflow:hidden}
+.nvc .num,.nvw .num{font-family:var(--fd);font-variant-numeric:tabular-nums}
 #vg.nvbg{--c1:#171a20;--c2:#0c0e12}#vg.nvbg::after{opacity:0!important}
 /* map pills: equal widths across the card */
 .nvmaps{flex:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.45em}
@@ -851,7 +868,7 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 
 /* wide live / wide summary */
-.nvw{--A:#f0c419;--B:#22c6c9;position:relative;height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr) minmax(0,.9fr);gap:1em;font-size:calc(min(3.9cqh,1.32cqw)*var(--vf,1));font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
+.nvw{--A:#f0c419;--B:#22c6c9;position:relative;height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr) minmax(0,.9fr);gap:1em;font-size:calc(min(3.9cqh,1.32cqw)*var(--vf,1));font-family:var(--ft)}
 .nvwm{min-width:0;display:flex;flex-direction:column;gap:.7em}
 .nvw .nvsb{flex:1;height:auto;min-height:0;padding-top:2.3em}
 .nvw .nvrd{flex:none}
@@ -964,7 +981,7 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nvcd{display:flex;align-items:flex-start;justify-content:center;gap:.35em;margin:.2em 0 .15em;line-height:1}
 .nvcd .cu{display:flex;flex-direction:column;align-items:center;gap:.3em}
 .nvcd .cu b{color:#fff;font-size:3.7em;font-weight:800;letter-spacing:-.045em;line-height:.9}
-.nvcd .cu small{font-family:-apple-system,system-ui,sans-serif;font-size:.74em;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.nvcd .cu small{font-family:var(--ft);font-size:.74em;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .nvcd .cc{font-style:normal;font-size:3em;font-weight:700;line-height:.9;color:rgba(255,255,255,.82);margin-top:-.02em}
 .nvcd .cs{font-size:2.6em;font-weight:800;letter-spacing:-.03em}
 /* logos are drawn inside a fixed square whatever their shape, so tall or wide marks never spill onto the names */
@@ -1007,7 +1024,7 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nvf1s{margin-top:1.1em;padding-top:.9em;border-top:1px solid rgba(255,255,255,.1)}.nvf1s em{font-style:normal;font-size:.8em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .nvf1s>div{display:flex;align-items:baseline;gap:.6em;margin-top:.25em;flex-wrap:wrap}.nvf1s b{font-size:1.6em;font-weight:800}.nvf1s small{font-size:1.05em;font-weight:650;color:rgba(255,255,255,.6)}
 /* scorelines in the sharp system face (SF Pro Display), not the rounded one: crisp corners, tight tracking */
-.nvn,.nvn.num,.nvmp b.num,.nvrace>b.num,.nvcd{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
+.nvn,.nvn.num,.nvmp b.num,.nvrace>b.num,.nvcd{font-family:var(--fd)!important;font-variant-numeric:tabular-nums}
 .nvn{font-weight:800;letter-spacing:-.045em;text-shadow:none}.nvn>span{display:inline-block}
 .nvmp b.num{font-weight:800;letter-spacing:-.01em}.nvrace>b.num{font-weight:800;letter-spacing:-.03em}
 .nvmp small{font-size:.7em}.nvmp b{font-size:1.14em}.nvmaps{height:2.9em}
@@ -1048,7 +1065,7 @@ body.eco :is(.ry,.sg,.mn,.cl,.dr path,.sf,.bz,.t1,.t2,.fg,.a1,.a2,.slw,.ws,.spk,
 body.eco .ldot{animation:none;opacity:.9}
 body.eco .fi,body.eco .fi.out{animation-duration:.35s!important}
 body.eco .fi{filter:none!important}
-#nite{--nb:.5;--nc:255,176,96;position:fixed;inset:0;z-index:70;background:radial-gradient(130% 60% at 50% 112%,rgba(48,62,128,calc(var(--nb)*.55)),transparent 64%),linear-gradient(180deg,#000 0%,#02040c 50%,#060a1c 100%);color:rgb(var(--nc));overflow:hidden;opacity:0;visibility:hidden;transition:opacity 1.6s ease,visibility 0s 1.6s;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif}
+#nite{--nb:.5;--nc:255,176,96;position:fixed;inset:0;z-index:70;background:radial-gradient(130% 60% at 50% 112%,rgba(48,62,128,calc(var(--nb)*.55)),transparent 64%),linear-gradient(180deg,#000 0%,#02040c 50%,#060a1c 100%);color:rgb(var(--nc));overflow:hidden;opacity:0;visibility:hidden;transition:opacity 1.6s ease,visibility 0s 1.6s;font-family:var(--fd)}
 #nite.on{opacity:1;visibility:visible;transition:opacity 1.6s ease}
 #nite svg *{animation:none!important}
 #nite:not(.on) *,#nite:not(.on) *::after{animation-play-state:paused!important}
@@ -1102,7 +1119,7 @@ body.eco .fi{filter:none!important}
 #nrc span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 4px}
 #nhint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.22)}
 /* ---------- Settings: iPad Settings app look (split view, inset grouped lists, system controls) ---------- */
-#dlg{padding:0;border:0;background:transparent;color:#fff;width:min(900px,94vw);height:min(760px,86vh);max-width:none;max-height:none;overflow:visible;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#dlg{padding:0;border:0;background:transparent;color:#fff;width:min(900px,94vw);height:min(760px,86vh);max-width:none;max-height:none;overflow:visible;font-family:var(--ft);-webkit-font-smoothing:antialiased}
 #dlg::backdrop{background:rgba(0,0,0,.52);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #dlg[open]{animation:stOpen .5s cubic-bezier(.22,1,.36,1)}#dlg[open]::backdrop{animation:stBd .4s ease}
 #dlg.closing{animation:stClose .26s cubic-bezier(.4,0,1,1) forwards}#dlg.closing::backdrop{animation:stBd .26s ease reverse forwards}
@@ -1741,7 +1758,7 @@ function nwBg(n){const P=imgOf(n);const L=[...$('nwbg').children],cur=L.find(x=>
     im.onload=()=>show(key,nx=>{nx.style.backgroundImage='url("'+src.replace(/"/g,'%22')+'")';const bl=P.b!=null?P.b:.5;nx.style.setProperty('--nt',Math.min(.68,Math.max(.2,.2+(bl-.3)*.85)).toFixed(2));nwFrost(nx,im);$('nw').classList.remove('cv');$('nw').classList.add('img')});
     im.onerror=next;im.src=src};
   next()}
-async function newsImg(){try{const r=await fetch('data/newsimg.json',{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};NW.trA=Array.isArray(j&&j.tr)?j.tr:null;D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo'}}catch(e){}}
+async function newsImg(){try{const r=await fetch('data/newsimg.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};NW.trA=Array.isArray(j&&j.tr)?j.tr:null;D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo'}}catch(e){}}
 rotor('nw','nb','nd',nwCard,18000,{tr:'tr-flip',show:n=>{nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
 $('vg').addEventListener('click',e=>{
   if(e.target.closest('#vgm')){e.stopPropagation();navOpen('home');return}
@@ -2262,7 +2279,7 @@ const AR=x=>Array.isArray(x)?x:[],OB=x=>x&&typeof x==='object'&&!Array.isArray(x
 async function valData(){
   try{
     /* ask GitHub 'has it changed?' (a tiny reply when it hasn't) and skip all the work if it hasn't */
-    const r=await fetch('data/valorant.json',{cache:'no-cache'});
+    const r=await fetch('data/valorant.json?t='+Math.floor(Date.now()/3e4),{cache:'no-cache'});
     if(r.status===404)throw new Error('data/valorant.json not found yet. In your GitHub repo open Actions, choose “Update Valorant data” and press Run workflow once.');
     if(!r.ok)throw new Error('HTTP '+r.status);
     const tag=r.headers.get('etag')||r.headers.get('last-modified')||'';
@@ -2541,7 +2558,7 @@ function washPage(w){if(!w)return '';const sc=w.mode==='wk'?w.best.s:w.s,lb=wash
 
 /* New videos: from data/yt.json (the GitHub Action reads the channels' public feeds and measures each thumbnail's colour) */
 const YT={v:[],t:0};
-async function ytLoad(){if(Date.now()-YT.t<9e5)return;YT.t=Date.now();try{const r=await fetch('data/yt.json',{cache:'no-cache'});if(r.ok){const j=await r.json();YT.v=AR(j.v);D['new videos']=YT.v.length+' recent';tmRender()}}catch(e){D['new videos']='failed: '+e.message}}
+async function ytLoad(){if(Date.now()-YT.t<9e5)return;YT.t=Date.now();try{const r=await fetch('data/yt.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(r.ok){const j=await r.json();YT.v=AR(j.v);D['new videos']=YT.v.length+' recent';tmRender()}}catch(e){D['new videos']='failed: '+e.message}}
 /* two groups, each its own card: Atrioc and Big A (shown for 4 days), and the public transport channels (they post weekly, so 7 days) */
 const ytG=v=>v&&v.g==='transit'?'transit':'main',ytWin=g=>(g==='transit'?7*24:96)*36e5;
 const ytPick=(g='main')=>YT.v.filter(v=>v&&v.id&&ytG(v)===g&&Date.now()-v.ts<ytWin(g)).sort((a,b)=>b.ts-a.ts)[0]||null;
@@ -3097,6 +3114,8 @@ $('spgo').onclick=()=>safe('Spotify',spConnect);$('spcp').onclick=()=>{try{navig
 const vNext=()=>VAL.live.length||VAL.up.some(m=>m.ts-Date.now()<12*6e4&&m.ts-Date.now()>-6e4)?6e4:3e5;
 let vTm;const vLoop=()=>{clearTimeout(vTm);vTm=setTimeout(async()=>{if(!document.hidden&&!DM.on)await valData();vLoop()},vNext())};
 later(()=>{valData();vLoop()},350);
+/* the brand fonts load from fonts/: once they're in, re-measure everything that fits text to its box */
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>later(()=>{safe('Fonts',()=>{clkFit();svFit();lvFit();ilRefreshAll()})},50));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){fxStop()}else{fxStart();tick();later(buses,500);later(()=>stocks(),1700);later(weather,2900);later(valData,4100)}});
 </script>
 </body>

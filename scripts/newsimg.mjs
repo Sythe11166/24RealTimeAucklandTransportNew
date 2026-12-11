@@ -63,9 +63,12 @@ for (const [f, src, all] of TFEEDS) {
   try {
     const x = await fetchT(f);
     let n = 0;
-    for (const m of [...x.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)].slice(0, 40)) {
+    // RSS <item> and Atom <entry> (Stuff publishes Atom)
+    for (const m of [...x.matchAll(/<(item|entry)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/g)].slice(0, 40).map(a => [a[0], a[2]])) {
       const g = re => { const r = m[1].match(re); return r ? dec(r[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim() : ''; };
-      const l = g(/<link>([\s\S]*?)<\/link>/), t = g(/<title>([\s\S]*?)<\/title>/), d = g(/<description>([\s\S]*?)<\/description>/), p = Date.parse(g(/<pubDate>([\s\S]*?)<\/pubDate>/)) || 0;
+      const l = g(/<link>([\s\S]*?)<\/link>/) || ((m[1].match(/<link[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)["']/) || m[1].match(/<link[^>]*href=["']([^"']+)["']/) || [])[1] ? dec((m[1].match(/<link[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)["']/) || m[1].match(/<link[^>]*href=["']([^"']+)["']/))[1]) : '');
+      const t = g(/<title[^>]*>([\s\S]*?)<\/title>/), d = g(/<description>([\s\S]*?)<\/description>/) || g(/<summary[^>]*>([\s\S]*?)<\/summary>/) || g(/<content[^>]*>([\s\S]*?)<\/content>/);
+      const p = Date.parse(g(/<pubDate>([\s\S]*?)<\/pubDate>/) || g(/<published>([\s\S]*?)<\/published>/) || g(/<updated>([\s\S]*?)<\/updated>/)) || 0;
       if (!l || !t || (p && Date.now() - p > 7 * 864e5)) continue;
       if (!all && !TRX.test(t + ' ' + d)) continue;
       const md = m[1].match(/<(?:media:content|media:thumbnail|enclosure)[^>]+url=["']([^"']+)["']/i);
@@ -74,8 +77,8 @@ for (const [f, src, all] of TFEEDS) {
       if (u && !/gravatar|emoji|\/smilies\/|feeds\.feedburner|\.svg(\?|$)/i.test(u)) fromFeed[l] = u;
       links.add(l); tItems.push({ t, d: d.slice(0, 300), l, src, ts: p }); n++;
     }
-    const all = (x.match(/<item[\s>]/g) || []).length;
-    console.log('transport:', src, n, 'stories of', all, 'in the feed', all ? '' : '(not a feed: ' + x.slice(0, 80).replace(/\s+/g, ' ') + ')');
+    const cnt = (x.match(/<(?:item|entry)[\s>]/g) || []).length;
+    console.log('transport:', src, n, 'stories of', cnt, 'in the feed', cnt ? '' : '(no items: ' + x.slice(0, 80).replace(/\s+/g, ' ') + ')');
   } catch (e) { console.log('transport feed failed', src, e.message); }
 }
 try {
