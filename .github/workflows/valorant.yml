@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save --no-package-lock cheerio@1 sharp
-      - name: Scrape in a loop (every ~90s while live or starting soon, else every 5 min)
+      - name: Scrape in a loop (every ~60s while live or starting soon, else every 5 min)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -36,7 +36,7 @@ jobs:
             node scripts/heartbeat.mjs valorant=$V news=$N videos=$Y brand=$B || echo 'heartbeat failed'
             git add data/valorant.json; for f in data/newsimg.json data/logos data/yt.json data/heartbeat.json icons/spotify.png; do [ -e "$f" ] && git add "$f"; done
             git diff --cached --quiet || (git commit -m "Update Valorant data" && git pull --rebase -q && git push -q) || echo 'push failed, will retry next loop'
-            WAIT=$(node -e "try{const j=require('./data/valorant.json'),n=Date.now();const L=[...(j.live||[]),...(j.xl||[])],U=[...(j.upcoming||[]),...(j.xu||[])];console.log(L.length||U.some(m=>m.ts-n<30*60000&&m.ts-n>-36e5)?90:300)}catch{console.log(300)}")
+            WAIT=$(node -e "try{const j=require('./data/valorant.json'),n=Date.now();const L=[...(j.live||[]),...(j.xl||[])],U=[...(j.upcoming||[]),...(j.xu||[])];console.log(L.length||U.some(m=>m.ts-n<30*60000&&m.ts-n>-36e5)?60:300)}catch{console.log(300)}")
             [ $((SECONDS+WAIT+60)) -lt $END ] || break
             sleep $WAIT
           done

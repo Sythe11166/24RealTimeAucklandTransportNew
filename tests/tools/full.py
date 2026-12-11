@@ -37,17 +37,15 @@ async def main():
         # 2. Valorant flows with real taps
         pg,errs=await page(p,1112,834,{})
         await pg.evaluate("window.showNote=()=>{}")   # banners would cover the buttons being tapped
-        steps=[('menu','#vgm'),('schedule','#vgs .vnr[data-go="week"]'),('back','#vgs .vnback'),('results','#vgs .vnr[data-go="res"]'),('result','#vgs .vml .go .vm'),
-               ('more stats','#vgs .vmore'),('veto','#vgs .vxseg [data-vt="vt"]'),('team from stats','#vgs .vxt[data-team]'),
-               ('back','#vgs .vnback'),('back','#vgs .vnback'),('expand','#vgs .vexp .nvsb')]
+        # simplified menu (Dec 2026): four rows; each jumps the card (Live opens the wide view)
+        steps=[('menu','#vgm'),('upcoming','#vgs .vnr[data-go="n"]'),('menu','#vgm'),('latest result','#vgs .vnr[data-go="f"]'),('menu','#vgm'),('live','#vgs .vnr[data-go="lv"]')]
         bad=[]
         for name,sel in steps:
-            try: await pg.tap(sel,timeout=4000); await pg.wait_for_timeout(450)
+            try: await pg.tap(sel,timeout=4000); await pg.wait_for_timeout(700)
             except Exception as e: bad.append(name+': '+str(e).split('\n')[0][:80])
         st=await pg.evaluate("({tk:TK.on,menu:!document.getElementById('vgs').hidden})")
-        for name,sel in [('close big view','#vgb .fi:not(.out) .tkclose'),('menu','#vgm'),('bracket','#vgs .vnr[data-go="br"]'),('back','#vgs .vnback'),('event','#vgs .vnr[data-go^="ev"]'),('back','#vgs .vnback'),('standings','#vgs .vnr[data-go="st"]'),('EMEA tab','#vgs [data-vt="EMEA"]'),('back','#vgs .vnback'),('top','#vgs .vnr[data-go="top"]'),('team from top','#vgs .vdtp [data-team]'),('close','#vgs .vsx'),('tap card','#vgb')]:
-            try: await pg.tap(sel,timeout=4000); await pg.wait_for_timeout(450)
-            except Exception as e: bad.append(name+': '+str(e).split('\n')[0][:80])
+        try: await pg.tap('#vgb .fi:not(.out) .tkclose',timeout=4000)
+        except Exception as e: bad.append('close big view: '+str(e).split('\n')[0][:80])
         print('VALORANT FLOWS | after expand:',st,'| failed steps:',bad,'| errors:',errs[:4])
         # 3. settings panes + night screen
         names=await pg.evaluate("[...document.querySelectorAll('.st-it')].map(b=>b.dataset.p)")

@@ -279,65 +279,6 @@ for (const m of upcoming.slice(0, 3)) {
   await sleep(900);
 }
 
-// event bracket: every match of the event of the live (else next) match, grouped by round
-function parseBracket(html) {
-  const $ = cheerio.load(html), rounds = new Map(), done = [];
-  let order = 0;
-  $('a.match-item').each((_, a) => {
-    const el = $(a);
-    const names = el.find('.match-item-vs-team-name').map((_, n) => txt($(n))).get();
-    const scores = el.find('.match-item-vs-team-score').map((_, n) => num(txt($(n)))).get();
-    if (names.length < 2) return;
-    const series = txt(el.find('.match-item-event-series').first()) || 'Matches';
-    const status = txt(el.find('.ml-status').first()) + ' ' + txt(el.find('.match-item-eta').first());
-    const isLive = /live/i.test(status);
-    const fin = !isLive && scores.length > 1 && scores[0] != null && scores[1] != null && (/complete|ago/i.test(status) || scores[0] + scores[1] > 0 && !/upcoming|in \d/i.test(status));
-    const utc = el.find('[data-utc-ts]').first().attr('data-utc-ts'), t = utc ? Date.parse(utc.replace(' ', 'T') + 'Z') : NaN;
-    const r = rounds.get(series) || { r: series, t: isNaN(t) ? Infinity : t, i: order++, m: [] };
-    if (!isNaN(t)) r.t = Math.min(r.t, t);
-    r.m.push([names[0], names[1], scores[0] ?? 0, scores[1] ?? 0, isLive ? 'l' : fin ? 'd' : 'u']);
-    rounds.set(series, r);
-    if (fin) done.push({ series, w: scores[0] > scores[1] ? names[0] : names[1], l: scores[0] > scores[1] ? names[1] : names[0] });
-  });
-  const arr = [...rounds.values()].sort((x, y) => (x.t === y.t ? x.i - y.i : x.t - y.t));
-  // knocked out: lost a lower-bracket / elimination / final match, or lost twice in a double-elim bracket, or 3 swiss losses
-  const lc = {}, out = new Set();
-  for (const d of done) {
-    lc[d.l] = (lc[d.l] || 0) + 1;
-    const sw = /swiss/i.test(d.series);
-    if ((/lower|elimination|decider|consolation|last chance|semi|quarter|final/i.test(d.series) && !/upper/i.test(d.series)) || (!sw && /upper|lower|bracket|playoff/i.test(d.series) && lc[d.l] >= 2) || (sw && lc[d.l] >= 3)) out.add(d.l);
-  }
-  return { r: arr.map(r => ({ r: r.r, m: r.m })), x: [...out] };
-}
-let br = old.br || null;
-// the bracket shown is the one for the region that appears most in the last 5 results (a tie goes to the most recent)
-const RG = [['America|LATAM|Brazil', 'Americas'], ['EMEA', 'EMEA'], ['Pacific|APAC', 'Pacific'], ['China', 'China'], ['Masters', 'Masters'], ['Champions', 'Champions']];
-const rgOf = e => { const r = RG.find(x => new RegExp(x[0], 'i').test(e || '')); return r ? r[1] : ''; };
-try {
-  const cnt = {}, first = {};
-  results.slice(0, 5).forEach((m, i) => { const g = rgOf(m.ev); if (g) { cnt[g] = (cnt[g] || 0) + 1; if (first[g] == null) first[g] = i; } });
-  const R = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x] || first[x] - first[y])[0] || '';
-  console.log('bracket region (last 5 results):', R || 'none', JSON.stringify(cnt));
-  const pick = [...live, ...upcoming, ...results].filter(m => !R || rgOf(m.ev) === R);
-  let src = pick.find(m => m.evu), evu = src && src.evu;
-  if (!evu && R && !(br && br.rg === R && br.u)) {
-    const rm = results.find(m => rgOf(m.ev) === R && m.url);
-    if (rm) { await sleep(900); const x = await fetchMatch(rm.url.replace(BASE, ''), false); if (x.evu) { evu = x.evu; src = rm; } }
-  }
-  if (!evu && br && br.u && (!R || br.rg === R)) evu = br.u;
-  if (!evu && !R) { src = live.find(m => m.evu) || upcoming.find(m => m.evu); evu = (src && src.evu) || (br && br.u) || ''; }
-  const mm = /^\/event\/(\d+)\/?(.*)$/.exec(evu || '');
-  const evName = (src && src.ev) || (br && br.u === evu && br.ev) || '';
-  if (mm && !(br && br.u === evu && Date.now() - br.at < (live.length ? 4 : 30) * 60000)) {
-    await sleep(900);
-    const b = parseBracket(await get('/event/matches/' + mm[1] + '/' + mm[2].replace(/\/$/, '') + '/?series_id=all&group=all'));
-    let n = b.r.reduce((k, r) => k + r.m.length, 0);
-    while (n > 240 && b.r.length > 1) n -= b.r.shift().m.length;
-    console.log('bracket', evu, 'rounds', b.r.length, 'matches', n, 'knocked out', b.x.length);
-    if (n) br = { u: evu, rg: R, ev: evName, at: Date.now(), r: b.r, x: b.x };
-  }
-} catch (e) { console.log('bracket skipped:', e.message); }
-
 // team logos: one match page per match with a missing logo, cached in the JSON so it rarely repeats
 const logos = { ...(old.logos || {}) };
 const show = [...live, ...upcoming.slice(0, 8), ...results.slice(0, 9), ...xl, ...xu.slice(0, 4), ...xr.slice(0, 4)];   // VCT first, so the 8-per-run cap favours them
@@ -492,18 +433,6 @@ async function fetchTeam(name, path) {
     if (nm.length > 1 && sc) t.rs.push({ o: nm[1], s: sc[1] + '–' + sc[2], w: win ? 1 : 0, ...(dt[1] ? { d: dt[1] + '-' + dt[2].padStart(2, '0') + '-' + dt[3].padStart(2, '0') } : {}) });
   });
   t.rs = t.rs.slice(0, 5);
-  try {
-    await sleep(900);
-    const $s = cheerio.load(await get(path.replace(/^\/team\//, '/team/stats/')));
-    t.mp = [];
-    $s('table.mod-team-maps tbody tr').each((_, tr) => {
-      const c = $s(tr).find('td').map((_, td) => txt($s(td))).get(), mm = /^([A-Za-z][A-Za-z ]*?)\s*\((\d+)\)$/.exec(c[0] || '');
-      if (!mm) return;
-      const pc = x => { const v = parseInt(String(x || '').replace(/[^\d]/g, ''), 10); return isNaN(v) ? null : v; };
-      t.mp.push({ n: mm[1].trim(), g: +mm[2], w: pc(c[2]), at: pc(c[7]), df: pc(c[10]) });
-    });
-    t.mp.sort((x, y) => y.g - x.g); t.mp = t.mp.filter(x => x.g > 0).slice(0, 10);
-  } catch (e) { console.log('team stats skipped:', name, e.message); }
   return t;
 }
 let tn = 0;
@@ -516,82 +445,11 @@ const keepTeams = new Set([...live, ...upcoming, ...results].flatMap(m => [m.a, 
 for (const k of Object.keys(teams)) if (!keepTeams.has(k)) delete teams[k];
 for (const k of Object.keys(TID)) if (!keepTeams.has(k)) delete TID[k];
 
-// ---- event pages: dates, prize pool, location, prize distribution (for tapping an event) ----
-const evi = { ...(old.evi || {}) };
-const evOf = u => { const mm = /^\/event\/(\d+)\/([^/?#]+)/.exec(u || ''); return mm ? { id: mm[1], u: '/event/' + mm[1] + '/' + mm[2] } : null; };
-const evNames = {};
-for (const m of [...live, ...upcoming, ...results]) { const e = evOf(m.evu); if (e) evNames[e.id] = evNames[e.id] || { ...e, n: m.ev }; }
-if (br && evOf(br.u)) { const e = evOf(br.u); evNames[e.id] = evNames[e.id] || { ...e, n: br.ev }; }
-let en = 0;
-for (const e of Object.values(evNames)) {
-  if (evi[e.id] && Date.now() - (evi[e.id].at || 0) < 6 * 36e5) continue;
-  if (en >= 3) break; en++;
-  try {
-    await sleep(900);
-    const $ = cheerio.load(await get(e.u)), o = { u: e.u, n: e.n, at: Date.now() };
-    o.t = txt($('.event-header-main-title').first()) || e.n;
-    $('.event-header-main-meta > div').each((_, d) => {
-      const l = txt($(d).find('.label').first()).toLowerCase(), v = txt($(d).find('.value').first());
-      if (/date/.test(l)) o.dt = v; else if (/prize/.test(l)) o.pz = v; else if (/location/.test(l)) o.loc = v;
-    });
-    o.pd = [];
-    $('.wf-ptable--standings [role=row]').slice(1, 9).each((_, r) => {
-      const c = $(r).find('[role=cell]'), tm = c.eq(2).find('a .text-of').first().clone(); tm.children().remove();
-      const pl = txt(c.eq(0)).replace(/\s+(st|nd|rd|th)\b/g, '$1'), pr = txt(c.eq(1)), team = txt(tm);
-      if (pl) o.pd.push([pl, pr, team]);
-    });
-    evi[e.id] = o;
-    console.log('event', o.t, '|', o.dt, '|', o.pz, '|', o.loc, '| prizes', o.pd.length);
-  } catch (err) { console.log('event skipped:', e.u, err.message); }
-}
-for (const k of Object.keys(evi)) if (!evNames[k] && Date.now() - (evi[k].at || 0) > 7 * 864e5) delete evi[k];
-
-// ---- VCT season standings (circuit points per region). Uses the newest season that has points yet. ----
-let st = old.st || null;
-if (!st || Date.now() - (st.at || 0) > 6 * 36e5) {
-  const y0 = new Date().getUTCFullYear();
-  for (const y of [y0 + 1, y0, y0 - 1]) {
-    try {
-      await sleep(900);
-      const $ = cheerio.load(await get('/vct-' + y + '/standings'));
-      const labels = $('.wf-label').map((_, l) => txt($(l))).get().filter(l => /points/i.test(l));
-      const rg = [];
-      $('table.wf-table').each((i, tb) => {
-        const t = [];
-        $(tb).find('tr').each((_, tr) => {
-          const nm = txt($(tr).find('.eg-standing-group-team .text-of > div').first()), pts = parseInt(txt($(tr).find('td').eq(1)), 10);
-          if (nm && !isNaN(pts)) t.push([nm, pts, $(tr).hasClass('mod-adv') ? 1 : 0]);
-        });
-        if (t.length) rg.push({ n: (labels[i] || 'Region ' + (i + 1)).replace(/\s*points$/i, ''), t });
-      });
-      if (rg.length) { st = { y, at: Date.now(), rg }; console.log('standings', y, rg.map(r => r.n + ':' + r.t.length).join(' ')); break; }
-      console.log('standings', y, 'not published yet');
-    } catch (e) { console.log('standings skipped:', y, e.message); }
-  }
-  if (st) st.at = Date.now();
-}
-
-// reddit: top Valorant + Auckland thread (best effort: reddit often blocks datacenter IPs, the page then asks reddit from the browser itself)
-let rd = old.rd || [], rdt = old.rdt || 0;
-if (Date.now() - rdt > 20 * 60000) {
-  const got = [];
-  for (const u of ['https://www.reddit.com/r/ValorantCompetitive/top.json?t=day&limit=5&raw_json=1', 'https://www.reddit.com/r/VALORANT/top.json?t=day&limit=5&raw_json=1', 'https://www.reddit.com/r/auckland/search.json?q=%22Auckland+Transport%22+OR+bus+OR+train+OR+ferry&restrict_sr=1&sort=top&t=week&limit=8&raw_json=1']) {
-    try {
-      const r = await fetch(u, { headers: { 'User-Agent': 'dashboard-scraper/1.0 (github pages dashboard)' } });
-      if (!r.ok) throw new Error(r.status);
-      const j = await r.json(), p = ((j.data && j.data.children) || []).map(c => c.data).find(p => p && p.title && !p.stickied && !p.over_18);
-      if (p) got.push({ sub: p.subreddit, t: p.title, sc: p.score | 0, nc: p.num_comments | 0, ts: (p.created_utc || 0) * 1000, u: 'https://www.reddit.com' + p.permalink });
-    } catch (e) { console.log('reddit skipped:', e.message); }
-    await sleep(700);
-  }
-  if (got.length) rd = got;
-  rdt = Date.now();
-}
-const out = { live, upcoming, results: results.slice(0, 9), xl, xu, xr, news, logos, lc, colors, agents, evlogos, vct, br, fu, fr, rd, rdt, teams, tid: TID, evi, st, patch };
-const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], news: old.news || [], logos: old.logos || {}, lc: old.lc || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', br: old.br || null, fu: old.fu || [], fr: old.fr || [], rd, rdt, teams: old.teams || {}, tid: old.tid || {}, evi: old.evi || {}, st: old.st || null, patch: old.patch || null });
-const flat = o => JSON.stringify({ ...o, br: o.br && { ...o.br, at: 0 }, patch: o.patch && { ...o.patch, chk: 0 } });
+const out = { live, upcoming, results: results.slice(0, 9), xl, xu, xr, news, logos, lc, colors, agents, evlogos, vct, fu, fr, teams, tid: TID, patch };
+const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], xl: old.xl || [], xu: old.xu || [], xr: old.xr || [], news: old.news || [], logos: old.logos || {}, lc: old.lc || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', fu: old.fu || [], fr: old.fr || [], teams: old.teams || {}, tid: old.tid || {}, patch: old.patch || null });
+const flat = o => JSON.stringify({ ...o, patch: o.patch && { ...o.patch, chk: 0 } });
 const fresh = old.updated && Date.now() - Date.parse(old.updated) < (live.length ? 3 : 20) * 60000;
 if (fresh && flat(JSON.parse(before)) === flat(out)) { console.log('No change'); process.exit(0); }
 fs.mkdirSync('data', { recursive: true });
-fs.writeFileSync(FILE, JSON.stringify({ updated: new Date().toISOString(), ...out }, null, 1));
+fs.writeFileSync(FILE, JSON.stringify({ updated: new Date().toISOString(), ...out }));   // minified: the iPad downloads this every 30 s while a match is live
 console.log(`Wrote ${live.length} live, ${upcoming.length} upcoming, ${out.results.length} results`);

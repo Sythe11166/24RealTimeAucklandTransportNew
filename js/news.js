@@ -67,15 +67,9 @@ $('vg').addEventListener('click',e=>{
     if(e.target.closest('.vsx')){navClose();return}if(e.target.closest('.vnback')){navBack();return}
     const pm=e.target.closest('.mhit button');if(pm){VD.tab=pm.dataset.pm;navRender(null);return}
     const b=e.target.closest('[data-vt]');if(b){VD.tab=b.dataset.vt;navRender(null);return}
-    const fb=e.target.closest('[data-fav]');if(fb){favToggle(fb.dataset.fav);navRender(null);return}
-    const t=e.target.closest('[data-team]');if(t){navPush('team',t.dataset.team);return}
-    const g=e.target.closest('[data-go]');if(g){const [v,...r]=g.dataset.go.split('|');navPush(v,r.join('|')||null);return}
+    const g=e.target.closest('[data-go]');if(g){vgJump(g.dataset.go);return}
     const x=e.target.closest('.vexp');if(x){const id=x.dataset.rid;navClose();TK.man=id;delete TK.dis[id];valRender();return}
     return}
-  /* team name or logo -> team page; event name -> event page; a tap inside the big match view -> full stats */
-  const tm=e.target.closest('[data-team]');if(tm){vdOpen('team',tm.dataset.team);return}
-  if(e.target.closest('.ve')){const it=RT.vg.items[RT.vg.i]||{},d=it.d,ev=d&&(d.ev||(Array.isArray(d)&&d[0]&&d[0].ev));if(ev){vdOpen('ev',ev);return}}
-  if(e.target.closest('.tkp')&&!e.target.closest('.tkclose,.mhit')){const it=RT.vg.items[RT.vg.i]||{};if(it.t==='k'&&it.d){vdOpen('match',it.d.id);return}}
   const c=e.target.closest('.tkclose');if(c){if(TK.lv===c.dataset.id)TK.lv=null;else{TK.dis[c.dataset.id]=1;if(TK.man===c.dataset.id)TK.man=null}valRender();return}
   const lv=e.target.closest('[data-lid]');if(lv&&!lv.closest('.tkp')){TK.lv=lv.dataset.lid;valRender();return}
   const h=e.target.closest('.mhit button');if(h){TK.pm[h.dataset.mid]=+h.dataset.pm;valRender();return}

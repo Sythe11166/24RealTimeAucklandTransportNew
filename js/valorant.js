@@ -62,39 +62,6 @@ function vgMorph(f,html){const t=document.createElement('div');t.innerHTML=html;
 addEventListener('resize',()=>{clearTimeout(vgPost.t);vgPost.t=setTimeout(vgPost,250)});
 const rdStrip=(m,sw)=>{const rd=m.rd||[];if(!rd.length)return '';const N=Math.max(24,rd.length),ot=N-24,lane=t=>Array.from({length:N},(_,i)=>{const r=rd[i],on=r&&r[0]===t;return (i===12?'<i class="sp"></i>':i===24?'<i class="sp ot"></i>':'')+'<i class="rc'+(on?' on':'')+'"'+(on?' style="background:'+tcol(t==='a'?m.a:m.b)+'"':'')+'>'+(on?'<svg class="ri"><use href="#ri-'+r[1]+'"/></svg>':'')+'</i>'}).join('');return '<div class="rds'+(ot?' o':'')+'" style="--ot:'+ot+'"'+(sw?' data-sw="1"':'')+'><div>'+lane('a')+'</div><div>'+lane('b')+'</div></div>'};
 const closeBtn=id=>'<button class="tkclose" data-id="'+esc(id)+'" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button>';
-/* ---- tournament pages: swiss stage + vlr-style bracket, for the region seen most in the last 5 results ---- */
-const brKind=n=>/swiss/i.test(n)?'s':/grand/i.test(n)?'g':/lower/i.test(n)?'l':/upper/i.test(n)?'u':/consol|third|3rd/i.test(n)?'c':'m';
-const brShort=n=>String(n).replace(/^(upper|lower)\s+/i,'').replace(/swiss stage:?\s*/i,'').replace(/quarterfinals?/i,'Quarters').replace(/semifinals?/i,'Semis').replace(/round of (\d+)/i,'Ro$1').replace(/^round\s+/i,'R').replace(/\bfinals?$/i,'Final');
-const brTgt=(cols,k,i)=>{const m=cols[k].m[i],nx=cols[k+1].m,w=m[4]==='d'?(m[2]>m[3]?m[0]:m[1]):null;if(w){const f=nx.findIndex(x=>x[0]===w||x[1]===w);if(f>=0)return f}
-  const n=cols[k].m.length,q=nx.length;return Math.min(Math.floor(i*q/n),q-1)};
-const brWin=(cols,n=4)=>{let f=cols.findIndex(c=>c.m.some(x=>x[4]!=='d'));f=f<0?cols.length-1:f;let st=Math.max(0,f-1);
-  st=Math.min(st,Math.max(0,cols.length-n));                      /* near the end, reach back so it still fills n columns */
-  while(st<cols.length-1&&(cols.length-st>n||Math.max(...cols.slice(st,st+n).map(c=>c.m.length))>4))st++;return cols.slice(st,st+n)};
-function brPages(b){
-  const R=AR(b.r).filter(r=>r&&Array.isArray(r.m)).map(r=>({n:String(r.r||''),k:brKind(String(r.r||'')),m:r.m.filter(x=>Array.isArray(x)&&x.length>=5)})).filter(r=>r.m.length),P=[],started=c=>c.some(r=>r.m.some(x=>x[4]!=='u'));
-  const sw=R.filter(r=>r.k==='s'),up=R.filter(r=>r.k==='u'||r.k==='m'),lo=R.filter(r=>r.k==='l'),gf=R.filter(r=>r.k==='g');
-  if(sw.length){const rec={},g=n=>rec[n]||(rec[n]={n,w:0,l:0,lv:0});
-    sw.forEach(r=>r.m.forEach(x=>{if(/^tbd$/i.test(x[0])||/^tbd$/i.test(x[1]))return;const a=g(x[0]),c=g(x[1]);if(x[4]==='d'){if(x[2]>x[3]){a.w++;c.l++}else if(x[3]>x[2]){c.w++;a.l++}}else if(x[4]==='l'){a.lv=1;c.lv=1}}));
-    if(started(sw))P.push({t:'bs',d:{ev:b.ev,tm:Object.values(rec)}})}
-  const sh=cols=>cols.map(x=>({n:brShort(x.n),m:x.m}));
-  if(up.length&&lo.length){
-    /* double elimination: one page, upper on top and lower underneath, each showing the 2-3 columns around where play is */
-    const U=brWin([...up,...gf],3),L=brWin(lo,3);
-    if((U.length||L.length)&&started([...up,...lo,...gf]))P.push({t:'bb',d:{ev:b.ev,up:sh(U),lo:sh(L)}});
-  }else{
-    const c=up.length?up:lo,cols=brWin([...c,...gf]);if(cols.length&&started([...c,...gf]))P.push({t:up.length?'bk':'bl',d:{ev:b.ev,cols:sh(cols)}});
-  }
-  return P}
-const bkHead=(lbl,b)=>vhead('',lbl,evNo(b.ev),regP(b.ev));
-const bkTeam=(n,sc,w,lo,u)=>{const tbd=/^tbd$/i.test(n);return '<div class="bkt'+(w?' w':'')+(lo?' lo':'')+(tbd?' tbd':'')+'" style="--tc:'+(tbd?'#555':tcol(n))+'"><span>'+esc(sn(n))+'</span><b>'+(u?'':sc)+'</b></div>'};
-const bkHtml=(d,lbl)=>'<div class="vgp">'+bkHead(lbl,d)+bkGrid(d.cols)+'</div>';
-const bbHtml=d=>{const ru=Math.max(1,...d.up.map(c=>c.m.length)),rl=Math.max(1,...d.lo.map(c=>c.m.length));
-  return '<div class="vgp">'+bkHead('Bracket',d)+'<div class="bbw" style="grid-template-rows:'+(d.up.length?ru+.6:0)+'fr '+(d.lo.length?rl+.6:0)+'fr">'+
-    (d.up.length?'<div class="bbs"><h6>Upper</h6>'+bkGrid(d.up)+'</div>':'<div></div>')+(d.lo.length?'<div class="bbs lo"><h6>Lower</h6>'+bkGrid(d.lo)+'</div>':'<div></div>')+'</div></div>'};
-const bkGrid=C=>{return '<div class="bkw" style="--c:'+C.length+'"><svg class="bkl"></svg>'+C.map((c,k)=>'<div class="bkcol"><h5>'+esc(c.n)+'</h5><div class="bkb">'+c.m.map((x,i)=>{const u=x[4]==='u',dn=x[4]==='d',A=x[2],B=x[3];return '<div class="bkm'+(x[4]==='l'?' lv':'')+'" data-c="'+k+'" data-i="'+i+'"'+(k<C.length-1?' data-to="'+brTgt(C,k,i)+'"':'')+'>'+bkTeam(x[0],A,dn&&A>B,dn&&B>A,u)+bkTeam(x[1],B,dn&&B>A,dn&&A>B,u)+'</div>'}).join('')+'</div></div>').join('')+'</div>'};
-const swHtml=d=>{const T=3,st=t=>t.w>=T?0:t.l>=T?2:1,B={};d.tm.forEach(t=>{(B[t.w+'-'+t.l]=B[t.w+'-'+t.l]||[]).push(t)});
-  const ks=Object.keys(B).sort((x,y)=>{const a=B[x][0],b=B[y][0];return st(a)-st(b)||(st(a)===2?b.l-a.l||b.w-a.w:b.w-a.w||a.l-b.l)});
-  return '<div class="vgp">'+bkHead('Swiss stage',d)+'<div class="swg" style="grid-template-columns:'+ks.map(k=>Math.max(1,Math.ceil(B[k].length/6))+'fr').join(' ')+'">'+ks.map(k=>{const t=B[k],z=st(t[0]);return '<div class="swc '+(z===0?'q':z===2?'e':'')+'"><h5>'+t[0].w+' – '+t[0].l+'<small>'+(z===0?'Qualified':z===2?'Out':'')+'</small></h5><div class="swl" style="--k:'+Math.max(1,Math.ceil(t.length/6))+'">'+t.sort((x,y)=>x.n.localeCompare(y.n)).map(x=>'<div class="swt" style="--tc:'+tcol(x.n)+'"><span>'+esc(sn(x.n))+'</span>'+(x.lv?'<i class="ldot"></i>':'')+'</div>').join('')+'</div></div>'}).join('')+'</div></div>'};
 /* a faint, even team-colour tint on both sides (echoes the match summary without adding anything to read) */
 const tw=(m,w)=>'--ca:'+tcol(m.a)+';--cb:'+tcol(m.b)+';--ma:'+(w===1?34:w===2?8:13)+'%;--mb:'+(w===2?34:w===1?8:13)+'%';
 const emptyHtml=p=>'<div class="vgp vgempty">'+ES(VAL.err?'off':'quiet',p.h,p.msg)+'</div>';
@@ -228,6 +195,11 @@ function tkOut(cb){const m=$('app'),v=$('vg'),n=$('nw'),q=$('q'),b=$('bus'),pt=t
   if(pt)an.push(b.animate([{clipPath:TKI(fb,fb)},{clipPath:TKI(t.b,fb)}],o));
   [n,q].forEach(x=>an.push(x.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:600,delay:140,easing:'ease-out',fill:'backwards'})));
   setTimeout(()=>{m.classList.remove('tk');an.forEach(x=>x.cancel());cb()},760)}
+/* the next match, the latest result and your teams: the card's quiet-time pages, also previewed in the menu */
+function vgOthers(){const fa=favs().length>0,gone=new Set([...VAL.liveAll,...VAL.res].map(m=>m.id)),UPS=[...VAL.up,...VAL.fu.filter(f=>!VAL.up.some(u=>u.id===f.id))].filter(m=>!gone.has(m.id)&&m.ts>Date.now()-36e5),fv=m=>isFav(m.a)||isFav(m.b);
+  const nx=(fa&&UPS.filter(fv).sort((x,y)=>x.ts-y.ts)[0])||UPS.slice().sort((x,y)=>x.ts-y.ts)[0];
+  const RS=VAL.res.slice().sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)),rs=(fa&&RS.find(fv))||RS[0];
+  return {nx,rs,nxAll:UPS.slice().sort((x,y)=>x.ts-y.ts)[0],fd:favData(UPS,RS)}}
 function valRender(){
   const dk=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:TZ}),fa=favs().length>0;
   const pin=TK.lv?VAL.liveAll.find(m=>m.id===TK.lv):null;if(TK.lv&&!pin)TK.lv=null;
@@ -248,13 +220,9 @@ function valRender(){
   if(on){setItems('vg',TP,true);vgMenuBtn();return}
   /* simplified (Dec 2026): live matches only while anything is live; otherwise the latest result and the next match */
   const P=[],LV=VAL.live;LV.forEach(m=>P.push({t:'l',d:m}));
-  if(!LV.length){
-    const gone=new Set([...VAL.liveAll,...VAL.res].map(m=>m.id)),UPS=[...VAL.up,...VAL.fu.filter(f=>!VAL.up.some(u=>u.id===f.id))].filter(m=>!gone.has(m.id)&&m.ts>Date.now()-36e5),fv=m=>isFav(m.a)||isFav(m.b);
-    const nx=(fa&&UPS.filter(fv).sort((x,y)=>x.ts-y.ts)[0])||UPS.sort((x,y)=>x.ts-y.ts)[0];
-    const RS=VAL.res.slice().sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)),rs=(fa&&RS.find(fv))||RS[0];
-    const nxAll=UPS.slice().sort((x,y)=>x.ts-y.ts)[0];
-    if(rs)P.push({t:'f',d:rs});if(nx)P.push({t:'n',d:nx});if(nxAll&&nx&&nxAll.id!==nx.id)P.push({t:'n',d:nxAll});
-    const fd=favData(UPS,RS);if(fd.length)P.push({t:'y',d:fd});
+  if(!LV.length||VG.hold>Date.now()){const o=vgOthers();
+    if(o.rs)P.push({t:'f',d:o.rs});if(o.nx)P.push({t:'n',d:o.nx});if(o.nxAll&&o.nx&&o.nxAll.id!==o.nx.id)P.push({t:'n',d:o.nxAll});
+    if(o.fd.length)P.push({t:'y',d:o.fd});
   }
   if(!P.length)P.push({t:'e',h:VAL.err?'Valorant data unavailable':'No VCT matches scheduled',msg:VAL.err||'Probably between events. This updates automatically.'});
   /* every page gets a stable key (type + number) so the menu can jump to it */
@@ -262,14 +230,14 @@ function valRender(){
   /* live focus: while matches are live the widget stays on them (about 45 s a page) and everything else waits in the menu */
   const LP=P.filter(p=>p.t==='l');VG.focus=LP.length>0&&LS.g('vfocus','1')==='1';
   let items=P;
-  if(VG.focus)items=LP;
+  if(VG.focus&&!(VG.hold>Date.now()))items=LP;
   setItems('vg',items,true);vgMenuBtn();
 }
 /* ---------- Valorant menu: Live, Upcoming, Results, Bracket ---------- */
 const VG={all:[],focus:false,pick:null};
 function vgMenuBtn(){const b=$('vgm');if(!b)return;b.hidden=TK.on;b.classList.remove('back');
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>Menu'}
-/* ---------- Valorant screens: match stats, team, event, this week, standings, top players ---------- */
+/* ---------- Valorant menu sheet (Dec 2026, simplified): four rows that jump the card to Live, Upcoming, Latest result or Favourite team ---------- */
 /* navigation: a stack of screens inside the card, like an iPad app. Back (button or swipe right) pops, × closes. */
 const VD={v:null,a:null,tab:null,t:0},VN={stack:[],t:'',sub:'',chip:''};
 function vdTouch(){clearTimeout(VD.t);VD.t=setTimeout(()=>{if(!$('vgs').hidden)navClose()},18e4)}   /* closes itself after 3 idle minutes */
@@ -280,11 +248,11 @@ function navPush(v,a){navSave();VN.stack.push({v,a});navSet();navRender('r');vdT
 function navBack(){if(VN.stack.length<2){navClose();return}VN.stack.pop();navSet();navRender('l',VN.stack[VN.stack.length-1].y||0);vdTouch()}
 function navClose(){const sh=$('vgs');VN.stack=[];VD.v=null;vsBg();sh.classList.remove('on');setTimeout(()=>{if(!sh.classList.contains('on')){sh.hidden=true;sh.innerHTML=''}},260)}
 const vdOpen=(v,a)=>$('vgs').hidden?navOpen(v,a):navPush(v,a);
-const NV_T={home:'Valorant',match:'Match',post:'Result',team:'Team',ev:'Event',week:'Schedule',res:'Results',br:'Bracket',st:'Standings',top:'Top players'};
-function navTitle(e){return e.v==='team'?sn(e.a):e.v==='match'||e.v==='post'?(()=>{const m=vdFind(e.a);return m?sn(m.a)+' v '+sn(m.b):'Match'})():NV_T[e.v]||'Valorant'}
+const NV_T={home:'Valorant'};
+function navTitle(){return 'Valorant'}
 const vdHead=(t,sub,chip,lg)=>{VN.t=t;VN.sub=sub||'';VN.chip=chip||'';VN.lg=lg||'';return ''};
 function navRender(dir,y){const sh=$('vgs');if(!VD.v)return;let h='';VN.t='';VN.sub='';VN.chip='';VN.lg='';
-  try{h=VD.v==='home'?vnHome():VD.v==='post'?vnPost():VD.v==='match'?vdMatch():VD.v==='team'?vdTeam(VD.a):VD.v==='ev'?vdEvent(VD.a):VD.v==='week'?vdWeek():VD.v==='res'?vnRes():VD.v==='br'?vnBr():VD.v==='st'?vdStand():vdTopHtml()}
+  try{h=vnHome()}
   catch(e){logErr('Valorant screen',e);h='<div class="vdb"><p class="vde">This screen couldn’t load. It’ll try again on the next update.</p></div>'}
   const prev=VN.stack.length>1?navTitle(VN.stack[VN.stack.length-2]):'';
   const bar='<div class="vnb">'+(prev?'<button type="button" class="vnback" aria-label="Back to '+esc(prev)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>'+esc(prev)+'</span></button>':'<span></span>')+
@@ -293,7 +261,7 @@ function navRender(dir,y){const sh=$('vgs');if(!VD.v)return;let h='';VN.t='';VN.
   const keep=dir==null?(sh.querySelector('.vdb')||{}).scrollTop||0:y||0;
   sh.innerHTML=bar+'<div class="vns'+(dir?' in-'+dir:'')+'">'+h+'</div>';
   const b=sh.querySelector('.vdb');if(b&&keep)b.scrollTop=keep;
-  if(VD.v==='br')requestAnimationFrame(vgBk);if(VD.v==='post')requestAnimationFrame(vsFit);requestAnimationFrame(vsBg);
+  requestAnimationFrame(vsBg);
   if(sh.hidden){sh.hidden=false;void sh.offsetWidth}sh.classList.add('on')}
 /* swipe right to go back */
 (()=>{let x0=0,y0=0,ok=false;const sh=$('vgs');
@@ -309,52 +277,31 @@ const NI={
   st:'<path d="M8.6 20.2V9.4h6.8v10.8M2.8 20.2v-6.6h5.8M21.2 20.2v-4.4h-5.8M2 20.2h20"/><path d="M12 3.6l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3z" fill="currentColor" stroke="none"/>',
   top:'<path d="M4 8.2l3.6 3 4.4-6.4 4.4 6.4 3.6-3-1.6 10H5.6z"/><path d="M6 20.4h12"/>'};
 const navRow=(go,ic,col,t,sub,right)=>'<button type="button" class="vnr" data-go="'+esc(go)+'" style="--ic:'+col+'"><i class="vni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+NI[ic]+'</svg></i><span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(right?'<em>'+right+'</em>':'')+'<svg class="vnc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>';
-const mpv=(m,mid,sub)=>'<div class="vnmp" style="'+tw(m)+'">'+'<span class="l">'+badge(m.a,VAL.logos[m.a],'','')+'<b>'+esc(sn(m.a))+'</b></span><span class="c"><b>'+mid+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="r"><b>'+esc(sn(m.b))+'</b>'+badge(m.b,VAL.logos[m.b],'','')+'</span></div>';
+const mpv=(m,mid,sub)=>'<div class="vnmp" style="'+tw(m)+'">'+'<span class="l">'+nvLogo(m.a,m.ev)+'<b>'+esc(sn(m.a))+'</b></span><span class="c"><b>'+mid+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="r"><b>'+esc(sn(m.b))+'</b>'+nvLogo(m.b,m.ev)+'</span></div>';
 const navRowM=(go,ic,col,t,right,pv)=>'<button type="button" class="vnr vnrm" data-go="'+esc(go)+'" style="--ic:'+col+'"><span class="vnrt"><i class="vni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+NI[ic]+'</svg></i><b>'+t+'</b>'+(right?'<em>'+right+'</em>':'')+'<svg class="vnc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>'+pv+'</button>';
-function vnHome(){vdHead('Valorant','Matches, tournaments and players');let h='<div class="vdb">';
-  const nx=VAL.fu.filter(m=>m.ts>Date.now()).sort((a,b)=>a.ts-b.ts)[0],wk=VAL.fu.filter(m=>m.ts>Date.now()&&m.ts-Date.now()<7*864e5).length,lr=[...VAL.res][0];
-  h+='<div class="vng">Matches</div><div class="vnl">'+
-    navRowM('week','sched','#64d2ff','Schedule',wk?wk+' this week':'',nx?mpv(nx,esc(nzTime(nx.ts)),esc(nzDay(nx.ts))+' · in '+cdTxt(nx.ts)):'<div class="vnmp none">Nothing scheduled</div>')+
-    navRowM('res','res','#ffd60a','Results','',lr?mpv(lr,esc(lr.sa)+' – '+esc(lr.sb),esc(evNo(lr.ev))):'<div class="vnmp none">No recent results</div>')+'</div>';
-  const ev=vdEvName(),evl=ev&&(VAL.evl[ev]||VAL.vct);
-  h+='<div class="vng">Tournament</div><div class="vnl">'+(VAL.br?navRow('br','br','#bf8cff','Bracket',esc(evNo(VAL.br.ev)),''):'')+
-    (ev?navRow('ev|'+ev,'ev','#ff9f6b','Event',esc(evNo(ev)),evl&&!noLogo(evl)?'<img class="vnev" src="'+esc(evl)+'" alt="" loading="lazy">':''):'')+
-    navRow('st','st','#7fe3a0','Standings',VAL.st?'VCT '+VAL.st.y+' circuit points'+(VAL.st.rg[0]&&VAL.st.rg[0].t[0]?' · '+esc(VAL.st.rg[0].n)+' led by '+esc(sn(VAL.st.rg[0].t[0][0])):''):'Not published yet','')+'</div>';
-  const tp=vdTop(),ld=tp.L[0];
-  h+='<div class="vng">Players</div><div class="vnl">'+navRow('top','top','#ff8a94','Top players',ld?esc(ld.n)+' ('+esc(sn(ld.t))+') leads':'After the next result',ld?'<span class="vnpv">'+(ld.ag?'<img class="vnag" src="'+esc(agUrl(ld.ag))+'" alt="" loading="lazy">':'')+'<b>'+ld.r.toFixed(2)+'</b></span>':'')+'</div>';
-  return h+'</div>'}
-
+NI.live='<circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M7.4 7.4a6.5 6.5 0 0 0 0 9.2M16.6 7.4a6.5 6.5 0 0 1 0 9.2M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>';
+NI.star='<path d="M12 3.6l2.5 5.2 5.6.8-4.1 3.9 1 5.6L12 16.4l-5 2.7 1-5.6-4.1-3.9 5.6-.8z"/>';
+function vnHome(){vdHead('Valorant','');const o=vgOthers(),lv=VAL.liveAll[0],nx=o.nx&&{d:o.nx},rs=o.rs&&{d:o.rs};
+  const fm=o.fd[0],fx=fm&&fm.st,fmatch=fm&&(fx&&fx.k==='live'?VAL.liveAll.find(m=>m.a===fm.n||m.b===fm.n):fx&&fx.k==='next'?[...VAL.up,...VAL.fu].filter(m=>(m.a===fm.n||m.b===fm.n)&&m.ts>Date.now()).sort((a,b)=>a.ts-b.ts)[0]:VAL.res.find(m=>m.a===fm.n||m.b===fm.n));
+  const none=t=>'<div class="vnmp none">'+t+'</div>',when=m=>esc(nzDay(m.ts))+' · in '+cdTxt(m.ts),fut=m=>m.ts>Date.now()&&!(fx&&fx.k==='live');
+  return '<div class="vdb"><div class="vnl">'+
+    navRowM('lv','live','#ff5a52','Live',lv?'Wide view':'',lv?mpv(lv,esc(lv.sa)+' – '+esc(lv.sb),esc(evNo(lv.ev))):none('Nothing live right now'))+
+    navRowM('n','sched','#6aa6e6','Upcoming','',nx?mpv(nx.d,esc(nzTime(nx.d.ts)),when(nx.d)):none('Nothing scheduled'))+
+    navRowM('f','res','#ffd9a6','Latest result','',rs?mpv(rs.d,esc(rs.d.sa)+' – '+esc(rs.d.sb),esc(evNo(rs.d.ev))):none('No recent results'))+
+    navRowM('y','star','#ffa236','Favourite team',fm?esc(sn(fm.n)):'',fmatch?mpv(fmatch,fut(fmatch)?esc(nzTime(fmatch.ts)):esc(fmatch.sa)+' – '+esc(fmatch.sb),fx&&fx.k==='live'?'Live':fut(fmatch)?when(fmatch):esc(evNo(fmatch.ev))):none(favs().length?'No match coming up':'Pick a team in Settings'))+
+    '</div></div>'}
+/* a menu row: Live opens the wide view; the others put that page on the card and hold it there for two minutes */
+function vgJump(t){navClose();
+  if(t==='lv'){const m=VAL.liveAll[0];if(m){TK.lv=m.id;valRender()}return}
+  if(t==='y'&&!favs().length){openSet('val');return}
+  VG.hold=Date.now()+12e4;valRender();const R=RT.vg,i=R.items.findIndex(p=>p.t===t);if(i<0)return;R.i=i;R.chg=Date.now();paint('vg')}
 /* results: every recent result by day; ones with full stats open them */
-function vnRes(){vdHead('Results','Newest first · NZ time');const seen=new Set(),L=[];
-  for(const m of [...VAL.res,...VAL.fr]){if(seen.has(m.id))continue;seen.add(m.id);L.push(m)}L.sort((a,b)=>(b.et||b.ts||0)-(a.et||a.ts||0));
-  let h='<div class="vdb">',day='',open=false;if(!L.length)h+='<p class="vde">No recent results.</p>';
-  for(const m of L.slice(0,40)){const d=nzDay(m.ts||Date.now());if(d!==day){day=d;h+=(open?'</div>':'')+'<div class="vng">'+esc(d)+'</div><div class="vl vml">';open=true}
-    const A=+m.sa,B=+m.sb,st=m.sm&&m.sm.length;
-    h+='<div class="vb tw'+(st?' go':'')+'" style="'+tw(m,A>B?1:B>A?2:0)+'"'+(st?' data-go="post|'+esc(m.id)+'"':'')+'><div class="vp">'+side(m.a,0,B>A,'',m.ev)+scoreC(m,0)+side(m.b,1,A>B,'',m.ev)+'</div>'+mapPills(m.mp,A>B?'a':B>A?'b':null)+'</div>'}
-  return h+(open?'</div>':'')+'</div>'}
-
 /* a result: the post-match view first (map rail + both rosters), with More stats for the detailed screen */
-function vnPost(){const m=[...VAL.res,...VAL.liveAll].find(x=>x.id===VD.a);if(!m||!m.sm||!m.sm.length){VD.v='match';return vdMatch()}
-  vdHead(sn(m.a)+' v '+sn(m.b),esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph):''));const A=+m.sa,B=+m.sb;
-  /* the result card's design, full size: map scores, final score (tap for the wide summary), the MVP in their agent's colours */
-  const maps=nvMaps(m,m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'}))).replace(/<\/div>$/,'<button type="button" class="vmore" data-go="match|'+esc(m.id)+'">More stats<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>');
-  return '<div class="vdb fill vpost nvpost"><div class="vgp nvc nvres vexp" data-rid="'+esc(m.id)+'" style="'+nvCol(m)+'">'+maps+nvBox(m,nvScore(m.sa,m.sb,'Final · '+nvStage(m)),{dimA:B>A,dimB:A>B})+nvMvpHtml(m)+'</div></div>'}
 /* shrink the result page until it fits under the nav bar */
-function vsFit(){const g=document.querySelector('#vgs .vpost .vgp'),l=g&&g.querySelector('.lv1');if(!l)return;let v=.92;g.style.setProperty('--vf',v);
-  const need=()=>{const k=l.children,f=k[0],z=k[k.length-1];return z.offsetTop+z.offsetHeight-f.offsetTop},bad=()=>need()>l.clientHeight+1;
-  for(let k=0;k<18&&bad();k++){v-=.035;g.style.setProperty('--vf',v.toFixed(3))}}
 /* the card's live background (team colours + grain) shows through on a result page */
-function vsBg(){const e=$('vg'),sh=$('vgs'),open=!sh.hidden&&VD.v,m=open&&(VD.v==='post'||VD.v==='match')&&[...VAL.res,...VAL.liveAll].find(x=>x.id===VD.a),tm=open&&VD.v==='team'&&VD.a;
-  /* the event screen takes its region's colour, flat */
-  const rg=open&&VD.v==='ev'&&regK(VD.a||vdEvName());sh.style.setProperty('--rgc',rg?RGC[rg[1]]:'transparent');sh.classList.toggle('rgbg',!!rg);
-  if(m||tm){const [a,b]=m?[tcol(m.a),tcol(m.b)]:[tcol(tm),tcol(tm)];e.classList.add('lvg','vclear');e.style.setProperty('--ca',a);e.style.setProperty('--cb',b);return}
-  if(e.classList.contains('vclear')){e.classList.remove('vclear');vgGlow(RT.vg.items[RT.vg.i]||{})}}
+function vsBg(){const e=$('vg');if(e.classList.contains('vclear')){e.classList.remove('vclear');vgGlow(RT.vg.items[RT.vg.i]||{})}}
 const RGC={am:'#ff6a2f',em:'#d4f53c',pa:'#2fd6d6',cn:'#ff4d7a',ma:'#b48cff',ch:'#ffd24a'};
 /* bracket: the same bracket pages as the card, full size here, with tabs when there's a Swiss stage too */
-function vnBr(){const P=VAL.br?brPages(VAL.br):[];vdHead('Bracket',VAL.br?esc(evNo(VAL.br.ev)):'');if(!P.length)return '<div class="vdb"><p class="vde">The bracket appears once the event starts.</p></div>';
-  const tabs=P.map((p,i)=>[String(i),p.t==='bs'?'Swiss':p.t==='bl'?'Lower':p.t==='bb'?'Playoffs':'Bracket']);if(VD.tab==null||!P[+VD.tab])VD.tab=String(P.length-1);const p=P[+VD.tab];
-  return '<div class="vdb fill">'+(P.length>1?vdTabs(tabs,VD.tab):'')+(p.t==='bs'?swHtml(p.d):p.t==='bb'?bbHtml(p.d):bkHtml(p.d,p.t==='bl'?'Lower bracket':'Bracket'))+'</div>'}
-const vdTabs=(tabs,cur)=>'<div class="vdt">'+tabs.map(([k,l])=>'<button type="button" data-vt="'+esc(k)+'"'+(k===cur?' class="on"':'')+'>'+l+'</button>').join('')+'</div>';
 const nzDay=ts=>{const d=F5.format(new Date(ts)),t=F5.format(new Date()),tm=F5.format(new Date(Date.now()+864e5));return d===t?'Today':d===tm?'Tomorrow':new Date(ts).toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'short',timeZone:TZ})};
 const nzTime=ts=>new Date(ts).toLocaleTimeString('en-NZ',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:TZ}).replace(/\s/g,'').toLowerCase();
 const tdot=n=>'<i class="tdt" style="background:'+tcol(n)+'"></i>';
@@ -362,88 +309,11 @@ const tname=n=>'<span class="tnm" data-team="'+esc(n)+'">'+esc(sn(n))+(isFav(n)?
 
 /* 1. full match stats: per map scoreboard, halves, round timeline, veto */
 function vdFind(id){return [...VAL.liveAll,...VAL.res].find(m=>m.id===id)}
-function vdMatch(){const m=vdFind(VD.a);if(!m){vdHead('Match','Finished');return '<div class="vdb"><p class="vde">This match isn’t in the latest data any more.</p></div>'}
-  const live=VAL.liveAll.includes(m),maps=(m.sm||[]).map(x=>({...x,done:1}));
-  if(live){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'),c=mp[li];if(c&&!maps.some(x=>x.n===c.n))maps.push({n:c.n,a:c.a,b:c.b,pa:m.pl&&!m.nk?m.pl.a:null,pb:m.pl&&!m.nk?m.pl.b:null,rd:m.rd,lv:1})}
-  const tabs=maps.map((x,i)=>[String(i),(x.lv?'<span class="ldot"></span>':'')+'<span>'+esc(x.n)+'</span>'+(x.a!=null?'<small>'+x.a+' – '+x.b+'</small>':'')]);if(m.vt&&m.vt.length)tabs.push(['vt','<span>Veto</span>']);
-  if(VD.tab==null||!tabs.some(t=>t[0]===VD.tab))VD.tab=tabs.length?(maps.findIndex(x=>x.lv)>=0?String(maps.findIndex(x=>x.lv)):String(Math.max(0,maps.length-1))):'vt';
-  const A=+m.sa,B=+m.sb,L=n=>badge(n,VAL.logos[n],'','');
-  vdHead(live?'Live stats':'Match stats',esc(evNo(m.ev))+(m.ph?' · '+esc(m.ph):''),live?'lv':'');
-  const top='<div class="vxs"><div class="vxt" data-team="'+esc(m.a)+'">'+badge(m.a,VAL.logos[m.a],'','',1)+'<b class="'+(B>A?'lo':'')+'">'+esc(sn(m.a))+'</b></div><div class="vxsc"><b class="'+(B>A?'lo':'')+'">'+esc(m.sa)+'</b><i>–</i><b class="'+(A>B?'lo':'')+'">'+esc(m.sb)+'</b></div><div class="vxt r" data-team="'+esc(m.b)+'"><b class="'+(A>B?'lo':'')+'">'+esc(sn(m.b))+'</b>'+badge(m.b,VAL.logos[m.b],'','',1)+'</div></div>';
-  if(!tabs.length)return '<div class="vdb">'+top+'<p class="vde">No map stats yet. They appear as soon as VLR publishes them.</p></div>';
-  const seg='<div class="vxseg">'+tabs.map(([k,l])=>'<button type="button" data-vt="'+esc(k)+'"'+(k===VD.tab?' class="on"':'')+'>'+l+'</button>').join('')+'</div>';
-  let body='';
-  if(VD.tab==='vt')body='<div class="vxv">'+m.vt.map((v,i)=>{const who=v[1]&&[m.a,m.b].find(t=>sn(t).toLowerCase().startsWith(v[1].toLowerCase())||(m.tg||[])[t===m.a?0:1]===v[1]);
-    return '<div class="'+(v[0]==='x'?'ban':v[0]==='p'?'pick':'dec')+'"><em>'+(i+1)+'</em>'+(who?badge(who,VAL.logos[who],'',''):'<i class="vxv0"></i>')+'<span><b>'+esc(v[2])+'</b><small>'+(v[0]==='x'?'Banned':v[0]==='p'?'Picked':'Decider')+(v[1]?' by '+esc(who?sn(who):v[1]):'')+'</small></span></div>'}).join('')+'</div>';
-  else{const x=maps[+VD.tab],rd=x.rd||[],half=(t,sd)=>rd.filter(r=>r[0]===t&&r[2]===sd).length,hasSd=rd.some(r=>r[2]);
-    const hc=(t,n)=>'<div class="vxh" style="--tc:'+tcol(n)+'"><span>'+badge(n,VAL.logos[n],'','')+esc(sn(n))+'</span><b>'+((t==='a'?x.a:x.b)??'')+'</b><div><i><small>ATK</small>'+half(t,'t')+'</i><i><small>DEF</small>'+half(t,'c')+'</i></div></div>';
-    body=(hasSd?'<div class="vxhs">'+hc('a',m.a)+hc('b',m.b)+'</div>':'')+
-      (rd.length?'<div class="vxsec"><h6>Rounds</h6><div class="vxrd">'+rdStrip({...m,rd})+'</div><div class="vxkey"><span><svg class="ri"><use href="#ri-e"/></svg>Elimination</span><span><svg class="ri"><use href="#ri-b"/></svg>Spike detonated</span><span><svg class="ri"><use href="#ri-d"/></svg>Defused</span><span><svg class="ri"><use href="#ri-t"/></svg>Time ran out</span></div></div>':'')+
-      (x.pa&&x.pb?[[m.a,x.pa],[m.b,x.pb]].map(([n,P])=>'<div class="vxsec vxtm" style="--tc:'+tcol(n)+'"><h6>'+badge(n,VAL.logos[n],'','')+esc(sn(n))+'</h6>'+
-        P.slice().sort((p,q)=>(q.r??-1)-(p.r??-1)||(q.k??0)-(p.k??0)).map((p,i)=>'<div class="vxp'+(i===0&&p.r!=null?' mvp':'')+'">'+(p.ag?'<img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy">':'<i class="ag"></i>')+
-          '<span><b>'+esc(p.n)+'</b><small>'+[p.acs!=null?'ACS '+p.acs:'',p.adr!=null?'ADR '+p.adr:'',p.kast!=null?'KAST '+p.kast+'%':''].filter(Boolean).join(' · ')+'</small></span>'+
-          '<em><i>'+(p.k??'–')+'</i>/<i>'+(p.d??'–')+'</i>'+(p.a!=null?'/<i>'+p.a+'</i>':'')+'</em>'+(p.r!=null?'<strong class="'+(p.r>=1.15?'hi':p.r<.9?'lo':'')+'">'+p.r.toFixed(2)+'</strong>':'')+'</div>').join('')+'</div>').join('')
-        :'<p class="vde">'+(x.lv?'VLR publishes player stats when this map ends.':'No player stats for this map.')+'</p>')}
-  return '<div class="vdb">'+top+seg+body+'</div>'}
-
 /* 2. team page */
-function vdTeam(n){const t=VAL.teams[n],nx=[...VAL.liveAll.filter(m=>m.a===n||m.b===n).map(m=>({...m,lv:1})),...VAL.fu.filter(m=>(m.a===n||m.b===n)&&m.ts>Date.now())][0];
-  const rk=t&&t.rk?'#'+t.rk.n+' '+esc(t.rk.rg)+' · '+t.rk.w+'W–'+t.rk.l+'L':'';
-  let h=vdHead(sn(n),rk||'Team','',badge(n,VAL.logos[n],'',''))+'<div class="vdb"><div class="vdtm">'+badge(n,VAL.logos[n],'','',1)+'<div><b>'+esc(n)+(isFav(n)?' <em class="fv">'+FSTAR+'</em>':'')+'</b>'+(t&&t.rk?'<span>Rating '+esc(t.rk.rt)+'</span>':'')+'</div><button type="button" class="vfb'+(isFav(n)?' on':'')+'" data-fav="'+esc(n)+'">'+(isFav(n)?'<i class="fvi">'+FSTAR+'</i>Your team':'<i class="fvi o">'+FSTAR+'</i>Add to your teams')+'</button></div>';
-  if(nx){const o=nx.a===n?nx.b:nx.a;h+='<h6>'+(nx.lv?'Playing now':'Next match')+'</h6><div class="vdrow">'+(nx.lv?'<span class="ldot"></span>':'<span class="vdtm2">'+esc(nzDay(nx.ts))+' '+esc(nzTime(nx.ts))+'</span>')+'vs '+tname(o)+'<em>'+esc(evNo(nx.ev))+'</em></div>'}
-  if(!t)return h+'<p class="vde">The rest of this team’s page arrives with the next data update (a few minutes).</p></div>';
-  if(t.rs&&t.rs.length)h+='<h6>Last '+t.rs.length+' results</h6><div class="vdrs">'+t.rs.map(r=>'<div class="'+(r.w?'w':'l')+'"><b>'+(r.w?'W':'L')+'</b><span>'+esc(r.s)+'</span>'+tname(r.o)+'</div>').join('')+'</div>';
-  if(t.ro&&t.ro.length){const pl=t.ro.filter(x=>!x.r),st=t.ro.filter(x=>x.r);h+='<h6>Roster</h6><div class="vdro">'+pl.map(x=>'<span>'+esc(x.n)+'</span>').join('')+st.map(x=>'<span class="c">'+esc(x.n)+' <em>'+esc(x.r)+'</em></span>').join('')+'</div>'}
-  if(t.mp&&t.mp.length)h+='<h6>Maps · win rate</h6><div class="vdmp">'+t.mp.slice(0,8).map(x=>'<div><span>'+esc(x.n)+'</span><i><s style="width:'+(x.w||0)+'%;background:'+tcol(n)+'"></s></i><b>'+(x.w??'–')+'%</b><em>'+x.g+' maps · ATK '+(x.at??'–')+'% · DEF '+(x.df??'–')+'%</em></div>').join('')+'</div>';
-  return h+'</div>'}
-
 /* 3. event page */
-function vdEvName(){const it=RT.vg&&RT.vg.items[RT.vg.i]||{},d=it.d;const e=d&&(d.ev||(Array.isArray(d)&&d[0]&&d[0].ev));return e||(VAL.liveAll[0]||{}).ev||(VAL.br&&VAL.br.ev)||(VAL.fu[0]||{}).ev||''}
-function vdEvInfo(name){const L=Object.values(VAL.evi);return L.find(e=>e.n===name||e.t===name)||(()=>{const m=[...VAL.liveAll,...VAL.up,...VAL.res].find(x=>x.ev===name&&x.evu);const id=m&&(/\/event\/(\d+)/.exec(m.evu)||[])[1];return id?VAL.evi[id]:null})()}
-function vdEvent(name){name=name||vdEvName();const e=vdEvInfo(name),hd=vdHead('Event',esc(evNo(name)));let h=hd+'<div class="vdb"><div class="vdev"><b>'+esc(e&&e.t||name)+'</b>'+
-    '<div>'+(e&&e.dt?'<span><em>Dates</em>'+esc(e.dt)+'</span>':'')+(e&&e.pz?'<span><em>Prize pool</em>'+esc(e.pz)+'</span>':'')+(e&&e.loc?'<span><em>Location</em>'+esc(e.loc)+'</span>':'')+'</div></div>';
-  /* format, worked out from the bracket and the series lengths */
-  const br=VAL.br&&VAL.br.ev===name?VAL.br:null,ks=br?new Set(br.r.map(r=>brKind(r.r))):new Set(),evM=[...VAL.liveAll,...VAL.up,...VAL.res].filter(m=>m.ev===name&&m.bo),bos=[...new Set(evM.filter(m=>!/grand/i.test(m.ph||'')).map(m=>'BO'+m.bo))],gfb=(evM.find(m=>/grand/i.test(m.ph||''))||{}).bo;
-  const fmt=[ks.has('s')?'Swiss stage':'',ks.has('l')?'double-elimination playoffs':ks.has('u')||ks.has('m')?'playoffs':'',bos.length?bos.sort().join(' and ')+' series':''].filter(Boolean);
-  if(fmt.length)h+='<h6>Format</h6><p class="vdp">'+esc(fmt.join(' → ').replace(/ → (BO)/,', $1'))+(ks.has('g')||gfb?', ending in a grand final'+(gfb?' (BO'+esc(gfb)+')':''):'')+'.</p>';
-  /* schedule by day (NZ time): live, upcoming, then results from the last two days */
-  const all=[...VAL.liveAll.filter(m=>m.ev===name).map(m=>({...m,lv:1})),...VAL.fu.filter(m=>m.ev===name&&m.ts>Date.now()),...VAL.fr.filter(m=>m.ev===name&&Date.now()-m.ts<2*864e5).map(m=>({...m,rs:1}))].sort((a,b)=>(a.rs?1:0)-(b.rs?1:0)||(a.rs?b.ts-a.ts:a.ts-b.ts));
-  if(all.length){let day='',open=false;h+='<h6>Schedule · NZ time</h6>';for(const m of all){const d=m.lv?'Live now':m.rs?'Recent results':nzDay(m.ts);if(d!==day){day=d;h+=(open?'</div>':'')+'<div class="vng">'+esc(d)+'</div><div class="vl vml">';open=true}
-    const A=+m.sa,B=+m.sb;
-    if(m.rs)h+='<div class="vb tw" style="'+tw(m,A>B?1:B>A?2:0)+'"><div class="vp">'+side(m.a,0,B>A,'',m.ev)+scoreC(m,0)+side(m.b,1,A>B,'',m.ev)+'</div></div>';
-    else if(m.lv)h+='<div class="vp nx tw go" style="'+tw(m)+'" data-go="match|'+esc(m.id)+'">'+side(m.a,0,0,'',m.ev)+'<div class="vtc"><div class="sc2"><b class="'+(A>B?'w':'')+'">'+esc(m.sa)+'</b><b class="'+(B>A?'w':'')+'">'+esc(m.sb)+'</b></div></div>'+side(m.b,1,0,'',m.ev)+'</div>';
-    else h+='<div class="vp nx tw" style="'+tw(m)+'">'+side(m.a,0,0,'',m.ev)+'<div class="vtc"><div class="vt">'+esc(nzTime(m.ts))+'</div><div class="vd cdn" data-ts="'+m.ts+'">in '+cdTxt(m.ts)+'</div></div>'+side(m.b,1,0,'',m.ev)+'</div>'}
-    h+=(open?'</div>':'')}
-  if(e&&e.pd&&e.pd.some(x=>x[2]||x[1]&&x[1]!=='-'))h+='<h6>Placements</h6><div class="vdpd">'+e.pd.map(x=>'<div><b>'+esc(x[0])+'</b>'+(x[2]?tname(x[2]):'<span class="tbd">TBD</span>')+'<em>'+esc(x[1]&&x[1]!=='-'?x[1]:'')+'</em></div>').join('')+'</div>';
-  if(!e)h+='<p class="vde">Dates, prize pool and placements arrive with the next data update.</p>';
-  return h+'</div>'}
-
 /* 4. this week: live + every match in the next 7 days, by NZ day, favourites highlighted */
-function vdWeek(){const L=[...VAL.liveAll.map(m=>({...m,lv:1})),...VAL.fu.filter(m=>m.ts>Date.now()&&m.ts-Date.now()<7*864e5)];
-  let h=vdHead('Schedule','Next 7 days · '+L.length+' matches · NZ time')+'<div class="vdb">',day='',open=false;
-  if(!L.length)h+='<p class="vde">No VCT matches in the next 7 days.</p>';
-  for(const m of L){const d=m.lv?'Live now':nzDay(m.ts);if(d!==day){day=d;h+=(open?'</div>':'')+'<div class="vng">'+esc(d)+'</div><div class="vl vml">';open=true}
-    const fav=isFav(m.a)||isFav(m.b);
-    if(m.lv){const mp=m.mp||[],i=mp.findIndex(x=>x.st==='l'||x.lv),c=mp[i],A=+m.sa,B=+m.sb;
-      h+='<div class="vp nx tw go'+(fav?' fav':'')+'" style="'+tw(m)+'" data-go="match|'+esc(m.id)+'">'+side(m.a,0,0,'',m.ev)+'<div class="vtc"><div class="sc2"><b class="'+(A>B?'w':'')+'">'+esc(m.sa)+'</b><b class="'+(B>A?'w':'')+'">'+esc(m.sb)+'</b></div>'+(c&&c.a!=null?'<div class="ml"><span class="ldot"></span>Map '+(i+1)+' · '+c.a+' – '+c.b+'</div>':'')+'</div>'+side(m.b,1,0,'',m.ev)+'</div>'}
-    else h+='<div class="vp nx tw'+(fav?' fav':'')+'" style="'+tw(m)+'">'+side(m.a,0,0,'',m.ev)+'<div class="vtc"><div class="vt">'+esc(nzTime(m.ts))+'</div><div class="vd cdn" data-ts="'+m.ts+'">in '+cdTxt(m.ts)+'</div></div>'+side(m.b,1,0,'',m.ev)+'</div>'}
-  return h+(open?'</div>':'')+'</div>'}
-
 /* 5. season standings (VCT circuit points) */
-function vdStand(){const S=VAL.st;if(!S)return vdHead('Standings','VCT points')+'<div class="vdb"><p class="vde">Standings appear once VLR publishes the season’s points.</p></div>';
-  const rgs=S.rg.map(r=>r.n),fr=regK(vdEvName()),def=fr&&rgs.find(n=>new RegExp(fr[0],'i').test(n))||rgs[0];if(!VD.tab||!rgs.includes(VD.tab))VD.tab=def;
-  const R=S.rg.find(r=>r.n===VD.tab),cur=new Date().getFullYear()+(new Date().getMonth()>=10?1:0);
-  return vdHead('Standings','VCT '+S.y+' circuit points'+(S.y<cur?' · '+cur+' points start after Kickoff':''))+'<div class="vdb">'+vdTabs(rgs.map(n=>[n,esc(n)]),VD.tab)+
-    '<div class="vdst">'+R.t.map((t,i)=>'<div class="'+(t[2]?'q':'')+'"><b>'+(i+1)+'</b>'+tdot(t[0])+tname(t[0])+'<em>'+t[1]+' pts</em>'+(t[2]?'<span class="qf">Qualified</span>':'')+'</div>').join('')+'</div></div>'}
-
 /* 6. top players: best rating across finished maps (last 24 h, or the latest results if it's been quiet) */
-function vdTop(){const now=Date.now(),src=[...VAL.res,...VAL.liveAll].filter(m=>m.sm&&m.sm.length);let win=24,M=src.filter(m=>now-(m.et||m.ts||0)<24*36e5);if(M.length<2){M=src;win=0}
-  const P={};for(const m of M)for(const x of m.sm){const rn=(x.a||0)+(x.b||0)||24;[['pa',m.a],['pb',m.b]].forEach(([k,tm])=>(x[k]||[]).forEach(p=>{if(p.r==null)return;const key=p.n+'|'+tm,o=P[key]||(P[key]={n:p.n,t:tm,rn:0,rs:0,k:0,d:0,acs:0,ag:{}});
-    o.rn+=rn;o.rs+=p.r*rn;o.k+=p.k||0;o.d+=p.d||0;o.acs+=(p.acs||0)*rn;if(p.ag)o.ag[p.ag]=(o.ag[p.ag]||0)+1}))}
-  const L=Object.values(P).map(o=>({...o,r:o.rs/o.rn,acs:Math.round(o.acs/o.rn),ag:Object.entries(o.ag).sort((a,b)=>b[1]-a[1])[0]?.[0]||''})).sort((a,b)=>b.r-a.r).slice(0,10);return {L,win}}
-function vdTopHtml(){const {L,win}=vdTop();
-  return vdHead('Top players',win?'Best rating · finished maps in the last 24 h':'Best rating · latest results')+'<div class="vdb">'+(L.length?'<div class="vdtp">'+L.map((p,i)=>'<div style="--tc:'+tcol(p.t)+'"><b>'+(i+1)+'</b>'+(p.ag?'<img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy">':'<i class="ag"></i>')+'<span>'+esc(p.n)+'</span>'+tname(p.t)+'<strong>'+p.r.toFixed(2)+'</strong><em>'+p.acs+' ACS · '+p.k+'/'+p.d+'</em></div>').join('')+'</div>':'<p class="vde">No finished maps with ratings yet.</p>')+'</div>'}
-
 const AR=x=>Array.isArray(x)?x:[],OB=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},MT=m=>!!m&&typeof m==='object'&&typeof m.a==='string'&&typeof m.b==='string'&&!!m.a&&!!m.b;
 async function valData(){
   try{
