@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T04:34:14.958Z",
+ "updated": "2026-12-11T04:35:51.613Z",
  "live": [
   {
    "id": "795965",
@@ -14,7 +14,7 @@
    "mp": [
     {
      "n": "Bind",
-     "a": 1,
+     "a": 2,
      "b": 5,
      "st": "l"
     },
@@ -73,25 +73,36 @@
    "pl": {
     "a": [
      {
+      "n": "Seoldam",
+      "k": 7,
+      "d": 6,
+      "a": 0,
+      "ag": "neon",
+      "kast": 57,
+      "hs": 35,
+      "fk": 2,
+      "fd": 0
+     },
+     {
       "n": "Caedye",
       "k": 6,
       "d": 6,
       "a": 1,
       "ag": "viper",
-      "kast": 83,
+      "kast": 86,
       "hs": 24,
       "fk": 1,
       "fd": 1
      },
      {
-      "n": "Seoldam",
-      "k": 4,
+      "n": "MrTenzouEz",
+      "k": 3,
       "d": 6,
-      "a": 0,
-      "ag": "neon",
-      "kast": 50,
-      "hs": 36,
-      "fk": 2,
+      "a": 1,
+      "ag": "fade",
+      "kast": 43,
+      "hs": 15,
+      "fk": 0,
       "fd": 0
      },
      {
@@ -100,32 +111,21 @@
       "d": 5,
       "a": 1,
       "ag": "yoru",
-      "kast": 50,
+      "kast": 57,
       "hs": 10,
       "fk": 1,
       "fd": 0
      },
      {
-      "n": "MrTenzouEz",
-      "k": 2,
-      "d": 6,
-      "a": 1,
-      "ag": "fade",
-      "kast": 33,
-      "hs": 8,
-      "fk": 0,
-      "fd": 0
-     },
-     {
       "n": "Xdll",
       "k": 1,
-      "d": 5,
+      "d": 6,
       "a": 1,
       "ag": "brimstone",
-      "kast": 50,
-      "hs": 20,
+      "kast": 57,
+      "hs": 33,
       "fk": 0,
-      "fd": 2
+      "fd": 3
      }
     ],
     "b": [
@@ -135,7 +135,7 @@
       "d": 4,
       "a": 2,
       "ag": "yoru",
-      "kast": 100,
+      "kast": 86,
       "hs": 28,
       "fk": 1,
       "fd": 2
@@ -143,46 +143,46 @@
      {
       "n": "Misaya",
       "k": 5,
-      "d": 1,
+      "d": 2,
       "a": 6,
       "ag": "skye",
-      "kast": 100,
+      "kast": 86,
       "hs": 11,
+      "fk": 1,
+      "fd": 0
+     },
+     {
+      "n": "Kippei",
+      "k": 5,
+      "d": 4,
+      "a": 5,
+      "ag": "brimstone",
+      "kast": 86,
+      "hs": 0,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "TenTen",
       "k": 5,
-      "d": 3,
-      "a": 1,
+      "d": 4,
+      "a": 2,
       "ag": "waylay",
-      "kast": 100,
-      "hs": 36,
+      "kast": 86,
+      "hs": 33,
       "fk": 1,
       "fd": 0
      },
      {
       "n": "yuran",
       "k": 5,
-      "d": 4,
+      "d": 5,
       "a": 3,
       "ag": "viper",
-      "kast": 67,
+      "kast": 57,
       "hs": 45,
       "fk": 0,
       "fd": 2
-     },
-     {
-      "n": "Kippei",
-      "k": 4,
-      "d": 3,
-      "a": 5,
-      "ag": "brimstone",
-      "kast": 100,
-      "hs": 0,
-      "fk": 0,
-      "fd": 0
      }
     ]
    },
@@ -221,6 +221,11 @@
      "b",
      "e",
      "t"
+    ],
+    [
+     "a",
+     "e",
+     "c"
     ]
    ],
    "rdm": "Bind"
@@ -8140,7 +8145,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796963460315,
+  "at": 1796963750189,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
@@ -12572,7 +12577,7 @@
  "patch": {
   "p": "13.11",
   "ts": 1795481049000,
-  "chk": 1796960057700,
+  "chk": 1796963751610,
   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/"
  }
 }
