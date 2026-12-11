@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T08:27:59.484Z",
+ "updated": "2026-12-11T08:29:41.074Z",
  "live": [
   {
    "id": "795972",
@@ -409,7 +409,7 @@
    "mp": [
     {
      "n": "Abyss",
-     "a": 6,
+     "a": 7,
      "b": 1,
      "st": "l"
     },
@@ -472,46 +472,35 @@
    "pl": {
     "a": [
      {
+      "n": "endoist",
+      "k": 9,
+      "d": 6,
+      "a": 2,
+      "ag": "waylay",
+      "kast": 63,
+      "hs": 30,
+      "fk": 2,
+      "fd": 1
+     },
+     {
       "n": "canady",
       "k": 8,
-      "d": 2,
+      "d": 3,
       "a": 0,
       "ag": "sova",
-      "kast": 86,
+      "kast": 75,
       "hs": 18,
       "fk": 1,
       "fd": 0
      },
      {
-      "n": "endoist",
-      "k": 8,
-      "d": 5,
-      "a": 1,
-      "ag": "waylay",
-      "kast": 57,
-      "hs": 33,
-      "fk": 2,
-      "fd": 1
-     },
-     {
       "n": "doffy",
-      "k": 7,
+      "k": 8,
       "d": 5,
       "a": 3,
       "ag": "yoru",
-      "kast": 86,
-      "hs": 43,
-      "fk": 1,
-      "fd": 1
-     },
-     {
-      "n": "aLerT",
-      "k": 2,
-      "d": 3,
-      "a": 2,
-      "ag": "astra",
-      "kast": 86,
-      "hs": 50,
+      "kast": 88,
+      "hs": 39,
       "fk": 1,
       "fd": 1
      },
@@ -521,44 +510,55 @@
       "d": 3,
       "a": 1,
       "ag": "omen",
-      "kast": 71,
+      "kast": 75,
       "hs": 0,
       "fk": 0,
       "fd": 0
+     },
+     {
+      "n": "aLerT",
+      "k": 2,
+      "d": 4,
+      "a": 2,
+      "ag": "astra",
+      "kast": 75,
+      "hs": 40,
+      "fk": 1,
+      "fd": 1
      }
     ],
     "b": [
      {
       "n": "YESicaN",
-      "k": 5,
-      "d": 3,
+      "k": 6,
+      "d": 4,
       "a": 0,
       "ag": "breach",
-      "kast": 86,
-      "hs": 38,
+      "kast": 88,
+      "hs": 44,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "f1cio",
+      "k": 6,
+      "d": 5,
+      "a": 1,
+      "ag": "astra",
+      "kast": 75,
+      "hs": 44,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "twilight",
       "k": 5,
-      "d": 5,
+      "d": 6,
       "a": 2,
       "ag": "tejo",
-      "kast": 71,
+      "kast": 75,
       "hs": 26,
       "fk": 1,
-      "fd": 0
-     },
-     {
-      "n": "f1cio",
-      "k": 4,
-      "d": 5,
-      "a": 1,
-      "ag": "astra",
-      "kast": 71,
-      "hs": 42,
-      "fk": 0,
       "fd": 0
      },
      {
@@ -567,7 +567,7 @@
       "d": 7,
       "a": 2,
       "ag": "waylay",
-      "kast": 43,
+      "kast": 38,
       "hs": 33,
       "fk": 0,
       "fd": 2
@@ -576,9 +576,9 @@
       "n": "deviceHP",
       "k": 2,
       "d": 8,
-      "a": 1,
+      "a": 2,
       "ag": "brimstone",
-      "kast": 43,
+      "kast": 50,
       "hs": 22,
       "fk": 2,
       "fd": 3
@@ -619,6 +619,11 @@
     [
      "a",
      "e",
+     "t"
+    ],
+    [
+     "a",
+     "b",
      "t"
     ],
     [
@@ -3777,7 +3782,7 @@
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Lower Round 1",
-   "ts": 1796812200000,
+   "ts": 1796808600000,
    "url": "https://www.vlr.gg/798091/team-secret-x-boom-vs-godx-vct-2027-pacific-kickoff-sea-qualifier-playoffs-lr1",
    "mp": [
     {
@@ -7828,11 +7833,7 @@
    "ev": "Project Blender 2026",
    "ph": "Phase 3–Quarterfinals",
    "ts": 1796977800000,
-   "url": "https://www.vlr.gg/800255/fut-esports-vs-aurora-gaming-project-blender-2026-qf",
-   "tid": [
-    "/team/1184/fut-esports",
-    "/team/23727/aurora-gaming"
-   ]
+   "url": "https://www.vlr.gg/800255/fut-esports-vs-aurora-gaming-project-blender-2026-qf"
   },
   {
    "id": "800254",
@@ -7843,11 +7844,7 @@
    "ev": "Project Blender 2026",
    "ph": "Phase 3–Quarterfinals",
    "ts": 1796977800000,
-   "url": "https://www.vlr.gg/800254/eintracht-frankfurt-vs-mandatory-project-blender-2026-qf",
-   "tid": [
-    "/team/14478/eintracht-frankfurt",
-    "/team/7967/mandatory"
-   ]
+   "url": "https://www.vlr.gg/800254/eintracht-frankfurt-vs-mandatory-project-blender-2026-qf"
   },
   {
    "id": "800252",
@@ -7858,11 +7855,7 @@
    "ev": "Project Blender 2026",
    "ph": "Phase 3–Quarterfinals",
    "ts": 1796977800000,
-   "url": "https://www.vlr.gg/800252/cgn-esports-vs-team-liquid-project-blender-2026-qf",
-   "tid": [
-    "/team/5214/cgn-esports",
-    "/team/474/team-liquid"
-   ]
+   "url": "https://www.vlr.gg/800252/cgn-esports-vs-team-liquid-project-blender-2026-qf"
   },
   {
    "id": "800253",
@@ -7873,11 +7866,7 @@
    "ev": "Project Blender 2026",
    "ph": "Phase 3–Quarterfinals",
    "ts": 1796977800000,
-   "url": "https://www.vlr.gg/800253/bbl-esports-vs-gentle-mates-project-blender-2026-qf",
-   "tid": [
-    "/team/397/bbl-esports",
-    "/team/12694/gentle-mates"
-   ]
+   "url": "https://www.vlr.gg/800253/bbl-esports-vs-gentle-mates-project-blender-2026-qf"
   },
   {
    "id": "799229",
@@ -10314,7 +10303,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796812200000
+   "ts": 1796808600000
   },
   {
    "id": "798088",
@@ -10458,7 +10447,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796542200000
+   "ts": 1796538600000
   },
   {
    "id": "795969",
