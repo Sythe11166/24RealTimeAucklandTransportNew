@@ -1227,3 +1227,35 @@ main>section.g,main>section.g#bus.quiet{box-shadow:inset 0 0 0 200vmax var(--ton
 #ft>.tl{box-shadow:none}
 .tb.fbk{background:none!important;box-shadow:none!important;border-radius:0!important;padding:14%!important;object-fit:contain;opacity:.9}
 .fvi{display:inline-grid;width:1.1em;height:1.1em;margin-right:.35em;vertical-align:-.18em}.fvi svg{width:100%;height:100%}.fvi.o path{fill:none;stroke:currentColor;stroke-width:1.8}
+
+/* ---------- GlanceOS start-up: the Horizon icon played out full screen. The sun rises, the wordmark settles,
+   the horizon line fills as the first data arrives, then it fades into the dashboard. CSS only, removed when done. ---------- */
+#boot{position:fixed;inset:0;z-index:200;overflow:hidden;background:var(--night);pointer-events:none;--hz:62%;transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+#boot.out{opacity:0;transform:scale(1.04)}
+#boot .bsky{position:absolute;left:0;right:0;top:0;height:var(--hz);overflow:hidden;background:linear-gradient(180deg,#02050f 0%,#071433 38%,var(--sky-900) 70%,#1a3c7a 100%)}
+#boot .bgnd{position:absolute;left:0;right:0;top:var(--hz);bottom:0;background:linear-gradient(180deg,#3a1d0c 0%,#22110a 40%,#0d0605 100%);display:flex;flex-direction:column;align-items:center;padding-top:2.2vmin;gap:2.2vmin}
+#boot .bgnd i{display:block;height:.9vmin;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,170,90,.55),transparent);opacity:0;animation:bRef .9s .7s cubic-bezier(.2,.8,.2,1) forwards}
+#boot .bgnd i:nth-child(1){width:24vmin}#boot .bgnd i:nth-child(2){width:15vmin;animation-delay:.8s}#boot .bgnd i:nth-child(3){width:8vmin;animation-delay:.9s}
+#boot .bsun{position:absolute;left:50%;bottom:-11vmin;width:22vmin;height:22vmin;margin-left:-11vmin;border-radius:50%;
+  background:radial-gradient(circle closest-side,#fff6e6 0%,var(--sun-300) 40%,var(--horizon) 88%,var(--ember) 100%);
+  box-shadow:0 0 12vmin 4vmin rgba(255,150,40,.28);transform:translateY(60%);opacity:.0;animation:bSun 1.3s .15s cubic-bezier(.16,.9,.24,1) forwards}
+#boot .bline{position:absolute;left:0;right:0;top:var(--hz);height:3px;margin-top:-1.5px;background:rgba(255,190,120,.14)}
+#boot .bline i{position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--sun-300) 20%,#fff 50%,var(--sun-300) 80%,transparent);transform:scaleX(.04);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#boot .bwm{position:absolute;left:50%;top:calc(var(--hz) - 31vmin);width:min(60vw,600px);height:auto;transform:translate(-50%,1.4vmin);opacity:0;animation:bWm .9s .45s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes bSun{to{transform:none;opacity:1}}
+@keyframes bWm{to{transform:translate(-50%,0);opacity:1}}
+@keyframes bRef{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#boot *{animation-duration:.01s!important;animation-delay:0s!important}#boot{transform:none!important}}
+/* Settings: the GlanceOS card at the top of the sidebar */
+.st-os{gap:14px}
+.st-ic{flex:none;width:52px;height:52px;border-radius:12px}
+.st-wm{display:block;width:150px;max-width:100%;height:auto;margin:3px 0 5px}
+.st-os .st-pt small{font-size:15px;line-height:1.25}
+
+/* the GlanceOS wordmark in the clock tile, where the last-updated time was. The dot still shows status; if a source stops
+   updating, the time and warning come back in its place. At sunrise and sunset (warm sky) it turns all white so the orange OS stays readable */
+#upd .t{display:none}#upd .uwm{display:block;flex:none;height:1.05em;width:auto}
+#upd.off .t,#upd.warn .t{display:inline}#upd.off .uwm,#upd.warn .uwm{display:none}
+html.warm #upd .uwm{filter:brightness(0) invert(1)}
+/* night screen: a faint wordmark in the night amber under the clock (it drifts with the clock) */
+.nwm{display:block;flex:none;width:min(20vw,180px);aspect-ratio:8828/1550;margin-top:min(4vh,32px);background:rgb(var(--nc));opacity:.38;-webkit-mask:url(../brand/glanceos-wordmark-mono-white.svg) center/contain no-repeat;mask:url(../brand/glanceos-wordmark-mono-white.svg) center/contain no-repeat}
