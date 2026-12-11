@@ -15,8 +15,8 @@ for t in T.get('shadow',{}).get('tokens',[]):
     out.append(f'  --{t["name"]}:{v};')
 out.append('  --ft:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;')
 out.append('  --fd:"Inter Display","Inter",-apple-system,"SF Pro Display",system-ui,sans-serif;')
-# short aliases used by the dashboard
-for a,b in [('sun','sun-300'),('horizon','horizon-500'),('ember','ember-600'),('night','night-950')]: out.append(f'  --{a}:var(--{b});')
+# short aliases used by the dashboard. Not --sun: the sky engine (js/sky.js) owns --sun as a 0-1 glow strength
+for a,b in [('horizon','horizon-500'),('ember','ember-600'),('night','night-950')]: out.append(f'  --{a}:var(--{b});')
 out.append('}')
 open(os.path.join(R,'css','tokens.css'),'w').write('\n'.join(out)+'\n')
 print('wrote css/tokens.css,',len(out)-3,'tokens')

@@ -132,3 +132,11 @@ later(()=>{sysCfg().finally(sysSW);sysBeat();every(6e5,()=>{if(document.hidden)r
 /* the brand fonts load from fonts/: once they're in, re-measure everything that fits text to its box */
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>later(()=>{safe('Fonts',()=>{clkFit();svFit();lvFit();ilRefreshAll()})},50));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){fxStop()}else{fxStart();tick();later(buses,500);later(()=>stocks(),1700);later(weather,2900);later(valData,4100)}});
+
+/* ---------- start-up screen: stays at least 1.6 s, leaves once the fonts and the first data are in (3.2 s at most). Skipped at night ---------- */
+(()=>{const b=$('boot');if(!b)return;const t0=performance.now(),p=$('bprog'),done=()=>Object.values(SRC).filter(x=>x.ok||x.bad).length;
+  const go=()=>{if(!b.isConnected)return;b.classList.add('out');setTimeout(()=>b.remove(),900)};
+  if(DM.on||REDUCE){b.style.transition='opacity .3s';go();return}
+  const step=()=>{if(!b.isConnected)return;const n=done(),el=performance.now()-t0;p.style.transform='scaleX('+Math.min(1,.04+n/4*.96)+')';
+    if(el>3200||(el>1600&&n>=3&&(!document.fonts||document.fonts.status==='loaded'))){p.style.transform='scaleX(1)';setTimeout(go,350)}else setTimeout(step,200)};
+  setTimeout(step,400)})();
