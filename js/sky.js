@@ -131,16 +131,22 @@ function fxFrame(t){
 function fxStart(){fxStop();fx.clearRect(0,0,FW,FH);if(FM!=='none'&&fxOk()&&!REDUCE&&!document.hidden&&!(typeof DM!=='undefined'&&DM.on))ECO?fxLoop(performance.now()):raf=requestAnimationFrame(fxLoop)}
 function fxFor(c){return c>=95?['storm',300]:c>=85?['snow',200]:c>=80?['rain',c>=82?300:170]:c>=71&&c<=77?['snow',c>=75?280:140]:c>=66&&c<=67?['rain',200]:c>=61&&c<=65?['rain',c===65?300:c===63?200:120]:c>=51&&c<=57?['rain',70]:['none',0]}
 
-/* ---------- coloured weather icons ---------- */
-const cld=(g,t)=>'<g transform="'+(t||'translate(0,0)')+'"><g class="cl" fill="url(#'+g+')"><circle cx="22" cy="40" r="9"/><circle cx="34" cy="34" r="12"/><circle cx="46" cy="41" r="8"/><rect x="22" y="40" width="24" height="9" rx="4.5"/></g></g>';
-const SUN=t=>'<g transform="'+t+'"><g class="ry"><path d="M32 5v7M32 52v7M5 32h7M52 32h7M13 13l5 5M46 46l5 5M13 51l5-5M46 18l5-5" stroke="#ffc531" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><circle class="sg" cx="32" cy="32" r="12.5" fill="url(#gSun)"/></g>';
-const MOON=t=>'<g transform="'+t+'"><path class="mn" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="url(#gMoon)"/></g>';
-const STARS='<circle class="t1" cx="52" cy="13" r="1.8" fill="#fff4c7"/><circle class="t2" cx="57" cy="27" r="1.4" fill="#fff4c7"/><circle class="t1" cx="10" cy="18" r="1.3" fill="#fff4c7"/>';
-const DROPS='<g class="dr"><path d="M24 46l-2 6"/><path d="M33 48l-2 6"/><path d="M42 46l-2 6"/></g>';
-const FLAKES='<circle class="sf" cx="24" cy="48" r="2.3" fill="#fff"/><circle class="sf" style="animation-delay:-.7s" cx="34" cy="51" r="2.3" fill="#fff"/><circle class="sf" style="animation-delay:-1.4s" cx="44" cy="48" r="2.3" fill="#fff"/>';
-const BOLT='<path class="bz" d="M36 36l-10 13h8l-4 9 13-15h-8z" fill="url(#gBolt)"/>';
-const FOG='<g class="fg"><path d="M14 46h34M20 52h28M12 58h26" stroke="#d6deea" stroke-width="3.6" stroke-linecap="round" fill="none"/></g>';
-const ICONS={sun:d=>d?SUN('translate(0,0)'):MOON('translate(8,8) scale(2)')+STARS,part:d=>d?SUN('translate(-2,-3) scale(.74)')+cld('gCl','translate(2,4)'):MOON('translate(2,2) scale(1.5)')+cld('gCd','translate(4,4)'),cloud:()=>cld('gCd','translate(11,-9) scale(.82)')+cld('gCl','translate(0,2)'),fog:()=>cld('gCd','translate(0,-9)')+FOG,rain:()=>cld('gCd','translate(0,-8)')+DROPS,snow:()=>cld('gCd','translate(0,-8)')+FLAKES,storm:()=>cld('gSt','translate(0,-8)')+BOLT};
+/* ---------- weather icons (GlanceOS set): the logo's sun (a disc with a halo, no rays), one cloud shape in two depths,
+   solid sky-blue rain streaks, orange only for thunder. Every gradient runs top to bottom. Static, so they cost nothing ---------- */
+const HCL='M17 50h31a11 11 0 0 0 1.6-21.9A15 15 0 0 0 21 26.5 12 12 0 0 0 17 50z';
+const hCl=(f,t)=>'<path d="'+HCL+'" fill="url(#'+f+')" transform="'+(t||'')+'"/>';
+const hSun=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(r*1.75)+'" fill="url(#hH)"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#hS)"/>';
+const hMoon=(x,y,r)=>'<path d="M'+(x+r*.35)+' '+(y-r)+'A'+r+' '+r+' 0 1 0 '+(x+r)+' '+(y+r*.45)+'A'+(r*.95)+' '+(r*.95)+' 0 0 1 '+(x+r*.35)+' '+(y-r)+'z" fill="url(#hM)"/>';
+const hStar=(x,y,k)=>'<path d="M'+x+' '+(y-k)+'l'+(k*.3)+' '+(k*.7)+' '+(k*.7)+' '+(k*.3)+'-'+(k*.7)+' '+(k*.3)+'-'+(k*.3)+' '+(k*.7)+'-'+(k*.3)+'-'+(k*.7)+'-'+(k*.7)+'-'+(k*.3)+' '+(k*.7)+'-'+(k*.3)+'z" fill="#fff6e6"/>';
+const hRain=[[25,46],[34,49],[43,46]].map(([x,y])=>'<path d="M'+x+' '+y+'l-2.6 7.5" stroke="#3b82d6" stroke-width="4.4" stroke-linecap="round"/>').join('');
+const ICONS={
+  sun:d=>d?hSun(32,32,16):hMoon(32,32,14)+hStar(48,14,3)+hStar(52,26,2),
+  part:d=>(d?hSun(42,22,12):hMoon(42,21,11)+hStar(56,9,2.2))+hCl('hC','translate(-6 6)'),
+  cloud:()=>hCl('hCr','translate(4 -9) scale(.8)')+hCl('hC','translate(-4 4)'),
+  fog:()=>hCl('hC','translate(0 -6)')+'<rect x="12" y="50" width="32" height="4.5" rx="2.25" fill="#c9d3ea"/><rect x="20" y="57" width="34" height="4.5" rx="2.25" fill="#c9d3ea"/>',
+  rain:()=>hCl('hCr','translate(0 -9)')+hRain,
+  snow:()=>hCl('hC','translate(0 -8)')+[[22,52],[32,57],[42,52],[27,61],[37,62]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2.8" fill="#fff" stroke="#c9d3ea" stroke-width="1"/>').join(''),
+  storm:()=>hCl('hCs','translate(0 -8)')+'<path d="M35 40l-9 13h7l-4 10 11-15h-7l4-8z" fill="url(#hB)"/>'};
 const ic=(k,d)=>'<svg class="wi" viewBox="0 0 64 64" aria-hidden="true">'+ICONS[k](d?1:0)+'</svg>';
 const kind=c=>c===0?'sun':c<3?'part':c===3?'cloud':c<50?'fog':c<70?'rain':c<80?'snow':c<83?'rain':c<90?'snow':'storm';
 const LAB={sun:'Clear',part:'Partly cloudy',cloud:'Overcast',fog:'Fog',rain:'Rain',snow:'Snow',storm:'Thunderstorms'};
@@ -148,11 +154,23 @@ const SKYD={sun:['#2f8cf5','#ffc561'],part:['#4a90d9','#e8b86a'],cloud:['#6c86a3
 const DIRS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 
 /* ---------- weather pages: now, next 6 hours, 5 days ---------- */
+/* the one thing worth knowing next, for the pill under the temperature */
+function wxNext(w){const td=F5.format(new Date()),nh=Math.floor(nowMin()/60),H=(w.hx||[]).filter(x=>x.d>td||(x.d===td&&x.hr>=nh)).slice(0,26);
+  const wet=x=>x.p>=50||x.k==='rain'||x.k==='storm'||x.k==='snow',lab=x=>(x.hr%12||12)+(x.hr<12?'am':'pm')+(x.d===td?'':' tomorrow'),nm=k=>k==='storm'?'Storms':k==='snow'?'Snow':'Rain',k=w.kind;
+  if(k==='rain'||k==='storm'||k==='snow'){const e=H.find((x,q)=>q>0&&!wet(x));return {k,t:nm(k)+(e?' until '+lab(e):' for the next day')}}
+  const r=H.find(wet);if(r)return {k:r.k==='storm'||r.k==='snow'?r.k:'rain',t:nm(r.k)+' from '+lab(r)};
+  return {k:'sun',d:w.day,t:'Dry for the next day'}}
 const PG={
-  now:w=>'<div class="pn"><div class="pi">'+ic(w.kind,w.day)+'</div><div><div class="tp">'+w.t+'°</div><div class="cd">'+w.lab+'</div><div class="hl">H '+w.hi+'° · L '+w.lo+'° · Feels '+w.fl+'°</div></div></div>',
-  hours:w=>{const mx=Math.max(...w.h.map(x=>x.t)),mn=Math.min(...w.h.map(x=>x.t)),sp=Math.max(mx-mn,1),pts=w.h.map((x,i)=>((i+.5)/w.h.length*600).toFixed(1)+' '+(34-(x.t-mn)/sp*28).toFixed(1));
-    return '<div class="ph"><div class="hc">'+w.h.map(x=>'<div><span class="ht">'+x.l+'</span>'+ic(x.k,x.d)+'<b>'+x.t+'°</b><span class="hr">'+(x.p>=10?x.p+'%':'')+'</span></div>').join('')+'</div><svg class="cv" viewBox="0 0 600 40" preserveAspectRatio="none"><defs><linearGradient id="gcv" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#bfe6ff"/><stop offset=".5" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffc58a"/></linearGradient></defs><path d="M'+pts.join(' L')+'" fill="none" stroke="url(#gcv)" stroke-width="3.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'},
-  days:w=>'<div class="pdays">'+w.d.map(x=>'<div><span class="ht">'+x.n+'</span>'+ic(x.k,1)+'<b>'+x.hi+'°</b><span class="lo">'+x.lo+'°</span><div class="rb"><i style="left:'+((x.lo-w.gmin)/w.gsp*100)+'%;width:'+Math.max(10,(x.hi-x.lo)/w.gsp*100)+'%"></i></div></div>').join('')+'</div>'
+  now:w=>{const n=wxNext(w);return '<div class="w2n"><div class="w2l"><div class="w2t">'+w.t+'°</div><div class="w2c">'+w.lab+'</div><div class="w2h">H '+w.hi+'° · L '+w.lo+'° · Feels '+w.fl+'°</div>'+
+    '<div class="w2x">'+ic(n.k,n.d==null?1:n.d)+'<span>'+esc(n.t)+'</span></div></div><div class="w2i">'+ic(w.kind,w.day)+'</div></div>'},
+  hours:w=>{const H=[{l:'Now',k:w.kind,d:w.day,t:w.t,p:(w.hx&&w.hx[0]?0:0)}].concat(w.h).slice(0,7),mx=Math.max(...H.map(x=>x.t)),mn=Math.min(...H.map(x=>x.t)),sp=Math.max(mx-mn,1),
+      y=x=>(18+(mx-x.t)/sp*58),n=H.length,pts=H.map((x,q)=>((q+.5)/n*1000).toFixed(1)+' '+y(x).toFixed(1));
+    const L=q=>((q+.5)/n*100).toFixed(2)+'%';
+    return '<div class="w2hr" style="--n:'+n+'"><i class="w2hi"></i><div class="w2top">'+H.map((x,q)=>'<div class="w2col'+(q?'':' on')+'"><span class="w2lb">'+x.l+'</span>'+ic(x.k,x.d)+'<span class="w2p">'+(x.p>=20?x.p+'%':'')+'</span></div>').join('')+'</div>'+
+      '<div class="w2pl"><svg class="w2ln" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M'+pts.join(' L')+'" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>'+
+      H.map((x,q)=>'<b style="left:'+L(q)+';top:'+y(x).toFixed(1)+'%">'+x.t+'°</b><i class="'+(q?'':'on')+'" style="left:'+L(q)+';top:'+y(x).toFixed(1)+'%"></i>').join('')+'</div></div>'},
+  days:w=>{const D=[{n:'Today',k:w.kind==='sun'&&!w.day?'sun':w.kind,hi:w.hi,lo:w.lo}].concat(w.d).slice(0,6),mn=Math.min(...D.map(x=>x.lo)),mx=Math.max(...D.map(x=>x.hi)),sp=Math.max(1,mx-mn);
+    return '<div class="w2dy">'+D.map((x,q)=>{const p=w.dd&&w.dd[q]?w.dd[q].p:0;return '<div class="w2col'+(q?'':' on')+'"><span class="w2lb">'+x.n+'</span>'+ic(x.k,1)+'<span class="w2p">'+(p>=30?p+'%':'')+'</span><b>'+x.hi+'°</b><div class="w2bar"><i style="top:'+((mx-x.hi)/sp*100).toFixed(0)+'%;bottom:'+((x.lo-mn)/sp*100).toFixed(0)+'%"></i></div><small>'+x.lo+'°</small></div>'}).join('')+'</div>'}
 };
 rotor('wx','wb','wdt',pg=>IS.W?PG[PG[pg]?pg:'now'](IS.W):IS.werr?ES('off','Weather unavailable','Trying again soon'):ES('load','Loading weather'),12000,{tr:'tr-sky'});
 /* pages each card rotates through: Settings > Widgets can switch any of them off (at least one always stays) */
