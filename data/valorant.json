@@ -1,25 +1,92 @@
 {
- "updated": "2026-12-11T03:59:09.058Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-11T04:00:53.704Z",
+ "live": [
   {
    "id": "795965",
    "a": "Murash Gaming",
    "b": "QT DIG∞",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Upper Final",
    "ts": 1796961600000,
    "url": "https://www.vlr.gg/795965/murash-gaming-vs-qt-dig-vct-2027-pacific-kickoff-japan-qualifier-ubf",
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
+   "bo": "3",
    "tid": [
     "/team/11490/murash-gaming",
     "/team/18299/qt-dig"
    ],
-   "fz": 1
-  },
+   "pl": {
+    "a": [
+     {
+      "n": "Xdll",
+      "ag": ""
+     },
+     {
+      "n": "MrTenzouEz",
+      "ag": ""
+     },
+     {
+      "n": "HoneyBunny",
+      "ag": ""
+     },
+     {
+      "n": "Seoldam",
+      "ag": ""
+     },
+     {
+      "n": "Caedye",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "Misaya",
+      "ag": ""
+     },
+     {
+      "n": "yuran",
+      "ag": ""
+     },
+     {
+      "n": "Meteor",
+      "ag": ""
+     },
+     {
+      "n": "Kippei",
+      "ag": ""
+     },
+     {
+      "n": "TenTen",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "MRG",
+    "QTD"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "798089",
    "a": "Xipto Esports",
@@ -72,8 +139,15 @@
    "sb": "–",
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
-   "ts": 1797451200000,
-   "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf"
+   "ts": 1797447600000,
+   "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf",
+   "bo": "5",
+   "evu": "/event/3188/vct-2027-america-kickoff-latam-final/final",
+   "tid": [
+    "/team/367/9z-globant",
+    "/team/23777/leones"
+   ],
+   "fz": 1
   }
  ],
  "results": [
@@ -7216,7 +7290,7 @@
    "id": "799362",
    "a": "Shopify Rebellion Black",
    "b": "ZETA DIVISION",
-   "sa": "0",
+   "sa": "1",
    "sb": "0",
    "ev": "Red Bull Home Ground 2026",
    "ph": "Main Event–Day 1",
@@ -7245,11 +7319,7 @@
    "ev": "Project Blender 2026",
    "ph": "Phase 3–Quarterfinals",
    "ts": 1796961600000,
-   "url": "https://www.vlr.gg/800255/fut-esports-vs-aurora-gaming-project-blender-2026-qf",
-   "tid": [
-    "/team/1184/fut-esports",
-    "/team/23727/aurora-gaming"
-   ]
+   "url": "https://www.vlr.gg/800255/fut-esports-vs-aurora-gaming-project-blender-2026-qf"
   },
   {
    "id": "800254",
@@ -7260,11 +7330,7 @@
    "ev": "Project Blender 2026",
    "ph": "Phase 3–Quarterfinals",
    "ts": 1796961600000,
-   "url": "https://www.vlr.gg/800254/eintracht-frankfurt-vs-mandatory-project-blender-2026-qf",
-   "tid": [
-    "/team/14478/eintracht-frankfurt",
-    "/team/7967/mandatory"
-   ]
+   "url": "https://www.vlr.gg/800254/eintracht-frankfurt-vs-mandatory-project-blender-2026-qf"
   },
   {
    "id": "800252",
@@ -7275,11 +7341,7 @@
    "ev": "Project Blender 2026",
    "ph": "Phase 3–Quarterfinals",
    "ts": 1796961600000,
-   "url": "https://www.vlr.gg/800252/cgn-esports-vs-team-liquid-project-blender-2026-qf",
-   "tid": [
-    "/team/5214/cgn-esports",
-    "/team/474/team-liquid"
-   ]
+   "url": "https://www.vlr.gg/800252/cgn-esports-vs-team-liquid-project-blender-2026-qf"
   },
   {
    "id": "800253",
@@ -7290,11 +7352,7 @@
    "ev": "Project Blender 2026",
    "ph": "Phase 3–Quarterfinals",
    "ts": 1796961600000,
-   "url": "https://www.vlr.gg/800253/bbl-esports-vs-gentle-mates-project-blender-2026-qf",
-   "tid": [
-    "/team/397/bbl-esports",
-    "/team/12694/gentle-mates"
-   ]
+   "url": "https://www.vlr.gg/800253/bbl-esports-vs-gentle-mates-project-blender-2026-qf"
   },
   {
    "id": "797973",
@@ -7942,7 +8000,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796959746963,
+  "at": 1796961645215,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
@@ -9560,7 +9618,7 @@
       "QT DIG∞",
       0,
       0,
-      "u"
+      "l"
      ]
     ]
    },
@@ -9678,14 +9736,6 @@
  },
  "fu": [
   {
-   "id": "795965",
-   "a": "Murash Gaming",
-   "b": "QT DIG∞",
-   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ph": "Playoffs–Upper Final",
-   "ts": 1796961600000
-  },
-  {
    "id": "798089",
    "a": "Xipto Esports",
    "b": "Fancy United Esports",
@@ -9707,7 +9757,7 @@
    "b": "LEONES",
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
-   "ts": 1797451200000
+   "ts": 1797447600000
   }
  ],
  "fr": [
@@ -9947,7 +9997,7 @@
   }
  ],
  "rd": [],
- "rdt": 1796960351219,
+ "rdt": 1796961653701,
  "teams": {
   "Xipto Esports": {
    "u": "/team/17167/xipto-esports",
@@ -11078,7 +11128,7 @@
   },
   "Murash Gaming": {
    "u": "/team/11490/murash-gaming",
-   "at": 1796930250712,
+   "at": 1796961647499,
    "rk": {
     "n": 7,
     "rg": "Japan",
@@ -11148,7 +11198,7 @@
      "o": "手つなぎエントリー",
      "s": "2–0",
      "w": 1,
-     "d": "2026-11-22"
+     "d": "2026-11-23"
     }
    ],
    "mp": [
@@ -11226,14 +11276,7 @@
   },
   "QT DIG∞": {
    "u": "/team/18299/qt-dig",
-   "at": 1796930252884,
-   "rk": {
-    "n": 3,
-    "rg": "Japan",
-    "rt": "1709",
-    "w": 72,
-    "l": 49
-   },
+   "at": 1796961649568,
    "ro": [
     {
      "n": "Kippei"
@@ -11769,7 +11812,7 @@
   "3188": {
    "u": "/event/3188/vct-2027-america-kickoff-latam-final",
    "n": "VCT 2027: America Kickoff - LATAM Final",
-   "at": 1796902615903,
+   "at": 1796961651465,
    "t": "VCT 2027: America Kickoff - LATAM Final",
    "dt": "Dec 16, 2026",
    "pz": "TBD",
