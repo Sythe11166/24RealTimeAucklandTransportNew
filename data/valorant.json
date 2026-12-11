@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T08:14:19.652Z",
+ "updated": "2026-12-11T08:15:58.092Z",
  "live": [
   {
    "id": "795972",
@@ -409,7 +409,7 @@
    "mp": [
     {
      "n": "Abyss",
-     "a": 1,
+     "a": 2,
      "b": 0,
      "st": "l"
     },
@@ -473,13 +473,13 @@
     "a": [
      {
       "n": "endoist",
-      "k": 4,
-      "d": 0,
+      "k": 6,
+      "d": 1,
       "a": 0,
       "ag": "waylay",
       "kast": 100,
-      "hs": 50,
-      "fk": 0,
+      "hs": 44,
+      "fk": 1,
       "fd": 0
      },
      {
@@ -499,6 +499,7 @@
       "d": 1,
       "a": 0,
       "ag": "astra",
+      "kast": 50,
       "fk": 0,
       "fd": 0
      },
@@ -526,25 +527,25 @@
     ],
     "b": [
      {
-      "n": "twilight",
-      "k": 2,
-      "d": 1,
-      "a": 0,
-      "ag": "tejo",
-      "kast": 100,
-      "hs": 17,
-      "fk": 1,
-      "fd": 0
-     },
-     {
       "n": "YESicaN",
-      "k": 1,
+      "k": 2,
       "d": 1,
       "a": 0,
       "ag": "breach",
       "kast": 100,
-      "hs": 100,
+      "hs": 25,
       "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "twilight",
+      "k": 2,
+      "d": 2,
+      "a": 1,
+      "ag": "tejo",
+      "kast": 100,
+      "hs": 13,
+      "fk": 1,
       "fd": 0
      },
      {
@@ -553,25 +554,28 @@
       "d": 1,
       "a": 0,
       "ag": "astra",
+      "kast": 50,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Nia",
       "k": 0,
-      "d": 1,
+      "d": 2,
       "a": 0,
       "ag": "waylay",
       "hs": 0,
       "fk": 0,
-      "fd": 0
+      "fd": 1
      },
      {
       "n": "deviceHP",
       "k": 0,
-      "d": 1,
-      "a": 0,
+      "d": 2,
+      "a": 1,
       "ag": "brimstone",
+      "kast": 50,
+      "hs": 0,
       "fk": 0,
       "fd": 0
      }
@@ -586,6 +590,11 @@
     [
      "a",
      "e",
+     "t"
+    ],
+    [
+     "a",
+     "b",
      "t"
     ]
    ],
@@ -8464,7 +8473,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796976666489,
+  "at": 1796976956803,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
