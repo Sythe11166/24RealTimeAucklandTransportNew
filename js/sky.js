@@ -100,6 +100,7 @@ function skyBg(at){
     if(s.el<-6)grey[2]=mix([grey[2]],['#3b2a22'],.55)[0],grey[5]=mix([grey[5]],['#4a3424'],.5)[0];   /* city glow under night cloud */
     pal=mix(pal,grey,cl*.88)}
   if(k==='rain'||k==='storm')pal=mix(pal,pal.map(()=>'#05070c'),k==='storm'?.35:.18);
+  document.documentElement.classList.toggle('warm',s.el>-6&&s.el<12&&cl<.6);   /* golden hour: the clock-tile wordmark goes white */
   WX.pal=pal;const st=document.documentElement.style;['b1','b2','b3','o1','o2','o3','glow'].forEach((x,j)=>st.setProperty('--'+x,pal[j]));
   const sx=50+Math.sin(s.az*Math.PI/180)*46,sy=s.el<0?100+Math.min(12,-s.el):100-Math.min(1,s.el/60)*104;
   st.setProperty('--sx',sx.toFixed(1)+'%');st.setProperty('--sy',sy.toFixed(1)+'%');

@@ -25,6 +25,7 @@ Read this first. It replaces re-reading old chats.
 | `scripts/yt.mjs` | YouTube via `data/yt-channels.json` (string = group main, `{h,g}` = group e.g. `transit`) → `data/yt.json` |
 | `scripts/brand.mjs`, `scripts/logoclean.mjs` | Team logos/colours |
 | `.github/workflows/valorant.yml` | Data loop: ~23 min run that re-queues itself; `git pull --rebase` each pass, so merged script changes are picked up mid-run |
+| `brand/` | GlanceOS logo SVGs from the design system (wordmark dark/mono-white, icon). Used by the start-up screen (`#boot`), the Settings card, the clock-tile wordmark (`#upd .uwm`, white when `html.warm`) and the night screen (`.nwm`) |
 | `icons/` | App icons (`glance-*.png` = GlanceOS Horizon icon, full-bleed; `rain-*.png`), `vct-mark.png` fallback |
 | `fonts/` | Inter + Inter Display (Latin subset, woff, OFL) — `--ft` text, `--fd` display in index.html |
 | `tests/tools/` | Playwright checks (see Testing); all block service workers except `offline.py` |
@@ -76,6 +77,7 @@ Read this first. It replaces re-reading old chats.
 - The pre-GlanceOS dashboard is kept on branch `glance-classic` (commit 3aa6658, 11 Dec 2026). To revert the look, restore `index.html`, `remote.html` and `icons/glance-*.png` from that branch in a PR; keep data files.
 
 ## Open items (Dec 2026)
+- Wordmark shipped 11 Dec 2026: start-up sunrise (`#boot`, 1.6–3.2 s, skipped at night), Settings card, clock tile (replaces the updated time; time/warning return on problems), night screen. User rejected the Horizon icon as the Settings button. `--sun` is the sky engine's 0–1 glow number; brand sun colour is `--sun-300`.
 - Cycle 1 Foundations shipped 11 Dec 2026: file split, tokens.css, sw.js, glanceos.json, heartbeat + System section, Leave now looks 2 h ahead. Next: move Apple system colours onto tokens; `flag('name')` reads `glanceos.json` flags.
 - GlanceOS brand shipped 11 Dec 2026 (icons, name, fonts, tokens in `:root`). Colours are still mostly Apple system colours; moving them onto tokens is Cycle 1 work.
 - Transport news: Atom feeds (Stuff) now parsed; watch the `transport:` log lines.
