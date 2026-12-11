@@ -1,29 +1,96 @@
 {
- "updated": "2026-12-11T07:04:40.992Z",
- "live": [],
- "upcoming": [
+ "updated": "2026-12-11T07:06:21.757Z",
+ "live": [
   {
    "id": "795972",
    "a": "Murash Gaming",
    "b": "SCARZ",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
    "ph": "Playoffs–Lower Final",
    "ts": 1796972700000,
    "url": "https://www.vlr.gg/795972/murash-gaming-vs-scarz-vct-2027-pacific-kickoff-japan-qualifier-lbf",
-   "h2h": {
-    "a": 4,
-    "b": 3
-   },
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
+   "bo": "3",
    "tid": [
     "/team/11490/murash-gaming",
     "/team/282/scarz"
    ],
-   "fz": 1
-  },
+   "h2h": {
+    "a": 4,
+    "b": 3
+   },
+   "pl": {
+    "a": [
+     {
+      "n": "Caedye",
+      "ag": ""
+     },
+     {
+      "n": "MrTenzouEz",
+      "ag": ""
+     },
+     {
+      "n": "Seoldam",
+      "ag": ""
+     },
+     {
+      "n": "HoneyBunny",
+      "ag": ""
+     },
+     {
+      "n": "Xdll",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "YamadaTaroNO1",
+      "ag": ""
+     },
+     {
+      "n": "thiefy",
+      "ag": ""
+     },
+     {
+      "n": "SacrificE",
+      "ag": ""
+     },
+     {
+      "n": "yamahamu",
+      "ag": ""
+     },
+     {
+      "n": "gray",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "MRG",
+    "SZ"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "798089",
    "a": "Xipto Esports",
@@ -77,7 +144,14 @@
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
    "ts": 1797447900000,
-   "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf"
+   "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf",
+   "bo": "5",
+   "evu": "/event/3188/vct-2027-america-kickoff-latam-final/final",
+   "tid": [
+    "/team/367/9z-globant",
+    "/team/23777/leones"
+   ],
+   "fz": 1
   }
  ],
  "results": [
@@ -7910,7 +7984,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796972266221,
+  "at": 1796972778290,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
@@ -9540,7 +9614,7 @@
       "SCARZ",
       0,
       0,
-      "u"
+      "l"
      ]
     ]
    },
@@ -9645,14 +9719,6 @@
   ]
  },
  "fu": [
-  {
-   "id": "795972",
-   "a": "Murash Gaming",
-   "b": "SCARZ",
-   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ph": "Playoffs–Lower Final",
-   "ts": 1796972700000
-  },
   {
    "id": "798089",
    "a": "Xipto Esports",
@@ -11028,13 +11094,13 @@
   },
   "Murash Gaming": {
    "u": "/team/11490/murash-gaming",
-   "at": 1796961647499,
+   "at": 1796972780613,
    "rk": {
-    "n": 7,
+    "n": 8,
     "rg": "Japan",
-    "rt": "1651",
+    "rt": "1626",
     "w": 6,
-    "l": 0
+    "l": 1
    },
    "ro": [
     {
@@ -11071,6 +11137,12 @@
    ],
    "rs": [
     {
+     "o": "QT DIG∞",
+     "s": "0–2",
+     "w": 0,
+     "d": "2026-12-10"
+    },
+    {
      "o": "REJECT",
      "s": "2–0",
      "w": 1,
@@ -11093,12 +11165,6 @@
      "s": "2–0",
      "w": 1,
      "d": "2026-11-23"
-    },
-    {
-     "o": "手つなぎエントリー",
-     "s": "2–0",
-     "w": 1,
-     "d": "2026-11-23"
     }
    ],
    "mp": [
@@ -11111,9 +11177,9 @@
     },
     {
      "n": "Haven",
-     "g": 29,
-     "w": 48,
-     "at": 51,
+     "g": 30,
+     "w": 47,
+     "at": 50,
      "df": 49
     },
     {
@@ -11139,10 +11205,10 @@
     },
     {
      "n": "Bind",
-     "g": 17,
-     "w": 53,
+     "g": 18,
+     "w": 50,
      "at": 49,
-     "df": 55
+     "df": 53
     },
     {
      "n": "Pearl",
