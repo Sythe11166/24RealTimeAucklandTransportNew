@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:59:15.660Z",
+ "updated": "2026-12-11T08:00:59.030Z",
  "live": [
   {
    "id": "795972",
@@ -125,31 +125,97 @@
     "SZ"
    ],
    "nk": 1
-  }
- ],
- "upcoming": [
+  },
   {
    "id": "798089",
    "a": "Xipto Esports",
    "b": "Fancy United Esports",
-   "sa": "–",
-   "sb": "–",
+   "sa": "0",
+   "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Final",
    "ts": 1796976000000,
    "url": "https://www.vlr.gg/798089/xipto-esports-vs-fancy-united-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubf",
-   "h2h": {
-    "a": 1,
-    "b": 0
-   },
-   "bo": "3",
+   "mp": [
+    {
+     "n": "TBD",
+     "a": 0,
+     "b": 0,
+     "st": "l"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    },
+    {
+     "n": "TBD",
+     "st": "n"
+    }
+   ],
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event",
+   "bo": "3",
    "tid": [
     "/team/17167/xipto-esports",
     "/team/4330/fancy-united-esports"
    ],
-   "fz": 1
-  },
+   "h2h": {
+    "a": 1,
+    "b": 0
+   },
+   "pl": {
+    "a": [
+     {
+      "n": "aLerT",
+      "ag": ""
+     },
+     {
+      "n": "canady",
+      "ag": ""
+     },
+     {
+      "n": "endoist",
+      "ag": ""
+     },
+     {
+      "n": "Surf",
+      "ag": ""
+     },
+     {
+      "n": "doffy",
+      "ag": ""
+     }
+    ],
+    "b": [
+     {
+      "n": "YESicaN",
+      "ag": ""
+     },
+     {
+      "n": "f1cio",
+      "ag": ""
+     },
+     {
+      "n": "twilight",
+      "ag": ""
+     },
+     {
+      "n": "Nia",
+      "ag": ""
+     },
+     {
+      "n": "deviceHP",
+      "ag": ""
+     }
+    ]
+   },
+   "tg": [
+    "XIP",
+    "FCY"
+   ],
+   "nk": 1
+  }
+ ],
+ "upcoming": [
   {
    "id": "798095",
    "a": "GODX",
@@ -180,7 +246,7 @@
    "sb": "–",
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
-   "ts": 1797451200000,
+   "ts": 1797447600000,
    "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf",
    "bo": "5",
    "evu": "/event/3188/vct-2027-america-kickoff-latam-final/final",
@@ -7394,6 +7460,17 @@
    "url": "https://www.vlr.gg/799229/nongshim-redforce-vs-rex-regum-qeon-gwangju-esports-series-asia-2026-d1"
   },
   {
+   "id": "799230",
+   "a": "Gen.G",
+   "b": "QT DIG∞",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Gwangju Esports Series Asia 2026",
+   "ph": "Main Event–Day 1",
+   "ts": 1796976000000,
+   "url": "https://www.vlr.gg/799230/gen-g-vs-qt-dig-gwangju-esports-series-asia-2026-d1"
+  },
+  {
    "id": "797973",
    "a": "All Gamers",
    "b": "Team Vitality",
@@ -7436,17 +7513,6 @@
    "ph": "Main Event–Day 2",
    "ts": 1797012000000,
    "url": "https://www.vlr.gg/799369/shopify-rebellion-black-vs-loud-red-bull-home-ground-2026-d2"
-  },
-  {
-   "id": "799366",
-   "a": "T1",
-   "b": "FNATIC",
-   "sa": "–",
-   "sb": "–",
-   "ev": "Red Bull Home Ground 2026",
-   "ph": "Main Event–Day 2",
-   "ts": 1797022800000,
-   "url": "https://www.vlr.gg/799366/t1-vs-fnatic-red-bull-home-ground-2026-d2"
   }
  ],
  "xr": [
@@ -8021,7 +8087,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796975761645,
+  "at": 1796976051337,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
@@ -9757,14 +9823,6 @@
  },
  "fu": [
   {
-   "id": "798089",
-   "a": "Xipto Esports",
-   "b": "Fancy United Esports",
-   "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ph": "Main Event–Upper Final",
-   "ts": 1796976000000
-  },
-  {
    "id": "798095",
    "a": "GODX",
    "b": "Sharper Esports",
@@ -9778,7 +9836,7 @@
    "b": "LEONES",
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
-   "ts": 1797451200000
+   "ts": 1797447600000
   }
  ],
  "fr": [
@@ -10004,14 +10062,7 @@
  "teams": {
   "Xipto Esports": {
    "u": "/team/17167/xipto-esports",
-   "at": 1796957530984,
-   "rk": {
-    "n": 3,
-    "rg": "Asia-Pacific",
-    "rt": "1862",
-    "w": 34,
-    "l": 11
-   },
+   "at": 1796976053577,
    "ro": [
     {
      "n": "canady"
@@ -10492,7 +10543,7 @@
   },
   "Fancy United Esports": {
    "u": "/team/4330/fancy-united-esports",
-   "at": 1796936807949,
+   "at": 1796976055509,
    "rk": {
     "n": 1,
     "rg": "Asia-Pacific",
@@ -11408,7 +11459,7 @@
   },
   "9z Globant": {
    "u": "/team/367/9z-globant",
-   "at": 1796932785066,
+   "at": 1796976057817,
    "rk": {
     "n": 5,
     "rg": "Latin America South",
