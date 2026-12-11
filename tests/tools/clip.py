@@ -33,7 +33,7 @@ async def main():
       await r.abort()
     for lab,w,hh in [('landscape',1112,834),('portrait',834,1112),('12.9 land',1366,1024),('12.9 port',1024,1366)]:
       for mode in ['am','day']:
-        pg=await b.new_page(viewport={'width':w,'height':hh});await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
+        pg=await b.new_page(service_workers='block',viewport={'width':w,'height':hh});await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
         ls={'dimOn':''}
         if mode=='am':ls.update({'cmOn':'00:00','cmOff':'23:59'})
         else: ls.update({'cmOn':'05:00','cmOff':'05:01'})

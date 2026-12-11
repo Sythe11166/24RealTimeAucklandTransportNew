@@ -12,7 +12,13 @@ Read this first. It replaces re-reading old chats.
 ## Files
 | Path | What |
 | --- | --- |
-| `index.html` | The whole dashboard (~3,100 lines, one file: CSS, HTML, JS) |
+| `index.html` | The dashboard's markup (~160 lines); loads `css/` then `js/` in order |
+| `css/tokens.css` | Brand tokens, **generated** by `python3 tools/build-tokens.py` from `tools/glanceos-tokens.json` (design system tokens.json). Don't hand-edit |
+| `css/glance.css` | All dashboard styles (fonts at `../fonts/`) |
+| `js/*.js` | Classic scripts sharing one global scope, loaded in this order: `core` (helpers, LS, GOS, SRC) → `sky` (time, sky, weather) → `news` → `valorant` → `home` (island, tiles, smart stack) → `media` (Spotify, rain, phone remote) → `transit` (markets, bus, Leave now) → `app` (Settings, Diagnostics, system, start-up). Not ES modules on purpose: tests call globals |
+| `glanceos.json` | Public, non-secret settings (stop, routes, walk, `offline`, `flags`). Read by the page (and Silas). Never keys |
+| `sw.js` | Offline layer: same-origin only; HTML/JS/CSS/JSON network-first (8 s → last good copy), fonts/icons cache-first; audio and Range requests untouched. `"offline": false` in glanceos.json unregisters it. Bump `C` ('glanceos-vN') if the strategy changes |
+| `scripts/heartbeat.mjs` | Writes `data/heartbeat.json` each loop pass (only when results change or 30+ min old). Page warns "Data loop" when older than 60 min; shown under Settings → Diagnostics → System |
 | `remote.html` | Phone remote for rain sounds (ntfy.sh relay) |
 | `scripts/valorant.mjs` | VCT/VLR data → `data/valorant.json` (`v` = VCT flag; `xl/xu/xr` = non-VCT) |
 | `scripts/newsimg.mjs` | News photos + transport news (`tr`, photo stories only) → `data/newsimg.json` |
@@ -21,7 +27,7 @@ Read this first. It replaces re-reading old chats.
 | `.github/workflows/valorant.yml` | Data loop: ~23 min run that re-queues itself; `git pull --rebase` each pass, so merged script changes are picked up mid-run |
 | `icons/` | App icons (`glance-*.png` = GlanceOS Horizon icon, full-bleed; `rain-*.png`), `vct-mark.png` fallback |
 | `fonts/` | Inter + Inter Display (Latin subset, woff, OFL) — `--ft` text, `--fd` display in index.html |
-| `tests/tools/` | Playwright checks (see Testing) |
+| `tests/tools/` | Playwright checks (see Testing); all block service workers except `offline.py` |
 
 ## Hard rules (from the owner — never break)
 - **Security:** nobody may control the iPad or PC through this. The iPad never sends commands to the PC. Never print or commit secrets/keys (AT key, Finnhub, Spotify live in iPad localStorage only).
@@ -38,11 +44,11 @@ Read this first. It replaces re-reading old chats.
 - Palette: sky-900 #0A1F4A, sky-700 #0D2A5C, sky-500 #1D4F9A, sky-400 #3B82D6, sky-200 #6AA6E6, sun #FFD9A6, horizon #FF8A00, ember #E8650F, ember-800 #C24A0A, night #0B1426. Orange = "now" only (~10%). Only vertical sky/ground gradients.
 - Type: Inter Display (≥28 px) + Inter. Far-view labels ≥30 px, hero numbers ≥72 px, nothing under 15 px. Tabular numerals, sentence case, NZ English, no emoji.
 
-## Key code concepts in index.html
+## Key code concepts (js/)
 - `svFit()` bus-card fitting (hide scheduled time → drop pills → clamp dest → scale `--k` ≥0.62), ResizeObserver.
 - `vhFit` screen-height fix with hysteresis (no visualViewport listener — it caused popping).
 - `sepCards()` keeps cards ≥16 L* from the sky (10 when both dark) with a hue-preserving inset overlay.
-- `tlLeave()` Leave now tile; `busDraw()` keeps only the next **2** buses (`IS.bus`) — known gap: may say "Too late" when a 3rd bus is catchable.
+- `tlLeave()` Leave now tile uses `IS.busAll` (every bus in the next 2 h); `busDraw()` still shows only the next **2** on the card (`IS.bus`). Tests that set `IS.bus` by hand must also set `IS.busAll`.
 - Global `fetch` wrapper with 20 s abort; 4am reload (`rld`), never during rain or Settings.
 - Phone remote: status posts only on real change, 429 → 2 min back-off; `rmPoll` fallback every 20 s when SSE is down. ntfy.sh limits: 250 messages/day per IP.
 - localStorage keys of note: `at fh walk stop routes vfilt vfav binF_* binA_* rsend rsvol cmOn cmOff dimOn eco`.
@@ -62,6 +68,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 full.py` | Full-page checks |
 | `python3 soak.py` | 24-hour fast-forward: errors, node counts |
 | `python3 leave_now.py`, `stack.py` | Leave now states; stack cards (YouTube etc.) screenshots |
+| `python3 offline.py` | Real localhost server: sw.js installs, then the page loads with the network off |
 | `python3 ntfy_srv.py PORT` + `python3 ntfy_e2e.py PORT` | Phone remote end-to-end against a mock relay |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import.
 
@@ -69,7 +76,7 @@ Read this first. It replaces re-reading old chats.
 - The pre-GlanceOS dashboard is kept on branch `glance-classic` (commit 3aa6658, 11 Dec 2026). To revert the look, restore `index.html`, `remote.html` and `icons/glance-*.png` from that branch in a PR; keep data files.
 
 ## Open items (Dec 2026)
+- Cycle 1 Foundations shipped 11 Dec 2026: file split, tokens.css, sw.js, glanceos.json, heartbeat + System section, Leave now looks 2 h ahead. Next: move Apple system colours onto tokens; `flag('name')` reads `glanceos.json` flags.
 - GlanceOS brand shipped 11 Dec 2026 (icons, name, fonts, tokens in `:root`). Colours are still mostly Apple system colours; moving them onto tokens is Cycle 1 work.
-- Leave now: consider all buses in the next 2 hours, not just 2.
 - Transport news: Atom feeds (Stuff) now parsed; watch the `transport:` log lines.
 - Data freshness: page fetches `data/*.json?t=<bucket>` to skip the Pages CDN cache (max-age 600).

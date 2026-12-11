@@ -42,7 +42,7 @@ async def main():
     fails=[];n=0;errs=[]
     for lab,w,hh in SIZES:
       for mode in ['am','day','stack']:
-        pg=await b.new_page(viewport={'width':w,'height':hh});pg.on('pageerror',lambda e:errs.append(str(e)));await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
+        pg=await b.new_page(service_workers='block',viewport={'width':w,'height':hh});pg.on('pageerror',lambda e:errs.append(str(e)));await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
         cm=('00:00','23:59') if mode=='am' else ('05:00','05:01')
         await pg.evaluate("c=>{localStorage.setItem('dimOn','');localStorage.setItem('cmOn',c[0]);localStorage.setItem('cmOff',c[1]);localStorage.setItem('at','x')}",list(cm));await pg.reload();await pg.wait_for_timeout(2500)
         await pg.evaluate(SETUP);await pg.evaluate("()=>{setItems('wx',wxPages());paint('wx')}")
@@ -54,7 +54,7 @@ async def main():
           for x in await pg.evaluate(BUSCHK): fails.append((lab,mode,'bus:'+bk,x))
           n+=1
         for lk,js in LV.items():
-          await pg.evaluate("()=>{"+js+";tlLeave();lvFit()}");await pg.wait_for_timeout(120)
+          await pg.evaluate("()=>{"+js+";IS.busAll=IS.bus;tlLeave();lvFit()}");await pg.wait_for_timeout(120)
           for x in await pg.evaluate(LVCHK): fails.append((lab,mode,'leave:'+lk,x))
           n+=1
         for x in await pg.evaluate(AUDIT):

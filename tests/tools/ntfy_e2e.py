@@ -16,7 +16,7 @@ async def main():
         await (r.fulfill(path=pth) if os.path.exists(pth) else r.fulfill(status=404,body=''));return
       if u.startswith('http://127.0.0.1'):return await r.continue_()
       await r.abort()
-    ctx=await b.new_context();await ctx.add_init_script(INIT);await ctx.route('https://**/*',h)
+    ctx=await b.new_context(service_workers='block');await ctx.add_init_script(INIT);await ctx.route('https://**/*',h)
     ip=await ctx.new_page();await ip.goto('https://ipad.test/index.html')
     await ip.evaluate("()=>{localStorage.setItem('dimOn','22:00');localStorage.setItem('dimOff','05:30');localStorage.setItem('rmon','1')}")
     await ip.reload();await ip.wait_for_timeout(2500)
