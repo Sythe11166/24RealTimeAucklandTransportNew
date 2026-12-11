@@ -1,0 +1,134 @@
+/* ---------- glue ---------- */
+/* ---------- Settings (iPad Settings app style): changes apply as you make them, Done closes ---------- */
+const stR=$('str'),stSc=$('stsc'),stBar=document.querySelector('.st-bar'),stIt=[...document.querySelectorAll('.st-it')],stPn=[...document.querySelectorAll('.st-pane')];
+let stPane=LS.g('stp','conn'),stTok=0,stSnap='',stT=0,stDgH='',stDgT=0;
+const stBarUp=()=>stBar.classList.toggle('sc',stSc.scrollTop>34);
+stSc.addEventListener('scroll',()=>{if(!stSc.q)stSc.q=requestAnimationFrame(()=>{stSc.q=0;stBarUp()})},{passive:true});
+function stShow(id,instant){
+  if(!stPn.some(p=>p.dataset.p===id))id='conn';
+  const cur=stPn.find(p=>p.classList.contains('on')),nx=stPn.find(p=>p.dataset.p===id);
+  stIt.forEach(b=>{const on=b.dataset.p===id;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});
+  stPane=id;LS.s('stp',id);if(id==='sch')schedDraw();$('stnt').textContent=nx.dataset.t;stHero(nx);
+  const ic=document.querySelector('.st-it[data-p="'+id+'"] .st-ic');[ic,nx.querySelector('.st-hero .st-ic')].forEach(e=>{if(!e)return;e.classList.remove('go');void e.offsetWidth;e.classList.add('go')});
+  if(cur===nx)return;
+  const tk=++stTok,go=()=>{if(tk!==stTok)return;stPn.forEach(p=>p.classList.remove('on','out'));nx.classList.add('on');stSc.scrollTop=0;stBarUp();if(id==='diag')stDiag()};
+  if(cur&&!instant&&!REDUCE){cur.classList.add('out');setTimeout(go,130)}else go();
+}
+stIt.forEach(b=>b.addEventListener('click',()=>{stShow(b.dataset.p);stR.classList.add('push')}));
+/* every page opens with a header: its icon (which animates), name and a line about what's in it */
+const STD={sch:'How the screen reshapes itself through the day.',stk:'The cards that appear under the bus card, and your bin day.',conn:'Keys for Auckland Transport, stock prices and Spotify. They stay on this iPad.',bus:'Your stop, your services and your walk.',wdg:'Which pages each card shows, how long each stays, and the quote card.',val:'Your teams, which region’s live games to follow, and how live matches show.',nite:'When the clock goes dim, how bright it is, rain on screen and the rain sound.',pow:'Eco keeps the iPad cool. Dynamic adds motion.',diag:'Whether each data source is working, and anything that went wrong.'};
+function stHero(pn){if(pn.querySelector('.st-hero'))return;const b=document.querySelector('.st-it[data-p="'+pn.dataset.p+'"]');if(!b)return;
+  const h=document.createElement('div');h.className='st-hero';h.innerHTML=b.querySelector('.st-ic').outerHTML.replace(' go','')+'<b>'+esc(pn.dataset.t)+'</b><small>'+esc(STD[pn.dataset.p]||'')+'</small>';pn.insertBefore(h,pn.firstChild)}
+/* search: finds any setting by name or description and jumps straight to it */
+let STX=null;
+function stIndex(){STX=[];stPn.forEach(pn=>{const t=pn.dataset.t;STX.push({p:pn.dataset.p,t,s:STD[pn.dataset.p]||'',el:null});
+  pn.querySelectorAll('.st-row .st-l').forEach(l=>STX.push({p:pn.dataset.p,t:l.textContent.trim(),s:t,el:l.closest('.st-row')}));
+  pn.querySelectorAll('.st-seg').forEach(sg=>{const f=sg.closest('.st-g').nextElementSibling;STX.push({p:pn.dataset.p,t:[...sg.querySelectorAll('button')].map(b=>b.textContent).join(' · '),s:t+(f&&f.classList.contains('st-f')?' · '+f.textContent.split('.')[0]:''),el:sg})})})}
+$('stq').addEventListener('input',()=>{const q=$('stq').value.trim().toLowerCase(),r=$('stres'),g=$('stgr');if(!q){r.hidden=true;g.hidden=false;return}if(!STX)stIndex();
+  const hits=STX.filter(x=>(x.t+' '+x.s).toLowerCase().includes(q)).slice(0,12);g.hidden=true;r.hidden=false;
+  r.innerHTML=hits.length?hits.map((x,i)=>'<button type="button" data-i="'+STX.indexOf(x)+'"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></button>').join(''):'<p>No results for “'+esc($('stq').value)+'”</p>'});
+$('stres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=STX[+b.dataset.i];stShow(x.p);stR.classList.add('push');
+  if(x.el)setTimeout(()=>{x.el.scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'});x.el.classList.remove('st-flash');void x.el.offsetWidth;x.el.classList.add('st-flash')},220)});
+$('stback').onclick=()=>stR.classList.remove('push');
+function segSync(s,instant){const t=$(s.dataset.t),bs=[...s.querySelectorAll('button')];let i=bs.findIndex(b=>b.dataset.v===t.value);if(i<0)i=0;
+  if(instant)s.classList.add('i');s.style.setProperty('--i',i);bs.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});if(instant){void s.offsetWidth;s.classList.remove('i')}}
+document.querySelectorAll('.st-seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=$(s.dataset.t);if(t.value===b.dataset.v)return;t.value=b.dataset.v;segSync(s);t.dispatchEvent(new Event('change',{bubbles:true}))}));
+$('c_re').addEventListener('change',()=>{$('stret').style.display=$('c_re').value==='at'?'':'none'});
+function stpSync(s){const t=$(s.dataset.t),v=Math.min(+s.dataset.max,Math.max(+s.dataset.min,+t.value||0));t.value=v;s.querySelector('b').textContent=v+s.dataset.u;const [m,p]=s.querySelectorAll('button');m.disabled=v<=+s.dataset.min;p.disabled=v>=+s.dataset.max}
+document.querySelectorAll('.st-stp').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=$(s.dataset.t);t.value=(+t.value||0)+ +b.dataset.d;stpSync(s);t.dispatchEvent(new Event('change',{bubbles:true}))}));
+const stConn=()=>[LS.g('at'),LS.g('fh'),LS.g('stop',GOS.stop),LS.g('routes',GOS.routes),LS.g('walk',GOS.walk)].join('|');
+function loadSet(){const c=cfg(),set=(id,v)=>{$(id).value=v},chk=(id,v)=>{$(id).checked=v};
+  set('k1',c.at);set('k3',c.fh);set('k4',c.stop);set('k5',c.routes);set('k7',c.walk);set('k8',LS.g('dimOn','22:00')||LS.g('dimOn0','22:00'));set('k24',LS.g('vfilt','vct'));set('k9',LS.g('dimOff','05:30'));set('k12',LS.g('cmOn','06:30'));set('k13',LS.g('cmOff','09:00'));set('k10',LS.g('vfav',''));set('k11',LS.g('vreg',''));set('k14',LS.g('vfocus','1'));
+  chk('c_n',!!LS.g('dimOn','22:00'));$('stncx').classList.toggle('off',!$('c_n').checked);
+  set('c_nr',LS.g('nrain','wx'));set('c_nb',LS.g('nbr','50'));chk('c_dyn',LS.g('eco','1')!=='1');chk('c_fx',LS.g('fx','0')==='1');
+  document.querySelectorAll('.pgck').forEach(x=>{x.checked=pgOn(x.dataset.c,x.dataset.p)});set('rs_wx',rms('wx',12000)/1000);set('rs_nw',rms('nw',18000)/1000);set('rs_tmo',rms('tmo',12000)/1000);set('k20',LS.g('binDay','-1'));set('k21',LS.g('binF_rec',LS.g('binRec','2')));set('k25',LS.g('binF_rub','1'));set('k26',LS.g('binA_rub',''));set('k27',LS.g('binF_food','0'));set('k28',LS.g('binF_gar','0'));set('k29',LS.g('binA_gar',''));set('k22',LS.g('binRecDate',''));set('k23',LS.g('spId',''));spStatus();chk('c_q',LS.g('cardq','1')!=='0');
+  set('c_rs',LS.g('rsnd','wx'));chk('c_rm',LS.g('rmon','1')!=='0'&&!!LS.g('rmt'));$('strmx').classList.toggle('off',!$('c_rm').checked);if($('c_rm').checked)rmQR();set('c_rt',rsType());set('c_rv',LS.g('rsvol','2'));{const e=LS.g('rsend','2');set('c_re',/:/.test(e)?'at':e);set('k_re',/:/.test(e)?e:'01:00');$('stret').style.display=/:/.test(e)?'':'none'}
+  document.querySelectorAll('.st-seg').forEach(s=>segSync(s,true));document.querySelectorAll('.st-stp').forEach(stpSync);stSnap=stConn();stDot()}
+function commit(){clearTimeout(stT);const g=id=>$(id).value,on=id=>$(id).checked?'1':'0';
+  LS.s('at',g('k1').trim());LS.s('fh',g('k3').trim());LS.s('stop',g('k4').trim()||GOS.stop);LS.s('routes',g('k5'));LS.s('walk',g('k7').trim()||'4');
+  const f=g('k8')||'22:00';LS.s('dimOn',$('c_n').checked?f:'');LS.s('dimOn0',f);LS.s('dimOff',g('k9'));LS.s('cmOn',g('k12')||'06:30');LS.s('cmOff',g('k13')||'09:00');dpApply();LS.s('vfav',g('k10').trim());LS.s('vreg',g('k11'));LS.s('vfocus',g('k14')||'1');if(LS.g('vfilt','vct')!==(g('k24')||'vct')){LS.s('vfilt',g('k24')||'vct');VAL.etag='';safe('Valorant',valData)};
+  if(LS.g('nrain','wx')!==(g('c_nr')||'wx')){LS.s('nrain',g('c_nr')||'wx');DM.sig='';if(DM.on)niteSky()}LS.s('nbr',g('c_nb')||'50');if(DM.on)niteRender();LS.s('eco',$('c_dyn').checked?'0':'1');LS.s('fx',on('c_fx'));
+  /* widgets: pages per card (at least one stays on), page times, quote card */
+  const trWas=pgOn('nw','tr');
+  ['wx','nw','tmo'].forEach(c=>{const B=[...document.querySelectorAll('.pgck[data-c="'+c+'"]')];if(!B.some(x=>x.checked))B[0].checked=true;B.forEach(x=>LS.s('pg_'+c+'_'+x.dataset.p,x.checked?'1':'0'))});
+  ['wx','nw','tmo'].forEach(c=>LS.s('rs_'+c,g('rs_'+c)));LS.s('cardq',on('c_q'));LS.s('binDay',g('k20'));LS.s('binRec',g('k21'));LS.s('binF_rec',g('k21'));LS.s('binF_rub',g('k25'));LS.s('binA_rub',g('k26'));LS.s('binF_food',g('k27'));LS.s('binF_gar',g('k28'));LS.s('binA_gar',g('k29'));LS.s('binRecDate',g('k22'));LS.s('spId',g('k23').trim());
+  safe('Widgets',()=>{setItems('wx',wxPages());newsRender();tmRender();areasFix();setTimeout(refitAll,120)});if(!trWas&&pgOn('nw','tr'))news();
+  LS.s('rsnd',g('c_rs')||'wx');LS.s('rmon',on('c_rm'));safe('Phone remote',rmConnect);LS.s('rstype',g('c_rt')||'muffled');LS.s('rsvol',g('c_rv')||'2');LS.s('rsend',g('c_re')==='at'?(g('k_re')||'01:00'):(g('c_re')||'2'));if(DM.n0)rsTimer();safe('Rain sound',rsSync);
+  valFilter();valRender();applyEco();fxSet(FM,FN);fxStart();dimCalc();
+  const cs=stConn();if(cs!==stSnap){stSnap=cs;stopPos=null;buses();stocks(true)}}
+/* pairing: a QR code (drawn by a small library loaded only when this is opened) and a share button */
+function rmQR(){const el=$('strmq'),u=rmLink();if(el.dataset.u===u)return;el.dataset.u=u;el.innerHTML='';
+  const draw=()=>{try{el.innerHTML='';new QRCode(el,{text:u,width:200,height:200,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='Use the button below to send the link.'}};
+  if(window.QRCode)draw();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;sc.onerror=()=>{el.textContent='Use the button below to send the link.'};document.head.appendChild(sc)}}
+$('strms').onclick=async()=>{const u=rmLink();try{if(navigator.share){await navigator.share({title:'Rain remote',url:u});return}}catch(e){return}try{await navigator.clipboard.writeText(u);$('strms').textContent='Link copied'}catch(e){$('strms').textContent='Couldn’t copy here'}};
+$('strmn').onclick=()=>{rmLink(1);$('strmq').dataset.u='';rmQR()};
+const qSave=ms=>{clearTimeout(stT);stT=setTimeout(commit,ms)};
+$('dlg').addEventListener('change',e=>{if(e.target.id==='c_rm'){$('strmx').classList.toggle('off',!e.target.checked);if(e.target.checked){rmLink();rmQR()}}if(e.target.id==='c_n')$('stncx').classList.toggle('off',!e.target.checked);qSave(e.target.type==='checkbox'||e.target.type==='hidden'?40:0)});
+$('dlg').addEventListener('input',e=>{if(e.target.id==='k10')qSave(600)});
+function stDot(){const d=$('stdot');if(d)d.classList.toggle('on',staleSrc().length>0||ERRS.some(x=>Date.now()-x.t<9e5))}
+const stAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
+function stReport(){return srcReport()+'\n\n'+(ERRS.length?'Errors\n'+ERRS.map(e=>stAgo(e.t)+' · '+e.w+': '+e.m).join('\n')+'\n\n':'')+Object.entries(D).filter(([k])=>!/^error/.test(k)).map(([k,v])=>k+': '+v).join('\n')}
+function stDiag(){const el=$('stdg');if(!el)return;
+  const src=Object.values(SRC).map(x=>{const s=x.bad?['bad','Failing since '+hmt(x.bad/1000)]:x.ok?['ok','OK · '+hmt(x.ok/1000)]:['','Not loaded yet'];return '<div class="st-row"><span class="st-l">'+esc(x.n)+'</span><span class="st-v '+s[0]+'">'+esc(s[1])+'</span></div>'}).join('');
+  const msgs=Object.values(SRC).filter(x=>x.bad&&x.msg).map(x=>esc(x.n)+': '+esc(x.msg)).join('<br>');
+  const er=ERRS.length?'<div class="st-g">'+ERRS.slice(0,8).map(e=>'<span class="st-er"><b>'+esc(e.w)+'</b> '+esc(e.m)+'<small>'+stAgo(e.t)+(e.loc?' · '+esc(e.loc):'')+'</small></span>').join('')+'</div><p class="st-f">Errors are caught so one widget never takes down the rest of the page.</p>':'';
+  const det=Object.entries(D).filter(([k])=>!/^error/.test(k));
+  const hb=SYS.hb,hbA=hb?Math.round((Date.now()-Date.parse(hb.t))/6e4):null,sr=(l,v,c='')=>'<div class="st-row"><span class="st-l">'+l+'</span><span class="st-v '+c+'">'+esc(v)+'</span></div>';
+  const sys='<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">System</p><div class="st-g">'+
+    sr('Data loop',hb?'Last beat '+(hbA<1?'just now':dur(hbA)+' ago'):'No heartbeat yet',hb?(hbA>60?'bad':'ok'):'')+
+    (hb?Object.entries(hb.res||{}).map(([k,v])=>sr(esc(k[0].toUpperCase()+k.slice(1)),v==='ok'?'OK':'Failed'+(hb.last&&hb.last[k]?' · '+hmt(Date.parse(hb.last[k])/1000):''),v==='ok'?'ok':'bad')).join(''):'')+
+    sr('Offline copy',SYS.sw==='on'?'On':SYS.sw)+sr('Settings file',SYS.cfg?'glanceos.json · '+hmt(SYS.cfg/1000):'Using built-in defaults')+'</div><p class="st-f"></p>';
+  const h='<div class="st-g">'+src+'</div>'+(msgs?'<p class="st-f">'+msgs+'</p>':'<p class="st-f">Each source is checked every few minutes. A warning appears on the island after 15 minutes of failures.</p>')+
+    sys+
+    (er?'<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">Caught errors</p>'+er:'')+
+    (det.length?'<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">Details</p><div class="st-g">'+det.map(([k,v])=>'<div class="st-row"><span class="st-l st-mono">'+esc(k)+'</span><span class="st-v st-mono" style="word-break:break-all;text-align:right">'+esc(String(v).slice(0,90))+'</span></div>').join('')+'</div><p class="st-f"></p>':'')+
+    '<div class="st-g"><button class="st-act" id="stcp" type="button">Copy report</button>'+(ERRS.length?'<button class="st-act" id="stcl" type="button">Clear error log</button>':'')+'<button class="st-act dn" id="strl" type="button">Reload dashboard</button></div>';
+  if(h!==stDgH){stDgH=h;el.innerHTML=h}stDot()}
+$('stdg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='strl')location.reload();
+  else if(b.id==='stcl'){ERRS.length=0;Object.keys(D).forEach(k=>{if(/^error/.test(k))delete D[k]});stDgH='';stDiag();updRefresh()}
+  else if(b.id==='stcp'){const t=stReport(),ok=()=>{b.textContent='Copied';setTimeout(()=>{b.textContent='Copy report'},1600)};try{navigator.clipboard.writeText(t).then(ok,()=>{b.textContent='Copy not allowed here'})}catch(_){b.textContent='Copy not allowed here'}}});
+function openSet(p){const d=$('dlg');if(d.open){if(p)stShow(p);return}
+  loadSet();stR.classList.toggle('push',!!p&&matchMedia('(max-width:719px)').matches);d.showModal();stShow(p||stPane,true);clearInterval(stDgT);stDgT=setInterval(()=>{if(!d.open){clearInterval(stDgT);return}if(stPane==='diag')stDiag();else stDot()},3000)}
+function closeSet(){const d=$('dlg');if(!d.open||d.classList.contains('closing'))return;commit();d.classList.add('closing');setTimeout(()=>{d.classList.remove('closing');if(d.open)d.close()},REDUCE?0:270)}
+$('sdone').onclick=closeSet;
+$('dlg').addEventListener('cancel',e=>{e.preventDefault();closeSet()});
+let stDown=null;$('dlg').addEventListener('pointerdown',e=>{stDown=e.target});$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&stDown===$('dlg'))closeSet()});
+$('upd').onclick=()=>openSet('diag');
+$('gear').onclick=()=>openSet();$('ngear').onclick=()=>openSet();
+function srcReport(){return Object.values(SRC).map(x=>x.bad?'⚠ '+x.n+': failing since '+hmt(x.bad/1000)+(x.msg?' ('+x.msg+')':''):x.ok?'✓ '+x.n+': OK, last '+hmt(x.ok/1000):'· '+x.n+': not loaded yet').join('\n')}
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{vhFit();setK();areasFix();fxSize();fxStart();refitAll();ilRefreshAll()},200)});
+fxSize();tick();schedTick();ilInit();minuteChecks();
+weather=guard('Weather',weather,'wb');tmRender=guard('Smart stack',tmRender,'tb');stocks=guard('Stocks',stocks);buses=guard('Bus times',buses,'bl');news=guard('News',news,'nb');valData=guard('Valorant',valData,'vgb');valRender=guard('Valorant',valRender,'vgb');quote=guard('Quote',quote,'qb');newsRender=guard('News',newsRender,'nb');wxNotify=guard('Alerts',wxNotify);ilRefresh=guard('Island',ilRefresh);dimCalc=guard('Night screen',dimCalc);niteRender=guard('Night screen',niteRender);tmRender=guard('Tomorrow',tmRender,'tb');
+/* a widget that never produced anything shows a calm "unavailable" card instead of an empty hole */
+const WD=[['wb','Weather'],['bl','Bus times'],['vgb','Valorant'],['nb','News'],['qb','Quote']];
+setTimeout(()=>{const chk=()=>WD.forEach(([b,n])=>{const x=$(b);if(x&&!x.children.length){down(b,n);if(!ERRS.some(e=>e.w===n&&Date.now()-e.t<6e5))logErr(n,'Nothing was drawn after 15 s')}});chk();every(6e4,chk);every(6e4,updRefresh);
+  every(6e4,()=>{const m=nowMin(),d=F5.format(new Date());if(m>=240&&m<250&&LS.g('rld')!==d&&navigator.onLine!==false&&!RS.src&&!$('dlg').open){LS.s('rld',d);location.reload()}})},15000);   /* 4am: a fresh start each night (new version, clean memory), never during rain or with Settings open */
+const later=(f,ms)=>setTimeout(f,ms);   /* every data source starts at a different moment, so work never piles up */
+later(()=>{weather();every(6e5,()=>{if(document.hidden)return;if(DM.on&&(weather.n=(weather.n||0)+1)%2)return;weather()})},300);   /* every 10 min; every 20 at night; not while the screen is off */
+later(()=>{stocks(true);every(12e4,()=>{if(document.hidden)return;if(!DM.on)stocks();else if(MKT_OPEN&&Date.now()-LSTK>=29e4)stocks(true)})},1700);
+later(()=>{buses().then(busLoop,busLoop)},3100);
+later(()=>{news();every(9e5,()=>{if(!document.hidden&&!DM.on)news()})},4500);   /* not while the night screen is up (it refreshes when you wake it) */
+/* smart stack: Spotify every 8 s while playing (30 s otherwise), the progress line each second, videos every 15 min, and a minute tick for bin/washing windows */
+later(()=>{spReturn().catch(e=>logErr('Spotify',e)).finally(()=>{spStatus();tmRender()});ytLoad();every(1000,()=>{if(document.hidden||DM.on)return;spPoll();spTick()});every(6e4,()=>{if(document.hidden||DM.on)return;ytLoad();safe('Smart stack',tmRenderTx)})},2500);
+$('spgo').onclick=()=>safe('Spotify',spConnect);$('spcp').onclick=()=>{try{navigator.clipboard.writeText(SPR).then(()=>{$('spcp').textContent='Copied'},()=>{})}catch(e){}};$('spno').onclick=()=>safe('Spotify',spForget);
+const vNext=()=>VAL.live.length||VAL.up.some(m=>m.ts-Date.now()<12*6e4&&m.ts-Date.now()>-6e4)?6e4:3e5;
+let vTm;const vLoop=()=>{clearTimeout(vTm);vTm=setTimeout(async()=>{if(!document.hidden&&!DM.on)await valData();vLoop()},vNext())};
+later(()=>{valData();vLoop()},350);
+/* ---------- GlanceOS system: glanceos.json, the data loop heartbeat, the offline layer ---------- */
+const SYS={cfg:0,hb:null,sw:'Starting'};
+const sysCfg=()=>fetch('glanceos.json?t='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
+  for(const k of ['stop','routes'])if(typeof j[k]==='string'&&j[k].trim())GOS[k]=j[k].trim();if(j.walk!=null&&isFinite(j.walk))GOS.walk=String(j.walk);
+  if(typeof j.offline==='boolean')GOS.offline=j.offline;if(j.flags&&typeof j.flags==='object')GOS.flags=j.flags;SYS.cfg=Date.now()}).catch(()=>{});
+const sysBeat=()=>fetch('data/heartbeat.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SYS.hb=j;
+  const age=Math.round((Date.now()-Date.parse(j.t))/6e4),bad=Object.entries(j.res||{}).filter(([,v])=>v!=='ok').map(([k])=>k);
+  if(!(age>=0))return;if(age>60)srcBad('loop','last ran '+dur(age)+' ago; check the GitHub Action');else if(bad.length)srcBad('loop',bad.join(', ')+' failed on the last pass');else srcOk('loop')}).catch(e=>srcBad('loop',e.message));
+/* offline: a service worker keeps the last good copy of the page and its data, so a Wi-Fi drop shows slightly old data instead of a blank screen.
+   Set "offline": false in glanceos.json to switch it off; that also removes it from the iPad. */
+const sysSW=()=>{try{const n=navigator.serviceWorker;if(!n||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
+  if(GOS.offline)n.register('sw.js').then(()=>{SYS.sw='on'},e=>{SYS.sw='Failed: '+e.message});
+  else n.getRegistrations().then(rs=>{rs.forEach(r=>r.unregister());SYS.sw='Off (glanceos.json)';if(window.caches)caches.keys().then(ks=>ks.filter(k=>k.startsWith('glanceos')).forEach(k=>caches.delete(k)))})}catch(e){SYS.sw='Failed: '+e.message}};
+later(()=>{sysCfg().finally(sysSW);sysBeat();every(6e5,()=>{if(document.hidden)return;sysBeat();sysCfg()})},5500);
+/* the brand fonts load from fonts/: once they're in, re-measure everything that fits text to its box */
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>later(()=>{safe('Fonts',()=>{clkFit();svFit();lvFit();ilRefreshAll()})},50));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){fxStop()}else{fxStart();tick();later(buses,500);later(()=>stocks(),1700);later(weather,2900);later(valData,4100)}});

@@ -37,7 +37,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch()
     for lab,w,hh,mode in [('L',1112,834,'day'),('L',1112,834,'am'),('P',834,1112,'day')]:
-      pg=await b.new_page(viewport={'width':w,'height':hh});errs=[]
+      pg=await b.new_page(service_workers='block',viewport={'width':w,'height':hh});errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e)))
       await pg.route('**/*',route);await pg.goto('https://ipad.test/index.html')
       ls={'at':'x','dimOn':''};ls.update({'cmOn':'00:00','cmOff':'23:59'} if mode=='am' else {'cmOn':'05:00','cmOff':'05:01'})

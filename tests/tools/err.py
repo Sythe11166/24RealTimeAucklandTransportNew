@@ -7,7 +7,7 @@ from playwright.async_api import async_playwright
 
 async def main():
   async with async_playwright() as p:
-    b=await p.chromium.launch();pg=await b.new_page();errs=[]
+    b=await p.chromium.launch();pg=await b.new_page(service_workers='block');errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('c:'+m.text) if m.type=='error' else None)
     async def h(r):
       u=r.request.url

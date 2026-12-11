@@ -1,0 +1,129 @@
+/* ---------- core helpers (formatters are created once: Intl construction is expensive) ---------- */
+const TZ='Pacific/Auckland',$=id=>document.getElementById(id),arr=x=>x==null?[]:Array.isArray(x)?x:[x],REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const F1=new Intl.DateTimeFormat('en-NZ',{timeZone:TZ,hourCycle:'h12',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'2-digit',second:'2-digit'}),F2=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}),F3=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),F4=new Intl.DateTimeFormat('en-NZ',{timeZone:TZ,hour:'numeric',minute:'2-digit'}),F5=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}),F6=new Intl.DateTimeFormat('en-NZ',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'});
+const prt=(F,d)=>Object.fromEntries(F.formatToParts(d||new Date()).map(x=>[x.type,x.value]));
+const aklParts=()=>prt(F1),nowMin=()=>{const p=prt(F2);return (+p.hour%24)*60+ +p.minute+ +p.second/60};
+/* links from outside data may only be normal web addresses (blocks javascript: and data: tricks) */
+const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
+const hmt=t=>F4.format(new Date(t*1000)).replace(/\s/g,'').toLowerCase();
+const fmtM=t=>{const h=Math.floor(t/60);return (h%12||12)+':'+String(Math.round(t%60)).padStart(2,'0')+(h<12?'am':'pm')};
+const dur=m=>{m=Math.max(0,Math.round(m));return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const LS={g(k,d=''){try{return localStorage.getItem(k)??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* Silas has moved off the iPad: clear anything it saved here (its PC link code, Spotify tokens, reminders) */
+try{Object.keys(localStorage).filter(k=>k.startsWith('as_')||k==='n_silas').forEach(k=>localStorage.removeItem(k))}catch(e){}
+/* glanceos.json: public, non-secret defaults (stop, routes, walk, flags). Your own Settings always win; keys never live there */
+const GOS={stop:'8274',routes:'24R,24B',walk:'4',offline:true,flags:{}};
+const flag=k=>!!(GOS.flags&&GOS.flags[k]);
+const cfg=()=>({at:LS.g('at'),fh:LS.g('fh'),walk:LS.g('walk',GOS.walk),stop:LS.g('stop',GOS.stop),routes:LS.g('routes',GOS.routes)});
+const SRC={weather:{n:'Weather'},bus:{n:'Bus times'},stocks:{n:'Stocks'},news:{n:'News'},valorant:{n:'Valorant data'},loop:{n:'Data loop'}};
+const srcOk=k=>{const x=SRC[k];x.ok=Date.now();x.bad=0;x.msg=''},srcBad=(k,m)=>{const x=SRC[k];if(!x.bad)x.bad=Date.now();x.msg=m};
+/* stale: failing for 15+ minutes, or last good data older than it should be (bus only while the bus card is in use) */
+const MAXAGE={weather:36*6e4,bus:5*6e4,news:50*6e4,valorant:25*6e4};
+const staleSrc=()=>Object.entries(SRC).filter(([k,x])=>(x.bad&&Date.now()-x.bad>=9e5)||(x.ok&&MAXAGE[k]&&Date.now()-x.ok>MAXAGE[k]&&!(k==='bus'&&(DM.on||!cfg().at)))).map(([k,x])=>({...x,k,age:x.ok?Math.round((Date.now()-x.ok)/6e4):null}));
+const DPR={k:'',force:0,n:0,t:0};
+const IS={W:null,svc:[],next:null,qs:[],qerr:'',mk:{open:false,txt:'US market'},alerts:[],news:[]},D={};
+/* ---------- error boundary: a failing widget is logged to Diagnostics and never takes the rest of the page with it ---------- */
+const ERRS=[];
+/* measure what 100vh, the safe areas and the window really are, and use 100vh only when it's the known
+   status-bar-sized shortfall (never more than 64px, so it can't push the island off screen like a guess could) */
+const STANDALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+function vhFit(){try{const p=document.createElement('div');p.style.cssText='position:fixed;top:0;left:0;width:0;height:100vh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;box-sizing:content-box';document.body.appendChild(p);
+  const vh=p.clientHeight-(parseFloat(getComputedStyle(p).paddingTop)||0)-(parseFloat(getComputedStyle(p).paddingBottom)||0),st=parseFloat(getComputedStyle(p).paddingTop)||0,sb=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
+  /* settle, never flip-flop: once the fix is on for this orientation it stays on (filling the gap can itself make iPadOS
+     report a different height, which used to switch it off and on again), and nothing is touched unless the number changes */
+  const gap=Math.round(vh-innerHeight),ori=innerWidth>innerHeight?'l':'p',R=vhFit.r||(vhFit.r={});if(R.ori!==ori){R.ori=ori;R.on=false;R.h=0}
+  const on=STANDALONE&&(R.on||(gap>2&&gap<=64)),h=Math.round(on?Math.max(vh,R.h||0):innerHeight);R.on=on;
+  if(on&&R.h&&Math.abs(h-R.h)<=2)return;R.h=on?h:0;const el=document.documentElement;el.classList.toggle('vhfit',on);if(el.style.getPropertyValue('--vhfit')!==h+'px')el.style.setProperty('--vhfit',h+'px');
+  D['screen fit']=(STANDALONE?'Home Screen app':'Safari')+' · window '+innerWidth+'×'+innerHeight+' · 100vh '+Math.round(vh)+' · screen '+screen.width+'×'+screen.height+' · safe area top '+st+' bottom '+sb+' · '+(on?'filled '+gap+'px gap':gap>64?'gap '+gap+'px too big, left alone':'no gap')}catch(e){}}
+vhFit();[60,250,700,1500,3000,6000].forEach(t=>setTimeout(vhFit,t));   /* iPadOS reports the wrong height for a moment after launch */
+addEventListener('pageshow',()=>{vhFit();setTimeout(vhFit,400)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){vhFit();setTimeout(vhFit,500)}});
+addEventListener('orientationchange',()=>setTimeout(vhFit,350));
+function logErr(w,e){try{const m=String((e&&e.message)||e||'Unknown error').slice(0,160),loc=String((e&&e.stack)||'').split('\n').find(l=>/:\d+:\d+/.test(l))||'';ERRS.unshift({t:Date.now(),w,m,loc:loc.trim().replace(/^.*\//,'').slice(-40)});ERRS.length=Math.min(ERRS.length,30);D['error · '+w]=m;isoon()}catch(_){}}
+const safe=(w,f)=>{try{return f()}catch(e){logErr(w,e)}};
+/* one calm empty state for everything that's loading, missing a key, unavailable or simply has nothing to show */
+const ESI={key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></svg>',
+  load:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" opacity=".3"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/></svg>',
+  off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.3 1.3A3.8 3.8 0 0 1 17 18.5z"/><path d="M12 10.5v3.5M12 16.3v.2"/></svg>',
+  quiet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 4 4 9-9"/></svg>'};
+const ES=(k,t,sub)=>'<div class="es es-'+k+'"><i>'+ESI[k]+'</i><b>'+esc(t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>';
+const down=(box,w)=>{const b=box&&$(box);if(b&&!b.children.length)b.innerHTML='<div class="wdn"><b>'+w+' unavailable</b><small>Details in Diagnostics</small></div>'};
+const guard=(w,f,box)=>function(){try{const r=f.apply(this,arguments);return r&&typeof r.then==='function'?r.catch(e=>{logErr(w,e);down(box,w)}):r}catch(e){logErr(w,e);down(box,w)}};
+/* no request may hang forever: anything without its own deadline gives up after 20 s, so a stuck connection can't freeze a card */
+{const F=window.fetch.bind(window);window.fetch=(u,o)=>{o=o||{};if(o.signal||typeof AbortController!=='function')return F(u,o);const c=new AbortController(),t=setTimeout(()=>c.abort(),2e4);return F(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))}}
+/* an image that fails to load never shows the browser's broken-picture icon: team logos fall back to the VCT mark (kept on this site), anything else just hides */
+document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;if(t.classList.contains('tb')&&!t.dataset.fb){t.dataset.fb=1;t.classList.remove('ev');t.classList.add('fbk');t.src='icons/vct-mark.png';return}t.style.visibility='hidden';D['images that failed']=(D['images that failed']|0)+1},true);
+addEventListener('error',e=>logErr('Page',e.error||e.message));addEventListener('unhandledrejection',e=>logErr('Background task',e.reason));
+let BUSY=0,LR=0,isoQ=0;const _fetch=window.fetch.bind(window);
+const isoon=()=>{if(!isoQ)isoQ=requestAnimationFrame(()=>{isoQ=0;updRefresh()})};
+window.fetch=(...a)=>{BUSY++;isoon();return _fetch(...a).then(r=>{if(r.ok)LR=Date.now();netSet(true);return r},e=>{if(e instanceof TypeError)netProbe();throw e}).finally(()=>{BUSY--;isoon()})};
+/* ---------- connection health: a failed request triggers one tiny check of this page's own address (no CORS, no third party).
+   Only when that also fails is the connection marked down; while down it re-checks every 30 s. Nothing runs while all is well. ---------- */
+const NET={up:true,since:0,drops:[],pr:0,t:0};
+function netSet(up){if(up===NET.up)return;NET.up=up;const n=Date.now();
+  if(!up){NET.since=n;NET.drops.unshift({t:n});NET.drops.length=Math.min(NET.drops.length,12);clearInterval(NET.t);NET.t=setInterval(netProbe,3e4)}
+  else{clearInterval(NET.t);const d=NET.drops[0];if(d&&!d.e)d.e=n;
+    if(n-NET.since>45e3){setTimeout(()=>{weather();buses();news();valData()},800)}}   /* back online after a real drop: refresh everything once */
+  D.connection=(up?'online':'offline since '+hmt(n/1000))+(NET.drops.length?' · '+NET.drops.length+' drop'+(NET.drops.length>1?'s':'')+' this session, last '+hmt(NET.drops[0].t/1000)+(NET.drops[0].e?' for '+dur((NET.drops[0].e-NET.drops[0].t)/6e4):''):'');
+  isoon()}
+function netProbe(){if(NET.pr)return;NET.pr=1;
+  if(navigator.onLine===false){NET.pr=0;netSet(false);return}
+  _fetch(location.pathname+'?ping='+Date.now(),{method:'HEAD',cache:'no-store'}).then(()=>netSet(true),()=>netSet(false)).finally(()=>{NET.pr=0})}
+addEventListener('offline',()=>netSet(false));addEventListener('online',netProbe);
+
+/* ---------- rotators (with slide transitions) + auto-fit ---------- */
+function fitBox(id,max,min=10){max*=SK;min*=SK;const b=$(id),l=b.lastElementChild,f=l&&l.querySelector('.fit');if(!f)return;let s=max;f.style.fontSize=s+'px';while(s>min&&f.scrollHeight>b.clientHeight+1){s-=1;f.style.fontSize=s+'px'}}
+const SK=1,setK=()=>{};
+const RT={};
+const fitOf=k=>RT[k].o.fit*(k==='nw'&&LS.g('cardq','1')==='0'?1.4:1);   /* news gets bigger text when it also has the quote's space */
+/* bus rows always fit: pills that don't fit on the one line are left out whole (never cut), then a two-line destination
+   drops to one, then the row's text steps down until everything is inside. Runs after every draw and whenever a row changes size. */
+function clkFit(){const t=$('tclk'),m=t&&t.querySelector('.tckm');if(!m||!m.clientHeight)return;let k=1;t.style.setProperty('--ck',1);
+  const over=()=>m.scrollHeight>m.clientHeight||$('dt').scrollHeight>$('dt').clientHeight+1||[...$('dt').children].some(e=>e.scrollWidth>e.clientWidth+1);
+  while(over()&&k>.6){k-=.04;t.style.setProperty('--ck',k.toFixed(2))}}
+function svFit(){document.querySelectorAll('#bl .svi').forEach(v=>{v.classList.remove('h1');v.style.setProperty('--k',1);
+  const pls=v.querySelector('.pls'),P=pls?[...pls.children]:[];P.forEach(p=>p.classList.remove('gone'));
+  const fits=()=>{const r=v.getBoundingClientRect(),cs=getComputedStyle(v),pb=parseFloat(cs.paddingBottom)||0,pr=parseFloat(cs.paddingRight)||0;return [...v.querySelectorAll('.sv1,.pls,.pls>*:not(.gone),.mn2,.saw,.hs')].every(e=>{const q=e.getBoundingClientRect();return !q.height||(q.bottom<=r.bottom-pb*.6+.5&&q.right<=r.right-pr*.5+.5)})};
+  const wrapped=()=>P.some(p=>p.offsetTop>P[0].offsetTop+2||p.getBoundingClientRect().right>pls.getBoundingClientRect().right+1);
+  const prune=()=>{if(!P.length)return;pls.classList.remove('short');if(wrapped())pls.classList.add('short');const top=P[0].offsetTop;   /* first the scheduled time goes, then whole pills from the end */for(let i=P.length-1;i>0;i--)if(P[i].offsetTop>top+2||P[i].getBoundingClientRect().right>pls.getBoundingClientRect().right+1)P[i].classList.add('gone')};
+  prune();if(fits())return;v.classList.add('h1');prune();let k=1;while(!fits()&&k>.62){k-=.05;v.style.setProperty('--k',k.toFixed(2));P.forEach(p=>p.classList.remove('gone'));prune()}
+  if(!fits())logErr('Bus card','a row still overflows at '+v.clientWidth+'×'+v.clientHeight)})}
+const svRO=typeof ResizeObserver==='function'?new ResizeObserver(()=>{clearTimeout(svRO.t);svRO.t=setTimeout(()=>safe('Bus fit',svFit),60)}):null;
+const refitAll=()=>{safe('Bus fit',svFit);safe('Clock fit',clkFit);['nw'].forEach(k=>{const r=RT[k];if(r&&r.o.fit)fitBox(r.box,fitOf(k))});fitBox('qb',26)};
+/* how long each card shows a page: Settings > Widgets can change it (seconds, saved as rs_<card>) */
+const rms=(key,d)=>{const s=+LS.g('rs_'+key,'');return s>=3&&s<=120?s*1000:d};
+/* every card shares one once-a-second check (one timer instead of one per card); a page moves on once it has been up for its time */
+/* one heartbeat for the whole page: card rotation each second, and every repeating job (data refreshes, the bus countdown,
+   Spotify, the stack) hangs off it instead of keeping a timer of its own, so the iPad wakes up once a second at most */
+const EV=[],every=(ms,f)=>{EV.push({ms,f,nx:Date.now()+ms})};
+function beat(){rotTick();const n=Date.now();for(const e of EV)if(n>=e.nx){e.nx=n+e.ms;try{e.f()}catch(x){logErr('timer',x)}}}
+setInterval(beat,1000);
+function rotor(key,box,dots,render,ms,o){RT[key]={i:0,items:[],box,dots,render,o:o||{},ms};if(o&&o.tr)$(box).classList.add(o.tr)}
+function rotTick(){if(document.hidden||DM.on)return;for(const key in RT){if((key==='nw'&&TK.on)||(key==='tmo'&&!$('tmo').offsetParent))continue;
+  const R=RT[key];if(R.items.length<2)continue;const base=Math.max(rms(key,R.ms),R.o.dwell?R.o.dwell(R.items[R.i]):0),calm=Date.now()-(R.chg||0)>base*R.items.length?2:1,need=base*calm;   /* nothing new for a full round: each page stays twice as long */if(Date.now()-(R.at||0)<need-400)continue;
+  safe(key==='vg'?'Valorant':key==='nw'?'News':'Page',()=>step(key,1))}}
+function setItems(key,items,quiet){const r=RT[key],s=JSON.stringify(items);if(r.s===s)return;r.chg=Date.now();const same=r.items.length===items.length;
+  if(quiet&&same&&r.items[r.i]&&items[r.i]&&r.items[r.i].t===items[r.i].t){const f=[...$(r.box).children].filter(o=>o.classList.contains('fi')&&!o.classList.contains('out')).pop();if(f){r.s=s;r.items=items;f.classList.add('q');const h=r.render(items[r.i],r.i,items.length);if(r.o.morph)r.o.morph(f,h);else f.innerHTML=h;return}}
+  r.s=s;r.items=items;r.i=same?Math.min(r.i,items.length-1):0;paint(key)}
+function step(key,d){const r=RT[key];if(r.items.length>1){r.i=(r.i+d+r.items.length)%r.items.length;paint(key)}}
+function swapIn(boxId,html){const box=$(boxId);[...box.children].forEach(o=>{if(!o.classList.contains('fi'))return;if(o.classList.contains('out'))o.remove();else{o.classList.add('out');setTimeout(()=>o.remove(),1100)}});const n=document.createElement('div');n.className='fi';n.innerHTML=html;box.appendChild(n);return n}
+function paint(key){
+  const r=RT[key],it=r.items[r.i];if(it===undefined)return;const box=$(r.box);r.at=Date.now();
+  [...box.children].forEach(o=>{if(!o.classList.contains('fi'))return;if(o.classList.contains('out'))o.remove();else{o.classList.add('out');setTimeout(()=>o.remove(),1100)}});
+  const n=document.createElement('div');n.className='fi';n.innerHTML=r.render(it,r.i,r.items.length);box.appendChild(n);
+  $(r.dots).innerHTML=r.items.length>1?r.items.map((_,k)=>'<i'+(k===r.i?' class="on"':'')+'></i>').join(''):'';
+  if(r.o.fit)fitBox(r.box,fitOf(key));
+  if(r.o.show)safe('Page',()=>r.o.show(it));
+}
+
+/* ---------- quotes with meaning ---------- */
+const Q=[["We suffer more often in imagination than in reality.","Seneca","Most of what we dread never happens. Worry rehearses pain in advance, so meet each problem when it actually arrives."],["The unexamined life is not worth living.","Socrates","A life on autopilot misses its point. Question your habits, beliefs and choices so you live on purpose."],["What stands in the way becomes the way.","Marcus Aurelius","Obstacles aren’t detours from the path, they are the path. Treat each setback as material to work with."],["It is not that we have a short time to live, but that we waste much of it.","Seneca","Life is long enough if used well. The real loss is the hours we hand to distraction and delay."],["Nothing endures but change.","Heraclitus","Everything is in motion, so clinging to how things were causes suffering. Adapting is the only stable strategy."],["He who has a why to live can bear almost any how.","Friedrich Nietzsche","A strong purpose makes hardship bearable. Know what you’re living for and the difficulty weighs less."],["Man is condemned to be free.","Jean-Paul Sartre","You can’t escape choosing, so you own the consequences. Even not choosing is a choice."],["The only thing I know is that I know nothing.","Socrates","Wisdom starts with admitting the limits of what you know. Humility keeps you curious and teachable."],["Happiness depends upon ourselves.","Aristotle","Contentment comes from how we act and think, not from luck. Cultivate good habits and character."],["We are what we repeatedly do. Excellence, then, is not an act, but a habit.","Will Durant, on Aristotle","Greatness is built from small daily practices, not one heroic moment. Your routines shape who you become."],["Man is the measure of all things.","Protagoras","Truth and value are judged from human experience and perspective. It invites us to take other viewpoints seriously."],["Wonder is the feeling of a philosopher, and philosophy begins in wonder.","Plato","Curiosity is where deep thinking starts. Stay amazed by ordinary things and the questions keep coming."],["Life must be understood backwards, but it must be lived forwards.","Søren Kierkegaard","Only in hindsight does the pattern make sense, yet you must decide before you know. Act despite uncertainty."],["People are disturbed not by things, but by the views they take of them.","Epictetus","It’s our judgement of events, not the events, that upsets us. Change the interpretation and the distress shrinks."],["The soul becomes dyed with the colour of its thoughts.","Marcus Aurelius","What you repeatedly think shapes your character. Guard your thinking like you’d guard your diet."],["When we are no longer able to change a situation, we are challenged to change ourselves.","Viktor Frankl","Some circumstances can’t be fixed, but our response always can. Growth often begins where control ends."],["I think, therefore I am.","René Descartes","Even if everything else can be doubted, the act of doubting proves a thinker exists. It’s a foundation for certainty."],["Whereof one cannot speak, thereof one must be silent.","Ludwig Wittgenstein","Some things lie beyond what words can clearly say. Be honest about where language and knowledge stop."],["The limits of my language mean the limits of my world.","Ludwig Wittgenstein","What we can name shapes what we can think. A richer vocabulary widens how much of life you can perceive."],["He who fights with monsters should be careful lest he thereby become a monster.","Friedrich Nietzsche","Long battles with something ugly can change you. Watch that fighting an enemy doesn’t make you resemble them."],["It is not the man who has too little, but the man who craves more, that is poor.","Seneca","Wealth is about wanting, not having. Endless desire leaves you poor at any income."],["Waste no more time arguing about what a good man should be. Be one.","Marcus Aurelius","Stop debating virtue and practise it. Character shows in actions, not opinions."],["Freedom is secured not by the fulfilling of one’s desires, but by the removal of desire.","Epictetus","Chasing every want makes you its servant. Wanting less is a faster route to being free."],["Hope is a good breakfast, but it is a bad supper.","Francis Bacon","Optimism fuels a start but can’t sustain the finish. Pair hope with plans and results."],["Attention is the rarest and purest form of generosity.","Simone Weil","Truly focusing on someone, without fixing or judging, is a real gift. Presence costs more than money."],["One must imagine Sisyphus happy.","Albert Camus","Even endless, repetitive effort can hold meaning if you embrace it. Find purpose in the doing, not only the outcome."],["The journey of a thousand miles begins with a single step.","Laozi","Big goals feel overwhelming until you start. Begin with the next small, concrete action."],["Knowing others is intelligence; knowing yourself is true wisdom.","Laozi","Understanding people is clever, but understanding your own motives is deeper. Self-knowledge guides every other decision."],["Real knowledge is to know the extent of one’s ignorance.","Confucius","Knowing what you don’t know marks a true expert. It prevents overconfidence and invites learning."],["Do not weep; do not wax indignant. Understand.","Baruch Spinoza","Rather than react with anger or grief, look for causes. Understanding brings calm and better responses."],["All of humanity’s problems stem from man’s inability to sit quietly in a room alone.","Blaise Pascal","We chase distraction to avoid our own thoughts. Learning to be still can solve more than constant busyness."],["You could leave life right now. Let that determine what you do and say and think.","Marcus Aurelius","Remembering life is finite sharpens priorities. Act today as though it counts, because it does."],["Do not spoil what you have by desiring what you have not.","Epicurus","Dwelling on what’s missing dulls what’s already good. Practise gratitude for what you have now."],["Dare to know! Have the courage to use your own understanding.","Immanuel Kant","Don’t outsource your thinking to authorities or the crowd. Reason for yourself, even when it’s uncomfortable."]];
+let qKey=null,qOff=0;
+const qCur=()=>{const p=aklParts(),day=Math.floor(Date.UTC(+p.year,+p.month-1,+p.day)/864e5),slot=day*8+Math.floor(nowMin()/180);return Q[(((slot+qOff)*7)%Q.length+Q.length)%Q.length]};
+function quote(force){
+  const p=aklParts(),day=Math.floor(Date.UTC(+p.year,+p.month-1,+p.day)/864e5),slot=day*8+Math.floor(nowMin()/180),k=slot+'|'+qOff;
+  if(k===qKey&&!force)return;qKey=k;
+  const q=Q[(((slot+qOff)*7)%Q.length+Q.length)%Q.length];
+  $('qb').classList.add('tr-rise');swapIn('qb','<div class="fit"><p class="qt">“'+esc(q[0])+'”</p><div class="qa">'+esc(q[1])+'</div><p class="qm"><b>Meaning</b>'+esc(q[2])+'</p></div>');fitBox('qb',26);
+}
+

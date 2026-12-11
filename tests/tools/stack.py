@@ -23,7 +23,7 @@ async def main():
       await r.abort()
     errs=[]
     for lab,w,hh in [('L',1112,834),('P',834,1112)]:
-      pg=await b.new_page(viewport={'width':w,'height':hh},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)));await pg.clock.install();await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
+      pg=await b.new_page(service_workers='block',viewport={'width':w,'height':hh},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)));await pg.clock.install();await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
       await pg.evaluate("()=>{localStorage.setItem('dimOn','');localStorage.setItem('cmOn','05:00');localStorage.setItem('cmOff','05:01');LS.s('at','x')}");await pg.reload();await pg.wait_for_timeout(3000)
       await pg.evaluate(SETUP);await pg.wait_for_timeout(500)
       shot=lambda n:pg.locator('#tmo').screenshot(path=OUT+f'/st_{lab}_{n}.png')

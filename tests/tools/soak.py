@@ -13,7 +13,7 @@ async def main():
         pth=ROOT+u.split('https://ipad.test/')[1].split('?')[0]
         await (r.fulfill(path=pth) if os.path.exists(pth) else r.fulfill(status=404,body=''));return
       await r.abort()
-    pg=await b.new_page(viewport={'width':1112,'height':834});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg=await b.new_page(service_workers='block',viewport={'width':1112,'height':834});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.clock.install();await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
     await pg.evaluate("()=>{localStorage.setItem('dimOn','23:30');localStorage.setItem('dimOff','05:30');localStorage.setItem('at','x');localStorage.setItem('rld',F5.format(new Date()))}")
     await pg.reload();await pg.clock.run_for(5000)
