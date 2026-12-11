@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T08:20:55.104Z",
+ "updated": "2026-12-11T08:22:33.660Z",
  "live": [
   {
    "id": "795972",
@@ -409,7 +409,7 @@
    "mp": [
     {
      "n": "Abyss",
-     "a": 3,
+     "a": 4,
      "b": 1,
      "st": "l"
     },
@@ -474,19 +474,19 @@
      {
       "n": "endoist",
       "k": 7,
-      "d": 3,
+      "d": 4,
       "a": 1,
       "ag": "waylay",
-      "kast": 100,
+      "kast": 80,
       "hs": 36,
       "fk": 1,
-      "fd": 0
+      "fd": 1
      },
      {
       "n": "doffy",
       "k": 6,
-      "d": 3,
-      "a": 2,
+      "d": 4,
+      "a": 3,
       "ag": "yoru",
       "kast": 100,
       "hs": 42,
@@ -495,12 +495,23 @@
      },
      {
       "n": "canady",
-      "k": 3,
+      "k": 4,
       "d": 2,
       "a": 0,
       "ag": "sova",
-      "kast": 75,
+      "kast": 80,
       "hs": 40,
+      "fk": 0,
+      "fd": 0
+     },
+     {
+      "n": "Surf",
+      "k": 2,
+      "d": 3,
+      "a": 1,
+      "ag": "omen",
+      "kast": 60,
+      "hs": 0,
       "fk": 0,
       "fd": 0
      },
@@ -510,21 +521,10 @@
       "d": 3,
       "a": 2,
       "ag": "astra",
-      "kast": 75,
+      "kast": 80,
       "hs": 33,
       "fk": 1,
       "fd": 1
-     },
-     {
-      "n": "Surf",
-      "k": 1,
-      "d": 3,
-      "a": 1,
-      "ag": "omen",
-      "kast": 75,
-      "hs": 0,
-      "fk": 0,
-      "fd": 0
      }
     ],
     "b": [
@@ -535,7 +535,7 @@
       "a": 0,
       "ag": "breach",
       "kast": 100,
-      "hs": 43,
+      "hs": 38,
       "fk": 0,
       "fd": 0
      },
@@ -545,7 +545,7 @@
       "d": 4,
       "a": 2,
       "ag": "tejo",
-      "kast": 100,
+      "kast": 80,
       "hs": 31,
       "fk": 1,
       "fd": 0
@@ -556,31 +556,31 @@
       "d": 4,
       "a": 1,
       "ag": "astra",
-      "kast": 75,
+      "kast": 80,
       "hs": 50,
       "fk": 0,
       "fd": 0
      },
      {
       "n": "Nia",
-      "k": 1,
-      "d": 4,
+      "k": 2,
+      "d": 5,
       "a": 2,
       "ag": "waylay",
-      "kast": 50,
-      "hs": 38,
+      "kast": 40,
+      "hs": 33,
       "fk": 0,
       "fd": 2
      },
      {
       "n": "deviceHP",
-      "k": 1,
-      "d": 5,
+      "k": 2,
+      "d": 6,
       "a": 1,
       "ag": "brimstone",
-      "kast": 50,
+      "kast": 40,
       "hs": 50,
-      "fk": 1,
+      "fk": 2,
       "fd": 1
      }
     ]
@@ -609,6 +609,11 @@
     [
      "a",
      "e",
+     "t"
+    ],
+    [
+     "a",
+     "b",
      "t"
     ]
    ],
@@ -7805,72 +7810,6 @@
  "xl": [],
  "xu": [
   {
-   "id": "800255",
-   "a": "FUT Esports",
-   "b": "Aurora Gaming",
-   "sa": "–",
-   "sb": "–",
-   "ev": "Project Blender 2026",
-   "ph": "Phase 3–Quarterfinals",
-   "ts": 1796977200000,
-   "url": "https://www.vlr.gg/800255/fut-esports-vs-aurora-gaming-project-blender-2026-qf"
-  },
-  {
-   "id": "800254",
-   "a": "Eintracht Frankfurt",
-   "b": "Mandatory",
-   "sa": "–",
-   "sb": "–",
-   "ev": "Project Blender 2026",
-   "ph": "Phase 3–Quarterfinals",
-   "ts": 1796977200000,
-   "url": "https://www.vlr.gg/800254/eintracht-frankfurt-vs-mandatory-project-blender-2026-qf"
-  },
-  {
-   "id": "800252",
-   "a": "CGN Esports",
-   "b": "Team Liquid",
-   "sa": "–",
-   "sb": "–",
-   "ev": "Project Blender 2026",
-   "ph": "Phase 3–Quarterfinals",
-   "ts": 1796977200000,
-   "url": "https://www.vlr.gg/800252/cgn-esports-vs-team-liquid-project-blender-2026-qf"
-  },
-  {
-   "id": "800253",
-   "a": "BBL Esports",
-   "b": "Gentle Mates",
-   "sa": "–",
-   "sb": "–",
-   "ev": "Project Blender 2026",
-   "ph": "Phase 3–Quarterfinals",
-   "ts": 1796977200000,
-   "url": "https://www.vlr.gg/800253/bbl-esports-vs-gentle-mates-project-blender-2026-qf"
-  },
-  {
-   "id": "799229",
-   "a": "Nongshim RedForce",
-   "b": "Rex Regum Qeon",
-   "sa": "–",
-   "sb": "–",
-   "ev": "Gwangju Esports Series Asia 2026",
-   "ph": "Main Event–Day 1",
-   "ts": 1796977200000,
-   "url": "https://www.vlr.gg/799229/nongshim-redforce-vs-rex-regum-qeon-gwangju-esports-series-asia-2026-d1"
-  },
-  {
-   "id": "799230",
-   "a": "Gen.G",
-   "b": "QT DIG∞",
-   "sa": "–",
-   "sb": "–",
-   "ev": "Gwangju Esports Series Asia 2026",
-   "ph": "Main Event–Day 1",
-   "ts": 1796977200000,
-   "url": "https://www.vlr.gg/799230/gen-g-vs-qt-dig-gwangju-esports-series-asia-2026-d1"
-  },
-  {
    "id": "797973",
    "a": "All Gamers",
    "b": "Team Vitality",
@@ -7879,7 +7818,11 @@
    "ev": "Radiant International Invitational 2026",
    "ph": "Main Event–Semifinals",
    "ts": 1796979600000,
-   "url": "https://www.vlr.gg/797973/all-gamers-vs-team-vitality-radiant-international-invitational-2026-main-event-sf"
+   "url": "https://www.vlr.gg/797973/all-gamers-vs-team-vitality-radiant-international-invitational-2026-main-event-sf",
+   "tid": [
+    "/team/1119/all-gamers",
+    "/team/2059/team-vitality"
+   ]
   },
   {
    "id": "799364",
@@ -7912,7 +7855,77 @@
    "ev": "Red Bull Home Ground 2026",
    "ph": "Main Event–Day 2",
    "ts": 1797012000000,
-   "url": "https://www.vlr.gg/799369/shopify-rebellion-black-vs-loud-red-bull-home-ground-2026-d2"
+   "url": "https://www.vlr.gg/799369/shopify-rebellion-black-vs-loud-red-bull-home-ground-2026-d2",
+   "tid": [
+    "/team/9353/shopify-rebellion-black",
+    "/team/6961/loud"
+   ]
+  },
+  {
+   "id": "799366",
+   "a": "T1",
+   "b": "FNATIC",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Red Bull Home Ground 2026",
+   "ph": "Main Event–Day 2",
+   "ts": 1797022800000,
+   "url": "https://www.vlr.gg/799366/t1-vs-fnatic-red-bull-home-ground-2026-d2"
+  },
+  {
+   "id": "799370",
+   "a": "100 Thieves",
+   "b": "Sentinels",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Red Bull Home Ground 2026",
+   "ph": "Main Event–Day 2",
+   "ts": 1797022800000,
+   "url": "https://www.vlr.gg/799370/100-thieves-vs-sentinels-red-bull-home-ground-2026-d2"
+  },
+  {
+   "id": "799367",
+   "a": "ENVY",
+   "b": "G2 Esports",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Red Bull Home Ground 2026",
+   "ph": "Main Event–Day 2",
+   "ts": 1797033600000,
+   "url": "https://www.vlr.gg/799367/envy-vs-g2-esports-red-bull-home-ground-2026-d2"
+  },
+  {
+   "id": "799371",
+   "a": "ZETA DIVISION",
+   "b": "LOUD",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Red Bull Home Ground 2026",
+   "ph": "Main Event–Day 2",
+   "ts": 1797033600000,
+   "url": "https://www.vlr.gg/799371/zeta-division-vs-loud-red-bull-home-ground-2026-d2"
+  },
+  {
+   "id": "799372",
+   "a": "Shopify Rebellion Black",
+   "b": "Sentinels",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Red Bull Home Ground 2026",
+   "ph": "Main Event–Day 2",
+   "ts": 1797033600000,
+   "url": "https://www.vlr.gg/799372/shopify-rebellion-black-vs-sentinels-red-bull-home-ground-2026-d2"
+  },
+  {
+   "id": "799368",
+   "a": "T1",
+   "b": "YFP",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Red Bull Home Ground 2026",
+   "ph": "Main Event–Day 2",
+   "ts": 1797044400000,
+   "url": "https://www.vlr.gg/799368/t1-vs-yfp-red-bull-home-ground-2026-d2"
   }
  ],
  "xr": [
@@ -8064,14 +8077,9 @@
   "T1": "https://owcdn.net/img/62fe0b8f6b084.png",
   "Shopify Rebellion Black": "https://owcdn.net/img/679314c8ac387.png",
   "SCARZ": "https://owcdn.net/img/60693f9ee7109.png",
-  "FUT Esports": "https://owcdn.net/img/632be9976b8fe.png",
-  "Aurora Gaming": "https://owcdn.net/img/6af4cc31af5f5.png",
-  "Eintracht Frankfurt": "https://owcdn.net/img/659d1013d5cf5.png",
-  "Mandatory": "https://owcdn.net/img/695c961fbab82.png",
-  "CGN Esports": "https://owcdn.net/img/60defafec983c.png",
-  "Team Liquid": "https://owcdn.net/img/640c381f0603f.png",
-  "BBL Esports": "https://owcdn.net/img/65b8ccef5e273.png",
-  "Gentle Mates": "https://owcdn.net/img/6670153fa9120.png"
+  "All Gamers": "https://owcdn.net/img/6549c2b905061.png",
+  "Team Vitality": "https://owcdn.net/img/6466d79e1ed40.png",
+  "LOUD": "https://owcdn.net/img/62bbec8dc1b9f.png"
  },
  "lc": {
   "Fancy United Esports": {
@@ -8162,48 +8170,20 @@
    "f": "data/logos/80fb5729b65c.png",
    "v": 2
   },
-  "FUT Esports": {
-   "u": "https://owcdn.net/img/632be9976b8fe.png",
-   "f": "data/logos/fd6470b04d8b.png",
+  "All Gamers": {
+   "u": "https://owcdn.net/img/6549c2b905061.png",
+   "f": "data/logos/bb2edd090b0b.png",
    "v": 2
   },
-  "Aurora Gaming": {
-   "u": "https://owcdn.net/img/6af4cc31af5f5.png",
-   "f": "data/logos/fec261bc7212.png",
-   "v": 2,
-   "p": 1
-  },
-  "Eintracht Frankfurt": {
-   "u": "https://owcdn.net/img/659d1013d5cf5.png",
-   "f": "data/logos/222abaa589b9.png",
-   "v": 2,
-   "p": 1
-  },
-  "Mandatory": {
-   "u": "https://owcdn.net/img/695c961fbab82.png",
-   "f": "data/logos/2c1ebc018429.png",
+  "Team Vitality": {
+   "u": "https://owcdn.net/img/6466d79e1ed40.png",
+   "f": "data/logos/3a2fa16e9770.png",
    "v": 2
   },
-  "CGN Esports": {
-   "u": "https://owcdn.net/img/60defafec983c.png",
-   "f": "data/logos/c2ae9f394d5e.png",
+  "LOUD": {
+   "u": "https://owcdn.net/img/62bbec8dc1b9f.png",
+   "f": "data/logos/abb09de572ba.png",
    "v": 2
-  },
-  "Team Liquid": {
-   "u": "https://owcdn.net/img/640c381f0603f.png",
-   "f": "data/logos/6bf20d57624d.png",
-   "v": 2
-  },
-  "BBL Esports": {
-   "u": "https://owcdn.net/img/65b8ccef5e273.png",
-   "f": "data/logos/49c1402bd23e.png",
-   "v": 2
-  },
-  "Gentle Mates": {
-   "u": "https://owcdn.net/img/6670153fa9120.png",
-   "f": "data/logos/4342f22ece2e.png",
-   "v": 2,
-   "p": 1
   }
  },
  "colors": {
@@ -8224,14 +8204,9 @@
   "T1": "#e9012e",
   "Shopify Rebellion Black": "",
   "SCARZ": "#ce0500",
-  "FUT Esports": "#f01a3b",
-  "Aurora Gaming": "#0fc8bd",
-  "Eintracht Frankfurt": "#e3232a",
-  "Mandatory": "#ea1d37",
-  "CGN Esports": "",
-  "Team Liquid": "#2c354f",
-  "BBL Esports": "#c8940c",
-  "Gentle Mates": ""
+  "All Gamers": "#dd251c",
+  "Team Vitality": "",
+  "LOUD": "#13ff00"
  },
  "agents": {
   "gekko": {
@@ -8480,7 +8455,7 @@
   "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: America Kickoff - LATAM Final": "https://owcdn.net/img/640f5ab71dfbb.png",
   "Red Bull Home Ground 2026": "https://owcdn.net/img/615f3ad99dbe3.png",
-  "Project Blender 2026": "https://owcdn.net/img/68d9310c27a40.png"
+  "Radiant International Invitational 2026": "https://owcdn.net/img/670fa99fa7d7b.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
