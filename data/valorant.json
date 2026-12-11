@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T05:09:40.081Z",
+ "updated": "2026-12-11T05:11:16.680Z",
  "live": [
   {
    "id": "795965",
@@ -7562,19 +7562,7 @@
    "evu": "/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/main-event"
   }
  ],
- "xl": [
-  {
-   "id": "799357",
-   "a": "ENVY",
-   "b": "T1",
-   "sa": "1",
-   "sb": "0",
-   "ev": "Red Bull Home Ground 2026",
-   "ph": "Main Event–Day 1",
-   "ts": null,
-   "url": "https://www.vlr.gg/799357/envy-vs-t1-red-bull-home-ground-2026-d1"
-  }
- ],
+ "xl": [],
  "xu": [
   {
    "id": "800255",
@@ -7689,6 +7677,17 @@
  ],
  "xr": [
   {
+   "id": "799357",
+   "a": "ENVY",
+   "b": "T1",
+   "sa": "2",
+   "sb": "0",
+   "ev": "Red Bull Home Ground 2026",
+   "ph": "Main Event–Day 1",
+   "ts": 1796959800000,
+   "url": "https://www.vlr.gg/799357/envy-vs-t1-red-bull-home-ground-2026-d1"
+  },
+  {
    "id": "799362",
    "a": "Shopify Rebellion Black",
    "b": "ZETA DIVISION",
@@ -7764,17 +7763,6 @@
    "ph": "Main Event–Day 1",
    "ts": 1796925600000,
    "url": "https://www.vlr.gg/799353/yfp-vs-g2-esports-red-bull-home-ground-2026-d1"
-  },
-  {
-   "id": "799358",
-   "a": "LOUD",
-   "b": "Sentinels",
-   "sa": "0",
-   "sb": "2",
-   "ev": "Red Bull Home Ground 2026",
-   "ph": "Main Event–Day 1",
-   "ts": 1796925600000,
-   "url": "https://www.vlr.gg/799358/loud-vs-sentinels-red-bull-home-ground-2026-d1"
   }
  ],
  "news": [
@@ -7830,8 +7818,6 @@
   "9z Globant": "https://owcdn.net/img/65e447b0c2415.png",
   "YFP": "https://owcdn.net/img/677826ad11d3b.png",
   "G2 Esports": "https://owcdn.net/img/633822848a741.png",
-  "LOUD": "https://owcdn.net/img/62bbec8dc1b9f.png",
-  "100 Thieves": "https://owcdn.net/img/603c00d5c5a08.png",
   "ENVY": "https://owcdn.net/img/5f3ca822464a3.png",
   "FNATIC": "https://owcdn.net/img/62a40cc2b5e29.png",
   "ZETA DIVISION": "https://owcdn.net/img/62a411783d94d.png",
@@ -7902,16 +7888,6 @@
   "G2 Esports": {
    "u": "https://owcdn.net/img/633822848a741.png",
    "f": "data/logos/5c076a83b846.png",
-   "v": 2
-  },
-  "LOUD": {
-   "u": "https://owcdn.net/img/62bbec8dc1b9f.png",
-   "f": "data/logos/abb09de572ba.png",
-   "v": 2
-  },
-  "100 Thieves": {
-   "u": "https://owcdn.net/img/603c00d5c5a08.png",
-   "f": "data/logos/408ce7a083eb.png",
    "v": 2
   },
   "ENVY": {
@@ -7996,8 +7972,6 @@
   "9z Globant": "",
   "YFP": "#1031e1",
   "G2 Esports": "",
-  "LOUD": "#13ff00",
-  "100 Thieves": "#f03333",
   "ENVY": "",
   "FNATIC": "#ff5a00",
   "ZETA DIVISION": "",
@@ -8266,7 +8240,7 @@
   "u": "/event/3210/vct-2027-pacific-kickoff-japan-qualifier/playoffs",
   "rg": "Pacific",
   "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-  "at": 1796965550399,
+  "at": 1796965875358,
   "r": [
    {
     "r": "Upper Round of 16 (A)",
@@ -10242,15 +10216,6 @@
    "sb": "3",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
    "ts": 1796508600000
-  },
-  {
-   "id": "792054",
-   "a": "ELEVATE",
-   "b": "Mafiosos",
-   "sa": "3",
-   "sb": "2",
-   "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796501400000
   }
  ],
  "rd": [],
