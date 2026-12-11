@@ -6,16 +6,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Glance">
+<meta name="apple-mobile-web-app-title" content="GlanceOS">
 <meta name="theme-color" content="#0a1226">
 <link rel="apple-touch-icon" href="icons/glance-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/glance-192.png">
-<title>Glance remote</title>
+<title>GlanceOS remote</title>
 <style>
+@font-face{font-family:"Inter";src:url(fonts/Inter-Regular.woff) format("woff");font-weight:400;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter-Medium.woff) format("woff");font-weight:500 550;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter-SemiBold.woff) format("woff");font-weight:600 650;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter-Bold.woff) format("woff");font-weight:700 900;font-display:swap}
 /* the Glance look: one corner radius, one glass edge, one label style, the sky bands from the icon */
 :root{--r:22px;--edge:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.12);--card:rgba(255,255,255,.06);--mut:#8e97ad}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;background:#0a1226;color:#fff;font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;min-height:100%;background:#0a1226;color:#fff;font:16px/1.35 "Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#0f2148 0,#0a1226 46%)}
 .wrap{max-width:420px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.wrap>*{min-width:0}.seg button{min-width:0;padding:0 4px}
 .lab{margin:10px 6px -2px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
@@ -55,7 +56,7 @@ body{padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inse
 </head>
 <body>
 <div class="wrap">
-  <div class="hd"><img src="icons/glance-180.png" alt=""><div><b>Glance</b><div id="st">Connecting to your iPad…</div></div><i class="dot" id="dot"></i></div>
+  <div class="hd"><img src="icons/glance-180.png" alt=""><div><b>GlanceOS</b><div id="st">Connecting to your iPad…</div></div><i class="dot" id="dot"></i></div>
 
   <div class="card rain"><div class="t"><small>Rain</small><b id="rt">Paused</b><span id="rsub">Muffled ready</span></div>
     <button class="pp" id="pp" aria-label="Play rain"><svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/></svg></button></div>
@@ -120,7 +121,7 @@ async function poll(){if(document.hidden||Date.now()<wait)return;if(es&&es.ready
 if(!T||!K||!crypto.subtle){$('st').innerHTML='<span class="err">Open the link from your iPad: Settings → Night screen → Control from your phone.</span>';document.querySelectorAll('button').forEach(b=>b.disabled=true)}
 else{
   connect();setInterval(poll,15000);
-  setTimeout(()=>{if(!S){$('st').textContent='No answer yet. The iPad listens from 7pm until morning, with Glance open on it.';poll()}},8000);
+  setTimeout(()=>{if(!S){$('st').textContent='No answer yet. The iPad listens from 7pm until morning, with GlanceOS open on it.';poll()}},8000);
   setTimeout(()=>{if(!S&&Date.now()>=wait)send('ping')},20000);   /* one more ask, in case the first went out before the iPad was listening */
   $('pp').onclick=()=>{const on=$('pp').classList.contains('on');$('pp').classList.toggle('on',!on);send(on?'pause':'play')};
   $('rs').onclick=()=>send('restart');

@@ -19,7 +19,8 @@ Read this first. It replaces re-reading old chats.
 | `scripts/yt.mjs` | YouTube via `data/yt-channels.json` (string = group main, `{h,g}` = group e.g. `transit`) → `data/yt.json` |
 | `scripts/brand.mjs`, `scripts/logoclean.mjs` | Team logos/colours |
 | `.github/workflows/valorant.yml` | Data loop: ~23 min run that re-queues itself; `git pull --rebase` each pass, so merged script changes are picked up mid-run |
-| `icons/` | App icons (`glance-*.png`, `rain-*.png`), `vct-mark.png` fallback |
+| `icons/` | App icons (`glance-*.png` = GlanceOS Horizon icon, full-bleed; `rain-*.png`), `vct-mark.png` fallback |
+| `fonts/` | Inter + Inter Display (Latin subset, woff, OFL) — `--ft` text, `--fd` display in index.html |
 | `tests/tools/` | Playwright checks (see Testing) |
 
 ## Hard rules (from the owner — never break)
@@ -64,7 +65,11 @@ Read this first. It replaces re-reading old chats.
 | `python3 ntfy_srv.py PORT` + `python3 ntfy_e2e.py PORT` | Phone remote end-to-end against a mock relay |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import.
 
+## Reverting
+- The pre-GlanceOS dashboard is kept on branch `glance-classic` (commit 3aa6658, 11 Dec 2026). To revert the look, restore `index.html`, `remote.html` and `icons/glance-*.png` from that branch in a PR; keep data files.
+
 ## Open items (Dec 2026)
-- Ship the GlanceOS brand to the iPad (icons, tokens, Inter Display/Inter).
+- GlanceOS brand shipped 11 Dec 2026 (icons, name, fonts, tokens in `:root`). Colours are still mostly Apple system colours; moving them onto tokens is Cycle 1 work.
 - Leave now: consider all buses in the next 2 hours, not just 2.
-- Transport news: NZ Herald, Stuff, Bike Auckland feeds return 0 stories (logging added in newsimg.mjs).
+- Transport news: Atom feeds (Stuff) now parsed; watch the `transport:` log lines.
+- Data freshness: page fetches `data/*.json?t=<bucket>` to skip the Pages CDN cache (max-age 600).

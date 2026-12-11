@@ -20,7 +20,7 @@ async def main():
       await pg.evaluate("()=>LS.s('at','x')");await pg.evaluate(SETUP);await pg.wait_for_timeout(600)
       for k,js in [('norm',"stopPos=stopPos||{};stopPos.name='Roseville Street';IS.bus=[{route:'24R',mins:9,live:1,away:6},{route:'24B',mins:21,live:1,away:3}]"),('soon',"IS.bus[0].mins=walkMin()+1;IS.bus[0].away=3"),('go',"IS.bus[0].mins=walkMin();IS.bus[0].away=1"),('sch',"IS.bus[0].mins=walkMin()+6;IS.bus[0].live=0")]:
         await pg.evaluate("()=>{"+js+";tlAll()}");await pg.wait_for_timeout(250)
-        await pg.locator('#tlv').screenshot(path=fOUT+'/lv_{lab}_{k}.png')
+        await pg.locator('#tlv').screenshot(path=OUT+f'/lv_{lab}_{k}.png')
       print(lab,await pg.evaluate("()=>getComputedStyle($('tlv')).getPropertyValue('--k')"))
     await b.close()
 asyncio.run(main())

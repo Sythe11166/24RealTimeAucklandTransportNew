@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm install --no-save --no-package-lock cheerio@1 sharp
       - name: Scrape in a loop (every ~90s while live or starting soon, else every 5 min)
         run: |
@@ -34,7 +34,7 @@ jobs:
             node scripts/brand.mjs || echo 'brand icon failed'
             git add data/valorant.json; for f in data/newsimg.json data/logos data/yt.json icons/spotify.png; do [ -e "$f" ] && git add "$f"; done
             git diff --cached --quiet || (git commit -m "Update Valorant data" && git pull --rebase -q && git push -q) || echo 'push failed, will retry next loop'
-            WAIT=$(node -e "try{const j=require('./data/valorant.json'),n=Date.now();console.log(j.live.length||j.upcoming.some(m=>m.ts-n<30*60000&&m.ts-n>-36e5)?90:300)}catch{console.log(300)}")
+            WAIT=$(node -e "try{const j=require('./data/valorant.json'),n=Date.now();const L=[...(j.live||[]),...(j.xl||[])],U=[...(j.upcoming||[]),...(j.xu||[])];console.log(L.length||U.some(m=>m.ts-n<30*60000&&m.ts-n>-36e5)?90:300)}catch{console.log(300)}")
             [ $((SECONDS+WAIT+60)) -lt $END ] || break
             sleep $WAIT
           done
@@ -43,5 +43,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          KEEP=$(node -e "try{const j=require('./data/valorant.json'),n=Date.now();console.log(j.live.length||j.upcoming.some(m=>m.ts-n<24*36e5&&m.ts-n>-36e5)?1:0)}catch{console.log(1)}")
+          KEEP=$(node -e "try{const j=require('./data/valorant.json'),n=Date.now();const L=[...(j.live||[]),...(j.xl||[])],U=[...(j.upcoming||[]),...(j.xu||[])];console.log(L.length||U.some(m=>m.ts-n<24*36e5&&m.ts-n>-36e5)?1:0)}catch{console.log(1)}")
           if [ "$KEEP" = 1 ]; then gh workflow run valorant.yml || echo 'could not queue the next run'; else echo 'nothing live or due in 24h, the cron will wake it later'; fi
