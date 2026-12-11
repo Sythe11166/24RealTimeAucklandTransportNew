@@ -171,7 +171,7 @@ function stItems(){const m=$('app'),dp=m&&m.dataset.dp;
   if(dp==='am')return[];const it=[];
   const b=pgOn('tmo','bin')&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
   const w=pgOn('tmo','wash')&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
-  if(pgOn('tmo','yt'))['main','transit'].forEach(g=>{const v=ytPick(g);if(v)it.push({t:'yt',g,s:g+'|'+v.id+'|'+ago(v.ts)})});
+  if(pgOn('tmo','yt'))['main'].forEach(g=>{const v=ytPick(g);if(v)it.push({t:'yt',g,s:g+'|'+v.id+'|'+ago(v.ts)})});
   return it}
 function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k=it.map(x=>x.t).join(',');
   if(it.length){m.dataset.st=k;setItems('tmo',it,1)}else{delete m.dataset.st;RT.tmo.items=[];RT.tmo.s=''}
