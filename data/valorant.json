@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T04:57:33.502Z",
+ "updated": "2026-12-11T04:59:14.385Z",
  "live": [
   {
    "id": "795965",
@@ -84,20 +84,12 @@
        "d": 15,
        "a": 3,
        "ag": "neon",
+       "r": 1.3,
+       "acs": 336,
        "kast": 71,
+       "adr": 209,
        "hs": 28,
        "fk": 5,
-       "fd": 1
-      },
-      {
-       "n": "HoneyBunny",
-       "k": 9,
-       "d": 13,
-       "a": 1,
-       "ag": "yoru",
-       "kast": 53,
-       "hs": 21,
-       "fk": 1,
        "fd": 1
       },
       {
@@ -106,10 +98,27 @@
        "d": 14,
        "a": 3,
        "ag": "fade",
+       "r": 0.78,
+       "acs": 167,
        "kast": 53,
+       "adr": 107,
        "hs": 35,
        "fk": 0,
        "fd": 0
+      },
+      {
+       "n": "HoneyBunny",
+       "k": 9,
+       "d": 13,
+       "a": 1,
+       "ag": "yoru",
+       "r": 0.6,
+       "acs": 143,
+       "kast": 53,
+       "adr": 85,
+       "hs": 21,
+       "fk": 1,
+       "fd": 1
       },
       {
        "n": "Caedye",
@@ -117,7 +126,10 @@
        "d": 15,
        "a": 4,
        "ag": "viper",
+       "r": 0.49,
+       "acs": 148,
        "kast": 59,
+       "adr": 98,
        "hs": 19,
        "fk": 1,
        "fd": 3
@@ -128,7 +140,10 @@
        "d": 12,
        "a": 2,
        "ag": "brimstone",
+       "r": 0.46,
+       "acs": 83,
        "kast": 53,
+       "adr": 65,
        "hs": 31,
        "fk": 0,
        "fd": 5
@@ -141,7 +156,10 @@
        "d": 10,
        "a": 3,
        "ag": "yoru",
+       "r": 1.79,
+       "acs": 317,
        "kast": 88,
+       "adr": 181,
        "hs": 27,
        "fk": 3,
        "fd": 2
@@ -152,7 +170,10 @@
        "d": 9,
        "a": 10,
        "ag": "brimstone",
+       "r": 1.49,
+       "acs": 233,
        "kast": 88,
+       "adr": 130,
        "hs": 29,
        "fk": 3,
        "fd": 0
@@ -163,21 +184,13 @@
        "d": 9,
        "a": 5,
        "ag": "viper",
+       "r": 1.25,
+       "acs": 209,
        "kast": 59,
+       "adr": 176,
        "hs": 34,
        "fk": 0,
        "fd": 3
-      },
-      {
-       "n": "TenTen",
-       "k": 11,
-       "d": 11,
-       "a": 5,
-       "ag": "waylay",
-       "kast": 76,
-       "hs": 24,
-       "fk": 3,
-       "fd": 1
       },
       {
        "n": "Misaya",
@@ -185,9 +198,26 @@
        "d": 10,
        "a": 12,
        "ag": "skye",
+       "r": 0.97,
+       "acs": 151,
        "kast": 82,
+       "adr": 97,
        "hs": 14,
        "fk": 1,
+       "fd": 1
+      },
+      {
+       "n": "TenTen",
+       "k": 11,
+       "d": 11,
+       "a": 5,
+       "ag": "waylay",
+       "r": 0.91,
+       "acs": 182,
+       "kast": 76,
+       "adr": 140,
+       "hs": 24,
+       "fk": 3,
        "fd": 1
       }
      ],
@@ -386,7 +416,7 @@
    "sb": "–",
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
-   "ts": 1797450900000,
+   "ts": 1797451200000,
    "url": "https://www.vlr.gg/798650/9z-globant-vs-leones-vct-2027-america-kickoff-latam-final-gf",
    "bo": "5",
    "evu": "/event/3188/vct-2027-america-kickoff-latam-final/final",
@@ -3537,7 +3567,7 @@
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Semifinals",
-   "ts": 1796799600000,
+   "ts": 1796796000000,
    "url": "https://www.vlr.gg/798088/fancy-united-esports-vs-jade-lions-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubsf",
    "mp": [
     {
@@ -5300,7 +5330,7 @@
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796724000000,
+   "ts": 1796720400000,
    "url": "https://www.vlr.gg/798086/jade-lions-vs-sharper-esports-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
    "mp": [
     {
@@ -6146,7 +6176,7 @@
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796713200000,
+   "ts": 1796709600000,
    "url": "https://www.vlr.gg/798085/fancy-united-esports-vs-m-m-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
    "mp": [
     {
@@ -6983,7 +7013,7 @@
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
    "ph": "Main Event–Upper Quarterfinals",
-   "ts": 1796641200000,
+   "ts": 1796637600000,
    "url": "https://www.vlr.gg/798084/godx-vs-oasis-gaming-vct-2027-pacific-kickoff-sea-qualifier-playoffs-ubqf",
    "mp": [
     {
@@ -7534,17 +7564,6 @@
  ],
  "xl": [
   {
-   "id": "799362",
-   "a": "Shopify Rebellion Black",
-   "b": "ZETA DIVISION",
-   "sa": "1",
-   "sb": "0",
-   "ev": "Red Bull Home Ground 2026",
-   "ph": "Main Event–Day 1",
-   "ts": null,
-   "url": "https://www.vlr.gg/799362/shopify-rebellion-black-vs-zeta-division-red-bull-home-ground-2026-d1"
-  },
-  {
    "id": "799357",
    "a": "ENVY",
    "b": "T1",
@@ -7558,6 +7577,66 @@
  ],
  "xu": [
   {
+   "id": "800255",
+   "a": "FUT Esports",
+   "b": "Aurora Gaming",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Project Blender 2026",
+   "ph": "Phase 3–Quarterfinals",
+   "ts": 1796965200000,
+   "url": "https://www.vlr.gg/800255/fut-esports-vs-aurora-gaming-project-blender-2026-qf",
+   "tid": [
+    "/team/1184/fut-esports",
+    "/team/23727/aurora-gaming"
+   ]
+  },
+  {
+   "id": "800254",
+   "a": "Eintracht Frankfurt",
+   "b": "Mandatory",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Project Blender 2026",
+   "ph": "Phase 3–Quarterfinals",
+   "ts": 1796965200000,
+   "url": "https://www.vlr.gg/800254/eintracht-frankfurt-vs-mandatory-project-blender-2026-qf",
+   "tid": [
+    "/team/14478/eintracht-frankfurt",
+    "/team/7967/mandatory"
+   ]
+  },
+  {
+   "id": "800252",
+   "a": "CGN Esports",
+   "b": "Team Liquid",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Project Blender 2026",
+   "ph": "Phase 3–Quarterfinals",
+   "ts": 1796965200000,
+   "url": "https://www.vlr.gg/800252/cgn-esports-vs-team-liquid-project-blender-2026-qf",
+   "tid": [
+    "/team/5214/cgn-esports",
+    "/team/474/team-liquid"
+   ]
+  },
+  {
+   "id": "800253",
+   "a": "BBL Esports",
+   "b": "Gentle Mates",
+   "sa": "–",
+   "sb": "–",
+   "ev": "Project Blender 2026",
+   "ph": "Phase 3–Quarterfinals",
+   "ts": 1796965200000,
+   "url": "https://www.vlr.gg/800253/bbl-esports-vs-gentle-mates-project-blender-2026-qf",
+   "tid": [
+    "/team/397/bbl-esports",
+    "/team/12694/gentle-mates"
+   ]
+  },
+  {
    "id": "797973",
    "a": "All Gamers",
    "b": "Team Vitality",
@@ -7566,11 +7645,7 @@
    "ev": "Radiant International Invitational 2026",
    "ph": "Main Event–Semifinals",
    "ts": 1796979600000,
-   "url": "https://www.vlr.gg/797973/all-gamers-vs-team-vitality-radiant-international-invitational-2026-main-event-sf",
-   "tid": [
-    "/team/1119/all-gamers",
-    "/team/2059/team-vitality"
-   ]
+   "url": "https://www.vlr.gg/797973/all-gamers-vs-team-vitality-radiant-international-invitational-2026-main-event-sf"
   },
   {
    "id": "799364",
@@ -7626,53 +7701,20 @@
    "ph": "Main Event–Day 2",
    "ts": 1797022800000,
    "url": "https://www.vlr.gg/799370/100-thieves-vs-sentinels-red-bull-home-ground-2026-d2"
-  },
-  {
-   "id": "799367",
-   "a": "ENVY",
-   "b": "G2 Esports",
-   "sa": "–",
-   "sb": "–",
-   "ev": "Red Bull Home Ground 2026",
-   "ph": "Main Event–Day 2",
-   "ts": 1797033600000,
-   "url": "https://www.vlr.gg/799367/envy-vs-g2-esports-red-bull-home-ground-2026-d2"
-  },
-  {
-   "id": "799371",
-   "a": "ZETA DIVISION",
-   "b": "LOUD",
-   "sa": "–",
-   "sb": "–",
-   "ev": "Red Bull Home Ground 2026",
-   "ph": "Main Event–Day 2",
-   "ts": 1797033600000,
-   "url": "https://www.vlr.gg/799371/zeta-division-vs-loud-red-bull-home-ground-2026-d2"
-  },
-  {
-   "id": "799372",
-   "a": "Shopify Rebellion Black",
-   "b": "Sentinels",
-   "sa": "–",
-   "sb": "–",
-   "ev": "Red Bull Home Ground 2026",
-   "ph": "Main Event–Day 2",
-   "ts": 1797033600000,
-   "url": "https://www.vlr.gg/799372/shopify-rebellion-black-vs-sentinels-red-bull-home-ground-2026-d2"
-  },
-  {
-   "id": "799368",
-   "a": "T1",
-   "b": "YFP",
-   "sa": "–",
-   "sb": "–",
-   "ev": "Red Bull Home Ground 2026",
-   "ph": "Main Event–Day 2",
-   "ts": 1797044400000,
-   "url": "https://www.vlr.gg/799368/t1-vs-yfp-red-bull-home-ground-2026-d2"
   }
  ],
  "xr": [
+  {
+   "id": "799362",
+   "a": "Shopify Rebellion Black",
+   "b": "ZETA DIVISION",
+   "sa": "2",
+   "sb": "0",
+   "ev": "Red Bull Home Ground 2026",
+   "ph": "Main Event–Day 1",
+   "ts": 1796958900000,
+   "url": "https://www.vlr.gg/799362/shopify-rebellion-black-vs-zeta-division-red-bull-home-ground-2026-d1"
+  },
   {
    "id": "799355",
    "a": "T1",
@@ -7749,17 +7791,6 @@
    "ph": "Main Event–Day 1",
    "ts": 1796925600000,
    "url": "https://www.vlr.gg/799358/loud-vs-sentinels-red-bull-home-ground-2026-d1"
-  },
-  {
-   "id": "799359",
-   "a": "Shopify Rebellion Black",
-   "b": "100 Thieves",
-   "sa": "1",
-   "sb": "2",
-   "ev": "Red Bull Home Ground 2026",
-   "ph": "Main Event–Day 1",
-   "ts": 1796925600000,
-   "url": "https://www.vlr.gg/799359/shopify-rebellion-black-vs-100-thieves-red-bull-home-ground-2026-d1"
   }
  ],
  "news": [
@@ -7822,8 +7853,14 @@
   "ZETA DIVISION": "https://owcdn.net/img/62a411783d94d.png",
   "T1": "https://owcdn.net/img/62fe0b8f6b084.png",
   "Shopify Rebellion Black": "https://owcdn.net/img/679314c8ac387.png",
-  "All Gamers": "https://owcdn.net/img/6549c2b905061.png",
-  "Team Vitality": "https://owcdn.net/img/6466d79e1ed40.png"
+  "FUT Esports": "https://owcdn.net/img/632be9976b8fe.png",
+  "Aurora Gaming": "https://owcdn.net/img/6af4cc31af5f5.png",
+  "Eintracht Frankfurt": "https://owcdn.net/img/659d1013d5cf5.png",
+  "Mandatory": "https://owcdn.net/img/695c961fbab82.png",
+  "CGN Esports": "https://owcdn.net/img/60defafec983c.png",
+  "Team Liquid": "https://owcdn.net/img/640c381f0603f.png",
+  "BBL Esports": "https://owcdn.net/img/65b8ccef5e273.png",
+  "Gentle Mates": "https://owcdn.net/img/6670153fa9120.png"
  },
  "lc": {
   "Fancy United Esports": {
@@ -7919,15 +7956,48 @@
    "f": "data/logos/21a9a63afcf6.png",
    "v": 2
   },
-  "All Gamers": {
-   "u": "https://owcdn.net/img/6549c2b905061.png",
-   "f": "data/logos/bb2edd090b0b.png",
+  "FUT Esports": {
+   "u": "https://owcdn.net/img/632be9976b8fe.png",
+   "f": "data/logos/fd6470b04d8b.png",
    "v": 2
   },
-  "Team Vitality": {
-   "u": "https://owcdn.net/img/6466d79e1ed40.png",
-   "f": "data/logos/3a2fa16e9770.png",
+  "Aurora Gaming": {
+   "u": "https://owcdn.net/img/6af4cc31af5f5.png",
+   "f": "data/logos/fec261bc7212.png",
+   "v": 2,
+   "p": 1
+  },
+  "Eintracht Frankfurt": {
+   "u": "https://owcdn.net/img/659d1013d5cf5.png",
+   "f": "data/logos/222abaa589b9.png",
+   "v": 2,
+   "p": 1
+  },
+  "Mandatory": {
+   "u": "https://owcdn.net/img/695c961fbab82.png",
+   "f": "data/logos/2c1ebc018429.png",
    "v": 2
+  },
+  "CGN Esports": {
+   "u": "https://owcdn.net/img/60defafec983c.png",
+   "f": "data/logos/c2ae9f394d5e.png",
+   "v": 2
+  },
+  "Team Liquid": {
+   "u": "https://owcdn.net/img/640c381f0603f.png",
+   "f": "data/logos/6bf20d57624d.png",
+   "v": 2
+  },
+  "BBL Esports": {
+   "u": "https://owcdn.net/img/65b8ccef5e273.png",
+   "f": "data/logos/49c1402bd23e.png",
+   "v": 2
+  },
+  "Gentle Mates": {
+   "u": "https://owcdn.net/img/6670153fa9120.png",
+   "f": "data/logos/4342f22ece2e.png",
+   "v": 2,
+   "p": 1
   }
  },
  "colors": {
@@ -7949,8 +8019,14 @@
   "ZETA DIVISION": "",
   "T1": "#e9012e",
   "Shopify Rebellion Black": "",
-  "All Gamers": "#dd251c",
-  "Team Vitality": ""
+  "FUT Esports": "#f01a3b",
+  "Aurora Gaming": "#0fc8bd",
+  "Eintracht Frankfurt": "#e3232a",
+  "Mandatory": "#ea1d37",
+  "CGN Esports": "",
+  "Team Liquid": "#2c354f",
+  "BBL Esports": "#c8940c",
+  "Gentle Mates": ""
  },
  "agents": {
   "gekko": {
@@ -8199,7 +8275,7 @@
   "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs": "https://owcdn.net/img/640f5ae002674.png",
   "VCT 2027: America Kickoff - LATAM Final": "https://owcdn.net/img/640f5ab71dfbb.png",
   "Red Bull Home Ground 2026": "https://owcdn.net/img/615f3ad99dbe3.png",
-  "Radiant International Invitational 2026": "https://owcdn.net/img/670fa99fa7d7b.png"
+  "Project Blender 2026": "https://owcdn.net/img/68d9310c27a40.png"
  },
  "vct": "https://owcdn.net/img/640f5ae002674.png",
  "br": {
@@ -9963,7 +10039,7 @@
    "b": "LEONES",
    "ev": "VCT 2027: America Kickoff - LATAM Final",
    "ph": "Final–Grand Final",
-   "ts": 1797450900000
+   "ts": 1797451200000
   }
  ],
  "fr": [
@@ -10010,7 +10086,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796799600000
+   "ts": 1796796000000
   },
   {
    "id": "798087",
@@ -10028,7 +10104,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796724000000
+   "ts": 1796720400000
   },
   {
    "id": "798085",
@@ -10037,7 +10113,7 @@
    "sa": "2",
    "sb": "1",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796713200000
+   "ts": 1796709600000
   },
   {
    "id": "798084",
@@ -10046,7 +10122,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796641200000
+   "ts": 1796637600000
   },
   {
    "id": "798083",
@@ -10055,7 +10131,7 @@
    "sa": "0",
    "sb": "2",
    "ev": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
-   "ts": 1796634000000
+   "ts": 1796630400000
   },
   {
    "id": "794183",
@@ -10073,7 +10149,7 @@
    "sa": "1",
    "sb": "3",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796598000000
+   "ts": 1796594400000
   },
   {
    "id": "792055",
@@ -10082,7 +10158,7 @@
    "sa": "3",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796590800000
+   "ts": 1796587200000
   },
   {
    "id": "794844",
@@ -10091,7 +10167,7 @@
    "sa": "3",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1796587200000
+   "ts": 1796583600000
   },
   {
    "id": "792551",
@@ -10100,7 +10176,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "VCT 2027: EMEA Kickoff - MENA Qualifier",
-   "ts": 1796576400000
+   "ts": 1796572800000
   },
   {
    "id": "794135",
@@ -10109,7 +10185,7 @@
    "sa": "3",
    "sb": "0",
    "ev": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",
-   "ts": 1796572800000
+   "ts": 1796569200000
   },
   {
    "id": "797266",
@@ -10118,7 +10194,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "Shanghai Esports Masters 2026",
-   "ts": 1796554800000
+   "ts": 1796551200000
   },
   {
    "id": "795971",
@@ -10136,7 +10212,7 @@
    "sa": "1",
    "sb": "3",
    "ev": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-   "ts": 1796547600000
+   "ts": 1796544000000
   },
   {
    "id": "795970",
@@ -10154,7 +10230,7 @@
    "sa": "2",
    "sb": "0",
    "ev": "VCT 2027: Pacific Kickoff - Japan Qualifier",
-   "ts": 1796533200000
+   "ts": 1796529600000
   },
   {
    "id": "793748",
@@ -10163,7 +10239,7 @@
    "sa": "2",
    "sb": "3",
    "ev": "VCT 2027: America Kickoff - North America Qualifier Playoffs",
-   "ts": 1796511600000
+   "ts": 1796508000000
   },
   {
    "id": "794185",
@@ -10172,7 +10248,7 @@
    "sa": "3",
    "sb": "1",
    "ev": "VCT 2027: America Kickoff - LATAM North Qualifier Playoffs",
-   "ts": 1796511600000
+   "ts": 1796508000000
   },
   {
    "id": "794846",
@@ -10181,7 +10257,7 @@
    "sa": "0",
    "sb": "3",
    "ev": "VCT 2027: America Kickoff - LATAM South Qualifier Playoffs",
-   "ts": 1796511600000
+   "ts": 1796508000000
   },
   {
    "id": "792054",
@@ -10190,16 +10266,7 @@
    "sa": "3",
    "sb": "2",
    "ev": "VCT 2027: America Kickoff - Brazil Qualifier Playoffs",
-   "ts": 1796504400000
-  },
-  {
-   "id": "795819",
-   "a": "Mandatory",
-   "b": "CGN Esports",
-   "sa": "3",
-   "sb": "2",
-   "ev": "VCT 2027: EMEA Kickoff - Europe Qualifier Playoffs",
-   "ts": 1796490000000
+   "ts": 1796500800000
   }
  ],
  "rd": [],
