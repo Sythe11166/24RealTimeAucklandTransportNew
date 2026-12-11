@@ -1264,7 +1264,7 @@ html.warm #upd .uwm{filter:brightness(0) invert(1)}
 #wx{background:radial-gradient(45% 75% at 82% 38%,rgba(255,230,180,.22),transparent 70%),linear-gradient(180deg,var(--c1),var(--c2))}
 .w2n{height:100%;position:relative;display:flex;align-items:stretch;gap:4cqw;padding:3.5cqh 3cqw 3.5cqh 3.5cqw}
 .w2l{flex:1;min-width:0;display:flex;flex-direction:column}
-.w2t{font:300 min(40cqh,17cqw)/.9 var(--fd);letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-left:-.05em}
+.w2t{font:500 min(40cqh,17cqw)/.9 var(--fd);letter-spacing:-.01em;font-variant-numeric:proportional-nums;margin-left:-.04em}
 .w2c{font:600 max(17px,min(10cqh,4.3cqw))/1.15 var(--fd);margin-top:4cqh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .w2h{font:500 max(15px,min(6.6cqh,2.8cqw))/1.2 var(--ft);opacity:.85;margin-top:1.8cqh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .w2x{margin-top:auto;align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:.5em;height:max(36px,min(13cqh,5.6cqw));padding:0 1.1em 0 .6em;border-radius:999px;background:rgba(255,255,255,.18);
