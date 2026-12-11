@@ -112,7 +112,7 @@ later(()=>{news();every(9e5,()=>{if(!document.hidden&&!DM.on)news()})},4500);   
 /* smart stack: Spotify every 8 s while playing (30 s otherwise), the progress line each second, videos every 15 min, and a minute tick for bin/washing windows */
 later(()=>{spReturn().catch(e=>logErr('Spotify',e)).finally(()=>{spStatus();tmRender()});ytLoad();every(1000,()=>{if(document.hidden||DM.on)return;spPoll();spTick()});every(6e4,()=>{if(document.hidden||DM.on)return;ytLoad();safe('Smart stack',tmRenderTx)})},2500);
 $('spgo').onclick=()=>safe('Spotify',spConnect);$('spcp').onclick=()=>{try{navigator.clipboard.writeText(SPR).then(()=>{$('spcp').textContent='Copied'},()=>{})}catch(e){}};$('spno').onclick=()=>safe('Spotify',spForget);
-const vNext=()=>VAL.live.length||VAL.up.some(m=>m.ts-Date.now()<12*6e4&&m.ts-Date.now()>-6e4)?6e4:3e5;
+const vNext=()=>VAL.liveAll.length?3e4:VAL.up.some(m=>m.ts-Date.now()<12*6e4&&m.ts-Date.now()>-6e4)?6e4:3e5;   /* every 30 s while a match is live (the file is small and usually unchanged) */
 let vTm;const vLoop=()=>{clearTimeout(vTm);vTm=setTimeout(async()=>{if(!document.hidden&&!DM.on)await valData();vLoop()},vNext())};
 later(()=>{valData();vLoop()},350);
 /* ---------- GlanceOS system: glanceos.json, the data loop heartbeat, the offline layer ---------- */

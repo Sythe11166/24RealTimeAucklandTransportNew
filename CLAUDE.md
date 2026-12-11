@@ -20,7 +20,7 @@ Read this first. It replaces re-reading old chats.
 | `sw.js` | Offline layer: same-origin only; HTML/JS/CSS/JSON network-first (8 s → last good copy), fonts/icons cache-first; audio and Range requests untouched. `"offline": false` in glanceos.json unregisters it. Bump `C` ('glanceos-vN') if the strategy changes |
 | `scripts/heartbeat.mjs` | Writes `data/heartbeat.json` each loop pass (only when results change or 30+ min old). Page warns "Data loop" when older than 60 min; shown under Settings → Diagnostics → System |
 | `remote.html` | Phone remote for rain sounds (ntfy.sh relay) |
-| `scripts/valorant.mjs` | VCT/VLR data → `data/valorant.json` (`v` = VCT flag; `xl/xu/xr` = non-VCT) |
+| `scripts/valorant.mjs` | VCT/VLR data → `data/valorant.json`, minified (`v` = VCT flag; `xl/xu/xr` = non-VCT). Since 11 Dec 2026 no bracket, event pages, standings, team map stats or reddit: the user only uses Live, Upcoming, Result, Favourite team and the wide view |
 | `scripts/newsimg.mjs` | News photos + transport news (`tr`, photo stories only) → `data/newsimg.json` |
 | `scripts/yt.mjs` | YouTube via `data/yt-channels.json` (string = group main, `{h,g}` = group e.g. `transit`) → `data/yt.json` |
 | `scripts/brand.mjs`, `scripts/logoclean.mjs` | Team logos/colours |
@@ -77,6 +77,7 @@ Read this first. It replaces re-reading old chats.
 - The pre-GlanceOS dashboard is kept on branch `glance-classic` (commit 3aa6658, 11 Dec 2026). To revert the look, restore `index.html`, `remote.html` and `icons/glance-*.png` from that branch in a PR; keep data files.
 
 ## Open items (Dec 2026)
+- Valorant simplified 11 Dec 2026: menu sheet = 4 rows (`vnHome`, `vgJump`: Live opens the wide view, others jump the card and hold it 2 min via `VG.hold`; Favourite with none set opens Settings › Valorant); team/event/match screens removed and taps on team names do nothing; menu rows show the clean local logos (`nvLogo`). Live cadence: Action 60 s, iPad 30 s (`vNext`).
 - Icons + weather rework shipped 11 Dec 2026: GlanceOS weather icons (`ICONS` in js/sky.js, gradients `h*` in index.html defs: logo sun disc+halo, one cloud path, solid #3b82d6 rain streaks (user picked B), orange only for thunder, static); weather card pages `PG` now/hours/days use `.w2*` classes (Now = temp left in Inter Display Medium 500, letter-spacing -.01em, proportional digits (user chose B, wants room between characters), icon right, `wxNext()` pill; Hours = Now + 4 with a line, scale at least 6° so small changes stay calm; Days = Today + 4 on one scale; generous cq padding: user says space is the priority); no page dots; `#wx` vertical gradient. Settings icon tiles recoloured to the palette (vertical). Not yet done: swapping the other line glyphs on the dashboard for the GlanceOS glyph set.
 - Wordmark shipped 11 Dec 2026: start-up sunrise (`#boot`, 1.6–3.2 s, skipped at night), Settings card, clock tile (replaces the updated time; time/warning return on problems), night screen. User rejected the Horizon icon as the Settings button. `--sun` is the sky engine's 0–1 glow number; brand sun colour is `--sun-300`.
 - Cycle 1 Foundations shipped 11 Dec 2026: file split, tokens.css, sw.js, glanceos.json, heartbeat + System section, Leave now looks 2 h ahead. Next: move Apple system colours onto tokens; `flag('name')` reads `glanceos.json` flags.
