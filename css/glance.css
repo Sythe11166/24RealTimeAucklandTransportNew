@@ -1468,3 +1468,5 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 .gtst{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));z-index:90;transform:translate(-50%,-10px);max-width:80vw;padding:.6em 1.2em;border-radius:999px;background:rgba(10,20,40,.82);color:#fff;font:600 18px/1.2 var(--ft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
 .gtst.on{opacity:1;transform:translate(-50%,0)}
 #nite .gtst{background:rgba(var(--nc),.12);color:rgb(var(--nc))}
+/* filled Settings glyphs (the bus): the brand draws small solid objects filled */
+.st-ic svg.fl{fill:currentColor;stroke:none}.st-hero .st-ic svg.fl{stroke:none}
