@@ -6,7 +6,7 @@ HERE=_os.path.dirname(_os.path.abspath(__file__))
 # every size x layout x bus/leave state; fails on anything cut off, overflowing, or a leave-now line that isn't drawn
 import asyncio,os,sys,json
 src=open(_os.path.join(HERE,'clip.py')).read();exec(src.split('\nasync def main')[0])
-SIZES=[('L11',1112,834),('P11',834,1112),('L13',1366,1024),('P13',1024,1366),('L10',1080,810),('mini',1133,744),('Pmini',744,1133),('L11M',1180,820),('P11M',820,1180)]
+SIZES=[('L11',1112,834),('P11',834,1112),('L13',1366,1024),('P13',1024,1366),('L10',1080,810),('mini',1133,744),('Pmini',744,1133),('L11M',1180,820),('P11M',820,1180),('L13w',1188,863)]
 BUS={
  'two':"",
  'long':"BUS.rows.forEach(r=>{r.head='Britomart via Sandringham Road, Dominion Road and the City Centre';r.late=480;r.v={occupancy_status:3}});BUS.rows[0].dis=3",

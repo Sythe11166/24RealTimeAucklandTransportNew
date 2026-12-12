@@ -108,7 +108,9 @@ function tlStock(){const e=$('tsk');
   tlSet('tsk',L.map((x,i)=>{const q=x.q,up=q.d>=0,a=TL.sl[x.s],pts=a&&a.c&&a.c.length>1?a.c:null,p=q.c.toFixed(2).split('.');
     return '<div class="sk'+(x===cur?' on':'')+'" data-d="'+(up?'up':'dn')+'"><div class="skh"><b class="sktk">'+esc(x.s)+'</b><span class="skn">'+esc(SKN[x.s]||x.s)+'<small>'+stt+'</small></span></div>'+
       '<div class="skm"><span class="skp">$'+p[0]+'<small>.'+p[1]+'</small></span><span class="skc '+(up?'up':'dn')+'"><em>'+(up?'+':'−')+'$'+Math.abs(q.d).toFixed(2)+'</em><em>'+(up?'▲ ':'▼ ')+Math.abs(q.dp).toFixed(2)+'%</em></span></div>'+
-      (pts?skLine(pts,a.pc||q.pc,up):skRange(q))+'</div>'}).join(''))}
+      (pts?skLine(pts,a.pc||q.pc,up):skRange(q))+'</div>'}).join(''));
+  /* a narrow tile: the status line keeps "Open"/"Closed" and drops the "4m ago" rather than being cut off (user's 1188 wide window) */
+  requestAnimationFrame(()=>{const t=$('tsk');if(t)t.querySelectorAll('.skn small').forEach(m=>{if(m.scrollWidth>m.clientWidth+1)m.textContent=IS.mk.open?'Open':'Closed'})})}
 function skSwap(){const e=$('tsk'),L=e?e.querySelectorAll('.sk'):[];if(L.length<2||document.hidden||(typeof DM!=='undefined'&&DM.on))return;TL.sk++;L.forEach((x,i)=>x.classList.toggle('on',i===TL.sk%L.length));const c=L[TL.sk%L.length];e.classList.toggle('dn',c.dataset.d==='dn')}
 /* Humidity: the tile fills with water to the humidity level (Charging UI reference) */
 function tlHum(){const W=IS.W;if(!W){tlSet('thm',tlHd('Humidity')+(IS.werr?ES('off','Unavailable'):ES('load','Loading')));return}
@@ -253,7 +255,14 @@ const netTag=x=>!x.tag?'':'<span class="ntag '+x.k+'">'+(x.k==='tt'?NIC.cal:x.ta
 const netCal=x=>'<span class="ncal '+x.k+(String(x.n).includes('–')?' rg':'')+'"><i>'+esc(x.b||'')+'</i><b>'+esc(x.n||'')+'</b><small>'+esc(x.tm||x.m||'')+'</small></span>';
 /* rows drop from the end until the list fits the card: a big slot shows three, a smaller one two (the photo of 13 Dec had the third cut off) */
 function netFit(){const c=document.querySelector('#tmo .stc.net');if(!c)return;const R=[...c.querySelectorAll('.nit')];R.forEach(r=>r.hidden=false);
-  for(let k=R.length-1;k>=1&&c.scrollHeight>c.clientHeight+1;k--)R[k].hidden=true;}
+  for(let k=R.length-1;k>=1&&c.scrollHeight>c.clientHeight+1;k--)R[k].hidden=true;
+  /* a short card that is still too tall: the calendar badge drops its third line (month/time) first */
+  c.querySelectorAll('.ncal small').forEach(e=>e.hidden=false);
+  const over=()=>{const r=c.getBoundingClientRect();return c.scrollHeight>c.clientHeight+1||[...c.querySelectorAll('.ncal')].some(b=>b.offsetParent&&b.getBoundingClientRect().bottom>r.bottom-4)};
+  if(over())c.querySelectorAll('.nbody .ncal small').forEach(e=>e.hidden=true);
+  /* a long title shrinks a little (to 80%) before it gets an ellipsis (user's 1188 wide window cut "Stops skipped on 24R an…") */
+  c.querySelectorAll('.nti').forEach(t=>{t.style.fontSize='';if(t.scrollWidth<=t.clientWidth+1)return;const f=parseFloat(getComputedStyle(t).fontSize);
+    for(let s=.95;s>=.8&&t.scrollWidth>t.clientWidth+1;s-=.05)t.style.fontSize=(f*s).toFixed(1)+'px'})}
 addEventListener('resize',()=>requestAnimationFrame(netFit));
 function netPage(L){if(!L||!L.length)return '';const a=L[0];stBg('#fffffff6','#eaf1f9f0');[0,350,1200].forEach(t=>setTimeout(netFit,t));
   return '<div class="stc net"><div class="nhd">'+netIc(a)+'<span class="nlb">Your routes</span>'+(L.length>1?'<span class="ncnt">'+L.length+' changes</span>':'')+'</div>'+

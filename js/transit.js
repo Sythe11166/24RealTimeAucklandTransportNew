@@ -214,10 +214,15 @@ every(15e3,()=>{if(!document.hidden&&!DM.on&&BUS.rows.length)safe('Bus times',bu
 const NWX={plan:[],ch:(()=>{try{return JSON.parse(LS.g('netCh','[]'))}catch(e){return[]}})(),busy:0};
 const netType=ds=>{if(typeof isHoliday==='function'&&isHoliday(ds))return'ph';const d=new Date(ds+'T12:00:00Z').getUTCDay();return d===0?'su':d===6?'sa':'wk'};
 const netDs=k=>F5.format(new Date(Date.now()+k*864e5));
+/* AT refuses big windows (hour_range=8 gave 400 on the iPad), so the day is read in 4-hour windows from 4am (3-hour ones if 4 is refused too;
+   the size that works is kept in LS netHR). Buses before 4am are left out of every day alike, so comparisons still hold. */
 async function netDay(ds,want){const id=encodeURIComponent(stopPos.id),S={};want.forEach(r=>S[r]={n:0,f:null,l:null});
-  for(const h of [0,8,16]){const j=await at('/gtfs/v3/stops/'+id+'/stoptrips?filter[date]='+ds+'&filter[start_hour]='+h+'&filter[hour_range]=8');
+  let hr=+LS.g('netHR','4')===3?3:4;
+  for(let h=4;h<24;h+=hr){if(h+hr>24)hr=24-h;let j;
+    try{j=await at('/gtfs/v3/stops/'+id+'/stoptrips?filter[date]='+ds+'&filter[start_hour]='+h+'&filter[hour_range]='+hr)}
+    catch(e){if(hr===4&&/400/.test(String(e&&e.message||e))){LS.s('netHR','3');hr=3;h-=3;continue}throw e}
     rows(j).forEach(r=>{const a=r.attributes||r,rt=String(a.route_id||'').split('-')[0].toUpperCase();if(!S[rt]||+a.pickup_type===1)return;if(a.service_date&&String(a.service_date).slice(0,10)!==ds)return;
-      const m=secs(a.departure_time||a.arrival_time);if(m==null)return;const mm=Math.round(m/60);if(mm<h*60||mm>=(h+8)*60)return;
+      const m=secs(a.departure_time||a.arrival_time);if(m==null)return;const mm=Math.round(m/60);if(mm<h*60||mm>=(h+hr)*60)return;
       const x=S[rt];x.n++;x.f=x.f==null?mm:Math.min(x.f,mm);x.l=x.l==null?mm:Math.max(x.l,mm)});
     await new Promise(r=>setTimeout(r,1500))}
   return S}
@@ -232,6 +237,7 @@ async function netCheck(force){const c=cfg();if(NWX.busy||!c.at||!c.stop||!stopP
   const today=netDs(0);if(!force&&(LS.g('netDay','')===today||nowMin()<270))return;
   const want=c.routes.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);if(!want.length)return;
   NWX.busy=1;D['network watch']='checking the next 7 days';
+  if(LS.g('netV','')!=='2'){['netBase','netHist','netCh'].forEach(k=>LS.s(k,''));LS.s('netV','2')}   /* normal days learnt with the old windows are dropped */
   try{let base={},hist={};try{base=JSON.parse(LS.g('netBase','{}'))}catch(e){}try{hist=JSON.parse(LS.g('netHist','{}'))}catch(e){}
     const days=[];for(let k=0;k<8;k++){const ds=netDs(k);days.push({ds,ty:netType(ds),S:await netDay(ds,want)})}
     /* learn the normal day: today's pattern joins its kind's history; three alike in a row become the normal */
@@ -261,7 +267,9 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
     const rt=(x.rt||[]).map(z=>String(z).toUpperCase()),inH=[...new Set((h.match(/\b\d{1,3}[A-Z]{0,2}\b/g)||[]).map(z=>z.toUpperCase()))],all=[...new Set([...rt,...inH])];
     const mine=all.filter(z=>want.includes(z)),R=(mine.length?mine:rt).slice(0,2),rl=R.join(' and ');
     let head=i>0&&i<60?h.slice(0,i).trim():'',rest=i>0&&i<60?h.slice(i+1).trim():h;
-    rest=rest.replace(/^(bus\s+)?(routes?|services?)\s+([\w]{1,4}\s*(,|&|and|\/)\s*)*[\w]{1,4}(\s*\.\.\.|…)?\s*((-|–|:)\s*)?/i,'').replace(/^(-|–|:)\s*/,'');
+    const T='(?:(?:city|inner|outer|tamaki|airport|r)\\s?link|[\\w]{1,4})';   /* a route in AT's list: 24B, NX1, or a named one like R Link */
+    rest=rest.replace(new RegExp('^(bus\\s+)?(routes?|services?)\\s+('+T+'\\s*(,|&|and|\\/)\\s*)*'+T+'(\\s*\\.\\.\\.|…)?\\s*((-|–|:)\\s*)?','i'),'')
+      .replace(new RegExp('^(('+T.replace('|[\\w]{1,4}','')+')\\s*(,|&|and|\\/)?\\s*)+((-|–|:)\\s*)?','i'),'').replace(/^(-|–|:)\s*/,'');
     rest=tidy(rest);
     const generic=!head||/^(detour|detours|stops? skipped|stop closed|stop closure|disruption|service (change|disruption)|cancell?ations?|road ?works|planned works|notice)$/i.test(head);
     const ti=generic?(head||tag)+(rl?' on '+rl:''):head.length>48?head.slice(0,46).replace(/\s+\S*$/,'')+'…':head;

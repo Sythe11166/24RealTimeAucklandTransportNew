@@ -17,7 +17,7 @@ def at_resp(path):
     rows=[]
     for k in range(12):
       t=n+datetime.timedelta(minutes=4+k*9)
-      rows.append({'type':'stoptrips','id':str(k),'attributes':{'route_id':('24R' if k%2==0 else '24B')+'-202','trip_id':'trip%d-2024'%k,'stop_sequence':12,'departure_time':t.strftime('%H:%M:%S'),'arrival_time':t.strftime('%H:%M:%S'),'service_date':n.strftime('%Y-%m-%d'),'trip_headsign':'BRITOMART','pickup_type':0}})
+      rows.append({'type':'stoptrips','id':str(k),'attributes':{'route_id':('24R' if k%2==0 else '24B')+'-202','trip_id':'trip%d-2024'%k,'stop_sequence':12,'departure_time':t.strftime('%H:%M:%S'),'arrival_time':t.strftime('%H:%M:%S'),'service_date':n.strftime('%Y-%m-%d'),'trip_headsign':os.environ.get('HEAD','BRITOMART'),'pickup_type':0}})
     return {'data':rows}
   if 'tripupdates' in path:
     ids=re.search(r'tripid=([^&]*)',path);ids=ids.group(1).split(',') if ids else []
@@ -40,7 +40,7 @@ async def main():
   from playwright.async_api import async_playwright
   async with async_playwright() as p:
     b=await p.chromium.launch()
-    for lab,w,hh,mode in [('L',1112,834,'day'),('L',1112,834,'am'),('P',834,1112,'day')]:
+    for lab,w,hh,mode in ([('L',1112,834,'day'),('L',1112,834,'am'),('P',834,1112,'day')] if not os.environ.get('SIZE') else [('S',int(os.environ['SIZE'].split('x')[0]),int(os.environ['SIZE'].split('x')[1]),m) for m in ('day','am')]):
       pg=await b.new_page(service_workers='block',viewport={'width':w,'height':hh});errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e)))
       await pg.route('**/*',route);await pg.goto('https://ipad.test/index.html')
@@ -51,6 +51,7 @@ async def main():
       print(' D',(await pg.evaluate("()=>JSON.stringify(Object.fromEntries(Object.entries(D).filter(([k])=>/bus|stop|timetable|fail|empty|spotify|video|stack/i.test(k))))"))[:700])
       print(' st',await pg.evaluate("()=>[$('app').dataset.dp,$('app').dataset.st,getComputedStyle($('tmo')).display,$('bus').innerText.replace(/\\s+/g,' ').slice(0,160),$('tlv').innerText.replace(/\\s+/g,' ').slice(0,100)]"))
       ps=await pg.evaluate("()=>{const p=pocketSnap();return [JSON.stringify(p).length,Object.keys(p).join(),p.bus]}");print(" pocket",ps)
+      if os.environ.get('DBG'):print(' DBG',await pg.evaluate(open('/tmp/svdbg.js').read()))
       await pg.screenshot(path=OUT+f'/atm_{lab}_{mode}.png');await pg.close()
     await b.close()
 asyncio.run(main())
