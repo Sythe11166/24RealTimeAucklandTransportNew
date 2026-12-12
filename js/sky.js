@@ -1,7 +1,10 @@
 /* ---------- time (once a minute; seconds bar and colon are CSS), sun, sky ---------- */
 let qDay=null,SR=360,SS=1200;
+/* where the weather is for: the suburb set in Settings › Widgets, else the area around your bus stop (about 1 km, from AT), else central Auckland */
+const WXL=()=>{const la=+LS.g('wxLat',''),lo=+LS.g('wxLon','');if(la&&lo)return{lat:la,lon:lo,src:'set'};
+  if(typeof stopPos!=='undefined'&&stopPos&&stopPos.lat&&stopPos.lon)return{lat:Math.round(stopPos.lat*100)/100,lon:Math.round(stopPos.lon*100)/100,src:'stop'};return{lat:-36.85,lon:174.76,src:'akl'}};
 function sunCalc(){
-  const p=aklParts(),N=Math.floor((Date.UTC(+p.year,+p.month-1,+p.day)-Date.UTC(+p.year,0,0))/864e5),R=Math.PI/180,lat=-36.85*R,lh=174.76/15,u=new Date();
+  const p=aklParts(),N=Math.floor((Date.UTC(+p.year,+p.month-1,+p.day)-Date.UTC(+p.year,0,0))/864e5),R=Math.PI/180,L0=WXL(),lat=L0.lat*R,lh=L0.lon/15,u=new Date();
   const off=(((nowMin()-(u.getUTCHours()*60+u.getUTCMinutes()+u.getUTCSeconds()/60))+600)%1440+1440)%1440-600;
   const f=up=>{const t=N+((up?6:18)-lh)/24,M=.9856*t-3.289,L=((M+1.916*Math.sin(M*R)+.02*Math.sin(2*M*R)+282.634)%360+360)%360;
     let RA=Math.atan(.91764*Math.tan(L*R))/R;RA=(RA%360+360)%360;RA+=Math.floor(L/90)*90-Math.floor(RA/90)*90;RA/=15;
@@ -27,7 +30,7 @@ let WX={kind:'sun',code:0,day:1};
    Facing north (where the NZ sun sits), the glow rises on the right in the morning, crosses high at midday and sets on the left.
    Twilight steps through the real phases (golden hour, sunset, civil "blue hour", nautical, night); clouds grey it in proportion
    to the cloud cover, and a cloudy night picks up Auckland's warm city glow. It's one still gradient, repainted once a minute. ---------- */
-function sunPos(d){const R=Math.PI/180,lat=-36.85,lon=174.76,jd=d.getTime()/864e5+2440587.5,n=jd-2451545,L=(280.46+.9856474*n)%360,g=(357.528+.9856003*n)%360*R,
+function sunPos(d){const R=Math.PI/180,L0=WXL(),lat=L0.lat,lon=L0.lon,jd=d.getTime()/864e5+2440587.5,n=jd-2451545,L=(280.46+.9856474*n)%360,g=(357.528+.9856003*n)%360*R,
   lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,eps=(23.439-4e-7*n)*R,ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam)),
   gmst=(18.697374558+24.06570982441908*n)%24,ha=((gmst*15+lon)*R-ra),la=lat*R,el=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha)),
   az=Math.atan2(-Math.sin(ha),Math.tan(dec)*Math.cos(la)-Math.sin(la)*Math.cos(ha));return{el:el/R,az:((az/R)+360)%360}}
@@ -180,7 +183,7 @@ const wxPages=()=>{const p=PGS.wx.map(x=>x[0]).filter(x=>pgOn('wx',x));return p.
 setItems('wx',wxPages());
 async function weather(){
   try{
-    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-36.85&longitude=174.76&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,apparent_temperature,is_day,uv_index,pressure_msl,cloud_cover&daily=sunrise,weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max,wind_speed_10m_max&minutely_15=precipitation&forecast_minutely_15=16&timezone=Pacific%2FAuckland&forecast_days=6&wind_speed_unit=kmh');
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+WXL().lat+'&longitude='+WXL().lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,apparent_temperature,is_day,uv_index,pressure_msl,cloud_cover&daily=sunrise,weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max,wind_speed_10m_max&minutely_15=precipitation&forecast_minutely_15=16&timezone=Pacific%2FAuckland&forecast_days=6&wind_speed_unit=kmh');
     if(!r.ok)throw new Error(r.status);
     const j=await r.json(),c=j.current,k=kind(c.weather_code),h=j.hourly,d=j.daily;
     WX={kind:k,code:c.weather_code,day:c.is_day};

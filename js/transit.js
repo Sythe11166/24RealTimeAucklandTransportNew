@@ -28,7 +28,7 @@ const ents=j=>(j&&j.response&&(j.response.entity||j.response.entities))||(j&&(j.
 async function first(paths,ok){let last;for(const p of paths){const n=p.split('?')[0];try{const j=await at(p);if(!ok||ok(j)){D['ok: '+n]='yes';return j}D['empty: '+n]='no data'}catch(e){last=e;D['failed: '+n]=e.message}}throw last||new Error('No data')}
 async function findStop(){
   const c=cfg(),j=await first(['/gtfs/v3/stops?filter[stop_code]='+encodeURIComponent(c.stop)],j=>rows(j).length),d=rows(j)[0],a=d.attributes||d;
-  stopPos={id:a.stop_id||d.id,lat:+a.stop_lat,lon:+a.stop_lon,code:c.stop,name:tc(String(a.stop_name||'').replace(/\s*\(?stop\s*\d+\)?\s*$/i,''))};D.stop=stopPos.id+' ('+(a.stop_name||'')+')';
+  stopPos={id:a.stop_id||d.id,lat:+a.stop_lat,lon:+a.stop_lon,code:c.stop,name:tc(String(a.stop_name||'').replace(/\s*\(?stop\s*\d+\)?\s*$/i,''))};D.stop=stopPos.id+' ('+(a.stop_name||'')+')';if(!LS.g('wxLat'))later(()=>{weather();sunCalc()},400);   /* the weather follows your stop's area until you set a suburb */
 }
 async function routeName(r){if(RN[r]!==undefined)return;RN[r]='';try{const j=await first(['/gtfs/v3/routes?filter[route_short_name]='+encodeURIComponent(r)],j=>rows(j).length),a=rows(j)[0].attributes||rows(j)[0];RN[r]=tc(a.route_long_name||'')}catch(e){}}
 /* timetable: the stop's next 3 hours (full trip ids, stop sequence, departure times), kept 5 minutes, refetched early if it runs short */

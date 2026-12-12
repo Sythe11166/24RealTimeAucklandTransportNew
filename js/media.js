@@ -246,7 +246,7 @@ $('bus').addEventListener('click',()=>{if($('bus').classList.contains('quiet')){
    Home day: "I'm home today" (sick day) or a weekday up to "On leave until". No away screen, no commute layout, no morning bus lead.
    Away: weekdays from the end of the commute until "Back home at", the screen dims to a quiet clock (the night screen in day colours).
    It uses the night screen's machinery, so data loops slow down the same way and a tap brings the widgets back for 45 s. */
-const homeDay=()=>{const d=F5.format(new Date()),t=LS.g('leaveTo','');return LS.g('homeDay','')===d||(!!t&&d<=t)};
+const homeDay=()=>{const d=F5.format(new Date()),t=LS.g('leaveTo','');return LS.g('homeDay','')===d||(!!t&&d<=t)||isHoliday(d)};   /* sick day, leave, or a public holiday */
 function awayNow(){if(LS.g('away','1')!=='1'||homeDay()||RS.src)return false;const dow=nowDow();if(dow<1||dow>5)return false;
   return inWin(LS.g('cmOff','09:00'),LS.g('awayEnd','16:30'))}
 function dimCalc(){

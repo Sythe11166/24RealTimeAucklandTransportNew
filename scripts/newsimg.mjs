@@ -4,7 +4,8 @@
 //  - everything else (RNZ, Greater Auckland, Riot's patch notes): the article's share image (og:image).
 // It also measures how bright the top and bottom of each picture are, so the dashboard can darken the frosted area
 // just enough to keep white text readable on bright photos. Writes data/newsimg.json:
-//   { at, img: { articleUrl: { u: imageUrl, b: bottomBrightness 0-1, t: topBrightness 0-1 } }, seen }
+//   { at, img: { articleUrl: { u: imageUrl, b: bottomBrightness 0-1, t: topBrightness 0-1 } }, seen, tr: transport stories,
+//     rnz: [{ t, d, l, p: ms, c: feed }] RNZ's stories for the news card }
 // Runs at most every 8 minutes, and only rewrites the file when something changed (fewer commits).
 import fs from 'node:fs';
 
@@ -43,13 +44,17 @@ const dec = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).repl
 const abs = (u, base) => { if (!u) return ''; u = dec(u); if (u.startsWith('//')) u = 'https:' + u; try { u = new URL(u, base).href; } catch { return ''; } return /^https:\/\//.test(u) ? u : ''; };
 
 // article links: newest items of each feed, the Valorant news the other script collected, and the current patch notes
-const links = new Set(), fromFeed = {};
+const links = new Set(), fromFeed = {}, rnz = [];
 for (const f of FEEDS) {
   try {
-    const x = await fetchT(f);
+    const x = await fetchT(f), cat = (/rnz\.co\.nz\/rss\/(\w+)\.xml/.exec(f) || [])[1];
     [...x.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)].slice(0, 12).forEach(m => {
       const lm = m[1].match(/<link>([\s\S]*?)<\/link>/); if (!lm) return;
       const l = dec(lm[1].replace(/<!\[CDATA\[|\]\]>/g, '')); links.add(l);
+      // RNZ's own stories for the news card (the iPad used to read these through a third-party service; now they come from here)
+      if (cat) { const g = re => { const r = m[1].match(re); return r ? dec(r[1].replace(/<!\[CDATA\[|\]\]>/g, '')).trim() : ''; };
+        const t = g(/<title[^>]*>([\s\S]*?)<\/title>/), d = g(/<description>([\s\S]*?)<\/description>/), p = Date.parse(g(/<pubDate>([\s\S]*?)<\/pubDate>/)) || 0;
+        if (t && /^https:\/\/(www\.)?rnz\.co\.nz\//.test(l)) rnz.push({ t: t.slice(0, 300), d: d.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim().slice(0, 600), l, p, c: cat }); }
       // Greater Auckland's site blocks GitHub's servers (403), but its feed carries the post's pictures:
       // use the feed's own image (media/enclosure, else the first <img> in the post) so the article page is never needed
       const md = m[1].match(/<(?:media:content|media:thumbnail|enclosure)[^>]+url=["']([^"']+)["']/i);
@@ -139,5 +144,8 @@ const tSeen = new Set(), tr = tItems.filter(x => img[x.l] && img[x.l].u).sort((a
   .filter(x => { const k = x.t.toLowerCase().slice(0, 60); if (tSeen.has(k)) return false; tSeen.add(k); return true; }).slice(0, 10);
 console.log('transport with pictures:', tr.length, 'of', tItems.length, tr.map(x => x.src).join(', '));
 const key = o => JSON.stringify(Object.keys(o).sort().map(k => [k, norm(o[k])]));
-if (key(img) !== key(old.img) || JSON.stringify(tr) !== JSON.stringify(old.tr || []) || now - old.at > 6 * 36e5) fs.writeFileSync(OUT, JSON.stringify({ at: now, img, seen, tr }));
+// RNZ stories: if every feed failed this time, keep the last good list rather than emptying the news card
+const rnzOut = rnz.length ? rnz : (old.rnz || []);
+console.log('rnz stories:', rnz.length);
+if (key(img) !== key(old.img) || JSON.stringify(tr) !== JSON.stringify(old.tr || []) || JSON.stringify(rnzOut) !== JSON.stringify(old.rnz || []) || now - old.at > 6 * 36e5) fs.writeFileSync(OUT, JSON.stringify({ at: now, img, seen, tr, rnz: rnzOut }));
 console.log('news images:', Object.values(img).filter(v => v.u).length, 'with a picture of', Object.keys(img).length, '·', batch.length, 'articles read');

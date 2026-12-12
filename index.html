@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <!-- security: only this site's own scripts can run; data can only be sent to the services the dashboard uses -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://api.at.govt.nz https://api.open-meteo.com https://finnhub.io https://api.spotify.com https://accounts.spotify.com https://ntfy.sh https://api.rss2json.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://api.at.govt.nz https://api.open-meteo.com https://finnhub.io https://api.spotify.com https://accounts.spotify.com https://ntfy.sh https://geocoding-api.open-meteo.com https://raw.githubusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -84,6 +84,8 @@
       <div class="st-pane" data-p="wdg" data-t="Widgets">
         <h1 class="st-lt">Widgets</h1>
         <p class="st-f st-sh">Weather card</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Weather for</span><input id="k34" autocomplete="off" spellcheck="false" placeholder="Your suburb"></label></div>
+        <p class="st-f" id="stwxl">Leave it empty to use the area around your bus stop.</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Now</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="wx" data-p="now"><i></i></span></label><label class="st-row"><span class="st-l">Next hours</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="wx" data-p="hours"><i></i></span></label><label class="st-row"><span class="st-l">5 days</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="wx" data-p="days"><i></i></span></label>
         <div class="st-row"><span class="st-l">Each page shows for</span><span class="st-stp" data-t="rs_wx" data-min="4" data-max="60" data-u=" s"><button type="button" data-d="-2" aria-label="Shorter">−</button><b></b><button type="button" data-d="2" aria-label="Longer">+</button></span><input id="rs_wx" type="hidden"></div></div>
         <p class="st-f"></p>

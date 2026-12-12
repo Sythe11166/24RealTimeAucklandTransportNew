@@ -2,6 +2,7 @@
 Passes when no payload runs and no injected element appears. Prints the number of hits (must be 0) and where they were found."""
 import os as _os
 ROOT=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..'))+'/'
+FX=lambda p:('tests/fixtures/'+p) if p.startswith('data/') and _os.path.exists(ROOT+'tests/fixtures/'+p) else p   # the data loop's files: test copies
 OUT=_os.environ.get('OUT','/tmp/glance-shots');_os.makedirs(OUT,exist_ok=True)
 import asyncio,os,json,re,types
 from playwright.async_api import async_playwright
@@ -25,7 +26,7 @@ async def main():
       async def route(r):
         u=r.request.url
         if u.startswith('https://ipad.test/data/') and u.split('?')[0].endswith('.json'):
-          pth=ROOT+u.split('https://ipad.test/')[1].split('?')[0]
+          pth=ROOT+FX(u.split('https://ipad.test/')[1].split('?')[0])
           if os.path.exists(pth): return await r.fulfill(body=json.dumps(poison(json.load(open(pth)))),content_type='application/json')
         if 'rss2json' in u:
           return await r.fulfill(body=json.dumps({'status':'ok','items':[{'title':'Headline '+P,'description':'<p>Body '+P+'</p><script>window.__xss=99</script>','link':'javascript:window.__xss=7','pubDate':'2026-12-12 01:00:00'}]*4}),content_type='application/json',headers={'access-control-allow-origin':'*'})

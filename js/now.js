@@ -42,6 +42,7 @@ function nowLead(k){const t=Date.now();
 /* ---------- tomorrow's commute (wind-down): tomorrow's timetable, fetched once a night ---------- */
 function nowTomorrow(){
   const dow=(nowDow()+(nowMin()<120?0:1))%7;if(dow===0||dow===6)return null;    /* only for a weekday morning */
+  const td=nowTomDate(),lt=LS.g('leaveTo','');if(isHoliday(td)||(lt&&td<=lt))return null;   /* not a public holiday or a day of leave */
   if(!NOW.tom&&Date.now()-NOW.tomAt>15*6e4&&stopPos){NOW.tomAt=Date.now();nowTomFetch().catch(e=>{D['tomorrow timetable']=e.message})}
   return NOW.tom&&NOW.tom.d===nowTomDate()?NOW.tom:null}
 const nowTomDate=()=>F5.format(new Date(Date.now()+(nowMin()<120?0:864e5)));

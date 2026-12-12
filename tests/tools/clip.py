@@ -1,5 +1,6 @@
 import os as _os
 ROOT=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..'))+'/'
+FX=lambda p:('tests/fixtures/'+p) if p.startswith('data/') and _os.path.exists(ROOT+'tests/fixtures/'+p) else p   # the data loop's files: test copies
 OUT=_os.environ.get('OUT','/tmp/glance-shots');_os.makedirs(OUT,exist_ok=True)
 HERE=_os.path.dirname(_os.path.abspath(__file__))
 import asyncio,json,sys
@@ -13,7 +14,7 @@ LS.s('fh','x');IS.qs=[{s:'VOO',q:{c:612.4,d:2.1,dp:.34}},{s:'VEU',q:{c:70.12,d:-
 DPR.k='';dpApply();busDraw();bNote();RT.tmo.s='';tmRender();ilRefreshAll()}"""
 AUDIT="""()=>{const out=[];const vis=e=>{const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0.05};
  const clipAnc=e=>{let a=e.parentElement;while(a&&a!==document.body){const s=getComputedStyle(a);if(/(hidden|clip|auto|scroll)/.test(s.overflow+s.overflowX+s.overflowY))return a;a=a.parentElement}return null};
- document.querySelectorAll('main *').forEach(e=>{if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;if(!vis(e))return;{let a=e.parentElement,h=0;while(a){const t=getComputedStyle(a);if(+t.opacity<.05||t.visibility==='hidden'){h=1;break}a=a.parentElement}if(h)return}if(e.closest('.fi.out,.vgs[hidden],#vgs[hidden],.wdn,#tfx,.tfx,svg,.ve,.tkv,.mq'))return;
+ document.querySelectorAll('main *').forEach(e=>{if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;{const f=e.closest('.fi');if(f&&(f.classList.contains('out')||f.getAnimations().some(a=>a.playState==='running'||a.playState==='pending')))return}if(e.matches('.cvb1,.cvb2'))return;   /* a story flipping away (animates out, card clips it) and the cover's decorative hills */if(!vis(e))return;{let a=e.parentElement,h=0;while(a){const t=getComputedStyle(a);if(+t.opacity<.05||t.visibility==='hidden'){h=1;break}a=a.parentElement}if(h)return}if(e.closest('.fi.out,.vgs[hidden],#vgs[hidden],.wdn,#tfx,.tfx,svg,.ve,.tkv,.mq'))return;
   if(!(e.children.length===0||e.matches('svg,button,.pil,.pdis,.tnp,.tnu,.chip,.ip')))return;
   const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;
   const s=getComputedStyle(e);const ell=s.textOverflow==='ellipsis'||s.webkitLineClamp!=='none';if(ell)return;
@@ -27,7 +28,7 @@ async def main():
     async def h(r):
       u=r.request.url
       if u.startswith('https://ipad.test/'):
-        pth=ROOT+u.split('https://ipad.test/')[1].split('?')[0]
+        pth=ROOT+FX(u.split('https://ipad.test/')[1].split('?')[0])
         import os as _o
         await (r.fulfill(path=pth) if _o.path.exists(pth) else r.fulfill(status=404,body='')) ;return
       await r.abort()
