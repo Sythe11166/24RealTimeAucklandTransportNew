@@ -215,5 +215,21 @@ main{max-width:560px;margin:0 auto;padding:calc(var(--top) + 8px) 16px calc(var(
 .sk{border-radius:30px;background:var(--c1);height:240px;animation:skp 1.4s ease-in-out infinite}.sk.s{height:164px;border-radius:26px}@keyframes skp{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 @media (max-width:360px){.h-big{font-size:76px}.w .v{font-size:40px}.hd h1{font-size:30px}}
-.nti{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}.nti svg{width:21px;height:21px}
-.nti.tt{background:linear-gradient(180deg,var(--sky5),var(--sky7));color:#cfe4ff}.nti.al{background:linear-gradient(180deg,#e8650f,#c24a0a);color:#fff}.nti.ok{background:linear-gradient(180deg,#2fb35a,#1f7a3d);color:#fff}
+/* Your routes (network watch): AT yellow mode roundel with the GlanceOS bus, AT-blue route chip, tag chips */
+.nrd{flex:none;align-self:flex-start;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f9ea07;color:#03192e}
+.nrd svg{width:23px;height:23px}.nrd.al{background:#e8650f;color:#fff}.nrd.ok{background:#30d158;color:#fff}
+.card.nw .ln{align-items:flex-start;padding-top:14px;padding-bottom:14px}
+.card.nw .x>b{font:700 17px/1.25 var(--fd);letter-spacing:-.01em}
+.nrt{font-style:normal;display:inline-block;padding:0 5px;border-radius:5px;background:#0a7cbb;color:#fff;line-height:1.25}
+.card.nw .nwhen{color:var(--mut)!important}
+.nr2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;min-width:0}
+.card.nw .x .ntag,.ntag{flex:none;display:inline-flex;margin:0;align-items:center;gap:5px;height:26px;padding:0 9px 0 7px;border-radius:8px;font:700 13px var(--ft);white-space:nowrap}
+.ntag svg{width:14px;height:14px}.card.nw .x .ntag.tt{background:rgba(10,124,187,.24);color:#8fd0f3}.card.nw .x .ntag.al{background:rgba(232,101,15,.22);color:#ffb27f}
+.card.nw .x .nr2 .nx{display:block;margin:0;min-width:0;max-width:100%;font:600 13.5px var(--ft);color:#c7ccd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.nw .ln{align-items:center}.card.nw .nrd{align-self:center}
+.ncal{flex:none;display:flex;flex-direction:column;align-items:center;width:58px;border-radius:12px;overflow:hidden;background:#fff;color:#03192e;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.ncal i{align-self:stretch;text-align:center;font:800 11px var(--ft);font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:5px 2px 4px;background:#0a7cbb;color:#fff;white-space:nowrap}
+.ncal.al i{background:#e8650f}
+.ncal b{font:700 24px/1 var(--fd);letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#03192e}
+.ncal.rg{width:70px}.ncal.rg b{font-size:19px;margin-top:5px}
+.ncal small{font:700 11px var(--ft);color:#4b5d72;padding:3px 0 6px;white-space:nowrap}

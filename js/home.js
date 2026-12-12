@@ -239,11 +239,22 @@ const binSvg=(b,on)=>{const id='bn'+b.k;
     '<rect x="18" y="3.6" width="28" height="7" rx="3" fill="url(#'+id+'l)"/><rect x="21" y="5.2" width="22" height="2" rx="1" fill="rgba(255,255,255,.3)"/>'+
     '<g transform="translate(32 47)"><rect x="-10.5" y="-10.5" width="21" height="21" rx="5.5" fill="'+b.lid2+'"/><rect x="-10.5" y="-10.5" width="21" height="7" rx="5.5" fill="rgba(255,255,255,.12)"/>'+BSYM[b.k]+'</g>'+
     '</g></svg>'};
-/* Network watch card: the soonest change big, the rest as rows when the stack is tall. Planned disruptions amber, timetable changes sky */
-const netSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="6" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M8 6h5.5a4 4 0 0 1 0 8h-3a4 4 0 0 0 0 8"/></svg>';
-function netPage(L){if(!L||!L.length)return '';const a=L[0],al=a.k==='al';stBg(al?'#3b2410f4':'#0d2a5ef4',al?'#6a3a12e6':'#1d4f9ae6');
-  return '<div class="stc net'+(al?' al':'')+'"><div class="sth">'+netSvg+'Your routes'+(L.length>1?'<span class="wbest">'+L.length+' changes</span>':'')+'</div><div class="stm"><div><div class="stb">'+esc(a.d||a.w)+'</div><div class="sts">'+esc((a.tm?a.tm+' · ':'')+a.t)+(a.ph?' · public holiday':'')+'</div></div></div>'+
-    '<div class="nrows">'+L.map(x=>'<div class="'+x.k+'"><em>'+esc(x.w)+'</em><b>'+esc(x.t)+'</b></div>').join('')+'</div></div>'}
+/* Network watch card ("Your routes"): a light card in the Leave now tile's family. Auckland Transport's own language for the icons
+   (yellow roundel = public transport mode, the GlanceOS bus inside), the route as an AT-blue chip, a tag chip that says what kind of
+   change it is, then the plain detail. Short stack: the soonest change. Tall stack: up to three, each on its own row. */
+const NIC={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  detour:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v-7.5A4.5 4.5 0 0 1 10.5 8H18"/><path d="M14.5 4.5 18 8l-3.5 3.5"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v10"/><rect x="6.5" y="2.5" width="11" height="8.5" rx="2.5"/><path d="M4 15.5 9 20.5M9 15.5 4 20.5"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>'};
+const netIc=x=>x.k==='tt'?'<span class="nrd">'+TI.bus+'</span>':'<span class="nrd al">'+(x.tag==='Detour'?NIC.detour:x.tag==='Stop closed'?NIC.stop:NIC.warn)+'</span>';
+const netTi=x=>esc(x.ti||x.t).replace(new RegExp('\\b('+String(x.r||'#').replace(/[^\w]/g,'')+')\\b'),'<i class="nrt">$1</i>');
+const netTag=x=>'<span class="ntag '+x.k+'">'+(x.k==='tt'?NIC.cal:x.tag==='Detour'?NIC.detour:x.tag==='Stop closed'?NIC.stop:NIC.warn)+esc(x.tag||'')+'</span>';
+/* calendar badge, like the Calendar app's icon: weekday band, big day number, month (or the start time for a disruption) */
+const netCal=x=>'<span class="ncal '+x.k+(String(x.n).includes('–')?' rg':'')+'"><i>'+esc(x.b||'')+'</i><b>'+esc(x.n||'')+'</b><small>'+esc(x.tm||x.m||'')+'</small></span>';
+function netPage(L){if(!L||!L.length)return '';const a=L[0];stBg('#fffffff6','#eaf1f9f0');
+  return '<div class="stc net"><div class="nhd">'+netIc(a)+'<span class="nlb">Your routes</span>'+(L.length>1?'<span class="ncnt">'+L.length+' changes</span>':'')+'</div>'+
+    '<div class="nbody"><div class="nmain"><b class="nti">'+netTi(a)+'</b><div class="nmeta">'+netTag(a)+'<span class="nx">'+esc(a.x||'')+(a.ph?' · public holiday':'')+'</span></div></div>'+netCal(a)+'</div>'+
+    '<div class="nlist">'+L.slice(0,3).map(x=>'<div class="nit">'+netIc(x)+'<div class="nmid"><b>'+netTi(x)+'</b><div class="nr2">'+netTag(x)+'<span>'+esc(x.x||'')+'</span></div></div>'+netCal(x)+'</div>').join('')+'</div></div>'}
 function binPage(b){if(!b)return '';
   const P={tonight:['#132a4a','#2c2a66'],early:['#b4580c','#e8862a'],today:['#155c3a','#1f8a52']}[b.when];stBg(P[0]+'f4',P[1]+'e6');
   const h=b.when==='tonight'?'Bin night':'Bins today',big=b.when==='tonight'?'Tonight':b.when==='early'?'Out by 7am':'Collection day';

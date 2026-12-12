@@ -15,7 +15,7 @@ def pk(**o):
     nw=[dict(t='Firefighters battling three blazes in Havelock North',l='https://www.rnz.co.nz/news/a',c='national'),dict(t='Auckland’s new bus network changes start next month with more frequent routes',l='https://www.rnz.co.nz/news/b',c='auckland'),dict(t='Government announces review of fuel taxes',l='https://www.rnz.co.nz/news/c',c='politics')])
   b.update(o);return b
 ST={'p':False,'ty':'muffled','v':'1','end':0,'night':False,'hd':False,'up':ms()-120000,'t':ms()}
-CASES=[('commute',pk(k='wake')),('cancel',pk(k='wake',cx=[dict(r='24B',a=now+15*60)])),('day',pk(nt=[dict(k='al',w='Tue 15 Dec, 4:05pm',t='Detour on Dominion Road: route 24B will not stop at Test Street',ph=0),dict(k='tt',w='Thu 17 – Fri 18 Dec',t='24B: 50 trips instead of 66',ph=0)])),('clear',pk(nt=[])),
+CASES=[('commute',pk(k='wake')),('cancel',pk(k='wake',cx=[dict(r='24B',a=now+15*60)])),('day',pk(nt=[dict(k='al',ti='Detour on Dominion Road',x="Won't stop at Test Street",tag='Detour',r='24B',b='Tue',n='15',m='Dec',tm='4:05pm',ph=0),dict(k='tt',ti='Fewer 24B buses',x='16 fewer trips',tag='Timetable',r='24B',b='Thu–Fri',n='17–18',m='Dec',tm='',ph=0)])),('clear',pk(nt=[])),
   ('live',pk(vg=dict(k='live',a='Sentinels',b='FNATIC',sa='1',sb='1',ev='Red Bull Home Ground 2026 · Grand Final',ts=ms(),la='',lb='',fa=1))),
   ('evening',pk(k='eve',w=dict(pk()['w'],d=0,k='sun',l='Clear night',t=14),tom=dict(l=7*60+3,m=7*60+8,r='24R'),bins=dict(w='tonight',n=['Rubbish','Recycling']),home=None)),
   ('weekend',pk(k='wkd',nb=True,home=None,w=dict(pk()['w'],k='rain',l='Showers',nx='Rain until 3pm'))),('setup',dict(v=2,at=ms(),k='day',need='key',hd=False,nb=False))]
