@@ -335,7 +335,7 @@ function pocketSnap(){const c=cfg(),o={v:2,at:Date.now(),bt:typeof LBUS!=='undef
   try{if(typeof VAL!=='undefined'&&typeof isFav==='function'&&LS.g('vfav','')){const F=m=>m&&(isFav(m.a)||isFav(m.b)),lg=n=>{const x=VAL.lc&&VAL.lc[n];return x&&x.f&&VAL.logos[n]===x.u?x.f:''};
     const lv=(VAL.liveAll||[]).find(F),nx=(VAL.fu||[]).concat(VAL.up||[]).filter(m=>m.ts>Date.now()-36e5).find(F),ls=(VAL.fr||[]).concat(VAL.res||[]).find(F),m=lv||nx||ls;
     const b1=m&&typeof nvIsB1==='function'&&nvIsB1(m)?nvB1(m):null;   /* Bo1: the map's rounds, not 1–0 */
-    if(m)o.vg={k:lv&&!(b1&&b1.over)?'live':m===nx?'next':'last',a:String(m.a).slice(0,26),b:String(m.b).slice(0,26),sa:b1&&b1.a!=null?b1.a:m.sa,sb:b1&&b1.b!=null?b1.b:m.sb,...(b1?{bo:1,mn:b1.n}:{}),ev:String(m.ev||'').slice(0,44),ts:m.ts||0,la:lg(m.a),lb:lg(m.b),fa:isFav(m.a)?1:0}}}catch(e){delete o.vg}
+    if(m)o.vg={k:lv?'live':m===nx?'next':'last',a:String(m.a).slice(0,26),b:String(m.b).slice(0,26),sa:b1&&b1.a!=null?b1.a:m.sa,sb:b1&&b1.b!=null?b1.b:m.sb,...(b1?{bo:1,mn:b1.n}:{}),ev:String(m.ev||'').slice(0,44),ts:m.ts||0,la:lg(m.a),lb:lg(m.b),fa:isFav(m.a)?1:0}}}catch(e){delete o.vg}
   /* the news: RNZ's top three */
   try{if(typeof NW!=='undefined'&&NW.rnzA)o.nw=NW.rnzA.slice(0,3).map(x=>({t:String(x.t||'').slice(0,110),l:/^https:\/\/www\.rnz\.co\.nz\//.test(x.l||'')?x.l:'',c:String(x.c||'').slice(0,20)}))}catch(e){delete o.nw}
   /* stay well under the relay's size limit: drop the least useful parts first */

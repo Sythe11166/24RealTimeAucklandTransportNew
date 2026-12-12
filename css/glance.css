@@ -1521,18 +1521,11 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 /* ---------- Quality pass (13 Dec 2026): the plan's quality bar, measured by tests/tools/qa.py ----------
    Readable: dock and card labels never fall below 14-15 px on the 12.9" (they used to bottom out at 10-12 px).
    Contrast: text at 4.5:1 (3:1 for large) against what is really behind it. Touch: every control at least 44 x 44 pt. */
-.tlh{font-size:max(15px,min(9.6cqh,8cqw))}
-.rns,.sns{font-size:max(15px,min(10.5cqh,7cqw))}
-.hms{font-size:max(15px,min(9.4cqh,10cqw))}
-.rnt{font-size:max(15px,min(8.4cqh,5.8cqw))}
-.lvd small,.lvl{font-size:calc(max(15px,min(7.6cqh,5.2cqw))*var(--k))}
-.skh{font-size:max(15px,min(9.4cqh,6.6cqw))}.skn small{font-size:.9em;color:rgba(255,255,255,.72)}
-.skc{font-size:max(15px,min(9cqh,6cqw))}
-#dt{font-size:calc(max(15px,min(11cqh,9.4cqw))*var(--ck,1))}
+.skn small{color:rgba(255,255,255,.72)}
 /* light tiles: muted text one step darker */
 .tl.lt{--mu:rgba(13,20,32,.68)}
 .lvl{color:#c24a0a}
-.lvbus{background:#e8650f;font-size:1.36em}
+.lvbus{background:#e8650f}
 #ap,#apg{opacity:1}
 .w2h{opacity:.95}
 .w2x{background:rgba(10,31,74,.28)}
@@ -1549,8 +1542,6 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 .vgm{min-height:44px;min-width:44px}
 #nb .nwgo{min-height:44px;display:inline-flex;align-items:center}
 .pdis{position:relative}.pdis::after{content:"";position:absolute;inset:-6px -2px}   /* a bigger hit area than the dot it draws */
-.skn small{font-size:max(15px,.9em)}.skp small{font-size:max(15px,.4em)}
-.lvw1{font-size:max(15px,1em)}.saw{font-size:max(15px,.74em)}
 #dt span{color:rgba(255,255,255,.82)}#dt b{filter:brightness(1.1)}
 .mt .num .ls,.mt .num .sd{opacity:1;color:rgba(255,255,255,.78)}.nvmp .mt small{color:rgba(255,255,255,.85)}
 .nvtab.nvst{font-size:max(15px,1em)}
