@@ -43,11 +43,13 @@ const SPI={shuf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
   speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.2"/><circle cx="12" cy="7" r="1" fill="currentColor"/></svg>'};
 function spPage(){const n=SP.now;if(!n)return '';spColour(n.art);const di=SPI[n.dt]||SPI[/phone/.test(n.dt)?'smartphone':/speaker|cast|tv|avr|stb/.test(n.dt)?'speaker':'computer'];
   return '<div class="stc sp">'+(n.art?'<div class="spa" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spg"></div>'+
-    '<div class="spi"><div class="spt"><span class="spl" aria-label="Spotify"></span><span class="spl0">'+SPI.note+'</span>'+(n.dev?'<span class="spd">'+di+esc(n.dev)+'</span>':'')+'</div>'+
+    '<div class="spi">'+(n.art?'<div class="spart" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spt"><span class="spl" aria-label="Spotify"></span><span class="spl0">'+SPI.note+'</span>'+(n.dev?'<span class="spd">'+di+esc(n.dev)+'</span>':'')+'</div>'+
     '<div class="spn">'+esc(n.ti)+'</div><div class="spr">'+esc(n.ar)+'</div>'+
-    '<div class="spb"><div class="spp"><i></i><s></s></div><span class="sic'+(n.sh?' on':'')+'" title="Shuffle '+(n.sh?'on':'off')+'">'+SPI.shuf+'</span><span class="sic'+(n.rp!=='off'?' on':'')+'" title="Repeat '+(n.rp==='track'?'this song':n.rp)+'">'+(n.rp==='track'?SPI.rep1:SPI.rep)+'</span></div></div></div>'}
+    '<div class="spb"><div class="spp"><i></i><s></s></div><span class="sic'+(n.sh?' on':'')+'" title="Shuffle '+(n.sh?'on':'off')+'">'+SPI.shuf+'</span><span class="sic'+(n.rp!=='off'?' on':'')+'" title="Repeat '+(n.rp==='track'?'this song':n.rp)+'">'+(n.rp==='track'?SPI.rep1:SPI.rep)+'</span></div><div class="sptm"><span id="spe"></span><span id="spx"></span></div></div></div>'}
 /* the progress line moves on its own between checks */
-function spTick(){const n=SP.now,s=$('tmo');if(!n||!s||s.dataset.pg!=='sp')return;const p=n.dur?Math.min(1,(n.pos+(Date.now()-n.at))/n.dur):0;s.style.setProperty('--spp',(p*100).toFixed(2)+'%')}
+function spTick(){const n=SP.now,s=$('tmo');if(!n||!s||s.dataset.pg!=='sp')return;const p=n.dur?Math.min(1,(n.pos+(Date.now()-n.at))/n.dur):0;
+  /* the tall card also shows time gone and time left (only written when the card is tall enough to show them) */
+  const e=$('spe');if(e&&n.dur&&e.offsetParent){const f=ms=>{const t=Math.max(0,Math.round(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')},g=p*n.dur;e.textContent=f(g);$('spx').textContent='\u2212'+f(n.dur-g)}s.style.setProperty('--spp',(p*100).toFixed(2)+'%')}
 /* the logo is Spotify's own file (icons/spotify.png); until it's added, a plain note shows instead */
 (()=>{const i=new Image();i.onload=()=>document.body.classList.add('spok');i.src='icons/spotify.png'})();
 function niteRender(){
