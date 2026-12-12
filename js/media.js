@@ -157,7 +157,7 @@ async function rmHandle(msg){try{if(typeof msg!=='string'||!msg.startsWith('c:')
   if(!c||typeof c.n!=='string'||c.n.length>40||!RMC[c.c]||typeof c.t!=='number'||Math.abs(Date.now()-c.t)>9e4)return;
   const seen=rmSeenLoad();if(seen[c.n]||RM.seen.has(c.n))return;seen[c.n]=Date.now();RM.seen.add(c.n);LS.s('rmseen',JSON.stringify(seen));if(RM.seen.size>500)RM.seen=new Set([...RM.seen].slice(-200));
   if(c.c==='refresh'){if(Date.now()-(RM.rf||0)<12e4)return;RM.rf=Date.now()}   /* a refresh at most every 2 minutes */
-  RM.lastCmd=Date.now();D['phone remote']='listening \u00b7 last command '+hmt(Date.now()/1000);rmDo(c)}catch(e){D['phone remote']='ignored a message it couldn\u2019t use'}}
+  RM.lastCmd=Date.now();D['phone remote']='listening \u00b7 last command '+hmt(Date.now()/1000);rmDo(c);if(c.c!=='ping'){if(LS.g('sndDone','1')!=='0')sfx('done');sfxNote('Done')}}catch(e){D['phone remote']='ignored a message it couldn\u2019t use'}}
 function rmConnect(){
   if(!rmWanted()){if(RM.es){RM.es.close();RM.es=null}D['phone remote']=LS.g('rmt')?'paired, listens from 7pm':'not set up';return}
   if(RM.es&&RM.es.readyState!==2)return;
@@ -214,7 +214,8 @@ async function rsSync(){
     if(RS.bt&&RS.bt!==rsType()&&RS.src){clearTimeout(RS.st);try{RS.src.stop()}catch(e){}RS.src=null;RS.fo=0;RS.vol=-1}   /* sound changed in Settings: swap it */
     if(!RS.buf||RS.bt!==rsType()){await rsLoad();if(!RS.buf||RS.bt!==rsType())return}
     if(c.state!=='running'){try{await c.resume()}catch(e){}if(c.state!=='running'){RS.lock=true;$('nite').classList.add('rsl');D['rain sound']='needs a tap to start';return}}
-    const t=c.currentTime,vol=(RSV[LS.g('rsvol','2')]||.26)*(.6+lv*.4),cut=2400+lv*6600;
+    const cap=quietNow()?Math.min(RSV[LS.g('rsvol','2')]||.26,RSV[LS.g('sndNight',LS.g('rsvol','2'))]||.26):(RSV[LS.g('rsvol','2')]||.26);   /* the night ceiling */
+    const t=c.currentTime,vol=cap*(.6+lv*.4),cut=2400+lv*6600;
     if(RS.fo){clearTimeout(RS.st);RS.fo=0;RS.vol=-1}
     if(!RS.src){const s=c.createBufferSource();s.buffer=RS.buf;s.loop=true;s.loopStart=RS.ls||0;s.loopEnd=RS.le||RS.buf.duration;s.connect(RS.f);s.start(0,(RS.ls||0)+Math.random()*((RS.le||RS.buf.duration)-(RS.ls||0))*.9);RS.src=s;
       RS.f.frequency.setValueAtTime(cut,t);RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(0,t);RS.g.gain.linearRampToValueAtTime(vol,t+20)}   /* 20 s fade in */
@@ -225,6 +226,22 @@ async function rsSync(){
     RS.st=setTimeout(()=>{try{RS.src.stop()}catch(e){}RS.src=null;RS.fo=0;RS.vol=-1;c.suspend().catch(()=>{});D['rain sound']='stopped'},(quick?1.6:61)*1000)}
   else if(!RS.src&&c.state==='running')c.suspend().catch(()=>{});
 }
+/* ---------- the four sounds: Leave, Heads-up, Done (made here: soft low-mid notes, no files) and Rain ----------
+   Cues never play in quiet hours (the night screen's hours, or while it's up); each has a visual twin (a short note on screen). */
+const SNDV={'0':.06,'1':.11,'2':.18,'3':.28};
+const SFX={leave:[[349.2,0],[440,.24]],head:[[440,0],[349.2,.26]],done:[[523.3,0]]};
+function quietNow(){const a=LS.g('dimOn0',LS.g('dimOn','22:00'))||'22:00',b=LS.g('dimOff','05:30')||'05:30';return inWin(a,b)||(DM.on&&!$('nite').classList.contains('away'))}
+async function sfx(kind,test){try{
+  if(!SFX[kind]||(!test&&quietNow()))return false;const c=rsCtx();if(!c)return false;
+  if(c.state!=='running'){try{await c.resume()}catch(e){}}if(c.state!=='running'){RS.lock=true;return false}
+  const t=c.currentTime+.03,out=c.createGain(),lp=c.createBiquadFilter();out.gain.value=(SNDV[LS.g('sndVol','1')]||.11)*(kind==='done'?.6:1);
+  lp.type='lowpass';lp.frequency.value=1500;lp.Q.value=.5;lp.connect(out);out.connect(c.destination);
+  for(const [f,d] of SFX[kind]){const o=c.createOscillator(),g=c.createGain(),len=kind==='done'?.11:.34;o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(1,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+len);o.connect(g);g.connect(lp);o.start(t+d);o.stop(t+d+len+.05)}
+  D['last sound']=kind+' at '+hmt(Date.now()/1000);setTimeout(()=>{if(!RS.src&&c.state==='running')c.suspend().catch(()=>{})},1500);return true}catch(e){return false}}
+/* the visual twin: a small note at the top of the screen (or the night screen) for a few seconds */
+function sfxNote(t){const host=DM.on?$('nite'):document.body;let e=host.querySelector('.gtst');if(!e){e=document.createElement('div');e.className='gtst';host.appendChild(e)}
+  e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3500)}
 function inWin(a,b){if(!a||!b)return false;const t=x=>{const q=x.split(':');return +q[0]*60+ +q[1]},m=Math.floor(nowMin()),s0=t(a),e0=t(b);return s0>e0?(m>=s0||m<e0):(m>=s0&&m<e0)}
 function dpKey(){
   const p=prt(F3),dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),wk=dow>0&&dow<6,m=nowMin();
