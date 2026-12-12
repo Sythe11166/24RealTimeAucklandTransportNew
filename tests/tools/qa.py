@@ -32,6 +32,7 @@ def lum(c):
 def parse(c):
   import re;m=re.findall(r'[\d.]+',c);v=[float(x) for x in m];return (v[0],v[1],v[2],v[3] if len(v)>3 else 1)
 async def audit(pg,label,minPx,scale):
+  await pg.add_style_tag(content='*,*::before,*::after{transition:none!important;animation-play-state:paused!important}');await pg.wait_for_timeout(200)
   data=await pg.evaluate(COLLECT,minPx)
   await pg.add_style_tag(content='*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}')
   await pg.wait_for_timeout(150)
@@ -43,7 +44,7 @@ async def audit(pg,label,minPx,scale):
     x0,y0=int(t['x']*scale),int(t['y']*scale);x1,y1=int((t['x']+t['w'])*scale),int((t['y']+t['h'])*scale)
     x0,y0=max(0,x0),max(0,y0);x1,y1=min(img.width,x1),min(img.height,y1)
     if x1-x0<2 or y1-y0<2:continue
-    px=list(img.crop((x0,y0,x1,y1)).resize((12,6)).getdata())
+    px=list(img.crop((x0,y0,x1,y1)).resize((12,6)).get_flattened_data())
     worst=None
     for bg in px:   # the text over each part of its background; report the worst
       fg=(r*a+bg[0]*(1-a),g*a+bg[1]*(1-a),b*a+bg[2]*(1-a));L1,L2=lum(fg),lum(bg);cr=(max(L1,L2)+.05)/(min(L1,L2)+.05)
@@ -66,18 +67,23 @@ async def main():
         pth=ROOT+FX(u.split('https://ipad.test/')[1].split('?')[0]);return await (r.fulfill(path=pth) if os.path.exists(pth) else r.fulfill(status=404,body=''))
       await r.abort()
     if 'ipad' in which:
-      pg=await b.new_page(service_workers='block',viewport={'width':1366,'height':1024},device_scale_factor=1)
-      await pg.clock.install(time=datetime.datetime(2026,12,14,13,5,tzinfo=datetime.timezone(datetime.timedelta(hours=13))))
-      await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(3500);await pg.evaluate(SETUP);await pg.wait_for_timeout(800)
-      n,r=await audit(pg,'iPad day',15,1);total+=n;rep['ipad_day']=r
-      await pg.evaluate("()=>{document.getElementById('dlg').showModal&&document.getElementById('dlg').showModal()}");await pg.wait_for_timeout(600)
-      n,r=await audit(pg,'iPad Settings',13,1);total+=n;rep['ipad_settings']=r
-      await pg.evaluate("()=>{document.getElementById('dlg').close()}");await pg.close()
+      T=lambda d,h,m:datetime.datetime(2026,12,d,h,m,tzinfo=datetime.timezone(datetime.timedelta(hours=13)))
+      for lab,t in [('weekday wake',T(14,7,10)),('weekday day (home)',T(14,13,5)),('evening',T(14,20,30)),('weekend morning',T(12,10,30)),('night screen',T(14,23,40)),('away screen',T(15,11,0))]:
+        pg=await b.new_page(service_workers='block',viewport={'width':1366,'height':1024},device_scale_factor=1)
+        await pg.clock.install(time=t);await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
+        await pg.evaluate("a=>{localStorage.setItem('away',a);LS.s('at','x');LS.s('stop','1234')}",'1' if lab=='away screen' else '0');await pg.reload()
+        await pg.wait_for_timeout(3500);await pg.evaluate(SETUP);await pg.wait_for_timeout(900)
+        await pg.screenshot(path=OUT+'/qa_'+lab.split()[0]+'_'+lab.split()[-1].strip('()')+'.png')
+        n,r=await audit(pg,'iPad '+lab,15,1);total+=n;rep['ipad_'+lab]=r
+        if lab=='weekday day (home)':
+          await pg.evaluate("()=>{document.getElementById('dlg').showModal&&document.getElementById('dlg').showModal()}");await pg.wait_for_timeout(600)
+          n,r=await audit(pg,'iPad Settings',13,1);total+=n;rep['ipad_settings']=r
+        await pg.close()
     if 'pocket' in which:
-      sys.argv=[sys.argv[0]];src=open(os.path.join(HERE,'pocket_shots.py')).read();ns={};exec(src.split('async def main')[0],ns)
+      sys.argv=[sys.argv[0]];src=open(os.path.join(HERE,'pocket_shots.py')).read();ns={'__file__':os.path.join(HERE,'pocket_shots.py')};exec(src.split('async def main')[0],ns)
       pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=1,service_workers='block');await pg.route('**/*',h)
       await pg.goto('https://ipad.test/remote.html#t=tdbtest&k=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');await pg.wait_for_timeout(1800)
-      for name,snap in ns['CASES'][:3]:
+      for name,snap in ns['CASES']:
         await pg.evaluate("([p,s])=>{PK=p;S=s;lastS=Date.now();show();tab('today');TH='';renderToday()}",[snap,ns['ST']]);await pg.wait_for_timeout(400)
         hgt=await pg.evaluate("()=>document.documentElement.scrollHeight");await pg.set_viewport_size({'width':390,'height':hgt})
         n,r=await audit(pg,'Pocket '+name,12,1);total+=n;rep['pocket_'+name]=r;await pg.set_viewport_size({'width':390,'height':844})
