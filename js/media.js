@@ -171,7 +171,7 @@ async function rmPoll(){if(!rmWanted()||(RM.es&&RM.es.readyState===1)||Date.now(
     for(const l of (await r.text()).split('\n')){if(!l.trim())continue;const m=JSON.parse(l);if(m.event==='message'){RM.since=Math.max(RM.since||0,m.time||0);await rmHandle(m.message)}}
     if(!RM.es||RM.es.readyState===2)rmConnect()}catch(e){}}
 every(2e4,rmPoll);   /* backup only, every 20 s, and only while the live connection is down */
-every(3e3,()=>{const e=$('strmst');if(e&&$('dlg').open){const t=D['phone remote']||'not set up';e.textContent='Status: '+t;e.style.color=/^listening/.test(t)?'#30d158':/reconnect|couldn/.test(t)?'#ff9f0a':'#8e8e93'}});
+every(3e3,()=>{const e=$('strmst');if(e&&$('dlg').open){const t=D['phone remote']||'not set up';e.textContent='Status: '+t;e.style.color=/^listening/.test(t)?'var(--status-ok)':/reconnect|couldn/.test(t)?'var(--status-warn)':'var(--gray-500)'}});
 function rmDo(c){
   if(c.c==='play'){RS.force='on';if(!DM.n0||rsOver())return rsRestart(),setTimeout(()=>rmStatus(1),1500);}
   else if(c.c==='pause')RS.force='off';
