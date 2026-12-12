@@ -132,6 +132,15 @@ async function fetchMatch(path, live, sa, sb) {
     if (!n) n = (/[A-Za-z][A-Za-z ]*[A-Za-z]/.exec(txt(g.find('.vm-stats-game-header .map span').first())) || [''])[0].trim();
     games.push({ g, n, a: sc.length > 1 ? sc[0] : null, b: sc.length > 1 ? sc[1] : null });
   });
+  // Bo1: vlr draws no map tabs when there is only one map, so take the map's own stats block (never the "all" one)
+  if (!games.length) $('.vm-stats-game').each((_, el) => {
+    const g = $(el), id = g.attr('data-game-id');
+    if (!id || id === 'all') return;
+    const sc = g.find('.vm-stats-game-header .score').map((_, x) => num(txt($(x)))).get();
+    const dz = vt.find(v => v[0] === 'd');
+    const n = (/[A-Za-z][A-Za-z ]*[A-Za-z]/.exec(txt(g.find('.vm-stats-game-header .map span').first())) || [''])[0].trim() || (dz ? dz[2] : '');
+    games.push({ g, n, a: sc.length > 1 ? sc[0] : null, b: sc.length > 1 ? sc[1] : null });
+  });
   // players: names always (from any stat table), K/D only when vlr is publishing numbers for the map being played right now
   // vlr's current markup: .ovw-table blocks (one per team) of .ovw-row players; stat cells stay blank until a map finishes
   const rowsNew = g => {
@@ -198,7 +207,7 @@ async function fetchMatch(path, live, sa, sb) {
   }
 
   // live: every map of the series. d = played, l = being played (or about to start), n = still to come
-  const need = Math.ceil(games.length / 2);
+  const need = Math.ceil((+bo || games.length) / 2);
   let li = games.findIndex(m => !mapDone(m));
   if (+sa >= need || +sb >= need) li = -1;
   const mp = games.map((m, i) => {

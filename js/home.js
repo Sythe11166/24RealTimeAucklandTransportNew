@@ -246,12 +246,16 @@ const NIC={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
   detour:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v-7.5A4.5 4.5 0 0 1 10.5 8H18"/><path d="M14.5 4.5 18 8l-3.5 3.5"/></svg>',
   stop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v10"/><rect x="6.5" y="2.5" width="11" height="8.5" rx="2.5"/><path d="M4 15.5 9 20.5M9 15.5 4 20.5"/></svg>',
   warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>'};
-const netIc=x=>x.k==='tt'?'<span class="nrd">'+TI.bus+'</span>':'<span class="nrd al">'+(x.tag==='Detour'?NIC.detour:x.tag==='Stop closed'?NIC.stop:NIC.warn)+'</span>';
-const netTi=x=>esc(x.ti||x.t).replace(new RegExp('\\b('+String(x.r||'#').replace(/[^\w]/g,'')+')\\b'),'<i class="nrt">$1</i>');
-const netTag=x=>'<span class="ntag '+x.k+'">'+(x.k==='tt'?NIC.cal:x.tag==='Detour'?NIC.detour:x.tag==='Stop closed'?NIC.stop:NIC.warn)+esc(x.tag||'')+'</span>';
+const netIc=x=>{const t=x.kd||x.tag;return x.k==='tt'?'<span class="nrd">'+TI.bus+'</span>':'<span class="nrd al">'+(t==='Detour'?NIC.detour:t==='Stop closed'?NIC.stop:NIC.warn)+'</span>'};
+const netTi=x=>{const R=String(cfg().routes||'').split(',').map(z=>z.trim().toUpperCase().replace(/[^\w]/g,'')).filter(Boolean).concat(x.r?[String(x.r).replace(/[^\w]/g,'')]:[]);return R.length?esc(x.ti||x.t).replace(new RegExp('\\b('+[...new Set(R)].join('|')+')\\b','g'),'<i class="nrt">$1</i>'):esc(x.ti||x.t)};
+const netTag=x=>!x.tag?'':'<span class="ntag '+x.k+'">'+(x.k==='tt'?NIC.cal:x.tag==='Detour'?NIC.detour:x.tag==='Stop closed'?NIC.stop:NIC.warn)+esc(x.tag||'')+'</span>';
 /* calendar badge, like the Calendar app's icon: weekday band, big day number, month (or the start time for a disruption) */
 const netCal=x=>'<span class="ncal '+x.k+(String(x.n).includes('–')?' rg':'')+'"><i>'+esc(x.b||'')+'</i><b>'+esc(x.n||'')+'</b><small>'+esc(x.tm||x.m||'')+'</small></span>';
-function netPage(L){if(!L||!L.length)return '';const a=L[0];stBg('#fffffff6','#eaf1f9f0');
+/* rows drop from the end until the list fits the card: a big slot shows three, a smaller one two (the photo of 13 Dec had the third cut off) */
+function netFit(){const c=document.querySelector('#tmo .stc.net');if(!c)return;const R=[...c.querySelectorAll('.nit')];R.forEach(r=>r.hidden=false);
+  for(let k=R.length-1;k>=1&&c.scrollHeight>c.clientHeight+1;k--)R[k].hidden=true;}
+addEventListener('resize',()=>requestAnimationFrame(netFit));
+function netPage(L){if(!L||!L.length)return '';const a=L[0];stBg('#fffffff6','#eaf1f9f0');[0,350,1200].forEach(t=>setTimeout(netFit,t));
   return '<div class="stc net"><div class="nhd">'+netIc(a)+'<span class="nlb">Your routes</span>'+(L.length>1?'<span class="ncnt">'+L.length+' changes</span>':'')+'</div>'+
     '<div class="nbody"><div class="nmain"><b class="nti">'+netTi(a)+'</b><div class="nmeta">'+netTag(a)+'<span class="nx">'+esc(a.x||'')+(a.ph?' · public holiday':'')+'</span></div></div>'+netCal(a)+'</div>'+
     '<div class="nlist">'+L.slice(0,3).map(x=>'<div class="nit">'+netIc(x)+'<div class="nmid"><b>'+netTi(x)+'</b><div class="nr2">'+netTag(x)+'<span>'+esc(x.x||'')+'</span></div></div>'+netCal(x)+'</div>').join('')+'</div></div>'}

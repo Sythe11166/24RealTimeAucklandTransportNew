@@ -252,9 +252,20 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
   const badge=(a,b)=>{const x=dd(a),y=b&&b!==a?dd(b):null,nm=z=>z.k<=0?'Today':z.k===1?'Tmrw':z.w;return{b:y?nm(x)+'–'+y.w:nm(x),n:y?x.n+'–'+y.n:String(x.n),m:(y&&y.m!==x.m?x.m+'–':'')+(y||x).m}};
   const tidy=s2=>{s2=String(s2||'').replace(/^\s*(route|routes|services?)\s+[\w ,&]+?\s+(will|won't|are|is)\s+/i,(m0,a,b)=>b.toLowerCase()==='will'?'Will ':'').replace(/^will not /i,"Won't ").replace(/^will /i,'').trim();return s2?s2.charAt(0).toUpperCase()+s2.slice(1):''};
   NWX.ch.filter(x=>x.to>=td).forEach(x=>{const f=x.from<td?td:x.from,[ti,dt]=String(x.t).split('|');out.push({k:'tt',tag:x.ph?'Holiday':'Timetable',r:x.r,ti,x:dt||'',t:ti,w:f===x.to?one(f):one(f)+' to '+one(x.to),...badge(f,x.to),ph:x.ph,at:Date.parse(x.from)})});
-  NWX.plan.forEach(x=>{const d=new Date(x.f),ds=F5.format(d),tm=hmm(d.getHours()*60+d.getMinutes()),h=String(x.h),i=h.indexOf(':');
-    const tag=/detour|divert/i.test(h)?'Detour':/will not stop|stop (is )?closed|stop closure|not be served/i.test(h)?'Stop closed':/cancel/i.test(h)?'Cancelled':/road ?works|construction/i.test(h)?'Roadworks':'Disruption';
-    const ti=i>0&&i<60?h.slice(0,i).trim():h.length>48?h.slice(0,46).replace(/\s+\S*$/,'')+'…':h,dx=i>0&&i<60?tidy(h.slice(i+1)):'';
-    out.push({k:'al',tag,r:(x.rt||[])[0]||'',ti,x:dx.length>44?dx.slice(0,42).replace(/\s+\S*$/,'')+'…':dx,t:h,w:one(ds)+', '+tm,...badge(ds),tm,at:x.f})});
+  /* planned alerts: AT's headers look like "Detour: Route 24B - New Windsor Rd ..." or "Stops skipped: Routes 22N, 22R, 24B ...".
+     Say it the way you'd tell someone: "Detour on 24B" / "New Windsor Rd", your routes only (never AT's whole list), and no tag
+     chip when the title already says what kind of change it is (user, 13 Dec 2026) */
+  const want=String(cfg().routes||'').split(',').map(z=>z.trim().toUpperCase()).filter(Boolean);
+  NWX.plan.forEach(x=>{const d=new Date(x.f),ds=F5.format(d),tm=hmm(d.getHours()*60+d.getMinutes()),h=String(x.h).replace(/\s+/g,' ').trim(),i=h.indexOf(':');
+    const tag=/detour|divert/i.test(h)?'Detour':/will not stop|stop (is )?closed|stop closure|not be served|stops? skipped/i.test(h)?'Stop closed':/cancel/i.test(h)?'Cancelled':/road ?works|construction/i.test(h)?'Roadworks':'Disruption';
+    const rt=(x.rt||[]).map(z=>String(z).toUpperCase()),inH=[...new Set((h.match(/\b\d{1,3}[A-Z]{0,2}\b/g)||[]).map(z=>z.toUpperCase()))],all=[...new Set([...rt,...inH])];
+    const mine=all.filter(z=>want.includes(z)),R=(mine.length?mine:rt).slice(0,2),rl=R.join(' and ');
+    let head=i>0&&i<60?h.slice(0,i).trim():'',rest=i>0&&i<60?h.slice(i+1).trim():h;
+    rest=rest.replace(/^(bus\s+)?(routes?|services?)\s+([\w]{1,4}\s*(,|&|and|\/)\s*)*[\w]{1,4}(\s*\.\.\.|…)?\s*((-|–|:)\s*)?/i,'').replace(/^(-|–|:)\s*/,'');
+    rest=tidy(rest);
+    const generic=!head||/^(detour|detours|stops? skipped|stop closed|stop closure|disruption|service (change|disruption)|cancell?ations?|road ?works|planned works|notice)$/i.test(head);
+    const ti=generic?(head||tag)+(rl?' on '+rl:''):head.length>48?head.slice(0,46).replace(/\s+\S*$/,'')+'…':head;
+    const xx=rest||(generic?'':'Affects '+rl);
+    out.push({k:'al',kd:tag,tag:generic?'':tag,r:R[0]||'',ti,x:xx.length>60?xx.slice(0,58).replace(/\s+\S*$/,'')+'…':xx,t:h,w:one(ds)+', '+tm,...badge(ds),tm,at:x.f})});
   return out.sort((a,b)=>a.at-b.at).slice(0,4)}
 setTimeout(()=>{netCheck();every(30*6e4,()=>netCheck())},45000);

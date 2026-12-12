@@ -115,8 +115,19 @@ function nvRounds(m,rd,name,mapNo,live,f){rd=rd||[];f=f||{};if(!rd.length)return
 /* what changed since the last draw of this match: a side that just won a round or a map glows once */
 const NVL={};function nvFlash(m){const rd=m.rd||[],k=[rd.filter(x=>x[0]==='a').length,rd.filter(x=>x[0]==='b').length,+m.sa||0,+m.sb||0],o=NVL[m.id];NVL[m.id]=k;
   if(!o)return{};return{ra:k[0]>o[0],rb:k[1]>o[1],ma:k[2]>o[2],mb:k[3]>o[3]}}
+/* Bo1: one map decides it, so the big number is that map's ROUNDS, never the series (VLR's 1–0 says nothing, and it turns 1–0 the
+   moment the map is won while the match can still sit under "live"). The map is the live map row, else the veto's decider. */
+const nvIsB1=m=>String(m.bo)==='1';
+function nvB1(m){const mp=m.mp||[],x=mp.find(y=>y.a!=null)||mp[0]||null,rd=m.rd||[],ca=rd.filter(r=>r[0]==='a').length,cb=rd.filter(r=>r[0]==='b').length,dz=(m.vt||[]).find(v=>v[0]==='d'),sm=(m.sm||[])[0];
+  const n=(x&&x.n&&x.n!=='TBD'?x.n:'')||(sm&&sm.n)||(dz&&dz[2])||'';let a=null,b=null;
+  if(sm&&sm.a!=null){a=sm.a;b=sm.b}else if(x&&x.a!=null&&(x.a||x.b)){a=x.a;b=x.b}else if(rd.length){a=ca;b=cb}
+  const over=(+m.sa||0)+(+m.sb||0)>=1;return{n,a,b,over,win:over?(+m.sa>+m.sb?'a':'b'):''}}
+const nvB1Card=(m,live)=>{const q=nvB1(m),sub=[q.n,'Bo1',nvStage(m)].filter(Boolean).join(' · ');
+  if(q.over)return '<div class="vgp nvc nvres" style="'+nvCol(m)+'">'+nvBox(m,nvScore(q.a!=null?q.a:m.sa,q.b!=null?q.b:m.sb,sub),{dimA:q.win==='b',dimB:q.win==='a',st:'Final'})+nvMvpHtml(m)+'</div>';
+  const fl=nvFlash(m),cur=(m.mp||[])[0],rr=nvRounds(m,m.rd,q.n,0,true,fl);
+  return '<div class="vgp nvc'+(rr?'':' nvroom')+'" data-lid="'+esc(m.id)+'" style="'+nvCol(m)+'">'+nvBox(m,nvScore(q.a!=null?q.a:0,q.b!=null?q.b:0,sub,fl),{st:'<i class="dt"></i>Live'+((m.rd||[]).length?' · Round '+((m.rd||[]).length+1):'')})+rr+'</div>'};
 /* 1. live, compact */
-function nvLive(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp[li];
+function nvLive(m){if(nvIsB1(m))return nvB1Card(m,1);const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp[li];
   /* before the first round is in, the score box takes the room the round lanes will use */
   const fl=nvFlash(m),rr=nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true,fl),rounds=rr;   /* the veto is in the wide view */
   return '<div class="vgp nvc'+(rr?'':' nvroom')+'" data-lid="'+esc(m.id)+'" style="'+nvCol(m)+'">'+nvMaps(m)+nvBox(m,nvScore(m.sa,m.sb,nvStage(m),fl),{st:rr?nvLiveSt1(m):nvLiveSt(m)})+rounds+'</div>'}
@@ -160,7 +171,7 @@ function nvMvp(m){const P={};(m.sm||[]).forEach(s=>[['pa',m.a],['pb',m.b]].forEa
 const nvAgName=a=>{const x=String(a||'');return x?x.charAt(0).toUpperCase()+x.slice(1).replace(/kayo/i,'KAY/O'):''};
 function nvMvpHtml(m){const p=nvMvp(m);if(!p)return '';const g=nvAg(p.ag);
   return '<div class="nvmvp1" style="--g1:'+g[0]+'">'+(p.ag?'<img src="'+esc(agUrl(p.ag))+'" alt="" loading="lazy" decoding="async">':'')+'<em>MVP</em><b>'+esc(p.n)+'</b><span>'+(p.ag?esc(nvAgName(p.ag))+' · ':'')+'<b class="num">'+p.r.toFixed(2)+'</b> · <b class="num">'+p.k+'</b> kills</span></div>'}
-function nvResult(m){const A=+m.sa,B=+m.sb,maps=m.sm&&m.sm.length?m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'})):(m.mp||[]).filter(x=>x.a!=null).map(x=>({...x,st:'d'}));
+function nvResult(m){if(nvIsB1(m))return nvB1Card(m,0);const A=+m.sa,B=+m.sb,maps=m.sm&&m.sm.length?m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'})):(m.mp||[]).filter(x=>x.a!=null).map(x=>({...x,st:'d'}));
   const mv=nvMvpHtml(m);
   return '<div class="vgp nvc nvres'+(m.sm&&m.sm.length?' vtap':'')+'"'+(m.sm&&m.sm.length?' data-rid="'+esc(m.id)+'"':'')+' style="'+nvCol(m)+'">'+nvMaps(m,maps)+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)),{dimA:B>A,dimB:A>B,st:'Final'})+mv+'</div>'}
 /* 4. the wide live view: both teams' players either side of the score */
@@ -169,7 +180,7 @@ const nvPl=(p,c,r)=>{if(!p||!p.length)return '';const top=Math.max(...p.map(x=>x
 const nvSide=(m,t,r,pl,x)=>'<div class="nvpp'+(r?' r':'')+'" style="--c:var(--'+(r?'B':'A')+')"><div class="nvpph">'+'<span class="nvtn" data-team="'+esc(t)+'">'+nvLogo(t,m.ev)+'<b>'+esc(sn(t))+(isFav(t)?' <em class="fv">'+FSTAR+'</em>':'')+'</b></span><span class="kd">K / D / A</span>'+(x||'')+'</div>'+(pl&&pl.length?nvPl(pl,0,r):'<div class="nvnote">Players appear once the map starts</div>')+'</div>';
 function nvWide(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp[li],vt=m.vt||[];
   const vl=vt.length?'<div class="nvvt"><b>Veto</b> · '+vt.map(v=>v[0]==='d'?'Decider '+esc(v[2]):esc(abbr(v[1]))+(v[0]==='x'?' ban ':' pick ')+esc(v[2])).join(' · ')+'</div>':'';
-  return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,m.pl&&m.pl.a)+'<div class="nvwm">'+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)+(m.bo?' · Bo'+m.bo:'')),{named:false,st:nvLiveSt(m)})+nvMaps(m)+nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true)+vl+'</div>'+nvSide(m,m.b,1,m.pl&&m.pl.b,TK.lv===m.id?closeBtn(m.id):'')+'</div>'}
+  return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,m.pl&&m.pl.a)+'<div class="nvwm">'+(nvIsB1(m)?(q=>nvBox(m,nvScore(q.a!=null?q.a:(q.over?m.sa:0),q.b!=null?q.b:(q.over?m.sb:0),[q.n,'Bo1',nvStage(m)].filter(Boolean).join(' · ')),{named:false,st:q.over?'Final':'<i class="dt"></i>Live'}))(nvB1(m)):nvBox(m,nvScore(m.sa,m.sb,nvStage(m)+(m.bo?' · Bo'+m.bo:'')),{named:false,st:nvLiveSt(m)}))+nvMaps(m)+nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true)+vl+'</div>'+nvSide(m,m.b,1,m.pl&&m.pl.b,TK.lv===m.id?closeBtn(m.id):'')+'</div>'}
 /* 5. the wide summary after a favourite's match (and on tap): pick a map to see its players and rounds */
 function nvWidePost(m,i){const s=m.sm[i],A=+m.sa,B=+m.sb,maps=m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'}));
   return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,s.pa)+'<div class="nvwm">'+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)),{named:false,dimA:B>A,dimB:A>B,st:'Final'})+nvMaps(m,maps,{hit:1,sel:i})+nvRounds(m,s.rd,s.n,i+1,false)+nvMvpHtml(m)+'</div>'+nvSide(m,m.b,1,s.pb,closeBtn(m.id))+'</div>'}
