@@ -7,7 +7,7 @@ const P=new URLSearchParams(location.hash.slice(1));if(P.get('t')&&P.get('k')){t
 const T=P.get('t')||localStorage.getItem('rmt'),K=P.get('k')||localStorage.getItem('rmk');
 const b64u={e:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),d:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0))};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let key=null,S=null,PK=null,seen=0,lastS=0,wait=0,lastPing=0;
+let key=null,S=null,PK=null,seen=0,lastS=0,wait=0,lastPing=0,noPk=0;
 const NAMES={muffled:'Muffled',roof:'Tin roof',steady:'Steady',window:'Window'},VOLS=['Very quiet','Quiet','Soft','Medium'];
 async function k(){if(!key)key=await crypto.subtle.importKey('raw',b64u.d(K),'AES-GCM',false,['encrypt','decrypt']);return key}
 const aad=kind=>new TextEncoder().encode('glanceos/'+kind+'/v2/'+T);
@@ -53,7 +53,7 @@ async function send(c,v){if(Date.now()<wait){toast('The relay is busy, try again
 let es=null,since=0;
 async function handle(m){try{if(m.event!=='message'||!String(m.message).startsWith('s:')||String(m.message).length>8192)return;since=Math.max(since,m.time||0);
   const o=await open_(m.message.slice(2));if(o.t<seen)return;seen=o.t;
-  if(o.pk){PK=o.pk;try{localStorage.setItem('pkpk',JSON.stringify(PK))}catch(e){}}
+  if(o.pk){PK=o.pk;noPk=0;try{localStorage.setItem('pkpk',JSON.stringify(PK))}catch(e){}}else if(lastPing&&Date.now()-lastPing<15e3)noPk++;   /* answered without a day: the iPad is running an older GlanceOS */
   S=o;lastS=Date.now();show();renderToday()}catch(e){}}
 function connect(){try{es&&es.close()}catch(e){}
   es=new EventSource('https://ntfy.sh/'+T+'/sse?since='+(since?since+1:Math.floor(Date.now()/1000)-15));   /* catches an answer that lands while the stream is still opening */
@@ -138,7 +138,10 @@ function moreHtml(p,pick){let h='';const w=p.w;
 let TH='';
 function renderToday(){connUi();$('greet').textContent=greet();$('dl').textContent=DL.format(new Date());if(!$('p-today').classList.contains('on')&&TH)return;
   const p=PK;let h;
-  if(!p)h='<div class="sk"></div>\u0001<div class="sk s"></div><div class="sk s"></div><div class="sk s"></div><div class="sk s"></div>\u0001\u0001Asking your iPad for today…';
+  const OLD='<article class="hero night"><div class="h-ey">Your iPad</div><div class="h-txt" style="margin-top:12px">Needs one quick reload</div><div class="h-sub" style="color:var(--mut2);font-weight:500">It’s connected but still running an older GlanceOS that doesn’t send Today yet. Reload GlanceOS on the iPad once; from now on it updates itself within about 20 minutes.</div></article>';
+  if(!p&&noPk&&S)h=OLD+'\u0001\u0001\u0001Connected to your iPad';
+  else if(p&&p.err&&!p.w&&!p.bus)h='<article class="hero night"><div class="h-ey">Your iPad</div><div class="h-txt" style="margin-top:12px">Couldn’t put today together</div><div class="h-sub" style="color:var(--mut2);font-weight:500">Pocket will ask again shortly. If it keeps happening, reload GlanceOS on the iPad.</div></article>\u0001\u0001\u0001Error: '+String(p.err);
+  else if(!p)h='<div class="sk"></div>\u0001<div class="sk s"></div><div class="sk s"></div><div class="sk s"></div><div class="sk s"></div>\u0001\u0001Asking your iPad for today…';
   else{const pick=heroPick(p);h=heroHtml(p,pick)+'\u0001'+tiles(p,pick)+'\u0001'+moreHtml(p,pick)+'\u0001'+(p.need==='key'?'Add the AT key on the iPad to see buses · ':p.need==='stop'?'Add your stop on the iPad to see buses · ':'')+'From your iPad · '+ago(p.at)}
   if(h===TH)return;TH=h;const [a,b2,c,d]=h.split('\u0001');$('hero').innerHTML=a;$('grid').innerHTML=b2;$('more').innerHTML=c;$('foot').textContent=d}
 /* a team logo that fails to load becomes its initials */

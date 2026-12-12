@@ -184,7 +184,7 @@ function rmDo(c){
     else if(/^\d{1,2}:\d{2}$/.test(v)){const [h,m]=v.split(':').map(Number),n=nowMin();let d=h*60+m-n;if(d<=0)d+=1440;DM.end=Date.now()+d*6e4}
     else DM.end=0;RS.force=DM.end>Date.now()?'on':RS.force;rsTimer();safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),800);return}
   else if(c.c==='home'){if(c.v==='on'){LS.s('homeDay',F5.format(new Date()));DM.awake=0}else if(c.v==='off'){try{localStorage.removeItem('homeDay')}catch(e){}}dimCalc();dpApply();if(typeof nowApply==='function')safe('Now',nowApply);setTimeout(()=>rmStatus(1),800);return}   /* "I'm home today" from Pocket */
-  else if(c.c==='ping'){if(cfg().at&&Date.now()-LBUS>3e5){Promise.race([buses().catch(()=>{}),new Promise(r=>setTimeout(r,3500))]).finally(()=>rmStatus(1))}else setTimeout(()=>rmStatus(1),150);return}   /* Pocket asked: answer straight away unless the bus times are over 5 min old (the bus loop rests while the night or away screen is up), and never wait more than 3.5 s for AT */
+  else if(c.c==='ping'){if(typeof verCheck==='function')verCheck();if(cfg().at&&Date.now()-LBUS>3e5){Promise.race([buses().catch(()=>{}),new Promise(r=>setTimeout(r,3500))]).finally(()=>rmStatus(1))}else setTimeout(()=>rmStatus(1),150);return}   /* Pocket asked: answer straight away unless the bus times are over 5 min old (the bus loop rests while the night or away screen is up), and never wait more than 3.5 s for AT */
   else if(c.c==='refresh'){weather();news();buses().catch(()=>{});stocks(true);setTimeout(()=>rmStatus(1),2500);return}
   safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),1500)}
 /* the iPad tells the phone what it's doing (also encrypted) */
@@ -196,7 +196,7 @@ async function rmStatus(force){if(!rmWanted()||!(await rmKey()))return;
   if(force&&Date.now()-(RM.sent||0)<1500){clearTimeout(RM.ft);RM.ft=setTimeout(()=>rmStatus(1),1600);return}   /* several replies at once become one */
   RM.last=k;RM.sent=Date.now();
   /* when Pocket asks (force), the reply also carries a small snapshot of your buses and the weather; never on its own, so the relay's daily limit holds */
-  let pk=null;if(force){try{pk=pocketSnap()}catch(e){}}
+  let pk=null;if(force){try{pk=pocketSnap()}catch(e){pk={v:2,at:Date.now(),k:'',err:String(e&&e.message||e).slice(0,80)};logErr('Pocket',e)}}
   try{const r=await fetch('https://ntfy.sh/'+LS.g('rmt'),{method:'POST',body:'s:'+await rmSeal({...o,up:LR||0,t:Date.now(),...(pk?{pk}:{})},'status')});
     if(r.status===429){RM.wait=Date.now()+12e4;RM.last='';D['phone remote']='relay limit reached, pausing 2 min'}}catch(e){RM.last=''}}
 /* night-screen controls: shown whenever the rain sound isn't switched off in Settings, or you've started it yourself */
@@ -315,27 +315,27 @@ function pocketSnap(){const c=cfg(),o={v:2,at:Date.now(),bt:typeof LBUS!=='undef
     hd:typeof homeDay==='function'?homeDay():false,nb:typeof nowNoBus==='function'&&typeof NOW!=='undefined'?nowNoBus(NOW.k):false};
   const T=(f,...a)=>{try{return f(...a)}catch(e){return null}},hm12=m=>(Math.floor(m/60)%12||12)+(m%60?':'+String(m%60).padStart(2,'0'):'')+(m%1440<720?'am':'pm');
   /* the bus, in one line (the AT app has the rest) */
-  if(!c.at)o.need='key';else if(!c.stop)o.need='stop';else{
+  try{if(!c.at)o.need='key';else if(!c.stop)o.need='stop';else{
     const wm=walkMin(),L=(IS.busAll||[]).filter(Boolean),b=L.find(x=>x.mins-wm>=0),b2=b?L[L.indexOf(b)+1]:null,of=b?T(offFor,b):null;
     o.bus={st:((stopPos&&stopPos.name)||'').slice(0,32),wm,n:b?{r:b.route,e:Math.round(b.exp),lv:b.live?1:0,lt:b.late||0,aw:b.away!=null?b.away:null,...(of?{o:Math.round(of.at),on:of.n,of:String(of.name||'').slice(0,24)}:{})}:null,n2:b2?{r:b2.route,e:Math.round(b2.exp)}:null};
-    o.cx=(IS.cx||[]).slice(0,2).map(x=>({r:x.route,a:Math.round(x.at)}))}
+    o.cx=(IS.cx||[]).slice(0,2).map(x=>({r:x.route,a:Math.round(x.at)}))}}catch(e){delete o.bus}
   /* weather: now, the next hours, coming home, tomorrow */
-  const w=IS.W;if(w){const nx=T(wxNext,w),td=F5.format(new Date());
+  try{const w=IS.W;if(w){const nx=T(wxNext,w),td=F5.format(new Date());
     o.w={t:w.t,fl:w.fl,l:w.lab,k:w.kind,d:w.day?1:0,hi:w.hi,lo:w.lo,uv:w.uvMax,wind:w.wind,nx:nx&&nx.t?String(nx.t).slice(0,40):'',
       h:(w.h||[]).slice(0,7).map(x=>({l:x.l,k:x.k,d:x.d?1:0,t:x.t,p:x.p}))};
     const ae=hm(LS.g('awayEnd','16:30')),dow=nowDow();
     if(!o.hd&&dow>0&&dow<6&&nowMin()<ae&&w.hx){const x=w.hx.find(y=>y.d===td&&y.hr===Math.floor(ae/60));if(x){const pm=Math.max(0,...w.hx.filter(y=>y.d===td&&Math.abs(y.hr-Math.floor(ae/60))<=1).map(y=>y.p));o.home={at:hm12(ae),t:x.t,k:x.k,p:pm}}}
-    if(w.tm)o.tw={k:w.tm.k,hi:w.tm.hi,lo:w.tm.lo,x:String(w.tm.txt||'').slice(0,40)}}
+    if(w.tm)o.tw={k:w.tm.k,hi:w.tm.hi,lo:w.tm.lo,x:String(w.tm.txt||'').slice(0,40)}}}catch(e){}
   const sn=T(sunCalc);if(sn)o.sun=sn;
   const tm=typeof nowTomorrow==='function'?T(nowTomorrow):null;if(tm)o.tom={l:tm.leave,m:tm.b.m,r:tm.b.route};
   const bi=T(binInfo);if(bi)o.bins={w:bi.when,n:bi.L.filter(b=>b.out).map(b=>b.n)};
-  if(IS.qs&&IS.qs.length)o.mk={o:IS.mk&&IS.mk.open?1:0,q:IS.qs.filter(x=>x.q).map(x=>({s:x.s,c:+x.q.c.toFixed(2),dp:+(+x.q.dp||0).toFixed(2)}))};
+  try{if(IS.qs&&IS.qs.length)o.mk={o:IS.mk&&IS.mk.open?1:0,q:IS.qs.filter(x=>x.q).map(x=>({s:x.s,c:+x.q.c.toFixed(2),dp:+(+x.q.dp||0).toFixed(2)}))}}catch(e){delete o.mk};
   /* your Valorant team: live now, else next, else the last result */
-  if(typeof VAL!=='undefined'&&typeof isFav==='function'&&LS.g('vfav','')){const F=m=>m&&(isFav(m.a)||isFav(m.b)),lg=n=>{const x=VAL.lc&&VAL.lc[n];return x&&x.f&&VAL.logos[n]===x.u?x.f:''};
+  try{if(typeof VAL!=='undefined'&&typeof isFav==='function'&&LS.g('vfav','')){const F=m=>m&&(isFav(m.a)||isFav(m.b)),lg=n=>{const x=VAL.lc&&VAL.lc[n];return x&&x.f&&VAL.logos[n]===x.u?x.f:''};
     const lv=(VAL.liveAll||[]).find(F),nx=(VAL.fu||[]).concat(VAL.up||[]).filter(m=>m.ts>Date.now()-36e5).find(F),ls=(VAL.fr||[]).concat(VAL.res||[]).find(F),m=lv||nx||ls;
-    if(m)o.vg={k:lv?'live':m===nx?'next':'last',a:String(m.a).slice(0,26),b:String(m.b).slice(0,26),sa:m.sa,sb:m.sb,ev:String(m.ev||'').slice(0,44),ts:m.ts||0,la:lg(m.a),lb:lg(m.b),fa:isFav(m.a)?1:0}}
+    if(m)o.vg={k:lv?'live':m===nx?'next':'last',a:String(m.a).slice(0,26),b:String(m.b).slice(0,26),sa:m.sa,sb:m.sb,ev:String(m.ev||'').slice(0,44),ts:m.ts||0,la:lg(m.a),lb:lg(m.b),fa:isFav(m.a)?1:0}}}catch(e){delete o.vg}
   /* the news: RNZ's top three */
-  if(typeof NW!=='undefined'&&NW.rnzA)o.nw=NW.rnzA.slice(0,3).map(x=>({t:String(x.t||'').slice(0,110),l:/^https:\/\/www\.rnz\.co\.nz\//.test(x.l||'')?x.l:'',c:String(x.c||'').slice(0,20)}));
+  try{if(typeof NW!=='undefined'&&NW.rnzA)o.nw=NW.rnzA.slice(0,3).map(x=>({t:String(x.t||'').slice(0,110),l:/^https:\/\/www\.rnz\.co\.nz\//.test(x.l||'')?x.l:'',c:String(x.c||'').slice(0,20)}))}catch(e){delete o.nw}
   /* stay well under the relay's size limit: drop the least useful parts first */
   for(const k of ['nw','vg','mk']){if(JSON.stringify(o).length<=2600)break;if(k==='nw'&&o.nw){o.nw.forEach(x=>x.l='');if(JSON.stringify(o).length<=2600)break}delete o[k]}
   return o}
