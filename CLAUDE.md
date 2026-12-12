@@ -40,6 +40,14 @@ Read this first. It replaces re-reading old chats.
 - **Spotify read-only.** Keep existing design unless asked; show concepts/mockups before redesigns.
 - Silas (voice assistant) lives on the **PC only**; never add him back to the iPad.
 
+## Security (sweep 12 Dec 2026)
+- `index.html` and `remote.html` carry a Content-Security-Policy meta: scripts only from this site (no inline scripts, no `on*=` handlers), data only to AT, Open-Meteo, Finnhub, Spotify, ntfy.sh, rss2json. **Adding a new outside service means adding its host to `connect-src`**, or it fails silently. Inline styles are allowed.
+- The phone remote's script lives in `js/remote.js`; the QR library is vendored at `js/vendor/qrcode.min.js` (davidshimjs, MIT, byte-identical to upstream). No code is loaded from other servers.
+- Workflow: actions pinned to commit SHAs, npm packages exact (`cheerio@1.2.0 sharp@0.35.6`) with `--ignore-scripts`. Bump deliberately.
+- Outside text is always escaped (`esc`). `tests/tools/xss.py` poisons every feed and data file with HTML/script payloads (must print `xss hits 0`); `csp.py` runs the page, Settings, QR, night and away screens and the remote under the CSP (must print `csp violations 0`).
+- Phone remote: AES-GCM with a key that never leaves the devices (URL fragment), 2-minute replay window, fixed command list; knowing the topic only lets someone use up the relay's daily limit.
+- Silas: panel server on 127.0.0.1 only, random key + Host check; reads glanceos.json read-only.
+
 ## Design (GlanceOS brand — concept 1 "Horizon")
 - Cards float with no rims/borders; the **dock is the only liquid glass**. Card radius 28, dock 36, pills 999, 8 pt spacing, 16 px gutters.
 - Palette: sky-900 #0A1F4A, sky-700 #0D2A5C, sky-500 #1D4F9A, sky-400 #3B82D6, sky-200 #6AA6E6, sun #FFD9A6, horizon #FF8A00, ember #E8650F, ember-800 #C24A0A, night #0B1426. Orange = "now" only (~10%). Only vertical sky/ground gradients.
@@ -71,7 +79,8 @@ Read this first. It replaces re-reading old chats.
 | `python3 leave_now.py`, `stack.py` | Leave now states; stack cards (YouTube etc.) screenshots |
 | `python3 now_moments.py [moment…]` | Now engine: each moment at a fake time, mocked AT + weather; prints moment/lead + clipping (`SIZES=1` for small iPads) |
 | `python3 offline.py` | Real localhost server: sw.js installs, then the page loads with the network off |
-| `python3 ntfy_srv.py PORT` + `python3 ntfy_e2e.py PORT` | Phone remote end-to-end against a mock relay |
+| `python3 ntfy_srv.py PORT` + `python3 ntfy_e2e.py PORT` | Phone remote end-to-end against a mock relay (runs at a fake 9pm) |
+| `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import.
 
 ## Reverting
@@ -91,7 +100,7 @@ Read this first. It replaces re-reading old chats.
 - Away + home days (2B): `awayNow()` (media.js) = weekdays cmOff → `awayEnd` (default 16:30), LS `away` on by default; uses the night screen with `#nite.away` (sky gradient, white clock, no stars/rain/sound, no rain timer). `#nhd` "I'm home today" sets LS `homeDay`; `leaveTo` date = home days through that date. `homeDay()` turns off away, the commute layout (`dpKey`) and the wake moment.
 - Night screen shows tomorrow's leave time (`#nlv`) from `nowTomorrow()` (6B).
 - Pin/swipe (7A+B): hold a card 600 ms → `NOW.pin` 1 h (hold again unpins); swipe the lead >90 px → `NOW.skip` 30 min, next of `nowLeads()` takes over. `.ntst` toast 2.4 s. Landscape only.
-- Silas (PC, `C:\Silas\info.py`) reads glanceos.json (stop, routes, walk; 1 h cache, read-only, config.json fallback, `bus.glanceos_sync:false` turns it off). Backup `info.before-glanceos.py`.
+- Silas (PC, `C:\Silas\info.py`) reads glanceos.json (stop, routes, walk; 1 h cache, read-only, config.json fallback, `bus.glanceos_sync:false` turns it off). Backup `info.before-glanceos.py`. "Add this (song) to my playlist" → current track into "Harry's songs" (`music.add_current_to_playlist`, skips duplicates; `spotify.add_playlist` in config.json changes it; "add this to <playlist name>" works for any of your playlists). Needed new scopes playlist-modify-*: Spotify asks to Agree once. Backups `*.before-playlist.py`.
 
 ## Open items (Dec 2026)
 - Valorant simplified 11 Dec 2026: menu sheet = 4 rows (`vnHome`, `vgJump`: Live opens the wide view, others jump the card and hold it 2 min via `VG.hold`; Favourite with none set opens Settings › Valorant); team/event/match screens removed and taps on team names do nothing; menu rows show the clean local logos (`nvLogo`). Live cadence: Action 60 s, iPad 30 s (`vNext`).

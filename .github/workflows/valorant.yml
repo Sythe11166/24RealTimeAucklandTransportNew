@@ -17,11 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # security: actions pinned to exact commits and npm packages to exact versions with install scripts off,
+      # so a hijacked release can't run code with this job's write access
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - run: npm install --no-save --no-package-lock cheerio@1 sharp
+      - run: npm install --no-save --no-package-lock --ignore-scripts cheerio@1.2.0 sharp@0.35.6
       - name: Scrape in a loop (every ~60s while live or starting soon, else every 5 min)
         run: |
           git config user.name "github-actions[bot]"
