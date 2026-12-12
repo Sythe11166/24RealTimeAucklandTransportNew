@@ -14,9 +14,9 @@ BUS={
  'due':"BUS.rows[0].exp=Date.now()/1000+20;BUS.rows[0].sched=Date.now()/1000-200;BUS.rows[0].late=220",
 }
 LV={
- 'live':"stopPos=stopPos||{};stopPos.name='Roseville Street';IS.bus=[{route:'24R',mins:9,live:1,away:6}]",
- 'go':"stopPos.name='Roseville Street';IS.bus=[{route:'24R',mins:walkMin(),live:1,away:1}]",
- 'sch':"stopPos.name='Roseville Street';IS.bus=[{route:'24B',mins:14,live:0}]",
+ 'live':"stopPos=stopPos||{};stopPos.name='Test Street';IS.bus=[{route:'24R',mins:9,live:1,away:6}]",
+ 'go':"stopPos.name='Test Street';IS.bus=[{route:'24R',mins:walkMin(),live:1,away:1}]",
+ 'sch':"stopPos.name='Test Street';IS.bus=[{route:'24B',mins:14,live:0}]",
  'longname':"stopPos.name='Sandringham Road near Kingsland Avenue';IS.bus=[{route:'24B',mins:31,live:1,away:22}]",
  'none':"IS.bus=[]",
 }
@@ -45,7 +45,7 @@ async def main():
       for mode in ['am','day','stack']:
         pg=await b.new_page(service_workers='block',viewport={'width':w,'height':hh});pg.on('pageerror',lambda e:errs.append(str(e)));await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
         cm=('00:00','23:59') if mode=='am' else ('05:00','05:01')
-        await pg.evaluate("c=>{localStorage.setItem('dimOn','');localStorage.setItem('cmOn',c[0]);localStorage.setItem('cmOff',c[1]);localStorage.setItem('at','x')}",list(cm));await pg.reload();await pg.wait_for_timeout(2500)
+        await pg.evaluate("c=>{localStorage.setItem('dimOn','');localStorage.setItem('cmOn',c[0]);localStorage.setItem('cmOff',c[1]);localStorage.setItem('at','x');localStorage.setItem('stop','1234')}",list(cm));await pg.reload();await pg.wait_for_timeout(2500)
         await pg.evaluate(SETUP);await pg.evaluate("()=>{setItems('wx',wxPages());paint('wx')}")
         if mode=='stack': await pg.evaluate("()=>{spSet({id:'1',ti:'Good To Be',ar:'Some Artist',art:'',dur:200000,pos:80000,at:Date.now(),dev:'PC',dt:'computer',sh:1,rp:'context'});RT.tmo.s='';tmRender();paint('tmo')}")
         await pg.wait_for_timeout(700)

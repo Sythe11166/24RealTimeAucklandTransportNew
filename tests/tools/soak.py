@@ -16,7 +16,7 @@ async def main():
       await r.abort()
     pg=await b.new_page(service_workers='block',viewport={'width':1112,'height':834});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.clock.install();await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
-    await pg.evaluate("()=>{localStorage.setItem('dimOn','23:30');localStorage.setItem('dimOff','05:30');localStorage.setItem('at','x');localStorage.setItem('rld',F5.format(new Date()))}")
+    await pg.evaluate("()=>{localStorage.setItem('dimOn','23:30');localStorage.setItem('dimOff','05:30');localStorage.setItem('at','x');localStorage.setItem('stop','1234');localStorage.setItem('rld',F5.format(new Date()))}")
     await pg.reload();await pg.clock.run_for(5000)
     await pg.evaluate(SETUP)
     stat="()=>{gc&&gc();return {nodes:document.getElementsByTagName('*').length,heap:Math.round(performance.memory.usedJSHeapSize/1e6),errs:ERRS.length,ev:EV.length,last:ERRS.slice(0,2).map(e=>e.w+': '+e.m)}}"

@@ -301,14 +301,17 @@ const logos = { ...(old.logos || {}) };
 // lists (fu/fr), so a favourite like Sentinels always has its logo even when its matches sit deep in the lists
 const show = [...live, ...upcoming, ...results, ...xl, ...xu, ...xr];
 const favSrc = [...list.filter(m => !m.live && m.ts && m.ts > Date.now() - 36e5).slice(0, 60), ...pastList.slice(0, 50)].filter(m => m.url);
-const need = [...show.filter(m => !((m.a in logos) && (m.b in logos)) || !(m.ev in evlogos)), ...favSrc.filter(m => !((m.a in logos) && (m.b in logos)))]
-  .filter((m, i, a) => a.findIndex(x => x.url === m.url) === i).slice(0, 8);
+const nl = { ...(old.nl || {}) };   // teams VLR shows no logo for (placeholder): checked again after 12 hours
+const miss = t => t && !/^tbd$/i.test(t) && !logos[t] && !(nl[t] && Date.now() - nl[t] < 12 * 36e5);
+// every match the page shows gets its logos read (usually 0-3 pages a run); favourite-list matches 8 a run
+const need = [...show.filter(m => miss(m.a) || miss(m.b) || !(m.ev in evlogos)), ...favSrc.filter(m => miss(m.a) || miss(m.b)).slice(0, 8)]
+  .filter((m, i, a) => a.findIndex(x => x.url === m.url) === i).slice(0, 40);
 for (const m of need) {
   try {
     const $m = cheerio.load(await get(m.url.replace(BASE, '')));
     const real = x => (!x || /\/tmp\/|vlr\.png|placeholder/i.test(x)) ? '' : (x.startsWith('//') ? 'https:' + x : x.startsWith('/') ? BASE + x : x);
     const imgs = $m('.match-header-link').map((_, l) => $m(l).find('img').first().attr('src') || '').get().map(real);
-    if (imgs.length >= 2) { logos[m.a] = imgs[0]; logos[m.b] = imgs[1]; }
+    if (imgs.length >= 2) [[m.a, imgs[0]], [m.b, imgs[1]]].forEach(([t, u]) => { if (u) { logos[t] = u; delete nl[t]; } else if (!logos[t]) nl[t] = Date.now(); });
     const ids = $m('.match-header-link').map((_, l) => (/^\/team\/\d+\/[^/?#]+/.exec($m(l).attr('href') || '') || [''])[0]).get();
     if (ids.length === 2 && ids[0] && ids[1]) m.tid = ids;
     const evx = $m('.match-header-event img').first().attr('src') || '';
@@ -375,6 +378,9 @@ for (const k of Object.keys(lc)) if (!keep.has(k)) delete lc[k];
 try { const used = new Set(Object.values(lc).map(x => x.f).filter(Boolean)); for (const f of fs.readdirSync('data/logos')) if (!used.has('data/logos/' + f)) fs.unlinkSync('data/logos/' + f); } catch {}
 for (const k of Object.keys(colors)) if (!keep.has(k)) delete colors[k];
 for (const k of Object.keys(logos)) if (!keep.has(k)) delete logos[k];
+for (const k of Object.keys(nl)) if (!keep.has(k)) delete nl[k];
+{ const gone = [...new Set(show.flatMap(m => [m.a, m.b]))].filter(t => t && !/^tbd$/i.test(t) && !logos[t]);
+  console.log('logos: ' + (gone.length ? 'still missing (initials shown): ' + gone.join(', ') : 'every shown team has one')); }
 const evKeep = new Set(show.map(m => m.ev));
 for (const k of Object.keys(evlogos)) if (!evKeep.has(k)) delete evlogos[k];
 const vct = Object.entries(evlogos).find(([k]) => /vct/i.test(k))?.[1] || Object.values(evlogos)[0] || old.vct || '';
@@ -465,8 +471,8 @@ const keepTeams = new Set([...live, ...upcoming, ...results].flatMap(m => [m.a, 
 for (const k of Object.keys(teams)) if (!keepTeams.has(k)) delete teams[k];
 for (const k of Object.keys(TID)) if (!keepTeams.has(k)) delete TID[k];
 
-const out = { live, upcoming, results: results.slice(0, 9), xl, xu, xr, news, logos, lc, colors, agents, evlogos, vct, fu, fr, teams, tid: TID, patch };
-const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], xl: old.xl || [], xu: old.xu || [], xr: old.xr || [], news: old.news || [], logos: old.logos || {}, lc: old.lc || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', fu: old.fu || [], fr: old.fr || [], teams: old.teams || {}, tid: old.tid || {}, patch: old.patch || null });
+const out = { live, upcoming, results: results.slice(0, 9), xl, xu, xr, news, logos, nl, lc, colors, agents, evlogos, vct, fu, fr, teams, tid: TID, patch };
+const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], xl: old.xl || [], xu: old.xu || [], xr: old.xr || [], news: old.news || [], logos: old.logos || {}, nl: old.nl || {}, lc: old.lc || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', fu: old.fu || [], fr: old.fr || [], teams: old.teams || {}, tid: old.tid || {}, patch: old.patch || null });
 const flat = o => JSON.stringify({ ...o, patch: o.patch && { ...o.patch, chk: 0 } });
 const fresh = old.updated && Date.now() - Date.parse(old.updated) < (live.length ? 3 : 20) * 60000;
 if (fresh && flat(JSON.parse(before)) === flat(out)) { console.log('No change'); process.exit(0); }
