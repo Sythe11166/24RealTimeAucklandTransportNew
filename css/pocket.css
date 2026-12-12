@@ -112,14 +112,27 @@ main{max-width:560px;margin:0 auto;padding:calc(var(--top) + 8px) 16px calc(var(
 .w .s{margin-top:auto;font:600 15px/1.25 var(--ft);min-width:0}.w .s span{display:block;font:500 13.5px var(--ft);color:var(--mut2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .w .s>b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .w .ic{position:absolute;right:12px;top:12px;width:40px;height:40px}
-.w.wx{background:linear-gradient(180deg,var(--sky5),var(--sky4) 65%,var(--sky2))}
-.w.wxn{background:linear-gradient(180deg,var(--nt),var(--sky9) 55%,var(--sky5))}
-.w.home{background:linear-gradient(180deg,var(--sky7),var(--sky5) 70%,#2f6bbf)}
-.w.tom{background:linear-gradient(180deg,#141b3a,#2a2f62 60%,#5b4a7e)}
-.w.sun{background:linear-gradient(180deg,#1d4f9a,#7a4a6e 60%,#c86a3a)}
-.w.bins{background:linear-gradient(180deg,#24303f,#1a222d)}
-.w.air{background:linear-gradient(180deg,#14325f,#1d4f9a 70%,#3b82d6)}
-.w.rain{background:linear-gradient(180deg,var(--nt),var(--sky7) 60%,var(--sky5))}
+.w.t svg{opacity:.9}
+/* weather follows the sky (the iPad's weather card colours) */
+.w.wx-s{background:linear-gradient(180deg,#2a7bf0,#5aa2f5 70%,#8cc2fa)}
+.w.wx-c{background:linear-gradient(180deg,#6b7f9e,#4d5f7c 70%,#3e4e68)}
+.w.wx-r{background:linear-gradient(180deg,#4a5a74,#323f55 70%,#222c3d)}
+.w.wx-t{background:linear-gradient(180deg,#3a3550,#24213a 70%,#15131f)}
+.w.wx-n{background:linear-gradient(180deg,#0b1426,#122450 65%,#1d3a78)}
+/* white tiles, like the iPad's Leave now */
+.w.lt{background:#fff;color:#0d1420;--mut2:rgba(13,20,32,.58)}.w.lt .v small{color:rgba(13,20,32,.5)}
+.w.lt .t{color:#0d1420}.w.lt .t svg{color:#3b82d6}
+.rtc{font-style:normal;display:inline-block;padding:1px 7px;border-radius:7px;background:var(--or);color:#fff;font:700 13.5px var(--fd);vertical-align:1px}
+/* dusk, sun, bins */
+.w.tom{background:linear-gradient(180deg,#1b1f4a,#3d3470 55%,#7a4a6e)}
+.w.sun{background:linear-gradient(180deg,#ffe2b8,#ffb36b 60%,#ff8a3d);color:#3a1d0c;--mut2:rgba(58,29,12,.68)}.w.sun .v{color:#3a1d0c}
+.w.bins{background:linear-gradient(180deg,#f3f1ec,#e3e0d8);color:#1f2328;--mut2:rgba(31,35,40,.6)}
+.w.bins .bdots i{background:linear-gradient(180deg,#3f4651,#262b33)}
+.w.air{background:#1c1c1e}
+.uvb{position:relative;height:6px;border-radius:3px;margin-top:12px;background:linear-gradient(90deg,#30d158,#ffd60a 35%,#ff9f0a 60%,#ff453a 85%,#bf5af2)}
+.uvb i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid #1c1c1e;box-shadow:0 0 0 1.5px #fff}
+.w.rain{background:linear-gradient(180deg,#0b1426,#0d2a5c 60%,#1d4f9a)}
+.w.rain::before{content:"";position:absolute;inset:0;z-index:-1;background-image:repeating-linear-gradient(105deg,transparent 0 18px,rgba(156,200,247,.16) 18px 19.5px,transparent 19.5px 38px)}
 .w.rain .pb{position:absolute;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--sky9);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .15s}
 .w.rain .pb:active{transform:scale(.9)}.w.rain .pb svg{width:20px;height:20px}
 .w.rain .s{padding-right:56px}
@@ -137,6 +150,8 @@ main{max-width:560px;margin:0 auto;padding:calc(var(--top) + 8px) 16px calc(var(
 .ln .r{flex:none;text-align:right;font:600 17px var(--fd)}.ln .r span{display:block;font:600 13.5px var(--ft);margin-top:2px}
 .ln .chev{flex:none;width:8px;height:14px;color:#5a5a5f}
 .up{color:var(--ok)}.dn{color:var(--bad)}
+.card.mk{background:linear-gradient(165deg,#173d24,#0c1a11 75%)}.card.mk.dn{background:linear-gradient(165deg,#4a161b,#1c0b0d 75%)}
+.card.mk .ln+.ln{border-top-color:rgba(255,255,255,.1)}.card.mk .tk{background:rgba(255,255,255,.12)}.card.mk .x span{color:rgba(255,255,255,.6)}
 .tk{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 13px var(--fd);background:linear-gradient(180deg,var(--sky5),var(--sky7));letter-spacing:.02em}
 .spark{flex:none;width:64px;height:28px}
 
