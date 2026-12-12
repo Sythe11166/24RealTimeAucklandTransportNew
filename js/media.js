@@ -20,7 +20,7 @@ async function spPoll(){if(document.hidden||DM.on||SP.busy||!LS.g('spRt')||!pgOn
     if(r.status===204){spSet(null);return}if(!r.ok)throw new Error('HTTP '+r.status);
     const j=await r.json(),it=j&&j.item;if(!it||!j.is_playing){spSet(null);return}
     const im=AR(it.album&&it.album.images).concat(AR(it.images));
-    spSet({id:it.id||it.uri||it.name,ti:it.name||'',ar:AR(it.artists).map(a=>a.name).join(', ')||(it.show&&it.show.name)||'',art:(im[0]||{}).url||'',dur:it.duration_ms||0,pos:j.progress_ms||0,at:Date.now(),dev:(j.device&&j.device.name)||'',dt:((j.device&&j.device.type)||'').toLowerCase(),sh:j.shuffle_state?1:0,rp:j.repeat_state||'off'})}
+    spSet({id:it.id||it.uri||it.name,ti:it.name||'',ar:AR(it.artists).map(a=>a.name).join(', ')||(it.show&&it.show.name)||'',art:(im[0]||{}).url||'',art64:(im[im.length-1]||{}).url||'',dur:it.duration_ms||0,pos:j.progress_ms||0,at:Date.now(),dev:(j.device&&j.device.name)||'',dt:((j.device&&j.device.type)||'').toLowerCase(),sh:j.shuffle_state?1:0,rp:j.repeat_state||'off'})}
   catch(e){D.spotify='failed: '+e.message}finally{SP.busy=0}}
 function spSet(n){if(!n){if(SP.now){SP.now=null;D.spotify='nothing playing';tmRender()}return}
   D.spotify='playing on '+(n.dev||'a device');const same=SP.now&&SP.now.id===n.id;SP.now=n;spColour(n.art);if(!same||RT.tmo.items[0]&&RT.tmo.items[0].t!=='sp')tmRender();else{tmRender();spTick()}}
@@ -43,7 +43,7 @@ const SPI={shuf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
   speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.2"/><circle cx="12" cy="7" r="1" fill="currentColor"/></svg>'};
 function spPage(){const n=SP.now;if(!n)return '';spColour(n.art);const di=SPI[n.dt]||SPI[/phone/.test(n.dt)?'smartphone':/speaker|cast|tv|avr|stb/.test(n.dt)?'speaker':'computer'];
   return '<div class="stc sp">'+(n.art?'<div class="spa" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spg"></div>'+
-    '<div class="spi">'+(n.art?'<div class="spart" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spt"><span class="spl" aria-label="Spotify"></span><span class="spl0">'+SPI.note+'</span>'+(n.dev?'<span class="spd">'+di+esc(n.dev)+'</span>':'')+'</div>'+
+    (n.art?'<div class="spbl" style="background-image:url(&quot;'+esc(n.art64||n.art)+'&quot;)"></div>':'')+'<div class="spi">'+(n.art?'<div class="spart" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spt"><span class="spl" aria-label="Spotify"></span><span class="spl0">'+SPI.note+'</span>'+(n.dev?'<span class="spd">'+di+esc(n.dev)+'</span>':'')+'</div>'+
     '<div class="spn">'+esc(n.ti)+'</div><div class="spr">'+esc(n.ar)+'</div>'+
     '<div class="spb"><div class="spp"><i></i><s></s></div><span class="sic'+(n.sh?' on':'')+'" title="Shuffle '+(n.sh?'on':'off')+'">'+SPI.shuf+'</span><span class="sic'+(n.rp!=='off'?' on':'')+'" title="Repeat '+(n.rp==='track'?'this song':n.rp)+'">'+(n.rp==='track'?SPI.rep1:SPI.rep)+'</span></div><div class="sptm"><span id="spe"></span><span id="spx"></span></div></div></div>'}
 /* the progress line moves on its own between checks */
