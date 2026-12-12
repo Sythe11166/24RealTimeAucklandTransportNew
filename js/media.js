@@ -148,7 +148,7 @@ const rmWanted=()=>!!LS.g('rmt')&&LS.g('rmon','1')!=='0';   /* paired: listens a
 /* a command is acted on only if: it is the right shape and size, it opens with this pairing's key as a command, it is less than
    90 seconds old, its one-off id has never been seen (remembered across reloads for 10 minutes), and it is on the fixed list.
    A flood of messages that won't open (someone who only knows the channel) pauses listening for 10 minutes. */
-const RMC={play:1,pause:1,restart:1,vol:1,type:1,night:1,end:1,refresh:1,ping:1};
+const RMC={play:1,pause:1,restart:1,vol:1,type:1,night:1,end:1,refresh:1,ping:1,home:1};
 const rmSeenLoad=()=>{try{const o=JSON.parse(LS.g('rmseen','{}'))||{},t=Date.now();for(const k in o)if(t-o[k]>6e5)delete o[k];return o}catch(e){return{}}};
 async function rmHandle(msg){try{if(typeof msg!=='string'||!msg.startsWith('c:')||msg.length>2048||!/^c:[\w-]{16}\.[\w-]{20,1900}$/.test(msg))return;
   if(Date.now()<(RM.hush||0))return;
@@ -183,6 +183,7 @@ function rmDo(c){
     if(/^\d{1,3}$/.test(v))DM.end=Date.now()+(+v)*6e4;   /* minutes from now */
     else if(/^\d{1,2}:\d{2}$/.test(v)){const [h,m]=v.split(':').map(Number),n=nowMin();let d=h*60+m-n;if(d<=0)d+=1440;DM.end=Date.now()+d*6e4}
     else DM.end=0;RS.force=DM.end>Date.now()?'on':RS.force;rsTimer();safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),800);return}
+  else if(c.c==='home'){if(c.v==='on'){LS.s('homeDay',F5.format(new Date()));DM.awake=0}else if(c.v==='off'){try{localStorage.removeItem('homeDay')}catch(e){}}dimCalc();dpApply();if(typeof nowApply==='function')safe('Now',nowApply);setTimeout(()=>rmStatus(1),800);return}   /* "I'm home today" from Pocket */
   else if(c.c==='ping'){if(cfg().at&&Date.now()-LBUS>6e4){buses().catch(()=>{}).finally(()=>rmStatus(1))}else setTimeout(()=>rmStatus(1),300);return}   /* Pocket asked: bus times fresh to the minute (the bus loop rests while the night or away screen is up) */
   else if(c.c==='refresh'){weather();news();buses().catch(()=>{});stocks(true);setTimeout(()=>rmStatus(1),2500);return}
   safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),1500)}
@@ -190,7 +191,7 @@ function rmDo(c){
 async function rmStatus(force){if(!rmWanted()||!(await rmKey()))return;
   /* the relay is free but limited (a few hundred messages a day, a request every few seconds), so the iPad only speaks when
      something actually changed or the phone asks. The countdown isn't sent each minute: the phone works it out from the stop time. */
-  const on=!!(RS.src&&!RS.fo),o={end:DM.n0?Math.round(rsEndAt()/6e4)*6e4:0,p:on,ty:rsType(),v:LS.g('rsvol','2'),lock:!!RS.lock,night:DM.on},k=JSON.stringify(o);
+  const on=!!(RS.src&&!RS.fo),o={end:DM.n0?Math.round(rsEndAt()/6e4)*6e4:0,p:on,ty:rsType(),v:LS.g('rsvol','2'),lock:!!RS.lock,night:DM.on,hd:typeof homeDay==='function'?homeDay():false},k=JSON.stringify(o);
   if(!force&&k===RM.last)return;if(Date.now()<(RM.wait||0))return;
   if(force&&Date.now()-(RM.sent||0)<1500){clearTimeout(RM.ft);RM.ft=setTimeout(()=>rmStatus(1),1600);return}   /* several replies at once become one */
   RM.last=k;RM.sent=Date.now();
@@ -308,11 +309,33 @@ function minuteChecks(){
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#nhd'))return;LS.s('homeDay',F5.format(new Date()));DM.awake=0;dimCalc();dpApply();if(typeof nowApply==='function')safe('Now',nowApply)});
 
 /* Pocket's snapshot: what the phone shows on its Now tab. Times are absolute (seconds), so the phone counts down by itself */
-function pocketSnap(){const c=cfg();if(!c.at)return{need:'key'};if(!c.stop)return{need:'stop'};
-  const k=typeof NOW!=='undefined'?NOW.k:'',wm=walkMin(),L=(IS.busAll||[]).filter(Boolean).slice(0,5).map(b=>{const o=typeof offFor==='function'?offFor(b):null;
-    return{r:b.route,h:(b.head||RN[b.route]||'').slice(0,40),e:Math.round(b.exp),s:b.sched?Math.round(b.sched):0,lv:b.live?1:0,lt:b.late||0,aw:b.away!=null?b.away:null,...(o?{o:Math.round(o.at),on:o.n}:{})}});
-  const w=IS.W,nx=w&&typeof wxNext==='function'?wxNext(w):null,T=typeof nowTomorrow==='function'?nowTomorrow():null;
-  return{st:(stopPos&&stopPos.name)||'',off:(typeof OFF!=='undefined'&&OFF.name)||'',wm,L,cx:(IS.cx||[]).slice(0,3).map(x=>({r:x.route,a:Math.round(x.at)})),
-    k,nb:typeof nowNoBus==='function'?nowNoBus(k):false,hd:typeof homeDay==='function'?homeDay():false,
-    w:w?{t:w.t,l:w.lab,hi:w.hi,lo:w.lo,k:w.kind,d:w.day?1:0,nx:nx&&nx.t?String(nx.t).slice(0,40):''}:null,
-    tom:T?{l:T.leave,m:T.b.m,r:T.b.route}:null,bt:typeof LBUS!=='undefined'?LBUS:0,at:Date.now()}}
+/* Pocket's "glance of the day": what the iPad already knows, boiled down (~1.5-2.5 KB, kept under ntfy's 4 KB with room for the seal).
+   Never keys. The phone works out minutes itself from the times here. */
+function pocketSnap(){const c=cfg(),o={v:2,at:Date.now(),bt:typeof LBUS!=='undefined'?LBUS:0,k:typeof NOW!=='undefined'?NOW.k:'',
+    hd:typeof homeDay==='function'?homeDay():false,nb:typeof nowNoBus==='function'&&typeof NOW!=='undefined'?nowNoBus(NOW.k):false};
+  const T=(f,...a)=>{try{return f(...a)}catch(e){return null}},hm12=m=>(Math.floor(m/60)%12||12)+(m%60?':'+String(m%60).padStart(2,'0'):'')+(m%1440<720?'am':'pm');
+  /* the bus, in one line (the AT app has the rest) */
+  if(!c.at)o.need='key';else if(!c.stop)o.need='stop';else{
+    const wm=walkMin(),L=(IS.busAll||[]).filter(Boolean),b=L.find(x=>x.mins-wm>=0),b2=b?L[L.indexOf(b)+1]:null,of=b?T(offFor,b):null;
+    o.bus={st:((stopPos&&stopPos.name)||'').slice(0,32),wm,n:b?{r:b.route,e:Math.round(b.exp),lv:b.live?1:0,lt:b.late||0,aw:b.away!=null?b.away:null,...(of?{o:Math.round(of.at),on:of.n,of:String(of.name||'').slice(0,24)}:{})}:null,n2:b2?{r:b2.route,e:Math.round(b2.exp)}:null};
+    o.cx=(IS.cx||[]).slice(0,2).map(x=>({r:x.route,a:Math.round(x.at)}))}
+  /* weather: now, the next hours, coming home, tomorrow */
+  const w=IS.W;if(w){const nx=T(wxNext,w),td=F5.format(new Date());
+    o.w={t:w.t,fl:w.fl,l:w.lab,k:w.kind,d:w.day?1:0,hi:w.hi,lo:w.lo,uv:w.uvMax,wind:w.wind,nx:nx&&nx.t?String(nx.t).slice(0,40):'',
+      h:(w.h||[]).slice(0,7).map(x=>({l:x.l,k:x.k,d:x.d?1:0,t:x.t,p:x.p}))};
+    const ae=hm(LS.g('awayEnd','16:30')),dow=nowDow();
+    if(!o.hd&&dow>0&&dow<6&&nowMin()<ae&&w.hx){const x=w.hx.find(y=>y.d===td&&y.hr===Math.floor(ae/60));if(x){const pm=Math.max(0,...w.hx.filter(y=>y.d===td&&Math.abs(y.hr-Math.floor(ae/60))<=1).map(y=>y.p));o.home={at:hm12(ae),t:x.t,k:x.k,p:pm}}}
+    if(w.tm)o.tw={k:w.tm.k,hi:w.tm.hi,lo:w.tm.lo,x:String(w.tm.txt||'').slice(0,40)}}
+  const sn=T(sunCalc);if(sn)o.sun=sn;
+  const tm=typeof nowTomorrow==='function'?T(nowTomorrow):null;if(tm)o.tom={l:tm.leave,m:tm.b.m,r:tm.b.route};
+  const bi=T(binInfo);if(bi)o.bins={w:bi.when,n:bi.L.filter(b=>b.out).map(b=>b.n)};
+  if(IS.qs&&IS.qs.length)o.mk={o:IS.mk&&IS.mk.open?1:0,q:IS.qs.filter(x=>x.q).map(x=>({s:x.s,c:+x.q.c.toFixed(2),dp:+(+x.q.dp||0).toFixed(2)}))};
+  /* your Valorant team: live now, else next, else the last result */
+  if(typeof VAL!=='undefined'&&typeof isFav==='function'&&LS.g('vfav','')){const F=m=>m&&(isFav(m.a)||isFav(m.b)),lg=n=>{const x=VAL.lc&&VAL.lc[n];return x&&x.f&&VAL.logos[n]===x.u?x.f:''};
+    const lv=(VAL.liveAll||[]).find(F),nx=(VAL.fu||[]).concat(VAL.up||[]).filter(m=>m.ts>Date.now()-36e5).find(F),ls=(VAL.fr||[]).concat(VAL.res||[]).find(F),m=lv||nx||ls;
+    if(m)o.vg={k:lv?'live':m===nx?'next':'last',a:String(m.a).slice(0,26),b:String(m.b).slice(0,26),sa:m.sa,sb:m.sb,ev:String(m.ev||'').slice(0,44),ts:m.ts||0,la:lg(m.a),lb:lg(m.b),fa:isFav(m.a)?1:0}}
+  /* the news: RNZ's top three */
+  if(typeof NW!=='undefined'&&NW.rnzA)o.nw=NW.rnzA.slice(0,3).map(x=>({t:String(x.t||'').slice(0,110),l:/^https:\/\/www\.rnz\.co\.nz\//.test(x.l||'')?x.l:'',c:String(x.c||'').slice(0,20)}));
+  /* stay well under the relay's size limit: drop the least useful parts first */
+  for(const k of ['nw','vg','mk']){if(JSON.stringify(o).length<=2600)break;if(k==='nw'&&o.nw){o.nw.forEach(x=>x.l='');if(JSON.stringify(o).length<=2600)break}delete o[k]}
+  return o}
