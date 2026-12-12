@@ -52,7 +52,7 @@ Read this first. It replaces re-reading old chats.
 - `tlLeave()` Leave now tile uses `IS.busAll` (every bus in the next 2 h); `busDraw()` still shows only the next **2** on the card (`IS.bus`). Tests that set `IS.bus` by hand must also set `IS.busAll`.
 - Global `fetch` wrapper with 20 s abort; 4am reload (`rld`), never during rain or Settings.
 - Phone remote: status posts only on real change, 429 → 2 min back-off; `rmPoll` fallback every 20 s when SSE is down. ntfy.sh limits: 250 messages/day per IP.
-- localStorage keys of note: `at fh walk stop off busUsual routes vfilt vfav binF_* binA_* rsend rsvol cmOn cmOff dimOn eco`.
+- localStorage keys of note: `at fh walk stop off busUsual away awayEnd homeDay leaveTo routes vfilt vfav binF_* binA_* rsend rsvol cmOn cmOff dimOn eco`.
 
 ## Workflow
 1. `git fetch && git checkout -B <branch> origin/main`
@@ -87,6 +87,10 @@ Read this first. It replaces re-reading old chats.
 - **Landscape only (user, 12 Dec 2026):** portrait is a simple fallback: same cards, no lead swaps (`nowApply` skips `nowLead` in portrait; bus still hides on weekend mornings). Design and check landscape first; portrait only has to not clip.
 - Bins are said once: while the lead shows "bins tonight" (wx home, or bus 'tom'), `NOW.bins` keeps them out of the stack.
 - Where you get off: Settings › Bus "Stop I get off at" (LS `off`). `offTT()` (transit.js) reads that stop's stoptrips once per 10 min; `offFor(b)` = {n stops (stop_sequence difference), at (arrival + today's delay), name}. Shown as "off 4:28pm" + "· 23 stops" in the Leave now tile, the third row of the bus lead timeline, and an "Off at" chip only when the timeline is hidden. Never one dot per stop.
+- Dock fill-in (1B): `dockAlt()` (home.js). Bus lead leave/alert → Leave now tile becomes "Coming home" (`tlHome`, temp + rain at `awayEnd`); weather lead → Rain tile becomes "Next hours" (`tlHours`). Tiles get `.alt`; `nowDraw` clears TL cache on change. Stocks stays.
+- Away + home days (2B): `awayNow()` (media.js) = weekdays cmOff → `awayEnd` (default 16:30), LS `away` on by default; uses the night screen with `#nite.away` (sky gradient, white clock, no stars/rain/sound, no rain timer). `#nhd` "I'm home today" sets LS `homeDay`; `leaveTo` date = home days through that date. `homeDay()` turns off away, the commute layout (`dpKey`) and the wake moment.
+- Night screen shows tomorrow's leave time (`#nlv`) from `nowTomorrow()` (6B).
+- Pin/swipe (7A+B): hold a card 600 ms → `NOW.pin` 1 h (hold again unpins); swipe the lead >90 px → `NOW.skip` 30 min, next of `nowLeads()` takes over. `.ntst` toast 2.4 s. Landscape only.
 - Silas (PC, `C:\Silas\info.py`) reads glanceos.json (stop, routes, walk; 1 h cache, read-only, config.json fallback, `bus.glanceos_sync:false` turns it off). Backup `info.before-glanceos.py`.
 
 ## Open items (Dec 2026)
