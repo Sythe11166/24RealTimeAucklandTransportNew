@@ -1,0 +1,67 @@
+# Now engine check: renders each moment (wake, bus cancelled, day, home, evening, wind-down, Saturday, Sunday) at a fake time
+# with mocked AT + weather, prints the moment/lead and any clipped element per card. SIZES=1 for the small iPads. Screens go to $NOUT.
+import asyncio,sys,json,os,datetime as D,types,re
+_HERE=os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0,'/tmp');sys.path.insert(0,_HERE)
+src=open(os.path.join(_HERE,'atmock.py')).read().split('async def main')[0]
+AT=types.ModuleType('atm');AT.__dict__['__file__']=os.path.join(_HERE,'atmock.py');exec(src,AT.__dict__)
+from wxmock import mock
+from playwright.async_api import async_playwright
+O=os.environ.get('NOUT','/tmp/nt/');os.makedirs(O,exist_ok=True)
+NZ=D.timezone(D.timedelta(hours=13))
+base_resp=AT.at_resp
+def wxm(t,rain_from=21):
+  m=mock();b=D.datetime(t.year,t.month,t.day,tzinfo=NZ)
+  hrs=[b+D.timedelta(hours=n) for n in range(6*24)]
+  m['hourly']['time']=[h.strftime('%Y-%m-%dT%H:%M') for h in hrs]
+  m['hourly']['weather_code']=[61 if rain_from<=n<=rain_from+9 else 3 if rain_from-3<=n<rain_from else 2 for n in range(len(hrs))]
+  m['hourly']['precipitation_probability']=[80 if rain_from<=n<=rain_from+9 else 30 if rain_from-3<=n<rain_from else 5 for n in range(len(hrs))]
+  m['hourly']['is_day']=[1 if 6<=h.hour<=20 else 0 for h in hrs]
+  m['current']['time']=t.strftime('%Y-%m-%dT%H:00');m['current']['is_day']=1 if 6<=t.hour<=20 else 0;m['current']['weather_code']=2 if 6<=t.hour<=20 else 1
+  m['daily']['time']=[(b.date()+D.timedelta(days=n)).isoformat() for n in range(6)]
+  return m
+FR=[('wake','2026-12-14 07:20',{},0,21),('alert','2026-12-14 07:24',{},1,21),('day','2026-12-14 11:00',{},0,21),('home','2026-12-14 17:30',{'binDay':'2'},0,21),
+    ('eve','2026-12-14 20:05',{},0,30),('wind','2026-12-14 22:40',{'binDay':'2'},0,30),('sat','2026-12-12 11:00',{},0,30),('sun','2026-12-13 15:00',{},0,30),('satq','2026-12-12 11:00',{'cardq':'0'},0,30),('satnost','2026-12-12 11:00',{'pg_tmo_wash':'0','pg_tmo_yt':'0','pg_tmo_bin':'0','pg_tmo_sp':'0'},0,30)]
+ORI=[('L',1366,1024),('P',1024,1366)] if not os.environ.get('SIZES') else [('mL',1133,744),('mP',744,1133),('aL',1180,820),('aP',820,1180),('sL',1024,768)]
+async def main():
+  only=sys.argv[1:] 
+  async with async_playwright() as p:
+    b=await p.chromium.launch();out={}
+    for name,ts,ls,cancel,rf in FR:
+      if only and name not in only:continue
+      t=D.datetime.strptime(ts,'%Y-%m-%d %H:%M').replace(tzinfo=NZ)
+      AT.nz=lambda t=t:t
+      def at_resp(path,t=t,cancel=cancel):
+        m=re.search(r'filter\[date\]=(\d{4}-\d\d-\d\d).*start_hour\]=(\d+)',path)
+        if '/stoptrips' in path and m and m.group(1)!=t.strftime('%Y-%m-%d'):
+          d0=D.datetime.strptime(m.group(1),'%Y-%m-%d').replace(tzinfo=NZ)+D.timedelta(hours=int(m.group(2)))
+          rows=[]
+          for k in range(16):
+            tt=d0+D.timedelta(minutes=12+k*11)
+            rows.append({'type':'stoptrips','id':str(k),'attributes':{'route_id':('24R' if k%2==0 else '24B')+'-202','trip_id':'tom%d'%k,'stop_sequence':12,'departure_time':tt.strftime('%H:%M:%S'),'arrival_time':tt.strftime('%H:%M:%S'),'trip_headsign':'Britomart','pickup_type':0}})
+          return {'data':rows}
+        r=base_resp(path)
+        if cancel and 'tripupdates' in path:
+          e=r['response']['entity']
+          if e:e[0]['trip_update']['trip']['schedule_relationship']=3
+        return r
+      AT.at_resp=at_resp
+      body=json.dumps(wxm(t,rf))
+      for o,w,h in ORI:
+        ctx=await b.new_context(service_workers='block',viewport={'width':w,'height':h},device_scale_factor=2)
+        ms=int(t.timestamp()*1000)
+        init="try{localStorage.setItem('at','x');localStorage.setItem('cmOn','06:30');localStorage.setItem('cmOff','08:30');localStorage.setItem('vfilt','all');localStorage.setItem('dimOn','23:30');"+''.join(f"localStorage.setItem('{k}','{v}');" for k,v in ls.items())+"}catch(e){}"
+        await ctx.add_init_script("(()=>{const off=%d-Date.now(),R=Date;class F extends R{constructor(...a){a.length?super(...a):super(R.now()+off)}static now(){return R.now()+off}};window.Date=F})();"%ms+init)
+        def mk(body):
+          async def route(r):
+            if 'open-meteo' in r.request.url: return await r.fulfill(body=body,content_type='application/json')
+            return await AT.route(r)
+          return route
+        await ctx.route('**/*',mk(body));pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+        await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(9000)
+        st=await pg.evaluate("()=>({now:document.getElementById('app').dataset.now,lead:document.getElementById('app').dataset.lead,fv:document.getElementById('app').dataset.fv,nobus:document.getElementById('app').hasAttribute('data-nobus'),D:D.now,tom:D['tomorrow timetable'],errs:ERRS.slice(-3)})")
+        # clipping audit of the lead + every card
+        clip=await pg.evaluate("""()=>{const bad=[];document.querySelectorAll('main>section').forEach(s=>{if(!s.offsetParent)return;const c=s.getBoundingClientRect();s.querySelectorAll('*').forEach(e=>{if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;if(r.right>c.right+1.5||r.bottom>c.bottom+1.5||r.left<c.left-1.5||r.top<c.top-1.5){if(getComputedStyle(e).visibility!=='hidden')bad.push(s.id+' '+e.tagName+'.'+String(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className).slice(0,20))}})});return [...new Set(bad)].slice(0,8)}""")
+        await pg.screenshot(path=f'{O}{name}_{o}.png');out[name+'_'+o]=(st,clip,errs[:2]);print(name,o,st,'CLIP',clip,errs[:2]);await ctx.close()
+    await b.close()
+asyncio.run(main())

@@ -171,7 +171,7 @@ async function buses(){
     const rel=(IS.alAll||[]).filter(a=>a.rel).map(a=>({h:a.h})),cxa=cx.map(c=>({h:'The '+hmt(c.at)+' '+c.route+' is cancelled',cx:1}));
     IS.alerts=cxa.length||rel.length?[...cxa,...rel]:[{ok:1,routes:want.join(' / ')||'this stop'}];
     cx.forEach(c=>{if(c.at-now<75*60)notify('bus-cx-'+c.trip,{ic:'🚫',g:GR.alert,t:'The '+hmt(c.at)+' '+c.route+' is cancelled',b:(two[0]?'Next: '+two[0].route+' in '+two[0].mins+' min':'No other bus due soon')+(c.head?' · '+c.head:'')},{pri:1,cool:24*HR,ms:11000})});
-    srcOk('bus');BUS.fail=0;ilRefresh('a');bNote();
+    srcOk('bus');BUS.fail=0;if(typeof nowSoon==='function')nowSoon();ilRefresh('a');bNote();
     D['cancelled on your routes']=cx.length?cx.map(c=>c.route+' '+hmt(c.at)).join(', '):'none';
     D['live trips on your routes']=live+' of '+ids.length+' checked';D['due per route']=want.map(r=>r+':'+rowsOut.filter(x=>x.route===r).length).join(' ');D['bus realtime']=BUS.mode;
   }catch(e){BUS.fail++;srcBad('bus',e.message);if(!BUS.rows.length)draw('<div class="bk"><div class="sv none" style="color:#ffb4b4">'+esc(e.message)+(e instanceof TypeError?' (blocked before AT replied; often a wrong key or CORS)':'')+'</div></div>')}

@@ -174,7 +174,8 @@ function stItems(){const m=$('app'),dp=m&&m.dataset.dp;
   if(pgOn('tmo','yt'))['main'].forEach(g=>{const v=ytPick(g);if(v)it.push({t:'yt',g,s:g+'|'+v.id+'|'+ago(v.ts)})});
   return it}
 function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k=it.map(x=>x.t).join(',');
-  if(it.length){m.dataset.st=k;setItems('tmo',it,1)}else{delete m.dataset.st;RT.tmo.items=[];RT.tmo.s=''}
+  const st0=m.dataset.st||'';if(it.length){m.dataset.st=k;setItems('tmo',it,1)}else{delete m.dataset.st;RT.tmo.items=[];RT.tmo.s=''}
+  if(!!st0!==!!(m.dataset.st||'')&&(m.style.gridTemplateAreas||m.hasAttribute('data-nobus')))areasFix();   /* the layout's areas changed under a rewritten template */
   /* the bus card only goes compact when the stack is showing something; when it fills the slot it's the full card (same as mornings) */
   const bus=$('bus'),quiet=m.dataset.dp!=='am'&&!!k;if(bus&&bus.classList.contains('quiet')!==quiet){bus.classList.toggle('quiet',quiet);safe('Bus card',busDraw)}
   if(STK.on!==(k?'1':'')){STK.on=k?'1':'';areasFix();setTimeout(()=>{refitAll();safe('Bus card',bNote)},120)}}
