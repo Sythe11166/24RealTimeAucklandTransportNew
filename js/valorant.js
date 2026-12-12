@@ -121,9 +121,12 @@ const nvIsB1=m=>String(m.bo)==='1';
 function nvB1(m){const mp=m.mp||[],x=mp.find(y=>y.a!=null)||mp[0]||null,rd=m.rd||[],ca=rd.filter(r=>r[0]==='a').length,cb=rd.filter(r=>r[0]==='b').length,dz=(m.vt||[]).find(v=>v[0]==='d'),sm=(m.sm||[])[0];
   const n=(x&&x.n&&x.n!=='TBD'?x.n:'')||(sm&&sm.n)||(dz&&dz[2])||'';let a=null,b=null;
   if(sm&&sm.a!=null){a=sm.a;b=sm.b}else if(x&&x.a!=null&&(x.a||x.b)){a=x.a;b=x.b}else if(rd.length){a=ca;b=cb}
-  const over=(+m.sa||0)+(+m.sb||0)>=1;return{n,a,b,over,win:over?(+m.sa>+m.sb?'a':'b'):''}}
+  /* live or finished comes from VLR's lists, never from the score: in a Bo1 VLR's header score is the running score (user, 13 Dec:
+     LOUD v ENVY read 1–0 for an hour and was still live). With no round data that header score IS the live score. */
+  if(a==null&&!(VAL.res||[]).concat(VAL.fr||[]).some(r=>r.id===m.id)&&(m.sa!==''&&!isNaN(+m.sa))){a=+m.sa;b=+m.sb}
+  const over=(VAL.res||[]).concat(VAL.fr||[]).some(r=>r.id===m.id);return{n,a,b,over,win:over?(+m.sa>+m.sb?'a':'b'):''}}
 const nvB1Card=(m,live)=>{const q=nvB1(m),sub=[q.n,'Bo1',nvStage(m)].filter(Boolean).join(' · ');
-  if(q.over)return '<div class="vgp nvc nvres" style="'+nvCol(m)+'">'+nvBox(m,nvScore(q.a!=null?q.a:m.sa,q.b!=null?q.b:m.sb,sub),{dimA:q.win==='b',dimB:q.win==='a',st:'Final'})+nvMvpHtml(m)+'</div>';
+  if(!live)return '<div class="vgp nvc nvres" style="'+nvCol(m)+'">'+nvBox(m,nvScore(q.a!=null?q.a:m.sa,q.b!=null?q.b:m.sb,sub),{dimA:q.win==='b',dimB:q.win==='a',st:'Final'})+nvMvpHtml(m)+'</div>';
   const fl=nvFlash(m),cur=(m.mp||[])[0],rr=nvRounds(m,m.rd,q.n,0,true,fl);
   return '<div class="vgp nvc'+(rr?'':' nvroom')+'" data-lid="'+esc(m.id)+'" style="'+nvCol(m)+'">'+nvBox(m,nvScore(q.a!=null?q.a:0,q.b!=null?q.b:0,sub,fl),{st:'<i class="dt"></i>Live'+((m.rd||[]).length?' · Round '+((m.rd||[]).length+1):'')})+rr+'</div>'};
 /* 1. live, compact */

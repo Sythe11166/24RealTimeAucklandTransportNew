@@ -55,7 +55,7 @@ Read this first. It replaces re-reading old chats.
 - Type: Inter Display (≥28 px) + Inter. Far-view labels ≥30 px, hero numbers ≥72 px, nothing under 15 px. Tabular numerals, sentence case, NZ English, no emoji.
 
 ## Key code concepts (js/)
-- `svFit()` bus-card fitting (hide scheduled time → drop pills → clamp dest → scale `--k` ≥0.62), ResizeObserver.
+- `svFit()` bus-card fitting (hide scheduled time → drop pills → clamp dest → scale `--k` ≥0.62 → drop every pill → drop "stops away"; only then "Bus card" error), ResizeObserver.
 - `vhFit` screen-height fix with hysteresis (no visualViewport listener — it caused popping).
 - `sepCards()` keeps cards ≥16 L* from the sky (10 when both dark) with a hue-preserving inset overlay.
 - `tlLeave()` Leave now tile uses `IS.busAll` (every bus in the next 2 h); `busDraw()` still shows only the next **2** on the card (`IS.bus`). Tests that set `IS.bus` by hand must also set `IS.busAll`.
@@ -128,13 +128,13 @@ Read this first. It replaces re-reading old chats.
 
 ## Valorant Bo1 (13 Dec 2026, user: LOUD vs ENVY showed "1 – 0 · LIVE")
 - VLR draws no map tabs for a Bo1, so the scraper found no maps; it now falls back to the page's own `.vm-stats-game` blocks (never "all") and names the map from the veto's decider; series "need" uses `bo`.
-- Page: `nvIsB1`/`nvB1`/`nvB1Card` (valorant.js). A Bo1's big number is the map's ROUNDS (map row, finished-map stats, or round lanes), sub-line "Summit · Bo1 · stage". VLR's series score turns 1–0 the moment the map is won, so `sa+sb>=1` = Final (even if VLR still lists it live); without rounds the Final shows 1–0. Same in the wide view and Pocket's `pk.vg` (sa/sb = rounds, `bo:1`, `mn` map).
+- Page: `nvIsB1`/`nvB1`/`nvB1Card` (valorant.js). A Bo1's big number is the map's ROUNDS (map row, finished-map stats, or round lanes), sub-line "Summit · Bo1 · stage". **Live or Final comes only from VLR's lists** (in a live list = Live; in results = Final): in a Bo1 VLR's header score is the running score (user: LOUD v ENVY read 1–0 and was still live), so with no round data the header score is shown as the live score. Same in the wide view and Pocket's `pk.vg` (sa/sb = rounds, `bo:1`, `mn` map).
 
 ## Network watch wording (13 Dec 2026, from the user's photo)
 - AT headers like "Stops skipped: Routes 22N, 22R, 24B…" become "Stops skipped on 24B and 24R" (your routes only) + "Won't stop at Test Street"; a generic heading (Detour, Stops skipped, Disruption…) gets no tag chip (it said the same thing twice); `kd` keeps the kind for the icon. Every one of your routes in a title is an AT-blue chip. `netFit()` hides rows from the end until the list fits (the photo had the third row cut off).
 
 ## Quality pass (13 Dec 2026)
-- iPad: an end-of-file block in glance.css ("Quality pass") lifts dock and card label floors to 15 px (`.tlh .rns .sns .hms .rnt .lvd small .lvl .skh .skc #dt`, stock sub-lines), darkens muted text on light tiles (`.tl.lt --mu .68`), late text to ember-800, the Leave tile's route chip to ember, a firm shadow under the sunset countdown, brighter Valorant sub-lines/MVP strip, night-screen am/pm and hint (15 px, 50%). Touch: `#gear` 44, `#upd` 44 high, `.vgm` and `.nwgo` ≥44, `.pdis` gets an invisible bigger hit area (::after). The guard still passes on all 9 sizes.
+- iPad: an end-of-file block in glance.css ("Quality pass"). **Dock tiles keep their original text sizes**: 15 px floors (`.tlh .rns .sns .hms .rnt .lvd small .lvl .skh .skc #dt .saw .lvw1`) made text spill out of the tiles on the real iPad and the bus rows overflow (user, 13 Dec 2026), so they were taken out again; don't raise dock text without checking on the device. The block still darkens muted text on light tiles (`.tl.lt --mu .68`), late text to ember-800, the Leave tile's route chip to ember, a firm shadow under the sunset countdown, brighter Valorant sub-lines/MVP strip, night-screen am/pm and hint (15 px, 50%). Touch: `#gear` 44, `#upd` 44 high, `.vgm` and `.nwgo` ≥44, `.pdis` gets an invisible bigger hit area (::after). The guard still passes on all 9 sizes.
 - Pocket: tab labels 12 px with a brighter active colour; sunny/cloudy weather tiles, the hero top and the cancelled-bus hero darkened so white text passes 4.5:1; light tiles' muted text darker; route chip ember-800; sound tiles' sub-lines brighter; calendar badges 12 px with an ember-800 band for disruptions. qa.py: Pocket 0 problems.
 - Not done yet from the quality bar: screenshot (visual regression) tests against approved images.
 
