@@ -239,7 +239,7 @@ svg.wi{display:block;overflow:visible}
 .hc div{display:flex;flex-direction:column;align-items:center;gap:1.2cqh}
 .hc svg{width:44px;height:44px;width:min(19cqh,9cqw);height:min(19cqh,9cqw)}
 .ht{font-size:12px;font-size:min(7cqh,3cqw);opacity:.82}.hc b{font-size:18px;font-size:min(10.5cqh,4.6cqw);font-weight:600}.hr{font-size:11px;font-size:min(6.5cqh,2.8cqw);color:#c7ebff;min-height:1em}
-.cv{flex:0 0 20%;width:100%;margin-top:1cqh}
+/* (an old weather-chart rule here used to be ".cv{...margin-top:1cqh}", which also hit the news card in cover mode and made it 10 px shorter) */
 .pdays{height:100%;display:grid;grid-template-columns:repeat(5,1fr)}
 .pdays>div{display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:0 1cqw;min-height:0}
 .pdays svg{width:46px;height:46px;width:min(24cqh,8.5cqw);height:min(24cqh,8.5cqw)}
