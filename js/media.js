@@ -184,7 +184,7 @@ function rmDo(c){
     else if(/^\d{1,2}:\d{2}$/.test(v)){const [h,m]=v.split(':').map(Number),n=nowMin();let d=h*60+m-n;if(d<=0)d+=1440;DM.end=Date.now()+d*6e4}
     else DM.end=0;RS.force=DM.end>Date.now()?'on':RS.force;rsTimer();safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),800);return}
   else if(c.c==='home'){if(c.v==='on'){LS.s('homeDay',F5.format(new Date()));DM.awake=0}else if(c.v==='off'){try{localStorage.removeItem('homeDay')}catch(e){}}dimCalc();dpApply();if(typeof nowApply==='function')safe('Now',nowApply);setTimeout(()=>rmStatus(1),800);return}   /* "I'm home today" from Pocket */
-  else if(c.c==='ping'){if(cfg().at&&Date.now()-LBUS>6e4){buses().catch(()=>{}).finally(()=>rmStatus(1))}else setTimeout(()=>rmStatus(1),300);return}   /* Pocket asked: bus times fresh to the minute (the bus loop rests while the night or away screen is up) */
+  else if(c.c==='ping'){if(cfg().at&&Date.now()-LBUS>3e5){Promise.race([buses().catch(()=>{}),new Promise(r=>setTimeout(r,3500))]).finally(()=>rmStatus(1))}else setTimeout(()=>rmStatus(1),150);return}   /* Pocket asked: answer straight away unless the bus times are over 5 min old (the bus loop rests while the night or away screen is up), and never wait more than 3.5 s for AT */
   else if(c.c==='refresh'){weather();news();buses().catch(()=>{});stocks(true);setTimeout(()=>rmStatus(1),2500);return}
   safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),1500)}
 /* the iPad tells the phone what it's doing (also encrypted) */
