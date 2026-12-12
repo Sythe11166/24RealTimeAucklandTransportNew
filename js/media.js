@@ -329,7 +329,7 @@ function pocketSnap(){const c=cfg(),o={v:2,at:Date.now(),bt:typeof LBUS!=='undef
   const sn=T(sunCalc);if(sn)o.sun=sn;
   const tm=typeof nowTomorrow==='function'?T(nowTomorrow):null;if(tm)o.tom={l:tm.leave,m:tm.b.m,r:tm.b.route};
   const bi=T(binInfo);if(bi)o.bins={w:bi.when,n:bi.L.filter(b=>b.out).map(b=>b.n)};
-  if(o.bus&&typeof netItems==='function'){const L=T(netItems);if(L)o.nt=L.map(x=>({k:x.k,w:String(x.w).slice(0,32),t:String(x.t).slice(0,90),ph:x.ph?1:0}))}   /* network watch */
+  if(o.bus&&typeof netItems==='function'){const L=T(netItems);if(L)o.nt=L.map(x=>({k:x.k,ti:String(x.ti||x.t).slice(0,60),x:String(x.x||'').slice(0,50),tag:x.tag||'',r:String(x.r||'').slice(0,6),b:x.b,n:x.n,m:x.m,tm:x.tm||'',ph:x.ph?1:0}))}   /* network watch */
   try{if(IS.qs&&IS.qs.length)o.mk={o:IS.mk&&IS.mk.open?1:0,q:IS.qs.filter(x=>x.q).map(x=>({s:x.s,c:+x.q.c.toFixed(2),dp:+(+x.q.dp||0).toFixed(2)}))}}catch(e){delete o.mk};
   /* your Valorant team: live now, else next, else the last result */
   try{if(typeof VAL!=='undefined'&&typeof isFav==='function'&&LS.g('vfav','')){const F=m=>m&&(isFav(m.a)||isFav(m.b)),lg=n=>{const x=VAL.lc&&VAL.lc[n];return x&&x.f&&VAL.logos[n]===x.u?x.f:''};

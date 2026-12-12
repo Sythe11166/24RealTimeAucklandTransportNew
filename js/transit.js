@@ -223,11 +223,11 @@ async function netDay(ds,want){const id=encodeURIComponent(stopPos.id),S={};want
   return S}
 const hmm=m=>{m=((m%1440)+1440)%1440;return (Math.floor(m/60)%12||12)+(m%60?':'+String(m%60).padStart(2,'0'):'')+(m<720?'am':'pm')};
 function netDiff(a,b){const out=[];Object.keys(a).forEach(r=>{const x=a[r],y=b&&b[r];if(!y||!y.n)return;
-  if(!x.n){out.push({r,t:'No '+r+' all day'});return}
-  const P=[];if(Math.abs(x.n-y.n)>=2)P.push(x.n+' trips instead of '+y.n);
-  if(x.f!=null&&y.f!=null&&Math.abs(x.f-y.f)>=10)P.push('first bus '+hmm(x.f)+' (usually '+hmm(y.f)+')');
-  if(x.l!=null&&y.l!=null&&Math.abs(x.l-y.l)>=10)P.push('last bus '+hmm(x.l)+' (usually '+hmm(y.l)+')');
-  if(P.length)out.push({r,t:r+': '+P.join(', ')})});return out}
+  /* one change per route per day, said once: the title says what, the sub line gives the single number that matters */
+  if(!x.n){out.push({r,t:'No '+r+' buses|No service all day'});return}
+  const dn=x.n-y.n;if(Math.abs(dn)>=2){out.push({r,t:(dn<0?'Fewer ':'More ')+r+' buses|'+Math.abs(dn)+(dn<0?' fewer':' more')+' trips'});return}
+  if(x.f!=null&&y.f!=null&&Math.abs(x.f-y.f)>=10){out.push({r,t:r+(x.f>y.f?' starts later':' starts earlier')+'|First bus '+hmm(x.f)});return}
+  if(x.l!=null&&y.l!=null&&Math.abs(x.l-y.l)>=10)out.push({r,t:r+(x.l<y.l?' finishes earlier':' runs later')+'|Last bus '+hmm(x.l)})});return out}   /* t = "title|detail" */
 async function netCheck(force){const c=cfg();if(NWX.busy||!c.at||!c.stop||!stopPos||navigator.onLine===false)return;
   const today=netDs(0);if(!force&&(LS.g('netDay','')===today||nowMin()<270))return;
   const want=c.routes.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);if(!want.length)return;
@@ -245,11 +245,16 @@ async function netCheck(force){const c=cfg();if(NWX.busy||!c.at||!c.stop||!stopP
     D['network watch']=NWX.ch.length?NWX.ch.length+' timetable change'+(NWX.ch.length>1?'s':'')+' this week':'no timetable changes this week';tmRender()}
   catch(e){D['network watch']='failed: '+e.message}finally{NWX.busy=0}}
 /* what network watch has to say, soonest first: planned alerts and timetable changes from today to a week out */
+/* items for the card and Pocket: title, one short detail, and the date as calendar-badge parts (b = band, n = number(s), tm = time) */
 function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const dd=ds=>{const k=Math.round((Date.parse(ds)-Date.parse(td))/864e5),d=new Date(ds+'T12:00:00Z');return{k,w:WD[d.getUTCDay()],n:d.getUTCDate(),m:MO[d.getUTCMonth()]}};
   const one=ds=>{const x=dd(ds);return x.k<=0?'Today':x.k===1?'Tomorrow':x.w+' '+x.n+' '+x.m};
-  const span=(a,b)=>{if(a===b)return one(a);const x=dd(a),y=dd(b),A=x.k<=0?'Today':x.k===1?'Tomorrow':x.w+' '+x.n+(x.m===y.m?'':' '+x.m);return A+' – '+y.w+' '+y.n+' '+y.m};
-  NWX.ch.filter(x=>x.to>=td).forEach(x=>{const f=x.from<td?td:x.from;out.push({k:'tt',t:x.t,w:span(f,x.to),d:(x.to!==f&&dd(f).k>0?'From ':'')+one(f),ph:x.ph,at:Date.parse(x.from)})});
-  NWX.plan.forEach(x=>{const d=new Date(x.f),o=one(F5.format(d)),tm=hmm(d.getHours()*60+d.getMinutes());out.push({k:'al',t:x.h,w:o+', '+tm,d:o,tm,at:x.f})});
+  const badge=(a,b)=>{const x=dd(a),y=b&&b!==a?dd(b):null,nm=z=>z.k<=0?'Today':z.k===1?'Tmrw':z.w;return{b:y?nm(x)+'–'+y.w:nm(x),n:y?x.n+'–'+y.n:String(x.n),m:(y&&y.m!==x.m?x.m+'–':'')+(y||x).m}};
+  const tidy=s2=>{s2=String(s2||'').replace(/^\s*(route|routes|services?)\s+[\w ,&]+?\s+(will|won't|are|is)\s+/i,(m0,a,b)=>b.toLowerCase()==='will'?'Will ':'').replace(/^will not /i,"Won't ").replace(/^will /i,'').trim();return s2?s2.charAt(0).toUpperCase()+s2.slice(1):''};
+  NWX.ch.filter(x=>x.to>=td).forEach(x=>{const f=x.from<td?td:x.from,[ti,dt]=String(x.t).split('|');out.push({k:'tt',tag:x.ph?'Holiday':'Timetable',r:x.r,ti,x:dt||'',t:ti,w:f===x.to?one(f):one(f)+' to '+one(x.to),...badge(f,x.to),ph:x.ph,at:Date.parse(x.from)})});
+  NWX.plan.forEach(x=>{const d=new Date(x.f),ds=F5.format(d),tm=hmm(d.getHours()*60+d.getMinutes()),h=String(x.h),i=h.indexOf(':');
+    const tag=/detour|divert/i.test(h)?'Detour':/will not stop|stop (is )?closed|stop closure|not be served/i.test(h)?'Stop closed':/cancel/i.test(h)?'Cancelled':/road ?works|construction/i.test(h)?'Roadworks':'Disruption';
+    const ti=i>0&&i<60?h.slice(0,i).trim():h.length>48?h.slice(0,46).replace(/\s+\S*$/,'')+'…':h,dx=i>0&&i<60?tidy(h.slice(i+1)):'';
+    out.push({k:'al',tag,r:(x.rt||[])[0]||'',ti,x:dx.length>44?dx.slice(0,42).replace(/\s+\S*$/,'')+'…':dx,t:h,w:one(ds)+', '+tm,...badge(ds),tm,at:x.f})});
   return out.sort((a,b)=>a.at-b.at).slice(0,4)}
 setTimeout(()=>{netCheck();every(30*6e4,()=>netCheck())},45000);

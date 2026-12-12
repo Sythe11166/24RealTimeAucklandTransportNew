@@ -1480,20 +1480,40 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 /* filled Settings glyphs (the bus): the brand draws small solid objects filled */
 .st-ic svg.fl{fill:currentColor;stroke:none}.st-hero .st-ic svg.fl{stroke:none}
 
-/* ---------- network watch card (smart stack) ---------- */
-.nrows{display:none}
-.stc.net .sth svg{color:#9cc8f7}.stc.net.al .sth svg{color:#ffb35c}
-.stc.net .sts{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+/* ---------- network watch card (smart stack): light, AT-flavoured (yellow mode roundel, AT-blue route chip) ---------- */
+#tmo .stc.net{--at-navy:#03192e;--at-blue:#0a7cbb;--at-yel:#f9ea07;color:var(--at-navy);gap:0}#tmo .stc.net b,#tmo .stc.net .nlb{color:var(--at-navy)}#tmo .stc.net .nrt{color:#fff}
+.stc.net .nhd{display:flex;align-items:center;gap:.6em;font-size:max(15px,min(10cqh,3.2cqw));font-weight:750}
+.stc.net .nlb{letter-spacing:.06em;text-transform:uppercase;opacity:.62;font-size:.9em}
+.stc.net .ncnt{margin-left:auto;padding:.25em .8em;border-radius:999px;background:rgba(3,25,46,.07);font-size:.9em;font-weight:700;color:#3d4f63;white-space:nowrap}
+.nrd{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:var(--at-yel,#f9ea07);color:var(--at-navy,#03192e)}
+.nrd svg{width:58%;height:58%}.nrd.al{background:#e8650f;color:#fff}
+.stc.net .nbody{margin-top:auto;display:flex;align-items:center;gap:4cqw;min-width:0}
+.stc.net .nmain{flex:1;display:flex;flex-direction:column;gap:.45em;min-width:0}
+.stc.net .nti{font:700 max(20px,min(24cqh,7.4cqw))/1.05 var(--fd);letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nrt{font-style:normal;display:inline-block;padding:0 .28em;margin:0 .04em;border-radius:.22em;background:var(--at-blue,#0a7cbb);color:#fff;line-height:1.12}
+.stc.net .nmeta{display:flex;align-items:center;gap:.7em;font-size:max(15px,min(9.5cqh,3.1cqw));min-width:0}
+.ntag{flex:none;display:inline-flex;align-items:center;gap:.35em;padding:.22em .7em .22em .55em;border-radius:.6em;font-weight:700;font-size:.92em;white-space:nowrap}
+.ntag svg{width:1.05em;height:1.05em}.ntag.tt{background:#e1f0fa;color:#0a6aa1}.ntag.al{background:#ffe9d9;color:#b04308}
+.stc.net .nx{min-width:0;color:#2b3d52;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the calendar badge */
+.ncal{flex:none;display:flex;flex-direction:column;align-items:center;width:4.1em;border-radius:.7em;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(3,25,46,.06),0 4px 12px rgba(3,25,46,.1),inset 0 0 0 1px rgba(3,25,46,.08);font-size:max(20px,min(9cqh,2.9cqw));line-height:1}
+.ncal i{align-self:stretch;text-align:center;font-style:normal;font-weight:800;font-size:.75em;letter-spacing:.08em;text-transform:uppercase;padding:.42em .2em .36em;background:var(--at-blue,#0a7cbb);color:#fff;white-space:nowrap}
+.ncal.al i{background:#e8650f}
+.ncal b{font:700 1.6em/1 var(--fd);letter-spacing:-.03em;margin-top:.12em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ncal{width:3.9em}.ncal.rg{width:5em}.ncal.rg b{font-size:1.25em;margin-top:.25em}
+.ncal small{font-size:.75em;font-weight:700;color:#4b5d72;padding:.2em 0 .45em;white-space:nowrap}
+.nlist{display:none}
 @container tmo (min-height:230px){
-  .stc.net{padding:7cqh 6cqw 6.5cqh}
-  .stc.net .sth{font-size:max(15px,min(5.4cqh,3.2cqw))}
-  .stc.net .wbest{display:inline-flex;align-items:center;margin-left:auto;height:2.1em;padding:0 .9em;border-radius:999px;background:rgba(255,255,255,.14);letter-spacing:.02em;text-transform:none;font-weight:700;opacity:1}
-  .stc.net .stm{flex:none;margin-top:6cqh;align-items:flex-start}
-  .stc.net .stb{font-size:min(15cqh,9.5cqw);letter-spacing:-.02em;font-weight:700}
-  .stc.net .sts{font-size:max(16px,min(6.6cqh,4cqw));margin-top:2.4cqh}
-  .stc.net:has(.nrows>div:nth-child(2)) .stm{display:none}
-  .stc.net:has(.nrows>div:nth-child(2)) .nrows{display:flex;flex-direction:column;gap:4.5cqh;margin-top:auto;margin-bottom:auto;padding-top:4cqh}
-  .nrows>div{display:flex;flex-direction:column;gap:.25em;font-size:max(16px,min(6.4cqh,3.8cqw))}
-  .nrows em{font-style:normal;font-weight:700;font-size:.82em;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#9cc8f7}.nrows .al em{color:#ffb35c}
-  .nrows b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+  .stc.net{padding:6.5cqh 5.5cqw 5cqh}
+  .stc.net .nhd{font-size:max(15px,min(5.4cqh,3.2cqw))}
+  .stc.net:has(.nit:nth-child(2)) .nbody,.stc.net:has(.nit:nth-child(2)) .nhd .nrd{display:none}
+  .stc.net:has(.nit:nth-child(2)) .nlist{display:flex;flex-direction:column;margin:auto 0}
+  .stc.net .nti{font-size:min(15cqh,9.5cqw)}
+  .stc.net .ncal{font-size:max(20px,min(5.6cqh,3.3cqw))}
+  .nit{display:flex;align-items:center;gap:3cqw;padding:3cqh 0;font-size:max(15px,min(5.6cqh,3.4cqw))}
+  .nit+.nit{border-top:1px solid rgba(3,25,46,.1)}.nit:last-child{padding-bottom:0}
+  .nit .nrd{font-size:1.15em}
+  .nmid{flex:1;min-width:0}.nmid>b{display:block;font:700 1.18em/1.15 var(--fd);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nr2{display:flex;align-items:center;gap:.6em;margin-top:.45em;min-width:0}.nr2 span:not(.ntag){min-width:0;color:#2b3d52;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nit .ncal{font-size:max(20px,.92em)}
 }
