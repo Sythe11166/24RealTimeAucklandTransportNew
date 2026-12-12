@@ -297,8 +297,12 @@ for (const m of upcoming.slice(0, 3)) {
 
 // team logos: one match page per match with a missing logo, cached in the JSON so it rarely repeats
 const logos = { ...(old.logos || {}) };
-const show = [...live, ...upcoming.slice(0, 8), ...results.slice(0, 9), ...xl, ...xu.slice(0, 4), ...xr.slice(0, 4)];   // VCT first, so the 8-per-run cap favours them
-const need = show.filter(m => !((m.a in logos) && (m.b in logos)) || !(m.ev in evlogos)).slice(0, 8);
+// every match the page can show (VCT first, so the 8-per-run cap favours them), then the matches behind the favourite-team
+// lists (fu/fr), so a favourite like Sentinels always has its logo even when its matches sit deep in the lists
+const show = [...live, ...upcoming, ...results, ...xl, ...xu, ...xr];
+const favSrc = [...list.filter(m => !m.live && m.ts && m.ts > Date.now() - 36e5).slice(0, 60), ...pastList.slice(0, 50)].filter(m => m.url);
+const need = [...show.filter(m => !((m.a in logos) && (m.b in logos)) || !(m.ev in evlogos)), ...favSrc.filter(m => !((m.a in logos) && (m.b in logos)))]
+  .filter((m, i, a) => a.findIndex(x => x.url === m.url) === i).slice(0, 8);
 for (const m of need) {
   try {
     const $m = cheerio.load(await get(m.url.replace(BASE, '')));
@@ -334,13 +338,13 @@ async function logoColor(url) {
 const colors = { ...(old.colors || {}) };
 if (sharp) {
   let n = 0;
-  for (const m of show) for (const t of [m.a, m.b]) {
+  for (const m of [...show, ...favSrc]) for (const t of [m.a, m.b]) {
     if (colors[t] !== undefined || !logos[t] || n >= 8) continue;
     n++;
     try { colors[t] = await logoColor(logos[t]); } catch (e) { console.log('colour skipped:', t, e.message); }
   }
 }
-const keep = new Set(show.flatMap(m => [m.a, m.b]));
+const keep = new Set([...show, ...favSrc].flatMap(m => [m.a, m.b]));
 // clean logo copies for the big Valorant card: backdrop removed, margins trimmed, dark ones flagged (see logoclean.mjs)
 const lc = { ...(old.lc || {}) };
 if (sharp) {
