@@ -136,15 +136,28 @@ function rsUnlock(){const c=rsCtx();if(!c)return;
 const RM={es:null,key:null,seen:new Set(),last:''};
 const b64u={e:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),d:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0))};
 async function rmKey(){if(RM.key)return RM.key;const k=LS.g('rmk');if(!k||!crypto.subtle)return null;RM.key=await crypto.subtle.importKey('raw',b64u.d(k),'AES-GCM',false,['encrypt','decrypt']);return RM.key}
-async function rmSeal(o){const k=await rmKey(),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(o)));return b64u.e(iv)+'.'+b64u.e(ct)}
-async function rmOpen(s){const p=s.split('.'),k=await rmKey();return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.d(p[0])},k,b64u.d(p[1]))))}
+/* each message is bound to its direction and to this pairing's channel (AES-GCM additional data), so a status message can't be
+   replayed as a command, and nothing from another channel or an old link opens here */
+const rmAad=kind=>new TextEncoder().encode('glanceos/'+kind+'/v2/'+LS.g('rmt',''));
+async function rmSeal(o,kind='status'){const k=await rmKey(),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:rmAad(kind)},k,new TextEncoder().encode(JSON.stringify(o)));return b64u.e(iv)+'.'+b64u.e(ct)}
+async function rmOpen(s,kind='cmd'){const p=s.split('.'),k=await rmKey();return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.d(p[0]),additionalData:rmAad(kind)},k,b64u.d(p[1]))))}
 function rmLink(reset){if(reset||!LS.g('rmk')){const r=n=>b64u.e(crypto.getRandomValues(new Uint8Array(n)));LS.s('rmk',r(32));LS.s('rmt','tdb'+r(18).replace(/[-_]/g,'x'));RM.key=null;RM.es&&RM.es.close();RM.es=null;setTimeout(rmConnect,300)}
   return location.origin+location.pathname.replace(/[^/]*$/,'')+'remote.html#t='+LS.g('rmt')+'&k='+LS.g('rmk')}
 const rmWanted=()=>!!LS.g('rmt')&&LS.g('rmon','1')!=='0'&&(inWin('19:00',LS.g('dimOff','05:30')||'05:30')||!!RS.src);
 /* one handler for every message, whether it arrived over the live connection or the backup check */
-async function rmHandle(msg){try{if(typeof msg!=='string'||!msg.startsWith('c:'))return;
-  const c=await rmOpen(msg.slice(2));if(!c||!c.n||RM.seen.has(c.n)||Math.abs(Date.now()-c.t)>12e4)return;RM.seen.add(c.n);if(RM.seen.size>500)RM.seen=new Set([...RM.seen].slice(-200));
-  RM.lastCmd=Date.now();D['phone remote']='listening · last command '+hmt(Date.now()/1000);rmDo(c)}catch(e){D['phone remote']='ignored a message it couldn’t unlock (old link?)'}}
+/* a command is acted on only if: it is the right shape and size, it opens with this pairing's key as a command, it is less than
+   90 seconds old, its one-off id has never been seen (remembered across reloads for 10 minutes), and it is on the fixed list.
+   A flood of messages that won't open (someone who only knows the channel) pauses listening for 10 minutes. */
+const RMC={play:1,pause:1,restart:1,vol:1,type:1,night:1,end:1,refresh:1,ping:1};
+const rmSeenLoad=()=>{try{const o=JSON.parse(LS.g('rmseen','{}'))||{},t=Date.now();for(const k in o)if(t-o[k]>6e5)delete o[k];return o}catch(e){return{}}};
+async function rmHandle(msg){try{if(typeof msg!=='string'||!msg.startsWith('c:')||msg.length>2048||!/^c:[\w-]{16}\.[\w-]{20,1900}$/.test(msg))return;
+  if(Date.now()<(RM.hush||0))return;
+  let c;try{c=await rmOpen(msg.slice(2),'cmd')}catch(e){RM.bad=(RM.bad||[]).filter(t=>Date.now()-t<3e5);RM.bad.push(Date.now());
+    if(RM.bad.length>20){RM.hush=Date.now()+6e5;RM.bad=[];D['phone remote']='paused 10 min: too many messages it couldn\u2019t unlock'}else D['phone remote']='ignored a message it couldn\u2019t unlock (old link?)';return}
+  if(!c||typeof c.n!=='string'||c.n.length>40||!RMC[c.c]||typeof c.t!=='number'||Math.abs(Date.now()-c.t)>9e4)return;
+  const seen=rmSeenLoad();if(seen[c.n]||RM.seen.has(c.n))return;seen[c.n]=Date.now();RM.seen.add(c.n);LS.s('rmseen',JSON.stringify(seen));if(RM.seen.size>500)RM.seen=new Set([...RM.seen].slice(-200));
+  if(c.c==='refresh'){if(Date.now()-(RM.rf||0)<12e4)return;RM.rf=Date.now()}   /* a refresh at most every 2 minutes */
+  RM.lastCmd=Date.now();D['phone remote']='listening \u00b7 last command '+hmt(Date.now()/1000);rmDo(c)}catch(e){D['phone remote']='ignored a message it couldn\u2019t use'}}
 function rmConnect(){
   if(!rmWanted()){if(RM.es){RM.es.close();RM.es=null}D['phone remote']=LS.g('rmt')?'paired, listens from 7pm':'not set up';return}
   if(RM.es&&RM.es.readyState!==2)return;
@@ -180,7 +193,7 @@ async function rmStatus(force){if(!rmWanted()||!(await rmKey()))return;
   if(!force&&k===RM.last)return;if(Date.now()<(RM.wait||0))return;
   if(force&&Date.now()-(RM.sent||0)<1500){clearTimeout(RM.ft);RM.ft=setTimeout(()=>rmStatus(1),1600);return}   /* several replies at once become one */
   RM.last=k;RM.sent=Date.now();
-  try{const r=await fetch('https://ntfy.sh/'+LS.g('rmt'),{method:'POST',body:'s:'+await rmSeal({...o,up:LR||0,t:Date.now()})});
+  try{const r=await fetch('https://ntfy.sh/'+LS.g('rmt'),{method:'POST',body:'s:'+await rmSeal({...o,up:LR||0,t:Date.now()},'status')});
     if(r.status===429){RM.wait=Date.now()+12e4;RM.last='';D['phone remote']='relay limit reached, pausing 2 min'}}catch(e){RM.last=''}}
 /* night-screen controls: shown whenever the rain sound isn't switched off in Settings, or you've started it yourself */
 /* muffled rain is the main sound: switch to it once */

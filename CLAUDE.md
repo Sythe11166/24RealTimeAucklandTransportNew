@@ -46,7 +46,7 @@ Read this first. It replaces re-reading old chats.
 - The phone remote's script lives in `js/remote.js`; the QR library is vendored at `js/vendor/qrcode.min.js` (davidshimjs, MIT, byte-identical to upstream). No code is loaded from other servers.
 - Workflow: actions pinned to commit SHAs, npm packages exact (`cheerio@1.2.0 sharp@0.35.6`) with `--ignore-scripts`. Bump deliberately.
 - Outside text is always escaped (`esc`). `tests/tools/xss.py` poisons every feed and data file with HTML/script payloads (must print `xss hits 0`); `csp.py` runs the page, Settings, QR, night and away screens and the remote under the CSP (must print `csp violations 0`).
-- Phone remote: AES-GCM with a key that never leaves the devices (URL fragment), 2-minute replay window, fixed command list; knowing the topic only lets someone use up the relay's daily limit.
+- Phone remote (hardened 12 Dec 2026): AES-GCM 256 with a key that never leaves the devices (URL fragment); every message carries additional data `glanceos/<cmd|status>/v2/<channel>` (`rmAad`), so status can't be replayed as a command and nothing from another channel opens; commands must be the right shape and ≤2 KB, ≤90 s old, have a one-off id never seen (remembered in LS `rmseen` for 10 min, so replays fail after a reload too), and be on the fixed list `RMC`; refresh at most every 2 min; >20 unopenable messages in 5 min pauses listening for 10 min. "Make a new link" in Settings re-pairs. `tests/tools/remote_sec.py` must print `remote security ok`.
 - Silas: panel server on 127.0.0.1 only, random key + Host check; reads glanceos.json read-only.
 
 ## Design (GlanceOS brand — concept 1 "Horizon")
@@ -81,6 +81,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 now_moments.py [moment…]` | Now engine: each moment at a fake time, mocked AT + weather; prints moment/lead + clipping (`SIZES=1` for small iPads) |
 | `python3 offline.py` | Real localhost server: sw.js installs, then the page loads with the network off |
 | `python3 ntfy_srv.py PORT` + `python3 ntfy_e2e.py PORT` | Phone remote end-to-end against a mock relay (runs at a fake 9pm) |
+| `python3 remote_sec.py` | Phone remote refuses replayed, stale, wrong-direction, unknown and junk commands |
 | `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import.
 
