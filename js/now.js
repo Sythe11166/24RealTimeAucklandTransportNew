@@ -111,7 +111,14 @@ function nowApply(){const m=$('app');if(!m)return;
   const go=()=>{m.dataset.now=k;if(lead)m.dataset.lead=lead;else delete m.dataset.lead;if(nb)m.setAttribute('data-nobus','');else m.removeAttribute('data-nobus');
     nowDraw(lead,why);areasFix();setTimeout(()=>{nowFit();refitAll();if(typeof vgFit==='function')vgFit();ilRefreshAll();svFit&&svFit()},140)};
   if(ch)layoutTx(go);else nowDraw(lead,why);
+  safe('Sounds',nowSounds);
 }
+/* Leave (2 minutes before your walk starts) and Heads-up (a cancelled bus on your route): each once per bus, only if switched on */
+function nowSounds(){const k=NOW.k;
+  if(LS.g('sndLeave','0')==='1'&&k==='wake'&&!homeDay()){const c=nowCatch();if(c.b){const lv=c.b.mins-c.wm,key=c.b.route+'|'+Math.round(c.b.sched||c.b.exp);
+    if(lv>=1&&lv<=2&&NOW.sL!==key){NOW.sL=key;sfx('leave');sfxNote('Time to walk to the stop: the '+hmt(c.b.exp)+' '+c.b.route)}}}
+  if(LS.g('sndHead','0')==='1'&&(k==='wake'||k==='sun')){const x=nowCx();if(x){const key=x.route+'|'+Math.round(x.at);
+    if(NOW.sH!==key){NOW.sH=key;sfx('head');sfxNote('The '+hmt(x.at)+' '+x.route+' is cancelled')}}}}
 /* data changed somewhere: look again shortly (many updates arrive together) */
 try{matchMedia('(orientation:portrait)').addEventListener('change',()=>nowSoon())}catch(e){}
 function nowSoon(){clearTimeout(NOW.tm);NOW.tm=setTimeout(()=>safe('Now',nowApply),300)}
