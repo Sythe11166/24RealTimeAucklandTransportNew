@@ -112,8 +112,8 @@ function svFit(){document.querySelectorAll('#bl .svi').forEach(v=>{v.classList.r
   const wrapped=()=>P.some(p=>p.offsetTop>P[0].offsetTop+2||p.getBoundingClientRect().right>pls.getBoundingClientRect().right+1);
   const prune=()=>{if(!P.length)return;pls.classList.remove('short');if(wrapped())pls.classList.add('short');const top=P[0].offsetTop;   /* first the scheduled time goes, then whole pills from the end */for(let i=P.length-1;i>0;i--)if(P[i].offsetTop>top+2||P[i].getBoundingClientRect().right>pls.getBoundingClientRect().right+1)P[i].classList.add('gone')};
   prune();if(fits())return;v.classList.add('h1');prune();let k=1;while(!fits()&&k>.62){k-=.05;v.style.setProperty('--k',k.toFixed(2));P.forEach(p=>p.classList.remove('gone'));prune()}
-  /* last resorts, in order: every pill goes (the disruption dot, late, seats), then the "stops away" line; only then is it an error */
-  if(!fits()){P.forEach(p=>p.classList.add('gone'));}if(!fits()){const sw=v.querySelector('.saw');if(sw)sw.classList.add('gone')}
+  /* last resorts, in order: pills go one at a time from the end (seats, then late, then the disruption dot), then the "stops away" line; only then is it an error */
+  for(let i=P.length-1;i>=0&&!fits();i--)P[i].classList.add('gone');if(!fits()){const sw=v.querySelector('.saw');if(sw)sw.classList.add('gone')}
   if(!fits())logErr('Bus card','a row still overflows at '+v.clientWidth+'×'+v.clientHeight)})}
 const svRO=typeof ResizeObserver==='function'?new ResizeObserver(()=>{clearTimeout(svRO.t);svRO.t=setTimeout(()=>safe('Bus fit',svFit),60)}):null;
 const refitAll=()=>{safe('Bus fit',svFit);safe('Clock fit',clkFit);['nw'].forEach(k=>{const r=RT[k];if(r&&r.o.fit)fitBox(r.box,fitOf(k))});fitBox('qb',26)};

@@ -1548,3 +1548,7 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 .p-late i{color:#ffc46b}
 .snt small{opacity:1}
 .nit[hidden]{display:none!important}
+.ncal small[hidden]{display:none}
+/* a short stack (about 150 px or less, e.g. 1188×863): the YouTube title keeps to one line so it never runs into "1 d ago · 3 new" */
+@container tmo (max-height:150px){#tmo .ytt{-webkit-line-clamp:1}}
+.skn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
