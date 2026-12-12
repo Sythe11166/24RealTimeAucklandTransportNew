@@ -21,7 +21,9 @@ async def main():
     stat="()=>{gc&&gc();return {nodes:document.getElementsByTagName('*').length,heap:Math.round(performance.memory.usedJSHeapSize/1e6),errs:ERRS.length,ev:EV.length,last:ERRS.slice(0,2).map(e=>e.w+': '+e.m)}}"
     print('start',await pg.evaluate(stat))
     for hr in range(1,25):
-      for k in range(6): await pg.clock.run_for(10*60*1000)
+      for k in range(6):
+        await pg.evaluate("()=>localStorage.setItem('rld',F5.format(new Date()))")   # keep the 4am reload from navigating away mid-soak
+        await pg.clock.run_for(10*60*1000)
       if hr in (1,3,6,12,18,24): print('hour',hr,await pg.evaluate(stat))
     print('page errors',errs[:5])
 asyncio.run(main())

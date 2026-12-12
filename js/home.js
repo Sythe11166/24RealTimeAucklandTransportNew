@@ -49,7 +49,22 @@ const TI={
   sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 18h18M7.5 18a4.5 4.5 0 0 1 9 0" /><path d="M12 6.5v2.4M5.7 10.2l1.6 1.4M18.3 10.2l-1.6 1.4"/></svg>',
 };
 /* Leave now: when to walk out the door for the next bus you can still catch, and where that bus is */
+/* ---------- the dock fills in what the lead leaves out ----------
+   The bus leads (morning): Leave now would say the same thing, so that tile shows the weather for coming home.
+   The weather leads (evening): the Rain tile would repeat it, so it shows the next few hours the lead doesn't. */
+const dockAlt=()=>{const m=$('app'),f=m&&m.dataset.fv,w=($('bus')||{}).dataset||{};return f==='bus'&&(w.why==='leave'||w.why==='alert')?'home':f==='wx'?'hours':''};
+function tlHome(){const W=IS.W,e=$('tlv');e.classList.add('alt');
+  if(!W||!W.hx){tlSet('tlv',tlHd('Coming home',TI.home)+ES('load','Waiting for the forecast'));return}
+  const b=hm(LS.g('awayEnd','16:30')),td=F5.format(new Date()),x=W.hx.find(x=>x.d===td&&x.hr===Math.floor(b/60))||W.hx[W.hx.length-1];
+  const nb=W.hx.filter(y=>y.d===td&&y.hr>=Math.floor(b/60)-1&&y.hr<=Math.floor(b/60)+1),pm=Math.max(0,...nb.map(y=>y.p));
+  const t=(Math.floor(b/60)%12||12)+(b%60?':'+String(b%60).padStart(2,'0'):'')+(b<720?'am':'pm');
+  const sub=pm>=60?'Rain likely, take a jacket':pm>=30?'Chance of showers':'Dry';
+  tlSet('tlv',tlHd('Coming home',TI.home)+'<div class="alh"><b>'+x.t+'°</b>'+ic(x.k,1)+'</div><div class="als">'+t+' · '+sub+'</div>')}
+function tlHours(){const W=IS.W,e=$('trn');e.classList.add('alt');e.classList.remove('lt','maybe');
+  const H=(W&&W.h||[]).slice(1,5);if(!H.length){tlSet('trn',tlHd('Next hours')+ES('load','Waiting for the forecast'));return}
+  tlSet('trn',tlHd('Next hours')+'<div class="alr">'+H.map(x=>'<span><em>'+x.l+'</em>'+ic(x.k,x.d)+'<b>'+x.t+'°</b></span>').join('')+'</div>')}
 function tlLeave(){
+  if(dockAlt()==='home'){tlHome();return}$('tlv').classList.remove('alt');
   const L=(IS.busAll||IS.bus||[]).filter(Boolean),wm=walkMin(),b=L.find(x=>x.mins-wm>=0),sn=esc((stopPos&&stopPos.name)||('Stop '+(cfg().stop||'')));
   if(!cfg().at){tlSet('tlv',ES('key','Add your AT key','Settings → Connections'));return}
   if(!b){const n=L[0];tlSet('tlv','<div class="lvt"><span class="lvb na">—</span><span class="lvd"><small>'+(n?'Too late for':'No bus soon')+'</small><b>'+(n?esc(n.route)+' in '+n.mins+' min':'None in 2 hours')+'</b></span></div>');return}
@@ -102,7 +117,7 @@ function tlHum(){const W=IS.W;if(!W){tlSet('thm',tlHd('Humidity')+(IS.werr?ES('o
   tlSet('thm','<svg class="hmw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="hw1" d="'+wave(6,3.6)+'" fill="'+lv[2]+'" opacity=".55"/><path class="hw2" d="'+wave(-6,2.8)+'" fill="'+lv[1]+'"/></svg>'+
     tlHd('Humidity')+'<div class="hms">'+lv[0]+'</div><div class="hmv" style="--ac:'+lv[1]+'"><i>'+TI.drop+'</i>'+h+'<small>%</small></div>')}
 /* Rain: 15-minute bars for the next 3 hours, with a plain sentence on top */
-function tlRain(){const W=IS.W,e=$('trn');if(!W){tlSet('trn',tlHd('Rain',TI.rain)+(IS.werr?ES('off','Unavailable'):ES('load','Loading')));return}
+function tlRain(){if(dockAlt()==='hours'){tlHours();return}$('trn').classList.remove('alt');const W=IS.W,e=$('trn');if(!W){tlSet('trn',tlHd('Rain',TI.rain)+(IS.werr?ES('off','Unavailable'):ES('load','Loading')));return}
   const now=Date.now(),q0=Math.floor(now/9e5)*9e5;let B=null,prob=false;
   if(W.m15&&W.m15.length){const M=W.m15.filter(x=>x.t>=q0-1).slice(0,12);if(M.length>=8)B=M.map(x=>({t:x.t,v:x.mm,w:x.mm>=.1}))}
   if(!B&&W.hx){prob=true;B=[];W.hx.forEach(x=>{const t=akTs(x.d+'T'+String(x.hr).padStart(2,'0')+':00');for(let k=0;k<4;k++)B.push({t:t+k*9e5,v:x.p/100,w:x.p>=50})});B=B.filter(x=>x.t>=q0-1).slice(0,12)}
@@ -123,7 +138,7 @@ function tlSun(){const m=nowMin(),day=m>=SR&&m<SS,un=day?SS-m:m<SR?SR-m:1440-m+S
   tlSet('tsn','<div class="sky '+ph+'"><i></i><i></i><i></i></div>'+
     '<div class="snn">'+tlHd(day?'Sunset':'Sunrise')+'<div class="snt">'+t.replace(/(am|pm)$/,'<small>$1</small>')+'</div><div class="sns">in '+dur(un)+'</div></div>')}
 /* shrink the Leave now tile's text in small steps until nothing in it is cut off or spills out */
-function lvFit(){const t=$('tlv');if(!t||!t.clientWidth)return;let k=1;t.style.setProperty('--k',1);
+function lvFit(){const t=$('tlv');if(!t||!t.clientWidth||t.classList.contains('alt'))return;let k=1;t.style.setProperty('--k',1);
   const over=()=>{const r=t.getBoundingClientRect(),pr=parseFloat(getComputedStyle(t).paddingRight)||0;return t.scrollHeight>t.clientHeight+1||[...t.querySelectorAll('.lvt,.lvd,.lvd>*,.lvw1,.lvb1')].some(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>r.right-pr+1)};
   while(over()&&k>.62){k-=.06;t.style.setProperty('--k',k.toFixed(2))}}
 function tlAll(){safe('Leave now',tlLeave);safe('Leave fit',lvFit);safe('Stocks tile',tlStock);safe('Humidity',tlHum);safe('Rain tile',tlRain);safe('Sun tile',tlSun)}

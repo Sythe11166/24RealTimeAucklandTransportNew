@@ -56,6 +56,11 @@ function niteRender(){
   const w=IS.W;if(!w){$('niw').innerHTML='';$('nih').innerHTML='';return}
   $('niw').innerHTML=ic(w.kind,w.day)+'<b>'+w.t+'°</b><span>'+esc(w.lab)+'</span><i>H '+w.hi+'°  L '+w.lo+'°</i>';
   $('nih').innerHTML=w.h.slice(0,5).map(x=>'<div><span>'+x.l+'</span>'+ic(x.k,x.d)+'<b>'+x.t+'°</b>'+(x.p>=20?'<i>'+x.p+'%</i>':'<i></i>')+'</div>').join('');
+  const away=$('nite').classList.contains('away'),hb=hm(LS.g('awayEnd','16:30'));
+  const ah=away?'<span class="nawb">Back home at '+(Math.floor(hb/60)%12||12)+(hb%60?':'+String(hb%60).padStart(2,'0'):'')+(hb<720?'am':'pm')+'</span><button type="button" id="nhd">I\u2019m home today</button>':'';if($('naw').innerHTML!==ah)$('naw').innerHTML=ah;
+  /* tomorrow's leave time (weekday mornings), small and amber like the rest of the night screen */
+  const T=!away&&typeof nowTomorrow==='function'&&nowTomorrow(),f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};
+  const lv=T?'<span>Leave</span><b>'+f(T.leave)+'</b><em>for the '+f(T.b.m)+' '+esc(T.b.route)+'</em>':'';if($('nlv').innerHTML!==lv)$('nlv').innerHTML=lv;
   $('nto').innerHTML=w.tm?'<span>Tomorrow</span>'+ic(w.tm.k,1)+'<b>'+w.tm.lo+'–'+w.tm.hi+'°</b><em>'+esc(w.tm.txt)+'</em>':'';
 }
 function niteSky(){
@@ -71,11 +76,11 @@ function niteSky(){
   $('nfx').innerHTML=h;
   $('nmoon').innerHTML=night&&(k==='sun'||k==='part')?G.moon(moonInfo().f):'';
 }
-function setDim(v){
+function setDim(v){if(!v)$('nite').classList.remove('away');
   if(v===DM.on)return;DM.on=v;clearTimeout(setDim.t);
   if(v){niteRender();niteSky();$('nite').classList.add('on');
     /* 2-hour sleep timer for rain (picture and sound), counted from when the night started, so peeking at the widgets doesn't restart it */
-    if(!DM.n0)DM.n0=Date.now();rsTimer();
+    if(!DM.n0&&!$('nite').classList.contains('away'))DM.n0=Date.now();rsTimer();
     setDim.t=setTimeout(()=>{if(DM.on)document.body.classList.add('nite')},1700)}
   else{document.body.classList.remove('nite');$('nite').classList.remove('on');ilRefreshAll();later(buses,600);later(()=>stocks(),1800);later(valData,3200);later(news,4400)}
   fxStart();safe('Rain sound',rsSync);
@@ -208,7 +213,7 @@ async function rsSync(){
 function inWin(a,b){if(!a||!b)return false;const t=x=>{const q=x.split(':');return +q[0]*60+ +q[1]},m=Math.floor(nowMin()),s0=t(a),e0=t(b);return s0>e0?(m>=s0||m<e0):(m>=s0&&m<e0)}
 function dpKey(){
   const p=prt(F3),dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),wk=dow>0&&dow<6,m=nowMin();
-  const cm=wk&&inWin(LS.g('cmOn','06:30'),LS.g('cmOff','09:00')),hot=DPR.force>Date.now()||(cm&&IS.alerts[0]&&!IS.alerts[0].ok);
+  const cm=wk&&!homeDay()&&inWin(LS.g('cmOn','06:30'),LS.g('cmOff','09:00')),hot=DPR.force>Date.now()||(cm&&IS.alerts[0]&&!IS.alerts[0].ok);
   return cm||hot?'am':m>=1020?'eve':'day';
 }
 /* quote card off: the news card takes the quote's slot (its area letter becomes the news one in whichever layout is active) */
@@ -237,7 +242,15 @@ function dpApply(){
   layoutTx(go);
 }
 $('bus').addEventListener('click',()=>{if($('bus').classList.contains('quiet')){DPR.force=Date.now()+6e4;dpApply()}});
+/* ---------- away and home days ----------
+   Home day: "I'm home today" (sick day) or a weekday up to "On leave until". No away screen, no commute layout, no morning bus lead.
+   Away: weekdays from the end of the commute until "Back home at", the screen dims to a quiet clock (the night screen in day colours).
+   It uses the night screen's machinery, so data loops slow down the same way and a tap brings the widgets back for 45 s. */
+const homeDay=()=>{const d=F5.format(new Date()),t=LS.g('leaveTo','');return LS.g('homeDay','')===d||(!!t&&d<=t)};
+function awayNow(){if(LS.g('away','1')!=='1'||homeDay()||RS.src)return false;const dow=nowDow();if(dow<1||dow>5)return false;
+  return inWin(LS.g('cmOff','09:00'),LS.g('awayEnd','16:30'))}
 function dimCalc(){
+  const aw=awayNow();$('nite').classList.toggle('away',aw);if(aw){setDim(Date.now()>DM.awake);return}
   const a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
   if(!a||!b){DM.n0=0;setDim((DM.force||0)>Date.now()&&Date.now()>DM.awake);return}
   if(!inWin(a,b)){if(DM.inw){DM.n0=0;DM.end=0;RS.force=null}DM.inw=0}else DM.inw=1                /* a new night: your stop/start choice from last night is forgotten */                                  /* a new night starts the 2-hour rain timer afresh */
@@ -245,7 +258,7 @@ function dimCalc(){
 }
 /* a touch opens the widgets for 45 s (and keeps them open while you keep touching), then the night screen returns */
 addEventListener('pointerdown',e=>{
-  if(e.target.closest&&(e.target.closest('dialog')||e.target.closest('#ngear')||e.target.closest('#nrc')))return;
+  if(e.target.closest&&(e.target.closest('dialog')||e.target.closest('#ngear')||e.target.closest('#nrc')||e.target.closest('#nhd')))return;
   if(DM.on||DM.awake>Date.now()){DM.awake=Date.now()+45000;setDim(false);clearTimeout(DM.tm);DM.tm=setTimeout(dimCalc,45500)}
 },{capture:true,passive:true});
 function minuteChecks(){
@@ -255,3 +268,6 @@ function minuteChecks(){
   updRefresh();dimCalc();dpApply();safe('Now',nowApply);safe('Bus card',bNote);safe('Rain sound',rsSync);safe('Phone remote',rmConnect);
 }
 
+
+/* "I'm home today": the away screen goes, and the rest of the day runs as a home day */
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#nhd'))return;LS.s('homeDay',F5.format(new Date()));DM.awake=0;dimCalc();dpApply();if(typeof nowApply==='function')safe('Now',nowApply)});
