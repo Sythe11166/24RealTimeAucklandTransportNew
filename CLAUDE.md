@@ -19,7 +19,7 @@ Read this first. It replaces re-reading old chats.
 | `glanceos.json` | Public, non-secret settings (routes, walk, `offline`, `flags`). Read by the page (and Silas). Never keys, and nothing that locates the user: the stop lives only in the iPad's localStorage (Settings › Bus) |
 | `sw.js` | Offline layer: same-origin only; HTML/JS/CSS/JSON network-first (8 s → last good copy), fonts/icons cache-first; audio and Range requests untouched. `"offline": false` in glanceos.json unregisters it. Bump `C` ('glanceos-vN') if the strategy changes |
 | `scripts/heartbeat.mjs` | Writes `data/heartbeat.json` each loop pass (only when results change or 30+ min old). Page warns "Data loop" when older than 60 min; shown under Settings → Diagnostics → System |
-| `remote.html` | Phone remote for rain sounds (ntfy.sh relay) |
+| `remote.html` + `js/remote.js` | **GlanceOS Pocket**, the phone app (ntfy.sh relay): Now (when to leave, next buses, weather, tomorrow), Rain, iPad tabs |
 | `scripts/valorant.mjs` | VCT/VLR data → `data/valorant.json`, minified (`v` = VCT flag; `xl/xu/xr` = non-VCT). Since 11 Dec 2026 no bracket, event pages, standings, team map stats or reddit: the user only uses Live, Upcoming, Result, Favourite team and the wide view |
 | `scripts/newsimg.mjs` | News photos, transport news (`tr`, photo stories only) and **RNZ's stories (`rnz`)** → `data/newsimg.json`. The iPad no longer uses rss2json or any third-party news service |
 | `scripts/yt.mjs` | YouTube via `data/yt-channels.json` (string = group main, `{h,g}` = group e.g. `transit`) → `data/yt.json` |
@@ -82,6 +82,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 offline.py` | Real localhost server: sw.js installs, then the page loads with the network off |
 | `python3 ntfy_srv.py PORT` + `python3 ntfy_e2e.py PORT` | Phone remote end-to-end against a mock relay (runs at a fake 9pm) |
 | `python3 remote_sec.py` | Phone remote refuses replayed, stale, wrong-direction, unknown and junk commands |
+| `python3 pocket_shots.py` | Pocket screenshots with a fake snapshot (Now/Go/cancelled/evening/weekend/setup, Rain, iPad, not paired) at 375/390/430 wide; must print `pocket problems []` |
 | `python3 sounds.py` | Leave/Done fire once with their notes, nothing in quiet hours, night ceiling |
 | `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import.
@@ -120,3 +121,10 @@ Read this first. It replaces re-reading old chats.
 - Tall stack cards (YouTube and Spotify) use the named container `@container tmo (min-height:230px)` (`#tmo{container-name:tmo}`): the inner `.stc` is itself a size container, so unnamed queries measured different boxes for the card and its children. Tall YouTube (12 Dec 2026): channel left and "New" right on top, thumbnail centred with the next two stacked behind it peeking above (no tilt), title (Inter Display, 2 lines), when, dots, all centred.
 - Data freshness: page fetches `DATA+'x.json?t=<bucket>'` (raw.githubusercontent max-age 300). Valorant change check uses the ETag or the file's first 48 chars (its `updated` time).
 - Stop out of the public file (done 12 Dec 2026): `GOS.stop` default is empty; with no stop the bus card and Leave now say "Add your stop". Tests use the fake stop 1234 "Test Street". The old stop is still in git history (user offered a history rewrite).
+
+## GlanceOS Pocket (Cycle 4, shipped 12 Dec 2026)
+- `remote.html` + `js/remote.js`: phone app in the brand (night ground, vertical sky hero, floating cards, the tab bar is the one glass surface, orange only for "leave now"/the bus to catch). Tabs Now / Rain / iPad (`tab()`, last tab in LS `pktab`). Apple meta title "Pocket"; **no manifest** on purpose (a manifest `start_url` would drop the key in the `#` fragment; Home Screen web apps keep their own storage, so pairing is saved to LS `rmt`/`rmk` on first open).
+- Bus times come from the iPad: the phone sends `ping`; the iPad answers with `rmStatus(1)` carrying `pk` = `pocketSnap()` (media.js): `need` (key/stop) or {st, off, wm, L: up to 5 buses {r,h,e,s,lv,lt,aw,o,on}, cx, k, nb, hd, w, tom, bt (= LBUS, when the iPad last asked AT), at}. ~700 bytes. On `ping` the iPad re-asks AT if its data is >60 s old (the bus loop rests while the night/away screen is up). The AT key never leaves the iPad.
+- The iPad now listens all day while paired (`rmWanted` = paired and not turned off), so Pocket works in the morning and at work.
+- Phone pings on open, on coming back to the app, and every 90 s while Now is on screen (never more than every 45 s); minutes count down locally every 15 s from `e`. Last snapshot cached in LS `pkpk` (used for 6 h).
+- Push notifications: not built (needs a sender; see the open question to the user).

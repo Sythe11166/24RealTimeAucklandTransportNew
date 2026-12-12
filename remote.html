@@ -8,77 +8,165 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="GlanceOS">
-<meta name="theme-color" content="#0a1226">
+<meta name="apple-mobile-web-app-title" content="Pocket">
+<meta name="theme-color" content="#0b1426">
+<meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="icons/glance-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/glance-192.png">
-<title>GlanceOS remote</title>
+<link rel="stylesheet" href="css/tokens.css">
+<title>GlanceOS Pocket</title>
 <style>
-@font-face{font-family:"Inter";src:url(fonts/Inter-Regular.woff) format("woff");font-weight:400;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter-Medium.woff) format("woff");font-weight:500 550;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter-SemiBold.woff) format("woff");font-weight:600 650;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter-Bold.woff) format("woff");font-weight:700 900;font-display:swap}
-/* the Glance look: one corner radius, one glass edge, one label style, the sky bands from the icon */
-:root{--r:22px;--edge:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.12);--card:rgba(255,255,255,.06);--mut:#8e97ad}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/Inter-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Bold.woff) format("woff");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Bold.woff) format("woff");font-weight:700 900;font-display:swap}
+/* GlanceOS Pocket: the brand on a phone. Night ground with a vertical sky at the top, floating cards with no rims,
+   one glass element (the tab bar, Pocket's dock), orange only for "now", Inter Display for numbers, nothing under 13 px. */
+:root{--bg:var(--night-950,#0b1426);--card:#161d2e;--card2:#1d2539;--ink:#f5f5f7;--mut:#a9b6cf;--faint:#7f93b8;--line:rgba(255,255,255,.08);
+  --sky:var(--sky-400,#3b82d6);--or:var(--horizon-500,#ff8a00);--em:var(--ember-600,#e8650f);--good:var(--status-ok,#30d158);--warn:var(--status-warn,#ff9f0a);--bad:var(--status-bad,#ff453a);
+  --r:22px;--fd:"Inter Display","Inter",-apple-system,"SF Pro Display",system-ui,sans-serif;--ft:"Inter",-apple-system,"SF Pro Text",system-ui,sans-serif;
+  --top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;background:#0a1226;color:#fff;font:16px/1.35 "Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#0f2148 0,#0a1226 46%)}
-.wrap{max-width:420px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.wrap>*{min-width:0}.seg button{min-width:0;padding:0 4px}
-.lab{margin:10px 6px -2px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.card{border-radius:var(--r);background:var(--card);box-shadow:var(--edge)}
-/* header: the icon and where things stand */
-.hd{display:flex;align-items:center;gap:12px;padding:4px 4px 2px}
-.hd img{width:44px;height:44px;border-radius:12px;box-shadow:var(--edge)}
-.hd b{display:block;font-size:22px;font-weight:750;letter-spacing:-.01em}
-#st{font-size:14px;color:var(--mut);min-height:19px}#st b{display:inline;font-size:inherit;color:#fff;font-weight:650}
-.dot{width:9px;height:9px;border-radius:50%;background:#5a6273;margin-left:auto;flex:none;box-shadow:0 0 0 4px rgba(255,255,255,.05)}.dot.ok{background:#30d158}.dot.wait{background:#ffd60a}
-/* the rain card: sky bands like the dashboard's night tile */
-.rain{position:relative;overflow:hidden;padding:18px;min-height:170px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
-  background:linear-gradient(180deg,#13285c 0,#1f4a8e 52%,#3d6db3 78%,#6f8fc4 100%)}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.35 var(--ft);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+body{background:linear-gradient(180deg,#0d2a5c 0,#0b1d40 180px,var(--bg) 420px) no-repeat,var(--bg)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:disabled{opacity:.45}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+/* header: a large title like an iOS app, the connection pill on the right */
+.top{position:sticky;top:0;z-index:5;padding:calc(var(--top) + 14px) 20px 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.top small{display:block;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.01em}
+.top h1{margin:2px 0 0;font:700 34px/1.05 var(--fd);letter-spacing:-.02em}
+.conn{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+.conn i{width:8px;height:8px;border-radius:50%;background:#5a6273}.conn.ok i{background:var(--good)}.conn.wait i{background:var(--warn)}.conn.ok{color:var(--ink)}
+main{flex:1;padding:6px 16px calc(var(--bot) + 104px)}
+.pg{display:none;animation:pgIn .28s ease-out}.pg.on{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(6px)}}
+.sh{margin:22px 4px 8px;font-size:15px;font-weight:700;color:var(--ink)}
+.card{border-radius:var(--r);background:var(--card);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px rgba(2,6,20,.35)}
+.press{transition:transform .14s ease,background .2s}.press:active{transform:scale(.97)}
+/* Now: the hero says when to leave; the vertical sky like the dashboard's cards */
+.hero{position:relative;overflow:hidden;padding:20px 20px 18px;background:linear-gradient(180deg,#1d4f9a 0,#163f80 55%,#0d2a5c 100%)}
+.hero::after{content:"";position:absolute;inset:auto -10% -62% -10%;height:90%;border-radius:50%;background:rgba(10,18,38,.32);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hl{font-size:15px;font-weight:600;color:rgba(255,255,255,.78)}
+.hn{margin-top:2px;font:600 76px/.95 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hn small{font:600 30px var(--fd);letter-spacing:0;margin-left:6px;opacity:.85}
+.hn.now{color:var(--or)}.hn.txt{font-size:44px;line-height:1.05;letter-spacing:-.02em}
+.hs{margin-top:8px;font-size:17px;font-weight:600;line-height:1.3}
+.tl{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.tl div{min-width:0}.tl b{display:block;font:600 19px var(--fd);font-variant-numeric:tabular-nums}.tl span{display:block;font-size:13px;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .on b{color:#ffd9a6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px;font-weight:600}
+.ban{display:flex;gap:10px;align-items:center;margin-top:12px;padding:14px 16px;border-radius:18px;background:rgba(232,101,15,.16);color:#ffcf9e;font-weight:600;font-size:15px}
+.ban svg{flex:none;width:22px;height:22px}
+.tom{margin-top:12px;padding:16px 18px;display:flex;align-items:center;gap:14px}
+.tom .ti{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#1d4f9a,#0d2a5c)}.tom .ti svg{width:22px;height:22px}
+.tom b{display:block;font:600 22px var(--fd)}.tom span{display:block;font-size:14px;color:var(--mut)}
+/* next buses: a grouped list */
+.list{overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:68px}
+.row+.row{box-shadow:0 -1px 0 var(--line)}
+.rt{flex:none;min-width:52px;height:34px;padding:0 10px;border-radius:10px;display:grid;place-items:center;background:rgba(59,130,214,.22);color:#9cc8f7;font:700 17px var(--fd);letter-spacing:-.01em}
+.row.catch .rt{background:var(--or);color:#0b1426}
+.rd{flex:1;min-width:0}.rd b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd span{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd .lv{flex:none;width:7px;height:7px;border-radius:50%;background:var(--good)}.rd .late{color:#ffcf9e}
+.rm{flex:none;text-align:right}.rm b{font:600 28px/1 var(--fd);font-variant-numeric:tabular-nums}.rm small{font:600 14px var(--fd);margin-left:3px;color:var(--mut)}
+.rm span{display:block;margin-top:3px;font-size:12.5px;color:var(--faint)}
+.row.gone{opacity:.45}
+.empty{padding:22px 18px;text-align:center;color:var(--mut);font-size:15px}
+.wx{display:flex;align-items:center;gap:14px;margin-top:12px;padding:16px 18px}
+.wx svg{flex:none;width:40px;height:40px}.wx b{font:500 40px/1 var(--fd);letter-spacing:-.01em}
+.wx div{min-width:0}.wx span{display:block;font-size:16px;font-weight:600}.wx small{display:block;font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 4px 0;font-size:13px;color:var(--faint)}
+.ft button{height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink);font-size:14px;font-weight:600}
+/* Rain */
+.rain{position:relative;overflow:hidden;padding:20px;min-height:186px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;background:linear-gradient(180deg,#0d2a5c 0,#1d4f9a 55%,#3b82d6 100%)}
 .rain::before,.rain::after{content:"";position:absolute;left:-10%;right:-10%;border-radius:50%;pointer-events:none}
 .rain::before{bottom:-58%;height:90%;background:rgba(10,18,38,.35)}.rain::after{bottom:-74%;height:90%;background:rgba(10,18,38,.5)}
 .rain>*{position:relative;z-index:1}
-.rain .t small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-.rain .t b{display:block;font-size:26px;font-weight:750;letter-spacing:-.01em;margin-top:2px}
-.rain .t span{display:block;font-size:14px;opacity:.8;margin-top:2px}
-.pp{width:76px;height:76px;flex:none;border:0;border-radius:50%;color:#0a1226;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
-.pp:active{transform:scale(.94)}.pp svg{width:30px;height:30px}.pp .pa{display:none}.pp.on .pl{display:none}.pp.on .pa{display:block}
-/* quick controls: square tiles */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.q{aspect-ratio:1/.86;border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--edge);color:#fff;font:inherit;font-size:14px;font-weight:650;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:13px;text-align:left;transition:transform .15s}
-.q:active{transform:scale(.96)}.q i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}.q svg{width:19px;height:19px}
-.q.on{background:#fff;color:#0a1226}.q.on i{background:#0a1226;color:#fff}
-.q.nt i{color:#a7a4ff}.q.rf i{color:#64d2ff}.q.rs i{color:#ffd60a}.q.on i{color:#fff}
-.q:disabled{opacity:.45}
-/* segmented choices */
-.seg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;padding:4px;border-radius:var(--r)}
-.seg button{min-height:44px;border:0;border-radius:18px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:550}
-.seg button.on{background:rgba(255,255,255,.16);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.note{margin:8px 8px 0;font-size:13px;color:#6f7890;line-height:1.4}
-.err{color:#ff9f6b}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.rain .t small{display:block;font-size:14px;font-weight:600;opacity:.8}.rain .t b{display:block;font:600 34px/1.05 var(--fd);letter-spacing:-.02em;margin-top:2px}
+.rain .t span{display:block;font-size:15px;opacity:.85;margin-top:4px}
+.pp{width:78px;height:78px;flex:none;border-radius:50%;color:#0b1426;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
+.pp:active{transform:scale(.93)}.pp svg{width:30px;height:30px}.pp .pa{display:none}.pp.on .pl{display:none}.pp.on .pa{display:block}
+.seg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;padding:4px}
+.seg button{min-height:46px;border-radius:18px;font-size:15px;font-weight:500;padding:0 4px;color:var(--mut)}
+.seg button.on{background:rgba(255,255,255,.14);color:var(--ink);font-weight:650;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.act{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;text-align:left;font-size:16px;font-weight:600}
+.act+.act{box-shadow:0 -1px 0 var(--line)}
+.act i{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(180deg,var(--c1,#3b82d6),var(--c2,#1d4f9a))}.act i svg{width:18px;height:18px}
+.act em{margin-left:auto;font-style:normal;font-size:15px;font-weight:500;color:var(--mut)}
+.sw{margin-left:auto;width:51px;height:31px;border-radius:999px;background:rgba(120,120,128,.32);position:relative;transition:background .2s;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .2s}
+.on>.sw,.sw.on{background:var(--good)}.on>.sw::after,.sw.on::after{transform:translateX(20px)}
+.note{margin:10px 6px 0;font-size:13.5px;line-height:1.45;color:var(--faint)}
+#st{display:block;margin:8px 6px 0;font-size:14px;color:var(--mut)}#st b{color:var(--ink)}
+.err{color:#ffb38a}
+/* the tab bar: Pocket's dock, the one glass surface */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;padding:0 16px calc(var(--bot) + 10px);pointer-events:none}
+.tabs nav{pointer-events:auto;display:flex;gap:4px;padding:6px;border-radius:30px;background:rgba(28,34,52,.62);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.4)}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:86px;height:54px;border-radius:24px;color:var(--mut);font-size:11.5px;font-weight:600;transition:background .2s,color .2s}
+.tabs button svg{width:24px;height:24px}
+.tabs button.on{background:rgba(255,255,255,.12);color:var(--ink)}
+/* not paired yet */
+.pair{padding:40px 24px;text-align:center}.pair img{width:84px;height:84px;border-radius:20px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.pair h2{margin:18px 0 6px;font:700 28px var(--fd)}.pair p{margin:0 auto;max-width:330px;color:var(--mut);font-size:15.5px;line-height:1.45}
+.pair ol{text-align:left;max-width:330px;margin:20px auto 0;padding-left:22px;color:var(--ink);font-size:15.5px;line-height:1.6}
+.skel{color:transparent!important;background:rgba(255,255,255,.08);border-radius:8px;animation:sk 1.4s ease-in-out infinite}@keyframes sk{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hd"><img src="icons/glance-180.png" alt=""><div><b>GlanceOS</b><div id="st">Connecting to your iPad…</div></div><i class="dot" id="dot"></i></div>
-
-  <div class="card rain"><div class="t"><small>Rain</small><b id="rt">Paused</b><span id="rsub">Muffled ready</span></div>
-    <button class="pp" id="pp" aria-label="Play rain"><svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/></svg></button></div>
-
-  <p class="lab">Quick controls</p>
-  <div class="grid">
-    <button class="q nt" id="nt"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"/></svg></i><span id="ntl">Night screen</span></button>
-    <button class="q rf" id="rf"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></i><span>Refresh data</span></button>
-    <button class="q rs" id="rs"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></i><span>Restart rain</span></button>
-  </div>
-
-  <p class="lab">Rain stops</p>
-  <div class="card seg" id="en" style="--n:4"><button data-v="30">30 min</button><button data-v="60">1 hour</button><button data-v="120">2 hours</button><button data-v="t" id="ent">At…</button></div>
-  <input type="time" id="ent2" value="01:00" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
-  <p class="lab">Sound</p>
-  <div class="card seg" id="ty" style="--n:4"><button data-v="muffled">Muffled</button><button data-v="roof">Tin roof</button><button data-v="steady">Steady</button><button data-v="window">Window</button></div>
-  <p class="lab">Volume</p>
-  <div class="card seg" id="vo" style="--n:4"><button data-v="0">Very quiet</button><button data-v="1">Quiet</button><button data-v="2">Soft</button><button data-v="3">Medium</button></div>
-
-  <p class="note">Rain stops sets when tonight's rain fades out (from now, or at a time you pick); Settings on the iPad sets the usual time. Night screen puts the clock up now (it comes back down for half an hour if you turn it off). Restart starts the rain from silence. Commands are locked with a key only this phone and your iPad have, and this page can't do anything else on the iPad.</p>
+<div class="app">
+  <header class="top"><div><small id="dl">&nbsp;</small><h1 id="ttl">Now</h1></div><span class="conn" id="conn"><i></i><span id="connT">Connecting</span></span></header>
+  <main>
+    <!-- Now -->
+    <section class="pg on" id="p-now" data-t="Now">
+      <article class="card hero" id="hero"><div class="hl" id="hlab">Your iPad</div><div class="hn txt" id="hnum"><span class="skel">Loading</span></div><div class="hs" id="hsub">Asking your iPad for your buses…</div><div id="htl"></div><div class="chips" id="hch"></div></article>
+      <div class="ban" id="ban" hidden></div>
+      <div class="card tom" id="tom" hidden></div>
+      <h2 class="sh" id="lsh">Next buses</h2>
+      <div class="card list" id="list"><div class="empty">Waiting for your iPad</div></div>
+      <div class="card wx" id="wx" hidden></div>
+      <div class="ft"><span id="fresh"></span><button class="press" id="rfp" type="button">Refresh</button></div>
+    </section>
+    <!-- Rain -->
+    <section class="pg" id="p-rain" data-t="Rain">
+      <div class="card rain"><div class="t"><small>Rain sound</small><b id="rt">Paused</b><span id="rsub">Muffled</span></div>
+        <button class="pp" id="pp" type="button" aria-label="Play rain"><svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/></svg></button></div>
+      <h2 class="sh">Stops</h2>
+      <div class="card seg" id="en" style="--n:4"><button type="button" data-v="30">30 min</button><button type="button" data-v="60">1 hour</button><button type="button" data-v="120">2 hours</button><button type="button" data-v="t" id="ent">At…</button></div>
+      <input type="time" id="ent2" value="01:00" aria-label="Rain stops at" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
+      <h2 class="sh">Sound</h2>
+      <div class="card seg" id="ty" style="--n:4"><button type="button" data-v="muffled">Muffled</button><button type="button" data-v="roof">Tin roof</button><button type="button" data-v="steady">Steady</button><button type="button" data-v="window">Window</button></div>
+      <h2 class="sh">Volume</h2>
+      <div class="card seg" id="vo" style="--n:4"><button type="button" data-v="0">Very quiet</button><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div>
+      <div class="card" style="margin-top:22px"><button class="act press" id="rs" type="button"><i style="--c1:#ffd9a6;--c2:#e8650f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></i>Restart the rain</button></div>
+      <p class="note">Restart starts the rain again from silence, with its 2-hour timer reset. At night the iPad keeps the rain under its night volume limit.</p>
+    </section>
+    <!-- iPad -->
+    <section class="pg" id="p-ipad" data-t="iPad">
+      <div class="card">
+        <button class="act press" id="nt" type="button"><i style="--c1:#1d4f9a;--c2:#0a1f4a"><svg viewBox="0 0 24 24" fill="#fff"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"/></svg></i><span id="ntl">Night screen</span><span class="sw"></span></button>
+        <button class="act press" id="rf" type="button"><i style="--c1:#6aa6e6;--c2:#3b82d6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></i>Refresh the iPad’s data</button>
+      </div>
+      <span id="st">Connecting to your iPad…</span>
+      <h2 class="sh">About Pocket</h2>
+      <div class="card"><div class="act"><i style="--c1:#ffa236;--c2:#c24a0a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></i>Private by design</div></div>
+      <p class="note">Pocket talks to your iPad through ntfy.sh, a free relay, and everything is locked with a key that only this phone and your iPad have. Your bus times come from the iPad, so your Auckland Transport key never leaves it. Pocket can play, pause and time the rain, and put the night screen up or down; it can't control anything else.</p>
+      <p class="note">To pair a new phone, or to cut this one off, open Settings › Night screen on the iPad and make a new link.</p>
+      <p class="note" id="ver">GlanceOS Pocket</p>
+    </section>
+  </main>
+  <div class="tabs"><nav aria-label="Pocket">
+    <button type="button" class="on" data-p="now" aria-label="Now"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7.6 2.5h8.8a3.6 3.6 0 0 1 3.6 3.6v8.8a3.6 3.6 0 0 1-3.6 3.6h-8.8a3.6 3.6 0 0 1-3.6-3.6v-8.8a3.6 3.6 0 0 1 3.6-3.6zM7.6 6.8h8.8a1.4 1.4 0 0 1 1.4 1.4v3a1.4 1.4 0 0 1-1.4 1.4h-8.8a1.4 1.4 0 0 1-1.4-1.4v-3a1.4 1.4 0 0 1 1.4-1.4zM9.35 4.25h5.3a.75.75 0 0 1 0 1.5h-5.3a.75.75 0 0 1 0-1.5zM6.9 15.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0zM14.7 15.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0z"/><path d="M6.9 17.4h.6a1.2 1.2 0 0 1 1.2 1.2v1.4a1.2 1.2 0 0 1-1.2 1.2h-.6a1.2 1.2 0 0 1-1.2-1.2v-1.4a1.2 1.2 0 0 1 1.2-1.2zM16.5 17.4h.6a1.2 1.2 0 0 1 1.2 1.2v1.4a1.2 1.2 0 0 1-1.2 1.2h-.6a1.2 1.2 0 0 1-1.2-1.2v-1.4a1.2 1.2 0 0 1 1.2-1.2z"/></svg>Now</button>
+    <button type="button" data-p="rain" aria-label="Rain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M7 15.5a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 7.6a4 4 0 0 1-.6 7.9z" fill="currentColor" stroke="none"/><path d="M8.5 18.2 7.6 20.6M12.5 18.2l-.9 2.4M16.5 18.2l-.9 2.4"/></svg>Rain</button>
+    <button type="button" data-p="ipad" aria-label="iPad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2.8"/><path d="M10.5 18.5h3"/></svg>iPad</button>
+  </nav></div>
 </div>
 <script src="js/remote.js"></script>
 </body>

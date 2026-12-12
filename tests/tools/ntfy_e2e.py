@@ -20,7 +20,7 @@ async def main():
       if u.startswith('http://127.0.0.1'):return await r.continue_()
       await r.abort()
     ctx=await b.new_context(service_workers='block');await ctx.add_init_script(INIT)
-    import datetime as _d   # the iPad only listens from 7pm, so run the test at 9pm Auckland time whatever the real clock says
+    import datetime as _d   # a fixed 9pm Auckland time so night-only behaviour is the same whatever the real clock says
     _n=_d.datetime.now(_d.timezone(_d.timedelta(hours=13)));_t=_n.replace(hour=21,minute=0,second=0)
     await ctx.add_init_script("(()=>{const off=%d,R=Date;class F extends R{constructor(...a){a.length?super(...a):super(R.now()+off)}static now(){return R.now()+off}};window.Date=F})();"%int((_t-_n).total_seconds()*1000));await ctx.route('https://**/*',h)
     ip=await ctx.new_page();await ip.goto('https://ipad.test/index.html')
@@ -32,6 +32,9 @@ async def main():
     ph=await ctx.new_page();await ph.set_viewport_size({'width':390,'height':844});await ph.goto(link.replace(link.split('/remote.html')[0],'https://ipad.test'))
     await ph.wait_for_timeout(6000)
     print('phone:',await ph.evaluate("()=>[document.getElementById('st').textContent,document.getElementById('rsub').textContent]"))
+    print('pocket now:',await ph.evaluate("()=>[!!PK,PK&&(PK.need||PK.L.length),document.getElementById('hnum').textContent,document.getElementById('list').children.length]"))
+    await ph.screenshot(path=OUT+'/phone-now.png')
+    await ph.click('.tabs button[data-p=rain]');await ph.wait_for_timeout(400)
     await ph.click('#en button[data-v=\"60\"]');await ph.wait_for_timeout(4000)
     print('after 1h:',await ip.evaluate("()=>[DM.end?Math.round((DM.end-Date.now())/6e4):0,D['phone remote']]"),await ph.evaluate("()=>document.getElementById('rsub').textContent"))
     await ph.evaluate("()=>{document.getElementById('ent2').value='01:30';document.getElementById('ent2').dispatchEvent(new Event('change'))}");await ph.wait_for_timeout(4000)
@@ -39,4 +42,5 @@ async def main():
     await ph.click('#vo button[data-v=\"0\"]');await ph.wait_for_timeout(3500)
     print('vol:',await ip.evaluate("()=>LS.g('rsvol')"))
     await ph.screenshot(path=OUT+'/phone.png')
+    await ph.click('.tabs button[data-p=ipad]');await ph.wait_for_timeout(400);await ph.screenshot(path=OUT+'/phone-ipad.png')
 asyncio.run(main())
