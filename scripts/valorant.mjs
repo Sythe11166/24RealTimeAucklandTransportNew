@@ -45,14 +45,14 @@ function parse(html, past) {
     const live = !past && /live/i.test(etaTxt);
     const id = (href.match(/^\/(\d+)/) || [])[1] || href;
     const utc = el.find('[data-utc-ts]').first().attr('data-utc-ts');
-    let ts = utc ? Date.parse(utc.replace(' ', 'T') + 'Z') : NaN;
+    let ts = utc ? Date.parse(utc.replace(' ', 'T') + 'Z') : NaN, cz = 0;
     if (isNaN(ts)) {
       if (past) { const e = agoMs(etaTxt); ts = e != null ? Math.round((Date.now() - e) / 3e5) * 3e5 : (oldTs[id] || null); }
-      else { const e = etaMs(etaTxt); ts = e != null ? Math.round((Date.now() + e) / 3e5) * 3e5 : (oldTs[id] || null); }
+      else { const e = etaMs(etaTxt); ts = e != null ? Math.round((Date.now() + e) / 3e5) * 3e5 : (oldTs[id] || null); if (/\d\s*(w|mo)\b/i.test(etaTxt)) cz = 1; }
     }
     if (names.length < 2) return;
     // every match is kept; v marks VCT ones (the dashboard shows only those unless Settings → Valorant → Matches is set to All)
-    out.push({ id, a: names[0], b: names[1], sa: scores[0] || '0', sb: scores[1] || '0', ev, ph: series, ts, live, url: BASE + href, v: VCT.test(ev + ' ' + href) ? 1 : 0 });
+    out.push({ id, a: names[0], b: names[1], sa: scores[0] || '0', sb: scores[1] || '0', ev, ph: series, ts, live, url: BASE + href, v: VCT.test(ev + ' ' + href) ? 1 : 0, ...(cz ? { cz } : {}) });
   });
   return out;
 }
@@ -60,6 +60,25 @@ const listAll = parse(await get('/matches'), false);
 let pastAll = [];
 try { await sleep(1200); pastAll = parse(await get('/matches/results'), true); }
 catch (e) { console.log('results skipped:', e.message); pastAll = [...(old.results || []), ...(old.xr || [])].map(m => ({ ...m, v: (old.xr || []).includes(m) ? 0 : 1 })); }
+// vlr only says "in 1w 0d" for matches a week or more away, which can be most of a day out. For those, read the exact
+// start time from the match page (a few per run, then remembered in the JSON as tp:1 so it is not fetched again)
+const oldTp = Object.fromEntries([...(old.upcoming || []), ...(old.xu || []), ...(old.fu || [])].filter(m => m.tp && m.ts).map(m => [m.id, m.ts]));
+{ let n = 0;
+  for (const m of listAll.filter(x => x.cz && !isTbd(x.a) && !isTbd(x.b)).sort((x, y) => x.ts - y.ts)) {
+    if (oldTp[m.id]) { m.ts = oldTp[m.id]; m.tp = 1; continue; }
+    if (n >= 3) continue;
+    n++;
+    try {
+      await sleep(1000);
+      const $m = cheerio.load(await get(m.url.replace(BASE, '')));
+      const u = $m('.match-header-date [data-utc-ts]').first().attr('data-utc-ts') || $m('[data-utc-ts]').first().attr('data-utc-ts');
+      const t = u ? Date.parse(u.replace(' ', 'T') + 'Z') : NaN;
+      if (!isNaN(t)) { m.ts = t; m.tp = 1; }
+      console.log('start time from match page:', m.a, 'vs', m.b, u || 'none');
+    } catch (e) { console.log('start time skipped:', m.url, e.message); }
+  }
+  listAll.forEach(m => delete m.cz);
+}
 const strip = ({ live, v, ...m }) => m;
 const list = listAll.filter(m => m.v), pastList = pastAll.filter(m => m.v);
 // other (non-VCT) matches: lighter, no per-map detail, only shown when the dashboard asks for All
@@ -401,7 +420,7 @@ if (needAg.length) {
   } catch (e) { console.log('agent art skipped:', e.message); }
 }
 // wider, lightweight lists for the home page (favourite teams' next/last matches within a month)
-const fu = list.filter(m => !m.live && m.ts && m.ts > Date.now() - 36e5 && !isTbd(m.a) && !isTbd(m.b)).sort((x, y) => x.ts - y.ts).slice(0, 60).map(m => ({ id: m.id, a: m.a, b: m.b, ev: m.ev, ph: m.ph, ts: m.ts }));
+const fu = list.filter(m => !m.live && m.ts && m.ts > Date.now() - 36e5 && !isTbd(m.a) && !isTbd(m.b)).sort((x, y) => x.ts - y.ts).slice(0, 60).map(m => ({ id: m.id, a: m.a, b: m.b, ev: m.ev, ph: m.ph, ts: m.ts, ...(m.tp ? { tp: 1 } : {}) }));
 const fr = pastList.filter(m => !isTbd(m.a) && !isTbd(m.b) && m.sa !== '' && m.sb !== '' && m.ts).slice(0, 50).map(m => ({ id: m.id, a: m.a, b: m.b, sa: m.sa, sb: m.sb, ev: m.ev, ts: m.ts }));
 // ---- team pages: rank, roster, last results, map win rates (for tapping a team on the iPad) ----
 // ids come from match pages; each team is refreshed at most every 12 h (3 h while it's live), a few teams per run
