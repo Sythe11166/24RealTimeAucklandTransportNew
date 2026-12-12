@@ -212,8 +212,17 @@ function dpKey(){
   return cm||hot?'am':m>=1020?'eve':'day';
 }
 /* quote card off: the news card takes the quote's slot (its area letter becomes the news one in whichever layout is active) */
-function areasFix(){const m=$('app');if(!m)return;const off=LS.g('cardq','1')==='0';m.classList.toggle('noq',off);m.style.gridTemplateAreas='';
-  if(!off||innerWidth<=700)return;const a=getComputedStyle(m).gridTemplateAreas;if(a&&a!=='none')m.style.gridTemplateAreas=a.replace(/\bq\b/g,'n')}
+function areasFix(){const m=$('app');if(!m)return;const off=LS.g('cardq','1')==='0',nb=m.hasAttribute('data-nobus');m.classList.toggle('noq',off);m.style.gridTemplateAreas='';
+  if((!off&&!nb)||innerWidth<=700)return;const a=getComputedStyle(m).gridTemplateAreas;if(!a||a==='none')return;
+  const R0=a.match(/"[^"]*"/g).map(r=>r.slice(1,-1).split(/\s+/)),qn=R=>off?R.map(r=>r.map(c=>c==='q'?'n':c)):R,
+    ok=R=>{const B={};R.forEach((r,y)=>r.forEach((c,x)=>{const b=B[c]||(B[c]={x0:x,x1:x,y0:y,y1:y,n:0});b.x0=Math.min(b.x0,x);b.x1=Math.max(b.x1,x);b.y0=Math.min(b.y0,y);b.y1=Math.max(b.y1,y);b.n++}));
+      return Object.values(B).every(b=>(b.x1-b.x0+1)*(b.y1-b.y0+1)===b.n)};
+  let R=qn(R0);
+  /* no bus (weekend): its slot goes to a neighbour, whichever keeps every card a rectangle (the smart stack below or the card beside or above it, else the big card) */
+  if(nb){const land=innerWidth>innerHeight,at=(y,x)=>R0[y]&&R0[y][x],cells=[];R0.forEach((r,y)=>r.forEach((c,x)=>{if(c==='b')cells.push([y,x])}));
+    const [y0,x0]=cells[0],[y1,x1]=cells[cells.length-1],cand=land?[at(y1+1,x0),at(y0,x0-1),at(y0-1,x0),'w']:[at(y0,x1+1),at(y0-1,x0),at(y1+1,x0),at(y0,x0-1),'w'];
+    for(const c of cand){if(!c||c==='b'||c==='i')continue;const T=qn(R0.map(r=>r.map(v=>v==='b'?c:v)));if(ok(T)){R=T;break}}}
+  m.style.gridTemplateAreas=R.map(r=>'"'+r.join(' ')+'"').join(' ')}
 /* the day in one place: night screen, morning commute, day, evening (5pm) and back to night; match takeovers sit on top */
 function schedToday(){const t=x=>{const q=String(x||'').split(':');return +q[0]*60+(+q[1]||0)},on=LS.g('dimOn','22:00'),off=LS.g('dimOff','05:30'),cm=[LS.g('cmOn','06:30'),LS.g('cmOff','09:00')],dow=nowDow(),wk=dow>0&&dow<6;
   const S=[];if(on)S.push({k:'night',a:0,b:t(off),n:'Night screen'});if(wk)S.push({k:'am',a:t(cm[0]),b:t(cm[1]),n:'Morning commute'});S.push({k:'day',a:wk?t(cm[1]):on?t(off):0,b:1020,n:'Day'});S.push({k:'eve',a:1020,b:on?t(on):1440,n:'Evening'});if(on)S.push({k:'night',a:t(on),b:1440,n:'Night screen'});return S}
@@ -243,6 +252,6 @@ function minuteChecks(){
   const m=nowMin(),d=aklParts().day;
   if(SS-m>25&&SS-m<=32)notify('sunset-'+d,{ic:'🌇',g:GR.sun,t:'Sunset soon',b:'The sun sets at '+fmtM(SS)+'. Golden hour is starting.'},{cool:20*HR});
   if(DM.on){niteRender();$('nic').style.transform='translate('+((Math.random()*28-14)|0)+'px,'+((Math.random()*20-10)|0)+'px)'}
-  updRefresh();dimCalc();dpApply();safe('Bus card',bNote);safe('Rain sound',rsSync);safe('Phone remote',rmConnect);
+  updRefresh();dimCalc();dpApply();safe('Now',nowApply);safe('Bus card',bNote);safe('Rain sound',rsSync);safe('Phone remote',rmConnect);
 }
 

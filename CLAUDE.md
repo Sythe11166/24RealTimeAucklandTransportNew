@@ -15,7 +15,7 @@ Read this first. It replaces re-reading old chats.
 | `index.html` | The dashboard's markup (~160 lines); loads `css/` then `js/` in order |
 | `css/tokens.css` | Brand tokens, **generated** by `python3 tools/build-tokens.py` from `tools/glanceos-tokens.json` (design system tokens.json). Don't hand-edit |
 | `css/glance.css` | All dashboard styles (fonts at `../fonts/`) |
-| `js/*.js` | Classic scripts sharing one global scope, loaded in this order: `core` (helpers, LS, GOS, SRC) → `sky` (time, sky, weather) → `news` → `valorant` → `home` (island, tiles, smart stack) → `media` (Spotify, rain, phone remote) → `transit` (markets, bus, Leave now) → `app` (Settings, Diagnostics, system, start-up). Not ES modules on purpose: tests call globals |
+| `js/*.js` | Classic scripts sharing one global scope, loaded in this order: `core` (helpers, LS, GOS, SRC) → `sky` (time, sky, weather) → `news` → `valorant` → `home` (island, tiles, smart stack) → `media` (Spotify, rain, phone remote) → `transit` (markets, bus, Leave now) → `now` (Now engine) → `app` (Settings, Diagnostics, system, start-up). Not ES modules on purpose: tests call globals |
 | `glanceos.json` | Public, non-secret settings (stop, routes, walk, `offline`, `flags`). Read by the page (and Silas). Never keys |
 | `sw.js` | Offline layer: same-origin only; HTML/JS/CSS/JSON network-first (8 s → last good copy), fonts/icons cache-first; audio and Range requests untouched. `"offline": false` in glanceos.json unregisters it. Bump `C` ('glanceos-vN') if the strategy changes |
 | `scripts/heartbeat.mjs` | Writes `data/heartbeat.json` each loop pass (only when results change or 30+ min old). Page warns "Data loop" when older than 60 min; shown under Settings → Diagnostics → System |
@@ -69,12 +69,21 @@ Read this first. It replaces re-reading old chats.
 | `python3 full.py` | Full-page checks |
 | `python3 soak.py` | 24-hour fast-forward: errors, node counts |
 | `python3 leave_now.py`, `stack.py` | Leave now states; stack cards (YouTube etc.) screenshots |
+| `python3 now_moments.py [moment…]` | Now engine: each moment at a fake time, mocked AT + weather; prints moment/lead + clipping (`SIZES=1` for small iPads) |
 | `python3 offline.py` | Real localhost server: sw.js installs, then the page loads with the network off |
 | `python3 ntfy_srv.py PORT` + `python3 ntfy_e2e.py PORT` | Phone remote end-to-end against a mock relay |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import.
 
 ## Reverting
 - The pre-GlanceOS dashboard is kept on branch `glance-classic` (commit 3aa6658, 11 Dec 2026). To revert the look, restore `index.html`, `remote.html` and `icons/glance-*.png` from that branch in a PR; keep data files.
+
+## Now engine (js/now.js, shipped 12 Dec 2026)
+- `nowMoment()`: wake (weekday cmOn–cmOff) · wind (an hour before dimOn, 11pm latest, to 2am) · wkd (Sat + Sun before noon: **no bus**, `main[data-nobus]`) · sun (Sun noon–7pm: bus back, user visits parents) · home (weekday 4:30–7pm) · eve (7pm on) · day.
+- `nowLead()`: interrupts first (cancelled bus on your route in wake/sun → bus 'alert'; favourite live and no wide view → vg), then wake → bus 'leave'; wind + weekday tomorrow → bus 'tom' (tomorrow's stoptrips fetched once, `busUsual` setting = Settings › Bus › "Bus I usually catch", default cmOn + walk); eve + live match → vg; home or washing out with rain due in 3 h → wx 'home' (only when there is rain or bins to say).
+- Lead swap = the lead takes area `w`, the weather takes the lead's old area (least movement). `main[data-lead|data-now|data-fv]`. No "Now" tag (user: too much).
+- Lead views (`#bfv` in #bus, `#wfv` in #wx, classes `.nwl .nfh .nfs .nchs .nch .nft .nban`): chips one row, `nowFit()` drops any that would wrap. Weather in a short slot uses the `@container (max-height:250px)` compact row.
+- `areasFix()` handles no-bus (gives the slot to a neighbour that keeps every card a rectangle) and the quote-off swap; re-run when `data-st` flips.
+- `GOS.flags.noNow` in glanceos.json turns the engine off.
 
 ## Open items (Dec 2026)
 - Valorant simplified 11 Dec 2026: menu sheet = 4 rows (`vnHome`, `vgJump`: Live opens the wide view, others jump the card and hold it 2 min via `VG.hold`; Favourite with none set opens Settings › Valorant); team/event/match screens removed and taps on team names do nothing; menu rows show the clean local logos (`nvLogo`). Live cadence: Action 60 s, iPad 30 s (`vNext`).

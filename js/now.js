@@ -1,0 +1,105 @@
+/* ---------- the Now engine (Cycle 2) ----------
+   One card leads in the big top-left space, chosen by the time of day and by what is happening.
+   The lead swaps places with the weather card, so every other card stays where it was (the least movement).
+   Moments: wake (weekday commute window), day, home (weekday 4:30-7pm), eve (7pm on), wind (an hour before the
+   night screen, 11pm at the latest, until 2am), wkd (Saturday and Sunday morning: no bus), sun (Sunday from noon: the bus is back).
+   Interrupts beat the moment: a cancelled bus on your route (when the bus matters), your favourite team going live.
+   Everything is drawn only when it changes. */
+const NOW={k:'',lead:'',fv:'',h:{},tom:null,tomAt:0,tm:0};
+const hm=x=>{const q=String(x||'').split(':');return +q[0]*60+(+q[1]||0)};
+function nowMoment(){
+  const dow=nowDow(),m=nowMin(),wk=dow>0&&dow<6,on=LS.g('dimOn','22:00'),w0=Math.min(23*60,on?hm(on)-60:23*60);
+  if(wk&&inWin(LS.g('cmOn','06:30'),LS.g('cmOff','09:00')))return 'wake';
+  if(m>=w0||m<120)return 'wind';
+  if(dow===6||(dow===0&&m<720))return 'wkd';
+  if(dow===0&&m<1140)return 'sun';
+  if(wk&&m>=990&&m<1140)return 'home';
+  if(m>=1140)return 'eve';
+  return 'day';
+}
+const nowNoBus=k=>k==='wkd'||(k==='wind'&&[5,6].includes(nowDow())&&nowMin()>=120);   /* Friday and Saturday nights lead into a bus-free morning */
+/* the next bus you can still catch, and the one after it */
+function nowCatch(){const L=(IS.busAll||[]).filter(Boolean),wm=walkMin(),i=L.findIndex(x=>x.mins-wm>=0);return i<0?{L,wm}:{L,wm,b:L[i],n:L.slice(i+1).find(x=>x.route)}}
+/* a bus on your routes cancelled in the next 90 minutes */
+const nowCx=()=>(IS.cx||[]).filter(c=>c.at-Date.now()/1000<5400&&c.at>Date.now()/1000-60).sort((a,b)=>a.at-b.at)[0];
+function nowLead(k){
+  const favLive=VAL.liveAll.some(m=>isFav(m.a)||isFav(m.b)),busOn=!nowNoBus(k)&&cfg().at;
+  if(busOn&&(k==='wake'||k==='sun')&&nowCx())return ['bus','alert'];
+  if(favLive&&!TK.on)return ['vg','fav'];
+  if(k==='wake'&&busOn)return ['bus','leave'];
+  if(k==='wind'&&busOn&&nowTomorrow())return ['bus','tom'];
+  if(k==='eve'&&VAL.liveAll.length&&!TK.on)return ['vg','live'];
+  if((k==='home'||nowWashAlarm())&&nowHome())return ['wx','home'];
+  return ['',''];
+}
+/* ---------- tomorrow's commute (wind-down): tomorrow's timetable, fetched once a night ---------- */
+function nowTomorrow(){
+  const dow=(nowDow()+(nowMin()<120?0:1))%7;if(dow===0||dow===6)return null;    /* only for a weekday morning */
+  if(!NOW.tom&&Date.now()-NOW.tomAt>15*6e4&&stopPos){NOW.tomAt=Date.now();nowTomFetch().catch(e=>{D['tomorrow timetable']=e.message})}
+  return NOW.tom&&NOW.tom.d===nowTomDate()?NOW.tom:null}
+const nowTomDate=()=>F5.format(new Date(Date.now()+(nowMin()<120?0:864e5)));
+async function nowTomFetch(){
+  const d=nowTomDate(),st=hm(LS.g('cmOn','06:30')),h0=Math.max(4,Math.floor(st/60)),id=encodeURIComponent(stopPos.id),want=String(cfg().routes||'').toUpperCase().split(/[,\s]+/).filter(Boolean);
+  const j=await at('/gtfs/v3/stops/'+id+'/stoptrips?filter[date]='+d+'&filter[start_hour]='+h0+'&filter[hour_range]=4');
+  const R=rows(j).map(r=>{const a=r.attributes||r,s=secs(a.departure_time||a.arrival_time);return {route:String(a.route_id||'').split('-')[0].toUpperCase(),m:s==null?null:Math.round(s/60),head:tc(a.trip_headsign||''),pu:+a.pickup_type||0}})
+    .filter(r=>r.m!=null&&r.pu!==1&&(!want.length||want.includes(r.route))).sort((a,b)=>a.m-b.m);
+  const u=LS.g('busUsual',''),wm=walkMin(),t0=u?hm(u):st+wm,i=R.findIndex(r=>r.m>=t0);
+  NOW.tom=i<0?null:{d,b:R[i],n:R[i+1]||null,leave:R[i].m-wm};D['tomorrow timetable']=R.length+' buses';nowSoon()}
+/* ---------- weather "home" view: only when there is something to say tonight ---------- */
+function nowRain(){const w=IS.W;if(!w)return null;const n=wxNext(w);return /^(Rain|Storms|Snow) (from|until)/.test(n.t)?n:null}
+/* washing out (a washing day) and rain due within 3 hours: the weather takes the lead to say bring it in */
+const nowRainHr=()=>{const w=IS.W,td=F5.format(new Date()),x=w&&(w.hx||[]).find(x=>x.p>=50);return x?(x.d===td?x.hr:x.hr+24):99};
+function nowWashAlarm(){const W=washInfo&&washInfo(),w=IS.W;if(!W||W.mode==='wk'||!w)return false;const m=nowMin();if(m<480||m>=1080)return false;
+  const td=F5.format(new Date()),h0=Math.floor(m/60);return (w.hx||[]).some(x=>x.d===td&&x.hr>=h0&&x.hr<=h0+3&&x.p>=50)}
+function nowHome(){return !!(nowRain()||(binInfo&&binInfo()))}
+/* ---------- drawing ---------- */
+const nowEl=(host,id)=>{let e=$(id);if(!e){e=document.createElement('div');e.id=id;e.className='nfv';$(host).appendChild(e)}return e};
+const nowSet=(id,host,h)=>{if(NOW.h[id]===h)return;NOW.h[id]=h;nowEl(host,id).innerHTML=h;requestAnimationFrame(nowFit)};
+/* chips sit on one row: any that would wrap are left out, most important first */
+function nowFit(){document.querySelectorAll('.nchs').forEach(r=>{const C=[...r.children];C.forEach(c=>c.hidden=false);if(!r.offsetParent)return;const t=C.length&&C[0].offsetTop;C.forEach(c=>{if(c.offsetTop>t+2)c.hidden=true})})}
+addEventListener('resize',()=>requestAnimationFrame(nowFit));
+const chip=(t,c)=>'<span class="nch'+(c?' '+c:'')+'">'+t+'</span>';
+function nowWalkWx(){const w=IS.W;if(!w)return '';const hx=(w.hx||[]).slice(0,2),wet=hx.some(x=>x.p>=50)||/rain|storm/.test(w.kind);
+  return chip(w.t+'° · '+(wet?'rain about, take an umbrella':'dry for your walk'),wet?'cool':'')}
+function nowBusHtml(why){
+  const c=nowCatch(),cx=why==='alert'?nowCx():null,dest=b=>b.head?' to '+esc(b.head.replace(/^(to|via)\s+/i,'')):'';
+  if(!c.b)return '<div class="nwl">'+(cx?'<span class="nban">The '+hmt(cx.at)+' '+esc(cx.route)+' is cancelled</span>':'')+'<small>Next bus</small><b class="nfh">—</b><p class="nfs">None you can catch in the next 2 hours</p></div>';
+  const b=c.b,lv=b.mins-c.wm,go=lv<=0,late=b.late!=null&&b.late>=60?Math.round(b.late/60)+' min late':b.live?'On time':'Scheduled';
+  const al=(IS.alerts||[]).find(a=>!a.ok&&!a.cx);
+  const left='<div class="nwl">'+(cx?'<span class="nban">The '+hmt(cx.at)+' '+esc(cx.route)+' is cancelled</span>':'')+
+    '<small>'+(go?'Leave now':'Leave in')+'</small><b class="nfh'+(lv<=2?' now':'')+'">'+(go?'Go':lv+'<i>min</i>')+'</b>'+
+    '<p class="nfs">for the '+hmt(b.exp)+' '+esc(b.route)+(cx?' instead':dest(b))+'</p>'+
+    '<div class="nchs">'+(c.n?chip('Then '+hmt(c.n.exp)+' · '+esc(c.n.route)):'')+nowWalkWx()+(al?chip(esc(String(al.h).slice(0,60)),'warm'):'')+'</div></div>';
+  const tl='<div class="nft"><span><b>'+hmt(b.exp-c.wm*60)+'</b><em>Leave home</em><s>'+c.wm+' min walk</s></span><span class="on"><b>'+hmt(b.exp)+'</b><em>'+esc((stopPos&&stopPos.name)||'Your stop')+'</em><s>'+esc(b.route)+' · '+late.toLowerCase().replace(/^on time$/,'on time')+(b.away!=null&&b.away>=0?' · '+b.away+' stops away':'')+'</s></span>'+(b.head?'<span><b></b><em>'+esc(b.head.replace(/^(to|via)\s+/i,''))+'</em></span>':'')+'</div>';
+  return left+tl}
+function nowTomHtml(){const t=NOW.tom,f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};
+  const w=IS.W,am=nowMin()<120,tw=w&&(am?{hi:w.hi,lo:w.lo,txt:w.lab,pm:0}:w.tm),wet=tw&&(/^Rain/.test(tw.txt)||tw.pm>=50),bi=binInfo&&binInfo();
+  return '<div class="nwl"><small>Tomorrow, leave at</small><b class="nfh">'+f(t.leave).replace(/(am|pm)$/,'<i>$1</i>')+'</b>'+
+    '<p class="nfs">for the '+f(t.b.m)+' '+esc(t.b.route)+(t.b.head?' to '+esc(t.b.head.replace(/^(to|via)\s+/i,'')):'')+'</p>'+
+    '<div class="nchs">'+(bi&&bi.when==='tonight'?chip('Bins out tonight','warm'):'')+(tw?chip(tw.lo+'° to '+tw.hi+'°'+(wet?' · '+esc(tw.txt.toLowerCase())+', take a jacket':''),wet?'cool':''):'')+(t.n?chip('Then '+f(t.n.m)+' · '+esc(t.n.route)):'')+'</div></div>'}
+function nowHomeHtml(){const w=IS.W,r=nowRain(),bi=binInfo&&binInfo(),W=washInfo&&washInfo(),m=nowMin();
+  const t=r?r.t:w.t+'°',big=r?r.t.replace(/^(Rain|Storms|Snow) /,'$1 '):t;
+  let sub='';if(r&&W&&W.mode!=='wk'&&/ from /.test(r.t)){const hx=(w.hx||[]).find(x=>x.p>=50);sub=hx?'Bring the washing in before '+((hx.hr%12)||12)+(hx.hr<12?'am':'pm'):''}
+  if(!sub)sub=r?w.lab+' now · '+w.t+'°, down to '+w.lo+'° tonight':w.lab+' · down to '+w.lo+'° tonight';
+  const bins=bi&&bi.when==='tonight'?bi.L.filter(b=>b.out).map(b=>b.n.toLowerCase()).join(' and '):'';
+  const tm=w.tm;
+  return '<div class="nwl"><small>'+(r&&/ until /.test(r.t)?'Right now':m>=1080||(nowRainHr()>=18)?'Tonight':'Later today')+'</small><b class="nfh txt">'+esc(big)+'</b><p class="nfs">'+esc(sub)+'</p>'+
+    '<div class="nchs">'+(bins?chip('Bins out tonight · '+esc(bins),'warm'):'')+(tm?chip('Tomorrow '+tm.hi+'° · '+esc(LAB[tm.k]||''),''):'')+'</div></div><div class="nfi">'+ic(r?r.k:w.kind,w.day)+'</div>'}
+function nowDraw(lead,why){
+  const fv=lead==='bus'?'bus':lead==='wx'&&why==='home'?'wx':'';
+  if(fv==='bus')nowSet('bfv','bus',why==='tom'?nowTomHtml():nowBusHtml(why));
+  if(fv==='wx'&&IS.W)nowSet('wfv','wx',nowHomeHtml());
+  const m=$('app');if((m.dataset.fv||'')!==fv){if(fv)m.dataset.fv=fv;else delete m.dataset.fv}
+  const bv=$('bus');if(bv)bv.dataset.why=fv==='bus'?why:'';
+}
+function nowApply(){const m=$('app');if(!m)return;
+  if(GOS.flags&&GOS.flags.noNow){if(m.dataset.lead||m.dataset.now){delete m.dataset.lead;delete m.dataset.now;delete m.dataset.fv;m.removeAttribute('data-nobus');areasFix()}return}
+  const k=nowMoment(),[lead,why]=nowLead(k),nb=nowNoBus(k);NOW.k=k;NOW.lead=lead;
+  const ch=(m.dataset.now||'')!==k||(m.dataset.lead||'')!==lead||m.hasAttribute('data-nobus')!==nb;
+  D['now']=k+(lead?' · '+lead+' leads ('+why+')':'');
+  const go=()=>{m.dataset.now=k;if(lead)m.dataset.lead=lead;else delete m.dataset.lead;if(nb)m.setAttribute('data-nobus','');else m.removeAttribute('data-nobus');
+    nowDraw(lead,why);areasFix();setTimeout(()=>{nowFit();refitAll();if(typeof vgFit==='function')vgFit();ilRefreshAll();svFit&&svFit()},140)};
+  if(ch)layoutTx(go);else nowDraw(lead,why);
+}
+/* data changed somewhere: look again shortly (many updates arrive together) */
+function nowSoon(){clearTimeout(NOW.tm);NOW.tm=setTimeout(()=>safe('Now',nowApply),300)}

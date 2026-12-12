@@ -1299,3 +1299,62 @@ html.warm #upd .uwm{filter:brightness(0) invert(1)}
 .tb.mono{container-type:size}
 .tb.mono b{font:700 30cqw/1 var(--fd);letter-spacing:0;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .tb.mono b.l4{font-size:25cqw}
+/* ---------- Now engine (Cycle 2): the lead swaps places with the weather card, so nothing else moves ---------- */
+main[data-lead=bus] #bus{grid-area:w}main[data-lead=bus] #wx{grid-area:b}
+main[data-lead=vg] #vg{grid-area:w}main[data-lead=vg] #wx{grid-area:v}
+main[data-nobus] #bus{display:none}
+/* lead views: the big answer, readable from across the room. They replace the card's normal content while it leads */
+.nfv{display:none}
+main[data-fv=bus] #bus>#bfv,main[data-fv=wx] #wx>#wfv{display:flex}
+main[data-fv=bus] #bus>:not(#bfv),main[data-fv=wx] #wx>:not(#wfv){display:none!important}
+main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
+#bus[data-why=alert]{--c1:#2a1517;--c2:#140f12}
+#bus[data-why=tom]{--c1:#0d1a3a;--c2:#0b1426}
+.nfv{height:100%;gap:4cqw;padding:4cqh 3.4cqw 3.6cqh;font-variant-numeric:tabular-nums}
+.nwl{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.nwl>small{font:700 max(15px,min(6.2cqh,2.6cqw))/1 var(--ft);letter-spacing:.07em;text-transform:uppercase;opacity:.7}
+.nfh{display:block;font:500 min(38cqh,16.5cqw)/.88 var(--fd);letter-spacing:-.01em;margin:2.8cqh 0 0 -.04em;color:var(--sun-300);white-space:nowrap}
+.nfh i{font:500 .36em/1 var(--fd);font-style:normal;margin-left:.12em;letter-spacing:0}
+.nfh.now{color:var(--horizon)}
+.nfh.txt{color:#fff;font-size:min(23cqh,9.4cqw);line-height:.98;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.nfs{font:600 max(17px,min(8cqh,3.3cqw))/1.25 var(--fd);margin-top:3.4cqh;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nchs{margin-top:auto;display:flex;flex-wrap:wrap;gap:1.4cqw;max-width:100%}.nch[hidden]{display:none}   /* one row: nowFit() leaves out any chip that would wrap */
+.nch{display:inline-flex;align-items:center;height:max(34px,min(12cqh,5cqw));padding:0 1.05em;border-radius:999px;background:rgba(255,255,255,.12);font:600 max(15px,min(5.4cqh,2.3cqw))/1 var(--ft);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.nch.warm{background:rgba(255,138,0,.2);color:var(--sun-300)}
+.nch.cool{background:rgba(106,166,230,.22);color:#dcecff}
+#wfv .nch{background:rgba(11,20,38,.26)}#wfv .nch.warm{background:rgba(194,74,10,.6);color:#fff}
+.nban{display:inline-flex;align-items:center;height:max(34px,min(12cqh,5cqw));padding:0 1.05em;margin-bottom:3cqh;border-radius:999px;background:rgba(255,90,82,.22);color:#ffc9c5;font:700 max(15px,min(5.6cqh,2.4cqw))/1 var(--ft);white-space:nowrap}
+/* the trip, top to bottom: leave home, the bus at your stop, where it goes */
+.nft{flex:none;width:min(38cqw,360px);align-self:center;display:flex;flex-direction:column;gap:5cqh;position:relative;padding-left:2.4cqw}
+.nft::before{content:"";position:absolute;left:0;top:.9em;bottom:.9em;width:3px;border-radius:3px;background:rgba(255,255,255,.16)}
+.nft>span{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:1.1em;align-items:baseline;font-size:max(15px,min(6cqh,2.5cqw))}
+.nft>span::before{content:"";position:absolute;left:calc(-2.4cqw - 4.5px);top:.32em;width:12px;height:12px;border-radius:50%;background:#2c2f37;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.nft>span.on::before{background:var(--horizon);box-shadow:0 0 0 4px rgba(255,138,0,.25)}
+.nft b{font:600 1.15em/1 var(--fd);min-width:4.2em;grid-row:1/3}
+.nft em{font-style:normal;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nft s{text-decoration:none;font-weight:500;opacity:.66;font-size:.86em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container (max-width:640px){.nft{display:none}}
+.nfi{flex:none;width:min(58cqh,24cqw);display:flex;align-items:center;justify-content:center}
+.nfi svg{width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 1.2cqh 2cqh rgba(30,40,80,.2))}
+@container (max-height:250px){.nfh{font-size:min(30cqh,14cqw)}.nfs{margin-top:2cqh}.nft{gap:3cqh}}
+/* ---------- weather when it is not the lead and lands in a short slot: one calm row ---------- */
+@container (max-height:250px){
+  #wx .w2n{padding:2.5cqh 3cqw;gap:3cqw;align-items:center}
+  #wx .w2l{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:3.4cqw;align-items:center;align-content:center}
+  #wx .w2t{grid-row:1/3;font-size:min(60cqh,15cqw);line-height:.9}
+  #wx .w2c{margin:0;align-self:end;font-size:max(17px,min(16cqh,4.4cqw))}
+  #wx .w2h{margin-top:1.2cqh;align-self:start;font-size:max(15px,min(11cqh,2.9cqw))}
+  #wx .w2x{display:none}
+  #wx .w2i{width:min(74cqh,20cqw);margin:0}
+  #wx .w2hr{padding:2.5cqh 2cqw}
+  #wx .w2col>svg{width:min(36cqh,8cqw);height:min(36cqh,8cqw);margin-top:2cqh}
+  #wx .w2p{display:none}
+  #wx .w2pl{display:grid;grid-template-columns:repeat(var(--n),1fr);margin:2cqh 0 0;align-items:start}
+  #wx .w2pl b{position:static;transform:none;justify-self:center;font-size:max(16px,min(14cqh,3.6cqw))}
+  #wx .w2pl i,#wx .w2ln{display:none}
+  #wx .w2dy{padding:2.5cqh 2.5cqw}
+  #wx .w2dy .w2col>svg{width:min(32cqh,7cqw);height:min(32cqh,7cqw);margin-top:1.6cqh}
+  #wx .w2dy b{margin-top:1.6cqh;font-size:max(16px,min(13cqh,3.4cqw))}
+  #wx .w2dy small{margin-top:.6cqh;font-size:max(15px,min(10cqh,2.7cqw))}
+  #wx .w2bar,#wx .w2dy .w2p{display:none}
+}

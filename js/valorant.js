@@ -202,7 +202,7 @@ function vgOthers(){const fa=favs().length>0,gone=new Set([...VAL.liveAll,...VAL
   const nx=(fa&&UPS.filter(fv).sort((x,y)=>x.ts-y.ts)[0])||UPS.slice().sort((x,y)=>x.ts-y.ts)[0];
   const RS=VAL.res.slice().sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)),rs=(fa&&RS.find(fv))||RS[0];
   return {nx,rs,nxAll:UPS.slice().sort((x,y)=>x.ts-y.ts)[0],fd:favData(UPS,RS)}}
-function valRender(){
+function valRender(){if(typeof nowSoon==='function')nowSoon();
   const dk=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:TZ}),fa=favs().length>0;
   const pin=TK.lv?VAL.liveAll.find(m=>m.id===TK.lv):null;if(TK.lv&&!pin)TK.lv=null;
   const T=pin?[pin]:fa?VAL.liveAll.filter(m=>(isFav(m.a)||isFav(m.b))&&m.mp&&m.mp.some(x=>x.st)):[];
