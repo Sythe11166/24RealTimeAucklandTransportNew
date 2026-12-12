@@ -1358,9 +1358,11 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
   #wx .w2dy small{margin-top:.6cqh;font-size:max(15px,min(10cqh,2.7cqw))}
   #wx .w2bar,#wx .w2dy .w2p{display:none}
 }
-/* ---------- washing card, tall (two rows: weekends without the bus): the day's drying as a timeline you can read from across the room ---------- */
+/* ---------- washing card, tall (two rows: weekends without the bus): the day's drying as a timeline you can read from across the room ----------
+   Same switch as the tall music and video cards (the stack itself ≥230 px, named container tmo). It used to wait for 280 px,
+   so on a stack between 230 and 280 px the hours bar and the chips never appeared (user, 13 Dec 2026). */
 .wtl,.wbest,.wchs,.wrows{display:none}
-@container (min-height:280px){
+@container tmo (min-height:230px){
   .stc.wash{padding:7cqh 6cqw 6.5cqh}
   .stc.wash .sth{font-size:max(15px,min(5.4cqh,3.2cqw))}
   .stc.wash .wbest{display:inline-flex;align-items:center;margin-left:auto;height:2.1em;padding:0 .9em;border-radius:999px;background:rgba(255,255,255,.14);letter-spacing:.02em;text-transform:none;font-weight:700;opacity:1}
@@ -1482,7 +1484,7 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 .nrows{display:none}
 .stc.net .sth svg{color:#9cc8f7}.stc.net.al .sth svg{color:#ffb35c}
 .stc.net .sts{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
-@container (min-height:280px){
+@container tmo (min-height:230px){
   .stc.net{padding:7cqh 6cqw 6.5cqh}
   .stc.net .sth{font-size:max(15px,min(5.4cqh,3.2cqw))}
   .stc.net .wbest{display:inline-flex;align-items:center;margin-left:auto;height:2.1em;padding:0 .9em;border-radius:999px;background:rgba(255,255,255,.14);letter-spacing:.02em;text-transform:none;font-weight:700;opacity:1}
