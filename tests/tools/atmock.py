@@ -50,6 +50,7 @@ async def main():
       print(' ERRS',await pg.evaluate("()=>JSON.stringify((typeof ERRS!=='undefined'?ERRS:[]).map(e=>[e.w,String(e.m||e.e||e.msg||'').slice(0,200)]))"))
       print(' D',(await pg.evaluate("()=>JSON.stringify(Object.fromEntries(Object.entries(D).filter(([k])=>/bus|stop|timetable|fail|empty|spotify|video|stack/i.test(k))))"))[:700])
       print(' st',await pg.evaluate("()=>[$('app').dataset.dp,$('app').dataset.st,getComputedStyle($('tmo')).display,$('bus').innerText.replace(/\\s+/g,' ').slice(0,160),$('tlv').innerText.replace(/\\s+/g,' ').slice(0,100)]"))
+      ps=await pg.evaluate("()=>{const p=pocketSnap();return [JSON.stringify(p).length,Object.keys(p).join(),p.bus]}");print(" pocket",ps)
       await pg.screenshot(path=OUT+f'/atm_{lab}_{mode}.png');await pg.close()
     await b.close()
 asyncio.run(main())

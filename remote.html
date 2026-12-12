@@ -3,83 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://ntfy.sh; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; connect-src https://ntfy.sh; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="GlanceOS">
-<meta name="theme-color" content="#0a1226">
+<meta name="apple-mobile-web-app-title" content="Pocket">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="icons/glance-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/glance-192.png">
-<title>GlanceOS remote</title>
-<style>
-@font-face{font-family:"Inter";src:url(fonts/Inter-Regular.woff) format("woff");font-weight:400;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter-Medium.woff) format("woff");font-weight:500 550;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter-SemiBold.woff) format("woff");font-weight:600 650;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter-Bold.woff) format("woff");font-weight:700 900;font-display:swap}
-/* the Glance look: one corner radius, one glass edge, one label style, the sky bands from the icon */
-:root{--r:22px;--edge:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.12);--card:rgba(255,255,255,.06);--mut:#8e97ad}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;background:#0a1226;color:#fff;font:16px/1.35 "Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#0f2148 0,#0a1226 46%)}
-.wrap{max-width:420px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.wrap>*{min-width:0}.seg button{min-width:0;padding:0 4px}
-.lab{margin:10px 6px -2px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.card{border-radius:var(--r);background:var(--card);box-shadow:var(--edge)}
-/* header: the icon and where things stand */
-.hd{display:flex;align-items:center;gap:12px;padding:4px 4px 2px}
-.hd img{width:44px;height:44px;border-radius:12px;box-shadow:var(--edge)}
-.hd b{display:block;font-size:22px;font-weight:750;letter-spacing:-.01em}
-#st{font-size:14px;color:var(--mut);min-height:19px}#st b{display:inline;font-size:inherit;color:#fff;font-weight:650}
-.dot{width:9px;height:9px;border-radius:50%;background:#5a6273;margin-left:auto;flex:none;box-shadow:0 0 0 4px rgba(255,255,255,.05)}.dot.ok{background:#30d158}.dot.wait{background:#ffd60a}
-/* the rain card: sky bands like the dashboard's night tile */
-.rain{position:relative;overflow:hidden;padding:18px;min-height:170px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
-  background:linear-gradient(180deg,#13285c 0,#1f4a8e 52%,#3d6db3 78%,#6f8fc4 100%)}
-.rain::before,.rain::after{content:"";position:absolute;left:-10%;right:-10%;border-radius:50%;pointer-events:none}
-.rain::before{bottom:-58%;height:90%;background:rgba(10,18,38,.35)}.rain::after{bottom:-74%;height:90%;background:rgba(10,18,38,.5)}
-.rain>*{position:relative;z-index:1}
-.rain .t small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-.rain .t b{display:block;font-size:26px;font-weight:750;letter-spacing:-.01em;margin-top:2px}
-.rain .t span{display:block;font-size:14px;opacity:.8;margin-top:2px}
-.pp{width:76px;height:76px;flex:none;border:0;border-radius:50%;color:#0a1226;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
-.pp:active{transform:scale(.94)}.pp svg{width:30px;height:30px}.pp .pa{display:none}.pp.on .pl{display:none}.pp.on .pa{display:block}
-/* quick controls: square tiles */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.q{aspect-ratio:1/.86;border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--edge);color:#fff;font:inherit;font-size:14px;font-weight:650;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:13px;text-align:left;transition:transform .15s}
-.q:active{transform:scale(.96)}.q i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}.q svg{width:19px;height:19px}
-.q.on{background:#fff;color:#0a1226}.q.on i{background:#0a1226;color:#fff}
-.q.nt i{color:#a7a4ff}.q.rf i{color:#64d2ff}.q.rs i{color:#ffd60a}.q.on i{color:#fff}
-.q:disabled{opacity:.45}
-/* segmented choices */
-.seg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;padding:4px;border-radius:var(--r)}
-.seg button{min-height:44px;border:0;border-radius:18px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:550}
-.seg button.on{background:rgba(255,255,255,.16);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.note{margin:8px 8px 0;font-size:13px;color:#6f7890;line-height:1.4}
-.err{color:#ff9f6b}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/pocket.css">
+<title>GlanceOS Pocket</title>
 </head>
 <body>
-<div class="wrap">
-  <div class="hd"><img src="icons/glance-180.png" alt=""><div><b>GlanceOS</b><div id="st">Connecting to your iPad…</div></div><i class="dot" id="dot"></i></div>
-
-  <div class="card rain"><div class="t"><small>Rain</small><b id="rt">Paused</b><span id="rsub">Muffled ready</span></div>
-    <button class="pp" id="pp" aria-label="Play rain"><svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/></svg></button></div>
-
-  <p class="lab">Quick controls</p>
-  <div class="grid">
-    <button class="q nt" id="nt"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"/></svg></i><span id="ntl">Night screen</span></button>
-    <button class="q rf" id="rf"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></i><span>Refresh data</span></button>
-    <button class="q rs" id="rs"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></i><span>Restart rain</span></button>
+<!-- start-up: the iPad's sunrise, shortened to about a second -->
+<div id="boot" aria-hidden="true"><div class="bsky"><div class="bsun"></div></div><div class="bgnd"><i></i><i></i><i></i></div><div class="bline"><i></i></div><div class="bwm"><img src="brand/glanceos-wordmark-dark.svg" alt="" decoding="sync"><span>Pocket</span></div></div>
+<!-- compact bar: fades in once the large title scrolls away, like an iOS navigation bar -->
+<div class="bar" id="bar"><span id="barT">Today</span></div>
+<main id="main">
+  <!-- Today: a glance of your day -->
+  <section class="pg on" id="p-today" data-t="Today">
+    <header class="hd"><div><small id="dl">&nbsp;</small><h1 id="greet">Today</h1></div><span class="conn" id="conn"><i></i><b id="connT">Connecting</b></span></header>
+    <div id="hero"></div>
+    <div class="grid" id="grid"></div>
+    <div id="more"></div>
+    <p class="foot" id="foot"></p>
+  </section>
+  <!-- Rain -->
+  <section class="pg" id="p-rain" data-t="Rain">
+    <header class="hd"><div><small>On your iPad</small><h1>Rain</h1></div></header>
+    <article class="player" id="player">
+      <div class="streaks" aria-hidden="true"></div>
+      <div class="pl-top"><span id="rstate">Paused</span></div>
+      <h2 id="rt">Muffled</h2><p id="rsub">Plays through your iPad’s speaker</p>
+      <div class="pl-ctl"><button class="ghost" id="rs" type="button" aria-label="Restart the rain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button>
+        <button class="pp" id="pp" type="button" aria-label="Play rain"><svg class="i-pl" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><svg class="i-pa" viewBox="0 0 24 24"><rect x="6.2" y="5" width="4" height="14" rx="1.3" fill="currentColor"/><rect x="13.8" y="5" width="4" height="14" rx="1.3" fill="currentColor"/></svg></button>
+        <span class="ghost sp"></span></div>
+    </article>
+    <h3 class="sh">Stop after</h3>
+    <div class="seg" id="en" style="--n:4"><button type="button" data-v="30">30 min</button><button type="button" data-v="60">1 hour</button><button type="button" data-v="120">2 hours</button><button type="button" data-v="t" id="ent">Set time</button></div>
+    <input type="time" id="ent2" value="01:00" aria-label="Rain stops at" class="vh">
+    <h3 class="sh">Sound</h3>
+    <div class="snd" id="ty">
+      <button type="button" data-v="muffled" style="--a:#0a1f4a;--b:#1d4f9a"><b>Muffled</b><span>Soft and low</span></button>
+      <button type="button" data-v="roof" style="--a:#1d4f9a;--b:#3b82d6"><b>Tin roof</b><span>Patter overhead</span></button>
+      <button type="button" data-v="steady" style="--a:#0d2a5c;--b:#3b82d6"><b>Steady</b><span>Even and full</span></button>
+      <button type="button" data-v="window" style="--a:#0b1426;--b:#6aa6e6"><b>Window</b><span>Drops on glass</span></button>
+    </div>
+    <h3 class="sh">Volume</h3>
+    <div class="seg" id="vo" style="--n:4"><button type="button" data-v="0">Very quiet</button><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div>
+    <p class="note">At night the iPad keeps the rain under its night volume limit, so nobody gets woken.</p>
+  </section>
+  <!-- iPad -->
+  <section class="pg" id="p-ipad" data-t="iPad">
+    <header class="hd"><div><small>GlanceOS</small><h1>iPad</h1></div></header>
+    <article class="dev"><span class="dev-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><rect x="4.5" y="2.5" width="15" height="19" rx="2.8"/><path d="M10.5 18.6h3" stroke-linecap="round"/></svg></span>
+      <div><b>Your iPad</b><span id="st">Connecting…</span></div><i class="dot" id="devdot"></i></article>
+    <div class="grp">
+      <button class="row press" id="nt" type="button"><i class="sq" style="--a:#1d4f9a;--b:#0a1f4a"><svg viewBox="0 0 24 24" fill="#fff"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"/></svg></i><span>Night screen</span><span class="sw"></span></button>
+      <button class="row press" id="hdy" type="button"><i class="sq" style="--a:#ffb35c;--b:#e8650f"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3.2 2.8 11h2.7v9h5v-5.5h3V20h5v-9h2.7z"/></svg></i><span>I’m home today</span><span class="sw"></span></button>
+      <button class="row press" id="rf" type="button"><i class="sq" style="--a:#6aa6e6;--b:#1d4f9a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></i><span>Refresh the iPad’s data</span><em id="rfm"></em></button>
+    </div>
+    <p class="note">“I’m home today” turns off the commute and the away screen for today, like the button on the iPad’s away screen. Public holidays and leave days already count.</p>
+    <h3 class="sh">Privacy</h3>
+    <div class="grp"><div class="row"><i class="sq" style="--a:#ffb35c;--b:#c24a0a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></i><span>Locked end to end</span></div></div>
+    <p class="note">Pocket talks to your iPad through ntfy.sh, a free relay. Every message is sealed with a key only this phone and your iPad have, and your Auckland Transport, Finnhub and Spotify keys never leave the iPad. Pocket can only control the rain, the night screen and “home today”.</p>
+    <p class="note">To pair a new phone or cut this one off, open Settings › Night screen on the iPad and make a new link.</p>
+  </section>
+</main>
+<!-- the tab bar and the rain button: Pocket's Liquid Glass, floating above the content -->
+<nav class="tabs" id="tabs" aria-label="Pocket">
+  <div class="tb glass">
+    <button type="button" class="on" data-p="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 15.5a6.8 6.8 0 0 1 13.6 0z"/><rect x="2.5" y="17.2" width="19" height="2.2" rx="1.1"/><path d="M12 2.6v2.6M4.6 6.6l1.8 1.8M19.4 6.6l-1.8 1.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span>Today</span></button>
+    <button type="button" data-p="rain"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 15a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 7.1a4 4 0 0 1-.6 7.9z"/><path d="M8.5 17.8l-1 2.6M12.5 17.8l-1 2.6M16.5 17.8l-1 2.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span>Rain</span></button>
+    <button type="button" data-p="ipad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4.5" y="2.5" width="15" height="19" rx="2.8"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg><span>iPad</span></button>
   </div>
-
-  <p class="lab">Rain stops</p>
-  <div class="card seg" id="en" style="--n:4"><button data-v="30">30 min</button><button data-v="60">1 hour</button><button data-v="120">2 hours</button><button data-v="t" id="ent">At…</button></div>
-  <input type="time" id="ent2" value="01:00" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
-  <p class="lab">Sound</p>
-  <div class="card seg" id="ty" style="--n:4"><button data-v="muffled">Muffled</button><button data-v="roof">Tin roof</button><button data-v="steady">Steady</button><button data-v="window">Window</button></div>
-  <p class="lab">Volume</p>
-  <div class="card seg" id="vo" style="--n:4"><button data-v="0">Very quiet</button><button data-v="1">Quiet</button><button data-v="2">Soft</button><button data-v="3">Medium</button></div>
-
-  <p class="note">Rain stops sets when tonight's rain fades out (from now, or at a time you pick); Settings on the iPad sets the usual time. Night screen puts the clock up now (it comes back down for half an hour if you turn it off). Restart starts the rain from silence. Commands are locked with a key only this phone and your iPad have, and this page can't do anything else on the iPad.</p>
-</div>
+  <button type="button" class="fab glass" id="fab" aria-label="Play rain"><svg class="i-pl" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><svg class="i-pa" viewBox="0 0 24 24"><rect x="6.2" y="5" width="4" height="14" rx="1.3" fill="currentColor"/><rect x="13.8" y="5" width="4" height="14" rx="1.3" fill="currentColor"/></svg></button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
 <script src="js/remote.js"></script>
 </body>
 </html>
