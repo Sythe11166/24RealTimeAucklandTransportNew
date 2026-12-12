@@ -171,7 +171,8 @@ function stItems(){const m=$('app'),dp=m&&m.dataset.dp;
   if(dp==='am')return[];const it=[];
   const b=pgOn('tmo','bin')&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
   const w=pgOn('tmo','wash')&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
-  if(pgOn('tmo','yt'))['main'].forEach(g=>{const v=ytPick(g);if(v)it.push({t:'yt',g,s:g+'|'+v.id+'|'+ago(v.ts)})});
+  /* new videos: one page per video (the newest three this week), so the stack really pages through them */
+  if(pgOn('tmo','yt'))['main'].forEach(g=>{const L=ytList(g);L.forEach((v,i)=>it.push({t:'yt',g,i,s:g+'|'+i+'|'+v.id+'|'+ago(v.ts)}))});
   return it}
 function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k=it.map(x=>x.t).join(',');
   const st0=m.dataset.st||'';if(it.length){m.dataset.st=k;setItems('tmo',it,1)}else{delete m.dataset.st;RT.tmo.items=[];RT.tmo.s=''}
@@ -181,7 +182,7 @@ function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k
   if(STK.on!==(k?'1':'')){STK.on=k?'1':'';areasFix();setTimeout(()=>{refitAll();safe('Bus card',bNote)},120)}}
 const tmRenderTx=()=>{const was=$('app').dataset.st||'';const k=stItems().map(x=>x.t).join(',');if(!!was!==!!k)layoutTx(tmRender);else tmRender()};
 function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;delete s.dataset.fx;
-  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='yt'?ytPage(ytPick(it.g||'main'),it.g||'main'):''}
+  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='yt'?ytPage(ytList(it.g||'main')[it.i||0],it.g||'main',it.i||0):''}
 const stBg=(a,b)=>{const s=$('tmo');s.style.setProperty('--t1',a);s.style.setProperty('--t2',b)};
 const nowDow=()=>new Date(F5.format(new Date())+'T12:00:00Z').getUTCDay();
 
@@ -237,21 +238,28 @@ const windW=w=>w<8?'still':w<20?'light breeze':w<35?'breezy':'windy';
 function washInfo(){const W=IS.W;if(!W||!W.dd)return null;const dow=nowDow(),m=nowMin();
   if(!((dow===4&&m>=900)||dow===5||dow===6||(dow===0&&m<960)))return null;
   const day=k=>W.dd.find(x=>x.d===F5.format(new Date(Date.now()+k*864e5))),nm=dt=>new Date(dt+'T12:00:00Z').toLocaleDateString('en-NZ',{timeZone:'UTC',weekday:'long'});
-  if(dow===4||dow===5){const L=(dow===4?[1,2,3]:[1,2]).map(day).filter(Boolean).map(x=>({n:nm(x.d),s:washScore(x),w:windW(x.w),p:x.p}));if(!L.length)return null;
+  if(dow===4||dow===5){const L=(dow===4?[1,2,3]:[1,2]).map(day).filter(Boolean).map(x=>({n:nm(x.d),s:washScore(x),w:windW(x.w),p:x.p,hu:x.hu}));if(!L.length)return null;
     const best=L.reduce((a,c)=>c.s>a.s?c:a,L[0]);return{mode:'wk',L,best}}
   const t=day(0);if(!t)return null;const sc=washScore(t),hrNow=Math.floor(m/60),H=t.hr.filter(x=>x.hr>=8&&x.hr<=17);
   const dry=x=>x.p<25&&x.hu<82;let until=null;const fut=H.filter(x=>x.hr>=hrNow);
   if(fut.length&&dry(fut[0])){const k=fut.findIndex(x=>!dry(x));until=k<0?null:fut[k].hr}
-  if(m>=960)return null;return{mode:'day',s:sc,w:windW(t.w),until,H:H.map(x=>({hr:x.hr,q:dry(x)?(x.hu<65?2:1):0})),hrNow}}
+  if(m>=960)return null;return{mode:'day',s:sc,w:windW(t.w),ws:t.w,hu:t.hu,until,H:H.map(x=>({hr:x.hr,q:dry(x)?(x.hu<65?2:1):0})),hrNow}}
 const teeSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.6 3.2 4 5.4a1 1 0 0 0-.5 1.2l1 3a1 1 0 0 0 1.3.6l1.2-.5V19a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 17 19v-9.3l1.2.5a1 1 0 0 0 1.3-.6l1-3a1 1 0 0 0-.5-1.2l-4.6-2.2a3.6 3.6 0 0 1-6.8 0z"/></svg>';
 function washPage(w){if(!w)return '';const sc=w.mode==='wk'?w.best.s:w.s,lb=washLab(sc);
   const P={great:['#121a33','#1d2a52'],good:['#2f86d8','#58b4f0'],slow:['#5d6f85','#8597ad'],poor:['#2a3445','#46546a']}[lb[1]];   /* great: the same warm orange, deeper and softer so it sits with the page instead of glaring */stBg(P[0]+'f4',P[1]+'e6');
   if(w.mode==='wk'){const L=w.L;
     return '<div class="stc wash '+lb[1]+'"><div class="sth">'+teeSvg+'Washing this weekend</div><div class="stm"><div><div class="stb">'+(w.best.s>=55?esc(w.best.n):'Indoors')+'</div><div class="sts">'+(w.best.s>=55?lb[0]+' · '+w.best.w:'No good drying days')+'</div></div>'+
-      '<div class="wdy">'+L.map(x=>'<div class="'+(x===w.best&&x.s>=55?'on':'')+'"><i style="--h:'+Math.max(8,x.s)+'%"></i><small>'+x.n.slice(0,3)+'</small></div>').join('')+'</div></div></div>'}
+      '<div class="wdy">'+L.map(x=>'<div class="'+(x===w.best&&x.s>=55?'on':'')+'"><i style="--h:'+Math.max(8,x.s)+'%"></i><small>'+x.n.slice(0,3)+'</small></div>').join('')+'</div></div>'+
+      /* tall card: each day as its own row, so the best one reads from across the room */
+      '<div class="wrows">'+L.map(x=>{const l=washLab(x.s);return '<div class="'+(x===w.best&&x.s>=55?'on ':'')+l[1]+'"><b>'+esc(x.n)+'</b><span class="wbar"><i style="width:'+Math.max(6,x.s)+'%"></i></span><em>'+l[0].replace(' drying','').replace('Not a washing day','Indoors')+'</em></div>'}).join('')+'</div></div>'}
   const sub=sc<35?'Rain or damp most of the day':(w.until!=null?'Dry until '+hlab(w.until):'Dry all day')+' · '+w.w;
-  return '<div class="stc wash '+lb[1]+'"><div class="sth">'+teeSvg+'Washing today</div><div class="stm"><div><div class="stb">'+lb[0]+'</div><div class="sts">'+sub+'</div></div>'+
-    (sc<35?'':'<div class="whr">'+w.H.map(x=>'<i class="q'+x.q+(x.hr<w.hrNow?' past':'')+'"></i>').join('')+'<small>8am</small><small>5pm</small></div>')+'</div></div>'}
+  /* the best stretch still ahead: the longest run of drying hours from now */
+  let best=null;if(sc>=35){let a=null;w.H.forEach((x,i)=>{const ok=x.q>0&&x.hr>=w.hrNow;if(ok&&a==null)a=i;if((!ok||i===w.H.length-1)&&a!=null){const e=ok?i:i-1;if(!best||e-a>best[1]-best[0])best=[a,e];a=null}})}
+  const bw=best?hlab(w.H[best[0]].hr)+' – '+hlab(w.H[best[1]].hr+1):'';
+  const tl=sc<35?'':'<div class="wtl"><div class="wtb">'+w.H.map(x=>'<i class="q'+x.q+(x.hr<w.hrNow?' past':'')+(x.hr===w.hrNow?' now':'')+'"></i>').join('')+'</div><div class="wtt">'+w.H.map(x=>'<small>'+(x.hr%2===0?hlab(x.hr):'')+'</small>').join('')+'</div></div>';
+  return '<div class="stc wash '+lb[1]+'"><div class="sth">'+teeSvg+'Washing today'+(bw?'<span class="wbest">Best '+bw+'</span>':'')+'</div><div class="stm"><div><div class="stb">'+lb[0]+'</div><div class="sts">'+sub+'</div></div>'+
+    (sc<35?'':'<div class="whr">'+w.H.map(x=>'<i class="q'+x.q+(x.hr<w.hrNow?' past':'')+'"></i>').join('')+'<small>8am</small><small>5pm</small></div>')+'</div>'+tl+
+    '<div class="wchs"><span>'+(w.ws!=null?w.ws+' km/h · '+w.w:w.w)+'</span>'+(w.hu!=null?'<span>Humidity '+w.hu+'%</span>':'')+'</div></div>'}
 
 /* New videos: from data/yt.json (the GitHub Action reads the channels' public feeds and measures each thumbnail's colour) */
 const YT={v:[],t:0};
@@ -259,13 +267,15 @@ async function ytLoad(){if(Date.now()-YT.t<9e5)return;YT.t=Date.now();try{const 
 /* two groups, each its own card: Atrioc and Big A (shown for 4 days), and the public transport channels (they post weekly, so 7 days) */
 const ytG=v=>v&&v.g==='transit'?'transit':'main',ytWin=g=>(g==='transit'?7*24:96)*36e5;
 const ytPick=(g='main')=>YT.v.filter(v=>v&&v.id&&ytG(v)===g&&Date.now()-v.ts<ytWin(g)).sort((a,b)=>b.ts-a.ts)[0]||null;
+/* the newest video (if it is recent) and up to two more from this week */
+const ytList=(g='main')=>{const v=ytPick(g);if(!v)return [];return [v,...YT.v.filter(x=>x&&x.id&&x.th&&x.id!==v.id&&ytG(x)===g&&Date.now()-x.ts<7*864e5).sort((a,b)=>b.ts-a.ts)].slice(0,3)};
 /* New video: the newest video on top of the two before it, fanned like a hand of cards (so you can see there's more
    than one), on a dark card that sits with the bus and Valorant cards. The title and channel are the top video's. */
-function ytPage(v,g){if(!v)return '';g=g||'main';stBg(g==='transit'?'#132640f4':'#1b1f2bf4',g==='transit'?'#0c1a2ce6':'#10131be6');
-  const wk=YT.v.filter(x=>x&&x.id&&x.th&&ytG(x)===g&&Date.now()-x.ts<7*864e5).sort((a,b)=>b.ts-a.ts),D3=[v,...wk.filter(x=>x.id!==v.id)].slice(0,3),fresh=Date.now()-v.ts<6*36e5;
-  const card=(x,i)=>'<div class="ytk k'+i+'"><img src="'+esc(x.th)+'" alt="" decoding="async">'+(i===0?'<span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>':'')+'</div>';
+function ytPage(v,g,i){if(!v)return '';g=g||'main';i=i||0;stBg(g==='transit'?'#132640f4':'#1b1f2bf4',g==='transit'?'#0c1a2ce6':'#10131be6');
+  const L=ytList(g),n=L.length,D3=L.slice(i).concat(L.slice(0,i)),fresh=Date.now()-v.ts<6*36e5,wk=YT.v.filter(x=>x&&x.id&&ytG(x)===g&&Date.now()-x.ts<7*864e5).length;
+  const card=(x,k)=>'<div class="ytk k'+k+'"><img src="'+esc(x.th)+'" alt="" decoding="async">'+(k===0?'<span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>':'')+'</div>';
   return '<div class="stc yt"><div class="ytl"><div class="ytm">'+(v.av?'<img class="yta" src="'+esc(v.av)+'" alt="" decoding="async">':'<i class="yta"></i>')+'<b>'+esc(v.ch)+'</b>'+(fresh?'<em>New</em>':'')+(g==='transit'?'<i class="ytg">'+TI.bus+'Transit</i>':'')+'</div>'+
-    '<div class="ytt">'+esc(v.t)+'</div><div class="yts">'+ago(v.ts)+(wk.length>1?' · '+wk.length+' new this week':'')+'</div>'+
-    (D3.length>1?'<div class="ytdots">'+D3.map((x,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+'</div>'+
+    '<div class="ytt">'+esc(v.t)+'</div><div class="yts">'+ago(v.ts)+(wk>1&&i===0?' · '+wk+' new this week':'')+'</div>'+
+    (n>1?'<div class="ytdots">'+L.map((x,k)=>'<i'+(k===i?' class="on"':'')+'></i>').join('')+'</div>':'')+'</div>'+
     '<div class="ytd n'+D3.length+'">'+D3.map(card).reverse().join('')+'</div></div>'}
 

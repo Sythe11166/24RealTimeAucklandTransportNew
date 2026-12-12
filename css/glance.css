@@ -1358,3 +1358,51 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
   #wx .w2dy small{margin-top:.6cqh;font-size:max(15px,min(10cqh,2.7cqw))}
   #wx .w2bar,#wx .w2dy .w2p{display:none}
 }
+/* ---------- washing card, tall (two rows: weekends without the bus): the day's drying as a timeline you can read from across the room ---------- */
+.wtl,.wbest,.wchs,.wrows{display:none}
+@container (min-height:280px){
+  .stc.wash{padding:7cqh 6cqw 6.5cqh}
+  .stc.wash .sth{font-size:max(15px,min(5.4cqh,3.2cqw))}
+  .stc.wash .wbest{display:inline-flex;align-items:center;margin-left:auto;height:2.1em;padding:0 .9em;border-radius:999px;background:rgba(255,255,255,.14);letter-spacing:.02em;text-transform:none;font-weight:700;opacity:1}
+  .stc.wash.great .wbest{background:rgba(255,154,60,.22);color:#ffd9a6}
+  .stc.wash .stm{flex:none;margin-top:8cqh;align-items:flex-start}
+  .stc.wash .stb{font-size:min(17cqh,10.5cqw);letter-spacing:-.02em;font-weight:700}
+  .stc.wash .sts{font-size:max(16px,min(6.6cqh,4cqw));margin-top:2.4cqh}
+  .stc.wash .whr,.stc.wash .wdy{display:none}
+  .wtl{display:flex;flex-direction:column;gap:1.8cqh;margin-top:auto}
+  .wtb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.8cqw;height:max(16px,7cqh)}
+  .wtb i{position:relative;border-radius:999px;background:rgba(255,255,255,.16)}
+  .wtb i.q1{background:#8fb4e6}.wtb i.q2{background:linear-gradient(180deg,#ffc27a,#ff9a3c)}
+  .stc.wash:not(.great) .wtb i.q2{background:#e8f2ff}
+  .wtb i.past{opacity:.32}
+  .wtb i.now::after{content:"";position:absolute;left:50%;top:-1.6cqh;width:2px;height:calc(100% + 3.2cqh);background:#fff;transform:translateX(-50%);border-radius:2px;box-shadow:0 0 0 2px rgba(0,0,0,.18)}
+  .wtt{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.8cqw}
+  .wtt small{font-size:max(15px,min(5cqh,2.9cqw));font-weight:650;opacity:.7;white-space:nowrap;justify-self:center;width:0;display:flex;justify-content:center}
+  .wchs{display:flex;gap:2cqw;margin-top:4.4cqh}
+  .wchs span{display:inline-flex;align-items:center;height:max(34px,min(10cqh,6.4cqw));padding:0 1em;border-radius:999px;background:rgba(255,255,255,.12);font-size:max(15px,min(5.2cqh,3.1cqw));font-weight:650;white-space:nowrap}
+  /* weekend outlook (Thursday and Friday): one row per day */
+  .wrows{display:flex;flex-direction:column;gap:3.6cqh;margin-top:auto}
+  .wrows>div{display:grid;grid-template-columns:minmax(0,7.5em) 1fr auto;align-items:center;gap:3cqw;font-size:max(16px,min(6.4cqh,3.8cqw))}
+  .wrows b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wrows em{font-style:normal;font-weight:650;opacity:.75;min-width:4.5em;text-align:right}
+  .wbar{height:max(12px,4.6cqh);border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+  .wbar i{display:block;height:100%;border-radius:999px;background:rgba(255,255,255,.55)}
+  .wrows .on .wbar i{background:linear-gradient(90deg,#ff9a3c,#ffc27a)}.wrows .on em{opacity:1;color:#ffd9a6}
+  .stc.wash .stm>.wdy+*,.stc.wash .stm{min-width:0}
+}
+/* new videos: a bigger channel badge and name, readable from across the room (nothing under 15px) */
+#tmo .ytm{font-size:max(17px,min(14cqh,4.2cqw));gap:.5em;font-weight:750}
+#tmo .yta{width:2.3em;height:2.3em;box-shadow:0 0 0 2px rgba(255,255,255,.22),0 4px 12px rgba(0,0,0,.35)}
+#tmo .ytt{font-size:max(17px,min(15cqh,4.4cqw))}
+#tmo .yts{font-size:max(15px,min(9.5cqh,2.9cqw))}
+#tmo .ytm em{font-size:.78em}
+/* tall (two rows): channel on top, the fanned thumbnails across the middle, the title underneath */
+@container (min-height:280px){
+  #tmo .stc.yt{flex-direction:column;gap:0;padding:6cqh 6cqw 5.5cqh}
+  #tmo .stc.yt .ytl{display:contents}
+  #tmo .ytm{order:1;font-size:max(18px,min(7.4cqh,4.4cqw))}
+  #tmo .ytd{order:2;flex:1;min-height:0;height:auto;width:auto;max-width:78%;margin:5cqh auto 4cqh;aspect-ratio:16/9;align-self:center;transform:translateX(4%)}
+  #tmo .ytt{order:3;margin-top:0;font-size:max(18px,min(8cqh,4.8cqw));-webkit-line-clamp:2}
+  #tmo .yts{order:4;font-size:max(15px,min(5.6cqh,3.3cqw))}
+  #tmo .ytdots{order:5}
+}
