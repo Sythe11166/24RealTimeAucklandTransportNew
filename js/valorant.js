@@ -323,12 +323,12 @@ const AR=x=>Array.isArray(x)?x:[],OB=x=>x&&typeof x==='object'&&!Array.isArray(x
 async function valData(){
   try{
     /* ask GitHub 'has it changed?' (a tiny reply when it hasn't) and skip all the work if it hasn't */
-    const r=await fetch('data/valorant.json?t='+Math.floor(Date.now()/3e4),{cache:'no-cache'});
+    const r=await fetch(DATA+'valorant.json?t='+Math.floor(Date.now()/3e4),{cache:'no-cache'});
     if(r.status===404)throw new Error('data/valorant.json not found yet. In your GitHub repo open Actions, choose “Update Valorant data” and press Run workflow once.');
     if(!r.ok)throw new Error('HTTP '+r.status);
-    const tag=r.headers.get('etag')||r.headers.get('last-modified')||'';
+    const txt=await r.text(),tag=r.headers.get('etag')||txt.slice(0,48);   /* the file starts with its own "updated" time, so this works even where the ETag can't be read */
     if(tag&&tag===VAL.etag){const ageM=VAL.upd?Math.round((Date.now()-VAL.upd)/6e4):0;VAL.age=ageM;if(VAL.upd&&ageM>(VAL.liveAll.length?10:45))srcBad('valorant','data is '+ageM+' min old, the GitHub Action is running late');else srcOk('valorant');D['valorant check']='unchanged at '+hmt(Date.now()/1000);valNotify();return}
-    const j=OB(await r.json());VAL.etag=tag;tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));const ALL=LS.g('vfilt','vct')==='all',byT=(a,d)=>a.slice().sort((x,y)=>d*((x.ts||0)-(y.ts||0)));
+    const j=OB(JSON.parse(txt));if(j.lc&&typeof j.lc==='object')for(const k in j.lc)if(j.lc[k]&&j.lc[k].f)j.lc[k].f=dataUrl(j.lc[k].f);VAL.etag=tag;tmRender();const fv=m=>isFav(m.a)||isFav(m.b)?0:1,fs=a=>a.slice().sort((x,y)=>fv(x)-fv(y));const ALL=LS.g('vfilt','vct')==='all',byT=(a,d)=>a.slice().sort((x,y)=>d*((x.ts||0)-(y.ts||0)));
     VAL.liveAll=fs(AR(j.live).concat(ALL?AR(j.xl):[]).filter(MT));valFilter();goldCheck();VAL.br=j.br&&Array.isArray(j.br.r)?j.br:null;VAL.up=fs((ALL?byT(AR(j.upcoming).concat(AR(j.xu)),1):AR(j.upcoming)).filter(MT).filter(m=>m.ts>Date.now()-36e5));VAL.res=fs((ALL?byT(AR(j.results).concat(AR(j.xr)),-1).slice(0,12):AR(j.results)).filter(MT));VAL.fu=AR(j.fu).filter(MT);VAL.teams=OB(j.teams);VAL.evi=OB(j.evi);VAL.st=j.st&&Array.isArray(j.st.rg)?j.st:null;VAL.fr=AR(j.fr).filter(MT);VAL.logos=OB(j.logos);VAL.lc=OB(j.lc);VAL.colors=OB(j.colors);VAL.agents=OB(j.agents);VAL.evl=OB(j.evlogos);VAL.vct=typeof j.vct==='string'?j.vct:'';{const RST=/roster|joins?\b|signs?\b|signed|parts? ways|bench|transfer|leaves?\b|departs?|re-?sign|free agent|stand-?in|retire/i;
     const vn=AR(j.news).filter(x=>x&&x.t&&(!x.ts||Date.now()-x.ts<10*864e5)).map(x=>({t:x.t,b:x.d||'',l:x.url,src:RST.test(x.t)?'Valorant · Roster move':'Valorant · VLR.gg',ago:x.ts?ago(x.ts):'',cta:'Read on VLR.gg ↗',rs:RST.test(x.t)?1:0}));
     vn.sort((a,b)=>b.rs-a.rs);const pt=j.patch&&typeof j.patch.p==='string'&&j.patch.ts&&Date.now()-j.patch.ts<10*864e5?[{t:'Patch '+j.patch.p+' is live',b:'A new Valorant patch is out. Agent, map and balance changes are in Riot’s patch notes.',l:j.patch.url,src:'Valorant · Patch notes',ago:ago(j.patch.ts),cta:'Read the patch notes ↗'}]:[];

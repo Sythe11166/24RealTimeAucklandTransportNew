@@ -21,10 +21,11 @@ Read this first. It replaces re-reading old chats.
 | `scripts/heartbeat.mjs` | Writes `data/heartbeat.json` each loop pass (only when results change or 30+ min old). Page warns "Data loop" when older than 60 min; shown under Settings → Diagnostics → System |
 | `remote.html` | Phone remote for rain sounds (ntfy.sh relay) |
 | `scripts/valorant.mjs` | VCT/VLR data → `data/valorant.json`, minified (`v` = VCT flag; `xl/xu/xr` = non-VCT). Since 11 Dec 2026 no bracket, event pages, standings, team map stats or reddit: the user only uses Live, Upcoming, Result, Favourite team and the wide view |
-| `scripts/newsimg.mjs` | News photos + transport news (`tr`, photo stories only) → `data/newsimg.json` |
+| `scripts/newsimg.mjs` | News photos, transport news (`tr`, photo stories only) and **RNZ's stories (`rnz`)** → `data/newsimg.json`. The iPad no longer uses rss2json or any third-party news service |
 | `scripts/yt.mjs` | YouTube via `data/yt-channels.json` (string = group main, `{h,g}` = group e.g. `transit`) → `data/yt.json` |
 | `scripts/brand.mjs`, `scripts/logoclean.mjs` | Team logos/colours |
-| `.github/workflows/valorant.yml` | Data loop: ~23 min run that re-queues itself; `git pull --rebase` each pass, so merged script changes are picked up mid-run |
+| `.github/workflows/valorant.yml` | Data loop: ~23 min run that re-queues itself; `git pull --ff-only` each pass, so merged script changes are picked up mid-run. Publishes to the **`data` branch** as one replaced commit (never commits to main) |
+| `data` branch | The loop's output: `data/valorant.json newsimg.json yt.json heartbeat.json logos/`. The page reads it from `https://raw.githubusercontent.com/<owner>/<repo>/data/data/` (`DATA` + `dataUrl()` in core.js; `data/` locally and in tests). Main's `.gitignore` keeps these out of main; test copies live in `tests/fixtures/data/` (test servers map `data/*` there via `FX`) |
 | `brand/` | GlanceOS logo SVGs from the design system (wordmark dark/mono-white, icon). Used by the start-up screen (`#boot`), the Settings card, the clock-tile wordmark (`#upd .uwm`, white when `html.warm`) and the night screen (`.nwm`) |
 | `icons/` | App icons (`glance-*.png` = GlanceOS Horizon icon, full-bleed; `rain-*.png`), `vct-mark.png` fallback |
 | `fonts/` | Inter + Inter Display (Latin subset, woff, OFL) — `--ft` text, `--fd` display in index.html |
@@ -41,7 +42,7 @@ Read this first. It replaces re-reading old chats.
 - Silas (voice assistant) lives on the **PC only**; never add him back to the iPad.
 
 ## Security (sweep 12 Dec 2026)
-- `index.html` and `remote.html` carry a Content-Security-Policy meta: scripts only from this site (no inline scripts, no `on*=` handlers), data only to AT, Open-Meteo, Finnhub, Spotify, ntfy.sh, rss2json. **Adding a new outside service means adding its host to `connect-src`**, or it fails silently. Inline styles are allowed.
+- `index.html` and `remote.html` carry a Content-Security-Policy meta: scripts only from this site (no inline scripts, no `on*=` handlers), data only to AT, Open-Meteo (+ its place search), Finnhub, Spotify, ntfy.sh and raw.githubusercontent.com (the data branch). **Adding a new outside service means adding its host to `connect-src`**, or it fails silently. Inline styles are allowed.
 - The phone remote's script lives in `js/remote.js`; the QR library is vendored at `js/vendor/qrcode.min.js` (davidshimjs, MIT, byte-identical to upstream). No code is loaded from other servers.
 - Workflow: actions pinned to commit SHAs, npm packages exact (`cheerio@1.2.0 sharp@0.35.6`) with `--ignore-scripts`. Bump deliberately.
 - Outside text is always escaped (`esc`). `tests/tools/xss.py` poisons every feed and data file with HTML/script payloads (must print `xss hits 0`); `csp.py` runs the page, Settings, QR, night and away screens and the remote under the CSP (must print `csp violations 0`).
@@ -66,7 +67,7 @@ Read this first. It replaces re-reading old chats.
 1. `git fetch && git checkout -B <branch> origin/main`
 2. Edit; `node --check` any changed .mjs; run the checks below.
 3. Push, open a PR with `gh api`, squash-merge. Commits end with the session's Co-Authored-By/Claude-Session lines; PR bodies with the 🤖 line.
-4. For data-script changes, wait for the next loop and confirm `data/*.json` on origin/main.
+4. For data-script changes, wait for the next loop and confirm the files on the data branch: `git fetch origin data && git show origin/data:data/heartbeat.json`.
 
 ## Testing (`tests/tools/`, Python + Playwright Chromium; screenshots go to `$OUT`, default /tmp/glance-shots)
 | Command (run inside tests/tools) | Checks |
@@ -100,6 +101,8 @@ Read this first. It replaces re-reading old chats.
 - Away + home days (2B): `awayNow()` (media.js) = weekdays cmOff → `awayEnd` (default 16:30), LS `away` on by default; uses the night screen with `#nite.away` (sky gradient, white clock, no stars/rain/sound, no rain timer). `#nhd` "I'm home today" sets LS `homeDay`; `leaveTo` date = home days through that date. `homeDay()` turns off away, the commute layout (`dpKey`) and the wake moment.
 - Night screen shows tomorrow's leave time (`#nlv`) from `nowTomorrow()` (6B).
 - Pin/swipe (7A+B): hold a card 600 ms → `NOW.pin` 1 h (hold again unpins); swipe the lead >90 px → `NOW.skip` 30 min, next of `nowLeads()` takes over. `.ntst` toast 2.4 s. Landscape only.
+- Public holidays (12 Dec 2026): `nzHolidays(y)`/`isHoliday(ds)` in core.js (NZ national, Mondayised, Easter computed, Matariki table to 2038, Auckland Anniversary = Monday nearest 29 Jan). A holiday is a home day (`homeDay()`), and `nowTomorrow()` skips holidays and leave days. Extend `MATARIKI` before 2039.
+- Weather location: `WXL()` (sky.js) = Settings › Widgets "Weather for" (LS `wxPlace/wxLat/wxLon/wxName`, looked up with Open-Meteo geocoding, NZ only) → else the home stop's area (stopPos rounded to 2 dp) → else central Auckland. Sun times use it too.
 - Silas (PC, `C:\Silas\info.py`) reads glanceos.json (stop, routes, walk; 1 h cache, read-only, config.json fallback, `bus.glanceos_sync:false` turns it off). Backup `info.before-glanceos.py`. "Add this (song) to my playlist" → current track into "Harry's songs" (`music.add_current_to_playlist`, skips duplicates; `spotify.add_playlist` in config.json changes it; "add this to <playlist name>" works for any of your playlists). Needed new scopes playlist-modify-*: Spotify asks to Agree once. Backups `*.before-playlist.py`.
 
 ## Open items (Dec 2026)
@@ -109,4 +112,5 @@ Read this first. It replaces re-reading old chats.
 - Cycle 1 Foundations shipped 11 Dec 2026: file split, tokens.css, sw.js, glanceos.json, heartbeat + System section, Leave now looks 2 h ahead. Next: move Apple system colours onto tokens; `flag('name')` reads `glanceos.json` flags.
 - GlanceOS brand shipped 11 Dec 2026 (icons, name, fonts, tokens in `:root`). Colours are still mostly Apple system colours; moving them onto tokens is Cycle 1 work.
 - Transport news: Atom feeds (Stuff) now parsed; watch the `transport:` log lines.
-- Data freshness: page fetches `data/*.json?t=<bucket>` to skip the Pages CDN cache (max-age 600).
+- Data freshness: page fetches `DATA+'x.json?t=<bucket>'` (raw.githubusercontent max-age 300). Valorant change check uses the ETag or the file's first 48 chars (its `updated` time).
+- Stop out of the public file: step 1 shipped 12 Dec 2026 (core.js copies the stop into the iPad's localStorage). Step 2 (remove `stop` from glanceos.json and `GOS` default, Settings placeholder "Stop code", tests set LS `stop`) scheduled after the next 4am reload.

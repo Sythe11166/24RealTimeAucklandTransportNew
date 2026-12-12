@@ -14,7 +14,27 @@ const LS={g(k,d=''){try{return localStorage.getItem(k)??d}catch(e){return d}},s(
 try{Object.keys(localStorage).filter(k=>k.startsWith('as_')||k==='n_silas').forEach(k=>localStorage.removeItem(k))}catch(e){}
 /* glanceos.json: public, non-secret defaults (stop, routes, walk, flags). Your own Settings always win; keys never live there */
 const GOS={stop:'8274',routes:'24R,24B',walk:'4',offline:true,flags:{}};
+/* NZ public holidays plus Auckland Anniversary, as observed (Mondayised). Worked out, not fetched: a day off counts as a home day.
+   Matariki dates come from the Te Kāhui o Matariki Public Holiday Act schedule. */
+const MATARIKI={2026:'07-10',2027:'06-25',2028:'07-14',2029:'07-06',2030:'06-21',2031:'07-11',2032:'07-02',2033:'06-24',2034:'07-07',2035:'06-29',2036:'07-18',2037:'07-10',2038:'06-25'};
+const HOL={};
+function nzHolidays(y){if(HOL[y])return HOL[y];const S=new Set(),d=(m,dd)=>new Date(Date.UTC(y,m-1,dd)),k=t=>t.toISOString().slice(0,10),add=(t,n)=>new Date(t.getTime()+n*864e5),dow=t=>t.getUTCDay();
+  const mon=t=>dow(t)===6?add(t,2):dow(t)===0?add(t,1):t;                       /* Waitangi, Anzac: a weekend day moves to Monday */
+  const pair=(a,b)=>{const A=dow(a),B=dow(b);                                     /* Christmas + Boxing, 1 + 2 January */
+    if(A===6){S.add(k(add(a,2)));S.add(k(add(b,2)))}else if(A===5){S.add(k(a));S.add(k(add(b,2)))}else if(A===0){S.add(k(add(a,2)));S.add(k(b))}else{S.add(k(a));S.add(k(b))}};
+  pair(d(1,1),d(1,2));pair(d(12,25),d(12,26));S.add(k(mon(d(2,6))));S.add(k(mon(d(4,25))));
+  const a=y%19,b=Math.floor(y/100),c=y%100,e=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,i=Math.floor(c/4),l=(32+2*(b%4)+2*i-e-c%4)%7,m=Math.floor((a+11*e+22*l)/451),
+    em=Math.floor((e+l-7*m+114)/31),ed=(e+l-7*m+114)%31+1,easter=d(em,ed);S.add(k(add(easter,-2)));S.add(k(add(easter,1)));   /* Good Friday, Easter Monday */
+  const nth=(mo,n)=>{let t=d(mo,1);while(dow(t)!==1)t=add(t,1);return add(t,7*(n-1))};S.add(k(nth(6,1)));S.add(k(nth(10,4)));   /* King's Birthday, Labour Day */
+  const j=d(1,29),off=[1,0,-1,-2,-3,3,2][dow(j)];S.add(k(add(j,off)));                                                            /* Auckland Anniversary: the Monday nearest 29 January */
+  if(MATARIKI[y])S.add(y+'-'+MATARIKI[y]);return HOL[y]=S}
+const isHoliday=ds=>nzHolidays(+ds.slice(0,4)).has(ds);
+/* where the data loop's files live: on GitHub Pages, the repo's "data" branch (read straight from GitHub, so the data loop never
+   commits to the main branch); anywhere else (tests, a local copy), the data/ folder next to the page */
+const DATA=/\.github\.io$/.test(location.hostname)?'https://raw.githubusercontent.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/data/data/':'data/';
+const dataUrl=p=>typeof p==='string'&&p.startsWith('data/')?DATA+p.slice(5):p;
 const flag=k=>!!(GOS.flags&&GOS.flags[k]);
+if(!LS.g('stop'))LS.s('stop',GOS.stop);   /* keep your stop on this iPad: the public settings file stops carrying it */
 const cfg=()=>({at:LS.g('at'),fh:LS.g('fh'),walk:LS.g('walk',GOS.walk),stop:LS.g('stop',GOS.stop),routes:LS.g('routes',GOS.routes)});
 const SRC={weather:{n:'Weather'},bus:{n:'Bus times'},stocks:{n:'Stocks'},news:{n:'News'},valorant:{n:'Valorant data'},loop:{n:'Data loop'}};
 const srcOk=k=>{const x=SRC[k];x.ok=Date.now();x.bad=0;x.msg=''},srcBad=(k,m)=>{const x=SRC[k];if(!x.bad)x.bad=Date.now();x.msg=m};

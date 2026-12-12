@@ -24,20 +24,38 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save --no-package-lock --ignore-scripts cheerio@1.2.0 sharp@0.35.6
-      - name: Scrape in a loop (every ~60s while live or starting soon, else every 5 min)
+      # The data lives on its own "data" branch as ONE commit that is replaced each time, so the main branch only ever
+      # holds code (no thousands of data commits) and the repo doesn't grow. The page reads it from raw.githubusercontent.com.
+      - name: Get the latest data from the data branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q --depth=1 origin data:refs/remotes/origin/data
+          git worktree add -q --detach ../pub origin/data
+          mkdir -p data && cp -r ../pub/data/. data/
+      - name: Scrape in a loop (every ~60s while live or starting soon, else every 5 min)
+        run: |
           END=$((SECONDS+1380))
+          LAST=$(git -C ../pub rev-parse HEAD^{tree})
+          publish() {
+            rm -rf ../pub/data && mkdir -p ../pub/data
+            for f in valorant.json newsimg.json yt.json heartbeat.json; do [ -e "data/$f" ] && cp "data/$f" ../pub/data/; done
+            [ -d data/logos ] && cp -r data/logos ../pub/data/
+            git -C ../pub add -A
+            T=$(git -C ../pub write-tree)
+            [ "$T" = "$LAST" ] && return 0
+            C=$(git -C ../pub commit-tree "$T" -m "Latest data")
+            git -C ../pub push -qf origin "$C:refs/heads/data" && LAST=$T || echo 'publish failed, will retry next loop'
+          }
           while true; do
+            git pull -q --ff-only || echo 'could not update the code, carrying on'
             V=ok; N=ok; Y=ok; B=ok
             node scripts/valorant.mjs || { V=fail; echo 'scrape failed, will retry'; }
             node scripts/newsimg.mjs || { N=fail; echo 'news images failed, will retry'; }
             node scripts/yt.mjs || { Y=fail; echo 'videos failed, will retry'; }
             node scripts/brand.mjs || { B=fail; echo 'brand icon failed'; }
             node scripts/heartbeat.mjs valorant=$V news=$N videos=$Y brand=$B || echo 'heartbeat failed'
-            git add data/valorant.json; for f in data/newsimg.json data/logos data/yt.json data/heartbeat.json icons/spotify.png; do [ -e "$f" ] && git add "$f"; done
-            git diff --cached --quiet || (git commit -m "Update Valorant data" && git pull --rebase -q && git push -q) || echo 'push failed, will retry next loop'
+            publish
             WAIT=$(node -e "try{const j=require('./data/valorant.json'),n=Date.now();const L=[...(j.live||[]),...(j.xl||[])],U=[...(j.upcoming||[]),...(j.xu||[])];console.log(L.length||U.some(m=>m.ts-n<30*60000&&m.ts-n>-36e5)?60:300)}catch{console.log(300)}")
             [ $((SECONDS+WAIT+60)) -lt $END ] || break
             sleep $WAIT

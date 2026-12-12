@@ -1,1 +1,7 @@
 __pycache__/
+# the data loop's files live on the "data" branch (see .github/workflows/valorant.yml); test copies are in tests/fixtures/data
+data/valorant.json
+data/newsimg.json
+data/yt.json
+data/heartbeat.json
+data/logos/

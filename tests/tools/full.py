@@ -1,5 +1,6 @@
 import os as _os
 ROOT=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..'))+'/'
+FX=lambda p:('tests/fixtures/'+p) if p.startswith('data/') and _os.path.exists(ROOT+'tests/fixtures/'+p) else p   # the data loop's files: test copies
 OUT=_os.environ.get('OUT','/tmp/glance-shots');_os.makedirs(OUT,exist_ok=True)
 HERE=_os.path.dirname(_os.path.abspath(__file__))
 import asyncio, os, json
@@ -13,7 +14,7 @@ async def page(p,w,h,ls):
     async def hdl(r):
         u=r.request.url
         if u.startswith('https://ipad.test/'):
-            path=ROOT+u.split('https://ipad.test/')[1].split('?')[0]
+            path=ROOT+FX(u.split('https://ipad.test/')[1].split('?')[0])
             if os.path.exists(path): await r.fulfill(path=path); return
         await r.abort()
     await pg.route('**/*',hdl)

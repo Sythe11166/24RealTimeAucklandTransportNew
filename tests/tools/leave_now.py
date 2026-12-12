@@ -1,5 +1,6 @@
 import os as _os
 ROOT=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..'))+'/'
+FX=lambda p:('tests/fixtures/'+p) if p.startswith('data/') and _os.path.exists(ROOT+'tests/fixtures/'+p) else p   # the data loop's files: test copies
 OUT=_os.environ.get('OUT','/tmp/glance-shots');_os.makedirs(OUT,exist_ok=True)
 HERE=_os.path.dirname(_os.path.abspath(__file__))
 import asyncio
@@ -10,7 +11,7 @@ async def main():
     async def h(r):
       u=r.request.url
       if u.startswith('https://ipad.test/'):
-        pth=ROOT+u.split('https://ipad.test/')[1].split('?')[0]
+        pth=ROOT+FX(u.split('https://ipad.test/')[1].split('?')[0])
         import os as _o
         await (r.fulfill(path=pth) if _o.path.exists(pth) else r.fulfill(status=404,body='')) ;return
       await r.abort()

@@ -59,7 +59,7 @@ function nwBg(n){const P=imgOf(n);const L=[...$('nwbg').children],cur=L.find(x=>
     im.onload=()=>show(key,nx=>{nx.style.backgroundImage='url("'+src.replace(/"/g,'%22')+'")';const bl=P.b!=null?P.b:.5;nx.style.setProperty('--nt',Math.min(.68,Math.max(.2,.2+(bl-.3)*.85)).toFixed(2));nwFrost(nx,im);$('nw').classList.remove('cv');$('nw').classList.add('img')});
     im.onerror=next;im.src=src};
   next()}
-async function newsImg(){try{const r=await fetch('data/newsimg.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};NW.trA=Array.isArray(j&&j.tr)?j.tr:null;D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo'}}catch(e){}}
+async function newsImg(){try{const r=await fetch(DATA+'newsimg.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};NW.trA=Array.isArray(j&&j.tr)?j.tr:null;NW.rnzA=Array.isArray(j&&j.rnz)?j.rnz:NW.rnzA;D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo'}}catch(e){}}
 rotor('nw','nb','nd',nwCard,18000,{tr:'tr-flip',show:n=>{nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
 $('vg').addEventListener('click',e=>{
   if(e.target.closest('#vgm')){e.stopPropagation();navOpen('home');return}
@@ -76,16 +76,10 @@ $('vg').addEventListener('click',e=>{
   const r=e.target.closest('[data-rid]');if(r){TK.man=r.dataset.rid;delete TK.dis[TK.man];valRender();return}
   if(!TK.busy)step('vg',1)});
 $('nw').onclick=e=>{if(!e.target.closest('a'))step('nw',1)};$('q').onclick=()=>{qOff++;quote(true)};
-const FEEDS=['https://www.rnz.co.nz/rss/national.xml','https://www.rnz.co.nz/rss/world.xml','https://www.rnz.co.nz/rss/business.xml','https://www.rnz.co.nz/rss/political.xml','https://www.rnz.co.nz/rss/ldr.xml'];
 const clean=h=>{const t=document.createElement('textarea');t.innerHTML=String(h||'').replace(/<[^>]*>/g,' ');return t.value.replace(/\s+/g,' ').trim()};
 const blurb=s=>{s=clean(s);if(s.length<=240)return s;const c=s.slice(0,240),i=Math.max(c.lastIndexOf('. '),c.lastIndexOf('? '));return i>110?c.slice(0,i+1):c.replace(/\s+\S*$/,'')+'…'};
-const pdate=s=>/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(s||'')?new Date(s.replace(' ','T')+'Z'):new Date(s);
+const pdate=s=>typeof s==='number'?new Date(s):/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(s||'')?new Date(s.replace(' ','T')+'Z'):new Date(s);
 const ago=d=>{const m=Math.round((Date.now()-d)/6e4);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
-async function feed(u){
-  const j=await(await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u))).json();
-  if(j.status!=='ok')throw new Error('feed '+(j.message||'error'));
-  return j.items.map(i=>({t:i.title,d:i.description||i.content,l:i.link,p:i.pubDate}));
-}
 /* RNZ stories with a Valorant story slipped in after every third one */
 const TK={lv:null,on:false,out:0,busy:0,seen:0,man:null,dis:{},exp:0,pm:{}};
 /* sections (each can be switched off in Settings > Widgets): RNZ, with a transit story and a Valorant story slipped in after every third */
@@ -112,8 +106,8 @@ async function transitNews(rnzAll){
 }
 async function news(){
   try{
-    const [fs]=await Promise.all([Promise.allSettled(FEEDS.map(f=>feed(f))),newsImg()]);
-    let it=fs.flatMap((r,i)=>r.status==='fulfilled'?r.value.map(x=>({...x,cat:(/rss\/(\w+)\.xml/.exec(FEEDS[i])||[])[1]})):[]);if(!it.length)throw new Error('feeds unreachable');
+    /* RNZ's stories are read by the data loop (with the photos), so the iPad talks to no third-party news service */
+    await newsImg();let it=(NW.rnzA||[]).map(x=>({t:x.t,d:x.d,l:x.l,p:x.p,cat:x.c}));if(!it.length)throw new Error('waiting for the news data');
     D['news stories']=it.length;
     if(pgOn('nw','tr'))transitNews(it).then(T=>{NW.tr=T;newsRender()}).catch(e=>{D['transit news']='failed: '+e.message});
     const seen=new Set(),today=F5.format(new Date());

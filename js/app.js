@@ -38,7 +38,7 @@ function stpSync(s){const t=$(s.dataset.t),v=Math.min(+s.dataset.max,Math.max(+s
 document.querySelectorAll('.st-stp').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=$(s.dataset.t);t.value=(+t.value||0)+ +b.dataset.d;stpSync(s);t.dispatchEvent(new Event('change',{bubbles:true}))}));
 const stConn=()=>[LS.g('at'),LS.g('fh'),LS.g('stop',GOS.stop),LS.g('routes',GOS.routes),LS.g('walk',GOS.walk)].join('|');
 function loadSet(){const c=cfg(),set=(id,v)=>{$(id).value=v},chk=(id,v)=>{$(id).checked=v};
-  set('k1',c.at);set('k3',c.fh);set('k4',c.stop);set('k5',c.routes);set('k7',c.walk);set('k8',LS.g('dimOn','22:00')||LS.g('dimOn0','22:00'));set('k24',LS.g('vfilt','vct'));set('k9',LS.g('dimOff','05:30'));set('k12',LS.g('cmOn','06:30'));set('k13',LS.g('cmOff','09:00'));set('k30',LS.g('busUsual',''));set('k31',LS.g('off',''));set('k10',LS.g('vfav',''));set('k11',LS.g('vreg',''));set('k14',LS.g('vfocus','1'));
+  set('k1',c.at);set('k3',c.fh);set('k4',c.stop);set('k5',c.routes);set('k7',c.walk);set('k8',LS.g('dimOn','22:00')||LS.g('dimOn0','22:00'));set('k24',LS.g('vfilt','vct'));set('k9',LS.g('dimOff','05:30'));set('k12',LS.g('cmOn','06:30'));set('k13',LS.g('cmOff','09:00'));set('k30',LS.g('busUsual',''));set('k31',LS.g('off',''));set('k34',LS.g('wxPlace',''));wxlNote();set('k10',LS.g('vfav',''));set('k11',LS.g('vreg',''));set('k14',LS.g('vfocus','1'));
   chk('c_n',!!LS.g('dimOn','22:00'));$('stncx').classList.toggle('off',!$('c_n').checked);chk('c_aw',LS.g('away','1')==='1');$('stawx').classList.toggle('off',!$('c_aw').checked);set('k32',LS.g('awayEnd','16:30'));set('k33',LS.g('leaveTo',''));
   set('c_nr',LS.g('nrain','wx'));set('c_nb',LS.g('nbr','50'));chk('c_dyn',LS.g('eco','1')!=='1');chk('c_fx',LS.g('fx','0')==='1');
   document.querySelectorAll('.pgck').forEach(x=>{x.checked=pgOn(x.dataset.c,x.dataset.p)});set('rs_wx',rms('wx',12000)/1000);set('rs_nw',rms('nw',18000)/1000);set('rs_tmo',rms('tmo',12000)/1000);set('k20',LS.g('binDay','-1'));set('k21',LS.g('binF_rec',LS.g('binRec','2')));set('k25',LS.g('binF_rub','1'));set('k26',LS.g('binA_rub',''));set('k27',LS.g('binF_food','0'));set('k28',LS.g('binF_gar','0'));set('k29',LS.g('binA_gar',''));set('k22',LS.g('binRecDate',''));set('k23',LS.g('spId',''));spStatus();chk('c_q',LS.g('cardq','1')!=='0');
@@ -46,7 +46,7 @@ function loadSet(){const c=cfg(),set=(id,v)=>{$(id).value=v},chk=(id,v)=>{$(id).
   document.querySelectorAll('.st-seg').forEach(s=>segSync(s,true));document.querySelectorAll('.st-stp').forEach(stpSync);stSnap=stConn();stDot()}
 function commit(){clearTimeout(stT);const g=id=>$(id).value,on=id=>$(id).checked?'1':'0';
   LS.s('at',g('k1').trim());LS.s('fh',g('k3').trim());LS.s('stop',g('k4').trim()||GOS.stop);LS.s('routes',g('k5'));LS.s('walk',g('k7').trim()||'4');
-  const f=g('k8')||'22:00';LS.s('dimOn',$('c_n').checked?f:'');LS.s('dimOn0',f);LS.s('dimOff',g('k9'));LS.s('cmOn',g('k12')||'06:30');LS.s('cmOff',g('k13')||'09:00');if(LS.g('busUsual','')!==(g('k30')||'')){LS.s('busUsual',g('k30')||'');NOW.tom=null;NOW.tomAt=0}if(LS.g('off','')!==(g('k31')||'').trim()){LS.s('off',(g('k31')||'').trim());OFF.rows=null;OFF.code='';safe('Bus',buses)}LS.s('away',$('c_aw').checked?'1':'0');LS.s('awayEnd',g('k32')||'16:30');LS.s('leaveTo',g('k33')||'');safe('Now',nowApply);dpApply();dimCalc();LS.s('vfav',g('k10').trim());LS.s('vreg',g('k11'));LS.s('vfocus',g('k14')||'1');if(LS.g('vfilt','vct')!==(g('k24')||'vct')){LS.s('vfilt',g('k24')||'vct');VAL.etag='';safe('Valorant',valData)};
+  const f=g('k8')||'22:00';LS.s('dimOn',$('c_n').checked?f:'');LS.s('dimOn0',f);LS.s('dimOff',g('k9'));LS.s('cmOn',g('k12')||'06:30');LS.s('cmOff',g('k13')||'09:00');if(LS.g('busUsual','')!==(g('k30')||'')){LS.s('busUsual',g('k30')||'');NOW.tom=null;NOW.tomAt=0}if(LS.g('off','')!==(g('k31')||'').trim()){LS.s('off',(g('k31')||'').trim());OFF.rows=null;OFF.code='';safe('Bus',buses)}if((g('k34')||'').trim()!==LS.g('wxPlace',''))wxPlace((g('k34')||'').trim());LS.s('away',$('c_aw').checked?'1':'0');LS.s('awayEnd',g('k32')||'16:30');LS.s('leaveTo',g('k33')||'');safe('Now',nowApply);dpApply();dimCalc();LS.s('vfav',g('k10').trim());LS.s('vreg',g('k11'));LS.s('vfocus',g('k14')||'1');if(LS.g('vfilt','vct')!==(g('k24')||'vct')){LS.s('vfilt',g('k24')||'vct');VAL.etag='';safe('Valorant',valData)};
   if(LS.g('nrain','wx')!==(g('c_nr')||'wx')){LS.s('nrain',g('c_nr')||'wx');DM.sig='';if(DM.on)niteSky()}LS.s('nbr',g('c_nb')||'50');if(DM.on)niteRender();LS.s('eco',$('c_dyn').checked?'0':'1');LS.s('fx',on('c_fx'));
   /* widgets: pages per card (at least one stays on), page times, quote card */
   const trWas=pgOn('nw','tr');
@@ -120,7 +120,7 @@ const SYS={cfg:0,hb:null,sw:'Starting'};
 const sysCfg=()=>fetch('glanceos.json?t='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
   for(const k of ['stop','routes'])if(typeof j[k]==='string'&&j[k].trim())GOS[k]=j[k].trim();if(j.walk!=null&&isFinite(j.walk))GOS.walk=String(j.walk);
   if(typeof j.offline==='boolean')GOS.offline=j.offline;if(j.flags&&typeof j.flags==='object')GOS.flags=j.flags;SYS.cfg=Date.now()}).catch(()=>{});
-const sysBeat=()=>fetch('data/heartbeat.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SYS.hb=j;
+const sysBeat=()=>fetch(DATA+'heartbeat.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SYS.hb=j;
   const age=Math.round((Date.now()-Date.parse(j.t))/6e4),bad=Object.entries(j.res||{}).filter(([,v])=>v!=='ok').map(([k])=>k);
   if(!(age>=0))return;if(age>60)srcBad('loop','last ran '+dur(age)+' ago; check the GitHub Action');else if(bad.length)srcBad('loop',bad.join(', ')+' failed on the last pass');else srcOk('loop')}).catch(e=>srcBad('loop',e.message));
 /* offline: a service worker keeps the last good copy of the page and its data, so a Wi-Fi drop shows slightly old data instead of a blank screen.
@@ -140,3 +140,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){fxStop()}e
   const step=()=>{if(!b.isConnected)return;const n=done(),el=performance.now()-t0;p.style.transform='scaleX('+Math.min(1,.04+n/4*.96)+')';
     if(el>3200||(el>1600&&n>=3&&(!document.fonts||document.fonts.status==='loaded'))){p.style.transform='scaleX(1)';setTimeout(go,350)}else setTimeout(step,200)};
   setTimeout(step,400)})();
+
+/* Settings › Widgets › Weather for: a suburb name, looked up once with Open-Meteo's free place search (New Zealand only) */
+function wxlNote(t){const e=$('stwxl');if(!e)return;const L=WXL();e.textContent=t||(L.src==='set'?'Using '+LS.g('wxName',LS.g('wxPlace',''))+'.':L.src==='stop'?'Using the area around your bus stop. Type a suburb to change it.':'Using central Auckland until your bus stop is found.')}
+async function wxPlace(q){
+  if(!q){['wxPlace','wxLat','wxLon','wxName'].forEach(k=>localStorage.removeItem(k));wxlNote();weather();sunCalc();return}
+  wxlNote('Looking up '+q+'…');
+  try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&countryCode=NZ&name='+encodeURIComponent(q));const j=await r.json();
+    const x=(j.results||[]).sort((a,b)=>(b.admin1==='Auckland')-(a.admin1==='Auckland'))[0];
+    if(!x){wxlNote('Couldn\u2019t find '+q+'. Try the suburb name only.');return}
+    LS.s('wxPlace',q);LS.s('wxLat',String(Math.round(x.latitude*1000)/1000));LS.s('wxLon',String(Math.round(x.longitude*1000)/1000));LS.s('wxName',x.name+(x.admin1&&x.admin1!==x.name?', '+x.admin1:''));
+    wxlNote();weather();sunCalc()}catch(e){wxlNote('Couldn\u2019t look that up right now. Try again later.')}}
