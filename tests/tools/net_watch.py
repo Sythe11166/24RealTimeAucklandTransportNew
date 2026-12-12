@@ -21,17 +21,18 @@ async def main():
     pg=await b.new_page(service_workers='block',viewport={'width':1366,'height':1024},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.clock.install(time=datetime.datetime(2026,12,13,10,5,tzinfo=datetime.timezone(datetime.timedelta(hours=13))))  # Sunday
     await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(3000)
-    await pg.evaluate(STUB);await pg.evaluate("async()=>{await netCheck(true);NWX.plan=[{h:'Detour on Dominion Road: route 24B will not stop at Test Street',d:'',rt:['24B'],f:Date.now()+2*864e5+6*36e5,t:0}]}")
+    await pg.evaluate(STUB);await pg.evaluate("async()=>{await netCheck(true);NWX.plan=[{h:'Stops skipped: Routes 22N, 22R, 24B, 24R, 25B, 25L will not stop at Test Street',d:'',rt:['22N','22R','24B','24R','25B'],f:Date.now()+9*36e5,t:0},{h:'Detour: Route 24B - New Windsor Road closed between Blockhouse Bay Road and Tiverton Road',d:'',rt:['24B'],f:Date.now()+10*36e5,t:0}]}")
     await pg.wait_for_timeout(500)
     ch=await pg.evaluate("()=>NWX.ch");items=await pg.evaluate("()=>netItems()");base=await pg.evaluate("()=>Object.keys(JSON.parse(LS.g('netBase','{}')))")
     print('changes',json.dumps(ch));print('items',json.dumps(items),await pg.evaluate('()=>NWX.plan.length'));print('normal days learnt',base)
-    ok=any('24B' in c['t'] and 'fewer trips' in c['t'] and c['to']!=c['from'] for c in ch) and any('starts later' in c['t'] for c in ch) and items[0]['k']=='al' and set(base)>={'wk','su'}
+    ok=any('24B' in c['t'] and 'fewer trips' in c['t'] and c['to']!=c['from'] for c in ch) and any('starts later' in c['t'] for c in ch) and items[0]['k']=='al' and items[0]['ti'].startswith('Stops skipped on 24') and set(base)>={'wk','su'}
     # the card, short then tall
     await pg.evaluate("()=>{SP.now=null;YT.v=[];LS.s('binDay','-1');IS.W&&(IS.W.dd=null);RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(1500)
     shown=await pg.evaluate("()=>$('tmo').dataset.pg");print('stack shows',shown,await pg.evaluate("()=>$('tmo').getBoundingClientRect().height"))
     await pg.evaluate(SETUP);aud=[a for a in await pg.evaluate(AUDIT) if 'sky' not in a.get('in','')];print('clipping',aud[:3])
     await pg.locator('#tmo').screenshot(path=OUT+'/net_tall.png')
     await pg.set_viewport_size({'width':1112,'height':834});await pg.evaluate("()=>{document.querySelector('#app').dataset.dp='day';refitAll&&refitAll();RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(1200);await pg.locator('#tmo').screenshot(path=OUT+'/net_l2.png')
+    await pg.set_viewport_size({'width':1106,'height':829});await pg.evaluate("()=>{refitAll&&refitAll();RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(1200);await pg.locator('#tmo').screenshot(path=OUT+'/net_1106.png');print('rows shown 1106',await pg.evaluate("()=>[...document.querySelectorAll('#tmo .nit')].filter(r=>!r.hidden).length"),await pg.evaluate("()=>{const c=document.querySelector('#tmo .stc.net');return c&&[c.scrollHeight,c.clientHeight]}"))
     await pg.set_viewport_size({'width':1194,'height':834});await pg.evaluate("()=>{NWX.plan=[];refitAll&&refitAll();RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(1200);await pg.locator('#tmo').screenshot(path=OUT+'/net_one.png')
     await pg.set_viewport_size({'width':1024,'height':1366});await pg.evaluate("()=>{refitAll&&refitAll();RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(1200);await pg.locator('#tmo').screenshot(path=OUT+'/net_p.png')
     aud=[a for a in await pg.evaluate(AUDIT) if 'sky' not in a.get('in','')];print('clipping portrait',aud[:3])
