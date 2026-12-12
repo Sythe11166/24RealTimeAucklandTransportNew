@@ -81,7 +81,7 @@ const oldTp = Object.fromEntries([...(old.upcoming || []), ...(old.xu || []), ..
 }
 const strip = ({ live, v, ...m }) => m;
 const list = listAll.filter(m => m.v), pastList = pastAll.filter(m => m.v);
-// other (non-VCT) matches: lighter, no per-map detail, only shown when the dashboard asks for All
+// other (non-VCT) matches: shown when the dashboard asks for All; live ones get full detail, upcoming and results stay light
 const xl = listAll.filter(m => !m.v && m.live).slice(0, 4).map(strip);
 const xu = listAll.filter(m => !m.v && !m.live && m.ts && m.ts > Date.now() - 2 * 6e4 && !isTbd(m.a) && !isTbd(m.b)).sort((x, y) => x.ts - y.ts).slice(0, 10).map(strip);
 const xr = pastAll.filter(m => !m.v && !isTbd(m.a) && !isTbd(m.b) && m.sa !== '' && m.sb !== '').slice(0, 8).map(strip);
@@ -230,8 +230,9 @@ async function fetchMatch(path, live, sa, sb) {
 }
 const evlogos = { ...(old.evlogos || {}) };
 const oldRes = Object.fromEntries((old.results || []).map(m => [m.id, m]));
-const oldLive = Object.fromEntries((old.live || []).map(m => [m.id, m]));
-for (const m of live) {
+const oldLive = Object.fromEntries([...(old.live || []), ...(old.xl || [])].map(m => [m.id, m]));
+// full live detail (maps, rounds, players) for VCT and non-VCT live matches alike
+for (const m of [...live, ...xl]) {
   try { let x; try { x = await fetchMatch(m.url.replace(BASE, ''), true, m.sa, m.sb); } catch (e1) { await sleep(2500); x = await fetchMatch(m.url.replace(BASE, ''), true, m.sa, m.sb); } const { evl, fsc, ...r } = x; if (evl) evlogos[m.ev] = evl; Object.assign(m, r); if (m.vt && !m.vt.length) delete m.vt; }
   catch (e) { console.log('LIVE DETAIL FAILED, showing older map data for', m.a, 'v', m.b, '-', e.message); const o = oldLive[m.id]; if (o) { for (const k of ['mp', 'pl', 'plm', 'nk', 'rd', 'rdm', 'bo', 'vt', 'h2h', 'evu', 'tg', 'sm', 'tid']) if (o[k] !== undefined) m[k] = o[k]; } }
   await sleep(600);
