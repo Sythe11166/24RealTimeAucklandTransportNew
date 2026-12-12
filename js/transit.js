@@ -43,6 +43,21 @@ async function timetable(){
   D['timetable rows']=ST.rows.length;D['timetable trip ids']=ST.rows.some(r=>r.trip)?'yes':'no';
   ST.t=Date.now();return ST.rows;
 }
+/* where you get off (Settings › Bus): one timetable read for that stop, kept 10 minutes, gives every trip's stop number and arrival time there,
+   so the stop count and "off at" time need no lookups per trip. A long ride is fine: it is a count and a time, never a dot per stop */
+const OFF={id:null,code:'',name:'',rows:null,t:0};
+async function offTT(){const code=String(LS.g('off','')||'').trim();if(!code){OFF.rows=null;return}
+  if(OFF.code!==code){OFF.code=code;OFF.id=null;OFF.rows=null}
+  const nowS=Date.now()/1000;if(OFF.rows&&Date.now()-OFF.t<6e5&&Object.values(OFF.rows).some(r=>r.at>nowS+5400))return;
+  if(!OFF.id){const j=await first(['/gtfs/v3/stops?filter[stop_code]='+encodeURIComponent(code)],j=>rows(j).length),d=rows(j)[0],a=d.attributes||d;
+    OFF.id=a.stop_id||d.id;OFF.name=tc(String(a.stop_name||'').replace(/\s*\(?stop\s*\d+\)?\s*$/i,''))}
+  const p=aklParts(),hr=Math.floor(nowMin()/60),date=p.year+'-'+p.month+'-'+p.day,mid=Date.now()/1000-nowMin()*60,u=Date.UTC(+p.year,+p.month-1,+p.day);
+  const j=await at('/gtfs/v3/stops/'+encodeURIComponent(OFF.id)+'/stoptrips?filter[date]='+date+'&filter[start_hour]='+hr+'&filter[hour_range]=4'),o={};
+  rows(j).forEach(r=>{const a=r.attributes||r,s=secs(a.arrival_time||a.departure_time),tid=a.trip_id||(r.relationships&&r.relationships.trip&&r.relationships.trip.data&&r.relationships.trip.data.id),sd=a.service_date,
+    off=/^\d{4}-\d\d-\d\d/.test(sd||'')?(Date.UTC(+sd.slice(0,4),+sd.slice(5,7)-1,+sd.slice(8,10))-u)/1000:0;if(tid&&s!=null&&a.stop_sequence!=null)o[String(tid)]={seq:+a.stop_sequence,at:mid+off+s}});
+  OFF.rows=o;OFF.t=Date.now();D['off stop']=OFF.id+' ('+OFF.name+'), '+Object.keys(o).length+' trips'}
+/* this bus at your get-off stop: {n: stops, at: arrival (with today's delay), name} or null */
+function offFor(b){const o=b&&b.trip&&OFF.rows&&OFF.rows[b.trip];if(!o||b.seq==null||o.seq<=b.seq)return null;return{n:o.seq-b.seq,at:o.at+(b.late||0),name:OFF.name}}
 const PERSON='<svg viewBox="0 0 12 16"><circle cx="6" cy="4" r="3"/><path d="M0 16v-3a6 6 0 0 1 12 0v3z"/></svg>';
 const SEAT=[['Empty',0,'e'],['Seats free',1,'a'],['Few seats',2,'b'],['Standing room',3,'c'],['Very full',4,'d'],['Full',4,'f'],['Full',4,'f']];
 const LIVEIC='<svg class="lvi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="Live"><path class="a1" d="M2.5 8a5.5 5.5 0 0 1 5.5 5.5"/><path class="a2" d="M2.5 3.25a10.25 10.25 0 0 1 10.25 10.25"/><circle cx="2.5" cy="13.5" r="1.75" fill="currentColor" stroke="none"/></svg>';
@@ -151,7 +166,7 @@ async function buses(){
   try{
     if(!stopPos||stopPos.code!==c.stop){await findStop();ST.rows=null}
     const want=c.routes.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
-    const tt=await timetable();await Promise.all(want.map(routeName));
+    const tt=await timetable();await Promise.all(want.map(routeName));try{await offTT()}catch(e){D['off stop']=e.message}
     const now=Date.now()/1000,win=tt.filter(r=>(!want.length||want.includes(r.route))&&r.at>now-1800&&r.at<now+7500).sort((a,b)=>a.at-b.at);
     const ids=[...new Set(win.filter(r=>r.trip).map(r=>r.trip))].slice(0,12);
     const R=ids.length?await rtTrips(ids):{};
@@ -161,7 +176,7 @@ async function buses(){
       if(l&&l.gone)return;
       if(l)live++;
       const exp=t.at+(l?l.d:0);if(exp<now-60||exp>now+7200)return;
-      rowsOut.push({route:t.route,trip:t.trip,sched:t.at,exp,head:t.head,live:!!l,late:l?l.d:null,away:l?l.away:null})});
+      rowsOut.push({route:t.route,trip:t.trip,seq:t.seq,sched:t.at,exp,head:t.head,live:!!l,late:l?l.d:null,away:l?l.away:null})});
     rowsOut.sort((a,b)=>a.exp-b.exp);
     const shown=rowsOut.slice(0,2),V=await vehFor(shown.filter(r=>r.live&&r.trip).map(r=>r.trip));
     shown.forEach(r=>{r.v=V[r.trip]||V['~'+rtSeq(r.trip)]||null});

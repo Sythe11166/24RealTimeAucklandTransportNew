@@ -7,6 +7,9 @@ import asyncio,os,re,json,time,datetime
 def nz(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=13)))
 def at_resp(path):
   n=nz()
+  if '/gtfs/v3/stops?' in path and re.search(r'stop_code(%5D|\])=7001',path): return {'data':[{'type':'stops','id':'7001-1','attributes':{'stop_id':'7001-1','stop_code':'7001','stop_name':'Customs Street West Stop 7001'}}]}
+  if '/stops/7001-1/stoptrips' in path:   # where you get off: 23 stops on, 34 min later
+    return {'data':[{'type':'stoptrips','id':'o%d'%k,'attributes':{'trip_id':'trip%d-2024'%k,'stop_sequence':35,'arrival_time':(n+datetime.timedelta(minutes=38+k*9)).strftime('%H:%M:%S'),'service_date':n.strftime('%Y-%m-%d')}} for k in range(12)]}
   if '/gtfs/v3/stops?' in path: return {'data':[{'type':'stops','id':'8274-20241105','attributes':{'stop_id':'8274-20241105','stop_code':'8274','stop_lat':-36.887,'stop_lon':174.745,'stop_name':'Roseville Street'}}]}
   if '/routes' in path: return {'data':[{'attributes':{'route_long_name':'BRITOMART TO NEW LYNN'}}]}
   if '/stoptrips' in path:
@@ -40,7 +43,7 @@ async def main():
       pg=await b.new_page(service_workers='block',viewport={'width':w,'height':hh});errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e)))
       await pg.route('**/*',route);await pg.goto('https://ipad.test/index.html')
-      ls={'at':'x','dimOn':''};ls.update({'cmOn':'00:00','cmOff':'23:59'} if mode=='am' else {'cmOn':'05:00','cmOff':'05:01'})
+      ls={'at':'x','dimOn':'','off':os.environ.get('OFF','7001')};ls.update({'cmOn':'00:00','cmOff':'23:59'} if mode=='am' else {'cmOn':'05:00','cmOff':'05:01'})
       await pg.evaluate("o=>{for(const k in o)localStorage.setItem(k,o[k])}",ls);await pg.reload();await pg.wait_for_timeout(9000)
       print(lab,mode,'pageerrors',errs[:4])
       print(' ERRS',await pg.evaluate("()=>JSON.stringify((typeof ERRS!=='undefined'?ERRS:[]).map(e=>[e.w,String(e.m||e.e||e.msg||'').slice(0,200)]))"))

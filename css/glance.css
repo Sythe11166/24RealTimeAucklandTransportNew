@@ -1406,3 +1406,8 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
   #tmo .yts{order:4;font-size:max(15px,min(5.6cqh,3.3cqw))}
   #tmo .ytdots{order:5}
 }
+/* where you get off: "off 4:25pm" under the stop name (grey when the bus is on time), stop count inside the bus pill */
+.lvl.ok{color:rgba(60,60,67,.6)}
+.lvbus s{text-decoration:none;font-weight:650;opacity:.9;white-space:nowrap}
+/* the "Off at" chip only when the journey timeline is hidden (narrow lead), so it is never said twice */
+@container (min-width:641px){.nch.noff{display:none}}

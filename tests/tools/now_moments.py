@@ -50,7 +50,7 @@ async def main():
       for o,w,h in ORI:
         ctx=await b.new_context(service_workers='block',viewport={'width':w,'height':h},device_scale_factor=2)
         ms=int(t.timestamp()*1000)
-        init="try{localStorage.setItem('at','x');localStorage.setItem('cmOn','06:30');localStorage.setItem('cmOff','08:30');localStorage.setItem('vfilt','all');localStorage.setItem('dimOn','23:30');"+''.join(f"localStorage.setItem('{k}','{v}');" for k,v in ls.items())+"}catch(e){}"
+        init="try{localStorage.setItem('at','x');localStorage.setItem('cmOn','06:30');localStorage.setItem('cmOff','08:30');localStorage.setItem('vfilt','all');localStorage.setItem('dimOn','23:30');localStorage.setItem('off','7001');"+''.join(f"localStorage.setItem('{k}','{v}');" for k,v in ls.items())+"}catch(e){}"
         await ctx.add_init_script("(()=>{const off=%d-Date.now(),R=Date;class F extends R{constructor(...a){a.length?super(...a):super(R.now()+off)}static now(){return R.now()+off}};window.Date=F})();"%ms+init)
         def mk(body):
           async def route(r):
