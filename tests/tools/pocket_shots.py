@@ -38,6 +38,9 @@ async def main():
         over=await pg.evaluate("()=>[...document.querySelectorAll('.pg.on *,.tabs *')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width)return false;const cs=getComputedStyle(e);return r.right>innerWidth+.5||r.left<-.5||(e.scrollWidth>e.clientWidth+1&&cs.overflow!=='hidden'&&cs.textOverflow!=='ellipsis'&&!/^(svg|path|circle|rect)$/i.test(e.tagName))}).map(e=>(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className)||e.tagName)")
         if over:bad.append((w,name,over[:5]))
         await pg.screenshot(path=f'{OUT}/pocket-{w}-{name}.png',full_page=True)
+      if w==390:   # an older iPad that answers without a day, and a snapshot that failed
+        await pg.evaluate("s=>{PK=null;noPk=1;S=s;lastS=Date.now();tab('today');TH='';renderToday()}",ST);await pg.wait_for_timeout(300);await pg.screenshot(path=f'{OUT}/pocket-390-old.png')
+        await pg.evaluate("()=>{PK={v:2,at:Date.now(),k:'',err:'x is undefined'};TH='';renderToday()}");await pg.wait_for_timeout(300);await pg.screenshot(path=f'{OUT}/pocket-390-err.png')
       for t in ['rain','ipad']:
         await pg.evaluate("([t,s])=>{S=Object.assign({},s,{p:true,end:Date.now()+47*6e4});show();tab(t)}",[t,ST]);await pg.wait_for_timeout(400);await pg.screenshot(path=f'{OUT}/pocket-{w}-{t}.png',full_page=True)
       if errs:bad.append((w,'errors',errs))

@@ -104,6 +104,18 @@ weather=guard('Weather',weather,'wb');tmRender=guard('Smart stack',tmRender,'tb'
 const WD=[['wb','Weather'],['bl','Bus times'],['vgb','Valorant'],['nb','News'],['qb','Quote']];
 setTimeout(()=>{const chk=()=>WD.forEach(([b,n])=>{const x=$(b);if(x&&!x.children.length){down(b,n);if(!ERRS.some(e=>e.w===n&&Date.now()-e.t<6e5))logErr(n,'Nothing was drawn after 15 s')}});chk();every(6e4,chk);every(6e4,updRefresh);
   every(6e4,()=>{const m=nowMin(),d=F5.format(new Date());if(m>=240&&m<250&&LS.g('rld')!==d&&navigator.onLine!==false&&!RS.src&&!$('dlg').open){LS.s('rld',d);location.reload()}})},15000);   /* 4am: a fresh start each night (new version, clean memory), never during rain or with Settings open */
+/* a new version on the site reaches the iPad within about 20 minutes instead of waiting for 4am: the page compares its own files'
+   ETags (index.html, scripts, styles; HEAD requests, a few hundred bytes) and reloads at a safe moment
+   (online, no rain playing, Settings closed, not more than once in 30 min). Pocket's ping asks for a check too. */
+const VER={sig:'',at:0,want:0};
+async function verSig(){const U=[location.pathname,...[...document.scripts].map(s=>s.src),...[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href)].filter(u=>u&&new URL(u,location.href).origin===location.origin);
+  const R=await Promise.all(U.map(u=>fetch(u,{method:'HEAD',cache:'no-store'}).then(r=>r.ok?(r.headers.get('etag')||r.headers.get('last-modified')||''):'').catch(()=>'')));
+  return R.some(x=>!x)?'':R.join('|')}
+async function verCheck(){if(Date.now()-VER.at<12e4||navigator.onLine===false)return;VER.at=Date.now();try{const s=await verSig();if(!s)return;
+  if(!VER.sig){VER.sig=s;return}if(s!==VER.sig){VER.want=1;D['update']='a new version is ready'}verGo()}catch(e){}}
+function verGo(){if(!VER.want||RS.src||$('dlg').open||navigator.onLine===false)return;const last=+LS.g('verRld','0');if(Date.now()-last<18e5)return;
+  LS.s('verRld',String(Date.now()));location.reload()}
+setTimeout(()=>{verCheck();every(20*6e4,verCheck);every(6e4,verGo)},20000);
 const later=(f,ms)=>setTimeout(f,ms);   /* every data source starts at a different moment, so work never piles up */
 later(()=>{weather();every(6e5,()=>{if(document.hidden)return;if(DM.on&&(weather.n=(weather.n||0)+1)%2)return;weather()})},300);   /* every 10 min; every 20 at night; not while the screen is off */
 later(()=>{stocks(true);every(12e4,()=>{if(document.hidden)return;if(!DM.on)stocks();else if(MKT_OPEN&&Date.now()-LSTK>=29e4)stocks(true)})},1700);
