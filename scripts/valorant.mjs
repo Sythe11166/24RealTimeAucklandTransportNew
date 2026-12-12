@@ -319,6 +319,24 @@ for (const m of need) {
   } catch (e) { console.log('logo skipped:', m.url, e.message); }
   await sleep(1200);
 }
+// a team whose match header only shows VLR's placeholder: try its VLR team page once every 12 hours (3 a run);
+// if that has no logo either, the team truly has none on VLR and the page shows its initials badge
+const tp = { ...(old.tp || {}) };
+{
+  const src = [...show, ...favSrc].filter(m => m.tid && m.tid.length === 2);
+  const want = [...new Set(src.flatMap(m => [m.a, m.b]))].filter(t => t && nl[t] && !logos[t] && !(tp[t] && Date.now() - tp[t] < 12 * 36e5)).slice(0, 3);
+  for (const t of want) {
+    tp[t] = Date.now();
+    const m = src.find(x => x.a === t || x.b === t), path = m.tid[m.a === t ? 0 : 1];
+    try {
+      const $t = cheerio.load(await get(path));
+      const x = $t('.team-header-logo img').first().attr('src') || '';
+      const u = (!x || /\/tmp\/|vlr\.png|placeholder/i.test(x)) ? '' : (x.startsWith('//') ? 'https:' + x : x.startsWith('/') ? BASE + x : x);
+      if (u) { logos[t] = u; delete nl[t]; console.log('logo from team page:', t); } else console.log('no logo on VLR at all for', t);
+    } catch (e) { console.log('team page skipped:', t, e.message); }
+    await sleep(1200);
+  }
+}
 // team colours: dominant saturated colour of each logo (needs the optional "sharp" package; without it the page derives a colour from the team name)
 let sharp = null; try { sharp = (await import('sharp')).default; } catch {}
 async function logoColor(url) {
@@ -379,6 +397,7 @@ try { const used = new Set(Object.values(lc).map(x => x.f).filter(Boolean)); for
 for (const k of Object.keys(colors)) if (!keep.has(k)) delete colors[k];
 for (const k of Object.keys(logos)) if (!keep.has(k)) delete logos[k];
 for (const k of Object.keys(nl)) if (!keep.has(k)) delete nl[k];
+for (const k of Object.keys(tp)) if (!keep.has(k)) delete tp[k];
 { const gone = [...new Set(show.flatMap(m => [m.a, m.b]))].filter(t => t && !/^tbd$/i.test(t) && !logos[t]);
   console.log('logos: ' + (gone.length ? 'still missing (initials shown): ' + gone.join(', ') : 'every shown team has one')); }
 const evKeep = new Set(show.map(m => m.ev));
@@ -471,8 +490,8 @@ const keepTeams = new Set([...live, ...upcoming, ...results].flatMap(m => [m.a, 
 for (const k of Object.keys(teams)) if (!keepTeams.has(k)) delete teams[k];
 for (const k of Object.keys(TID)) if (!keepTeams.has(k)) delete TID[k];
 
-const out = { live, upcoming, results: results.slice(0, 9), xl, xu, xr, news, logos, nl, lc, colors, agents, evlogos, vct, fu, fr, teams, tid: TID, patch };
-const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], xl: old.xl || [], xu: old.xu || [], xr: old.xr || [], news: old.news || [], logos: old.logos || {}, nl: old.nl || {}, lc: old.lc || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', fu: old.fu || [], fr: old.fr || [], teams: old.teams || {}, tid: old.tid || {}, patch: old.patch || null });
+const out = { live, upcoming, results: results.slice(0, 9), xl, xu, xr, news, logos, nl, tp, lc, colors, agents, evlogos, vct, fu, fr, teams, tid: TID, patch };
+const before = JSON.stringify({ live: old.live || [], upcoming: old.upcoming || [], results: old.results || [], xl: old.xl || [], xu: old.xu || [], xr: old.xr || [], news: old.news || [], logos: old.logos || {}, nl: old.nl || {}, tp: old.tp || {}, lc: old.lc || {}, colors: old.colors || {}, agents: old.agents || {}, evlogos: old.evlogos || {}, vct: old.vct || '', fu: old.fu || [], fr: old.fr || [], teams: old.teams || {}, tid: old.tid || {}, patch: old.patch || null });
 const flat = o => JSON.stringify({ ...o, patch: o.patch && { ...o.patch, chk: 0 } });
 const fresh = old.updated && Date.now() - Date.parse(old.updated) < (live.length ? 3 : 20) * 60000;
 if (fresh && flat(JSON.parse(before)) === flat(out)) { console.log('No change'); process.exit(0); }
