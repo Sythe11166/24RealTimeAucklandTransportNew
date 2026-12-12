@@ -188,6 +188,8 @@ function stItems(){const m=$('app'),dp=m&&m.dataset.dp;
   if(dp==='am')return[];const it=[];
   const b=pgOn('tmo','bin')&&!(typeof NOW!=='undefined'&&NOW.bins)&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
   const w=pgOn('tmo','wash')&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
+  /* network watch: a timetable change or planned disruption on your routes in the next week */
+  const nt=pgOn('tmo','net')&&typeof netItems==='function'?netItems():[];if(nt.length)it.push({t:'net',s:JSON.stringify(nt)});
   /* new videos: one page per video (the newest three this week), so the stack really pages through them */
   if(pgOn('tmo','yt'))['main'].forEach(g=>{const L=ytList(g);L.forEach((v,i)=>it.push({t:'yt',g,i,s:g+'|'+i+'|'+v.id+'|'+ago(v.ts)}))});
   return it}
@@ -199,7 +201,7 @@ function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k
   if(STK.on!==(k?'1':'')){STK.on=k?'1':'';areasFix();setTimeout(()=>{refitAll();safe('Bus card',bNote)},120)}}
 const tmRenderTx=()=>{const was=$('app').dataset.st||'';const k=stItems().map(x=>x.t).join(',');if(!!was!==!!k)layoutTx(tmRender);else tmRender()};
 function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;delete s.dataset.fx;
-  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='yt'?ytPage(ytList(it.g||'main')[it.i||0],it.g||'main',it.i||0):''}
+  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='net'?netPage(netItems()):it.t==='yt'?ytPage(ytList(it.g||'main')[it.i||0],it.g||'main',it.i||0):''}
 const stBg=(a,b)=>{const s=$('tmo');s.style.setProperty('--t1',a);s.style.setProperty('--t2',b)};
 const nowDow=()=>new Date(F5.format(new Date())+'T12:00:00Z').getUTCDay();
 
@@ -237,6 +239,11 @@ const binSvg=(b,on)=>{const id='bn'+b.k;
     '<rect x="18" y="3.6" width="28" height="7" rx="3" fill="url(#'+id+'l)"/><rect x="21" y="5.2" width="22" height="2" rx="1" fill="rgba(255,255,255,.3)"/>'+
     '<g transform="translate(32 47)"><rect x="-10.5" y="-10.5" width="21" height="21" rx="5.5" fill="'+b.lid2+'"/><rect x="-10.5" y="-10.5" width="21" height="7" rx="5.5" fill="rgba(255,255,255,.12)"/>'+BSYM[b.k]+'</g>'+
     '</g></svg>'};
+/* Network watch card: the soonest change big, the rest as rows when the stack is tall. Planned disruptions amber, timetable changes sky */
+const netSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="6" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M8 6h5.5a4 4 0 0 1 0 8h-3a4 4 0 0 0 0 8"/></svg>';
+function netPage(L){if(!L||!L.length)return '';const a=L[0],al=a.k==='al';stBg(al?'#3b2410f4':'#0d2a5ef4',al?'#6a3a12e6':'#1d4f9ae6');
+  return '<div class="stc net'+(al?' al':'')+'"><div class="sth">'+netSvg+'Your routes'+(L.length>1?'<span class="wbest">'+L.length+' changes</span>':'')+'</div><div class="stm"><div><div class="stb">'+esc(a.d||a.w)+'</div><div class="sts">'+esc((a.tm?a.tm+' · ':'')+a.t)+(a.ph?' · public holiday':'')+'</div></div></div>'+
+    '<div class="nrows">'+L.map(x=>'<div class="'+x.k+'"><em>'+esc(x.w)+'</em><b>'+esc(x.t)+'</b></div>').join('')+'</div></div>'}
 function binPage(b){if(!b)return '';
   const P={tonight:['#132a4a','#2c2a66'],early:['#b4580c','#e8862a'],today:['#155c3a','#1f8a52']}[b.when];stBg(P[0]+'f4',P[1]+'e6');
   const h=b.when==='tonight'?'Bin night':'Bins today',big=b.when==='tonight'?'Tonight':b.when==='early'?'Out by 7am':'Collection day';
