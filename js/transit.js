@@ -137,9 +137,15 @@ async function busAlerts(want){
   if(Date.now()-ALR.t<3e5&&IS.alAll)return;ALR.t=Date.now();
   let E;try{E=ents(await at('/realtime/legacy/servicealerts'))}catch(e){D['service alerts']='failed: '+e.message;return}
   const base=String(stopPos.id).split('-')[0],nw2=Date.now(),hit=x=>(x.route_id&&want.includes(String(x.route_id).split('-')[0].toUpperCase()))||(x.stop_id&&String(x.stop_id).split('-')[0]===base),all=[];
-  E.forEach(e=>{const a=e.alert;if(!a)return;const ap=arr(a.active_period);if(ap.length&&!ap.some(p=>(!+p.start||+p.start*1e3<=nw2)&&(!+p.end||+p.end*1e3>=nw2)))return;
-    const h=arr(a.header_text&&a.header_text.translation)[0],dd=arr(a.description_text&&a.description_text.translation)[0];if(!h||!h.text||all.some(z=>z.h===h.text))return;
-    const ie=arr(a.informed_entity);all.push({h:h.text,d:dd&&dd.text||'',rel:ie.some(hit),rt:[...new Set(ie.map(x=>x.route_id&&String(x.route_id).split('-')[0].toUpperCase()).filter(Boolean))].slice(0,5)})});
+  const plan=[];
+  E.forEach(e=>{const a=e.alert;if(!a)return;const ap=arr(a.active_period),h=arr(a.header_text&&a.header_text.translation)[0],dd=arr(a.description_text&&a.description_text.translation)[0];if(!h||!h.text)return;
+    const ie=arr(a.informed_entity),rt=[...new Set(ie.map(x=>x.route_id&&String(x.route_id).split('-')[0].toUpperCase()).filter(Boolean))].slice(0,5),rel=ie.some(hit);
+    if(ap.length&&!ap.some(p=>(!+p.start||+p.start*1e3<=nw2)&&(!+p.end||+p.end*1e3>=nw2))){
+      /* not on yet: network watch keeps the ones for your routes or stop that start within a week */
+      const nx=ap.map(p=>({f:+p.start*1e3,t:+p.end*1e3||0})).filter(p=>p.f>nw2&&p.f<nw2+7*864e5).sort((x,y)=>x.f-y.f)[0];
+      if(rel&&nx&&!plan.some(z=>z.h===h.text))plan.push({h:h.text,d:dd&&dd.text||'',rt,f:nx.f,t:nx.t});return}
+    if(all.some(z=>z.h===h.text))return;all.push({h:h.text,d:dd&&dd.text||'',rel,rt})});
+  NWX.plan=plan.sort((x,y)=>x.f-y.f).slice(0,6);
   IS.alAll=all.sort((x,y)=>y.rel-x.rel).slice(0,20);D['service alerts']=all.length+' on the network, '+all.filter(a=>a.rel).length+' for you';tmRender();
   const fresh=all.filter(a=>a.rel).find(a=>!SEEN.has(a.h));all.filter(a=>a.rel).forEach(a=>SEEN.add(a.h));if(fresh)notify('al-'+hash(fresh.h),{ic:'⚠️',g:GR.alert,t:'Service alert',b:fresh.h.slice(0,150)},{pri:1,cool:24*HR,ms:11000})}
 /* the amber circle on the bus card: tap it and the disruption drops down from the island (the Tomorrow card keeps the full list) */
@@ -198,3 +204,52 @@ function busNext(){if(DPR.k!=='am')return 6e4;const n=IS.svc[0];return n!=null&&
 let busTm;function busLoop(){clearTimeout(busTm);busTm=setTimeout(async()=>{try{if(!document.hidden&&!DM.on&&cfg().at)await buses()}catch(e){logErr('Bus times',e)}finally{busLoop()}},busNext())}   /* a failed check never stops the loop */
 every(15e3,()=>{if(!document.hidden&&!DM.on&&BUS.rows.length)safe('Bus times',busDraw)});   /* local countdown, no network */
 
+
+/* ---------- Network watch: what's about to change on your routes ----------
+   Once a day (after 4:30am) the iPad reads your stop's timetable for today and the next 7 days and compares each day with a normal day
+   of the same kind (weekday, Saturday, Sunday): number of trips, first and last bus, per route. A different day is a change worth knowing
+   ("24B: 30 trips instead of 38 from Mon 22 Dec"). The normal day is learnt from what it sees: a new pattern seen on 3 days in a row
+   becomes the new normal. Planned service alerts for your routes (detours, stop closures starting within a week) come from busAlerts.
+   About 24 small timetable reads a day; nothing at night; nothing if the bus isn't set up. */
+const NWX={plan:[],ch:(()=>{try{return JSON.parse(LS.g('netCh','[]'))}catch(e){return[]}})(),busy:0};
+const netType=ds=>{if(typeof isHoliday==='function'&&isHoliday(ds))return'ph';const d=new Date(ds+'T12:00:00Z').getUTCDay();return d===0?'su':d===6?'sa':'wk'};
+const netDs=k=>F5.format(new Date(Date.now()+k*864e5));
+async function netDay(ds,want){const id=encodeURIComponent(stopPos.id),S={};want.forEach(r=>S[r]={n:0,f:null,l:null});
+  for(const h of [0,8,16]){const j=await at('/gtfs/v3/stops/'+id+'/stoptrips?filter[date]='+ds+'&filter[start_hour]='+h+'&filter[hour_range]=8');
+    rows(j).forEach(r=>{const a=r.attributes||r,rt=String(a.route_id||'').split('-')[0].toUpperCase();if(!S[rt]||+a.pickup_type===1)return;if(a.service_date&&String(a.service_date).slice(0,10)!==ds)return;
+      const m=secs(a.departure_time||a.arrival_time);if(m==null)return;const mm=Math.round(m/60);if(mm<h*60||mm>=(h+8)*60)return;
+      const x=S[rt];x.n++;x.f=x.f==null?mm:Math.min(x.f,mm);x.l=x.l==null?mm:Math.max(x.l,mm)});
+    await new Promise(r=>setTimeout(r,1500))}
+  return S}
+const hmm=m=>{m=((m%1440)+1440)%1440;return (Math.floor(m/60)%12||12)+(m%60?':'+String(m%60).padStart(2,'0'):'')+(m<720?'am':'pm')};
+function netDiff(a,b){const out=[];Object.keys(a).forEach(r=>{const x=a[r],y=b&&b[r];if(!y||!y.n)return;
+  if(!x.n){out.push({r,t:'No '+r+' all day'});return}
+  const P=[];if(Math.abs(x.n-y.n)>=2)P.push(x.n+' trips instead of '+y.n);
+  if(x.f!=null&&y.f!=null&&Math.abs(x.f-y.f)>=10)P.push('first bus '+hmm(x.f)+' (usually '+hmm(y.f)+')');
+  if(x.l!=null&&y.l!=null&&Math.abs(x.l-y.l)>=10)P.push('last bus '+hmm(x.l)+' (usually '+hmm(y.l)+')');
+  if(P.length)out.push({r,t:r+': '+P.join(', ')})});return out}
+async function netCheck(force){const c=cfg();if(NWX.busy||!c.at||!c.stop||!stopPos||navigator.onLine===false)return;
+  const today=netDs(0);if(!force&&(LS.g('netDay','')===today||nowMin()<270))return;
+  const want=c.routes.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);if(!want.length)return;
+  NWX.busy=1;D['network watch']='checking the next 7 days';
+  try{let base={},hist={};try{base=JSON.parse(LS.g('netBase','{}'))}catch(e){}try{hist=JSON.parse(LS.g('netHist','{}'))}catch(e){}
+    const days=[];for(let k=0;k<8;k++){const ds=netDs(k);days.push({ds,ty:netType(ds),S:await netDay(ds,want)})}
+    /* learn the normal day: today's pattern joins its kind's history; three alike in a row become the normal */
+    const d0=days[0],key=JSON.stringify(d0.S);if(d0.ty!=='ph'){const H=(hist[d0.ty]||[]).concat(key).slice(-3);hist[d0.ty]=H;
+      if(!base[d0.ty]||(H.length===3&&H.every(x=>x===H[0])&&netDiff(d0.S,base[d0.ty]).length))base[d0.ty]=d0.S}
+    days.forEach(d=>{if(d.ty!=='ph'&&!base[d.ty]&&Object.values(d.S).some(x=>x.n))base[d.ty]=d.S});
+    /* each day against its normal (a public holiday against a Sunday, the usual holiday timetable) */
+    const ch=[];days.forEach(d=>{const b=base[d.ty==='ph'?'su':d.ty];if(!b)return;netDiff(d.S,b).forEach(x=>{
+      const run=ch.find(z=>z.t===x.t&&z.to===netDs(days.indexOf(d)-1));if(run)run.to=d.ds;else ch.push({t:x.t,r:x.r,from:d.ds,to:d.ds,ph:d.ty==='ph'?1:0})})});   /* the same change on following days is one item, "Thu to Fri" */
+    NWX.ch=ch.slice(0,8);LS.s('netCh',JSON.stringify(NWX.ch));LS.s('netBase',JSON.stringify(base));LS.s('netHist',JSON.stringify(hist));LS.s('netDay',today);
+    D['network watch']=NWX.ch.length?NWX.ch.length+' timetable change'+(NWX.ch.length>1?'s':'')+' this week':'no timetable changes this week';tmRender()}
+  catch(e){D['network watch']='failed: '+e.message}finally{NWX.busy=0}}
+/* what network watch has to say, soonest first: planned alerts and timetable changes from today to a week out */
+function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dd=ds=>{const k=Math.round((Date.parse(ds)-Date.parse(td))/864e5),d=new Date(ds+'T12:00:00Z');return{k,w:WD[d.getUTCDay()],n:d.getUTCDate(),m:MO[d.getUTCMonth()]}};
+  const one=ds=>{const x=dd(ds);return x.k<=0?'Today':x.k===1?'Tomorrow':x.w+' '+x.n+' '+x.m};
+  const span=(a,b)=>{if(a===b)return one(a);const x=dd(a),y=dd(b),A=x.k<=0?'Today':x.k===1?'Tomorrow':x.w+' '+x.n+(x.m===y.m?'':' '+x.m);return A+' – '+y.w+' '+y.n+' '+y.m};
+  NWX.ch.filter(x=>x.to>=td).forEach(x=>{const f=x.from<td?td:x.from;out.push({k:'tt',t:x.t,w:span(f,x.to),d:(x.to!==f&&dd(f).k>0?'From ':'')+one(f),ph:x.ph,at:Date.parse(x.from)})});
+  NWX.plan.forEach(x=>{const d=new Date(x.f),o=one(F5.format(d)),tm=hmm(d.getHours()*60+d.getMinutes());out.push({k:'al',t:x.h,w:o+', '+tm,d:o,tm,at:x.f})});
+  return out.sort((a,b)=>a.at-b.at).slice(0,4)}
+setTimeout(()=>{netCheck();every(30*6e4,()=>netCheck())},45000);

@@ -1477,3 +1477,21 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 #nite .gtst{background:rgba(var(--nc),.12);color:rgb(var(--nc))}
 /* filled Settings glyphs (the bus): the brand draws small solid objects filled */
 .st-ic svg.fl{fill:currentColor;stroke:none}.st-hero .st-ic svg.fl{stroke:none}
+
+/* ---------- network watch card (smart stack) ---------- */
+.nrows{display:none}
+.stc.net .sth svg{color:#9cc8f7}.stc.net.al .sth svg{color:#ffb35c}
+.stc.net .sts{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+@container (min-height:280px){
+  .stc.net{padding:7cqh 6cqw 6.5cqh}
+  .stc.net .sth{font-size:max(15px,min(5.4cqh,3.2cqw))}
+  .stc.net .wbest{display:inline-flex;align-items:center;margin-left:auto;height:2.1em;padding:0 .9em;border-radius:999px;background:rgba(255,255,255,.14);letter-spacing:.02em;text-transform:none;font-weight:700;opacity:1}
+  .stc.net .stm{flex:none;margin-top:6cqh;align-items:flex-start}
+  .stc.net .stb{font-size:min(15cqh,9.5cqw);letter-spacing:-.02em;font-weight:700}
+  .stc.net .sts{font-size:max(16px,min(6.6cqh,4cqw));margin-top:2.4cqh}
+  .stc.net:has(.nrows>div:nth-child(2)) .stm{display:none}
+  .stc.net:has(.nrows>div:nth-child(2)) .nrows{display:flex;flex-direction:column;gap:4.5cqh;margin-top:auto;margin-bottom:auto;padding-top:4cqh}
+  .nrows>div{display:flex;flex-direction:column;gap:.25em;font-size:max(16px,min(6.4cqh,3.8cqw))}
+  .nrows em{font-style:normal;font-weight:700;font-size:.82em;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#9cc8f7}.nrows .al em{color:#ffb35c}
+  .nrows b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+}
