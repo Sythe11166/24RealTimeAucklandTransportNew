@@ -1,400 +1,485 @@
 {
- "name": "GlanceOS",
- "version": 1,
- "color": {
-  "themes": [
-   {
-    "id": "day",
-    "name": "Day"
-   },
-   {
-    "id": "night",
-    "name": "Night"
-   }
-  ],
-  "tokens": [
-   {
-    "name": "sky-900",
-    "value": "#0a1f4a",
-    "usage": "Brand. Top of the night sky in the icon; deepest blue. Large fields only."
-   },
-   {
-    "name": "sky-700",
-    "value": "#0d2a5c",
-    "usage": "Brand · Deep sky. Top stop of every sky gradient; dark brand fields; ink-safe for white text (13:1)."
-   },
-   {
-    "name": "sky-500",
-    "value": "#1d4f9a",
-    "usage": "Brand. Mid sky. Links and actions on light grounds (8:1 on white)."
-   },
-   {
-    "name": "sky-400",
-    "value": "#3b82d6",
-    "usage": "Brand · Sky. The signature blue. Fills and gradient stops; white text on it only at 24px+ (3.9:1)."
-   },
-   {
-    "name": "sky-200",
-    "value": "#6aa6e6",
-    "usage": "Brand · Haze. Bottom stop of the sky gradient, where sky meets horizon."
-   },
-   {
-    "name": "sun-100",
-    "value": "#fff6e6",
-    "usage": "Brand. Sun core, reflection strokes, highlights on dark scenes."
-   },
-   {
-    "name": "sun-300",
-    "value": "#ffd9a6",
-    "usage": "Brand · Sun. The sun disc and its halo. Never as text on white."
-   },
-   {
-    "name": "horizon-400",
-    "value": "#ffa236",
-    "usage": "Brand. Top stop of the ground gradient."
-   },
-   {
-    "name": "horizon-500",
-    "value": "#ff8a00",
-    "usage": "Brand · Horizon. The signature orange. Night ink on it (7.8:1); white only at 24px+ bold."
-   },
-   {
-    "name": "ember-600",
-    "value": "#e8650f",
-    "usage": "Brand · Ember. Deeper orange: Go states, emphasis fills, the work icon."
-   },
-   {
-    "name": "ember-800",
-    "value": "#c24a0a",
-    "usage": "Brand. Bottom of the ground gradient; orange text on light grounds (4.9:1 on white)."
-   },
-   {
-    "name": "night-950",
-    "value": "#0b1426",
-    "usage": "Brand · Night. The darkest ground: night mode, posters, presentation boards."
-   },
-   {
-    "name": "surface-page",
-    "value": {
-     "day": "#f5f5f7",
-     "night": "#0b1426"
-    },
-    "usage": "Page / board background behind cards."
-   },
-   {
-    "name": "surface-card",
-    "value": {
-     "day": "#ffffff",
-     "night": "#1b1f2b"
-    },
-    "usage": "Widget card fill (Glance's dark cards use the night value on the live sky)."
-   },
-   {
-    "name": "surface-raised",
-    "value": {
-     "day": "#ffffff",
-     "night": "#232838"
-    },
-    "usage": "Cards on cards: popovers, sheets, the settings panel."
-   },
-   {
-    "name": "ink",
-    "value": {
-     "day": "#1d1d1f",
-     "night": "#f5f5f7"
-    },
-    "usage": "Primary text on surface-page and surface-card."
-   },
-   {
-    "name": "ink-muted",
-    "value": {
-     "day": "#6e6e73",
-     "night": "#a9b6cf"
-    },
-    "usage": "Secondary text, captions, metadata (4.7:1 day, 8:1 night)."
-   },
-   {
-    "name": "ink-faint",
-    "value": {
-     "day": "#86868b",
-     "night": "#7f93b8"
-    },
-    "usage": "Tertiary labels at 24px+ or non-text marks only (3.6:1 on white: fails body size)."
-   },
-   {
-    "name": "hairline",
-    "value": {
-     "day": "#0000001a",
-     "night": "#ffffff1f"
-    },
-    "usage": "Dividers and 1px card edges. Never a heavy border."
-   },
-   {
-    "name": "accent",
-    "value": {
-     "day": "#c24a0a",
-     "night": "#ffb15c"
-    },
-    "usage": "Orange used AS TEXT: eyebrows, the Transit chip, emphasis words."
-   },
-   {
-    "name": "action",
-    "value": {
-     "day": "#1d4f9a",
-     "night": "#9cc8f7"
-    },
-    "usage": "Links, toggles on, selected segments."
-   },
-   {
-    "name": "signal-good",
-    "value": {
-     "day": "#23773f",
-     "night": "#4ade80"
-    },
-    "usage": "On time, live, seats free."
-   },
-   {
-    "name": "signal-warn",
-    "value": {
-     "day": "#b45309",
-     "night": "#ffcf9e"
-    },
-    "usage": "Late, delays, low battery. Text colour; the fill is its 15% tint."
-   },
-   {
-    "name": "signal-bad",
-    "value": {
-     "day": "#c62f2a",
-     "night": "#ff5a52"
-    },
-    "usage": "Cancelled, errors, market down."
-   }
-  ]
- },
- "type": {
-  "fonts": [
-   {
-    "family": "Inter Display",
-    "file": "fonts/InterDisplay-SemiBold.woff",
-    "weight": "600"
-   },
-   {
-    "family": "Inter Display",
-    "file": "fonts/InterDisplay-Medium.woff",
-    "weight": "500"
-   },
-   {
-    "family": "Inter",
-    "file": "fonts/Inter-Regular.woff",
-    "weight": "400"
-   },
-   {
-    "family": "Inter",
-    "file": "fonts/Inter-Medium.woff",
-    "weight": "500"
-   },
-   {
-    "family": "Inter",
-    "file": "fonts/Inter-SemiBold.woff",
-    "weight": "600"
-   }
-  ],
-  "families": {
-   "display": "\"Inter Display\", \"SF Pro Display\", -apple-system, system-ui, sans-serif",
-   "text": "Inter, \"SF Pro Text\", -apple-system, system-ui, sans-serif"
+  "name": "GlanceOS",
+  "version": 1,
+  "color": {
+    "themes": [
+      {
+        "id": "day",
+        "name": "Day"
+      },
+      {
+        "id": "night",
+        "name": "Night"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "sky-900",
+        "value": "#0a1f4a",
+        "usage": "Brand. Top of the night sky in the icon; deepest blue. Large fields only."
+      },
+      {
+        "name": "sky-700",
+        "value": "#0d2a5c",
+        "usage": "Brand · Deep sky. Top stop of every sky gradient; dark brand fields; ink-safe for white text (13:1)."
+      },
+      {
+        "name": "sky-500",
+        "value": "#1d4f9a",
+        "usage": "Brand. Mid sky. Links and actions on light grounds (8:1 on white)."
+      },
+      {
+        "name": "sky-400",
+        "value": "#3b82d6",
+        "usage": "Brand · Sky. The signature blue. Fills and gradient stops; white text on it only at 24px+ (3.9:1)."
+      },
+      {
+        "name": "sky-200",
+        "value": "#6aa6e6",
+        "usage": "Brand · Haze. Bottom stop of the sky gradient, where sky meets horizon."
+      },
+      {
+        "name": "sun-100",
+        "value": "#fff6e6",
+        "usage": "Brand. Sun core, reflection strokes, highlights on dark scenes."
+      },
+      {
+        "name": "sun-300",
+        "value": "#ffd9a6",
+        "usage": "Brand · Sun. The sun disc and its halo. Never as text on white."
+      },
+      {
+        "name": "horizon-400",
+        "value": "#ffa236",
+        "usage": "Brand. Top stop of the ground gradient."
+      },
+      {
+        "name": "horizon-500",
+        "value": "#ff8a00",
+        "usage": "Brand · Horizon. The signature orange. Night ink on it (7.8:1); white only at 24px+ bold."
+      },
+      {
+        "name": "ember-600",
+        "value": "#e8650f",
+        "usage": "Brand · Ember. Deeper orange: Go states, emphasis fills, the work icon."
+      },
+      {
+        "name": "ember-800",
+        "value": "#c24a0a",
+        "usage": "Brand. Bottom of the ground gradient; orange text on light grounds (4.9:1 on white)."
+      },
+      {
+        "name": "night-950",
+        "value": "#0b1426",
+        "usage": "Brand · Night. The darkest ground: night mode, posters, presentation boards."
+      },
+      {
+        "name": "surface-page",
+        "value": {
+          "day": "#f5f5f7",
+          "night": "#0b1426"
+        },
+        "usage": "Page / board background behind cards."
+      },
+      {
+        "name": "surface-card",
+        "value": {
+          "day": "#ffffff",
+          "night": "#1b1f2b"
+        },
+        "usage": "Widget card fill (Glance's dark cards use the night value on the live sky)."
+      },
+      {
+        "name": "surface-raised",
+        "value": {
+          "day": "#ffffff",
+          "night": "#232838"
+        },
+        "usage": "Cards on cards: popovers, sheets, the settings panel."
+      },
+      {
+        "name": "ink",
+        "value": {
+          "day": "#1d1d1f",
+          "night": "#f5f5f7"
+        },
+        "usage": "Primary text on surface-page and surface-card."
+      },
+      {
+        "name": "ink-muted",
+        "value": {
+          "day": "#6e6e73",
+          "night": "#a9b6cf"
+        },
+        "usage": "Secondary text, captions, metadata (4.7:1 day, 8:1 night)."
+      },
+      {
+        "name": "ink-faint",
+        "value": {
+          "day": "#86868b",
+          "night": "#7f93b8"
+        },
+        "usage": "Tertiary labels at 24px+ or non-text marks only (3.6:1 on white: fails body size)."
+      },
+      {
+        "name": "hairline",
+        "value": {
+          "day": "#0000001a",
+          "night": "#ffffff1f"
+        },
+        "usage": "Dividers and 1px card edges. Never a heavy border."
+      },
+      {
+        "name": "accent",
+        "value": {
+          "day": "#c24a0a",
+          "night": "#ffb15c"
+        },
+        "usage": "Orange used AS TEXT: eyebrows, the Transit chip, emphasis words."
+      },
+      {
+        "name": "action",
+        "value": {
+          "day": "#1d4f9a",
+          "night": "#9cc8f7"
+        },
+        "usage": "Links, toggles on, selected segments."
+      },
+      {
+        "name": "signal-good",
+        "value": {
+          "day": "#23773f",
+          "night": "#4ade80"
+        },
+        "usage": "On time, live, seats free."
+      },
+      {
+        "name": "signal-warn",
+        "value": {
+          "day": "#b45309",
+          "night": "#ffcf9e"
+        },
+        "usage": "Late, delays, low battery. Text colour; the fill is its 15% tint."
+      },
+      {
+        "name": "signal-bad",
+        "value": {
+          "day": "#c62f2a",
+          "night": "#ff5a52"
+        },
+        "usage": "Cancelled, errors, market down."
+      },
+      {
+        "name": "status-ok",
+        "value": "#30d158",
+        "usage": "Live status: on time, connected, good. Matches iOS green so system cues read the same."
+      },
+      {
+        "name": "status-ok-light",
+        "value": "#34c759",
+        "usage": "status-ok on light tiles."
+      },
+      {
+        "name": "status-warn",
+        "value": "#ff9f0a",
+        "usage": "Live status: late, waiting, degraded."
+      },
+      {
+        "name": "status-bad",
+        "value": "#ff453a",
+        "usage": "Live status: cancelled, failed, live-match red."
+      },
+      {
+        "name": "status-bad-light",
+        "value": "#ff3b30",
+        "usage": "status-bad on light tiles."
+      },
+      {
+        "name": "status-info",
+        "value": "#0a84ff",
+        "usage": "Live status: information, links, selected controls in Settings."
+      },
+      {
+        "name": "status-caution",
+        "value": "#ffd60a",
+        "usage": "Live status: caution, favourites, highlights."
+      },
+      {
+        "name": "gray-100",
+        "value": "#f2f2f7",
+        "usage": "Neutral: light tile fill."
+      },
+      {
+        "name": "gray-200",
+        "value": "#e5e5ea",
+        "usage": "Neutral: light tile hairlines and tracks."
+      },
+      {
+        "name": "gray-300",
+        "value": "#c7c7cc",
+        "usage": "Neutral: light tile disabled."
+      },
+      {
+        "name": "gray-400",
+        "value": "#aeaeb2",
+        "usage": "Neutral."
+      },
+      {
+        "name": "gray-500",
+        "value": "#8e8e93",
+        "usage": "Neutral: secondary labels and inactive icons."
+      },
+      {
+        "name": "gray-600",
+        "value": "#636366",
+        "usage": "Neutral."
+      },
+      {
+        "name": "gray-650",
+        "value": "#58585d",
+        "usage": "Neutral: muted text on light tiles."
+      },
+      {
+        "name": "gray-700",
+        "value": "#3a3a3c",
+        "usage": "Neutral: raised dark controls."
+      },
+      {
+        "name": "gray-800",
+        "value": "#2c2c2e",
+        "usage": "Neutral: dark control fills."
+      },
+      {
+        "name": "gray-900",
+        "value": "#1c1c1e",
+        "usage": "Neutral: darkest control fills."
+      }
+    ]
   },
-  "groups": [
-   {
-    "name": "Display",
-    "family": "display",
-    "styles": [
-     {
-      "name": "display-xl",
-      "fontSize": "96px",
-      "lineHeight": 0.95,
-      "fontWeight": 600,
-      "letterSpacing": "-0.035em",
-      "sample": "Your home, at a glance.",
-      "usage": "Posters and splash only. One per surface."
-     },
-     {
-      "name": "display",
-      "fontSize": "64px",
-      "lineHeight": 1.0,
-      "fontWeight": 600,
-      "letterSpacing": "-0.03em",
-      "sample": "Good evening",
-      "usage": "Page and board titles."
-     },
-     {
-      "name": "numeral",
-      "fontSize": "72px",
-      "lineHeight": 1.0,
-      "fontWeight": 500,
-      "letterSpacing": "-0.03em",
-      "sample": "4 min · 17°",
-      "usage": "The one number a widget exists for: minutes, degrees, time. Readable at 5 ft on an iPad."
-     },
-     {
-      "name": "title",
-      "fontSize": "40px",
-      "lineHeight": 1.1,
-      "fontWeight": 600,
-      "letterSpacing": "-0.02em",
-      "sample": "24R Britomart",
-      "usage": "Widget headline: route, team, track."
-     },
-     {
-      "name": "headline",
-      "fontSize": "28px",
-      "lineHeight": 1.2,
-      "fontWeight": 600,
-      "letterSpacing": "-0.01em",
-      "sample": "Rain easing by 9pm",
-      "usage": "Section heads, news headlines, sheet titles."
-     }
-    ]
-   },
-   {
-    "name": "Text",
-    "family": "text",
-    "styles": [
-     {
-      "name": "body",
-      "fontSize": "17px",
-      "lineHeight": 1.5,
-      "fontWeight": 400,
-      "sample": "Four stops away and running a minute late.",
-      "usage": "Running text, settings descriptions, news standfirsts."
-     },
-     {
-      "name": "callout",
-      "fontSize": "15px",
-      "lineHeight": 1.45,
-      "fontWeight": 500,
-      "sample": "Seats free · 7:35pm",
-      "usage": "Pills, metadata rows, secondary lines in widgets."
-     },
-     {
-      "name": "caption",
-      "fontSize": "13px",
-      "lineHeight": 1.4,
-      "fontWeight": 500,
-      "letterSpacing": "0.005em",
-      "sample": "Updated just now",
-      "usage": "Timestamps and footnotes. Never on the iPad at 5 ft."
-     },
-     {
-      "name": "overline",
-      "fontSize": "12px",
-      "lineHeight": 1.2,
-      "fontWeight": 600,
-      "letterSpacing": "0.12em",
-      "sample": "WALK NOW",
-      "usage": "Uppercase labels above a value: tile names, chips."
-     }
-    ]
-   }
-  ]
- },
- "spacing": {
-  "tokens": [
-   {
-    "name": "space-1",
-    "value": "4px",
-    "usage": "Icon-to-label nudge."
-   },
-   {
-    "name": "space-2",
-    "value": "8px",
-    "usage": "Inside pills; between stacked lines."
-   },
-   {
-    "name": "space-3",
-    "value": "12px",
-    "usage": "Gap between pills and chips."
-   },
-   {
-    "name": "space-4",
-    "value": "16px",
-    "usage": "Gap between widgets on the dashboard."
-   },
-   {
-    "name": "space-5",
-    "value": "24px",
-    "usage": "Widget padding (compact)."
-   },
-   {
-    "name": "space-6",
-    "value": "32px",
-    "usage": "Widget padding (large); gap between text blocks."
-   },
-   {
-    "name": "space-7",
-    "value": "48px",
-    "usage": "Section gap on boards and posters."
-   },
-   {
-    "name": "space-8",
-    "value": "72px",
-    "usage": "Board and poster margins."
-   }
-  ]
- },
- "radius": {
-  "tokens": [
-   {
-    "name": "radius-xs",
-    "value": "8px",
-    "usage": "Tags, inner chips."
-   },
-   {
-    "name": "radius-sm",
-    "value": "14px",
-    "usage": "Buttons, inputs, small tiles inside a widget."
-   },
-   {
-    "name": "radius-md",
-    "value": "20px",
-    "usage": "Dock tiles, sheets."
-   },
-   {
-    "name": "radius-lg",
-    "value": "28px",
-    "usage": "Widget cards: the Glance default."
-   },
-   {
-    "name": "radius-xl",
-    "value": "36px",
-    "usage": "Stages, the dock, poster panels."
-   },
-   {
-    "name": "radius-pill",
-    "value": "999px",
-    "usage": "Status pills, segmented controls, the Go chip."
-   },
-   {
-    "name": "radius-icon",
-    "value": "22.37%",
-    "usage": "App icon fallback only; the real mask is the n=5 superellipse in the Logos assets."
-   }
-  ]
- },
- "shadow": {
-  "tokens": [
-   {
-    "name": "shadow-card",
-    "value": {
-     "day": "0 1px 2px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.06)",
-     "night": "0 1px 0 rgba(255,255,255,0.06) inset, 0 18px 40px rgba(2,6,20,0.45)"
+  "type": {
+    "fonts": [
+      {
+        "family": "Inter Display",
+        "file": "fonts/InterDisplay-SemiBold.woff",
+        "weight": "600"
+      },
+      {
+        "family": "Inter Display",
+        "file": "fonts/InterDisplay-Medium.woff",
+        "weight": "500"
+      },
+      {
+        "family": "Inter",
+        "file": "fonts/Inter-Regular.woff",
+        "weight": "400"
+      },
+      {
+        "family": "Inter",
+        "file": "fonts/Inter-Medium.woff",
+        "weight": "500"
+      },
+      {
+        "family": "Inter",
+        "file": "fonts/Inter-SemiBold.woff",
+        "weight": "600"
+      }
+    ],
+    "families": {
+      "display": "\"Inter Display\", \"SF Pro Display\", -apple-system, system-ui, sans-serif",
+      "text": "Inter, \"SF Pro Text\", -apple-system, system-ui, sans-serif"
     },
-    "usage": "Every widget card. Lift, never outline."
-   },
-   {
-    "name": "shadow-icon",
-    "value": "0 24px 30px rgba(13,42,92,0.28), 0 4px 8px rgba(13,42,92,0.18)",
-    "usage": "The app icon on presentation stages."
-   }
-  ]
- }
+    "groups": [
+      {
+        "name": "Display",
+        "family": "display",
+        "styles": [
+          {
+            "name": "display-xl",
+            "fontSize": "96px",
+            "lineHeight": 0.95,
+            "fontWeight": 600,
+            "letterSpacing": "-0.035em",
+            "sample": "Your home, at a glance.",
+            "usage": "Posters and splash only. One per surface."
+          },
+          {
+            "name": "display",
+            "fontSize": "64px",
+            "lineHeight": 1.0,
+            "fontWeight": 600,
+            "letterSpacing": "-0.03em",
+            "sample": "Good evening",
+            "usage": "Page and board titles."
+          },
+          {
+            "name": "numeral",
+            "fontSize": "72px",
+            "lineHeight": 1.0,
+            "fontWeight": 500,
+            "letterSpacing": "-0.03em",
+            "sample": "4 min · 17°",
+            "usage": "The one number a widget exists for: minutes, degrees, time. Readable at 5 ft on an iPad."
+          },
+          {
+            "name": "title",
+            "fontSize": "40px",
+            "lineHeight": 1.1,
+            "fontWeight": 600,
+            "letterSpacing": "-0.02em",
+            "sample": "24R Britomart",
+            "usage": "Widget headline: route, team, track."
+          },
+          {
+            "name": "headline",
+            "fontSize": "28px",
+            "lineHeight": 1.2,
+            "fontWeight": 600,
+            "letterSpacing": "-0.01em",
+            "sample": "Rain easing by 9pm",
+            "usage": "Section heads, news headlines, sheet titles."
+          }
+        ]
+      },
+      {
+        "name": "Text",
+        "family": "text",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "17px",
+            "lineHeight": 1.5,
+            "fontWeight": 400,
+            "sample": "Four stops away and running a minute late.",
+            "usage": "Running text, settings descriptions, news standfirsts."
+          },
+          {
+            "name": "callout",
+            "fontSize": "15px",
+            "lineHeight": 1.45,
+            "fontWeight": 500,
+            "sample": "Seats free · 7:35pm",
+            "usage": "Pills, metadata rows, secondary lines in widgets."
+          },
+          {
+            "name": "caption",
+            "fontSize": "13px",
+            "lineHeight": 1.4,
+            "fontWeight": 500,
+            "letterSpacing": "0.005em",
+            "sample": "Updated just now",
+            "usage": "Timestamps and footnotes. Never on the iPad at 5 ft."
+          },
+          {
+            "name": "overline",
+            "fontSize": "12px",
+            "lineHeight": 1.2,
+            "fontWeight": 600,
+            "letterSpacing": "0.12em",
+            "sample": "WALK NOW",
+            "usage": "Uppercase labels above a value: tile names, chips."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-1",
+        "value": "4px",
+        "usage": "Icon-to-label nudge."
+      },
+      {
+        "name": "space-2",
+        "value": "8px",
+        "usage": "Inside pills; between stacked lines."
+      },
+      {
+        "name": "space-3",
+        "value": "12px",
+        "usage": "Gap between pills and chips."
+      },
+      {
+        "name": "space-4",
+        "value": "16px",
+        "usage": "Gap between widgets on the dashboard."
+      },
+      {
+        "name": "space-5",
+        "value": "24px",
+        "usage": "Widget padding (compact)."
+      },
+      {
+        "name": "space-6",
+        "value": "32px",
+        "usage": "Widget padding (large); gap between text blocks."
+      },
+      {
+        "name": "space-7",
+        "value": "48px",
+        "usage": "Section gap on boards and posters."
+      },
+      {
+        "name": "space-8",
+        "value": "72px",
+        "usage": "Board and poster margins."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius-xs",
+        "value": "8px",
+        "usage": "Tags, inner chips."
+      },
+      {
+        "name": "radius-sm",
+        "value": "14px",
+        "usage": "Buttons, inputs, small tiles inside a widget."
+      },
+      {
+        "name": "radius-md",
+        "value": "20px",
+        "usage": "Dock tiles, sheets."
+      },
+      {
+        "name": "radius-lg",
+        "value": "28px",
+        "usage": "Widget cards: the Glance default."
+      },
+      {
+        "name": "radius-xl",
+        "value": "36px",
+        "usage": "Stages, the dock, poster panels."
+      },
+      {
+        "name": "radius-pill",
+        "value": "999px",
+        "usage": "Status pills, segmented controls, the Go chip."
+      },
+      {
+        "name": "radius-icon",
+        "value": "22.37%",
+        "usage": "App icon fallback only; the real mask is the n=5 superellipse in the Logos assets."
+      }
+    ]
+  },
+  "shadow": {
+    "tokens": [
+      {
+        "name": "shadow-card",
+        "value": {
+          "day": "0 1px 2px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.06)",
+          "night": "0 1px 0 rgba(255,255,255,0.06) inset, 0 18px 40px rgba(2,6,20,0.45)"
+        },
+        "usage": "Every widget card. Lift, never outline."
+      },
+      {
+        "name": "shadow-icon",
+        "value": "0 24px 30px rgba(13,42,92,0.28), 0 4px 8px rgba(13,42,92,0.18)",
+        "usage": "The app icon on presentation stages."
+      }
+    ]
+  }
 }
