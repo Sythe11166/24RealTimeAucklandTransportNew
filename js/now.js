@@ -65,12 +65,12 @@ function nowBusHtml(why){
   const c=nowCatch(),cx=why==='alert'?nowCx():null,dest=b=>b.head?' to '+esc(b.head.replace(/^(to|via)\s+/i,'')):'';
   if(!c.b)return '<div class="nwl">'+(cx?'<span class="nban">The '+hmt(cx.at)+' '+esc(cx.route)+' is cancelled</span>':'')+'<small>Next bus</small><b class="nfh">—</b><p class="nfs">None you can catch in the next 2 hours</p></div>';
   const b=c.b,lv=b.mins-c.wm,go=lv<=0,late=b.late!=null&&b.late>=60?Math.round(b.late/60)+' min late':b.live?'On time':'Scheduled';
-  const al=(IS.alerts||[]).find(a=>!a.ok&&!a.cx);
+  const al=(IS.alerts||[]).find(a=>!a.ok&&!a.cx),of=offFor(b);
   const left='<div class="nwl">'+(cx?'<span class="nban">The '+hmt(cx.at)+' '+esc(cx.route)+' is cancelled</span>':'')+
     '<small>'+(go?'Leave now':'Leave in')+'</small><b class="nfh'+(lv<=2?' now':'')+'">'+(go?'Go':lv+'<i>min</i>')+'</b>'+
     '<p class="nfs">for the '+hmt(b.exp)+' '+esc(b.route)+(cx?' instead':dest(b))+'</p>'+
-    '<div class="nchs">'+(c.n?chip('Then '+hmt(c.n.exp)+' · '+esc(c.n.route)):'')+nowWalkWx()+(al?chip(esc(String(al.h).slice(0,60)),'warm'):'')+'</div></div>';
-  const tl='<div class="nft"><span><b>'+hmt(b.exp-c.wm*60)+'</b><em>Leave home</em><s>'+c.wm+' min walk</s></span><span class="on"><b>'+hmt(b.exp)+'</b><em>'+esc((stopPos&&stopPos.name)||'Your stop')+'</em><s>'+esc(b.route)+' · '+late.toLowerCase().replace(/^on time$/,'on time')+(b.away!=null&&b.away>=0?' · '+b.away+' stops away':'')+'</s></span>'+(b.head?'<span><b></b><em>'+esc(b.head.replace(/^(to|via)\s+/i,''))+'</em></span>':'')+'</div>';
+    '<div class="nchs">'+(of?chip('Off at '+hmt(of.at)+' · '+of.n+' stops','noff'):'')+(c.n?chip('Then '+hmt(c.n.exp)+' · '+esc(c.n.route)):'')+nowWalkWx()+(al?chip(esc(String(al.h).slice(0,60)),'warm'):'')+'</div></div>';
+  const tl='<div class="nft"><span><b>'+hmt(b.exp-c.wm*60)+'</b><em>Leave home</em><s>'+c.wm+' min walk</s></span><span class="on"><b>'+hmt(b.exp)+'</b><em>'+esc((stopPos&&stopPos.name)||'Your stop')+'</em><s>'+esc(b.route)+' · '+late.toLowerCase().replace(/^on time$/,'on time')+(b.away!=null&&b.away>=0?' · '+b.away+' stops away':'')+'</s></span>'+(of?'<span><b>'+hmt(of.at)+'</b><em>'+esc(of.name||'Your stop')+'</em><s>'+of.n+' stops</s></span>':b.head?'<span><b></b><em>'+esc(b.head.replace(/^(to|via)\s+/i,''))+'</em></span>':'')+'</div>';
   return left+tl}
 function nowTomHtml(){const t=NOW.tom,f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};
   const w=IS.W,am=nowMin()<120,tw=w&&(am?{hi:w.hi,lo:w.lo,txt:w.lab,pm:0}:w.tm),wet=tw&&(/^Rain/.test(tw.txt)||tw.pm>=50),bi=binInfo&&binInfo();
@@ -91,10 +91,12 @@ function nowDraw(lead,why){
   if(fv==='wx'&&IS.W)nowSet('wfv','wx',nowHomeHtml());
   const m=$('app');if((m.dataset.fv||'')!==fv){if(fv)m.dataset.fv=fv;else delete m.dataset.fv}
   const bv=$('bus');if(bv)bv.dataset.why=fv==='bus'?why:'';
+  const bi=typeof binInfo==='function'&&binInfo(),bl=!!(bi&&bi.when==='tonight'&&(fv==='wx'||(fv==='bus'&&why==='tom')));if(NOW.bins!==bl){NOW.bins=bl;safe('Stack',tmRenderTx)}   /* bins are said by the lead, so the stack leaves them out */
 }
 function nowApply(){const m=$('app');if(!m)return;
   if(GOS.flags&&GOS.flags.noNow){if(m.dataset.lead||m.dataset.now){delete m.dataset.lead;delete m.dataset.now;delete m.dataset.fv;m.removeAttribute('data-nobus');areasFix()}return}
-  const k=nowMoment(),[lead,why]=nowLead(k),nb=nowNoBus(k);NOW.k=k;NOW.lead=lead;
+  /* landscape is the designed layout; portrait is the simple fallback: same cards, no lead swaps (the bus still hides on weekend mornings) */
+  const k=nowMoment(),pt=matchMedia('(orientation:portrait)').matches,[lead,why]=pt?['','']:nowLead(k),nb=nowNoBus(k);NOW.k=k;NOW.lead=lead;
   const ch=(m.dataset.now||'')!==k||(m.dataset.lead||'')!==lead||m.hasAttribute('data-nobus')!==nb;
   D['now']=k+(lead?' · '+lead+' leads ('+why+')':'');
   const go=()=>{m.dataset.now=k;if(lead)m.dataset.lead=lead;else delete m.dataset.lead;if(nb)m.setAttribute('data-nobus','');else m.removeAttribute('data-nobus');
@@ -102,4 +104,5 @@ function nowApply(){const m=$('app');if(!m)return;
   if(ch)layoutTx(go);else nowDraw(lead,why);
 }
 /* data changed somewhere: look again shortly (many updates arrive together) */
+try{matchMedia('(orientation:portrait)').addEventListener('change',()=>nowSoon())}catch(e){}
 function nowSoon(){clearTimeout(NOW.tm);NOW.tm=setTimeout(()=>safe('Now',nowApply),300)}

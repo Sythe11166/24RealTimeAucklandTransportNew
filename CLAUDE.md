@@ -52,7 +52,7 @@ Read this first. It replaces re-reading old chats.
 - `tlLeave()` Leave now tile uses `IS.busAll` (every bus in the next 2 h); `busDraw()` still shows only the next **2** on the card (`IS.bus`). Tests that set `IS.bus` by hand must also set `IS.busAll`.
 - Global `fetch` wrapper with 20 s abort; 4am reload (`rld`), never during rain or Settings.
 - Phone remote: status posts only on real change, 429 → 2 min back-off; `rmPoll` fallback every 20 s when SSE is down. ntfy.sh limits: 250 messages/day per IP.
-- localStorage keys of note: `at fh walk stop routes vfilt vfav binF_* binA_* rsend rsvol cmOn cmOff dimOn eco`.
+- localStorage keys of note: `at fh walk stop off busUsual routes vfilt vfav binF_* binA_* rsend rsvol cmOn cmOff dimOn eco`.
 
 ## Workflow
 1. `git fetch && git checkout -B <branch> origin/main`
@@ -84,6 +84,10 @@ Read this first. It replaces re-reading old chats.
 - Lead views (`#bfv` in #bus, `#wfv` in #wx, classes `.nwl .nfh .nfs .nchs .nch .nft .nban`): chips one row, `nowFit()` drops any that would wrap. Weather in a short slot uses the `@container (max-height:250px)` compact row.
 - `areasFix()` handles no-bus (gives the slot to a neighbour that keeps every card a rectangle) and the quote-off swap; re-run when `data-st` flips.
 - `GOS.flags.noNow` in glanceos.json turns the engine off.
+- **Landscape only (user, 12 Dec 2026):** portrait is a simple fallback: same cards, no lead swaps (`nowApply` skips `nowLead` in portrait; bus still hides on weekend mornings). Design and check landscape first; portrait only has to not clip.
+- Bins are said once: while the lead shows "bins tonight" (wx home, or bus 'tom'), `NOW.bins` keeps them out of the stack.
+- Where you get off: Settings › Bus "Stop I get off at" (LS `off`). `offTT()` (transit.js) reads that stop's stoptrips once per 10 min; `offFor(b)` = {n stops (stop_sequence difference), at (arrival + today's delay), name}. Shown as "off 4:28pm" + "· 23 stops" in the Leave now tile, the third row of the bus lead timeline, and an "Off at" chip only when the timeline is hidden. Never one dot per stop.
+- Silas (PC, `C:\Silas\info.py`) reads glanceos.json (stop, routes, walk; 1 h cache, read-only, config.json fallback, `bus.glanceos_sync:false` turns it off). Backup `info.before-glanceos.py`.
 
 ## Open items (Dec 2026)
 - Valorant simplified 11 Dec 2026: menu sheet = 4 rows (`vnHome`, `vgJump`: Live opens the wide view, others jump the card and hold it 2 min via `VG.hold`; Favourite with none set opens Settings › Valorant); team/event/match screens removed and taps on team names do nothing; menu rows show the clean local logos (`nvLogo`). Live cadence: Action 60 s, iPad 30 s (`vNext`).

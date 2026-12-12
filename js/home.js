@@ -55,13 +55,14 @@ function tlLeave(){
   if(!b){const n=L[0];tlSet('tlv','<div class="lvt"><span class="lvb na">—</span><span class="lvd"><small>'+(n?'Too late for':'No bus soon')+'</small><b>'+(n?esc(n.route)+' in '+n.mins+' min':'None in 2 hours')+'</b></span></div>');return}
   const lv=b.mins-wm,st=lv<=0?'go':lv<=2?'soon':'',big=lv<=0?'Go':lv+'<small>min</small>';
   const a=b.live&&b.away!=null&&b.away>=0&&b.away<=40?b.away:null,nd=a==null?5:Math.max(1,Math.min(a,8));
-  const late=b.late!=null&&b.late>=60?'<em class="lvl">'+Math.round(b.late/60)+' min late</em>':'';
+  const of=offFor(b),lt=b.late!=null&&b.late>=60?Math.round(b.late/60)+' min late':'';
+  const late=lt||of?'<em class="lvl'+(lt?'':' ok')+'">'+[lt,of?'off '+hmt(of.at):''].filter(Boolean).join(' · ')+'</em>':'';
   /* journey band: every stop on the line sits in its own equal cell, so all spacing is identical:
      edge · home · walk dots · your stop · bus stops · work · edge */
   const w=3,bs=5,n=w+bs+5,sch=a==null?' sch':'';   /* the same rhythm on every card: 3 walk dots, 5 stops; the label says how far the bus really is */
   const C=(k,h)=>'<span class="lc '+k+'">'+(h||'')+'</span>';
   tlSet('tlv','<div class="lvt"><span class="lvb '+st+'">'+big+'</span><span class="lvd"><small>'+(lv<=0?'Walk now':'Walk')+'</small><b>→ '+sn+'</b>'+late+'</span></div>'+
-    '<div class="lvj'+sch+'" style="--n:'+n+'"><span class="lvw1" style="grid-column:2/span '+(w+1)+'">'+TI.walk+wm+' min</span><span class="lvb1" style="grid-column:'+(w+3)+'/span '+(bs+2)+'"><span class="lvbus">'+TI.bus+esc(b.route)+'</span></span>'+
+    '<div class="lvj'+sch+'" style="--n:'+n+'"><span class="lvw1" style="grid-column:2/span '+(w+1)+'">'+TI.walk+wm+' min</span><span class="lvb1" style="grid-column:'+(w+3)+'/span '+(bs+2)+'"><span class="lvbus">'+TI.bus+esc(b.route)+(of?'<s> · '+of.n+' stops</s>':'')+'</span></span>'+
     C('e')+C('h',TI.home)+C('w').repeat(w)+C('s')+C('b').repeat(bs)+C('k',TI.work)+C('x')+'</div>')}
 /* Stocks: the reference's look (ticker, big price, change pills, the day's line), swapping between VOO and VEU */
 /* Stocks: ticker, big price, change pills and the day's line, swapping between VOO and VEU.
@@ -169,7 +170,7 @@ const STK={on:''};
 function stItems(){const m=$('app'),dp=m&&m.dataset.dp;
   if(SP.now&&pgOn('tmo','sp'))return[{t:'sp',s:SP.now.id+'|'+SP.now.sh+SP.now.rp+SP.now.dev}];
   if(dp==='am')return[];const it=[];
-  const b=pgOn('tmo','bin')&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
+  const b=pgOn('tmo','bin')&&!(typeof NOW!=='undefined'&&NOW.bins)&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
   const w=pgOn('tmo','wash')&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
   /* new videos: one page per video (the newest three this week), so the stack really pages through them */
   if(pgOn('tmo','yt'))['main'].forEach(g=>{const L=ytList(g);L.forEach((v,i)=>it.push({t:'yt',g,i,s:g+'|'+i+'|'+v.id+'|'+ago(v.ts)}))});
