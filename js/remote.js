@@ -7,8 +7,9 @@ const b64u={e:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'
 let key=null,S=null,seen=0;
 const NAMES={muffled:'Muffled',roof:'Tin roof',steady:'Steady',window:'Window'};
 async function k(){if(!key)key=await crypto.subtle.importKey('raw',b64u.d(K),'AES-GCM',false,['encrypt','decrypt']);return key}
-async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await k(),new TextEncoder().encode(JSON.stringify(o)));return b64u.e(iv)+'.'+b64u.e(ct)}
-async function open_(s){const p=s.split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.d(p[0])},await k(),b64u.d(p[1]))))}
+const aad=kind=>new TextEncoder().encode('glanceos/'+kind+'/v2/'+T);   /* bound to direction and channel, like the iPad */
+async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad('cmd')},await k(),new TextEncoder().encode(JSON.stringify(o)));return b64u.e(iv)+'.'+b64u.e(ct)}
+async function open_(s){const p=s.split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.d(p[0]),additionalData:aad('status')},await k(),b64u.d(p[1]))))}
 let wait=0;
 async function send(c,v){if(Date.now()<wait){$('st').innerHTML='<span class="err">The free relay is limiting requests. Try again in a minute.</span>';return}
   const n=b64u.e(crypto.getRandomValues(new Uint8Array(9)));$('dot').className='dot wait';
@@ -28,7 +29,7 @@ function show(){if(!S)return;$('dot').className='dot ok';
   $('ent').textContent=S.end?fmtT(S.end):'At…';
   $('st').innerHTML=S.lock&&!S.p?'<span class="err">Tap the iPad once so it can play sound.</span>':'<b>Connected</b>'+(S.up?' · data '+ago(S.up):'')}
 let es=null,since=0,lastS=0,pollT=0;
-async function handle(m){try{if(m.event!=='message'||!String(m.message).startsWith('s:'))return;since=Math.max(since,m.time||0);const o=await open_(m.message.slice(2));if(o.t<seen)return;seen=o.t;S=o;lastS=Date.now();show()}catch(e){}}
+async function handle(m){try{if(m.event!=='message'||!String(m.message).startsWith('s:')||String(m.message).length>4096)return;since=Math.max(since,m.time||0);const o=await open_(m.message.slice(2));if(o.t<seen)return;seen=o.t;S=o;lastS=Date.now();show()}catch(e){}}
 function connect(){try{es&&es.close()}catch(e){}
   es=new EventSource('https://ntfy.sh/'+T+'/sse');
   es.onopen=()=>{send('ping')};
