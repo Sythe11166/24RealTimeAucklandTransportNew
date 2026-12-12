@@ -173,7 +173,7 @@ function nvWide(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp
 /* 5. the wide summary after a favourite's match (and on tap): pick a map to see its players and rounds */
 function nvWidePost(m,i){const s=m.sm[i],A=+m.sa,B=+m.sb,maps=m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'}));
   return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,s.pa)+'<div class="nvwm">'+nvBox(m,nvScore(m.sa,m.sb,nvStage(m)),{named:false,dimA:B>A,dimB:A>B,st:'Final'})+nvMaps(m,maps,{hit:1,sel:i})+nvRounds(m,s.rd,s.n,i+1,false)+nvMvpHtml(m)+'</div>'+nvSide(m,m.b,1,s.pb,closeBtn(m.id))+'</div>'}
-rotor('vg','vgb','vgd',p=>(vgGlow(p),p.t==='k'?(p.pm!=null?nvWidePost(p.d,p.pm):nvWide(p.d)):p.t==='l'?nvLive(p.d):p.t==='n'?nvNext(p.d):p.t==='f'?nvResult(p.d):p.t==='y'?nvFav(p.d):emptyHtml(p)),11000,{morph:vgMorph,dwell:p=>p&&p.t==='l'&&VG.focus?44000:p&&(p.t==='n'||p.t==='f')?15000:11000});
+rotor('vg','vgb','vgd',p=>(vgGlow(p),p.t==='k'?(p.pm!=null?nvWidePost(p.d,p.pm):nvWide(p.d)):p.t==='l'?nvLive(p.d):p.t==='n'?nvNext(p.d):p.t==='f'?nvResult(p.d):p.t==='y'?nvFav(p.d):emptyHtml(p)),11000,{morph:vgMorph,dwell:p=>p&&(p.t==='l'||p.fv)&&VG.focus?44000:p&&(p.t==='n'||p.t==='f')?15000:11000});
 function vgGlow(p){requestAnimationFrame(vgPost);const e=$('vg'),nv=['l','n','f','k','y'].includes(p.t);if(p.t==='y'&&p.d&&p.d[0]){const c0=tcol(p.d[0].n);e.style.setProperty('--ca',c0);e.style.setProperty('--cb',p.d.length>1?tcol(p.d[1].n):c0)}e.classList.toggle('nvbg',nv);e.classList.toggle('nvtop',p.t==='l'||p.t==='f');e.classList.toggle('lvg',false&&nv);if(nv&&p.d&&p.d.a){const c=nvPair(p.d);e.style.setProperty('--ca',c[0]);e.style.setProperty('--cb',c[1])}}
 function tickCountdowns(){document.querySelectorAll('.cdn').forEach(e=>{const t=+e.dataset.ts;e.textContent=t<Date.now()?'starting':'in '+cdTxt(t)});document.querySelectorAll('.nvcd').forEach(e=>{const h=nvCdHtml(+e.dataset.ts);if(e.innerHTML!==h)e.innerHTML=h})}
 const focusReg=()=>LS.g('vreg','');
@@ -222,6 +222,9 @@ function valRender(){if(typeof nowSoon==='function')nowSoon();
   if(on){setItems('vg',TP,true);vgMenuBtn();return}
   /* simplified (Dec 2026): live matches only while anything is live; otherwise the latest result and the next match */
   const P=[],LV=VAL.live;LV.forEach(m=>P.push({t:'l',d:m}));
+  /* your favourite team already played today: their result rotates with the live matches (same pace) */
+  const today=dk(Date.now()),FR=fa&&LV.length?VAL.res.filter(m=>(isFav(m.a)||isFav(m.b))&&dk(m.et||m.ts||0)===today&&!LV.some(l=>l.id===m.id)).sort((a,b)=>(b.et||b.ts)-(a.et||a.ts)):[];
+  FR.forEach(m=>P.push({t:'f',d:m,fv:1}));
   if(!LV.length||VG.hold>Date.now()){const o=vgOthers();
     if(o.rs)P.push({t:'f',d:o.rs});if(o.nx)P.push({t:'n',d:o.nx});if(o.nxAll&&o.nx&&o.nxAll.id!==o.nx.id)P.push({t:'n',d:o.nxAll});
     if(o.fd.length)P.push({t:'y',d:o.fd});
@@ -230,7 +233,7 @@ function valRender(){if(typeof nowSoon==='function')nowSoon();
   /* every page gets a stable key (type + number) so the menu can jump to it */
   const cnt={};P.forEach(p=>{cnt[p.t]=(cnt[p.t]||0)+1;p.k=p.t+cnt[p.t]});VG.all=P;
   /* live focus: while matches are live the widget stays on them (about 45 s a page) and everything else waits in the menu */
-  const LP=P.filter(p=>p.t==='l');VG.focus=LP.length>0&&LS.g('vfocus','1')==='1';
+  const LP=P.filter(p=>p.t==='l'||p.fv);VG.focus=LP.some(p=>p.t==='l')&&LS.g('vfocus','1')==='1';
   let items=P;
   if(VG.focus&&!(VG.hold>Date.now()))items=LP;
   setItems('vg',items,true);vgMenuBtn();

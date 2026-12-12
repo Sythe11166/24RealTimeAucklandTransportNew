@@ -21,7 +21,7 @@ def wxm(t,rain_from=21):
   m['daily']['time']=[(b.date()+D.timedelta(days=n)).isoformat() for n in range(6)]
   return m
 FR=[('wake','2026-12-14 07:20',{},0,21),('alert','2026-12-14 07:24',{},1,21),('day','2026-12-14 11:00',{},0,21),('home','2026-12-14 17:30',{'binDay':'2'},0,21),
-    ('eve','2026-12-14 20:05',{},0,30),('wind','2026-12-14 22:40',{'binDay':'2'},0,30),('sat','2026-12-12 11:00',{},0,30),('sun','2026-12-13 15:00',{},0,30),('satq','2026-12-12 11:00',{'cardq':'0'},0,30),('satnost','2026-12-12 11:00',{'pg_tmo_wash':'0','pg_tmo_yt':'0','pg_tmo_bin':'0','pg_tmo_sp':'0'},0,30)]
+    ('eve','2026-12-14 20:05',{},0,30),('wind','2026-12-14 22:40',{'binDay':'2'},0,30),('sat','2026-12-12 11:00',{},0,30),('sun','2026-12-13 15:00',{},0,30),('satq','2026-12-12 11:00',{'cardq':'0'},0,30),('satnost','2026-12-12 11:00',{'pg_tmo_wash':'0','pg_tmo_yt':'0','pg_tmo_bin':'0','pg_tmo_sp':'0'},0,30),('thu','2026-12-10 18:00',{},0,40),('satyt','2026-12-12 11:00',{'pg_tmo_wash':'0'},0,30)]
 ORI=[('L',1366,1024),('P',1024,1366)] if not os.environ.get('SIZES') else [('mL',1133,744),('mP',744,1133),('aL',1180,820),('aP',820,1180),('sL',1024,768)]
 async def main():
   only=sys.argv[1:] 
@@ -55,6 +55,7 @@ async def main():
         def mk(body):
           async def route(r):
             if 'open-meteo' in r.request.url: return await r.fulfill(body=body,content_type='application/json')
+            if any(h in r.request.url for h in ('ytimg.com','ggpht.com','googleusercontent.com')): return await r.fulfill(path=os.path.join(_HERE,'..','..','icons','glance-512.png'),content_type='image/png')
             return await AT.route(r)
           return route
         await ctx.route('**/*',mk(body));pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
