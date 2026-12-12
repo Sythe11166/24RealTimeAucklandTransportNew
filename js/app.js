@@ -59,7 +59,7 @@ function commit(){clearTimeout(stT);const g=id=>$(id).value,on=id=>$(id).checked
 /* pairing: a QR code (drawn by a small library loaded only when this is opened) and a share button */
 function rmQR(){const el=$('strmq'),u=rmLink();if(el.dataset.u===u)return;el.dataset.u=u;el.innerHTML='';
   const draw=()=>{try{el.innerHTML='';new QRCode(el,{text:u,width:200,height:200,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='Use the button below to send the link.'}};
-  if(window.QRCode)draw();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;sc.onerror=()=>{el.textContent='Use the button below to send the link.'};document.head.appendChild(sc)}}
+  if(window.QRCode)draw();else{const sc=document.createElement('script');sc.src='js/vendor/qrcode.min.js';sc.onload=draw;sc.onerror=()=>{el.textContent='Use the button below to send the link.'};document.head.appendChild(sc)}}
 $('strms').onclick=async()=>{const u=rmLink();try{if(navigator.share){await navigator.share({title:'Rain remote',url:u});return}}catch(e){return}try{await navigator.clipboard.writeText(u);$('strms').textContent='Link copied'}catch(e){$('strms').textContent='Couldn’t copy here'}};
 $('strmn').onclick=()=>{rmLink(1);$('strmq').dataset.u='';rmQR()};
 const qSave=ms=>{clearTimeout(stT);stT=setTimeout(commit,ms)};
