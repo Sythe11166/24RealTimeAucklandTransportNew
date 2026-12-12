@@ -19,7 +19,8 @@ class H(http.server.BaseHTTPRequestHandler):
     if kind=='sse':
       if NOSSE:self.send_response(500);self.cors();self.end_headers();return
       self.send_response(200);self.cors();self.send_header('content-type','text/event-stream');self.end_headers()
-      i=len(MSGS)
+      q=urllib.parse.parse_qs(p.query);sn=q.get('since',[''])[0]   # like ntfy: replay messages since a unix time
+      i=next((j for j,m in enumerate(MSGS) if sn.isdigit() and m['time']>=int(sn)),len(MSGS))
       self.wfile.write(b'event: open\ndata: {}\n\n');self.wfile.flush()
       try:
         while True:

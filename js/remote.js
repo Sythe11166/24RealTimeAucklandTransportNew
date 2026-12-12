@@ -51,8 +51,8 @@ async function handle(m){try{if(m.event!=='message'||!String(m.message).startsWi
   if(o.pk){PK=o.pk;try{localStorage.setItem('pkpk',JSON.stringify(PK))}catch(e){}}
   S=o;lastS=Date.now();show();renderToday()}catch(e){}}
 function connect(){try{es&&es.close()}catch(e){}
-  es=new EventSource('https://ntfy.sh/'+T+'/sse');
-  es.onopen=()=>maybePing(true);
+  es=new EventSource('https://ntfy.sh/'+T+'/sse?since='+(since?since+1:Math.floor(Date.now()/1000)-15));   /* catches an answer that lands while the stream is still opening */
+  es.onopen=()=>{if(Date.now()-lastPing>1e4)maybePing(true)};
   es.onerror=()=>{connUi();if(es.readyState===2)setTimeout(connect,3000)};
   es.onmessage=ev=>{try{handle(JSON.parse(ev.data))}catch(e){}}}
 /* phones drop live connections when they sleep, so while there's no live connection we also ask the relay directly */
@@ -170,7 +170,7 @@ else{
   try{const c=JSON.parse(localStorage.getItem('pkpk')||'null');if(c&&c.v===2&&Date.now()-c.at<6*36e5)PK=c}catch(e){}   /* the last day, while a fresh one is on its way */
   renderToday();
   const t0=localStorage.getItem('pktab');if(t0&&t0!=='today'&&$('p-'+t0))tab(t0);
-  connect();setInterval(poll,15000);
+  send('ping');connect();setInterval(poll,15000);   /* ask first, listen at the same moment: the answer is usually back within a couple of seconds */
   setTimeout(()=>{if(!S){say('No answer yet. Check GlanceOS is open on the iPad with Pocket turned on.');poll()}},9000);
   setTimeout(()=>{if(!S&&Date.now()>=wait)send('ping')},20000);
   const rain=async()=>{const on=!!(S&&S.p);if(S){S.p=!on;show();TH='';renderToday()}if(await send(on?'pause':'play'))toast(on?'Rain paused':'Rain on')};
