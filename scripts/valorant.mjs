@@ -16,18 +16,14 @@ const get = async p => {
 const txt = el => el.text().replace(/\s+/g, ' ').trim();
 const isTbd = n => !n || /^tbd$/i.test(n);
 
-// "1d 4h", "5h 46m", "35m" -> milliseconds
-function agoMs(s) {
-  const d = /(\d+)\s*d/.exec(s), h = /(\d+)\s*h/.exec(s), m = /(\d+)\s*m(?!o)/.exec(s);
-  if (!d && !h && !m) return null;
-  return ((d ? +d[1] : 0) * 1440 + (h ? +h[1] : 0) * 60 + (m ? +m[1] : 0)) * 60000;
+// "1w 2d", "1d 4h", "5h 46m", "35m", "2mo" -> milliseconds (vlr shows weeks once a match is 7+ days away)
+function dur(s) {
+  const w = /(\d+)\s*w/.exec(s), mo = /(\d+)\s*mo/.exec(s), d = /(\d+)\s*d/.exec(s), h = /(\d+)\s*h/.exec(s), m = /(\d+)\s*m(?!o)/.exec(s);
+  if (!w && !mo && !d && !h && !m) return null;
+  return ((mo ? +mo[1] * 30 : 0) * 1440 + (w ? +w[1] : 0) * 10080 + (d ? +d[1] : 0) * 1440 + (h ? +h[1] : 0) * 60 + (m ? +m[1] : 0)) * 60000;
 }
-function etaMs(s) {
-  if (!s || /ago/i.test(s)) return null;
-  const d = /(\d+)\s*d/.exec(s), h = /(\d+)\s*h/.exec(s), m = /(\d+)\s*m(?!o)/.exec(s);
-  if (!d && !h && !m) return null;
-  return ((d ? +d[1] : 0) * 1440 + (h ? +h[1] : 0) * 60 + (m ? +m[1] : 0)) * 60000;
-}
+const agoMs = s => dur(s || '');
+function etaMs(s) { return !s || /ago/i.test(s) ? null : dur(s); }
 
 let old = {};
 try { old = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch {}
