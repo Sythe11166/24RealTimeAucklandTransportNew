@@ -1073,8 +1073,8 @@ body.eco .fi{filter:none!important}
 #nic{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(9vh,env(safe-area-inset-top)) 6vw max(calc(env(safe-area-inset-bottom) + 64px),11vh);text-align:center;transition:transform 4s ease}
 .ntop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(1.6vh,14px);min-height:0}
 #nit{display:flex;align-items:flex-start;justify-content:center;font-size:min(21vw,25vh);font-weight:200;letter-spacing:-.04em;line-height:.86;color:rgba(var(--nc),calc(.2 + var(--nb)*.75));font-variant-numeric:tabular-nums}
-.ncn{margin:0 .01em;opacity:.38;font-weight:200;transform:translateY(-.04em)}
-#nap{align-self:flex-start;margin:.12em 0 0 .3em;font-size:.15em;font-weight:500;letter-spacing:.04em;opacity:.6;text-transform:uppercase}
+.ncn{margin:0 .01em;opacity:.5;font-weight:200;transform:translateY(-.04em)}
+#nap{align-self:flex-start;margin:.12em 0 0 .3em;font-size:.15em;font-weight:500;letter-spacing:.04em;opacity:.78;text-transform:uppercase}
 #nid{font-size:clamp(18px,min(3vw,3.8vh),34px);font-weight:500;letter-spacing:.02em;color:rgba(var(--nc),calc(.14 + var(--nb)*.55))}
 .nbot{flex:none;display:flex;flex-direction:column;align-items:center;gap:min(2vh,16px);width:min(100%,760px)}
 .nbot svg,.nbot img{filter:grayscale(1) sepia(1) saturate(2.4) hue-rotate(-14deg) brightness(.9);opacity:.85}
@@ -1097,7 +1097,7 @@ body.eco .fi{filter:none!important}
 #nrc button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}#nrc button:active{background:rgba(var(--nc),.12)}
 #nrc svg{width:20px;height:20px}#nrc .ip2{display:none}#nrc.on .ip1{display:none}#nrc.on .ip2{display:block}
 #nrc span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 4px}
-#nhint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.22)}
+#nhint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:15px;letter-spacing:.06em;color:rgba(255,255,255,.5)}
 /* ---------- Settings: iPad Settings app look (split view, inset grouped lists, system controls) ---------- */
 #dlg{padding:0;border:0;background:transparent;color:#fff;width:min(900px,94vw);height:min(760px,86vh);max-width:none;max-height:none;overflow:visible;font-family:var(--ft);-webkit-font-smoothing:antialiased}
 #dlg::backdrop{background:rgba(0,0,0,.52);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -1169,8 +1169,8 @@ label.st-row:active{background:var(--gray-800)}
 .st-r{background:#000;border-radius:34px}
 .st-side{margin:10px;width:300px;border-radius:26px;background:rgba(28,28,30,.86);border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35);padding:22px 12px 14px}
 .st-h{font-size:34px;margin:0 8px 12px}
-.st-srch{display:flex;align-items:center;gap:8px;height:40px;margin:0 2px 14px;padding:0 12px;border-radius:12px;background:rgba(118,118,128,.24);color:var(--gray-500)}.st-srch svg{width:17px;height:17px;flex:none}
-.st-srch input{flex:1;min-width:0;height:38px;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:17px;outline:none;-webkit-appearance:none;appearance:none;min-height:0}.st-srch input::placeholder{color:var(--gray-500)}
+.st-srch{display:flex;align-items:center;gap:8px;height:44px;margin:0 2px 14px;padding:0 12px;border-radius:12px;background:rgba(118,118,128,.24);color:var(--gray-500)}.st-srch svg{width:17px;height:17px;flex:none}
+.st-srch input{flex:1;min-width:0;height:44px;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:17px;outline:none;-webkit-appearance:none;appearance:none;min-height:0}.st-srch input::placeholder{color:var(--gray-500)}
 .st-srch input::-webkit-search-cancel-button{-webkit-appearance:none}
 .st-prof{border-radius:18px;background:rgba(255,255,255,.06);margin-bottom:6px}
 .st-gl{margin:16px 12px 6px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--gray-500);text-transform:uppercase}
@@ -1517,3 +1517,42 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
   .nr2{display:flex;align-items:center;gap:.6em;margin-top:.45em;min-width:0}.nr2 span:not(.ntag){min-width:0;color:#2b3d52;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nit .ncal{font-size:max(20px,.92em)}
 }
+
+/* ---------- Quality pass (13 Dec 2026): the plan's quality bar, measured by tests/tools/qa.py ----------
+   Readable: dock and card labels never fall below 14-15 px on the 12.9" (they used to bottom out at 10-12 px).
+   Contrast: text at 4.5:1 (3:1 for large) against what is really behind it. Touch: every control at least 44 x 44 pt. */
+.tlh{font-size:max(15px,min(9.6cqh,8cqw))}
+.rns,.sns{font-size:max(15px,min(10.5cqh,7cqw))}
+.hms{font-size:max(15px,min(9.4cqh,10cqw))}
+.rnt{font-size:max(15px,min(8.4cqh,5.8cqw))}
+.lvd small,.lvl{font-size:calc(max(15px,min(7.6cqh,5.2cqw))*var(--k))}
+.skh{font-size:max(15px,min(9.4cqh,6.6cqw))}.skn small{font-size:.9em;color:rgba(255,255,255,.72)}
+.skc{font-size:max(15px,min(9cqh,6cqw))}
+#dt{font-size:calc(max(15px,min(11cqh,9.4cqw))*var(--ck,1))}
+/* light tiles: muted text one step darker */
+.tl.lt{--mu:rgba(13,20,32,.68)}
+.lvl{color:#c24a0a}
+.lvbus{background:#e8650f;font-size:1.36em}
+#ap,#apg{opacity:1}
+.w2h{opacity:.95}
+.w2x{background:rgba(10,31,74,.28)}
+/* the sunset tile's countdown sits on the bright sky: give it a firm shadow rather than more paint */
+.sns{color:#fff;text-shadow:0 1px 3px rgba(4,12,32,.55),0 0 1px rgba(4,12,32,.6)}
+.snn .tlh b,.snt small{text-shadow:0 1px 3px rgba(4,12,32,.5)}
+/* Valorant: map pills, sub-lines and the MVP strip a size up */
+.nvmp .ms .wm{color:#fff}
+.nvsub{font-size:.92em;color:rgba(255,255,255,.66)}.nvph{color:rgba(255,255,255,.74)}
+.nvmvp1 em{font-size:.86em;color:rgba(255,255,255,.82)}
+/* touch targets */
+#gear{width:44px;height:44px}
+#upd{min-height:44px}
+.vgm{min-height:44px;min-width:44px}
+#nb .nwgo{min-height:44px;display:inline-flex;align-items:center}
+.pdis{position:relative}.pdis::after{content:"";position:absolute;inset:-6px -2px}   /* a bigger hit area than the dot it draws */
+.skn small{font-size:max(15px,.9em)}.skp small{font-size:max(15px,.4em)}
+.lvw1{font-size:max(15px,1em)}.saw{font-size:max(15px,.74em)}
+#dt span{color:rgba(255,255,255,.82)}#dt b{filter:brightness(1.1)}
+.mt .num .ls,.mt .num .sd{opacity:1;color:rgba(255,255,255,.78)}.nvmp .mt small{color:rgba(255,255,255,.85)}
+.nvtab.nvst{font-size:max(15px,1em)}
+.p-late i{color:#ffc46b}
+.snt small{opacity:1}
