@@ -10,7 +10,7 @@ async def main():
       b=await p.chromium.launch();ctx=await b.new_context(viewport={'width':1112,'height':834});errs=[]
       pg=await ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
       await ctx.route(lambda u:not u.startswith(f'http://localhost:{PORT}'),lambda r:r.abort())
-      await pg.goto(f'http://localhost:{PORT}/index.html');await pg.evaluate("()=>localStorage.setItem('at','x')")
+      await pg.goto(f'http://localhost:{PORT}/index.html');await pg.evaluate("()=>localStorage.setItem('at','x');localStorage.setItem('stop','1234')")
       await pg.reload();await pg.wait_for_timeout(9000)
       ctl=await pg.evaluate("()=>navigator.serviceWorker.ready.then(()=>!!navigator.serviceWorker.controller||'ready')")
       await pg.reload();await pg.wait_for_timeout(4000)   # controlled load: fills the cache

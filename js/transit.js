@@ -163,6 +163,7 @@ async function buses(){
   const c=cfg(),box=$('bl');LBUS=Date.now();
   const draw=h=>{if(h!==BH){BH=h;box.innerHTML=h;safe('Bus fit',svFit);if(svRO){svRO.disconnect();box.querySelectorAll('.sv').forEach(e=>svRO.observe(e))}}};
   if(!c.at){draw('<div class="bk"><div class="sv none">'+ES('key','Add your free AT key','Settings → Connections')+'</div></div>');return}
+  if(!c.stop){draw('<div class="bk"><div class="sv none">'+ES('key','Add your stop code','Settings → Bus')+'</div></div>');return}
   try{
     if(!stopPos||stopPos.code!==c.stop){await findStop();ST.rows=null}
     const want=c.routes.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);

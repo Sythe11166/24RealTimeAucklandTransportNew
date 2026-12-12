@@ -13,7 +13,7 @@ const LS={g(k,d=''){try{return localStorage.getItem(k)??d}catch(e){return d}},s(
 /* Silas has moved off the iPad: clear anything it saved here (its PC link code, Spotify tokens, reminders) */
 try{Object.keys(localStorage).filter(k=>k.startsWith('as_')||k==='n_silas').forEach(k=>localStorage.removeItem(k))}catch(e){}
 /* glanceos.json: public, non-secret defaults (stop, routes, walk, flags). Your own Settings always win; keys never live there */
-const GOS={stop:'8274',routes:'24R,24B',walk:'4',offline:true,flags:{}};
+const GOS={stop:'',routes:'24R,24B',walk:'4',offline:true,flags:{}};
 /* NZ public holidays plus Auckland Anniversary, as observed (Mondayised). Worked out, not fetched: a day off counts as a home day.
    Matariki dates come from the Te Kāhui o Matariki Public Holiday Act schedule. */
 const MATARIKI={2026:'07-10',2027:'06-25',2028:'07-14',2029:'07-06',2030:'06-21',2031:'07-11',2032:'07-02',2033:'06-24',2034:'07-07',2035:'06-29',2036:'07-18',2037:'07-10',2038:'06-25'};
@@ -34,7 +34,7 @@ const isHoliday=ds=>nzHolidays(+ds.slice(0,4)).has(ds);
 const DATA=/\.github\.io$/.test(location.hostname)?'https://raw.githubusercontent.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/data/data/':'data/';
 const dataUrl=p=>typeof p==='string'&&p.startsWith('data/')?DATA+p.slice(5):p;
 const flag=k=>!!(GOS.flags&&GOS.flags[k]);
-if(!LS.g('stop'))LS.s('stop',GOS.stop);   /* keep your stop on this iPad: the public settings file stops carrying it */
+if(!LS.g('stop')&&GOS.stop)LS.s('stop',GOS.stop);   /* your stop lives only on this iPad (Settings › Bus); the public settings file no longer carries it */
 const cfg=()=>({at:LS.g('at'),fh:LS.g('fh'),walk:LS.g('walk',GOS.walk),stop:LS.g('stop',GOS.stop),routes:LS.g('routes',GOS.routes)});
 const SRC={weather:{n:'Weather'},bus:{n:'Bus times'},stocks:{n:'Stocks'},news:{n:'News'},valorant:{n:'Valorant data'},loop:{n:'Data loop'}};
 const srcOk=k=>{const x=SRC[k];x.ok=Date.now();x.bad=0;x.msg=''},srcBad=(k,m)=>{const x=SRC[k];if(!x.bad)x.bad=Date.now();x.msg=m};
@@ -72,7 +72,12 @@ const guard=(w,f,box)=>function(){try{const r=f.apply(this,arguments);return r&&
 /* no request may hang forever: anything without its own deadline gives up after 20 s, so a stuck connection can't freeze a card */
 {const F=window.fetch.bind(window);window.fetch=(u,o)=>{o=o||{};if(o.signal||typeof AbortController!=='function')return F(u,o);const c=new AbortController(),t=setTimeout(()=>c.abort(),2e4);return F(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))}}
 /* an image that fails to load never shows the browser's broken-picture icon: team logos fall back to the VCT mark (kept on this site), anything else just hides */
-document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;if(t.classList.contains('tb')&&!t.dataset.fb){t.dataset.fb=1;t.classList.remove('ev');t.classList.add('fbk');t.src='icons/vct-mark.png';return}t.style.visibility='hidden';D['images that failed']=(D['images that failed']|0)+1},true);
+document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;
+  /* a team logo that won't load: try the data loop's own cleaned copy, then the team's initials badge */
+  if(t.classList.contains('tb')&&t.dataset.n&&typeof VAL!=='undefined'){const n=t.dataset.n,c=VAL.lc&&VAL.lc[n];
+    if(c&&c.f&&!t.dataset.lc){t.dataset.lc=1;t.src=c.f;return}
+    if(typeof badge==='function'){const k=[...t.classList].filter(x=>!/^(tb|ev|fbk|big)$/.test(x)).join(' ');t.outerHTML=badge(n,'',k,'',t.classList.contains('big'));D['logos that fell back']=(D['logos that fell back']|0)+1;return}}
+  if(t.classList.contains('tb')&&!t.dataset.fb){t.dataset.fb=1;t.classList.remove('ev');t.classList.add('fbk');t.src='icons/vct-mark.png';return}t.style.visibility='hidden';D['images that failed']=(D['images that failed']|0)+1},true);
 addEventListener('error',e=>logErr('Page',e.error||e.message));addEventListener('unhandledrejection',e=>logErr('Background task',e.reason));
 let BUSY=0,LR=0,isoQ=0;const _fetch=window.fetch.bind(window);
 const isoon=()=>{if(!isoQ)isoQ=requestAnimationFrame(()=>{isoQ=0;updRefresh()})};

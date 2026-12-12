@@ -16,7 +16,7 @@ Read this first. It replaces re-reading old chats.
 | `css/tokens.css` | Brand tokens, **generated** by `python3 tools/build-tokens.py` from `tools/glanceos-tokens.json` (design system tokens.json). Don't hand-edit |
 | `css/glance.css` | All dashboard styles (fonts at `../fonts/`) |
 | `js/*.js` | Classic scripts sharing one global scope, loaded in this order: `core` (helpers, LS, GOS, SRC) → `sky` (time, sky, weather) → `news` → `valorant` → `home` (island, tiles, smart stack) → `media` (Spotify, rain, phone remote) → `transit` (markets, bus, Leave now) → `now` (Now engine) → `app` (Settings, Diagnostics, system, start-up). Not ES modules on purpose: tests call globals |
-| `glanceos.json` | Public, non-secret settings (stop, routes, walk, `offline`, `flags`). Read by the page (and Silas). Never keys |
+| `glanceos.json` | Public, non-secret settings (routes, walk, `offline`, `flags`). Read by the page (and Silas). Never keys, and nothing that locates the user: the stop lives only in the iPad's localStorage (Settings › Bus) |
 | `sw.js` | Offline layer: same-origin only; HTML/JS/CSS/JSON network-first (8 s → last good copy), fonts/icons cache-first; audio and Range requests untouched. `"offline": false` in glanceos.json unregisters it. Bump `C` ('glanceos-vN') if the strategy changes |
 | `scripts/heartbeat.mjs` | Writes `data/heartbeat.json` each loop pass (only when results change or 30+ min old). Page warns "Data loop" when older than 60 min; shown under Settings → Diagnostics → System |
 | `remote.html` | Phone remote for rain sounds (ntfy.sh relay) |
@@ -112,5 +112,6 @@ Read this first. It replaces re-reading old chats.
 - Cycle 1 Foundations shipped 11 Dec 2026: file split, tokens.css, sw.js, glanceos.json, heartbeat + System section, Leave now looks 2 h ahead. Next: move Apple system colours onto tokens; `flag('name')` reads `glanceos.json` flags.
 - GlanceOS brand shipped 11 Dec 2026 (icons, name, fonts, tokens in `:root`). Colours are still mostly Apple system colours; moving them onto tokens is Cycle 1 work.
 - Transport news: Atom feeds (Stuff) now parsed; watch the `transport:` log lines.
+- Team logos (12 Dec 2026): the loop reads logos for **every** match the page can show (no cap; usually 0-3 pages a run) plus up to 8 favourite-list matches; teams VLR has no logo for go in `nl` and are rechecked after 12 h; the run logs `logos: still missing …`. On the page a logo that fails to load falls back to the cleaned copy (`lc`, data branch), then the initials badge (`data-n` on the img; handler in core.js).
 - Data freshness: page fetches `DATA+'x.json?t=<bucket>'` (raw.githubusercontent max-age 300). Valorant change check uses the ETag or the file's first 48 chars (its `updated` time).
-- Stop out of the public file: step 1 shipped 12 Dec 2026 (core.js copies the stop into the iPad's localStorage). Step 2 (remove `stop` from glanceos.json and `GOS` default, Settings placeholder "Stop code", tests set LS `stop`) scheduled after the next 4am reload.
+- Stop out of the public file (done 12 Dec 2026): `GOS.stop` default is empty; with no stop the bus card and Leave now say "Add your stop". Tests use the fake stop 1234 "Test Street". The old stop is still in git history (user offered a history rewrite).

@@ -34,7 +34,7 @@ async def main():
           j=AT.at_resp(u.split('api.at.govt.nz')[1]);return await r.fulfill(body=json.dumps(poison(j)),content_type='application/json',headers={'access-control-allow-origin':'*'})
         return await AT.route(r)
       await pg.route('**/*',route);await pg.goto('https://ipad.test/index.html')
-      await pg.evaluate("o=>{localStorage.setItem('at','x');localStorage.setItem('dimOn','');for(const k in o)localStorage.setItem(k,o[k])}",ls);await pg.reload();await pg.wait_for_timeout(12000)
+      await pg.evaluate("o=>{localStorage.setItem('at','x');localStorage.setItem('stop','1234');localStorage.setItem('dimOn','');for(const k in o)localStorage.setItem(k,o[k])}",ls);await pg.reload();await pg.wait_for_timeout(12000)
       # walk through the cards' pages and the Valorant menu so more text renders
       await pg.evaluate("()=>{try{document.querySelectorAll('.dots i,.dots button').forEach(d=>d.click())}catch(e){}}");await pg.wait_for_timeout(1500)
       r=await pg.evaluate("()=>({shown:(document.body.innerText.match(/data-xss=1/g)||[]).length,run:window.__xss||0,els:[...document.querySelectorAll('[data-xss],script:not([src])')].map(e=>(e.closest('section,.tl,div[id]')||{}).id||e.tagName).slice(0,10),js:[...document.querySelectorAll('a[href^=\"javascript\"]')].length})")

@@ -17,7 +17,7 @@ async def main():
         return await AT.route(r)
       await pg.route('**/*',route);await pg.goto('https://ipad.test/'+page)
       if page=='index.html':
-        await pg.evaluate("()=>{localStorage.setItem('at','x');localStorage.setItem('dimOn','')}");await pg.reload();await pg.wait_for_timeout(8000)
+        await pg.evaluate("()=>{localStorage.setItem('at','x');localStorage.setItem('stop','1234');localStorage.setItem('dimOn','')}");await pg.reload();await pg.wait_for_timeout(8000)
         await pg.evaluate("()=>{try{openSet('remote')}catch(e){try{openSet()}catch(e){}}try{rmLink();rmQR()}catch(e){}}");await pg.wait_for_timeout(2500)
         await pg.evaluate("()=>{try{closeSet()}catch(e){};setDim(true)}");await pg.wait_for_timeout(1500)
         await pg.evaluate("()=>{setDim(false);$('nite').classList.add('away');setDim(true)}");await pg.wait_for_timeout(1500)

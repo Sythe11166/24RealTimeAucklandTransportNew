@@ -67,6 +67,7 @@ function tlLeave(){
   if(dockAlt()==='home'){tlHome();return}$('tlv').classList.remove('alt');
   const L=(IS.busAll||IS.bus||[]).filter(Boolean),wm=walkMin(),b=L.find(x=>x.mins-wm>=0),sn=esc((stopPos&&stopPos.name)||('Stop '+(cfg().stop||'')));
   if(!cfg().at){tlSet('tlv',ES('key','Add your AT key','Settings → Connections'));return}
+  if(!cfg().stop){tlSet('tlv',ES('key','Add your stop','Settings → Bus'));return}
   if(!b){const n=L[0];tlSet('tlv','<div class="lvt"><span class="lvb na">—</span><span class="lvd"><small>'+(n?'Too late for':'No bus soon')+'</small><b>'+(n?esc(n.route)+' in '+n.mins+' min':'None in 2 hours')+'</b></span></div>');return}
   const lv=b.mins-wm,st=lv<=0?'go':lv<=2?'soon':'',big=lv<=0?'Go':lv+'<small>min</small>';
   const a=b.live&&b.away!=null&&b.away>=0&&b.away<=40?b.away:null,nd=a==null?5:Math.max(1,Math.min(a,8));

@@ -8,8 +8,8 @@ from playwright.async_api import async_playwright
 
 SETUP="""()=>{const hx=[];for(let i=-2;i<40;i++){const d=new Date(Date.now()+i*36e5),pp=prt(F2,d);hx.push({d:F5.format(d),hr:+pp.hour%24,p:i>8&&i<12?70:10,k:i>8&&i<12?'rain':'part',c:i>8&&i<12?61:2,t:14,w:20,fl:12})}
 IS.W={kind:'part',day:1,t:16,lab:'Partly cloudy',hi:21,lo:13,fl:15,hum:70,wind:20,dir:'SW',uv:4,uvMax:7,cc:40,h:[0,1,2,3,4,5].map(i=>({l:(i+9)+'pm',k:'part',d:0,t:15,p:20})),d:[1,2,3,4,5].map(i=>({n:'Tue',k:'part',hi:21,lo:13})),gmin:12,gsp:9,hx,tm:{k:'part',hi:22,lo:13,pm:40,uv:8,wd:30,sr:'05:56',txt:'x'}};WX.code=2;paint('wx');
-IS.cx=[{route:'24B',at:Date.now()/1000+660,head:'Britomart'}];IS.alAll=[{h:'Detour on Sandringham Rd due to roadworks. Buses will not stop at stops 8274 to 8280.',rel:1,rt:['24R','24B']}];
-BUS.rows=[{route:'24R',trip:'a',sched:Date.now()/1000+300,exp:Date.now()/1000+420,head:'Britomart via Sandringham Rd and Dominion Rd',live:true,late:120,away:3,v:{occupancy_status:2}},{route:'24B',trip:'b',sched:Date.now()/1000+1200,exp:Date.now()/1000+1240,head:'Britomart via Mt Albert and Kingsland',live:true,late:40,away:11,v:{occupancy_status:1}}];
+IS.cx=[{route:'24B',at:Date.now()/1000+660,head:'Britomart'}];IS.alAll=[{h:'Detour on Main Rd due to roadworks. Buses will not stop at stops 1234 to 8280.',rel:1,rt:['24R','24B']}];
+BUS.rows=[{route:'24R',trip:'a',sched:Date.now()/1000+300,exp:Date.now()/1000+420,head:'Britomart via Main Rd and Dominion Rd',live:true,late:120,away:3,v:{occupancy_status:2}},{route:'24B',trip:'b',sched:Date.now()/1000+1200,exp:Date.now()/1000+1240,head:'Britomart via Mt Albert and Kingsland',live:true,late:40,away:11,v:{occupancy_status:1}}];
 LS.s('fh','x');IS.qs=[{s:'VOO',q:{c:612.4,d:2.1,dp:.34}},{s:'VEU',q:{c:70.12,d:-.2,dp:-.28}}];
 DPR.k='';dpApply();busDraw();bNote();RT.tmo.s='';tmRender();ilRefreshAll()}"""
 AUDIT="""()=>{const out=[];const vis=e=>{const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0.05};
