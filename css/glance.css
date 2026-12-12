@@ -1306,7 +1306,7 @@ main[data-nobus] #bus{display:none}
 /* lead views: the big answer, readable from across the room. They replace the card's normal content while it leads */
 .nfv{display:none}
 main[data-fv=bus] #bus>#bfv,main[data-fv=wx] #wx>#wfv{display:flex}
-main[data-fv=bus] #bus>:not(#bfv),main[data-fv=wx] #wx>:not(#wfv){display:none!important}
+main[data-fv=bus] #bus>:not(#bfv):not(.ntst),main[data-fv=wx] #wx>:not(#wfv):not(.ntst){display:none!important}
 main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 #bus[data-why=alert]{--c1:#2a1517;--c2:#140f12}
 #bus[data-why=tom]{--c1:#0d1a3a;--c2:#0b1426}
@@ -1411,3 +1411,31 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 .lvbus s{text-decoration:none;font-weight:650;opacity:.9;white-space:nowrap}
 /* the "Off at" chip only when the journey timeline is hidden (narrow lead), so it is never said twice */
 @container (min-width:641px){.nch.noff{display:none}}
+/* night screen: tomorrow's leave time, one quiet line under tomorrow's weather */
+#nlv:empty{display:none}
+#nlv{display:flex;align-items:baseline;justify-content:center;gap:.5em;margin-top:.2em;font-size:clamp(15px,min(2vw,2.4vh),21px);color:rgba(var(--nc),calc(.12 + var(--nb)*.5))}
+#nlv span{font-size:.75em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7}#nlv b{font-weight:600;font-variant-numeric:tabular-nums}#nlv em{font-style:normal;opacity:.8}
+/* away screen (weekdays at work): the night screen in day colours, sky-900 to sky-700, a quiet white clock, no stars, moon, rain or sound controls */
+#nite.away{--nc:214,230,250;background:linear-gradient(180deg,#05112b 0%,#0a1f4a 60%,#0d2a5c 100%)}
+#nite.away .nsky,#nite.away #nfx,#nite.away #nmoon,#nite.away #nrc,#nite.away #nih{display:none}
+#nite.away .nwm{opacity:.28}
+#naw:empty{display:none}
+#naw{display:flex;flex-direction:column;align-items:center;gap:min(2.4vh,18px);margin-top:min(3vh,24px)}
+.nawb{font-size:clamp(15px,min(2vw,2.4vh),21px);font-weight:600;color:rgba(var(--nc),calc(.2 + var(--nb)*.5))}
+#nhd{font:600 clamp(16px,min(2vw,2.4vh),20px)/1 var(--ft);color:rgba(var(--nc),calc(.45 + var(--nb)*.4));background:rgba(var(--nc),.08);border:0;border-radius:999px;padding:.8em 1.5em;box-shadow:inset 0 0 0 1px rgba(var(--nc),.16);cursor:pointer}
+#nhd:active{background:rgba(var(--nc),.16)}
+/* dock fill-in tiles: the same header, hero and subline rhythm as Rain and Sunset, on vertical sky gradients */
+#tlv.alt{--fg:#fff;--mu:rgba(255,255,255,.72);padding:clamp(11px,1.35vw,17px) clamp(12px,1.45vw,18px);background:linear-gradient(180deg,#3b82d6,#1d4f9a)}
+#tlv.alt .tli{color:#fff}
+#trn.alt{--fg:#fff;--mu:rgba(255,255,255,.64);background:linear-gradient(180deg,#1d4f9a,#0a1f4a)}
+.alh{margin-top:auto;display:flex;align-items:center;gap:.18em;font:500 min(40cqh,24cqw)/.9 var(--fd);letter-spacing:-.01em;white-space:nowrap}
+.alh b{font-weight:500}.alh .wi{width:.8em;height:.8em;flex:none}
+.als{font-size:max(15px,min(11cqh,6.4cqw));font-weight:650;color:var(--mu);margin-top:.35em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alr{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.alr span{display:flex;flex-direction:column;align-items:center;gap:.15em;min-width:0}
+.alr em{font-style:normal;font-size:max(15px,min(10cqh,6.4cqw));font-weight:650;color:var(--mu);white-space:nowrap}
+.alr .wi{width:min(24cqh,14cqw);height:min(24cqh,14cqw)}
+.alr b{font:500 max(16px,min(17cqh,10cqw))/1 var(--fd);font-variant-numeric:tabular-nums}
+/* pin / put-away confirmation: a small pill at the foot of the card that fades after two seconds */
+.ntst{position:absolute;left:50%;bottom:16px;z-index:30;transform:translate(-50%,8px);padding:.55em 1.1em;border-radius:999px;background:rgba(10,20,40,.78);color:#fff;font:600 17px/1 var(--ft);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.ntst.on{opacity:1;transform:translate(-50%,0)}

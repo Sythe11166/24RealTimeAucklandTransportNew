@@ -9,7 +9,7 @@ const NOW={k:'',lead:'',fv:'',h:{},tom:null,tomAt:0,tm:0};
 const hm=x=>{const q=String(x||'').split(':');return +q[0]*60+(+q[1]||0)};
 function nowMoment(){
   const dow=nowDow(),m=nowMin(),wk=dow>0&&dow<6,on=LS.g('dimOn','22:00'),w0=Math.min(23*60,on?hm(on)-60:23*60);
-  if(wk&&inWin(LS.g('cmOn','06:30'),LS.g('cmOff','09:00')))return 'wake';
+  if(wk&&!homeDay()&&inWin(LS.g('cmOn','06:30'),LS.g('cmOff','09:00')))return 'wake';
   if(m>=w0||m<120)return 'wind';
   if(dow===6||(dow===0&&m<720))return 'wkd';
   if(dow===0&&m<1140)return 'sun';
@@ -22,15 +22,22 @@ const nowNoBus=k=>k==='wkd'||(k==='wind'&&[5,6].includes(nowDow())&&nowMin()>=12
 function nowCatch(){const L=(IS.busAll||[]).filter(Boolean),wm=walkMin(),i=L.findIndex(x=>x.mins-wm>=0);return i<0?{L,wm}:{L,wm,b:L[i],n:L.slice(i+1).find(x=>x.route)}}
 /* a bus on your routes cancelled in the next 90 minutes */
 const nowCx=()=>(IS.cx||[]).filter(c=>c.at-Date.now()/1000<5400&&c.at>Date.now()/1000-60).sort((a,b)=>a.at-b.at)[0];
-function nowLead(k){
-  const favLive=VAL.liveAll.some(m=>isFav(m.a)||isFav(m.b)),busOn=!nowNoBus(k)&&cfg().at;
-  if(busOn&&(k==='wake'||k==='sun')&&nowCx())return ['bus','alert'];
-  if(favLive&&!TK.on)return ['vg','fav'];
-  if(k==='wake'&&busOn)return ['bus','leave'];
-  if(k==='wind'&&busOn&&nowTomorrow())return ['bus','tom'];
-  if(k==='eve'&&VAL.liveAll.length&&!TK.on)return ['vg','live'];
-  if((k==='home'||nowWashAlarm())&&nowHome())return ['wx','home'];
-  return ['',''];
+/* every card that could lead right now, most important first */
+function nowLeads(k){
+  const favLive=VAL.liveAll.some(m=>isFav(m.a)||isFav(m.b)),busOn=!nowNoBus(k)&&cfg().at,L=[];
+  if(busOn&&(k==='wake'||k==='sun')&&nowCx())L.push(['bus','alert']);
+  if(favLive&&!TK.on)L.push(['vg','fav']);
+  if(k==='wake'&&busOn)L.push(['bus','leave']);
+  if(k==='wind'&&busOn&&nowTomorrow())L.push(['bus','tom']);
+  if(k==='eve'&&VAL.liveAll.length&&!TK.on)L.push(['vg','live']);
+  if((k==='home'||nowWashAlarm())&&nowHome())L.push(['wx','home']);
+  return L.filter((x,i)=>L.findIndex(y=>y[0]===x[0])===i);
+}
+/* you can tell it: hold a card to pin it as the lead for an hour (hold again to unpin); swipe the lead sideways to put it away for 30 minutes */
+const nowPinWhy=l=>l==='bus'?(nowMoment()==='wind'&&nowTomorrow()?'tom':'leave'):l==='wx'?'home':'pin';
+function nowLead(k){const t=Date.now();
+  if(NOW.pin&&NOW.pin.u>t&&!(NOW.pin.l==='vg'&&TK.on))return [NOW.pin.l,nowPinWhy(NOW.pin.l)];
+  return nowLeads(k).find(x=>!(NOW.skip&&NOW.skip.u>t&&NOW.skip.l===x[0]))||['',''];
 }
 /* ---------- tomorrow's commute (wind-down): tomorrow's timetable, fetched once a night ---------- */
 function nowTomorrow(){
@@ -44,7 +51,7 @@ async function nowTomFetch(){
   const R=rows(j).map(r=>{const a=r.attributes||r,s=secs(a.departure_time||a.arrival_time);return {route:String(a.route_id||'').split('-')[0].toUpperCase(),m:s==null?null:Math.round(s/60),head:tc(a.trip_headsign||''),pu:+a.pickup_type||0}})
     .filter(r=>r.m!=null&&r.pu!==1&&(!want.length||want.includes(r.route))).sort((a,b)=>a.m-b.m);
   const u=LS.g('busUsual',''),wm=walkMin(),t0=u?hm(u):st+wm,i=R.findIndex(r=>r.m>=t0);
-  NOW.tom=i<0?null:{d,b:R[i],n:R[i+1]||null,leave:R[i].m-wm};D['tomorrow timetable']=R.length+' buses';nowSoon()}
+  NOW.tom=i<0?null:{d,b:R[i],n:R[i+1]||null,leave:R[i].m-wm};D['tomorrow timetable']=R.length+' buses';nowSoon();if(DM.on)niteRender()}
 /* ---------- weather "home" view: only when there is something to say tonight ---------- */
 function nowRain(){const w=IS.W;if(!w)return null;const n=wxNext(w);return /^(Rain|Storms|Snow) (from|until)/.test(n.t)?n:null}
 /* washing out (a washing day) and rain due within 3 hours: the weather takes the lead to say bring it in */
@@ -91,12 +98,13 @@ function nowDraw(lead,why){
   if(fv==='wx'&&IS.W)nowSet('wfv','wx',nowHomeHtml());
   const m=$('app');if((m.dataset.fv||'')!==fv){if(fv)m.dataset.fv=fv;else delete m.dataset.fv}
   const bv=$('bus');if(bv)bv.dataset.why=fv==='bus'?why:'';
+  const dk=fv+'|'+(fv==='bus'?why:'');if(NOW.dk!==dk){NOW.dk=dk;TL.h.tlv=TL.h.trn=null;ilRefresh()}   /* the dock tiles swap with the lead */
   const bi=typeof binInfo==='function'&&binInfo(),bl=!!(bi&&bi.when==='tonight'&&(fv==='wx'||(fv==='bus'&&why==='tom')));if(NOW.bins!==bl){NOW.bins=bl;safe('Stack',tmRenderTx)}   /* bins are said by the lead, so the stack leaves them out */
 }
 function nowApply(){const m=$('app');if(!m)return;
   if(GOS.flags&&GOS.flags.noNow){if(m.dataset.lead||m.dataset.now){delete m.dataset.lead;delete m.dataset.now;delete m.dataset.fv;m.removeAttribute('data-nobus');areasFix()}return}
   /* landscape is the designed layout; portrait is the simple fallback: same cards, no lead swaps (the bus still hides on weekend mornings) */
-  const k=nowMoment(),pt=matchMedia('(orientation:portrait)').matches,[lead,why]=pt?['','']:nowLead(k),nb=nowNoBus(k);NOW.k=k;NOW.lead=lead;
+  const k=nowMoment(),pt=matchMedia('(orientation:portrait)').matches,[lead,why]=pt?['','']:nowLead(k),nb=nowNoBus(k)&&lead!=='bus';NOW.k=k;NOW.lead=lead;
   const ch=(m.dataset.now||'')!==k||(m.dataset.lead||'')!==lead||m.hasAttribute('data-nobus')!==nb;
   D['now']=k+(lead?' · '+lead+' leads ('+why+')':'');
   const go=()=>{m.dataset.now=k;if(lead)m.dataset.lead=lead;else delete m.dataset.lead;if(nb)m.setAttribute('data-nobus','');else m.removeAttribute('data-nobus');
@@ -106,3 +114,18 @@ function nowApply(){const m=$('app');if(!m)return;
 /* data changed somewhere: look again shortly (many updates arrive together) */
 try{matchMedia('(orientation:portrait)').addEventListener('change',()=>nowSoon())}catch(e){}
 function nowSoon(){clearTimeout(NOW.tm);NOW.tm=setTimeout(()=>safe('Now',nowApply),300)}
+
+/* ---------- hold to pin, swipe to put away ---------- */
+function nowToast(card,t){let e=card.querySelector('.ntst');if(!e){e=document.createElement('div');e.className='ntst';card.appendChild(e)}
+  e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+(()=>{const K={bus:'bus',wx:'wx',vg:'vg'};let g=null;
+  addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('main>section');if(!c||!K[c.id]||DM.on||matchMedia('(orientation:portrait)').matches)return;
+    g={c,l:K[c.id],x:e.clientX,y:e.clientY,held:0,tm:setTimeout(()=>{if(!g)return;g.held=1;
+      const on=NOW.pin&&NOW.pin.u>Date.now()&&NOW.pin.l===g.l;NOW.pin=on?null:{l:g.l,u:Date.now()+36e5};if(!on&&NOW.skip&&NOW.skip.l===g.l)NOW.skip=null;
+      nowToast(g.c,on?'Unpinned':'Pinned for an hour');safe('Now',nowApply)},600)}},{passive:true});
+  addEventListener('pointermove',e=>{if(g&&!g.held&&Math.hypot(e.clientX-g.x,e.clientY-g.y)>12)clearTimeout(g.tm)},{passive:true});
+  addEventListener('pointerup',e=>{if(!g)return;clearTimeout(g.tm);const dx=e.clientX-g.x,dy=e.clientY-g.y,m=$('app');
+    if(!g.held&&Math.abs(dx)>90&&Math.abs(dy)<60&&m.dataset.lead===g.l){if(NOW.pin&&NOW.pin.l===g.l)NOW.pin=null;NOW.skip={l:g.l,u:Date.now()+18e5};nowToast(g.c,'Back in 30 minutes');setTimeout(()=>safe('Now',nowApply),500);g.sw=1}
+    const h=g.held||g.sw;g=null;if(h){const k=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',k,{capture:true,once:true});setTimeout(()=>removeEventListener('click',k,{capture:true}),400)}},{passive:true});
+  addEventListener('pointercancel',()=>{if(g)clearTimeout(g.tm);g=null},{passive:true});
+})();
