@@ -103,14 +103,14 @@ function skRange(q){if(!(q.h>q.l))return '';const f=v=>Math.max(0,Math.min(100,(
 function tlStock(){const e=$('tsk');
   if(!cfg().fh){tlSet('tsk',tlHd('Stocks')+ES('key','Add a Finnhub key','For VOO and VEU'));return}
   const L=IS.qs.filter(x=>x.q&&x.q.c);if(!L.length){tlSet('tsk',tlHd('Stocks')+(IS.qerr?ES('off','Prices unavailable','Trying again soon'):ES('load','Loading prices')));return}
-  const ago=LSTK?Math.round((Date.now()-LSTK)/6e4):0,stt=(IS.mk.open?'Open':'Closed')+' · '+(ago<1?'just now':ago+'m ago'),cur=L[TL.sk%L.length];
+  const ago=LSTK?Math.round((Date.now()-LSTK)/6e4):0,sto=asOfT('stocks'),stt=(IS.mk.open?'Open':'Closed')+' · '+(sto||(ago<1?'just now':ago+'m ago')),cur=L[TL.sk%L.length];
   if(e)e.classList.toggle('dn',cur.q.d<0);
   tlSet('tsk',L.map((x,i)=>{const q=x.q,up=q.d>=0,a=TL.sl[x.s],pts=a&&a.c&&a.c.length>1?a.c:null,p=q.c.toFixed(2).split('.');
     return '<div class="sk'+(x===cur?' on':'')+'" data-d="'+(up?'up':'dn')+'"><div class="skh"><b class="sktk">'+esc(x.s)+'</b><span class="skn">'+esc(SKN[x.s]||x.s)+'<small>'+stt+'</small></span></div>'+
       '<div class="skm"><span class="skp">$'+p[0]+'<small>.'+p[1]+'</small></span><span class="skc '+(up?'up':'dn')+'"><em>'+(up?'+':'−')+'$'+Math.abs(q.d).toFixed(2)+'</em><em>'+(up?'▲ ':'▼ ')+Math.abs(q.dp).toFixed(2)+'%</em></span></div>'+
       (pts?skLine(pts,a.pc||q.pc,up):skRange(q))+'</div>'}).join(''));
   /* a narrow tile: the status line keeps "Open"/"Closed" and drops the "4m ago" rather than being cut off (user's 1188 wide window) */
-  requestAnimationFrame(()=>{const t=$('tsk');if(t)t.querySelectorAll('.skn small').forEach(m=>{if(m.scrollWidth>m.clientWidth+1)m.textContent=IS.mk.open?'Open':'Closed'})})}
+  requestAnimationFrame(()=>{const t=$('tsk');if(t)t.querySelectorAll('.skn small').forEach(m=>{if(m.scrollWidth>m.clientWidth+1)m.textContent=sto?'A'+sto.slice(1):IS.mk.open?'Open':'Closed'})})}
 function skSwap(){const e=$('tsk'),L=e?e.querySelectorAll('.sk'):[];if(L.length<2||document.hidden||(typeof DM!=='undefined'&&DM.on))return;TL.sk++;L.forEach((x,i)=>x.classList.toggle('on',i===TL.sk%L.length));const c=L[TL.sk%L.length];e.classList.toggle('dn',c.dataset.d==='dn')}
 /* Humidity: the tile fills with water to the humidity level (Charging UI reference) */
 function tlHum(){const W=IS.W;if(!W){tlSet('thm',tlHd('Humidity')+(IS.werr?ES('off','Unavailable'):ES('load','Loading')));return}

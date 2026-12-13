@@ -3,7 +3,9 @@ the Rain and iPad tabs, the start-up and not-paired screens, at 375/390/430 wide
 import os,asyncio,time
 from playwright.async_api import async_playwright
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))+'/';OUT=os.environ.get('OUT','/tmp/glance-shots');os.makedirs(OUT,exist_ok=True)
-now=int(time.time());ms=lambda:int(time.time()*1000)
+SHOTS=os.environ.get('SHOTS')   # screenshot tests: a fixed clock (Mon 14 Dec 2026 10:00 NZ) and no animations, so two runs match
+FIX=1797195600
+now=FIX if SHOTS else int(time.time());ms=(lambda:FIX*1000) if SHOTS else (lambda:int(time.time()*1000))
 H=[dict(l=l,k=k,d=1,t=t,p=p) for l,k,t,p in [('Now','part',17,0),('11am','part',18,10),('12pm','cloud',18,20),('1pm','cloud',19,30),('2pm','rain',18,60),('3pm','rain',17,80),('4pm','cloud',17,40)]]
 def pk(**o):
   b=dict(v=2,at=ms(),bt=ms(),k='day',hd=False,nb=False,
@@ -18,7 +20,7 @@ ST={'p':False,'ty':'muffled','v':'1','end':0,'night':False,'hd':False,'up':ms()-
 CASES=[('commute',pk(k='wake')),('cancel',pk(k='wake',cx=[dict(r='24B',a=now+15*60)])),('day',pk(nt=[dict(k='al',ti='Detour on Dominion Road',x="Won't stop at Test Street",tag='Detour',r='24B',b='Tue',n='15',m='Dec',tm='4:05pm',ph=0),dict(k='tt',ti='Fewer 24B buses',x='16 fewer trips',tag='Timetable',r='24B',b='Thu–Fri',n='17–18',m='Dec',tm='',ph=0)])),('clear',pk(nt=[])),
   ('live',pk(vg=dict(k='live',a='Sentinels',b='FNATIC',sa='1',sb='1',ev='Red Bull Home Ground 2026 · Grand Final',ts=ms(),la='',lb='',fa=1))),
   ('evening',pk(k='eve',w=dict(pk()['w'],d=0,k='sun',l='Clear night',t=14),tom=dict(l=7*60+3,m=7*60+8,r='24R'),bins=dict(w='tonight',n=['Rubbish','Recycling']),home=None)),
-  ('weekend',pk(k='wkd',nb=True,home=None,w=dict(pk()['w'],k='rain',l='Showers',nx='Rain until 3pm'))),('setup',dict(v=2,at=ms(),k='day',need='key',hd=False,nb=False))]
+  ('weekend',pk(k='wkd',nb=True,home=None,w=dict(pk()['w'],k='rain',l='Showers',nx='Rain until 3pm'))),('setup',dict(v=2,at=ms(),k='day',need='key',hd=False,nb=False)),('stale',pk(at=ms()-35*60000,nt=[dict(k='tt',ti='Fewer 24B buses',x='16 fewer trips',tag='Timetable',r='24B',b='Thu',n='17',m='Dec',tm='',ph=0)]))]
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();bad=[]
@@ -29,6 +31,7 @@ async def main():
       await rt.abort()
     for w,h in [(390,844),(375,667),(430,932)]:
       ctx=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=2,service_workers='block')
+      if SHOTS:await ctx.add_init_script("(()=>{const off=%d-Date.now(),R=Date;class F extends R{constructor(...a){a.length?super(...a):super(R.now()+off)}static now(){return R.now()+off}};window.Date=F;addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important;caret-color:transparent!important}';document.head.appendChild(st)})})();"%(FIX*1000))
       await ctx.route('**/*',r);pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
       await pg.goto('https://ipad.test/remote.html#t=tdbtest&k=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')
       if w==390:await pg.wait_for_timeout(500);await pg.screenshot(path=f'{OUT}/pocket-boot.png')

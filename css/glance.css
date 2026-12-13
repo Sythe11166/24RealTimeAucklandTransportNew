@@ -1552,3 +1552,8 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 /* a short stack (about 150 px or less, e.g. 1188×863): the YouTube title keeps to one line so it never runs into "1 d ago · 3 new" */
 @container tmo (max-height:150px){#tmo .ytt{-webkit-line-clamp:1}}
 .skn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Stale state (Cycle 6, option B): the card's numbers fade a little and "· as of 4:12pm" joins its sub line in sun orange.
+   Only the figures fade; the label itself stays full strength so it reads from across the room. */
+.asof{color:var(--sun-300,#FFD9A6);font-weight:600;white-space:nowrap}
+.tl.lt .asof{color:var(--ember-800,#C24A0A)}
+#wx.stale .w2t,#wx.stale .w2i,#bus.stale .mn2,#tsk.stale .skp,#tsk.stale .skc,#vg.stale .nvn{opacity:.68}

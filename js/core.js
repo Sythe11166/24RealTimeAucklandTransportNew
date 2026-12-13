@@ -37,10 +37,21 @@ const flag=k=>!!(GOS.flags&&GOS.flags[k]);
 if(!LS.g('stop')&&GOS.stop)LS.s('stop',GOS.stop);   /* your stop lives only on this iPad (Settings › Bus); the public settings file no longer carries it */
 const cfg=()=>({at:LS.g('at'),fh:LS.g('fh'),walk:LS.g('walk',GOS.walk),stop:LS.g('stop',GOS.stop),routes:LS.g('routes',GOS.routes)});
 const SRC={weather:{n:'Weather'},bus:{n:'Bus times'},stocks:{n:'Stocks'},news:{n:'News'},valorant:{n:'Valorant data'},loop:{n:'Data loop'}};
-const srcOk=k=>{const x=SRC[k];x.ok=Date.now();x.bad=0;x.msg=''},srcBad=(k,m)=>{const x=SRC[k];if(!x.bad)x.bad=Date.now();x.msg=m};
+const srcOk=k=>{const x=SRC[k];x.ok=Date.now();x.bad=0;x.msg='';if(STL[k])setTimeout(staleTick,0)},srcBad=(k,m)=>{const x=SRC[k];if(!x.bad)x.bad=Date.now();x.msg=m};
 /* stale: failing for 15+ minutes, or last good data older than it should be (bus only while the bus card is in use) */
 const MAXAGE={weather:36*6e4,bus:5*6e4,news:50*6e4,valorant:25*6e4};
 const staleSrc=()=>Object.entries(SRC).filter(([k,x])=>(x.bad&&Date.now()-x.bad>=9e5)||(x.ok&&MAXAGE[k]&&Date.now()-x.ok>MAXAGE[k]&&!(k==='bus'&&(DM.on||!cfg().at)))).map(([k,x])=>({...x,k,age:x.ok?Math.round((Date.now()-x.ok)/6e4):null}));
+/* stale state (Cycle 6, user picked option B): a card whose data is older than it should be fades its numbers a little (class .stale)
+   and says "· as of 4:12pm" in its own sub line. Minutes per source; Valorant allows 10 while a match is live; stocks only count in market hours. */
+const STALE={weather:60,news:180,stocks:20,valorant:45,bus:10},STSEC={weather:'wx',news:'nw',stocks:'tsk',valorant:'vg',bus:'bus'},STL={};
+function dataAt(k){try{return k==='weather'?SRC.weather.ok:k==='news'?SRC.news.ok:k==='stocks'?LSTK:k==='valorant'?VAL.upd:k==='bus'?BUS.at:0}catch(e){return 0}}
+function staleAt(k){const t=dataAt(k);if(!t)return 0;
+  if(k==='stocks'&&!IS.mk.open)return 0;if(k==='bus'&&(typeof DM!=='undefined'&&DM.on||!cfg().at))return 0;
+  const lim=k==='valorant'&&typeof VAL!=='undefined'&&VAL.liveAll&&VAL.liveAll.length?10:STALE[k];return Date.now()-t>lim*6e4?t:0}
+const asOfT=k=>{const t=staleAt(k);return t?'as of '+hmt(t/1000):''},asOf=k=>{const s=asOfT(k);return s?'<span class="asof"> · '+s+'</span>':''};
+/* once a minute (and after each good fetch): only a card whose stale state flipped is redrawn */
+function staleTick(){for(const k in STALE){const s=!!staleAt(k);if(s===!!STL[k])continue;STL[k]=s;const el=$(STSEC[k]);if(el)el.classList.toggle('stale',s);D['stale: '+k]=s?asOfT(k):'no';
+  try{if(k==='weather'&&IS.W){setItems('wx',wxPages());paint('wx')}else if(k==='news'){newsRender();if(RT.nw&&RT.nw.items.length)paint('nw')}else if(k==='stocks')tlStock();else if(k==='valorant'){if(RT.vg&&RT.vg.items.length)paint('vg')}else if(k==='bus')busDraw()}catch(e){logErr('Stale',e)}}}
 const DPR={k:'',force:0,n:0,t:0};
 const IS={W:null,svc:[],next:null,qs:[],qerr:'',mk:{open:false,txt:'US market'},alerts:[],news:[]},D={};
 /* ---------- error boundary: a failing widget is logged to Diagnostics and never takes the rest of the page with it ---------- */

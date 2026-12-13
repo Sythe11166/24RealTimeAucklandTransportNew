@@ -88,7 +88,15 @@ Read this first. It replaces re-reading old chats.
 | `python3 bo1.py` | Bo1 Valorant matches: live shows the map's rounds, a won Bo1 shows Final with the map (rounds when VLR has them); screenshots `bo1_*.png` |
 | `python3 sounds.py` | Leave/Done fire once with their notes, nothing in quiet hours, night ceiling |
 | `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
+| `python3 shots.py [ipad\|pocket]` | **Screenshot tests (Cycle 6).** 12 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, away = `daywork`, Settings at 1188×863, day in portrait) + 14 Pocket screens at 390 wide, compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
+| `python3 stale.py` | Stale state: every card made stale at 1188×863 and portrait, labels present, no clipping; must print `stale ok` |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import.
+
+### Approving screenshots (Cycle 6)
+- Any change that alters a screen makes `shots.py` print `changed <name> x% of pixels -> $OUT/shots/<name>_compare.png` (approved | new | changed pixels in orange). It exits 1 until approved.
+- Look at every compare image (and show the user anything that isn't an intended change), then `python3 shots.py approve` (all changed) or `python3 shots.py approve ipad_day_W pocket-390-day` (named ones), and commit `tests/shots/` with the change.
+- Changed = more than 0.05% of pixels moved by more than 40 levels. Runs are deterministic: `now_moments.py` and `pocket_shots.py` use a fake clock (Pocket: `SHOTS=1`, Mon 14 Dec 2026 10:00) and `FREEZE=1` makes every animation jump to its end state (`animation-duration:0s`; pausing animations instead left fade-ins invisible).
+- `now_moments.py` 'day' and 'settings' now run with away off (`away:'0'`): at 11am on a weekday the away screen covered the page; `daywork` is the away screen.
 
 ## Reverting
 - The pre-GlanceOS dashboard is kept on branch `glance-classic` (commit 3aa6658, 11 Dec 2026). To revert the look, restore `index.html`, `remote.html` and `icons/glance-*.png` from that branch in a PR; keep data files.
@@ -139,6 +147,13 @@ Read this first. It replaces re-reading old chats.
 - iPad: an end-of-file block in glance.css ("Quality pass"). **Dock tiles keep their original text sizes**: 15 px floors (`.tlh .rns .sns .hms .rnt .lvd small .lvl .skh .skc #dt .saw .lvw1`) made text spill out of the tiles on the real iPad and the bus rows overflow (user, 13 Dec 2026), so they were taken out again; don't raise dock text without checking on the device. The block still darkens muted text on light tiles (`.tl.lt --mu .68`), late text to ember-800, the Leave tile's route chip to ember, a firm shadow under the sunset countdown, brighter Valorant sub-lines/MVP strip, night-screen am/pm and hint (15 px, 50%). Touch: `#gear` 44, `#upd` 44 high, `.vgm` and `.nwgo` ≥44, `.pdis` gets an invisible bigger hit area (::after). The guard still passes on all 9 sizes.
 - Pocket: tab labels 12 px with a brighter active colour; sunny/cloudy weather tiles, the hero top and the cancelled-bus hero darkened so white text passes 4.5:1; light tiles' muted text darker; route chip ember-800; sound tiles' sub-lines brighter; calendar badges 12 px with an ember-800 band for disruptions. qa.py: Pocket 0 problems.
 - Not done yet from the quality bar: screenshot (visual regression) tests against approved images.
+
+## Cycle 6 · Proof (started 13 Dec 2026)
+- **Stale state (user picked option B):** a card whose data is older than it should be fades its numbers (`.stale`, .68) and its own sub line gets "· as of 4:12pm" (`.asof`, sun-300; ember-800 on light tiles). Limits in `STALE` (core.js, minutes): weather 60, news 180, stocks 20 (market hours only), Valorant 45 (10 while a match is live), bus 10 (not in demo mode / no key). Data times from `dataAt()`: SRC.weather.ok, SRC.news.ok, LSTK, VAL.upd, BUS.at. `staleTick()` runs every minute and after a good fetch of a stale source; it redraws only cards whose state flipped (`STL`). Where: weather Now page `.w2c`, first bus row's destination, news source (`.nwlg b`), stocks status line (`.skn small`, which falls back to "As of 4:12pm" when narrow), Valorant stage line (`nvStage`, plain text). Diagnostics lists `stale: <source>`.
+- **Pocket:** when the iPad's answer is >10 min old, the hero eyebrow and every section heading get "as of 4:12pm" (`.asof`) and the widgets' numbers fade (`#grid.old`).
+- **Heartbeat per feed:** heartbeat.json keeps `ok` (last good pass) and `last` (last failed) per feed. One failed pass is "Missed one pass" in Diagnostics; a feed with no good pass for 60+ min is named on the island ("Valorant failing since 12:57pm"). Names in `HBN` (app.js).
+- **Valorant map strip:** left as it is (user, 13 Dec 2026); its small map names are a deliberate exception in qa.py.
+- Still to do in Cycle 6: design-system icons (detour, stop closed, calendar badge, AT mode roundel) and a Pocket screens page; qa.py iPad leftovers.
 
 ## Short-stack and dock fits (13 Dec 2026, user's 1188×863)
 - YouTube title keeps to one line when the stack is ≤150 px (`@container tmo (max-height:150px)`).

@@ -72,7 +72,7 @@ function row(b){
   if(b.dis)pl.unshift('<button type="button" class="pdis" aria-label="'+b.dis+' service disruption'+(b.dis>1?'s':'')+'">'+TMI.wn+(b.dis>1?'<b>'+b.dis+'</b>':'')+'</button>');
   const a=b.away,aw=b.live&&a!=null&&a>=0&&a<=40?'<div class="saw">'+(a===0?'At your stop':a===1?'1 stop away':a+' stops away')+'</div>':'';
   const dest=b.head||RN[b.route]||'';
-  return '<div class="sv"><div class="svi"><div class="sv1"><div class="svl"><b class="rt">'+esc(b.route)+'</b>'+(dest?'<span class="hs">'+esc(dest)+'</span>':'')+'</div><div class="svr"><div class="mn2">'+(b.live?LIVEIC:'')+(b.mins<1?'Due':b.mins+'<small>min</small>')+'</div>'+aw+'</div></div><div class="pls">'+pl.join('')+'</div></div></div>';
+  return '<div class="sv"><div class="svi"><div class="sv1"><div class="svl"><b class="rt">'+esc(b.route)+'</b>'+(dest?'<span class="hs">'+esc(dest)+(b===(IS.bus||[])[0]?asOf('bus'):'')+'</span>':'')+'</div><div class="svr"><div class="mn2">'+(b.live?LIVEIC:'')+(b.mins<1?'Due':b.mins+'<small>min</small>')+'</div>'+aw+'</div></div><div class="pls">'+pl.join('')+'</div></div></div>';
 }
 /* ---------- bus card footer: disruptions for your routes/stop (only when there are any) + commute weather ---------- */
 const BN={i:0,h:''};
