@@ -1557,3 +1557,6 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 .asof{color:var(--sun-300,#FFD9A6);font-weight:600;white-space:nowrap}
 .tl.lt .asof{color:var(--ember-800,#C24A0A)}
 #wx.stale .w2t,#wx.stale .w2i,#bus.stale .mn2,#tsk.stale .skp,#tsk.stale .skc,#vg.stale .nvn{opacity:.68}
+
+/* the "Tomorrow, leave at" sub line: two lines before it would ever be cut (user, 13 Dec 2026); the headsign is shortened too */
+.nfs{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}

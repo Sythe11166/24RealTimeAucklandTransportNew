@@ -338,6 +338,10 @@ function pocketSnap(){const c=cfg(),o={v:2,at:Date.now(),bt:typeof LBUS!=='undef
     if(m)o.vg={k:lv?'live':m===nx?'next':'last',a:String(m.a).slice(0,26),b:String(m.b).slice(0,26),sa:b1&&b1.a!=null?b1.a:m.sa,sb:b1&&b1.b!=null?b1.b:m.sb,...(b1?{bo:1,mn:b1.n}:{}),ev:String(m.ev||'').slice(0,44),ts:m.ts||0,la:lg(m.a),lb:lg(m.b),fa:isFav(m.a)?1:0}}}catch(e){delete o.vg}
   /* the news: RNZ's top three */
   try{if(typeof NW!=='undefined'&&NW.rnzA)o.nw=NW.rnzA.slice(0,3).map(x=>({t:String(x.t||'').slice(0,110),l:/^https:\/\/www\.rnz\.co\.nz\//.test(x.l||'')?x.l:'',c:String(x.c||'').slice(0,20)}))}catch(e){delete o.nw}
+  /* Pocket 2 (13 Dec 2026): Pocket fetches its own weather, news and Valorant, so it only needs these personal bits:
+     where to forecast (rounded to about 1 km), when you head home and to work, and your favourite teams */
+  try{const L=WXL();o.p2={loc:[Math.round(L.lat*100)/100,Math.round(L.lon*100)/100],ae:LS.g('awayEnd','16:30'),co:LS.g('cmOn','06:30'),wk:walkMin(),
+    fav:LS.g('vfav','').split(',').map(x=>x.trim()).filter(Boolean).slice(0,6).map(x=>x.slice(0,30))}}catch(e){}
   /* stay well under the relay's size limit: drop the least useful parts first */
   for(const k of ['nw','vg','mk']){if(JSON.stringify(o).length<=2600)break;if(k==='nw'&&o.nw){o.nw.forEach(x=>x.l='');if(JSON.stringify(o).length<=2600)break}delete o[k]}
   return o}

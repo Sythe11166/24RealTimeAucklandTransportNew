@@ -87,8 +87,12 @@ function sepCards(){const P=WX.pal;if(!P)return;const K=skyCanvas(),sc=K.W/inner
     if(Math.abs(d)<need){
       /* bright sky: cards go deeper (richer, never washed out); dark sky: cards lift; in between, away from the sky */
       let up=Lb<30?true:Lb>50?false:d>=0;if(up&&Lb+need>97)up=false;if(!up&&Lb-need<3)up=true;
+      /* dark card on a dark (night) sky: go deeper, never lift to grey. Lifting washed the Valorant card grey and dimmed its
+         small text (user, 13 Dec 2026). When the sky is too dark to go deeper, leave the card as it is; its shadow separates it. */
+      const night=Lb<30&&Lc<30;if(night)up=false;
       /* the overlay is the card's own hue, very deep or very light, so the card gets richer or paler, never greyer */
       const tL=up?Lb+need:Lb-need,[h,sa]=rgb2hsl(m),O=hsl2rgb(h,Math.min(1,sa*1.15+.05),up?.9:.13),L=a=>Lof(Yof(m.map((v,j)=>v+(O[j]-v)*a)));
+      if(night&&Lb-need<2){c.style.removeProperty('--tone');if(big)big.style.removeProperty('--tone');out.push((c.id||'?')+' '+Math.round(Lc)+'/'+Math.round(Lb)+' (night, left alone)');return}
       let lo=0,hi=.6;for(let i=0;i<14;i++){const mid=(lo+hi)/2;(up?L(mid)<tL:L(mid)>tL)?lo=mid:hi=mid}
       tone='rgba('+O.map(Math.round).join(',')+','+hi.toFixed(3)+')'}
     if(tone){c.style.setProperty('--tone',tone);if(big)big.style.setProperty('--tone',tone)}else{c.style.removeProperty('--tone');if(big)big.style.removeProperty('--tone')}

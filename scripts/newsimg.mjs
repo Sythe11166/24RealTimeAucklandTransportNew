@@ -48,7 +48,8 @@ const links = new Set(), fromFeed = {}, rnz = [];
 for (const f of FEEDS) {
   try {
     const x = await fetchT(f), cat = (/rnz\.co\.nz\/rss\/(\w+)\.xml/.exec(f) || [])[1];
-    [...x.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)].slice(0, 12).forEach(m => {
+    const its = [...x.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)], n0 = rnz.length;
+    its.slice(0, 15).forEach(m => {
       const lm = m[1].match(/<link>([\s\S]*?)<\/link>/); if (!lm) return;
       const l = dec(lm[1].replace(/<!\[CDATA\[|\]\]>/g, '')); links.add(l);
       // RNZ's own stories for the news card (the iPad used to read these through a third-party service; now they come from here)
@@ -62,6 +63,7 @@ for (const f of FEEDS) {
       const u = im && abs(im, l);
       if (u && !/gravatar|emoji|\/smilies\/|feeds\.feedburner|\.svg(\?|$)/i.test(u)) fromFeed[l] = u;
     });
+    console.log('rnz feed', cat, its.length, 'items,', rnz.length - n0, 'stories');
   } catch (e) { console.log('feed failed', f, e.message); }
 }
 for (const [f, src, all] of TFEEDS) {

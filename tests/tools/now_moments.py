@@ -21,7 +21,7 @@ def wxm(t,rain_from=21):
   m['daily']['time']=[(b.date()+D.timedelta(days=n)).isoformat() for n in range(6)]
   return m
 FR=[('night','2026-12-13 23:40',{'dimOn':'22:00'},0,21),('daywork','2026-12-14 13:00',{},0,21),('wake','2026-12-14 07:20',{},0,21),('alert','2026-12-14 07:24',{},1,21),('day','2026-12-14 11:00',{'away':'0'},0,21),('home','2026-12-14 17:30',{'binDay':'2'},0,21),
-    ('eve','2026-12-14 20:05',{},0,30),('wind','2026-12-14 22:40',{'binDay':'2'},0,30),('sat','2026-12-12 11:00',{},0,30),('sun','2026-12-13 15:00',{},0,30),('settings','2026-12-14 11:00',{'away':'0'},0,21),('satq','2026-12-12 11:00',{'cardq':'0'},0,30),('satnost','2026-12-12 11:00',{'pg_tmo_wash':'0','pg_tmo_yt':'0','pg_tmo_bin':'0','pg_tmo_sp':'0'},0,30),('thu','2026-12-10 18:00',{},0,40),('satyt','2026-12-12 11:00',{'pg_tmo_wash':'0'},0,30)]
+    ('eve','2026-12-14 20:05',{},0,30),('wind','2026-12-14 22:40',{'binDay':'2'},0,30),('sat','2026-12-12 11:00',{},0,30),('sun','2026-12-13 15:00',{},0,30),('settings','2026-12-14 11:00',{'away':'0'},0,21),('late','2026-12-13 21:45',{'dimOn':'23:30'},0,30),('satq','2026-12-12 11:00',{'cardq':'0'},0,30),('satnost','2026-12-12 11:00',{'pg_tmo_wash':'0','pg_tmo_yt':'0','pg_tmo_bin':'0','pg_tmo_sp':'0'},0,30),('thu','2026-12-10 18:00',{},0,40),('satyt','2026-12-12 11:00',{'pg_tmo_wash':'0'},0,30)]
 ORI=[('L',1366,1024),('P',1024,1366)] if not os.environ.get('SIZES') else [('W',1188,863)] if os.environ['SIZES']=='w' else [('P',1024,1366)] if os.environ['SIZES']=='p' else [('mL',1133,744),('mP',744,1133),('aL',1180,820),('aP',820,1180),('sL',1024,768)]
 async def main():
   only=sys.argv[1:] 
@@ -38,7 +38,7 @@ async def main():
           rows=[]
           for k in range(16):
             tt=d0+D.timedelta(minutes=12+k*11)
-            rows.append({'type':'stoptrips','id':str(k),'attributes':{'route_id':('24R' if k%2==0 else '24B')+'-202','trip_id':'tom%d'%k,'stop_sequence':12,'departure_time':tt.strftime('%H:%M:%S'),'arrival_time':tt.strftime('%H:%M:%S'),'trip_headsign':'Britomart','pickup_type':0}})
+            rows.append({'type':'stoptrips','id':str(k),'attributes':{'route_id':('24R' if k%2==0 else '24B')+'-202','trip_id':'tom%d'%k,'stop_sequence':12,'departure_time':tt.strftime('%H:%M:%S'),'arrival_time':tt.strftime('%H:%M:%S'),'trip_headsign':os.environ.get('HEAD','Britomart'),'pickup_type':0}})
           return {'data':rows}
         r=base_resp(path)
         if cancel and 'tripupdates' in path:
