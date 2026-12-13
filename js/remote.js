@@ -154,7 +154,12 @@ function renderToday(){connUi();$('greet').textContent=greet();$('dl').textConte
   else if(p&&p.err&&!p.w&&!p.bus)h='<article class="hero night"><div class="h-ey">Your iPad</div><div class="h-txt" style="margin-top:12px">Couldn’t put today together</div><div class="h-sub" style="color:var(--mut2);font-weight:500">Pocket will ask again shortly. If it keeps happening, reload GlanceOS on the iPad.</div></article>\u0001\u0001\u0001Error: '+String(p.err);
   else if(!p)h='<div class="sk"></div>\u0001<div class="sk s"></div><div class="sk s"></div><div class="sk s"></div><div class="sk s"></div>\u0001\u0001Asking your iPad for today…';
   else{const pick=heroPick(p);h=heroHtml(p,pick)+'\u0001'+tiles(p,pick)+'\u0001'+moreHtml(p,pick)+'\u0001'+(p.need==='key'?'Add the AT key on the iPad to see buses · ':p.need==='stop'?'Add your stop on the iPad to see buses · ':'')+'From your iPad · '+ago(p.at)}
-  if(h===TH)return;TH=h;const [a,b2,c,d]=h.split('\u0001');$('hero').innerHTML=a;$('grid').innerHTML=b2;$('more').innerHTML=c;$('foot').textContent=d}
+  if(h===TH)return;TH=h;let [a,b2,c,d]=h.split('\u0001');
+  /* the iPad's answer is old (Cycle 6): the hero's eyebrow and every section heading say "as of 4:12pm" in orange, the widgets fade a little */
+  const old=p&&p.at&&!p.err&&Date.now()-p.at>10*6e4,as='as of '+(p&&p.at?fmtT(p.at):'');
+  if(old){const i=a.indexOf('class="h-ey"');if(i>=0){const j=a.indexOf('</div>',i);a=a.slice(0,j)+'<span class="asof">· '+as+'</span>'+a.slice(j)}
+    c=c.replace(/<h3 class="sh">(.*?)<\/h3>/g,(m,x)=>'<h3 class="sh">'+(x.includes('<small>')?x.replace('</small>',' · <span class="asof">'+as+'</span></small>'):x+'<small><span class="asof">'+as+'</span></small>')+'</h3>')}
+  $('grid').classList.toggle('old',!!old);$('hero').innerHTML=a;$('grid').innerHTML=b2;$('more').innerHTML=c;$('foot').textContent=d}
 /* a team logo that fails to load becomes its initials */
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.n){const s=document.createElement('span');s.textContent=i.dataset.n;i.replaceWith(s)}},true);
 

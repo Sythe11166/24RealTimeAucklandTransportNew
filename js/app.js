@@ -76,7 +76,7 @@ function stDiag(){const el=$('stdg');if(!el)return;
   const hb=SYS.hb,hbA=hb?Math.round((Date.now()-Date.parse(hb.t))/6e4):null,sr=(l,v,c='')=>'<div class="st-row"><span class="st-l">'+l+'</span><span class="st-v '+c+'">'+esc(v)+'</span></div>';
   const sys='<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">System</p><div class="st-g">'+
     sr('Data loop',hb?'Last beat '+(hbA<1?'just now':dur(hbA)+' ago'):'No heartbeat yet',hb?(hbA>60?'bad':'ok'):'')+
-    (hb?Object.entries(hb.res||{}).map(([k,v])=>sr(esc(k[0].toUpperCase()+k.slice(1)),v==='ok'?'OK':'Failed'+(hb.last&&hb.last[k]?' · '+hmt(Date.parse(hb.last[k])/1000):''),v==='ok'?'ok':'bad')).join(''):'')+
+    (hb?Object.entries(hb.res||{}).map(([k,v])=>{const f=hbFeed(hb,k);return sr(esc(f.n),f.txt,f.c)}).join(''):'')+
     sr('Offline copy',SYS.sw==='on'?'On':SYS.sw)+sr('Settings file',SYS.cfg?'glanceos.json · '+hmt(SYS.cfg/1000):'Using built-in defaults')+'</div><p class="st-f"></p>';
   const h='<div class="st-g">'+src+'</div>'+(msgs?'<p class="st-f">'+msgs+'</p>':'<p class="st-f">Each source is checked every few minutes. A warning appears on the island after 15 minutes of failures.</p>')+
     sys+
@@ -134,7 +134,15 @@ const sysCfg=()=>fetch('glanceos.json?t='+Math.floor(Date.now()/3e5),{cache:'no-
   if(typeof j.offline==='boolean')GOS.offline=j.offline;if(j.flags&&typeof j.flags==='object')GOS.flags=j.flags;SYS.cfg=Date.now()}).catch(()=>{});
 const sysBeat=()=>fetch(DATA+'heartbeat.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SYS.hb=j;
   const age=Math.round((Date.now()-Date.parse(j.t))/6e4),bad=Object.entries(j.res||{}).filter(([,v])=>v!=='ok').map(([k])=>k);
-  if(!(age>=0))return;if(age>60)srcBad('loop','last ran '+dur(age)+' ago; check the GitHub Action');else if(bad.length)srcBad('loop',bad.join(', ')+' failed on the last pass');else srcOk('loop')}).catch(e=>srcBad('loop',e.message));
+  /* one bad pass isn't a problem (VLR or a feed hiccups); a feed with no good pass for 60+ min is, and it is named */
+  const down=bad.map(k=>hbFeed(j,k)).filter(f=>f.down);
+  if(!(age>=0))return;if(age>60)srcBad('loop','last ran '+dur(age)+' ago; check the GitHub Action');else if(down.length)srcBad('loop',down.map(f=>f.n+' failing since '+f.since).join(', '));else srcOk('loop')}).catch(e=>srcBad('loop',e.message));
+/* one feed of the heartbeat: {n name, txt, c class, down (no good pass for 60+ min), since} */
+const HBN={valorant:'Valorant',news:'News photos and RNZ',videos:'YouTube',brand:'Team logos'};
+function hbFeed(hb,k){const n=HBN[k]||k[0].toUpperCase()+k.slice(1),v=(hb.res||{})[k],okT=Date.parse((hb.ok||{})[k]||'')||0,lt=Date.parse((hb.last||{})[k]||'')||0;
+  if(v==='ok')return{n,txt:'OK · '+hmt(Date.parse(hb.t)/1000),c:'ok'};
+  const down=hb.ok?(!okT||Date.now()-okT>60*6e4):false,since=okT?hmt(okT/1000):'';
+  return{n,down,since,txt:down?(okT?'Failing since '+since:'Failing'):'Missed one pass'+(lt?' · '+hmt(lt/1000):''),c:down?'bad':''}}
 /* offline: a service worker keeps the last good copy of the page and its data, so a Wi-Fi drop shows slightly old data instead of a blank screen.
    Set "offline": false in glanceos.json to switch it off; that also removes it from the iPad. */
 const sysSW=()=>{try{const n=navigator.serviceWorker;if(!n||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
@@ -165,3 +173,5 @@ async function wxPlace(q){
     wxlNote();weather();sunCalc()}catch(e){wxlNote('Couldn\u2019t look that up right now. Try again later.')}}
 
 $('stsnt').onclick=()=>{sfx('leave',1).then(ok=>{$('stsnt').textContent=ok?'Play the Leave sound':'Tap again (iPads need a tap first)'})};
+/* stale state of each card (Cycle 6): checked once a minute; a card is redrawn only when its state flips */
+setTimeout(()=>{staleTick();every(6e4,staleTick)},15000);

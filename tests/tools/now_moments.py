@@ -20,9 +20,9 @@ def wxm(t,rain_from=21):
   m['current']['time']=t.strftime('%Y-%m-%dT%H:00');m['current']['is_day']=1 if 6<=t.hour<=20 else 0;m['current']['weather_code']=2 if 6<=t.hour<=20 else 1
   m['daily']['time']=[(b.date()+D.timedelta(days=n)).isoformat() for n in range(6)]
   return m
-FR=[('night','2026-12-13 23:40',{'dimOn':'22:00'},0,21),('daywork','2026-12-14 13:00',{},0,21),('wake','2026-12-14 07:20',{},0,21),('alert','2026-12-14 07:24',{},1,21),('day','2026-12-14 11:00',{},0,21),('home','2026-12-14 17:30',{'binDay':'2'},0,21),
-    ('eve','2026-12-14 20:05',{},0,30),('wind','2026-12-14 22:40',{'binDay':'2'},0,30),('sat','2026-12-12 11:00',{},0,30),('sun','2026-12-13 15:00',{},0,30),('satq','2026-12-12 11:00',{'cardq':'0'},0,30),('satnost','2026-12-12 11:00',{'pg_tmo_wash':'0','pg_tmo_yt':'0','pg_tmo_bin':'0','pg_tmo_sp':'0'},0,30),('thu','2026-12-10 18:00',{},0,40),('satyt','2026-12-12 11:00',{'pg_tmo_wash':'0'},0,30)]
-ORI=[('L',1366,1024),('P',1024,1366)] if not os.environ.get('SIZES') else [('W',1188,863)] if os.environ['SIZES']=='w' else [('mL',1133,744),('mP',744,1133),('aL',1180,820),('aP',820,1180),('sL',1024,768)]
+FR=[('night','2026-12-13 23:40',{'dimOn':'22:00'},0,21),('daywork','2026-12-14 13:00',{},0,21),('wake','2026-12-14 07:20',{},0,21),('alert','2026-12-14 07:24',{},1,21),('day','2026-12-14 11:00',{'away':'0'},0,21),('home','2026-12-14 17:30',{'binDay':'2'},0,21),
+    ('eve','2026-12-14 20:05',{},0,30),('wind','2026-12-14 22:40',{'binDay':'2'},0,30),('sat','2026-12-12 11:00',{},0,30),('sun','2026-12-13 15:00',{},0,30),('settings','2026-12-14 11:00',{'away':'0'},0,21),('satq','2026-12-12 11:00',{'cardq':'0'},0,30),('satnost','2026-12-12 11:00',{'pg_tmo_wash':'0','pg_tmo_yt':'0','pg_tmo_bin':'0','pg_tmo_sp':'0'},0,30),('thu','2026-12-10 18:00',{},0,40),('satyt','2026-12-12 11:00',{'pg_tmo_wash':'0'},0,30)]
+ORI=[('L',1366,1024),('P',1024,1366)] if not os.environ.get('SIZES') else [('W',1188,863)] if os.environ['SIZES']=='w' else [('P',1024,1366)] if os.environ['SIZES']=='p' else [('mL',1133,744),('mP',744,1133),('aL',1180,820),('aP',820,1180),('sL',1024,768)]
 async def main():
   only=sys.argv[1:] 
   async with async_playwright() as p:
@@ -60,6 +60,10 @@ async def main():
           return route
         await ctx.route('**/*',mk(body));pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(9000)
+        if name=='settings':await pg.click('#gear');await pg.wait_for_timeout(1200)
+        if os.environ.get('EVAL'):print(name,'EVAL',await pg.evaluate(os.environ['EVAL']));await pg.wait_for_timeout(1800)
+        if os.environ.get('FREEZE'):   # screenshot tests: stop every animation and caret so two runs give the same pixels
+          await pg.add_style_tag(content='*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important;caret-color:transparent!important}');await pg.wait_for_timeout(400)
         if os.environ.get('PIN'):   # hold a card (pin) then screenshot the toast and the new layout
           bb=await pg.locator('#'+os.environ['PIN']).bounding_box();await pg.mouse.move(bb['x']+bb['width']/2,bb['y']+bb['height']/2);await pg.mouse.down();await pg.wait_for_timeout(800);await pg.mouse.up();await pg.wait_for_timeout(900)
         if os.environ.get('SWIPE'):

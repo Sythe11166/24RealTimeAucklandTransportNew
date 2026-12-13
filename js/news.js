@@ -12,7 +12,7 @@ function nwCard(n){
   if(n.err)return ES('off','News unavailable','Trying again soon');
   if(n.qt){const q=qCur();return '<div class="nqt"><p class="nqq">“'+esc(q[0])+'”</p><p class="nqa">'+esc(q[1])+'</p><p class="nqm">'+esc(q[2])+'</p></div>'}
   const sub=n.b&&n.b.toLowerCase().slice(0,40)!==String(n.t).toLowerCase().slice(0,40)?n.b:'';
-  return '<div class="nws"><div class="nwtop"><span class="nwlg"><b>'+esc(nwLogo(n))+'</b></span><span class="nwtm">'+esc(nwWhen(n))+'</span></div>'+
+  return '<div class="nws"><div class="nwtop"><span class="nwlg"><b>'+esc(nwLogo(n))+asOf('news')+'</b></span><span class="nwtm">'+esc(nwWhen(n))+'</span></div>'+
     '<div class="nwbot"><div class="nwtx"><h3>'+esc(n.t)+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div><a class="nwgo" href="'+esc(safeUrl(n.l))+'" target="_blank" rel="noopener">Read more</a></div></div>';
 }
 /* the photo layer: two slots that cross-fade; a photo only appears once it has loaded (no flash, no broken image).

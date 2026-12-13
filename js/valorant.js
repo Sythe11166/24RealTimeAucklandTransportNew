@@ -91,7 +91,8 @@ const nvCol=m=>{const c=nvPair(m);return '--A:'+c[0]+';--B:'+c[1]};
 const nvBox=(m,mid,o)=>{o=o||{};return '<div class="nvsb'+(o.cls?' '+o.cls:'')+'"'+(o.attr||'')+'>'+nvTab(m,o.st)+nvTeam(m.a,m.ev,o.dimA,o.named,o.xA)+'<div class="nvmid">'+mid+'</div>'+nvTeam(m.b,m.ev,o.dimB,o.named,o.xB)+'</div>'};
 const nvScore=(a,b,sub,f)=>'<div class="nvn num"><span'+(f&&f.ma?' class="fl" style="--c:var(--A)"':'')+'>'+esc(a)+'</span>'+'<img class="nvsep" src="icons/vct-mark.png" alt="" decoding="async">'+'<span'+(f&&f.mb?' class="fl" style="--c:var(--B)"':'')+'>'+esc(b)+'</span></div>'+(sub?'<div class="nvph">'+esc(sub)+'</div>':'');
 const nvStage0=m=>String(m.ph||'').replace(/^Main Event[–-]\s*/i,'').replace(/^Playoffs[–-]\s*/i,'')||evNo(m.ev);
-const nvStage=m=>{const a=nvStage0(m),r=nvRegName(m);return r?a+' · '+r:a};
+/* the stale time (Cycle 6) rides on the stage line, the Valorant card's sub line */
+const nvStage=m=>{const a=nvStage0(m),r=nvRegName(m),s=typeof asOfT==='function'?asOfT('valorant'):'';return (r?a+' · '+r:a)+(s?' · '+s:'')};
 /* map pills: done maps show the score with the winner's number in their colour; the live one is lit; the decider is marked */
 /* a team's short name for tight spots: its tag if it has one (all caps, up to 4), otherwise the initials of its words */
 const nvAbbr=n=>{n=String(n||'').trim();const w=n.split(/\s+/).filter(Boolean);if(w.length===1)return n.slice(0,3).toUpperCase();return w.slice(0,3).map(x=>x[0]).join('').toUpperCase()};
