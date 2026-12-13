@@ -85,6 +85,10 @@ const list = listAll.filter(m => m.v), pastList = pastAll.filter(m => m.v);
 const xl = listAll.filter(m => !m.v && m.live).slice(0, 4).map(strip);
 const xu = listAll.filter(m => !m.v && !m.live && m.ts && m.ts > Date.now() - 2 * 6e4 && !isTbd(m.a) && !isTbd(m.b)).sort((x, y) => x.ts - y.ts).slice(0, 10).map(strip);
 const xr = pastAll.filter(m => !m.v && !isTbd(m.a) && !isTbd(m.b) && m.sa !== '' && m.sb !== '').slice(0, 8).map(strip);
+// a non-VCT result keeps the map, Bo and veto it had while live (or in the last run's results), so a finished Bo1 still says "Summit · Bo1" and its rounds
+{ const was = Object.fromEntries([...(old.xl || []), ...(old.xr || [])].map(m => [m.id, m]));
+  for (const m of xr) { const o = was[m.id]; if (!o) continue; for (const k of ['bo', 'vt']) if (o[k] !== undefined && m[k] === undefined) m[k] = o[k];
+    if (o.mp && o.mp.length) m.mp = o.mp.filter(x => x.a != null && x.a + x.b > 0).map(x => ({ n: x.n, a: x.a, b: x.b, st: 'd' })); } }
 console.log('other matches:', xl.length, 'live,', xu.length, 'upcoming,', xr.length, 'results');
 
 const live = list.filter(m => m.live).slice(0, 8).map(({ live, v, ...m }) => ({ ...m, ts: m.ts || oldTs[m.id] || null }));
@@ -209,7 +213,9 @@ async function fetchMatch(path, live, sa, sb) {
   // live: every map of the series. d = played, l = being played (or about to start), n = still to come
   const need = Math.ceil((+bo || games.length) / 2);
   let li = games.findIndex(m => !mapDone(m));
-  if (+sa >= need || +sb >= need) li = -1;
+  // a series score that reaches "need" means the series is over, except in a Bo1: there vlr's header reads 1-0 while the only map is
+  // still being played (LOUD v ENVY, 13 Dec 2026, logged "live# -1 | rounds: 0"), so a Bo1 is over only when its map is (mapDone)
+  if (+bo !== 1 && (+sa >= need || +sb >= need)) li = -1;
   const mp = games.map((m, i) => {
     const st = li === -1 || i < li ? 'd' : i === li ? 'l' : 'n';
     return st === 'n' ? { n: m.n || 'TBD', st } : { n: m.n || 'TBD', a: m.a ?? 0, b: m.b ?? 0, st };
