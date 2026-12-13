@@ -155,6 +155,13 @@ Read this first. It replaces re-reading old chats.
 - **Valorant map strip:** left as it is (user, 13 Dec 2026); its small map names are a deliberate exception in qa.py.
 - Still to do in Cycle 6: design-system icons (detour, stop closed, calendar badge, AT mode roundel) and a Pocket screens page; qa.py iPad leftovers.
 
+## Cycle 9 · Silas 2 (started 13 Dec 2026, PC only, C:\Silas)
+- `info.py`: `Bus.next_buses()` adds the leave time (same walk as the iPad); `RouteWatch` = network watch on the PC (stoptrips for today + 7 days in 4-hour windows from 4am, 3 h if AT says 400 (`hr` kept), ~43 requests with Silas's own AT key, usual day per kind learnt in `routewatch.json` (35 days, mode of ≥2 sightings), planned/current service alerts for your routes/stop; cached 6 h, refreshed in a background thread 90 s after start and every 6 h); `Team` reads the data branch's valorant.json (live/upcoming/results + xl/xu/xr + fu/fr) for `config.valorant.team` (default Sentinels).
+- `router.py`: "any changes on my routes" / detours / "network watch" → `routes.check()`; "<team> / my team" + play/next/score → next match, did/won/lost → last result; briefing adds `routes.brief()` (only when there are changes) and `team.brief()` (live or within 36 h).
+- `silas.py`: quiet hours (`config.quiet_hours`, default 22:00-06:00): `speak()` and `announce()` show the bubble only, no voice, no chime.
+- Backups `*.before-silas2.py`; README section "Silas 2". Silas needs a restart to load it. Still to do: the panel's Today card (cut first).
+- Silas still only reads public files and AT; nothing goes to the iPad, nothing new listens on the network.
+
 ## Short-stack and dock fits (13 Dec 2026, user's 1188×863)
 - YouTube title keeps to one line when the stack is ≤150 px (`@container tmo (max-height:150px)`).
 - Stocks status line (`.skn small`) drops "· 4m ago" when it would be cut; dock text sizes unchanged.
