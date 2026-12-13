@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(HERE, '..', 'shots')
 OUT = os.path.join(os.environ.get('OUT', '/tmp/glance-shots'), 'shots')
 CUR = os.path.join(OUT, 'cur')
-# iPad: every Now moment, the cancelled-bus interrupt, night, away (weekday 1pm), Settings at the user's 1188×863 window, and portrait
+# Pocket: every tab and state at the iPhone 17's 402 wide (pocket_shots.py); iPad: every Now moment, the cancelled-bus interrupt, night, away (weekday 1pm), Settings at the user's 1188×863 window, and portrait
 IPAD_W = ['wake', 'alert', 'day', 'home', 'eve', 'wind', 'sat', 'sun', 'night', 'daywork', 'settings']
 IPAD_P = ['day']
 TOL, MAXFRAC = 40, 0.0005
@@ -26,7 +26,7 @@ def run_pocket():
     r = subprocess.run([sys.executable, os.path.join(HERE, 'pocket_shots.py')], env=env, capture_output=True, text=True)
     if r.returncode: print(r.stdout[-800:], r.stderr[-1500:]); sys.exit('Pocket run failed')
     for f in glob.glob(os.path.join(CUR, 'pocket-*.png')):   # the boot screen is caught mid-sunrise; other widths are covered by pocket_shots' overflow check
-        if 'boot' in f or ('-390-' not in f and not f.endswith('pocket-pair.png')): os.remove(f)
+        if 'boot' in f or f.endswith('-top.png') or ('-402-' not in f and 'pocket-pair' not in f): os.remove(f)
 
 def shrink():   # approved images are kept at half size so the repo stays small (about 5 MB for the set)
     for f in glob.glob(os.path.join(CUR, '*.png')):

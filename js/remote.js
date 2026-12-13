@@ -1,14 +1,21 @@
-/* GlanceOS Pocket (remote.html + css/pocket.css): a glance of your day on your phone, plus the rain and the iPad's switches.
-   The key and channel come in the link after "#" (never sent to any server) and are remembered on this phone.
-   Everything goes through ntfy.sh, sealed with that key and bound to its direction and channel, like the iPad.
-   The day comes from the iPad: it answers "ping" with a snapshot (pocketSnap in media.js), so no key ever leaves it. */
+/* GlanceOS Pocket 2 (remote.html + css/pocket.css), rebuilt 13 Dec 2026 from the user's brief: something to check on the bus.
+   Four tabs: Today (the weather for your trip home, your routes, your team, the top stories), News (RNZ and Auckland transport,
+   read in a sheet), VCT (your team first, then live, upcoming, results, Valorant news) and Home (the rain and the iPad's switches).
+   What it doesn't repeat: today's weather (the phone has a weather app) and bus times (the AT app, and Glance on the iPad).
+
+   Where things come from:
+   - News and Valorant: the dashboard's own public data files (the data loop's output on GitHub), so they work with the iPad asleep.
+   - Weather: Open-Meteo, for the place the iPad forecasts (rounded to about 1 km), or central Auckland before pairing.
+   - Your routes, bins, home time, your teams, the rain and the switches: the iPad, through the sealed relay below. The key and
+     channel come in the link after "#" (never sent to any server) and are remembered on this phone. Every message is sealed
+     with that key and bound to its direction and channel; no key ever leaves the iPad. */
 const $=id=>document.getElementById(id);
 const P=new URLSearchParams(location.hash.slice(1));if(P.get('t')&&P.get('k')){try{localStorage.setItem('rmt',P.get('t'));localStorage.setItem('rmk',P.get('k'))}catch(e){}}
 const T=P.get('t')||localStorage.getItem('rmt'),K=P.get('k')||localStorage.getItem('rmk');
+const PAIRED=!!(T&&K&&window.crypto&&crypto.subtle);
 const b64u={e:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),d:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0))};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let key=null,S=null,PK=null,seen=0,lastS=0,wait=0,lastPing=0,noPk=0;
-const NAMES={muffled:'Muffled',roof:'Tin roof',steady:'Steady',window:'Window'},VOLS=['Very quiet','Quiet','Soft','Medium'];
 async function k(){if(!key)key=await crypto.subtle.importKey('raw',b64u.d(K),'AES-GCM',false,['encrypt','decrypt']);return key}
 const aad=kind=>new TextEncoder().encode('glanceos/'+kind+'/v2/'+T);
 async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad('cmd')},await k(),new TextEncoder().encode(JSON.stringify(o)));return b64u.e(iv)+'.'+b64u.e(ct)}
@@ -16,17 +23,36 @@ async function open_(s){const p=s.split('.');return JSON.parse(new TextDecoder()
 
 /* ---------- little helpers ---------- */
 let tt=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
-const say=t=>{$('st').textContent=t};
-const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
-const fmtT=t=>{const d=new Date(t);const h=d.getHours(),m=d.getMinutes();return (h%12||12)+':'+String(m).padStart(2,'0')+(h<12?'am':'pm')};
+const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const cacheGet=k=>{try{return JSON.parse(localStorage.getItem('p2:'+k)||'null')}catch(e){return null}},cacheSet=(k,v)=>{try{localStorage.setItem('p2:'+k,JSON.stringify({t:Date.now(),v}))}catch(e){}};
+const safeUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>\\]+$/.test(u)&&u.length<900?u:'';
+const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const fmtT=t=>{const d=new Date(t);const h=d.getHours(),m=d.getMinutes();return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?'am':'pm')};
 const fmtM=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm')};
+const hm=s=>{const m=/^(\d{1,2}):(\d\d)$/.exec(String(s||''));return m?+m[1]*60+ +m[2]:null};
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
-const LIDS={Rubbish:'#d7332f',Recycling:'#f3c300','Food scraps':'#8cc83c',Garden:'#2f8a45'};
-const okImg=u=>typeof u==='string'&&(/^https:\/\/raw\.githubusercontent\.com\//.test(u)||/^data\/[\w\/.-]+$/.test(u));
+const DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const dayWord=ts=>{const d=new Date(ts),t=new Date(),tm=new Date(Date.now()+864e5);return sameDay(d,t)?'Today':sameDay(d,tm)?'Tomorrow':Date.now()-ts<6*864e5&&ts<Date.now()?DAY[d.getDay()]:d.toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'short'})};
 const ini=n=>String(n||'?').replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
-const BUS='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.2 2.5h9.6a3.4 3.4 0 0 1 3.4 3.4v9.4a3 3 0 0 1-1.6 2.7v1.6a1.2 1.2 0 0 1-1.2 1.2h-.8a1.2 1.2 0 0 1-1.2-1.2V18.4H8.6v1.2a1.2 1.2 0 0 1-1.2 1.2h-.8a1.2 1.2 0 0 1-1.2-1.2V18a3 3 0 0 1-1.6-2.7V5.9a3.4 3.4 0 0 1 3.4-3.4zM6.6 7v4.4h10.8V7zm1.2 7.1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm8.4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>';
-const HOME='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 2.8 11h2.7v9h5v-5.5h3V20h5v-9h2.7z"/></svg>';
-const CHEV='<svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5 6.5 7l-5 5.5"/></svg>';
+const I={   /* SF Symbols-like glyphs, drawn for Pocket */
+  chev:'<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  out:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5h8.5V13M15.2 4.8 5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l10.8-6.8a1 1 0 0 0 0-1.8L9.5 4.3A1 1 0 0 0 8 5.2z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.4" height="15" rx="1.4"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.4"/></svg>',
+  again:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12a6.5 6.5 0 1 0 2-4.7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M4 4.5v4.6h4.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  timer:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9.5v4.2l2.6 1.6M9.5 2.8h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.2A8 8 0 0 1 8.8 4.5a8 8 0 1 0 10.7 10.7z"/></svg>',
+  house:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.6 11a1 1 0 0 0 1.3 1.5l.6-.5V20a1.6 1.6 0 0 0 1.6 1.6h3.6v-5.3h4.6v5.3h3.6a1.6 1.6 0 0 0 1.6-1.6v-8l.6.5A1 1 0 0 0 21.4 11z"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M19.5 3.8v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 12.4A2 2 0 0 1 15.8 21H8.2a2 2 0 0 1-2-1.6z"/><rect x="3.5" y="4" width="17" height="2.4" rx="1.2"/><rect x="9.5" y="2" width="5" height="2.4" rx="1"/></svg>',
+  bus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2.5h9.6a3.4 3.4 0 0 1 3.4 3.4v9.4a3 3 0 0 1-1.2 2.4v1.8a1.5 1.5 0 0 1-3 0v-1.2H8v1.2a1.5 1.5 0 0 1-3 0v-1.8a3 3 0 0 1-1.2-2.4V5.9a3.4 3.4 0 0 1 3.4-3.4zM6.3 6.8v4.2h11.4V6.8zm1.6 7.4a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm8.2 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.6a2 2 0 0 1 3.4 0l8 13.8a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3z"/><rect x="11" y="8.2" width="2" height="6.4" rx="1" fill="#000"/><circle cx="12" cy="17.2" r="1.2" fill="#000"/></svg>',
+  wind:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+  drop:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 10.2 12 3.2 12 3.2z"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  link:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
+
 /* weather glyphs, after the iPad's set: sun disc, one cloud, blue streaks, orange only for thunder */
 const CL='M12.5 30a6.5 6.5 0 0 1-.6-13A8.5 8.5 0 0 1 28.1 15.5 6 6 0 0 1 28.5 30z';
 const WG={sun:'<circle cx="20" cy="20" r="11" fill="#ffd9a6" opacity=".28"/><circle cx="20" cy="20" r="7.5" fill="#ffd9a6"/>',
@@ -37,15 +63,15 @@ const WG={sun:'<circle cx="20" cy="20" r="11" fill="#ffd9a6" opacity=".28"/><cir
   rain:'<path d="'+CL+'" fill="#fff" transform="translate(0 -5)"/><path d="M14 29l-1.6 4.5M20 29l-1.6 4.5M26 29l-1.6 4.5" stroke="#6aa6e6" stroke-width="2.8" stroke-linecap="round"/>',
   snow:'<path d="'+CL+'" fill="#fff" transform="translate(0 -5)"/><circle cx="14" cy="31" r="1.8" fill="#fff"/><circle cx="20" cy="34" r="1.8" fill="#fff"/><circle cx="26" cy="31" r="1.8" fill="#fff"/>',
   storm:'<path d="'+CL+'" fill="#c9d3ea" transform="translate(0 -5)"/><path d="M21 26l-4 6h4.5l-2.5 5.5" fill="none" stroke="#ff8a00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'};
-const wi=(kd,d,c,lt)=>{const g=kd==='sun'?(d?'sun':'moon'):kd==='part'?(d?'part':'partn'):WG[kd]?kd:'cloud';let v=WG[g];if(lt)v=v.replace(/fill="#fff"/g,'fill="#c6d3e6"').replace(/#ffd9a6/g,'#ffb35c');return '<svg class="'+(c||'')+'" viewBox="0 0 40 40" aria-hidden="true">'+v+'</svg>'};
-/* each widget its own look, like the iPad's dock: weather follows the sky, coming home and the next bus are white tiles,
-   tomorrow is dusk, sunrise and sunset are warm, feels like is a dark gauge, bins show the bins */
-const wxc=w=>!w.d?'wx-n':w.k==='sun'||w.k==='part'?'wx-s':w.k==='rain'||w.k==='snow'?'wx-r':w.k==='storm'?'wx-t':'wx-c';
-const uvc=u=>u>=8?'#ff453a':u>=6?'#ff9f0a':u>=3?'#ffd60a':'#30d158';
+const wi=(kd,d,c)=>{const g=kd==='sun'?(d?'sun':'moon'):kd==='part'?(d?'part':'partn'):WG[kd]?kd:'cloud';return '<svg class="'+(c||'wi')+'" viewBox="0 0 40 40" aria-hidden="true">'+WG[g]+'</svg>'};
+/* Open-Meteo's weather codes (WMO), in plain words */
+const WMO=c=>c===0?['sun','Clear']:c===1?['sun','Mostly clear']:c===2?['part','Partly cloudy']:c===3?['cloud','Cloudy']:c===45||c===48?['fog','Foggy']:
+  c>=51&&c<=55?['rain','Drizzle']:c===56||c===57?['rain','Freezing drizzle']:c===61?['rain','Light rain']:c===63?['rain','Rain']:c===65?['rain','Heavy rain']:c===66||c===67?['rain','Freezing rain']:
+  c>=71&&c<=77?['snow','Snow']:c===80?['rain','Light showers']:c===81?['rain','Showers']:c===82?['rain','Heavy showers']:c===85||c===86?['snow','Snow showers']:c>=95?['storm','Thunderstorms']:['cloud','Cloudy'];
 
-/* ---------- the relay ---------- */
-async function send(c,v){if(Date.now()<wait){toast('The relay is busy, try again in a minute');return false}
-  const n=b64u.e(crypto.getRandomValues(new Uint8Array(9)));if(c==='ping')lastPing=Date.now();connUi();
+/* ---------- the relay (unchanged from Pocket 1: sealed, signed, one-off ids) ---------- */
+async function send(c,v){if(!PAIRED)return false;if(Date.now()<wait){toast('The relay is busy, try again in a minute');return false}
+  const n=b64u.e(crypto.getRandomValues(new Uint8Array(9)));if(c==='ping')lastPing=Date.now();
   try{const r=await fetch('https://ntfy.sh/'+T,{method:'POST',body:'c:'+await seal({c,v,t:Date.now(),n})});
     if(r.status===429){wait=Date.now()+6e4;toast('The relay is busy, try again in a minute');return false}
     if(!r.ok){toast('The relay said no ('+r.status+')');return false}return true}
@@ -53,160 +79,232 @@ async function send(c,v){if(Date.now()<wait){toast('The relay is busy, try again
 let es=null,since=0;
 async function handle(m){try{if(m.event!=='message'||!String(m.message).startsWith('s:')||String(m.message).length>8192)return;since=Math.max(since,m.time||0);
   const o=await open_(m.message.slice(2));if(o.t<seen)return;seen=o.t;
-  if(o.pk){PK=o.pk;noPk=0;try{localStorage.setItem('pkpk',JSON.stringify(PK))}catch(e){}}else if(lastPing&&Date.now()-lastPing<15e3)noPk++;   /* answered without a day: the iPad is running an older GlanceOS */
-  S=o;lastS=Date.now();show();renderToday()}catch(e){}}
+  if(o.pk){PK=o.pk;noPk=0;try{localStorage.setItem('pkpk',JSON.stringify(PK))}catch(e){}if(PK.p2&&PK.p2.loc)LSs('p2loc',JSON.stringify(PK.p2.loc));loadWx()}
+  else if(lastPing&&Date.now()-lastPing<15e3)noPk++;   /* answered without a day: the iPad is running an older GlanceOS */
+  S=o;lastS=Date.now();render()}catch(e){}}
 function connect(){try{es&&es.close()}catch(e){}
   es=new EventSource('https://ntfy.sh/'+T+'/sse?since='+(since?since+1:Math.floor(Date.now()/1000)-15));   /* catches an answer that lands while the stream is still opening */
   es.onopen=()=>{if(Date.now()-lastPing>1e4)maybePing(true)};
-  es.onerror=()=>{connUi();if(es.readyState===2)setTimeout(connect,3000)};
+  es.onerror=()=>{if(es.readyState===2)setTimeout(connect,3000)};
   es.onmessage=ev=>{try{handle(JSON.parse(ev.data))}catch(e){}}}
 /* phones drop live connections when they sleep, so while there's no live connection we also ask the relay directly */
-async function poll(){if(document.hidden||Date.now()<wait)return;if(es&&es.readyState===1)return;
+async function poll(){if(document.hidden||Date.now()<wait||!PAIRED)return;if(es&&es.readyState===1)return;
   try{const r=await fetch('https://ntfy.sh/'+T+'/json?poll=1&since='+(since?since+1:'2m'));if(r.status===429)wait=Date.now()+6e4;else if(r.ok)for(const l of (await r.text()).split('\n'))if(l.trim())await handle(JSON.parse(l))}catch(e){}
   if(!es||es.readyState===2)connect()}
-/* a fresh day from the iPad: on open, on coming back, and every 90 s while Today is on screen (never more than every 45 s) */
-function maybePing(force){if(document.hidden||!T||!K)return;const on=$('p-today').classList.contains('on');
-  if(force||(on&&(!PK||Date.now()-PK.at>9e4)&&Date.now()-lastPing>45e3))send('ping')}
+/* a fresh word from the iPad: on open, on coming back, and every 2 minutes while Pocket is on screen */
+function maybePing(force){if(document.hidden||!PAIRED)return;if(force||((!PK||Date.now()-PK.at>12e4)&&Date.now()-lastPing>6e4))send('ping')}
 
-/* ---------- header ---------- */
-const DL=new Intl.DateTimeFormat('en-NZ',{weekday:'long',day:'numeric',month:'long'});
-function greet(){const m=nowM();return m<300?'Good night':m<720?'Good morning':m<1020?'Good afternoon':'Good evening'}
-function connUi(){const c=$('conn'),fresh=lastS&&Date.now()-lastS<3*6e4,asking=!fresh&&(!lastS||Date.now()-lastPing<2e4);
-  c.className='conn'+(fresh?' ok':asking?' wait':'');$('connT').textContent=fresh?'iPad':asking?'Connecting':'iPad '+ago(lastS);
-  const d=$('devdot');if(d)d.className='dot'+(fresh?' ok':'')}
+/* ---------- data Pocket fetches itself ---------- */
+const RAW='https://raw.githubusercontent.com/Sythe11166/24RealTimeAucklandTransportNew/data/';   /* the data loop's public output */
+const DATA=RAW+'data/';
+const D={news:null,val:null,wx:null,at:{news:0,val:0,wx:0},err:{}};
+async function getJ(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12e3);try{const r=await fetch(u,{signal:c.signal,cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+const bucket=m=>Math.floor(Date.now()/(m*6e4));
+async function loadNews(force){if(!force&&Date.now()-D.at.news<10*6e4)return;try{const j=await getJ(DATA+'newsimg.json?t='+bucket(5));if(j&&(j.rnz||j.tr)){D.news=j;D.at.news=Date.now();delete D.err.news;cacheSet('news',j)}}catch(e){D.err.news=1}render()}
+async function loadVal(force){const live=D.val&&(D.val.live||[]).length;if(!force&&Date.now()-D.at.val<(live?2:10)*6e4)return;
+  try{const j=await getJ(DATA+'valorant.json?t='+bucket(live?1:5));if(j&&j.updated!==undefined){D.val=j;D.at.val=Date.now();delete D.err.val;cacheSet('val',j)}}catch(e){D.err.val=1}render()}
+function wxLoc(){const p=PK&&PK.p2&&PK.p2.loc;if(Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1]))return p;try{const c=JSON.parse(LSg('p2loc','null'));if(Array.isArray(c))return c}catch(e){}return[-36.85,174.76]}
+async function loadWx(force){const L=wxLoc(),lk=L.join(',');if(!force&&D.wx&&D.wx.lk===lk&&Date.now()-D.at.wx<20*6e4)return;
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+(+L[0]).toFixed(2)+'&longitude='+(+L[1]).toFixed(2)+'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,wind_speed_10m,is_day&timezone=Pacific%2FAuckland&forecast_days=3';
+  try{const j=await getJ(u);if(j&&j.hourly&&j.hourly.time){j.lk=lk;D.wx=j;D.at.wx=Date.now();delete D.err.wx;cacheSet('wx',j)}}catch(e){D.err.wx=1}render()}
+function loadAll(force){loadNews(force);loadVal(force);loadWx(force)}
 
-/* ---------- Today: the hero is whatever matters now (the iPad's Now engine, in your pocket) ---------- */
-function heroPick(p){const now=Date.now()/1000,b=p.bus&&p.bus.n,k=p.k,com=!p.hd&&!p.nb;
-  const cx=(p.cx||[]).find(x=>x.a>now-60&&x.a<now+5400);if(cx&&com&&(k==='wake'||k==='sun'))return['alert',cx];
-  if(p.vg&&p.vg.k==='live')return['live'];
-  if(b&&com&&(k==='wake'||k==='sun')&&b.e>now)return['leave'];
-  if(p.tom&&(k==='wind'||k==='eve'))return['tom'];
-  return p.w?['wx']:['none']}
-function wxTheme(w,sun){const m=nowM(),ss=sun&&sun[1];if(ss&&Math.abs(m-ss)<50&&w.d)return' dusk';
-  if(!w.d)return' night';return w.k==='sun'||w.k==='part'?'':' grey'}
-const hrs=H=>'<div class="h-hrs">'+H.map(x=>'<div><em>'+esc(x.l)+'</em>'+wi(x.k,x.d)+'<b class="tn">'+x.t+'°</b><i>'+(x.p>=30?x.p+'%':'')+'</i></div>').join('')+'</div>';
-function heroHtml(p,pick){const now=Date.now(),w=p.w,b=p.bus&&p.bus.n,wm=(p.bus&&p.bus.wm)||0;
-  if(pick[0]==='alert'){const x=pick[1];return '<article class="hero alert"><div class="h-ey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>Heads up</div>'+
-    '<div class="h-txt" style="margin-top:12px">The '+fmtT(x.a*1000)+' '+esc(x.r)+' is cancelled</div>'+
-    (b&&b.e*1000>now?'<div class="h-sub">Next is the '+fmtT(b.e*1000)+' '+esc(b.r)+': leave in '+Math.max(0,Math.floor((b.e*1000-now)/6e4)-wm)+' min</div>':'<div class="h-sub">Check the AT app for another way in.</div>')+'</article>'}
-  if(pick[0]==='live'){const v=p.vg;return '<article class="hero live"><div class="h-ey"><span class="lvd"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Live · '+(v.bo?esc((v.mn?v.mn+' · ':'')+'Bo1, rounds'):esc(v.ev))+'</span></div>'+
-    '<div class="vs"><div class="tm">'+logo(v.la,v.a)+'<b>'+esc(v.a)+'</b></div><div class="sc tn">'+esc(v.sa)+'<i>–</i>'+esc(v.sb)+'</div><div class="tm">'+logo(v.lb,v.b)+'<b>'+esc(v.b)+'</b></div></div></article>'}
-  if(pick[0]==='leave'){const mins=Math.floor((b.e*1000-now)/6e4),lv=mins-wm,go=lv<=0,aw=b.aw!=null&&b.aw>=0?b.aw:null,fr=aw==null?0:Math.max(.06,Math.min(.94,1-aw/20));
-    const st=b.lv?(b.lt>=60?Math.round(b.lt/60)+' min late':'On time'):'Timetable';
-    return '<article class="hero"><div class="h-top"><span class="rtp">'+esc(b.r)+'</span><div class="h-dst"><b>'+esc(b.of?'To '+b.of:'Your bus')+'</b><span>'+esc(p.bus.st||'Your stop')+' · '+fmtT(b.e*1000)+'</span></div></div>'+
-      '<div class="h-row"><div><span class="h-lab">'+(go?'Leave now':'Leave in')+'</span><div class="h-big tn">'+(go?'Go':lv+'<small>min</small>')+'</div></div>'+
-      '<div class="h-side"><b class="tn">'+fmtT((b.e-wm*60)*1000)+'</b><span>'+st+'</span></div></div>'+
-      (aw!=null?'<div class="jr"><div class="tr"></div><div class="fl" style="width:'+(fr*100)+'%"></div><div class="bu'+(lv<=2?' now':'')+'" style="left:'+(fr*100)+'%">'+BUS+'</div><div class="pin"></div></div>'+
-        '<div class="jr-l"><span>'+(aw===0?'At your stop':aw+(aw===1?' stop away':' stops away'))+'</span><span>'+(b.o?'Off <b class="tn">'+fmtT(b.o*1000)+'</b>':'')+'</span></div>':
-        (b.o?'<div class="chips"><span class="chip">Off '+fmtT(b.o*1000)+' · '+b.on+' stops</span></div>':''))+'</article>'}
-  if(pick[0]==='tom'){const t=p.tom,tw=p.tw,bins=p.bins&&p.bins.w==='tonight'?p.bins.n:null;
-    return '<article class="hero night"><div class="h-ey"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"/></svg>Tomorrow</div>'+
-      '<div class="h-row" style="margin-top:10px"><div><span class="h-lab">Leave at</span><div class="h-big tn" style="font-size:72px">'+fmtM(t.l).replace(/(am|pm)$/,'<small>$1</small>')+'</div></div>'+(tw?wi(tw.k,1,'h-ic'):'')+'</div>'+
-      '<div class="h-sub">For the '+fmtM(t.m)+' '+esc(t.r)+(tw?' · '+tw.hi+'°, '+esc(tw.x.charAt(0).toLowerCase()+tw.x.slice(1)):'')+'</div>'+
-      (bins?'<div class="chips"><span class="chip">Bins out tonight · '+esc(bins.join(', '))+'</span></div>':'')+'</article>'}
-  if(pick[0]==='wx'){const H=(w.h||[]).slice(1,7);
-    return '<article class="hero'+wxTheme(w,p.sun)+'"><div class="h-ey">Weather</div>'+
-      '<div class="h-row" style="margin-top:2px"><div><div class="h-big thin tn">'+w.t+'°</div><div class="h-sub" style="margin-top:6px">'+esc(w.l)+'</div></div>'+wi(w.k,w.d,'h-ic')+'</div>'+
-      '<div class="h-sub" style="font-weight:500;color:var(--mut2);margin-top:2px">H '+w.hi+'°  L '+w.lo+'°'+(w.nx?' · '+esc(w.nx):'')+'</div>'+(H.length?hrs(H):'')+'</article>'}
-  return '<article class="hero night"><div class="h-ey">Today</div><div class="h-txt" style="margin-top:12px">'+esc(DL.format(new Date()))+'</div><div class="h-sub" style="color:var(--mut2);font-weight:500">Your iPad is still fetching the forecast.</div></article>'}
-function logo(u,n){return '<span class="lg">'+(okImg(u)?'<img src="'+esc(u)+'" alt="" decoding="async" data-n="'+esc(ini(n))+'">':'<span>'+esc(ini(n))+'</span>')+'</span>'}
-/* widgets: the iPad's dock tiles, as iOS widgets. Three that fit the moment, then the rain */
-function tiles(p,pick){const out=[],w=p.w,now=Date.now()/1000,m=nowM(),hp=pick[0];
-  const add=h=>{if(h&&out.length<3)out.push(h)};
-  if(w&&hp!=='wx')add('<div class="w '+wxc(w)+'"><div class="t">Weather</div>'+wi(w.k,w.d,'ic')+'<div class="v tn">'+w.t+'°</div><div class="s"><b>'+esc(w.l)+'</b><span>'+esc(w.nx||('H '+w.hi+'° · L '+w.lo+'°'))+'</span></div></div>');
-  if(p.home)add('<div class="w lt"><div class="t">'+HOME+'Coming home</div>'+wi(p.home.k,1,'ic',1)+'<div class="v tn">'+p.home.t+'°</div><div class="s"><b>'+esc(p.home.at)+'</b><span>'+(p.home.p>=60?'Rain likely, take a jacket':p.home.p>=30?'Chance of showers':'Dry')+'</span></div></div>');
-  if(p.bins&&!(hp==='tom'&&p.bins.w==='tonight'))add('<div class="w bins"><div class="t">Bins '+(p.bins.w==='tonight'?'tonight':'today')+'</div><div class="bdots">'+p.bins.n.map(n=>'<i style="--lid:'+(LIDS[n]||'#888')+'"></i>').join('')+'</div><div class="s"><b>'+esc(p.bins.n.join(' and '))+'</b><span>'+(p.bins.w==='tonight'?'Out before bed':'Out this morning')+'</span></div></div>');
-  const b=p.bus&&p.bus.n;if(b&&hp!=='leave'&&hp!=='alert'&&!p.nb&&!p.hd&&/^(day|home|sun)$/.test(p.k)&&b.e>now){const mn=Math.floor((b.e-now)/60);
-    add('<div class="w lt"><div class="t">'+BUS.replace('<svg','<svg style="width:16px;height:16px"')+'Next bus</div><div class="v tn">'+mn+'<small>min</small></div><div class="s"><b><i class="rtc">'+esc(b.r)+'</i> at '+fmtT(b.e*1000)+'</b><span>'+esc(p.bus.st||'')+'</span></div></div>')}
-  if(p.tw&&hp!=='tom')add('<div class="w tom"><div class="t">Tomorrow</div>'+wi(p.tw.k,1,'ic')+'<div class="v tn">'+p.tw.hi+'°<small> '+p.tw.lo+'°</small></div><div class="s"><b>'+esc(p.tw.x)+'</b><span>'+(p.tom?'Leave at '+fmtM(p.tom.l):'No commute')+'</span></div></div>');
-  if(p.sun){const up=m<p.sun[0]||m>p.sun[1]+30;add('<div class="w sun"><div class="t">'+(up?'Sunrise':'Sunset')+'</div><div class="v sm tn">'+fmtM(up?p.sun[0]:p.sun[1])+'</div><div class="s"><b>'+(up?'Sunset '+fmtM(p.sun[1]):'Sunrise was '+fmtM(p.sun[0]))+'</b><span>'+Math.round((p.sun[1]-p.sun[0])/6)/10+' h of daylight</span></div></div>')}
-  if(w)add('<div class="w air"><div class="t">Feels like</div><div class="v tn">'+w.fl+'°</div>'+(w.uv!=null?'<div class="uvb"><i style="left:'+Math.min(100,w.uv/11*100)+'%;background:'+uvc(w.uv)+'"></i></div>':'')+'<div class="s"><b>UV '+(w.uv!=null?w.uv+(w.uv>=8?', very high':w.uv>=6?', high':w.uv>=3?', moderate':', low'):'–')+'</b><span>Wind '+w.wind+' km/h</span></div></div>');
-  const on=!!(S&&S.p);out.push('<div class="w rain"><div class="t">Rain sound</div><div class="v sm">'+esc(NAMES[S&&S.ty]||'Muffled')+'</div><div class="s"><b>'+(on?'Playing':'Paused')+'</b><span>'+(S&&S.end&&on?'Stops at '+fmtT(S.end):VOLS[+((S&&S.v)||1)]||'Quiet')+'</span></div><button class="pb'+(on?' on':'')+'" type="button" data-act="rain" aria-label="'+(on?'Pause':'Play')+' rain"><svg class="i-pl" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg><svg class="i-pa" viewBox="0 0 24 24"><rect x="6.2" y="5" width="4" height="14" rx="1.3" fill="currentColor"/><rect x="13.8" y="5" width="4" height="14" rx="1.3" fill="currentColor"/></svg></button></div>');
-  return out.join('')}
-const vgWhen=ts=>{if(!ts)return'Soon';const d=new Date(ts),td=new Date(),tm=new Date(Date.now()+864e5),same=(a,b)=>a.toDateString()===b.toDateString();
-  return (same(d,td)?'Today':same(d,tm)?'Tomorrow':new Intl.DateTimeFormat('en-NZ',{weekday:'short'}).format(d))+' '+fmtT(ts)};
-function moreHtml(p,pick){let h='';const w=p.w;
-  if(w&&pick[0]!=='wx'&&(w.h||[]).length>1)h+='<h3 class="sh">Next hours</h3><div class="card">'+hrs(w.h.slice(1,7)).replace('class="h-hrs"','class="h-hrs" style="margin:0;padding:16px 10px 14px;box-shadow:none"')+'</div>';
-  if(p.nt){/* "Your routes": the iPad's network watch, in its own look (AT yellow roundel, AT-blue route chip, a tag for the kind of change) */
-    const NI={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
-      detour:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v-7.5A4.5 4.5 0 0 1 10.5 8H18"/><path d="M14.5 4.5 18 8l-3.5 3.5"/></svg>',
-      stop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v10"/><rect x="6.5" y="2.5" width="11" height="8.5" rx="2.5"/><path d="M4 15.5 9 20.5M9 15.5 4 20.5"/></svg>',
-      warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>'};
-    const ic=x=>{const t=x.kd||x.tag;return x.k==='tt'?NI.cal:t==='Detour'?NI.detour:t==='Stop closed'?NI.stop:NI.warn},
-      ti=x=>esc(x.ti||x.t||'').replace(/\b(\d{1,3}[A-Z]{1,2})\b/g,'<i class="nrt">$1</i>');
-    h+='<h3 class="sh">Your routes<small>Next 7 days</small></h3>'+(p.nt.length?'<div class="card nw">'+p.nt.map(x=>'<div class="ln"><span class="nrd'+(x.k==='al'?' al':'')+'">'+(x.k==='al'?ic(x):BUS)+'</span><div class="x"><b>'+ti(x)+'</b>'+
-        '<div class="nr2">'+(x.tag?'<span class="ntag '+x.k+'">'+ic(x)+esc(x.tag)+'</span>':'')+(x.x?'<span class="nx">'+esc(x.x)+'</span>':'')+'</div></div>'+
-        (x.n?'<span class="ncal '+x.k+(String(x.n).includes('–')?' rg':'')+'"><i>'+esc(x.b||'')+'</i><b>'+esc(x.n)+'</b><small>'+esc(x.tm||x.m||'')+'</small></span>':'<span class="nwhen">'+esc(x.w||'')+'</span>')+'</div>').join('')+'</div>':
-      '<div class="card"><div class="ln"><span class="nrd ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="x"><b>No changes coming</b><span>Usual timetable all week</span></div></div></div>')}
-  if(p.vg&&pick[0]!=='live'){const v=p.vg;
-    h+='<h3 class="sh">Your team<small>'+(v.k==='next'?'Next match':'Last match')+'</small></h3><div class="card"><div class="vs" style="margin:0;padding:18px 16px 6px">'+
-      '<div class="tm">'+logo(v.la,v.a)+'<b>'+esc(v.a)+'</b></div><div style="text-align:center;flex:none">'+(v.k==='next'?'<div style="font:700 20px var(--fd)">'+esc(vgWhen(v.ts))+'</div>':'<div class="sc tn">'+esc(v.sa)+'<i>–</i>'+esc(v.sb)+'</div><div style="font:600 13px var(--ft);color:var(--mut);margin-top:4px">'+(v.bo?esc((v.mn?v.mn+' · ':'')+'Bo1'):'Final')+'</div>')+'</div><div class="tm">'+logo(v.lb,v.b)+'<b>'+esc(v.b)+'</b></div></div>'+
-      '<div style="padding:6px 16px 16px;text-align:center;font:500 13.5px var(--ft);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(v.ev)+'</div></div>'}
-  if(p.mk&&p.mk.q&&p.mk.q.length)h+='<h3 class="sh">Markets<small>US market '+(p.mk.o?'open':'closed')+'</small></h3><div class="card mk'+(p.mk.q.reduce((a,q)=>a+(+q.dp||0),0)<0?' dn':'')+'">'+p.mk.q.map(q=>'<div class="ln"><span class="tk">'+esc(q.s)+'</span><div class="x"><b>'+esc(q.s==='VOO'?'S&P 500':q.s==='VEU'?'World ex-US':q.s)+'</b><span>'+esc(q.s)+' · ETF</span></div><div class="r tn">$'+(+q.c).toFixed(2)+'<span class="'+(q.dp>=0?'up':'dn')+'">'+(q.dp>=0?'+':'')+(+q.dp).toFixed(2)+'%</span></div></div>').join('')+'</div>';
-  if(p.nw&&p.nw.length)h+='<h3 class="sh">News<small>RNZ</small></h3><div class="card">'+p.nw.map(n=>{const in_='<div class="x"><b class="cl">'+esc(n.t)+'</b>'+(n.c?'<span>'+esc(n.c.charAt(0).toUpperCase()+n.c.slice(1))+'</span>':'')+'</div>';
-    return /^https:\/\/www\.rnz\.co\.nz\//.test(n.l||'')?'<a class="ln press" href="'+esc(n.l)+'" target="_blank" rel="noopener noreferrer">'+in_+CHEV+'</a>':'<div class="ln">'+in_+'</div>'}).join('')+'</div>';
-  return h}
-let TH='';
-function renderToday(){connUi();$('greet').textContent=greet();$('dl').textContent=DL.format(new Date());if(!$('p-today').classList.contains('on')&&TH)return;
-  const p=PK;let h;
-  const OLD='<article class="hero night"><div class="h-ey">Your iPad</div><div class="h-txt" style="margin-top:12px">Needs one quick reload</div><div class="h-sub" style="color:var(--mut2);font-weight:500">It’s connected but still running an older GlanceOS that doesn’t send Today yet. Reload GlanceOS on the iPad once; from now on it updates itself within about 20 minutes.</div></article>';
-  if(!p&&noPk&&S)h=OLD+'\u0001\u0001\u0001Connected to your iPad';
-  else if(p&&p.err&&!p.w&&!p.bus)h='<article class="hero night"><div class="h-ey">Your iPad</div><div class="h-txt" style="margin-top:12px">Couldn’t put today together</div><div class="h-sub" style="color:var(--mut2);font-weight:500">Pocket will ask again shortly. If it keeps happening, reload GlanceOS on the iPad.</div></article>\u0001\u0001\u0001Error: '+String(p.err);
-  else if(!p)h='<div class="sk"></div>\u0001<div class="sk s"></div><div class="sk s"></div><div class="sk s"></div><div class="sk s"></div>\u0001\u0001Asking your iPad for today…';
-  else{const pick=heroPick(p);h=heroHtml(p,pick)+'\u0001'+tiles(p,pick)+'\u0001'+moreHtml(p,pick)+'\u0001'+(p.need==='key'?'Add the AT key on the iPad to see buses · ':p.need==='stop'?'Add your stop on the iPad to see buses · ':'')+'From your iPad · '+ago(p.at)}
-  if(h===TH)return;TH=h;let [a,b2,c,d]=h.split('\u0001');
-  /* the iPad's answer is old (Cycle 6): the hero's eyebrow and every section heading say "as of 4:12pm" in orange, the widgets fade a little */
-  const old=p&&p.at&&!p.err&&Date.now()-p.at>10*6e4,as='as of '+(p&&p.at?fmtT(p.at):'');
-  if(old){const i=a.indexOf('class="h-ey"');if(i>=0){const j=a.indexOf('</div>',i);a=a.slice(0,j)+'<span class="asof">· '+as+'</span>'+a.slice(j)}
-    c=c.replace(/<h3 class="sh">(.*?)<\/h3>/g,(m,x)=>'<h3 class="sh">'+(x.includes('<small>')?x.replace('</small>',' · <span class="asof">'+as+'</span></small>'):x+'<small><span class="asof">'+as+'</span></small>')+'</h3>')}
-  $('grid').classList.toggle('old',!!old);$('hero').innerHTML=a;$('grid').innerHTML=b2;$('more').innerHTML=c;$('foot').textContent=d}
+/* ---------- Today ---------- */
+const greet=()=>{const m=nowM();return m<300?'Good night':m<720?'Good morning':m<1020?'Good afternoon':'Good evening'};
+/* the hour rows Open-Meteo gave, as {at(ms), t, fl, p(%), mm, k, lab, d, wind} */
+function wxRows(){const h=D.wx&&D.wx.hourly;if(!h)return[];return h.time.map((s,i)=>{const [k,lab]=WMO(h.weather_code[i]);return{at:new Date(s).getTime(),t:Math.round(h.temperature_2m[i]),fl:Math.round(h.apparent_temperature[i]),p:h.precipitation_probability[i]||0,mm:h.precipitation[i]||0,k,lab,d:h.is_day[i]?1:0,wind:Math.round(h.wind_speed_10m[i]||0)}})}
+/* which trip to forecast: a weekday's trip home until an hour after you leave work, then tomorrow's trip in (and home again),
+   and on weekends or home days the next few hours */
+function tripPlan(){const p2=(PK&&PK.p2)||{},ae=hm(p2.ae)||990,co=hm(p2.co)||390,d=new Date(),dow=d.getDay(),m=nowM(),hd=PK&&PK.hd&&PK.at&&sameDay(new Date(PK.at),d);
+  const at=(day,min)=>{const x=new Date(d);x.setDate(x.getDate()+day);x.setHours(Math.floor(min/60),min%60,0,0);return x.getTime()};
+  if(dow>0&&dow<6&&!hd&&m<ae+60)return{k:'home',title:'Your way home',when:at(0,ae),from:at(0,Math.floor(ae/60)*60),n:4,sub:'Leaving work at '+fmtM(ae)};
+  const tdow=(dow+1)%7;if(tdow>0&&tdow<6&&m>=ae+60)return{k:'work',title:'Tomorrow’s commute',when:at(1,co),from:at(1,Math.floor(co/60)*60),n:4,sub:'Heading out at '+fmtM(co),back:at(1,ae)};
+  return{k:'out',title:'If you head out',when:Date.now(),from:Date.now(),n:5,sub:'The next few hours'}}
+function advice(rows){const pm=Math.max(...rows.map(r=>r.p)),mm=rows.reduce((a,r)=>a+r.mm,0),w=Math.max(...rows.map(r=>r.wind)),fl=Math.min(...rows.map(r=>r.fl)),st=rows.some(r=>r.k==='storm');
+  if(st)return['warn','Thunderstorms around. Take a jacket and stay under cover'];
+  if(pm>=60||mm>=1)return['drop','Rain likely ('+pm+'%). Take a jacket'];
+  if(pm>=30)return['drop','Might shower ('+pm+'%). A jacket’s worth it'];
+  if(w>=40)return['wind','Windy, gusts around '+w+' km/h'];
+  if(fl<=8)return['wind','Cold, feels like '+fl+'°. Wrap up'];
+  return['sun','Dry the whole way'];}
+function wxTone(r){return !r.d?'night':r.k==='sun'||r.k==='part'?'clear':r.k==='rain'||r.k==='snow'?'rain':r.k==='storm'?'storm':r.k==='fog'?'fog':'cloud'}
+function tripCard(){const R=wxRows();if(!R.length)return D.err.wx?'<div class="card soft"><p class="muted">The forecast isn’t reachable right now. It’ll try again shortly.</p></div>':'<div class="card skel" style="height:236px"></div>';
+  const pl=tripPlan(),i0=R.findIndex(r=>r.at>pl.from-36e5);if(i0<0)return'';const rows=R.slice(i0,i0+pl.n);if(!rows.length)return'';
+  const near=t=>rows.reduce((a,r)=>Math.abs(r.at-t)<Math.abs(a.at-t)?r:a,rows[0]),main=pl.k==='out'?rows[0]:near(pl.when),[ai,at]=advice(rows);
+  const back=pl.back?R.reduce((a,r)=>Math.abs(r.at-pl.back)<Math.abs(a.at-pl.back)?r:a,R[0]):null;
+  return '<article class="trip '+wxTone(main)+'"><div class="tr-top"><div><p class="tr-ey">'+esc(pl.title)+'</p><p class="tr-sub">'+esc(pl.sub)+'</p></div>'+wi(main.k,main.d,'tr-ic')+'</div>'+
+    '<div class="tr-mid"><b class="tr-t num">'+main.t+'°</b><div><p class="tr-l">'+esc(main.lab)+'</p><p class="tr-f">Feels like '+main.fl+'° · wind '+main.wind+' km/h</p></div></div>'+
+    '<p class="tr-adv">'+I[ai].replace('<svg','<svg class="ai'+(ai==='sun'?' dry':'')+'"')+'<span>'+esc(at)+'</span></p>'+
+    '<div class="tr-hrs" style="--n:'+rows.length+'">'+rows.map(r=>'<div'+(r===main?' class="on"':'')+'><em>'+esc(Math.abs(r.at-Date.now())<18e5&&pl.k==='out'?'Now':fmtT(r.at))+'</em>'+wi(r.k,r.d)+'<b class="num">'+r.t+'°</b><small>'+(r.p>=20?r.p+'%':'&nbsp;')+'</small></div>').join('')+'</div>'+
+    (back?'<p class="tr-back">'+I.house+'<span>Coming home at '+esc(fmtT(pl.back))+': <b>'+back.t+'°</b>, '+esc(back.lab.toLowerCase())+(back.p>=30?' ('+back.p+'% chance)':'')+'</span></p>':'')+'</article>'}
+function routesCard(){const L=PK&&PK.nt;if(!L||!L.length)return'';
+  return '<h2 class="sh">Your routes<small>Next 7 days</small></h2><div class="list">'+L.slice(0,3).map(x=>'<div class="row"><span class="rd'+(x.k==='al'?' al':'')+'">'+(x.k==='al'?I.warn:I.bus)+'</span><div class="rx"><b>'+esc(x.ti)+'</b><small>'+esc(x.x)+'</small></div><span class="cal'+(x.k==='al'?' al':'')+'"><i>'+esc(x.b||'')+'</i><b class="num">'+esc(x.n||'')+'</b><em>'+esc(x.tm||x.m||'')+'</em></span></div>').join('')+'</div>'}
+function binsCard(){const b=PK&&PK.bins;if(!b||!b.n||!b.n.length||!/tonight|today/i.test(b.w||''))return'';
+  return '<div class="banner">'+I.bin+'<div><b>Bins out '+esc(b.w)+'</b><small>'+esc(b.n.join(', '))+'</small></div></div>'}
+function storyRow(x,big){const im=imgFor(x);return '<button type="button" class="story'+(big?' big':'')+'" data-story="'+esc(x.id)+'">'+
+  (big&&im?'<span class="sim" style="background-image:url(&quot;'+esc(im)+'&quot;)"></span>':'')+'<span class="stx"><small class="src">'+esc(x.src)+' · '+esc(ago(x.ts))+'</small><b>'+esc(x.t)+'</b>'+(big&&x.d?'<span class="sd">'+esc(x.d)+'</span>':'')+'</span>'+
+  (!big&&im?'<span class="sth" style="background-image:url(&quot;'+esc(im)+'&quot;)"></span>':'')+'</button>'}
+function renderToday(){$('tdDate').textContent=new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long'});$('tdHi').textContent=greet();
+  const top=stories('top').slice(0,4);
+  let h=tripCard()+binsCard()+routesCard();
+  const tc=teamCard(true);if(tc)h+='<h2 class="sh">'+esc(favTeams()[0]||'Your team')+'<button type="button" class="more" data-go="vct">VCT '+I.chev+'</button></h2>'+tc;
+  h+='<h2 class="sh">Top stories<button type="button" class="more" data-go="news">All news '+I.chev+'</button></h2>'+(top.length?'<div class="list stories">'+top.map(x=>storyRow(x)).join('')+'</div>':D.err.news?'<div class="card soft"><p class="muted">News isn’t reachable right now.</p></div>':'<div class="card skel" style="height:280px"></div>');
+  h+='<p class="foot">'+esc(footLine())+'</p>';set('today',h)}
+function footLine(){const a=[];if(PAIRED)a.push(S?'iPad '+(Date.now()-lastS<3*6e4?'connected':ago(lastS)):'Looking for your iPad');if(D.at.news)a.push('news '+ago(D.at.news));if(D.at.wx)a.push('forecast '+ago(D.at.wx));return a.join(' · ')}
+
+/* ---------- News ---------- */
+const SECS=[['top','Top'],['nz','NZ'],['politics','Politics'],['world','World'],['transport','Transport']];
+const RNZC={national:'nz',ldr:'nz',political:'politics',world:'world'};
+function imgFor(x){const m=D.news&&D.news.img&&D.news.img[x.l];return safeUrl(m&&m.u||'')}
+/* every story as {id, t, d, l, src, ts, sec}; business stories stay off Pocket (not asked for) */
+function allStories(){const N=D.news;if(!N)return[];const out=[],seen=new Set();
+  (N.rnz||[]).forEach(x=>{const sec=RNZC[x.c];if(!sec||!x.t||seen.has(x.t))return;seen.add(x.t);out.push({id:'r'+out.length,t:x.t,d:x.d||'',l:safeUrl(x.l),src:'RNZ',ts:x.p||0,sec})});
+  (N.tr||[]).forEach(x=>{if(!x.t||seen.has(x.t))return;seen.add(x.t);out.push({id:'t'+out.length,t:x.t,d:x.d||'',l:safeUrl(x.l),src:x.src||'Transport',ts:x.ts||0,sec:'transport'})});
+  return out.sort((a,b)=>b.ts-a.ts)}
+/* Top: newest first, but each section's two newest always make it in, so one busy section can't crowd out the others */
+function stories(sec){const A=allStories();if(sec!=='top')return A.filter(x=>x.sec===sec);
+  const keep=new Set(),n={};A.forEach(x=>{if((n[x.sec]=(n[x.sec]||0)+1)<=2)keep.add(x)});
+  A.forEach(x=>{if(keep.size<24)keep.add(x)});return A.filter(x=>keep.has(x))}
+let NSEC=LSg('p2sec','top');if(!SECS.some(s=>s[0]===NSEC))NSEC='top';
+function renderNews(){$('nwUp').textContent=D.at.news?'Updated '+ago(D.at.news):D.err.news?'Offline':'Loading';
+  set('nwChips',SECS.map(([k,n])=>'<button type="button" role="tab" aria-selected="'+(k===NSEC)+'" class="chip'+(k===NSEC?' on':'')+'" data-sec="'+k+'">'+n+'</button>').join(''));
+  const L=stories(NSEC);
+  if(!L.length){set('news',D.news?'<div class="empty">'+I.link+'<b>Nothing here yet</b><p>New stories arrive every half hour or so.</p></div>':D.err.news?'<div class="empty"><b>News isn’t reachable</b><p>Check your connection. Pocket will try again.</p></div>':'<div class="card skel" style="height:300px"></div><div class="card skel" style="height:220px"></div>');return}
+  const lead=L.find(x=>imgFor(x))||L[0],rest=L.filter(x=>x!==lead);
+  set('news',storyRow(lead,true)+'<div class="list stories">'+rest.map(x=>storyRow(x)).join('')+'</div><p class="foot">From RNZ, Greater Auckland, 1News, Stuff and the NZ Herald</p>')}
+function openStory(id){const x=allStories().find(s=>s.id===id);if(!x)return;const im=imgFor(x),secName=(SECS.find(s=>s[0]===x.sec)||[])[1]||'';
+  $('shc').innerHTML=(im?'<div class="shim" style="background-image:url(&quot;'+esc(im)+'&quot;)"></div>':'<div class="shim none"></div>')+
+    '<div class="shb"><p class="shm"><span class="pill">'+esc(x.src)+'</span>'+esc(secName)+' · '+esc(x.ts?dayWord(x.ts)+', '+fmtT(x.ts):'')+'</p><h1>'+esc(x.t)+'</h1>'+
+    (x.d?'<p class="shd">'+esc(x.d)+'</p>':'')+(x.l?'<a class="btn" href="'+esc(x.l)+'" target="_blank" rel="noopener noreferrer">Read the full story on '+esc(x.src)+' '+I.out+'</a>':'')+
+    '<p class="shn">Pocket shows the summary. The full story opens in Safari.</p></div>';
+  openSheet()}
+
+/* ---------- VCT ---------- */
+function favTeams(){const f=PK&&PK.p2&&PK.p2.fav&&PK.p2.fav.length?PK.p2.fav:(LSg('p2fav','Sentinels')||'Sentinels').split(',');return f.map(x=>String(x).trim()).filter(Boolean).slice(0,6)}
+const isFav=n=>favTeams().some(f=>f.toLowerCase()===String(n||'').toLowerCase());
+function tLogo(n){const V=D.val||{},c=V.lc&&V.lc[n];const u=c&&c.f&&/^data\/logos\/[\w.-]+$/.test(c.f)?RAW+c.f:safeUrl(V.logos&&V.logos[n]||'');const col=(V.colors&&V.colors[n])||'#2c2c2e';
+  return '<span class="tl" style="--tc:'+(/^#[0-9a-f]{3,8}$/i.test(col)?col:'#2c2c2e')+'">'+(u?'<img src="'+esc(u)+'" alt="" decoding="async" loading="lazy" data-n="'+esc(ini(n))+'">':'<span>'+esc(ini(n))+'</span>')+'</span>'}
+const evName=m=>String(m.ev||'').replace(/^VCT\s*20\d\d:\s*/i,'').replace(/\s*20\d\d\b/,'').trim();
+const stage=m=>String(m.ph||'').replace(/^(Main Event|Playoffs|Final)\s*[–-]\s*/i,'').trim();
+const num=v=>/^\d+$/.test(String(v))?+v:null;
+function score(m){const a=num(m.sa),b=num(m.sb);return a==null||b==null?null:[a,b]}
+/* a match row, like a scoreboard line: time or status, both teams with logos, scores on the right (winner bright) */
+function matchRow(m,kind){const sc=score(m),done=kind==='res',lv=kind==='live',wa=sc&&done&&sc[0]>sc[1],wb=sc&&done&&sc[1]>sc[0];
+  const left=lv?'<span class="lv">LIVE</span>':done?'<span class="fin">Final</span>':'<span class="tm">'+esc(m.ts?fmtT(m.ts):'TBD')+'</span>';
+  return '<div class="mrow'+(isFav(m.a)||isFav(m.b)?' fav':'')+'"><div class="mst">'+left+'</div><div class="mtm">'+
+    '<p class="'+(wb?'lose':'')+'">'+tLogo(m.a)+'<span class="nm">'+esc(m.a)+'</span>'+(sc&&(done||lv)?'<b class="num">'+sc[0]+'</b>':'')+'</p>'+
+    '<p class="'+(wa?'lose':'')+'">'+tLogo(m.b)+'<span class="nm">'+esc(m.b)+'</span>'+(sc&&(done||lv)?'<b class="num">'+sc[1]+'</b>':'')+'</p>'+
+    '<small>'+esc([evName(m),stage(m),m.bo?'Bo'+m.bo:''].filter(Boolean).join(' · '))+'</small></div></div>'}
+/* your team first: live now, else the next match, else the last result; from every event, not only VCT */
+function teamMatch(){const V=D.val;if(!V)return null;const F=m=>m&&(isFav(m.a)||isFav(m.b));
+  const lv=[...(V.live||[]),...(V.xl||[])].find(F);if(lv)return{k:'live',m:lv};
+  const nx=[...(V.upcoming||[]),...(V.xu||[]),...(V.fu||[])].filter(m=>F(m)&&m.ts>Date.now()-36e5).sort((a,b)=>a.ts-b.ts)[0];
+  const ls=[...(V.results||[]),...(V.xr||[]),...(V.fr||[])].filter(m=>F(m)&&m.ts).sort((a,b)=>b.ts-a.ts)[0];
+  return nx?{k:'next',m:nx,last:ls}:ls?{k:'last',m:ls}:null}
+function teamCard(compact){const tm=teamMatch();if(!tm){if(!D.val)return compact?'':'<div class="card skel" style="height:190px"></div>';return compact?'':'<div class="team none"><p>No '+esc(favTeams()[0]||'team')+' matches on the schedule.</p></div>'}
+  const m=tm.m,me=isFav(m.a)?'a':'b',op=me==='a'?m.b:m.a,sc=score(m),my=sc?(me==='a'?sc[0]:sc[1]):null,th=sc?(me==='a'?sc[1]:sc[0]):null;
+  const col=(D.val.colors&&D.val.colors[me==='a'?m.a:m.b])||'#ce0037',c=/^#[0-9a-f]{3,8}$/i.test(col)?col:'#ce0037';
+  const head=tm.k==='live'?'<span class="lv">LIVE</span>':tm.k==='next'?'<span class="nx">'+esc(dayWord(m.ts))+' · '+esc(fmtT(m.ts))+'</span>':'<span class="'+(my>th?'won':'lost')+'">'+(my>th?'Won':my<th?'Lost':'Played')+'</span>';
+  const mid=tm.k==='next'?'<b class="vs">vs</b>':sc?'<b class="num sc">'+my+'<i>–</i>'+th+'</b>':'<b class="vs">vs</b>';
+  return '<button type="button" class="team" data-go="vct" style="--tc:'+c+'"><div class="tmh">'+head+'<small>'+esc([evName(m),stage(m)].filter(Boolean).join(' · '))+'</small></div>'+
+    '<div class="tmb"><div class="tms">'+tLogo(me==='a'?m.a:m.b)+'<span>'+esc(me==='a'?m.a:m.b)+'</span></div>'+mid+'<div class="tms">'+tLogo(op)+'<span>'+esc(op)+'</span></div></div>'+
+    (tm.k==='next'&&tm.last&&!compact?(()=>{const l=tm.last,s=score(l),mm=isFav(l.a)?'a':'b';if(!s)return'';const a=mm==='a'?s[0]:s[1],b=mm==='a'?s[1]:s[0];return '<p class="tml">Last time: '+(a>b?'won':'lost')+' '+a+'–'+b+' vs '+esc(mm==='a'?l.b:l.a)+'</p>'})():'')+'</button>'}
+function renderVct(){const V=D.val;$('vcUp').textContent=D.at.val?'Updated '+ago(D.at.val):D.err.val?'Offline':'Loading';
+  if(!V){set('vct',D.err.val?'<div class="empty"><b>Valorant data isn’t reachable</b><p>Check your connection. Pocket will try again.</p></div>':'<div class="card skel" style="height:190px"></div><div class="card skel" style="height:260px"></div>');return}
+  let h=teamCard(false);
+  const live=(V.live||[]);if(live.length)h+='<h2 class="sh">Live now</h2><div class="list">'+live.map(m=>matchRow(m,'live')).join('')+'</div>';
+  const up=(V.upcoming||[]).filter(m=>m.ts>Date.now()-36e5).sort((a,b)=>a.ts-b.ts).slice(0,12);
+  if(up.length){h+='<h2 class="sh">Upcoming</h2>';let day='';up.forEach(m=>{const d=dayWord(m.ts);if(d!==day){if(day)h+='</div>';h+='<p class="dh">'+esc(d)+'</p><div class="list">';day=d}h+=matchRow(m,'up')});h+='</div>'}
+  else h+='<h2 class="sh">Upcoming</h2><div class="card soft"><p class="muted">No VCT matches scheduled yet. The 2027 season starts with Kickoff in January.</p></div>';
+  const res=(V.results||[]).slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,6);if(res.length)h+='<h2 class="sh">Results</h2><div class="list">'+res.map(m=>matchRow(m,'res')).join('')+'</div>';
+  const nw=(V.news||[]).slice(0,6);
+  if(nw.length||V.patch)h+='<h2 class="sh">Valorant news'+(V.patch&&V.patch.p?'<small class="pill">Patch '+esc(V.patch.p)+'</small>':'')+'</h2><div class="list">'+nw.map(x=>{const u=safeUrl(x.url);return '<a class="row link" '+(u?'href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"':'')+'><div class="rx"><b>'+esc(x.t)+'</b><small>VLR.gg · '+esc(ago(x.ts))+'</small></div>'+I.chev+'</a>'}).join('')+'</div>';
+  h+='<p class="foot">From VLR.gg through the GlanceOS data loop</p>';set('vct',h)}
+
+/* ---------- Home: the rain and the iPad ---------- */
+const NAMES={muffled:['Muffled','Soft and low'],roof:['Tin roof','Patter overhead'],steady:['Steady','Even and full'],window:['Window','Drops on glass']},VOLS=[['0','Very quiet'],['1','Quiet'],['2','Soft'],['3','Medium']];
+function renderHome(){if(!PAIRED){$('hmUp').textContent='Not paired';set('home','<div class="pair"><img src="icons/glance-180.png" alt=""><h2>Pair with your iPad</h2><p>News, VCT and the forecast work already. Pair to add your routes, bins and home time, and to control the rain and the iPad from here.</p><ol><li>On the iPad, open Settings › Night screen.</li><li>Turn on GlanceOS Pocket and scan the code with this phone’s camera.</li><li>In Safari, tap Share › Add to Home Screen.</li></ol></div>');return}
+  const fresh=lastS&&Date.now()-lastS<3*6e4;$('hmUp').textContent=fresh?'Connected to your iPad':S?'iPad '+ago(lastS):'Connecting to your iPad';
+  if(!S){set('home','<div class="card soft"><p class="muted">'+(Date.now()-boot>9000?'No answer yet. Check GlanceOS is open on the iPad with Pocket turned on.':'Asking your iPad…')+'</p></div>');return}
+  const on=!!S.p,nm=NAMES[S.ty]||['Rain',''],lf=S.end?Math.round((S.end-Date.now())/6e4):null;
+  const sub=S.lock&&!on?'Tap the iPad once so it can play sound':S.end?(on?(lf>0?'Stops at '+fmtT(S.end)+(lf<120?' · '+lf+' min left':''):'Stopping'):'Will stop at '+fmtT(S.end)):on?'Playing until you stop it':'Plays through your iPad’s speaker';
+  let h='<article class="rain'+(on?' on':'')+'"><div class="rn-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rn-tx"><p class="rn-ey">'+(on?'Playing on your iPad':'Rain sound')+'</p><h2>'+esc(nm[0])+' rain</h2><p class="rn-sub">'+esc(sub)+'</p></div>'+
+    '<div class="rn-ctl"><button type="button" class="rbtn glass" data-act="restart" aria-label="Start the rain again">'+I.again+'</button><button type="button" class="pp" data-act="rain" aria-label="'+(on?'Pause rain':'Play rain')+'">'+(on?I.pause:I.play)+'</button><button type="button" class="rbtn glass" data-end="t" aria-label="Stop the rain at a time">'+I.timer+'</button></div></article>';
+  h+='<h2 class="sh">Sound</h2><div class="tiles">'+Object.entries(NAMES).map(([k,[n,d]])=>'<button type="button" class="tile'+(S.ty===k?' on':'')+'" data-type="'+k+'"><b>'+n+'</b><small>'+d+'</small></button>').join('')+'</div>';
+  h+='<h2 class="sh">Volume</h2><div class="seg" role="radiogroup" aria-label="Volume">'+VOLS.map(([v,n])=>'<button type="button" role="radio" aria-checked="'+(S.v===v)+'" class="'+(S.v===v?'on':'')+'" data-vol="'+v+'">'+n+'</button>').join('')+'</div>';
+  const ends=[['30','30 min'],['60','1 hour'],['120','2 hours']];
+  h+='<h2 class="sh">Stop after</h2><div class="seg" role="radiogroup" aria-label="Stop after">'+ends.map(([v,n])=>'<button type="button" role="radio" aria-checked="false" data-end="'+v+'">'+n+'</button>').join('')+'<button type="button" data-end="t" class="'+(S.end?'on':'')+'">'+(S.end?esc(fmtT(S.end)):'At a time')+'</button></div>';
+  h+='<p class="note">At night the iPad keeps the rain under its night volume, so nobody gets woken.</p>';
+  h+='<h2 class="sh">Your iPad</h2><div class="list">'+
+    '<button type="button" class="row sw" data-sw="night" aria-pressed="'+!!S.night+'"><span class="ri ind">'+I.moon+'</span><div class="rx"><b>Night screen</b><small>Dim clock, sound kept low</small></div><span class="tog'+(S.night?' on':'')+'"><i></i></span></button>'+
+    '<button type="button" class="row sw" data-sw="home" aria-pressed="'+!!S.hd+'"><span class="ri org">'+I.house+'</span><div class="rx"><b>I’m home today</b><small>No commute or away screen today</small></div><span class="tog'+(S.hd?' on':'')+'"><i></i></span></button>'+
+    '<button type="button" class="row" data-act="refresh"><span class="ri blu">'+I.refresh+'</span><div class="rx"><b>Refresh the iPad</b><small>'+(S.up?'Its data updated '+esc(ago(S.up)):'Reloads its data now')+'</small></div>'+I.chev+'</button></div>';
+  const p2=(PK&&PK.p2)||{};
+  h+='<h2 class="sh">Pocket</h2><div class="list"><div class="row"><div class="rx"><b>Your team</b></div><span class="val">'+esc(favTeams().join(', '))+'</span></div>'+
+    '<div class="row"><div class="rx"><b>Leaving work</b></div><span class="val">'+esc(p2.ae?fmtM(hm(p2.ae)):'Not set')+'</span></div>'+
+    '<div class="row"><div class="rx"><b>Heading out</b></div><span class="val">'+esc(p2.co?fmtM(hm(p2.co)):'Not set')+'</span></div></div>'+
+    '<p class="note">These come from the iPad’s Settings, so both stay in step. Everything between the iPad and this phone is sealed with a key only they hold; the relay only ever sees locked messages.</p>';
+  set('home',h)}
+
+/* ---------- drawing: only what changed ---------- */
+const HC={};function set(id,h){if(HC[id]===h)return;HC[id]=h;const e=$(id);if(e)e.innerHTML=h}
+let CUR=LSg('p2tab','today');if(!['today','news','vct','home'].includes(CUR))CUR='today';
+function render(){if(CUR==='today')renderToday();else if(CUR==='news')renderNews();else if(CUR==='vct')renderVct();else renderHome()}
+const SY={};
+function tab(p){if(!$('p-'+p))return;SY[CUR]=scrollY;CUR=p;LSs('p2tab',p);
+  document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});
+  document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));$('navT').textContent=$('p-'+p).dataset.t;
+  render();window.scrollTo(0,SY[p]||0);onScroll(true);$('tabs').classList.remove('min');
+  if(p==='home'||p==='today')maybePing();if(p==='vct')loadVal();if(p==='news')loadNews()}
+
+/* ---------- the sheet ---------- */
+let sheetY=0;
+function openSheet(){const s=$('sheet');s.classList.add('on');s.setAttribute('aria-hidden','false');$('sh').scrollTop=0;document.body.classList.add('locked');setTimeout(()=>$('shX').focus({preventScroll:true}),320)}
+function closeSheet(){const s=$('sheet');s.classList.remove('on');s.setAttribute('aria-hidden','true');document.body.classList.remove('locked');$('sh').style.transform=''}
+$('scrim').onclick=closeSheet;$('shX').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+/* drag the sheet down to close it, like iOS */
+{const sh=$('sh');let y0=null,dy=0;
+  sh.addEventListener('touchstart',e=>{if(sh.scrollTop>0&&!e.target.closest('.grab'))return;y0=e.touches[0].clientY;dy=0},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(dy>0){sh.style.transition='none';sh.style.transform='translateY('+dy+'px)'}},{passive:true});
+  sh.addEventListener('touchend',()=>{if(y0==null)return;sh.style.transition='';if(dy>110)closeSheet();else sh.style.transform='';y0=null})}
+
+/* ---------- taps ---------- */
+document.addEventListener('click',async e=>{const t=e.target;
+  const tb=t.closest('#tabs button');if(tb){tab(tb.dataset.p);return}
+  const go=t.closest('[data-go]');if(go){tab(go.dataset.go);return}
+  const st=t.closest('[data-story]');if(st){openStory(st.dataset.story);return}
+  const sc=t.closest('[data-sec]');if(sc){NSEC=sc.dataset.sec;LSs('p2sec',NSEC);delete HC.news;renderNews();window.scrollTo(0,0);return}
+  const a=t.closest('[data-act]');if(a){const act=a.dataset.act;
+    if(act==='rain'){const on=!!(S&&S.p);if(S){S.p=!on;delete HC.home;renderHome()}if(await send(on?'pause':'play'))toast(on?'Rain paused':'Rain on')}
+    else if(act==='restart'){if(await send('restart'))toast('Rain started again')}
+    else if(act==='refresh'){if(await send('refresh'))toast('Refreshing the iPad');setTimeout(()=>send('ping'),2500)}return}
+  const ty=t.closest('[data-type]');if(ty&&S){S.ty=ty.dataset.type;delete HC.home;renderHome();send('type',S.ty);return}
+  const vo=t.closest('[data-vol]');if(vo&&S){S.v=vo.dataset.vol;delete HC.home;renderHome();send('vol',S.v);return}
+  const en=t.closest('[data-end]');if(en&&S){if(en.dataset.end==='t'){const i=$('endT');try{i.showPicker?i.showPicker():i.click()}catch(x){i.click()}return}
+    S.end=Date.now()+ +en.dataset.end*6e4;delete HC.home;renderHome();if(await send('end',en.dataset.end))toast('The rain stops at '+fmtT(S.end));return}
+  const sw=t.closest('[data-sw]');if(sw&&S){const k=sw.dataset.sw==='night'?'night':'hd',on=!!S[k];S[k]=!on;delete HC.home;renderHome();
+    if(sw.dataset.sw==='night'){if(await send('night',on?'off':'on'))toast(on?'Night screen off':'Night screen on')}
+    else{if(await send('home',on?'off':'on'))toast(on?'Commute back on for today':'Home today: no commute');setTimeout(()=>send('ping'),1500)}return}});
+$('endT').onchange=async()=>{const v=$('endT').value;if(!v||!S)return;const m=hm(v),d=new Date();d.setHours(Math.floor(m/60),m%60,0,0);if(d<Date.now())d.setDate(d.getDate()+1);S.end=d.getTime();delete HC.home;renderHome();if(await send('end',v))toast('The rain stops at '+fmtT(S.end))};
 /* a team logo that fails to load becomes its initials */
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.n){const s=document.createElement('span');s.textContent=i.dataset.n;i.replaceWith(s)}},true);
 
-/* ---------- Rain + iPad ---------- */
-function show(){if(!S)return;const on=!!S.p;
-  $('player').classList.toggle('on',on);$('pp').classList.toggle('on',on);$('pp').setAttribute('aria-label',on?'Pause rain':'Play rain');
-  $('fab').classList.toggle('on',on);$('fab').setAttribute('aria-label',on?'Pause rain':'Play rain');
-  $('rstate').textContent=on?'Playing on your iPad':'Paused';$('rt').textContent=NAMES[S.ty]||'Rain';
-  const lf=S.end?Math.round((S.end-Date.now())/6e4):null;
-  $('rsub').textContent=S.lock&&!on?'Tap the iPad once so it can play sound':S.end?(on?(lf>0?'Stops at '+fmtT(S.end)+(lf<120?' · '+lf+' min left':''):'Stopping'):'Will stop at '+fmtT(S.end)):'Plays through your iPad’s speaker';
-  document.querySelectorAll('#ty button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.ty));document.querySelectorAll('#vo button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.v));
-  $('ent').textContent=S.end?fmtT(S.end):'Set time';
-  $('nt').classList.toggle('on',!!S.night);$('hdy').classList.toggle('on',!!S.hd);
-  say('Connected · '+(S.up?'its data updated '+ago(S.up):'listening'))}
-
-/* ---------- tabs, scrolling ---------- */
-function tab(p){document.querySelectorAll('.tb button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
-  document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));$('barT').textContent=$('p-'+p).dataset.t;
-  try{localStorage.setItem('pktab',p)}catch(e){}window.scrollTo(0,0);$('tabs').classList.remove('min');if(p==='today'){TH='';renderToday();maybePing()}}
-document.querySelector('.tb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.p)});
-let sy=0,sq=0;addEventListener('scroll',()=>{if(sq)return;sq=requestAnimationFrame(()=>{sq=0;const y=scrollY,d=y-sy;
-  $('bar').classList.toggle('on',y>58);if(y<80||d<-8)$('tabs').classList.remove('min');else if(d>8)$('tabs').classList.add('min');if(Math.abs(d)>8)sy=y})},{passive:true});
+/* ---------- scrolling: the large title hands over to the compact one; the tab bar shrinks while you read ---------- */
+let sy=0,sq=0;
+function onScroll(now){const run=()=>{sq=0;const y=scrollY,d=y-sy;document.body.classList.toggle('scrolled',y>44);
+  if(y<60||d<-6)$('tabs').classList.remove('min');else if(d>10&&y>160)$('tabs').classList.add('min');if(Math.abs(d)>6)sy=y};if(now===true)run();else if(!sq)sq=requestAnimationFrame(run)}
+addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------- start ---------- */
+const boot=Date.now();
+/* the iPhone's text size (Dynamic Type) sets 1rem; from the larger sizes on, some rows rearrange to stay readable */
+const bigText=()=>{const px=parseFloat(getComputedStyle(document.documentElement).fontSize)||17;document.documentElement.toggleAttribute('data-big',px>=21)};bigText();
 (()=>{const b=$('boot');if(!b)return;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;   /* the sunrise: about a second, then out of the way */
   setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),650)},rm?150:950)})();
-$('dl').textContent=DL.format(new Date());$('greet').textContent=greet();
-if(!T||!K||!crypto.subtle){
-  $('p-today').innerHTML='<div class="pair"><img src="icons/glance-180.png" alt=""><h2>Pair with your iPad</h2><p>Pocket is a glance of your day, straight from GlanceOS on your iPad, with the rain and night screen in reach.</p><ol><li>On the iPad, open Settings › Night screen.</li><li>Turn on GlanceOS Pocket and scan the code with this phone’s camera.</li><li>In Safari, tap Share › Add to Home Screen.</li></ol></div>';
-  $('tabs').hidden=true}
-else{
-  try{const c=JSON.parse(localStorage.getItem('pkpk')||'null');if(c&&c.v===2&&Date.now()-c.at<6*36e5)PK=c}catch(e){}   /* the last day, while a fresh one is on its way */
-  renderToday();
-  const t0=localStorage.getItem('pktab');if(t0&&t0!=='today'&&$('p-'+t0))tab(t0);
-  send('ping');connect();setInterval(poll,15000);   /* ask first, listen at the same moment: the answer is usually back within a couple of seconds */
-  setTimeout(()=>{if(!S){say('No answer yet. Check GlanceOS is open on the iPad with Pocket turned on.');poll()}},9000);
-  setTimeout(()=>{if(!S&&Date.now()>=wait)send('ping')},20000);
-  const rain=async()=>{const on=!!(S&&S.p);if(S){S.p=!on;show();TH='';renderToday()}if(await send(on?'pause':'play'))toast(on?'Rain paused':'Rain on')};
-  $('fab').onclick=rain;$('pp').onclick=rain;$('grid').addEventListener('click',e=>{if(e.target.closest('[data-act=rain]'))rain()});
-  $('rs').onclick=async()=>{if(await send('restart'))toast('Rain restarted')};
-  $('rf').onclick=async()=>{$('rfm').textContent='Asking…';if(await send('refresh'))toast('Refreshing the iPad');setTimeout(()=>{$('rfm').textContent=''},3000)};
-  $('nt').onclick=async()=>{const on=$('nt').classList.contains('on');$('nt').classList.toggle('on',!on);if(await send('night',on?'off':'on'))toast(on?'Night screen off':'Night screen on')};
-  $('hdy').onclick=async()=>{const on=$('hdy').classList.contains('on');$('hdy').classList.toggle('on',!on);if(await send('home',on?'off':'on'))toast(on?'Commute back on for today':'Home today: no commute');setTimeout(()=>send('ping'),1500)};
-  $('en').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='t'){const i=$('ent2');try{i.showPicker?i.showPicker():i.click()}catch(x){i.click()}return}document.querySelectorAll('#en button').forEach(x=>x.classList.toggle('on',x===b));send('end',b.dataset.v)};
-  $('ent2').onchange=()=>{const v=$('ent2').value;if(v){document.querySelectorAll('#en button').forEach(x=>x.classList.toggle('on',x.id==='ent'));send('end',v)}};
-  $('ty').onclick=e=>{const b=e.target.closest('button');if(b){document.querySelectorAll('#ty button').forEach(x=>x.classList.toggle('on',x===b));$('rt').textContent=NAMES[b.dataset.v];send('type',b.dataset.v)}};
-  $('vo').onclick=e=>{const b=e.target.closest('button');if(b){document.querySelectorAll('#vo button').forEach(x=>x.classList.toggle('on',x===b));send('vol',b.dataset.v)}};
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!es||es.readyState===2)connect();maybePing(Date.now()-lastS>6e4);TH='';renderToday()}});
-  setInterval(()=>{if(document.hidden)return;if(S)show();renderToday();maybePing()},15000);   /* minutes move on their own; only changed parts redraw */
-}
+/* the last good copies first, so Pocket opens with something to read even with no signal */
+{const n=cacheGet('news'),v=cacheGet('val'),w=cacheGet('wx');if(n){D.news=n.v;D.at.news=n.t}if(v){D.val=v.v;D.at.val=v.t}if(w&&Date.now()-w.t<12*36e5){D.wx=w.v;D.at.wx=w.t}
+  try{const c=JSON.parse(localStorage.getItem('pkpk')||'null');if(c&&c.v===2&&Date.now()-c.at<12*36e5)PK=c}catch(e){}}
+tab(CUR);loadAll(true);
+if(PAIRED){send('ping');connect();setInterval(poll,15000);setTimeout(()=>{if(!S){poll();render()}},9000);setTimeout(()=>{if(!S&&Date.now()>=wait)send('ping')},20000)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;bigText();if(PAIRED&&(!es||es.readyState===2))connect();maybePing(Date.now()-lastS>6e4);loadAll();render()});
+setInterval(()=>{if(document.hidden)return;loadAll();maybePing();render()},60000);   /* times and "ago" move on; only changed parts redraw */

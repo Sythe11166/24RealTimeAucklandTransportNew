@@ -78,12 +78,14 @@ function nowBusHtml(why){
     '<small>'+(go?'Leave now':'Leave in')+'</small><b class="nfh'+(lv<=2?' now':'')+'">'+(go?'Go':lv+'<i>min</i>')+'</b>'+
     '<p class="nfs">for the '+hmt(b.exp)+' '+esc(b.route)+(cx?' instead':dest(b))+'</p>'+
     '<div class="nchs">'+(of?chip('Off at '+hmt(of.at)+' · '+of.n+' stops','noff'):'')+(c.n?chip('Then '+hmt(c.n.exp)+' · '+esc(c.n.route)):'')+nowWalkWx()+(al?chip(esc(String(al.h).slice(0,60)),'warm'):'')+'</div></div>';
-  const tl='<div class="nft"><span><b>'+hmt(b.exp-c.wm*60)+'</b><em>Leave home</em><s>'+c.wm+' min walk</s></span><span class="on"><b>'+hmt(b.exp)+'</b><em>'+esc((stopPos&&stopPos.name)||'Your stop')+'</em><s>'+esc(b.route)+' · '+late.toLowerCase().replace(/^on time$/,'on time')+(b.away!=null&&b.away>=0?' · '+b.away+' stops away':'')+'</s></span>'+(of?'<span><b>'+hmt(of.at)+'</b><em>'+esc(of.name||'Your stop')+'</em><s>'+of.n+' stops</s></span>':b.head?'<span><b></b><em>'+esc(b.head.replace(/^(to|via)\s+/i,''))+'</em></span>':'')+'</div>';
+  const tl='<div class="nft"><span><b>'+hmt(b.exp-c.wm*60)+'</b><em>Leave home</em><s>'+c.wm+' min walk</s></span><span class="on"><b>'+hmt(b.exp)+'</b><em>'+esc((stopPos&&stopPos.name)||'Your stop')+'</em><s>'+esc(b.route)+' · '+late.toLowerCase().replace(/^on time$/,'on time')+(b.away!=null&&b.away>=0?' · '+b.away+' stops away':'')+'</s></span>'+(of?'<span><b>'+hmt(of.at)+'</b><em>'+esc(of.name||'Your stop')+'</em><s>'+of.n+' stops</s></span>':b.head?'<span><b></b><em>'+esc(shortHead(b.head))+'</em></span>':'')+'</div>';
   return left+tl}
+/* AT's headsigns read "New Lynn To City Centre Via Sandringham Rd": say only where it's going ("City Centre") */
+const shortHead=h=>{let x=String(h||'').replace(/\s+via\s+.*$/i,'').trim();const m=/\bto\s+(.+)$/i.exec(x);x=(m?m[1]:x).replace(/^(to|via)\s+/i,'').trim();return x.replace(/\b([A-Z]{3,})\b/g,w=>w[0]+w.slice(1).toLowerCase())};
 function nowTomHtml(){const t=NOW.tom,f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};
   const w=IS.W,am=nowMin()<120,tw=w&&(am?{hi:w.hi,lo:w.lo,txt:w.lab,pm:0}:w.tm),wet=tw&&(/^Rain/.test(tw.txt)||tw.pm>=50),bi=binInfo&&binInfo();
   return '<div class="nwl"><small>Tomorrow, leave at</small><b class="nfh">'+f(t.leave).replace(/(am|pm)$/,'<i>$1</i>')+'</b>'+
-    '<p class="nfs">for the '+f(t.b.m)+' '+esc(t.b.route)+(t.b.head?' to '+esc(t.b.head.replace(/^(to|via)\s+/i,'')):'')+'</p>'+
+    '<p class="nfs">for the '+f(t.b.m)+' '+esc(t.b.route)+(t.b.head?' to '+esc(shortHead(t.b.head)):'')+'</p>'+
     '<div class="nchs">'+(bi&&bi.when==='tonight'?chip('Bins out tonight','warm'):'')+(tw?chip(tw.lo+'° to '+tw.hi+'°'+(wet?' · '+esc(tw.txt.toLowerCase())+', take a jacket':''),wet?'cool':''):'')+(t.n?chip('Then '+f(t.n.m)+' · '+esc(t.n.route)):'')+'</div></div>'}
 function nowHomeHtml(){const w=IS.W,r=nowRain(),bi=binInfo&&binInfo(),W=washInfo&&washInfo(),m=nowMin();
   const t=r?r.t:w.t+'°',big=r?r.t.replace(/^(Rain|Storms|Snow) /,'$1 '):t;
