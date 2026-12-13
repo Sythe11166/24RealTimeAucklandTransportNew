@@ -4,7 +4,8 @@ import os,asyncio,json,datetime
 HERE=os.path.dirname(os.path.abspath(__file__));exec(open(os.path.join(HERE,'clip.py')).read().split('async def main')[0])
 from playwright.async_api import async_playwright
 M={"id":"799375","a":"LOUD","b":"ENVY","sa":"1","sb":"0","ev":"Red Bull Home Ground 2026","ph":"Main Event–Quarterfinals","ts":None,"url":"x","mp":[],"bo":"1","vt":[["x","ENVY","Abyss"],["x","LOUD","Bind"],["d","","Summit"]]}
-CASES=[('live_header_only',M),('won_rounds',dict(M,mp=[{"n":"Summit","a":13,"b":9,"st":"d"}])),('live',dict(M,sa="0",sb="0",mp=[{"n":"Summit","a":7,"b":5,"st":"l"}],rd=[['a']]*7+[['b']]*5))]
+XR={"id":"799375","a":"LOUD","b":"ENVY","sa":"13","sb":"9","ev":"Red Bull Home Ground 2026","ph":"Main Event–Quarterfinals","ts":1797112800000,"url":"x"}
+CASES=[('result_no_detail',XR),('live_header_only',M),('won_rounds',dict(M,mp=[{"n":"Summit","a":13,"b":9,"st":"d"}])),('live',dict(M,sa="0",sb="0",mp=[{"n":"Summit","a":7,"b":5,"st":"l"}],rd=[['a']]*7+[['b']]*5))]
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();errs=[]
