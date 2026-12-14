@@ -20,3 +20,6 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - **Times across a daylight-saving change:** Pocket's "minutes after Auckland midnight" can be an hour out on the night the clocks change (fine for a forecast, noted in `nzAt`).
 - **Valorant finish times** (`et`) exist only for matches the loop saw live; others fall back to the start time.
 - **Buses:** arrival predictions are AT's. GlanceOS shows them and marks them stale after 10 minutes, but can't correct them.
+
+## Heat
+- Web pages can't read the iPad's temperature or battery. The Heat check measures the dashboard's own script work, its longest stall and forever-running animations; Safari's drawing and the screen itself aren't counted directly.

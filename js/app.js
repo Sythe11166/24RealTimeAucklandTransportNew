@@ -78,8 +78,19 @@ function stDiag(){const el=$('stdg');if(!el)return;
     sr('Data loop',hb?'Last beat '+(hbA<1?'just now':dur(hbA)+' ago'):'No heartbeat yet',hb?(hbA>60?'bad':'ok'):'')+
     (hb?Object.entries(hb.res||{}).map(([k,v])=>{const f=hbFeed(hb,k);return sr(esc(f.n),f.txt,f.c)}).join(''):'')+
     sr('Offline copy',SYS.sw==='on'?'On':SYS.sw)+sr('Settings file',SYS.cfg?'glanceos.json · '+hmt(SYS.cfg/1000):'Using built-in defaults')+'</div><p class="st-f"></p>';
+  /* heat check: the dashboard's own work per minute (as a share of the minute), its longest stall, forever-running animations, sound */
+  const hl=HEAT.last,pc=w=>(w/600).toFixed(w<60?2:1)+'%',hc=w=>w<600?'ok':w<3000?'':'bad',hh=t=>{const d=new Date(t);return hmt(d.getTime()/1000).replace(/:\d\d/,'')};
+  const heat='<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">Heat check</p><div class="st-g">'+
+    (hl?sr('Last minute',pc(hl.w)+' busy · '+hl.w+' ms of work',hc(hl.w))+
+      sr('Busiest',hl.top.length?hl.top.map(([k,v])=>k+' '+v+' ms').join(' · '):'Nothing much')+
+      sr('Longest stall',hl.lag+' ms',hl.lag<250?'ok':hl.lag<1000?'':'bad')+
+      sr('Always-moving animations',hl.an?hl.an+' ('+hl.ann.join(', ')+')':'None',hl.an>3?'':'ok')+
+      sr('Rain sound engine',hl.au==='running'?'Playing':hl.au==='none'?'Not started':'Asleep')
+     :sr('Last minute','Measuring, back in a minute'))+
+    (HEAT.log.length?sr('Last hours',HEAT.log.slice(-8).map(h=>hh(h.t)+' '+pc(h.w)).join(' · '))+sr('Busiest hour',(h=>hh(h.t)+' · '+pc(h.mx)+' at peak, stall '+h.lag+' ms')(HEAT.log.reduce((a,b)=>b.mx>a.mx?b:a))):'')+
+    '</div><p class="st-f">The dashboard\'s own work, as a share of each minute. Under 1% is cool; the iPad\'s screen and drawing aren\'t counted, so the longest stall and the always-moving animations are the clues for those.</p>';
   const h='<div class="st-g">'+src+'</div>'+(msgs?'<p class="st-f">'+msgs+'</p>':'<p class="st-f">Each source is checked every few minutes. A warning appears on the island after 15 minutes of failures.</p>')+
-    sys+
+    sys+heat+
     (er?'<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">Caught errors</p>'+er:'')+
     (det.length?'<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">Details</p><div class="st-g">'+det.map(([k,v])=>'<div class="st-row"><span class="st-l st-mono">'+esc(k)+'</span><span class="st-v st-mono" style="word-break:break-all;text-align:right">'+esc(String(v).slice(0,90))+'</span></div>').join('')+'</div><p class="st-f"></p>':'')+
     '<div class="st-g"><button class="st-act" id="stcp" type="button">Copy report</button>'+(ERRS.length?'<button class="st-act" id="stcl" type="button">Clear error log</button>':'')+'<button class="st-act dn" id="strl" type="button">Reload dashboard</button></div>';
