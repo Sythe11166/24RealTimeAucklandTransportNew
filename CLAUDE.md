@@ -2,6 +2,13 @@
 
 Read this first. It replaces re-reading old chats.
 
+## How we work (owner's brief, 14 Dec 2026): read `docs/working-agreement.md`
+- Act as designer, engineer, QA and product owner: investigate first, set acceptance criteria, implement, verify against them, check regressions. Never claim something is tested or live-verified unless it was (keys live only on the iPad: logic is proven with mocks; say so).
+- Minor improvements: go ahead and record them. **Major redesigns: 3 genuinely different mockups + a recommendation, approved before building.**
+- Validate visually: render the real page, compare before/after screenshots (`shots.py`), check day, night, rain and big text.
+- Keep the records current with every change: `docs/PROJECT_ISSUES.md` (defects, risks, hypotheses, with evidence), `docs/DESIGN_DECISIONS.md`, `docs/TESTING_REGISTER.md` (what was run, mock vs live), `docs/PROJECT_ROADMAP.md` (status; the plan Doc has the detail), `docs/KNOWN_LIMITATIONS.md`. A defect found once: check whether its root cause exists elsewhere.
+- Report as Findings · Decisions · Verification · Remaining limitations · Recommendations, separating confirmed defects, risks, recommendations and unverified assumptions.
+
 ## What this is
 - An always-on iPad dashboard ("Glance", becoming **GlanceOS**) for one person's flat in Auckland, NZ.
 - Device: iPad Pro 12.9", added to the Home Screen, read from about **5 ft away**. Landscape and portrait.
@@ -89,6 +96,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 sounds.py` | Leave/Done fire once with their notes, nothing in quiet hours, night ceiling |
 | `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
 | `python3 shots.py [ipad\|pocket]` | **Screenshot tests (Cycle 6).** 12 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, away = `daywork`, Settings at 1188×863, day in portrait) + the Pocket 2 screens at 402 wide (iPhone 17), compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
+| `python3 pocket_logic.py` | Pocket's favourite-team and time rules in a **UTC** browser (today/yesterday by Auckland date, finish time, live/next/result, starting soon, trip times, a forecast that doesn't cover the hours); must print `pocket logic ok` |
 | `python3 stale.py` | Stale state: every card made stale at 1188×863 and portrait, labels present, no clipping; must print `stale ok` |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import.
 

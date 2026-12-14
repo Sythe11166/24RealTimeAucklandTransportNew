@@ -255,3 +255,7 @@ body.scrolled .edge{opacity:1}body.scrolled .nav{opacity:1;transform:none}
 /* bigger text sizes: let rows breathe and keep the trip's hours readable */
 html[data-big] .tr-hrs{grid-template-columns:repeat(2,1fr);row-gap:6px}
 html[data-big] .tmh{flex-wrap:wrap;row-gap:2px}html[data-big] .tmh small{flex-basis:100%;white-space:normal}
+
+/* a result from another day says which (Valorant date rules, working agreement 14 Dec 2026) */
+.mst .fday{display:block;margin-top:2px;font:400 0.7059rem/1.3 var(--f);color:var(--t2)}
+.tmh .won+.nx,.tmh .lost+.nx{font:400 0.8824rem/1.33 var(--f);color:rgba(255,255,255,.8)}

@@ -36,14 +36,14 @@ def val(live=False):
   if live:j['live']=[dict(sen,sa='1',sb='1',ts=ms(-1))]
   j['updated']=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(NOW-120))
   return j
-def wx(rain=False):
-  b=D.datetime(2026,12,14,tzinfo=NZ) if SHOTS else D.datetime.fromtimestamp(NOW,NZ).replace(hour=0,minute=0,second=0,microsecond=0)
-  H=[b+D.timedelta(hours=n) for n in range(72)];import math
+def wx(rain=False,hr=0):   # a forecast from the day before the case's clock to three days after it
+  b=D.datetime.fromtimestamp(ms(hr)/1000,NZ).replace(hour=0,minute=0,second=0,microsecond=0)-D.timedelta(days=1)
+  H=[b+D.timedelta(hours=n) for n in range(120)];import math
   T=[round(16+5*math.sin((h.hour-9)/24*2*math.pi),1) for h in H]
   code=[(63 if rain and 15<=h.hour<=19 else 3 if 12<=h.hour<=14 else 2 if 7<=h.hour<=18 else 0) for h in H]
   pp=[(75 if rain and 15<=h.hour<=19 else 20 if 12<=h.hour<=14 else 5) for h in H]
-  return {'hourly':{'time':[h.strftime('%Y-%m-%dT%H:%M') for h in H],'temperature_2m':T,'apparent_temperature':[t-1.5 for t in T],'precipitation_probability':pp,
-    'precipitation':[1.2 if p>60 else 0 for p in pp],'weather_code':code,'wind_speed_10m':[14]*72,'is_day':[1 if 6<=h.hour<=20 else 0 for h in H]}}
+  return {'hourly':{'time':[int(h.timestamp()) for h in H],'temperature_2m':T,'apparent_temperature':[t-1.5 for t in T],'precipitation_probability':pp,
+    'precipitation':[1.2 if p>60 else 0 for p in pp],'weather_code':code,'wind_speed_10m':[14]*len(H),'is_day':[1 if 6<=h.hour<=20 else 0 for h in H]}}
 def pk(**o):
   b=dict(v=2,at=ms(),k='day',hd=False,nb=False,bins=None,p2=dict(loc=[-36.88,174.72],ae='16:30',co='06:30',wk=4,fav=['Sentinels']),
     nt=[dict(k='al',ti='Detour on Dominion Road',x="Won't stop at Test Street",tag='Detour',r='24B',b='Tue',n='15',m='Dec',tm='4:05pm',ph=0),dict(k='tt',ti='Fewer 24B buses',x='16 fewer trips',tag='Timetable',r='24B',b='Thu',n='17',m='Dec',tm='',ph=0)])
@@ -79,7 +79,7 @@ async def main():
         await ctx.add_init_script("(()=>{let off=%d-Date.now();const R=Date;class F extends R{constructor(...a){a.length?super(...a):super(R.now()+off)}static now(){return R.now()+off}};window.Date=F;"%t0+
           ("addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='%s';document.head.appendChild(st)});"%FREEZE if SHOTS else '')+
           "try{localStorage.setItem('p2tab','%s')}catch(e){}})();"%tb)
-        NJ,VJ,WJ=json.dumps(news()),json.dumps(val(live)),json.dumps(wx(rain))
+        NJ,VJ,WJ=json.dumps(news()),json.dumps(val(live)),json.dumps(wx(rain,hr))
         def mkr(NJ,VJ,WJ):
          async def r(rt):
            u=rt.request.url
