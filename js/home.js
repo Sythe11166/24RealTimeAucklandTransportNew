@@ -320,11 +320,14 @@ const ytPick=(g='main')=>YT.v.filter(v=>v&&v.id&&ytG(v)===g&&Date.now()-v.ts<ytW
 const ytList=(g='main')=>{const v=ytPick(g);if(!v)return [];return [v,...YT.v.filter(x=>x&&x.id&&x.th&&x.id!==v.id&&ytG(x)===g&&Date.now()-x.ts<7*864e5).sort((a,b)=>b.ts-a.ts)].slice(0,3)};
 /* New video: the newest video on top of the two before it, fanned like a hand of cards (so you can see there's more
    than one), on a dark card that sits with the bus and Valorant cards. The title and channel are the top video's. */
-function ytPage(v,g,i){if(!v)return '';g=g||'main';i=i||0;stBg(g==='transit'?'#132640f4':'#1b1f2bf4',g==='transit'?'#0c1a2ce6':'#10131be6');
+/* a narrow stack: "2 d ago · 3 new this week" keeps "2 d ago" rather than ending in "…" (small iPads; same as the stocks line) */
+function ytFit(){document.querySelectorAll('#tmo .yts').forEach(e=>{const w=e.querySelector('.ywk');if(!w)return;w.hidden=false;if(e.offsetParent&&e.scrollWidth>e.clientWidth+1)w.hidden=true})}
+addEventListener('resize',()=>requestAnimationFrame(ytFit));
+function ytPage(v,g,i){if(!v)return '';[0,350,1200].forEach(t=>setTimeout(ytFit,t));g=g||'main';i=i||0;stBg(g==='transit'?'#132640f4':'#1b1f2bf4',g==='transit'?'#0c1a2ce6':'#10131be6');
   const L=ytList(g),n=L.length,D3=L.slice(i).concat(L.slice(0,i)),fresh=Date.now()-v.ts<6*36e5,wk=YT.v.filter(x=>x&&x.id&&ytG(x)===g&&Date.now()-x.ts<7*864e5).length;
   const card=(x,k)=>'<div class="ytk k'+k+'"><img src="'+esc(x.th)+'" alt="" decoding="async">'+(k===0?'<span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>':'')+'</div>';
   return '<div class="stc yt"><div class="ytl"><div class="ytm">'+(v.av?'<img class="yta" src="'+esc(v.av)+'" alt="" decoding="async">':'<i class="yta"></i>')+'<b>'+esc(v.ch)+'</b>'+(fresh?'<em>New</em>':'')+(g==='transit'?'<i class="ytg">'+TI.bus+'Transit</i>':'')+'</div>'+
-    '<div class="ytt">'+esc(v.t)+'</div><div class="yts">'+ago(v.ts)+(wk>1&&i===0?' · '+wk+' new this week':'')+'</div>'+
+    '<div class="ytt">'+esc(v.t)+'</div><div class="yts">'+ago(v.ts)+(wk>1&&i===0?'<span class="ywk"> · '+wk+' new this week</span>':'')+'</div>'+
     (n>1?'<div class="ytdots">'+L.map((x,k)=>'<i'+(k===i?' class="on"':'')+'></i>').join('')+'</div>':'')+'</div>'+
     '<div class="ytd n'+D3.length+'">'+D3.map(card).reverse().join('')+'</div></div>'}
 

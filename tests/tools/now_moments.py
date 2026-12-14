@@ -6,6 +6,7 @@ sys.path.insert(0,'/tmp');sys.path.insert(0,_HERE)
 src=open(os.path.join(_HERE,'atmock.py')).read().split('async def main')[0]
 AT=types.ModuleType('atm');AT.__dict__['__file__']=os.path.join(_HERE,'atmock.py');exec(src,AT.__dict__)
 from wxmock import mock
+_C={'__file__':os.path.join(_HERE,'clip.py')};exec(open(os.path.join(_HERE,'clip.py')).read().split('async def main')[0],_C);TRUNC=_C['TRUNC']
 from playwright.async_api import async_playwright
 O=os.environ.get('NOUT','/tmp/nt/');os.makedirs(O,exist_ok=True)
 NZ=D.timezone(D.timedelta(hours=13))
@@ -76,6 +77,7 @@ async def main():
         st=await pg.evaluate("()=>({now:document.getElementById('app').dataset.now,lead:document.getElementById('app').dataset.lead,fv:document.getElementById('app').dataset.fv,nobus:document.getElementById('app').hasAttribute('data-nobus'),D:D.now,tom:D['tomorrow timetable'],errs:ERRS.slice(-3)})")
         # clipping audit of the lead + every card
         clip=await pg.evaluate("""()=>{const bad=[];document.querySelectorAll('main>section').forEach(s=>{if(!s.offsetParent)return;const c=s.getBoundingClientRect();s.querySelectorAll('*').forEach(e=>{if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;if(e.matches('.cvb1,.cvb2'))return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;if(r.right>c.right+1.5||r.bottom>c.bottom+1.5||r.left<c.left-1.5||r.top<c.top-1.5){if(getComputedStyle(e).visibility!=='hidden')bad.push(s.id+' '+e.tagName+'.'+String(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className).slice(0,20))}})});return [...new Set(bad)].slice(0,8)}""")
-        await pg.screenshot(path=f'{O}{name}_{o}.png');out[name+'_'+o]=(st,clip,errs[:2]);print(name,o,st,'CLIP',clip,errs[:2]);await ctx.close()
+        cut=await pg.evaluate(TRUNC)
+        await pg.screenshot(path=f'{O}{name}_{o}.png');out[name+'_'+o]=(st,clip,errs[:2]);print(name,o,st,'CLIP',clip,errs[:2],'CUT',cut);await ctx.close()
     await b.close()
 asyncio.run(main())

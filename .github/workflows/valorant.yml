@@ -1,6 +1,6 @@
 name: Update Valorant data
 # GitHub's cron is unreliable on quiet repos (it can skip hours), so each run keeps itself going:
-# it scrapes in a loop for ~23 minutes, then starts the next run while a match is live or soon.
+# it scrapes in a loop for ~23 minutes, then always starts the next run (news, videos and the heartbeat need it too).
 # The cron below is only a safety net that restarts the chain if it ever breaks.
 on:
   schedule:
@@ -60,10 +60,12 @@ jobs:
             [ $((SECONDS+WAIT+60)) -lt $END ] || break
             sleep $WAIT
           done
-      - name: Start the next run while there is something to follow
+      - name: Start the next run
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          KEEP=$(node -e "try{const j=require('./data/valorant.json'),n=Date.now();const L=[...(j.live||[]),...(j.xl||[])],U=[...(j.upcoming||[]),...(j.xu||[])];console.log(L.length||U.some(m=>m.ts-n<24*36e5&&m.ts-n>-36e5)?1:0)}catch{console.log(1)}")
-          if [ "$KEEP" = 1 ]; then gh workflow run valorant.yml || echo 'could not queue the next run'; else echo 'nothing live or due in 24h, the cron will wake it later'; fi
+          # always keep going (14 Dec 2026): the same loop feeds news, YouTube and the heartbeat, not just Valorant. Stopping when
+          # no match was due left everything to GitHub's cron, which skipped two hours, and the iPad warned "Data loop".
+          # The repo is public, so Actions minutes are free; with nothing live each pass waits 5 minutes, so VLR sees little traffic.
+          gh workflow run valorant.yml || echo 'could not queue the next run'
