@@ -100,7 +100,7 @@ function rsEndAt(){if(!DM.n0)return 0;if(DM.end)return DM.end;const v=LS.g('rsen
 const rsOver=()=>!!DM.n0&&Date.now()>=rsEndAt();
 function rsTimer(){clearTimeout(DM.rz);const left=rsEndAt()-Date.now();$('nfx').classList.toggle('nrz',!!DM.n0&&left<=0);if(DM.n0&&left>0)DM.rz=setTimeout(()=>{$('nfx').classList.add('nrz');safe('Rain sound',rsSync);rmStatus(1)},Math.min(left,2147e6))}
 /* the four rain sounds (all made from the same public-domain recording, equally loud, bass and sharp peaks taken out for a shared flat) */
-const RST={muffled:'Muffled',roof:'Tin roof',steady:'Steady',window:'Window'};const rsType=()=>RST[LS.g('rstype','muffled')]?LS.g('rstype','muffled'):'muffled';
+const RST={outside:'Outside',muffled:'Muffled',roof:'Tin roof',steady:'Steady'};const rsType=()=>RST[LS.g('rstype','outside')]?LS.g('rstype','outside'):'outside';
 function rsWant(){
   if(RS.force==='off')return 0;
   if(rsOver())return 0;                              /* the same sleep timer as the picture */
@@ -200,8 +200,8 @@ async function rmStatus(force){if(!rmWanted()||!(await rmKey()))return;
   try{const r=await fetch('https://ntfy.sh/'+LS.g('rmt'),{method:'POST',body:'s:'+await rmSeal({...o,up:LR||0,t:Date.now(),...(pk?{pk}:{})},'status')});
     if(r.status===429){RM.wait=Date.now()+12e4;RM.last='';D['phone remote']='relay limit reached, pausing 2 min'}}catch(e){RM.last=''}}
 /* night-screen controls: shown whenever the rain sound isn't switched off in Settings, or you've started it yourself */
-/* muffled rain is the main sound: switch to it once */
-if(LS.g('rst_v','')!=='1'){LS.s('rstype','muffled');LS.s('rst_v','1')}
+/* Outside (rain beyond the window, made for sleep; owner 14 Dec 2026) is the main sound: switch to it once. Muffled stays a choice. */
+if(LS.g('rst_v','')!=='2'){LS.s('rstype','outside');LS.s('rst_v','2')}
 function nrcUp(lv){setTimeout(()=>rmStatus(),400);$('nrn').textContent=RST[rsType()]+' rain';const n=$('nite'),on=!!(RS.src&&!RS.fo&&lv);n.classList.toggle('rsc',LS.g('rsnd','wx')!=='off'||RS.force==='on');$('nrc').classList.toggle('on',on);$('nrp').setAttribute('aria-label',on?'Pause rain sound':'Play rain sound')}
 $('nrp').addEventListener('click',e=>{e.stopPropagation();const on=$('nrc').classList.contains('on');RS.force=on?'off':'on';
   if(!on&&rsOver())rsRestart();else safe('Rain sound',rsSync)});

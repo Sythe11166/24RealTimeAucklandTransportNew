@@ -7,6 +7,7 @@ Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS desig
 
 | Date | Decision | Chosen by | Alternatives considered | Why |
 | --- | --- | --- | --- | --- |
+| 14 Dec 2026 | Rain "Outside" is the main sound (rain beyond the window, made for sleep; see docs/rain-outside.md); it replaces the Window slot | Owner (one sound, not options; asked to ship it) | Keep Muffled as main; add a fifth sound | Muffled helped sleep but didn't sound like outside; four sounds keep both layouts tidy |
 | 14 Dec 2026 | Wind-down: the Leave now tile becomes the night screen tile (time, minutes to go, tap to start) | Owner (picked from 3 options on the canvas) | Coming home tomorrow; Bed by | No new settings; late buses don't matter to the owner |
 | 14 Dec 2026 | Valorant menu button matches the map strip's height when they share a row; touch area kept at 44 pt invisibly | Owner | Leave at 44 pt | Owner's request; the strip and menu read as one row |
 | 14 Dec 2026 | Pocket World section adds the NZ Herald's world stories | Owner ("begin all recommendations") | Leave RNZ only (1–2 stories); BBC (240 px feed images: too low-res) | Herald stories use the article's full-size share image, like the rest of the news |

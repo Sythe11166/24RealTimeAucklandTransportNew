@@ -236,7 +236,7 @@ function renderVct(){const V=D.val;$('vcUp').textContent=D.at.val?'Updated '+ago
   h+='<p class="foot">From VLR.gg through the GlanceOS data loop</p>';set('vct',h)}
 
 /* ---------- Home: the rain and the iPad ---------- */
-const NAMES={muffled:['Muffled','Soft and low'],roof:['Tin roof','Patter overhead'],steady:['Steady','Even and full'],window:['Window','Drops on glass']},VOLS=[['0','Very quiet'],['1','Quiet'],['2','Soft'],['3','Medium']];
+const NAMES={outside:['Outside','Through the window'],muffled:['Muffled','Soft and low'],roof:['Tin roof','Patter overhead'],steady:['Steady','Even and full']},VOLS=[['0','Very quiet'],['1','Quiet'],['2','Soft'],['3','Medium']];
 function renderHome(){if(!PAIRED){$('hmUp').textContent='Not paired';set('home','<div class="pair"><img src="icons/glance-180.png" alt=""><h2>Pair with your iPad</h2><p>News, VCT and the forecast work already. Pair to add your routes, bins and home time, and to control the rain and the iPad from here.</p><ol><li>On the iPad, open Settings › Night screen.</li><li>Turn on GlanceOS Pocket and scan the code with this phone’s camera.</li><li>In Safari, tap Share › Add to Home Screen.</li></ol></div>');return}
   const fresh=lastS&&Date.now()-lastS<3*6e4;$('hmUp').textContent=fresh?'Connected to your iPad':S?'iPad '+ago(lastS):'Connecting to your iPad';
   if(!S){set('home','<div class="card soft"><p class="muted">'+(Date.now()-boot>9000?'No answer yet. Check GlanceOS is open on the iPad with Pocket turned on.':'Asking your iPad…')+'</p></div>');return}
