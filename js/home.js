@@ -62,7 +62,8 @@ function tlHome(){const W=IS.W,e=$('tlv');e.classList.add('alt');
   tlSet('tlv',tlHd('Coming home',TI.home)+'<div class="alh"><b>'+x.t+'°</b>'+ic(x.k,1)+'</div><div class="als">'+t+' · '+sub+'</div>')}
 function tlHours(){const W=IS.W,e=$('trn');e.classList.add('alt');e.classList.remove('lt','maybe');
   const H=(W&&W.h||[]).slice(1,5);if(!H.length){tlSet('trn',tlHd('Next hours')+ES('load','Waiting for the forecast'));return}
-  tlSet('trn',tlHd('Next hours')+'<div class="alr">'+H.map(x=>'<span><em>'+x.l+'</em>'+ic(x.k,x.d)+'<b>'+x.t+'°</b></span>').join('')+'</div>')}
+  const sx=l=>(/(am|pm)$/.exec(l)||[])[1],L=H.map((x,i)=>i&&sx(x.l)===sx(H[i-1].l)?String(x.l).replace(/(am|pm)$/,''):x.l);   // "7pm 8 9 10": four "10pm"s don't fit the tile
+  tlSet('trn',tlHd('Next hours')+'<div class="alr">'+H.map((x,i)=>'<span><em>'+L[i]+'</em>'+ic(x.k,x.d)+'<b>'+x.t+'°</b></span>').join('')+'</div>')}
 function tlLeave(){
   if(dockAlt()==='home'){tlHome();return}$('tlv').classList.remove('alt');
   const L=(IS.busAll||IS.bus||[]).filter(Boolean),wm=walkMin(),b=L.find(x=>x.mins-wm>=0),sn=esc((stopPos&&stopPos.name)||('Stop '+(cfg().stop||'')));

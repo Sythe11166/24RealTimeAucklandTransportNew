@@ -95,7 +95,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 bo1.py` | Bo1 Valorant matches: live shows the map's rounds, a won Bo1 shows Final with the map (rounds when VLR has them); screenshots `bo1_*.png` |
 | `python3 sounds.py` | Leave/Done fire once with their notes, nothing in quiet hours, night ceiling |
 | `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
-| `python3 shots.py [ipad\|pocket]` | **Screenshot tests (Cycle 6).** 12 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, away = `daywork`, Settings at 1188×863, day in portrait) + the Pocket 2 screens at 402 wide (iPhone 17), compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
+| `python3 shots.py [ipad\|pocket]` | **Screenshot tests (Cycle 6).** 13 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, late, away = `daywork`, Settings at 1188×863, day in portrait) + the Pocket 2 screens at 402 wide (iPhone 17), compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
 | `python3 pocket_logic.py` | Pocket's favourite-team and time rules in a **UTC** browser (today/yesterday by Auckland date, finish time, live/next/result, starting soon, trip times, a forecast that doesn't cover the hours); must print `pocket logic ok` |
 | `python3 stale.py` | Stale state: every card made stale at 1188×863 and portrait, labels present, no clipping; must print `stale ok` |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import.
@@ -119,6 +119,7 @@ Read this first. It replaces re-reading old chats.
 - **Landscape only (user, 12 Dec 2026):** portrait is a simple fallback: same cards, no lead swaps (`nowApply` skips `nowLead` in portrait; bus still hides on weekend mornings). Design and check landscape first; portrait only has to not clip.
 - Bins are said once: while the lead shows "bins tonight" (wx home, or bus 'tom'), `NOW.bins` keeps them out of the stack.
 - Where you get off: Settings › Bus "Stop I get off at" (LS `off`). `offTT()` (transit.js) reads that stop's stoptrips once per 10 min; `offFor(b)` = {n stops (stop_sequence difference), at (arrival + today's delay), name}. Shown as "off 4:28pm" + "· 23 stops" in the Leave now tile, the third row of the bus lead timeline, and an "Off at" chip only when the timeline is hidden. Never one dot per stop.
+- Next hours tile (`tlHours`): am/pm only on the first label and where it changes ("7pm 8 9 10"; four full labels overflowed).
 - Dock fill-in (1B): `dockAlt()` (home.js). Bus lead leave/alert → Leave now tile becomes "Coming home" (`tlHome`, temp + rain at `awayEnd`); weather lead → Rain tile becomes "Next hours" (`tlHours`). Tiles get `.alt`; `nowDraw` clears TL cache on change. Stocks stays.
 - Away + home days (2B): `awayNow()` (media.js) = weekdays cmOff → `awayEnd` (default 16:30), LS `away` on by default; uses the night screen with `#nite.away` (sky gradient, white clock, no stars/rain/sound, no rain timer). `#nhd` "I'm home today" sets LS `homeDay`; `leaveTo` date = home days through that date. `homeDay()` turns off away, the commute layout (`dpKey`) and the wake moment.
 - Night screen shows tomorrow's leave time (`#nlv`) from `nowTomorrow()` (6B).
@@ -172,7 +173,7 @@ Read this first. It replaces re-reading old chats.
 - `info.py`: `Bus.next_buses()` adds the leave time (same walk as the iPad); `RouteWatch` = network watch on the PC (stoptrips for today + 7 days in 4-hour windows from 4am, 3 h if AT says 400 (`hr` kept), ~43 requests with Silas's own AT key, usual day per kind learnt in `routewatch.json` (35 days, mode of ≥2 sightings), planned/current service alerts for your routes/stop; cached 6 h, refreshed in a background thread 90 s after start and every 6 h); `Team` reads the data branch's valorant.json (live/upcoming/results + xl/xu/xr + fu/fr) for `config.valorant.team` (default Sentinels).
 - `router.py`: "any changes on my routes" / detours / "network watch" → `routes.check()`; "<team> / my team" + play/next/score → next match, did/won/lost → last result; briefing adds `routes.brief()` (only when there are changes) and `team.brief()` (live or within 36 h).
 - `silas.py`: quiet hours (`config.quiet_hours`, default 22:00-06:00): `speak()` and `announce()` show the bubble only, no voice, no chime.
-- Backups `*.before-silas2.py`; README section "Silas 2". Silas needs a restart to load it. Still to do: the panel's Today card (cut first).
+- Backups `*.before-silas2.py`; README section "Silas 2". 14 Dec: `Team` says when a result was (`_ago`: today/yesterday/on Saturday/on 4 December, Auckland time via zoneinfo with a PC-clock fallback), sorts results by finish time and never reads a finished match as next (backup `info.before-dates.py`). Silas needs a restart to load it. Still to do: the panel's Today card (cut first).
 - Silas still only reads public files and AT; nothing goes to the iPad, nothing new listens on the network.
 
 ## Short-stack and dock fits (13 Dec 2026, user's 1188×863)

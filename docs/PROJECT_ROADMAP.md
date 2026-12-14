@@ -5,11 +5,11 @@ The detailed plan lives in the Claude Doc **"GlanceOS: what ships next"** (https
 | Cycle | Window | Status | Done | Left |
 | --- | --- | --- | --- | --- |
 | 1–5 + extras | to 13 Dec 2026 | Shipped | Foundations, Now engine, Silas and sound, Pocket 1, network watch, quality pass, self-update, Bo1 | |
-| 6 · Proof | 14–20 Dec | In progress | Screenshot tests (`shots.py`), stale labels (option B), per-feed heartbeat, Pocket stale labels | Design-system icons (detour, stop closed, calendar badge, AT roundel) and a Pocket screens page; `qa.py ipad` leftovers; add a late-evening iPad screen (ISS-009). Valorant map strip redesign dropped (owner) |
+| 6 · Proof | 14–20 Dec | In progress | Screenshot tests (`shots.py`), stale labels (option B), per-feed heartbeat, Pocket stale labels | Design-system icons (detour, stop closed, calendar badge, AT roundel) and a Pocket screens page; `qa.py ipad` leftovers; Now widget redesign (mockups out 14 Dec). Valorant map strip redesign dropped (owner) |
 | Pocket 2 (unplanned, owner's brief) | 13–14 Dec | Shipped | Today · News · VCT · Home rebuilt for the iPhone 17; date/time correctness | Owner's feedback from real use |
 | 7 · Network | 4–15 Jan 2027 | Not started | | Network pulse, your bus live, one transit look (mockups first), school-term normal days |
 | 8 · Pocket 2 | 18–29 Jan | Partly overtaken by the Pocket rebuild | Opens offline (cached news, VCT, forecast) | Lock-screen alerts via the ntfy app (decision needed: full text or private mode), notes to the iPad |
-| 9 · Silas 2 | 1–12 Feb | Mostly done early (13 Dec) | Next bus with leave time, route changes, team, briefing, quiet hours, Kiwi "roots" | Panel Today card (cut first); ISS-006 result dates |
+| 9 · Silas 2 | 1–12 Feb | Mostly done early (13 Dec) | Next bus with leave time, route changes, team, briefing, quiet hours, Kiwi "roots" | Panel Today card (cut first). Result dates done 14 Dec |
 | 10 · Home and routine | 15–26 Feb | Started | Shortcuts for brightness and Night Shift (owner set up, 13 Dec) | Gym days, payday checklist, per-day bedtime; Guided Access walkthrough. Charger timer dropped (owner) |
 
 ## Decisions waiting on the owner

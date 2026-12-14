@@ -63,7 +63,7 @@ for (const f of FEEDS) {
       const u = im && abs(im, l);
       if (u && !/gravatar|emoji|\/smilies\/|feeds\.feedburner|\.svg(\?|$)/i.test(u)) fromFeed[l] = u;
     });
-    console.log('rnz feed', cat, its.length, 'items,', rnz.length - n0, 'stories');
+    if (cat) console.log('rnz feed', cat, its.length, 'items,', rnz.length - n0, 'stories');
   } catch (e) { console.log('feed failed', f, e.message); }
 }
 for (const [f, src, all] of TFEEDS) {
