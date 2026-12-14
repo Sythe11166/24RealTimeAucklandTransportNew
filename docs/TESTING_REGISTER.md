@@ -1,0 +1,39 @@
+# Testing register
+
+What each check proves, what it can't, and the latest results. Commands run in `tests/tools/` (see `CLAUDE.md` › Testing for options).
+**Live vs mock:** most checks use fixtures and fake clocks, because the AT, Finnhub and Spotify keys live only on the iPad. Anything verified against real services is marked **live**.
+
+## The checks
+
+| Check | Proves | Data | Doesn't prove |
+| --- | --- | --- | --- |
+| `guard.py` | Nothing clips or overflows on 10 iPad sizes (incl. the owner's 1188×863) × 3 modes × bus and Leave now states | Mock | Real AT data shapes beyond the fixtures |
+| `err.py` | The page loads with no script errors | Mock | Errors that only appear with live keys |
+| `now_moments.py` | Each Now moment picks the right lead at a fake time; no clipping | Mock AT + weather | Real timetables |
+| `atmock.py` | The full bus flow against a mocked AT API | Mock | Live AT behaviour (e.g. it found the 400 on `hour_range=8` only on the real iPad) |
+| `stale.py` | Every card shows its stale state without clipping | Mock | |
+| `net_watch.py` | Network watch finds, merges and learns timetable changes; mock refuses >4 h windows like AT | Mock | Real AT service alerts wording |
+| `bo1.py` | Bo1 Valorant matches show rounds, Live vs Final from the lists | Fixture | Every VLR page layout |
+| `pocket_logic.py` | Pocket's favourite-team rules (today/yesterday in Auckland time, finish time, live ≠ result, future ≠ result, starting soon, no score = no result, empty state), trip times in Auckland time, a forecast that doesn't cover the hours isn't shown. **Runs the browser in UTC** | Fixture | |
+| `pocket_shots.py` | Every Pocket tab and state at 402/375/440 wide, big text; nothing spills | Fixture + fake forecast + fake iPad answers | Real photos and logos (served as a placeholder) |
+| `qa.py pocket` / `qa.py ipad` | Text sizes, WCAG contrast (against a text-free screenshot), 44 pt targets | Fixture | Contrast over real news photos |
+| `shots.py` | Screenshot comparison against approved images (12 iPad + 17 Pocket screens) | Fixture | Anything not in the set (see ISS-009) |
+| `ntfy_srv.py` + `ntfy_e2e.py` | iPad and phone talking through a relay end to end: first answer time, rain controls, home today | Mock relay (not ntfy.sh) | ntfy.sh rate limits in practice |
+| `remote_sec.py` | The iPad refuses replayed, stale, wrong-direction, unknown and junk commands | Mock | |
+| `xss.py`, `csp.py` | Poisoned data renders as text; no CSP violations | Mock | |
+| `offline.py` | The service worker serves the page with the network off | Real localhost server | |
+| Silas `RouteWatch`/`Team`/`next_buses` | Answers and voice phrases (stub network, real valorant.json) | Mock + fixture | Speech recognition; the PC run (owner restarts Silas) |
+
+## Latest results
+
+| Date | Change | Results |
+| --- | --- | --- |
+| 14 Dec 2026 | Pocket date/time correctness (ISS-001 to 005); docs | `pocket_logic` ok (10 rules + list labels + trip times + old forecast); `pocket_shots` problems []; `qa.py pocket` 0; `shots.py` 4 changed → inspected (intended: day labels, corrected weekend forecast) → approved; `net_watch` ok; `err` []; `csp` 0; `xss` 0; `remote_sec` ok; `ntfy_e2e` first day 0.3 s, rain 1 h, home today ok |
+| 13 Dec 2026 | Pocket 2, night cards, tomorrow card | `guard` 270/0; `err` []; `csp` 0; `xss` 0; `pocket_shots` []; `qa.py pocket` 0; `net_watch`, `remote_sec`, `sounds`, `stale` ok; `atmock` ERRS []; `now_moments` all clean; `shots` 17 new Pocket approved, iPad 0 changed |
+| 13 Dec 2026 | Silas 2 | Stub tests of answers and phrases; **live**: the PC's background route check ran against real AT (8 days learnt, weekdays identical). Accent issue ("roots") found in the real log and fixed |
+
+## Verified live (not just mocks)
+- GitHub data loop output (valorant.json, newsimg.json, heartbeat.json) read directly from the data branch.
+- GitHub Pages deploys (Actions status).
+- Silas's route check against real AT on the PC (13 Dec), and his log of real voice commands.
+- **Not verified live by Claude:** the iPad's AT, Finnhub and Spotify calls; Open-Meteo from the phone; ntfy.sh with the real pairing. These are checked by the owner's use and the iPad's Diagnostics screen.

@@ -262,7 +262,7 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
      Say it the way you'd tell someone: "Detour on 24B" / "New Windsor Rd", your routes only (never AT's whole list), and no tag
      chip when the title already says what kind of change it is (user, 13 Dec 2026) */
   const want=String(cfg().routes||'').split(',').map(z=>z.trim().toUpperCase()).filter(Boolean);
-  NWX.plan.forEach(x=>{const d=new Date(x.f),ds=F5.format(d),tm=hmm(d.getHours()*60+d.getMinutes()),h=String(x.h).replace(/\s+/g,' ').trim(),i=h.indexOf(':');
+  NWX.plan.forEach(x=>{const d=new Date(x.f),ds=F5.format(d),tm=hmt(x.f/1000).replace(':00',''),h=String(x.h).replace(/\s+/g,' ').trim(),i=h.indexOf(':');
     const tag=/detour|divert/i.test(h)?'Detour':/will not stop|stop (is )?closed|stop closure|not be served|stops? skipped/i.test(h)?'Stop closed':/cancel/i.test(h)?'Cancelled':/road ?works|construction/i.test(h)?'Roadworks':'Disruption';
     const rt=(x.rt||[]).map(z=>String(z).toUpperCase()),inH=[...new Set((h.match(/\b\d{1,3}[A-Z]{0,2}\b/g)||[]).map(z=>z.toUpperCase()))],all=[...new Set([...rt,...inH])];
     const mine=all.filter(z=>want.includes(z)),R=(mine.length?mine:rt).slice(0,2),rl=R.join(' and ');

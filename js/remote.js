@@ -27,13 +27,21 @@ const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e
 const cacheGet=k=>{try{return JSON.parse(localStorage.getItem('p2:'+k)||'null')}catch(e){return null}},cacheSet=(k,v)=>{try{localStorage.setItem('p2:'+k,JSON.stringify({t:Date.now(),v}))}catch(e){}};
 const safeUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>\\]+$/.test(u)&&u.length<900?u:'';
 const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
-const fmtT=t=>{const d=new Date(t);const h=d.getHours(),m=d.getMinutes();return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?'am':'pm')};
+/* Auckland's wall clock for any moment: {y,mo,d,h,mi,dow}, whatever zone the phone is set to */
+const NZF=new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Auckland',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',weekday:'short'});
+const nz=t=>{const o={};NZF.formatToParts(new Date(t)).forEach(p=>o[p.type]=p.value);return{y:+o.year,mo:+o.month,d:+o.day,h:+o.hour%24,mi:+o.minute,dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday)}};
+const fmtT=t=>{const {h,mi}=nz(t);return (h%12||12)+(mi?':'+String(mi).padStart(2,'0'):'')+(h<12?'am':'pm')};
 const fmtM=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm')};
 const hm=s=>{const m=/^(\d{1,2}):(\d\d)$/.exec(String(s||''));return m?+m[1]*60+ +m[2]:null};
-const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const nowM=()=>{const n=nz(Date.now());return n.h*60+n.mi};
+/* the moment it is "min" minutes after Auckland midnight, "day" days from today (a DST change that night can be an hour out) */
+const nzAt=(day,min)=>{const n=Date.now(),z=nz(n);return n-((z.h*60+z.mi)*6e4+n%6e4)+day*864e5+min*6e4};
 const DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
-const dayWord=ts=>{const d=new Date(ts),t=new Date(),tm=new Date(Date.now()+864e5);return sameDay(d,t)?'Today':sameDay(d,tm)?'Tomorrow':Date.now()-ts<6*864e5&&ts<Date.now()?DAY[d.getDay()]:d.toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'short'})};
+/* days are Auckland days (NZDT/NZST), not UTC and not the phone's own zone setting */
+const nzKey=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'Pacific/Auckland'});
+const sameDay=(a,b)=>nzKey(a)===nzKey(b);
+const dayWord=ts=>sameDay(ts,Date.now())?'Today':sameDay(ts,Date.now()+864e5)?'Tomorrow':sameDay(ts,Date.now()-864e5)?'Yesterday':Math.abs(Date.now()-ts)<6*864e5?new Date(ts).toLocaleDateString('en-NZ',{weekday:'long',timeZone:'Pacific/Auckland'}):new Date(ts).toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'short',timeZone:'Pacific/Auckland'});
+const shortDay=t=>{if(sameDay(t,Date.now()-864e5))return'Yesterday';const z=nz(t);return Math.abs(Date.now()-t)<6*864e5?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][z.dow]+' '+z.d:z.d+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][z.mo-1]};
 const ini=n=>String(n||'?').replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
 const I={   /* SF Symbols-like glyphs, drawn for Pocket */
   chev:'<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -105,18 +113,19 @@ async function loadVal(force){const live=D.val&&(D.val.live||[]).length;if(!forc
   try{const j=await getJ(DATA+'valorant.json?t='+bucket(live?1:5));if(j&&j.updated!==undefined){D.val=j;D.at.val=Date.now();delete D.err.val;cacheSet('val',j)}}catch(e){D.err.val=1}render()}
 function wxLoc(){const p=PK&&PK.p2&&PK.p2.loc;if(Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1]))return p;try{const c=JSON.parse(LSg('p2loc','null'));if(Array.isArray(c))return c}catch(e){}return[-36.85,174.76]}
 async function loadWx(force){const L=wxLoc(),lk=L.join(',');if(!force&&D.wx&&D.wx.lk===lk&&Date.now()-D.at.wx<20*6e4)return;
-  const u='https://api.open-meteo.com/v1/forecast?latitude='+(+L[0]).toFixed(2)+'&longitude='+(+L[1]).toFixed(2)+'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,wind_speed_10m,is_day&timezone=Pacific%2FAuckland&forecast_days=3';
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+(+L[0]).toFixed(2)+'&longitude='+(+L[1]).toFixed(2)+'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,wind_speed_10m,is_day&timezone=Pacific%2FAuckland&timeformat=unixtime&forecast_days=3';
   try{const j=await getJ(u);if(j&&j.hourly&&j.hourly.time){j.lk=lk;D.wx=j;D.at.wx=Date.now();delete D.err.wx;cacheSet('wx',j)}}catch(e){D.err.wx=1}render()}
 function loadAll(force){loadNews(force);loadVal(force);loadWx(force)}
 
 /* ---------- Today ---------- */
 const greet=()=>{const m=nowM();return m<300?'Good night':m<720?'Good morning':m<1020?'Good afternoon':'Good evening'};
 /* the hour rows Open-Meteo gave, as {at(ms), t, fl, p(%), mm, k, lab, d, wind} */
-function wxRows(){const h=D.wx&&D.wx.hourly;if(!h)return[];return h.time.map((s,i)=>{const [k,lab]=WMO(h.weather_code[i]);return{at:new Date(s).getTime(),t:Math.round(h.temperature_2m[i]),fl:Math.round(h.apparent_temperature[i]),p:h.precipitation_probability[i]||0,mm:h.precipitation[i]||0,k,lab,d:h.is_day[i]?1:0,wind:Math.round(h.wind_speed_10m[i]||0)}})}
+function wxRows(){const h=D.wx&&D.wx.hourly;if(!h)return[];return h.time.map((s,i)=>{const [k,lab]=WMO(h.weather_code[i]);return{at:typeof s==='number'?s*1000:Date.parse(s),   /* unix seconds: no time-zone guessing */
+    t:Math.round(h.temperature_2m[i]),fl:Math.round(h.apparent_temperature[i]),p:h.precipitation_probability[i]||0,mm:h.precipitation[i]||0,k,lab,d:h.is_day[i]?1:0,wind:Math.round(h.wind_speed_10m[i]||0)}})}
 /* which trip to forecast: a weekday's trip home until an hour after you leave work, then tomorrow's trip in (and home again),
    and on weekends or home days the next few hours */
-function tripPlan(){const p2=(PK&&PK.p2)||{},ae=hm(p2.ae)||990,co=hm(p2.co)||390,d=new Date(),dow=d.getDay(),m=nowM(),hd=PK&&PK.hd&&PK.at&&sameDay(new Date(PK.at),d);
-  const at=(day,min)=>{const x=new Date(d);x.setDate(x.getDate()+day);x.setHours(Math.floor(min/60),min%60,0,0);return x.getTime()};
+function tripPlan(){const p2=(PK&&PK.p2)||{},ae=hm(p2.ae)||990,co=hm(p2.co)||390,dow=nz(Date.now()).dow,m=nowM(),hd=PK&&PK.hd&&PK.at&&sameDay(PK.at,Date.now());
+  const at=(day,min)=>nzAt(day,min);
   if(dow>0&&dow<6&&!hd&&m<ae+60)return{k:'home',title:'Your way home',when:at(0,ae),from:at(0,Math.floor(ae/60)*60),n:4,sub:'Leaving work at '+fmtM(ae)};
   const tdow=(dow+1)%7;if(tdow>0&&tdow<6&&m>=ae+60)return{k:'work',title:'Tomorrow’s commute',when:at(1,co),from:at(1,Math.floor(co/60)*60),n:4,sub:'Heading out at '+fmtM(co),back:at(1,ae)};
   return{k:'out',title:'If you head out',when:Date.now(),from:Date.now(),n:5,sub:'The next few hours'}}
@@ -129,7 +138,9 @@ function advice(rows){const pm=Math.max(...rows.map(r=>r.p)),mm=rows.reduce((a,r
   return['sun','Dry the whole way'];}
 function wxTone(r){return !r.d?'night':r.k==='sun'||r.k==='part'?'clear':r.k==='rain'||r.k==='snow'?'rain':r.k==='storm'?'storm':r.k==='fog'?'fog':'cloud'}
 function tripCard(){const R=wxRows();if(!R.length)return D.err.wx?'<div class="card soft"><p class="muted">The forecast isn’t reachable right now. It’ll try again shortly.</p></div>':'<div class="card skel" style="height:236px"></div>';
-  const pl=tripPlan(),i0=R.findIndex(r=>r.at>pl.from-36e5);if(i0<0)return'';const rows=R.slice(i0,i0+pl.n);if(!rows.length)return'';
+  /* only a forecast that covers the hours we're describing: an old cached one, or a gap, says so rather than showing other hours */
+  const pl=tripPlan(),i0=R.findIndex(r=>r.at>pl.from-36e5),rows=i0<0?[]:R.slice(i0,i0+pl.n);
+  if(!rows.length||rows[0].at-pl.from>36e5||rows.length<Math.min(3,pl.n)){if(Date.now()-(D.wxTry||0)>6e4){D.wxTry=Date.now();loadWx(true)}return '<div class="card soft"><p class="muted">Updating the forecast for '+esc(pl.k==='out'?'the next few hours':pl.title.toLowerCase())+'…</p></div>'}
   const near=t=>rows.reduce((a,r)=>Math.abs(r.at-t)<Math.abs(a.at-t)?r:a,rows[0]),main=pl.k==='out'?rows[0]:near(pl.when),[ai,at]=advice(rows);
   const back=pl.back?R.reduce((a,r)=>Math.abs(r.at-pl.back)<Math.abs(a.at-pl.back)?r:a,R[0]):null;
   return '<article class="trip '+wxTone(main)+'"><div class="tr-top"><div><p class="tr-ey">'+esc(pl.title)+'</p><p class="tr-sub">'+esc(pl.sub)+'</p></div>'+wi(main.k,main.d,'tr-ic')+'</div>'+
@@ -144,7 +155,7 @@ function binsCard(){const b=PK&&PK.bins;if(!b||!b.n||!b.n.length||!/tonight|toda
 function storyRow(x,big){const im=imgFor(x);return '<button type="button" class="story'+(big?' big':'')+'" data-story="'+esc(x.id)+'">'+
   (big&&im?'<span class="sim" style="background-image:url(&quot;'+esc(im)+'&quot;)"></span>':'')+'<span class="stx"><small class="src">'+esc(x.src)+' · '+esc(ago(x.ts))+'</small><b>'+esc(x.t)+'</b>'+(big&&x.d?'<span class="sd">'+esc(x.d)+'</span>':'')+'</span>'+
   (!big&&im?'<span class="sth" style="background-image:url(&quot;'+esc(im)+'&quot;)"></span>':'')+'</button>'}
-function renderToday(){$('tdDate').textContent=new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long'});$('tdHi').textContent=greet();
+function renderToday(){$('tdDate').textContent=new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long',timeZone:'Pacific/Auckland'});$('tdHi').textContent=greet();
   const top=stories('top').slice(0,4);
   let h=tripCard()+binsCard()+routesCard();
   const tc=teamCard(true);if(tc)h+='<h2 class="sh">'+esc(favTeams()[0]||'Your team')+'<button type="button" class="more" data-go="vct">VCT '+I.chev+'</button></h2>'+tc;
@@ -190,7 +201,7 @@ const num=v=>/^\d+$/.test(String(v))?+v:null;
 function score(m){const a=num(m.sa),b=num(m.sb);return a==null||b==null?null:[a,b]}
 /* a match row, like a scoreboard line: time or status, both teams with logos, scores on the right (winner bright) */
 function matchRow(m,kind){const sc=score(m),done=kind==='res',lv=kind==='live',wa=sc&&done&&sc[0]>sc[1],wb=sc&&done&&sc[1]>sc[0];
-  const left=lv?'<span class="lv">LIVE</span>':done?'<span class="fin">Final</span>':'<span class="tm">'+esc(m.ts?fmtT(m.ts):'TBD')+'</span>';
+  const fd=m.et||m.ts,left=lv?'<span class="lv">LIVE</span>':done?'<span class="fin">Final</span>'+(fd&&!sameDay(fd,Date.now())?'<small class="fday">'+esc(shortDay(fd))+'</small>':''):m.ts&&m.ts<=Date.now()?'<span class="tm">Soon</span>':'<span class="tm">'+esc(m.ts?fmtT(m.ts):'TBD')+'</span>';
   return '<div class="mrow'+(isFav(m.a)||isFav(m.b)?' fav':'')+'"><div class="mst">'+left+'</div><div class="mtm">'+
     '<p class="'+(wb?'lose':'')+'">'+tLogo(m.a)+'<span class="nm">'+esc(m.a)+'</span>'+(sc&&(done||lv)?'<b class="num">'+sc[0]+'</b>':'')+'</p>'+
     '<p class="'+(wa?'lose':'')+'">'+tLogo(m.b)+'<span class="nm">'+esc(m.b)+'</span>'+(sc&&(done||lv)?'<b class="num">'+sc[1]+'</b>':'')+'</p>'+
@@ -198,13 +209,15 @@ function matchRow(m,kind){const sc=score(m),done=kind==='res',lv=kind==='live',w
 /* your team first: live now, else the next match, else the last result; from every event, not only VCT */
 function teamMatch(){const V=D.val;if(!V)return null;const F=m=>m&&(isFav(m.a)||isFav(m.b));
   const lv=[...(V.live||[]),...(V.xl||[])].find(F);if(lv)return{k:'live',m:lv};
-  const nx=[...(V.upcoming||[]),...(V.xu||[]),...(V.fu||[])].filter(m=>F(m)&&m.ts>Date.now()-36e5).sort((a,b)=>a.ts-b.ts)[0];
-  const ls=[...(V.results||[]),...(V.xr||[]),...(V.fr||[])].filter(m=>F(m)&&m.ts).sort((a,b)=>b.ts-a.ts)[0];
+  const done=new Set([...(V.results||[]),...(V.xr||[]),...(V.fr||[])].map(m=>m.id));
+  const nx=[...(V.upcoming||[]),...(V.xu||[]),...(V.fu||[])].filter(m=>F(m)&&m.ts&&!done.has(m.id)&&m.ts>Date.now()-36e5).sort((a,b)=>a.ts-b.ts)[0];
+  const fin=m=>m.et||m.ts||0,ls=[...(V.results||[]),...(V.xr||[]),...(V.fr||[])].filter(m=>F(m)&&fin(m)&&score(m)).sort((a,b)=>fin(b)-fin(a))[0];
   return nx?{k:'next',m:nx,last:ls}:ls?{k:'last',m:ls}:null}
 function teamCard(compact){const tm=teamMatch();if(!tm){if(!D.val)return compact?'':'<div class="card skel" style="height:190px"></div>';return compact?'':'<div class="team none"><p>No '+esc(favTeams()[0]||'team')+' matches on the schedule.</p></div>'}
   const m=tm.m,me=isFav(m.a)?'a':'b',op=me==='a'?m.b:m.a,sc=score(m),my=sc?(me==='a'?sc[0]:sc[1]):null,th=sc?(me==='a'?sc[1]:sc[0]):null;
   const col=(D.val.colors&&D.val.colors[me==='a'?m.a:m.b])||'#ce0037',c=/^#[0-9a-f]{3,8}$/i.test(col)?col:'#ce0037';
-  const head=tm.k==='live'?'<span class="lv">LIVE</span>':tm.k==='next'?'<span class="nx">'+esc(dayWord(m.ts))+' · '+esc(fmtT(m.ts))+'</span>':'<span class="'+(my>th?'won':'lost')+'">'+(my>th?'Won':my<th?'Lost':'Played')+'</span>';
+  const fin=m.et||m.ts,head=tm.k==='live'?'<span class="lv">LIVE</span>':tm.k==='next'?'<span class="nx">'+(m.ts<=Date.now()?'Starting soon':esc(dayWord(m.ts))+' · '+esc(fmtT(m.ts)))+'</span>':
+    '<span class="'+(my>th?'won':'lost')+'">'+(my>th?'Won':my<th?'Lost':'Played')+'</span><span class="nx">'+esc(dayWord(fin))+'</span>';
   const mid=tm.k==='next'?'<b class="vs">vs</b>':sc?'<b class="num sc">'+my+'<i>–</i>'+th+'</b>':'<b class="vs">vs</b>';
   return '<button type="button" class="team" data-go="vct" style="--tc:'+c+'"><div class="tmh">'+head+'<small>'+esc([evName(m),stage(m)].filter(Boolean).join(' · '))+'</small></div>'+
     '<div class="tmb"><div class="tms">'+tLogo(me==='a'?m.a:m.b)+'<span>'+esc(me==='a'?m.a:m.b)+'</span></div>'+mid+'<div class="tms">'+tLogo(op)+'<span>'+esc(op)+'</span></div></div>'+
@@ -285,7 +298,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   const sw=t.closest('[data-sw]');if(sw&&S){const k=sw.dataset.sw==='night'?'night':'hd',on=!!S[k];S[k]=!on;delete HC.home;renderHome();
     if(sw.dataset.sw==='night'){if(await send('night',on?'off':'on'))toast(on?'Night screen off':'Night screen on')}
     else{if(await send('home',on?'off':'on'))toast(on?'Commute back on for today':'Home today: no commute');setTimeout(()=>send('ping'),1500)}return}});
-$('endT').onchange=async()=>{const v=$('endT').value;if(!v||!S)return;const m=hm(v),d=new Date();d.setHours(Math.floor(m/60),m%60,0,0);if(d<Date.now())d.setDate(d.getDate()+1);S.end=d.getTime();delete HC.home;renderHome();if(await send('end',v))toast('The rain stops at '+fmtT(S.end))};
+$('endT').onchange=async()=>{const v=$('endT').value;if(!v||!S)return;const m=hm(v);let e=nzAt(0,m);if(e<Date.now())e=nzAt(1,m);S.end=e;delete HC.home;renderHome();if(await send('end',v))toast('The rain stops at '+fmtT(S.end))};
 /* a team logo that fails to load becomes its initials */
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.n){const s=document.createElement('span');s.textContent=i.dataset.n;i.replaceWith(s)}},true);
 

@@ -1,0 +1,21 @@
+# Design decisions
+
+Why GlanceOS looks and behaves the way it does. Newest first. Each entry: the decision, who chose it, the alternatives, and why.
+Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS design system (https://claude.ai/artifact/Az9u3TZaRCYjM8mNX9J4Zc).
+
+**Rule from 14 Dec 2026:** a major redesign needs at least **3 genuinely different mockups** and a recommendation, approved by the owner, before it's built. Minor improvements can go ahead and are listed here.
+
+| Date | Decision | Chosen by | Alternatives considered | Why |
+| --- | --- | --- | --- | --- |
+| 14 Dec 2026 | Pocket results say their day ("Sat 12", "Yesterday"); a past-start match says "Starting soon"; the forecast card only shows hours it covers | Claude (minor, under the working agreement) | Leave undated; full dates ("Sat, 12 Dec" wrapped to 3 lines in the score column) | Brief §5: a result must never read as today's when it isn't; short labels fit the 56 pt column |
+| 13 Dec 2026 | Pocket 2: Today · News · VCT · Home; the iPhone's own font (SF Pro) with GlanceOS colours; Dynamic Type; doesn't repeat today's weather or bus times | Owner (tabs, font, news sections, VCT scope picked from options) | 5 tabs with Rain and iPad separate; News-first with no Today; Inter as on the iPad | Owner's brief: something for the bus that feels native on an iPhone 17; the phone already has Weather and the AT app |
+| 13 Dec 2026 | Night: a dark card on a dark sky goes deeper, never lifted to grey | Claude, after the owner reported the grey Valorant card | Keep lifting (grey wash); add rims (brand says no rims) | The grey wash dimmed team colours and small text; deeper cards keep identity and give off less light at night |
+| 13 Dec 2026 | "Tomorrow, leave at": headsign shortened to the destination and allowed two lines | Owner's options ("divert it down a line" or "don't read out the entire line name"): both done | Ellipsis | AT headsigns like "New Lynn To City Centre Via Sandringham Rd" don't fit; "City Centre" is what matters |
+| 13 Dec 2026 | Valorant map strip stays as it is | Owner | Two-line pills without logos; current map plus dots | Owner preferred the existing strip; small map names accepted as a qa exception |
+| 13 Dec 2026 | Stale data: numbers fade and "· as of 4:12pm" joins the card's own sub line (option B) | Owner (from 2 mockups) | Corner chip (option A) | Quieter, covers nothing, reads in context |
+| 13 Dec 2026 | Valorant Bo1: Live/Final only from VLR's lists; rounds are the big number | Owner ("call it Live… it is still live") | Infer Final from the score | VLR's header reads 1–0 while a Bo1 is still being played |
+| 13 Dec 2026 | Dock text keeps its original sizes | Owner (15 px floors overflowed on the real iPad) | 15 px minimum everywhere | Real-device fit beats a rule; don't raise dock text without checking on the device |
+| 13 Dec 2026 | Network watch in Auckland Transport's visual language (yellow roundel, AT-blue route chips, calendar badges) | Owner (with AT references) | Plain list | Transit cards should feel like a transit system |
+| 12 Dec 2026 | Brand "Horizon": the dock is the only liquid glass; orange means "now"; vertical sky gradients only | Owner | Other logo/brand concepts on the canvas | One coherent system; orange stays meaningful |
+| 12 Dec 2026 | Landscape is the designed layout; portrait is a fallback that must not clip | Owner | Equal design effort for both | The iPad lives in landscape |
+| 12 Dec 2026 | Silas stays on the PC; the iPad never sends anything to the PC | Owner (security) | Silas on the iPad | Nobody may control the PC through the dashboard |
