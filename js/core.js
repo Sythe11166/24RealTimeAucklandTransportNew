@@ -71,7 +71,13 @@ vhFit();[60,250,700,1500,3000,6000].forEach(t=>setTimeout(vhFit,t));   /* iPadOS
 addEventListener('pageshow',()=>{vhFit();setTimeout(vhFit,400)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){vhFit();setTimeout(vhFit,500)}});
 addEventListener('orientationchange',()=>setTimeout(vhFit,350));
 function logErr(w,e){try{const m=String((e&&e.message)||e||'Unknown error').slice(0,160),loc=String((e&&e.stack)||'').split('\n').find(l=>/:\d+:\d+/.test(l))||'';ERRS.unshift({t:Date.now(),w,m,loc:loc.trim().replace(/^.*\//,'').slice(-40)});ERRS.length=Math.min(ERRS.length,30);D['error · '+w]=m;isoon()}catch(_){}}
-const safe=(w,f)=>{try{return f()}catch(e){logErr(w,e)}};
+/* Heat check (owner, 14 Dec 2026; Settings › Diagnostics): how much work the dashboard itself does each minute, the longest stall
+   (catches heavy drawing too), animations that run forever (they keep the screen redrawing) and whether the sound engine is awake.
+   The cost is two clock reads per job and one small summary a minute; an hourly log of the last 24 hours is kept for mornings. */
+const HEAT={cur:{w:0,by:{},lag:0},last:null,ring:[],in:0,lb:0,hr:null,log:(()=>{try{return JSON.parse(localStorage.getItem('heat')||'[]')}catch(e){return []}})()};
+const pnow=()=>(self.performance&&performance.now)?performance.now():Date.now();
+function heatAdd(w,d,top){if(top)HEAT.cur.w+=d;HEAT.cur.by[w]=(HEAT.cur.by[w]||0)+d}
+const safe=(w,f)=>{const t0=pnow(),top=!HEAT.in;HEAT.in++;try{return f()}catch(e){logErr(w,e)}finally{HEAT.in--;heatAdd(w,pnow()-t0,top)}};
 /* one calm empty state for everything that's loading, missing a key, unavailable or simply has nothing to show */
 const ESI={key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></svg>',
   load:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" opacity=".3"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/></svg>',
@@ -134,7 +140,18 @@ const rms=(key,d)=>{const s=+LS.g('rs_'+key,'');return s>=3&&s<=120?s*1000:d};
 /* one heartbeat for the whole page: card rotation each second, and every repeating job (data refreshes, the bus countdown,
    Spotify, the stack) hangs off it instead of keeping a timer of its own, so the iPad wakes up once a second at most */
 const EV=[],every=(ms,f)=>{EV.push({ms,f,nx:Date.now()+ms})};
-function beat(){rotTick();const n=Date.now();for(const e of EV)if(n>=e.nx){e.nx=n+e.ms;try{e.f()}catch(x){logErr('timer',x)}}}
+function beat(){const t0=pnow();if(HEAT.lb)HEAT.cur.lag=Math.max(HEAT.cur.lag,t0-HEAT.lb-1000);HEAT.lb=t0;HEAT.in++;
+  try{rotTick();const n=Date.now();for(const e of EV)if(n>=e.nx){e.nx=n+e.ms;const t1=pnow();try{e.f()}catch(x){logErr('timer',x)}HEAT.cur.by[e.f.name||'timer']=(HEAT.cur.by[e.f.name||'timer']||0)+pnow()-t1}}
+  finally{HEAT.in--;heatAdd('heartbeat',pnow()-t0,!HEAT.in)}}
+/* once a minute: close the minute's numbers; once an hour: keep a summary (24 hours, saved so it survives the 4am reload) */
+function heatRoll(){const c=HEAT.cur;let an=[];try{an=document.getAnimations().filter(a=>a.playState==='running'&&a.effect&&a.effect.getTiming().iterations===Infinity).map(a=>a.animationName||'animation')}catch(e){}
+  const au=typeof RS!=='undefined'&&RS.ctx?RS.ctx.state:'none',m={t:Date.now(),w:Math.round(c.w),lag:Math.round(Math.max(0,c.lag)),an:an.length,ann:[...new Set(an)].slice(0,3),au,
+    top:Object.entries(c.by).filter(([k,v])=>k!=='heartbeat'&&v>=1).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>[k,Math.round(v)])};
+  HEAT.last=m;HEAT.ring.push(m);if(HEAT.ring.length>60)HEAT.ring.shift();HEAT.cur={w:0,by:{},lag:0};
+  const p=prt(F2),hk=p.hour%24,h=HEAT.hr;
+  if(h&&h.k!==hk){HEAT.log.push({t:h.t,w:Math.round(h.w/h.n),mx:h.mx,lag:h.lag,an:h.an,au:h.au});while(HEAT.log.length>24)HEAT.log.shift();try{localStorage.setItem('heat',JSON.stringify(HEAT.log))}catch(e){}HEAT.hr=null}
+  const r=HEAT.hr||(HEAT.hr={k:hk,t:m.t,w:0,n:0,mx:0,lag:0,an:0,au:0});r.w+=m.w;r.n++;r.mx=Math.max(r.mx,m.w);r.lag=Math.max(r.lag,m.lag);r.an=Math.max(r.an,m.an);if(au==='running')r.au++}
+every(6e4,heatRoll);
 setInterval(beat,1000);
 function rotor(key,box,dots,render,ms,o){RT[key]={i:0,items:[],box,dots,render,o:o||{},ms};if(o&&o.tr)$(box).classList.add(o.tr)}
 function rotTick(){if(document.hidden||DM.on)return;for(const key in RT){if((key==='nw'&&TK.on)||(key==='tmo'&&!$('tmo').offsetParent))continue;
