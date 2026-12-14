@@ -1,5 +1,5 @@
 # Screenshot tests (Cycle 6): renders the key screens and compares them with the approved images in tests/shots/.
-#   python3 shots.py                 iPad (13 screens) + Pocket; prints "N changed" (must be 0 on main)
+#   python3 shots.py                 iPad (14 screens) + Pocket; prints "N changed" (must be 0 on main)
 #   python3 shots.py ipad            only the iPad set;  python3 shots.py pocket   only Pocket
 #   python3 shots.py approve [name…] after looking at the diffs, makes the new images the approved ones (all changed, or the names given)
 # New images, diffs (changed pixels in orange over a dimmed copy) and a side-by-side for each change go to $OUT/shots/.
@@ -11,7 +11,7 @@ BASE = os.path.join(HERE, '..', 'shots')
 OUT = os.path.join(os.environ.get('OUT', '/tmp/glance-shots'), 'shots')
 CUR = os.path.join(OUT, 'cur')
 # Pocket: every tab and state at the iPhone 17's 402 wide (pocket_shots.py); iPad: every Now moment, the cancelled-bus interrupt, night, away (weekday 1pm), Settings at the user's 1188×863 window, and portrait
-IPAD_W = ['wake', 'alert', 'day', 'home', 'eve', 'wind', 'sat', 'sun', 'night', 'late', 'daywork', 'settings']
+IPAD_W = ['wake', 'alert', 'day', 'home', 'eve', 'wind', 'sat', 'sun', 'night', 'late', 'vlive', 'daywork', 'settings']
 IPAD_P = ['day']
 TOL, MAXFRAC = 40, 0.0005
 

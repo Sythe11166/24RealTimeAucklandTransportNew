@@ -170,6 +170,7 @@ function imgFor(x){const m=D.news&&D.news.img&&D.news.img[x.l];return safeUrl(m&
 /* every story as {id, t, d, l, src, ts, sec}; business stories stay off Pocket (not asked for) */
 function allStories(){const N=D.news;if(!N)return[];const out=[],seen=new Set();
   (N.rnz||[]).forEach(x=>{const sec=RNZC[x.c];if(!sec||!x.t||seen.has(x.t))return;seen.add(x.t);out.push({id:'r'+out.length,t:x.t,d:x.d||'',l:safeUrl(x.l),src:'RNZ',ts:x.p||0,sec})});
+  (N.wd||[]).forEach(x=>{if(!x.t||seen.has(x.t))return;seen.add(x.t);out.push({id:'w'+out.length,t:x.t,d:x.d||'',l:safeUrl(x.l),src:x.s||'NZ Herald',ts:x.p||0,sec:'world'})});   // RNZ's World feed is thin: the Herald's world stories fill it
   (N.tr||[]).forEach(x=>{if(!x.t||seen.has(x.t))return;seen.add(x.t);out.push({id:'t'+out.length,t:x.t,d:x.d||'',l:safeUrl(x.l),src:x.src||'Transport',ts:x.ts||0,sec:'transport'})});
   return out.sort((a,b)=>b.ts-a.ts)}
 /* Top: newest first, but each section's two newest always make it in, so one busy section can't crowd out the others */
