@@ -22,6 +22,11 @@ AUDIT="""()=>{const out=[];const vis=e=>{const s=getComputedStyle(e);return s.di
    const over=Math.max(b.left-r.left,r.right-b.right,b.top-r.top,r.bottom-b.bottom);
    if(over>1.5){out.push({el:(e.id?'#'+e.id:'')+'.'+[...e.classList].join('.')+'<'+e.tagName.toLowerCase()+'> '+(e.textContent||'').trim().slice(0,30),in:(a.id?'#'+a.id:'')+'.'+[...a.classList].join('.'),by:Math.round(over)});break}}a=a.parentElement}});
  return out}"""
+# TRUNC: text actually cut short with an ellipsis or a line clamp (the clipping AUDIT skips these on purpose, since some are designed
+# fallbacks); lists each so a review can tell a designed fallback from a defect (ISS-018: "Rain from 9p..." passed the AUDIT)
+TRUNC="""()=>{const out=[];document.querySelectorAll('main *, #dock *').forEach(e=>{if(!e.offsetParent)return;const s=getComputedStyle(e);
+  if(!(s.textOverflow==='ellipsis'||s.webkitLineClamp!=='none'))return;if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;
+  if(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+2)out.push(((e.closest('section,.tl')||{}).id||'')+' .'+[...e.classList].join('.')+': '+e.textContent.trim().slice(0,40))});return out}"""
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch()

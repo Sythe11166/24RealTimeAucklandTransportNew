@@ -31,7 +31,7 @@ Read this first. It replaces re-reading old chats.
 | `scripts/newsimg.mjs` | News photos, transport news (`tr`, photo stories only), **RNZ's stories (`rnz`)** and the NZ Herald's world stories (`wd`, Pocket's World only, since RNZ's World feed is thin) → `data/newsimg.json`. The iPad no longer uses rss2json or any third-party news service |
 | `scripts/yt.mjs` | YouTube via `data/yt-channels.json` (string = group main, `{h,g}` = group e.g. `transit`) → `data/yt.json` |
 | `scripts/brand.mjs`, `scripts/logoclean.mjs` | Team logos/colours |
-| `.github/workflows/valorant.yml` | Data loop: ~23 min run that re-queues itself; `git pull --ff-only` each pass, so merged script changes are picked up mid-run. Publishes to the **`data` branch** as one replaced commit (never commits to main) |
+| `.github/workflows/valorant.yml` | Data loop: ~23 min run that **always** re-queues itself (since 14 Dec 2026; it used to stop when no match was due and the cron skipped hours); `git pull --ff-only` each pass, so merged script changes are picked up mid-run. Publishes to the **`data` branch** as one replaced commit (never commits to main) |
 | `data` branch | The loop's output: `data/valorant.json newsimg.json yt.json heartbeat.json logos/`. The page reads it from `https://raw.githubusercontent.com/<owner>/<repo>/data/data/` (`DATA` + `dataUrl()` in core.js; `data/` locally and in tests). Main's `.gitignore` keeps these out of main; test copies live in `tests/fixtures/data/` (test servers map `data/*` there via `FX`) |
 | `brand/` | GlanceOS logo SVGs from the design system (wordmark dark/mono-white, icon). Used by the start-up screen (`#boot`), the Settings card, the clock-tile wordmark (`#upd .uwm`, white when `html.warm`) and the night screen (`.nwm`) |
 | `icons/` | App icons (`glance-*.png` = GlanceOS Horizon icon, full-bleed; `rain-*.png`), `vct-mark.png` fallback |
@@ -98,7 +98,8 @@ Read this first. It replaces re-reading old chats.
 | `python3 shots.py [ipad\|pocket]` | **Screenshot tests (Cycle 6).** 14 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, late, vlive, away = `daywork`, Settings at 1188×863, day in portrait) + the Pocket 2 screens at 402 wide (iPhone 17), compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
 | `python3 pocket_logic.py` | Pocket's favourite-team and time rules in a **UTC** browser (today/yesterday by Auckland date, finish time, live/next/result, starting soon, trip times, a forecast that doesn't cover the hours); must print `pocket logic ok` |
 | `python3 stale.py` | Stale state: every card made stale at 1188×863 and portrait, labels present, no clipping; must print `stale ok` |
-`clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import.
+`clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import, and `TRUNC` (text cut by an ellipsis/clamp or squashed below its line; `now_moments.py` prints it as `CUT [...]`: only designed one-line fallbacks should appear).
+- Checking the data branch: `git fetch origin +refs/heads/data:refs/remotes/origin/data` (it is force-pushed; a plain fetch can leave a stale copy) or `gh api repos/<owner>/<repo>/branches/data`.
 
 ### Approving screenshots (Cycle 6)
 - Any change that alters a screen makes `shots.py` print `changed <name> x% of pixels -> $OUT/shots/<name>_compare.png` (approved | new | changed pixels in orange). It exits 1 until approved.

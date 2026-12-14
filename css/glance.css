@@ -1583,7 +1583,7 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 .jline .on u{background:var(--horizon);box-shadow:0 0 0 4px rgba(255,138,0,.28)}
 .jline b{font:600 max(17px,min(9.6cqh,4.3cqw))/1 var(--fd);font-variant-numeric:tabular-nums;white-space:nowrap}
 .jline em{font:500 max(15px,min(5.8cqh,2.6cqw))/1.2 var(--ft);font-style:normal;opacity:.74;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#wfv .jn .nfh.txt{-webkit-line-clamp:1;white-space:nowrap;text-overflow:ellipsis;display:block;font-size:min(22cqh,10.5cqw)}
+#wfv .jn .nfh.txt{-webkit-line-clamp:1;white-space:nowrap;text-overflow:ellipsis;display:block;font-size:min(22cqh,10.5cqw);line-height:1.16;margin-top:1.4cqh}
 #wfv .jr .nfi{width:min(24cqh,10cqw)}#wfv .jl{flex:1 1 auto}#wfv .jr{flex:none}
 #wfv .jn .nchs{margin-top:2.2cqh}
 .jhr{margin-top:auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1.6cqw;align-items:end}
@@ -1595,3 +1595,5 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 @container (max-height:250px){#wfv .jn .nchs{display:none}.jhr i{height:calc(var(--p)*8cqh + 1.5cqh)}.jline>span{gap:1cqh}}
 /* Valorant lead: the same match card, spread over the big slot's height instead of leaving a band under the round lanes */
 main[data-lead=vg] #vgb .nvc{justify-content:space-between}
+/* a very short stack (110-130 px, small iPads in the home moment): channel + one-line title; the "when" line and page dots go rather than being cut in half (14 Dec 2026) */
+@container tmo (max-height:130px){#tmo .ytt{-webkit-line-clamp:1;flex:none}#tmo .yts,#tmo .ytdots{display:none}}
