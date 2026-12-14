@@ -107,7 +107,7 @@ function nowDraw(lead,why){
   if(fv==='wx'&&IS.W)nowSet('wfv','wx',nowHomeHtml());
   const m=$('app');if((m.dataset.fv||'')!==fv){if(fv)m.dataset.fv=fv;else delete m.dataset.fv}
   const bv=$('bus');if(bv)bv.dataset.why=fv==='bus'?why:'';
-  const dk=fv+'|'+(fv==='bus'?why:'');if(NOW.dk!==dk){NOW.dk=dk;TL.h.tlv=TL.h.trn=null;ilRefresh()}   /* the dock tiles swap with the lead */
+  const dk=fv+'|'+(fv==='bus'?why:'')+'|'+(NOW.k==='wind');if(NOW.dk!==dk){NOW.dk=dk;TL.h.tlv=TL.h.trn=null;ilRefresh()}   /* the dock tiles swap with the lead */
   const bi=typeof binInfo==='function'&&binInfo(),bl=!!(bi&&bi.when==='tonight'&&(fv==='wx'||(fv==='bus'&&why==='tom')));if(NOW.bins!==bl){NOW.bins=bl;safe('Stack',tmRenderTx)}   /* bins are said by the lead, so the stack leaves them out */
 }
 function nowApply(){const m=$('app');if(!m)return;

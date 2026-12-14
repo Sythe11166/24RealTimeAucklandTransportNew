@@ -52,8 +52,18 @@ const TI={
 /* ---------- the dock fills in what the lead leaves out ----------
    The bus leads (morning): Leave now would say the same thing, so that tile shows the weather for coming home.
    The weather leads (evening): the Rain tile would repeat it, so it shows the next few hours the lead doesn't. */
-const dockAlt=()=>{const m=$('app'),f=m&&m.dataset.fv,w=($('bus')||{}).dataset||{};return f==='bus'&&(w.why==='leave'||w.why==='alert')?'home':f==='wx'?'hours':''};
-function tlHome(){const W=IS.W,e=$('tlv');e.classList.add('alt');
+const dockAlt=()=>{const m=$('app'),f=m&&m.dataset.fv,w=($('bus')||{}).dataset||{};return f==='bus'&&(w.why==='leave'||w.why==='alert')?'home':f==='wx'?'hours':typeof NOW!=='undefined'&&NOW.k==='wind'?'nite':''};
+/* Wind-down (owner picked it, 14 Dec 2026): late-night buses don't matter, so the Leave now tile says when the night screen comes on
+   ("11:30pm · In 50 min · tap to start now"); a tap starts it the same way Pocket's Night screen switch does */
+const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#ffd9a6"/></svg>';
+function tlNite(){const e=$('tlv');e.classList.add('alt','nite');const on=LS.g('dimOn','');
+  if(!on){tlSet('tlv',tlHd('Night screen',MOON)+'<div class="alh"><b>Ready</b></div><div class="als">Tap to start it now</div>');return}
+  const a=hm(on),n=Math.floor(nowMin()),d=((a-n)%1440+1440)%1440,t=(Math.floor(a/60)%12||12)+(a%60?':'+String(a%60).padStart(2,'0'):'');
+  const sub=DM.on?'On now':d===0||d>720?'Tap to start it again':'In '+(d>=60?Math.floor(d/60)+' h'+(d%60?' '+d%60+' min':''):d+' min')+' · tap to start';
+  tlSet('tlv',tlHd('Night screen',MOON)+'<div class="alh"><b>'+t+'<i>'+(a<720?'am':'pm')+'</i></b></div><div class="als">'+sub+'</div>')}
+function niteNow(){if(typeof setDim!=='function')return;DM.awake=0;clearTimeout(DM.tm);DM.force=Date.now()+8*36e5;setDim(true)}
+$('tlv').addEventListener('click',()=>{if($('tlv').classList.contains('nite'))safe('Night screen',niteNow)});
+function tlHome(){const W=IS.W,e=$('tlv');e.classList.add('alt');e.classList.remove('nite');
   if(!W||!W.hx){tlSet('tlv',tlHd('Coming home',TI.home)+ES('load','Waiting for the forecast'));return}
   const b=hm(LS.g('awayEnd','16:30')),td=F5.format(new Date()),x=W.hx.find(x=>x.d===td&&x.hr===Math.floor(b/60))||W.hx[W.hx.length-1];
   const nb=W.hx.filter(y=>y.d===td&&y.hr>=Math.floor(b/60)-1&&y.hr<=Math.floor(b/60)+1),pm=Math.max(0,...nb.map(y=>y.p));
@@ -65,7 +75,7 @@ function tlHours(){const W=IS.W,e=$('trn');e.classList.add('alt');e.classList.re
   const sx=l=>(/(am|pm)$/.exec(l)||[])[1],L=H.map((x,i)=>i&&sx(x.l)===sx(H[i-1].l)?String(x.l).replace(/(am|pm)$/,''):x.l);   // "7pm 8 9 10": four "10pm"s don't fit the tile
   tlSet('trn',tlHd('Next hours')+'<div class="alr">'+H.map((x,i)=>'<span><em>'+L[i]+'</em>'+ic(x.k,x.d)+'<b>'+x.t+'°</b></span>').join('')+'</div>')}
 function tlLeave(){
-  if(dockAlt()==='home'){tlHome();return}$('tlv').classList.remove('alt');
+  const da=dockAlt();if(da==='home'){tlHome();return}if(da==='nite'){tlNite();return}$('tlv').classList.remove('alt','nite');
   const L=(IS.busAll||IS.bus||[]).filter(Boolean),wm=walkMin(),b=L.find(x=>x.mins-wm>=0),sn=esc((stopPos&&stopPos.name)||('Stop '+(cfg().stop||'')));
   if(!cfg().at){tlSet('tlv',ES('key','Add your AT key','Settings → Connections'));return}
   if(!cfg().stop){tlSet('tlv',ES('key','Add your stop','Settings → Bus'));return}

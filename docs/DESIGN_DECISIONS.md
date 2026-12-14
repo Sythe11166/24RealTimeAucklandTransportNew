@@ -7,6 +7,8 @@ Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS desig
 
 | Date | Decision | Chosen by | Alternatives considered | Why |
 | --- | --- | --- | --- | --- |
+| 14 Dec 2026 | Wind-down: the Leave now tile becomes the night screen tile (time, minutes to go, tap to start) | Owner (picked from 3 options on the canvas) | Coming home tomorrow; Bed by | No new settings; late buses don't matter to the owner |
+| 14 Dec 2026 | Valorant menu button matches the map strip's height when they share a row; touch area kept at 44 pt invisibly | Owner | Leave at 44 pt | Owner's request; the strip and menu read as one row |
 | 14 Dec 2026 | Pocket World section adds the NZ Herald's world stories | Owner ("begin all recommendations") | Leave RNZ only (1–2 stories); BBC (240 px feed images: too low-res) | Herald stories use the article's full-size share image, like the rest of the news |
 | 14 Dec 2026 | Now widgets: **A · Journey** for the bus (leave, cancelled, tomorrow) and weather leads; the Valorant lead keeps its current card, spread to the slot | Owner (picked A; Valorant as it is) | See the canvas https://claude.ai/artifact/5XCEA5XC6UcsrK9xccKhA1 | Major redesign rule: 3 mockups before building |
 | 14 Dec 2026 | Next hours tile: "7pm 8 9 10" | Claude (minor) | Smaller text (owner: don't raise/lower dock text without the device); 3 hours | Keeps the text size and all four hours |

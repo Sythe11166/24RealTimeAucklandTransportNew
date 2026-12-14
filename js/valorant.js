@@ -31,7 +31,24 @@ const when=ts=>F6.format(new Date(ts)).replace(',','');
 /* shrink the whole page a touch if anything would overflow (other iPad sizes, long names) */
 function vgFit(){const g=document.querySelector('#vgb .fi:not(.out) .vgp');if(!g)return;g.style.setProperty('--vf',1);let v=1;
   const bad=()=>[...g.querySelectorAll('.vl,.lv1,.bcs,.bkw,.swg')].some(e=>{const k=e.children;if(!k.length)return false;const f=k[0],l=k[k.length-1];return l.offsetTop+l.offsetHeight-f.offsetTop>e.clientHeight-parseFloat(getComputedStyle(e).paddingBottom)-1})||g.scrollHeight>g.clientHeight+1||g.scrollWidth>g.clientWidth+1;
-  for(let i=0;i<10&&bad();i++){v-=.04;g.style.setProperty('--vf',v.toFixed(2))}}
+  for(let i=0;i<10&&bad();i++){v-=.04;g.style.setProperty('--vf',v.toFixed(2))}vgMenuGap();vgNames()}
+/* a team name that won't fit its two lines drops the filler words first ("KRÜ Esports Academy" → "KRÜ Academy"), then a single long
+   word may break across the two lines ("Gesichten|hausen") rather than end in "…" (owner, 14 Dec 2026: text conflicts on the card) */
+function vgNames(){document.querySelectorAll('#vg .nvtm small').forEach(e=>{if(!e.offsetParent)return;if(e.dataset.full)e.textContent=e.dataset.full;e.style.overflowWrap='';
+  const cut=()=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1;if(!cut())return;e.dataset.full=e.textContent;
+  const sh=e.textContent.replace(/\b(e-?sports|esports|gaming|team|club)\b/ig,'').replace(/\s+/g,' ').trim();if(sh&&sh!==e.textContent)e.textContent=sh;
+  if(cut())e.style.overflowWrap='anywhere'});
+  /* the veto line keeps the picks and the decider when the bans don't fit ("Picks · LOUD Ascent · ENVY Lotus · Decider Bind") */
+  document.querySelectorAll('#vg .nvvt[data-short]').forEach(e=>{if(!e.offsetParent||e.dataset.sh)return;if(e.scrollWidth>e.clientWidth+1){e.dataset.sh=1;e.innerHTML='<b>Picks</b> · '+esc(e.dataset.short)}})}
+/* the map strip never runs under the menu button (owner, 14 Dec 2026): when they share a row, the strip ends 8 px before the menu,
+   measured, because the menu's size (44 pt) and the card's padding don't scale together */
+function vgMenuGap(){const m=document.querySelector('#vg .vgm');if(!m)return;m.classList.remove('fit');m.style.height=m.style.width=m.style.translate='';
+  document.querySelectorAll('#vgb .nvmaps').forEach(e=>{e.style.marginRight='';if(!m.offsetParent||!e.offsetParent)return;
+    let a=e.getBoundingClientRect(),b=m.getBoundingClientRect();if(a.bottom<=b.top||a.top>=b.bottom)return;
+    /* the menu matches the strip's height and centre (owner, 14 Dec 2026); its touch area stays 44 pt through an invisible margin (.fit::after) */
+    m.classList.add('fit');m.style.height=a.height+'px';m.style.width=Math.round(a.height*1.3)+'px';b=m.getBoundingClientRect();
+    m.style.translate='0 '+Math.round((a.top+a.height/2)-(b.top+b.height/2))+'px';b=m.getBoundingClientRect();
+    const o=a.right-(b.left-8);if(o>0)e.style.marginRight=(parseFloat(getComputedStyle(e).marginRight)||0)+o+'px'})}
 function vgMq(){document.querySelectorAll('#vgb .tkv,#vgb .ve').forEach(e=>{const s=e.firstElementChild;if(!s)return;e.classList.remove('mq');const o0=s.offsetWidth-e.clientWidth,o=o0+(e.classList.contains('ve')?30:0);if(o0>2){e.style.setProperty('--o',-o+'px');e.style.setProperty('--d',Math.max(5,o/22+3.5).toFixed(1)+'s');e.classList.add('mq')}})}
 function vgBk(){document.querySelectorAll('#vgb .bkw,#vgs .bkw').forEach(w=>{const s=w.querySelector('.bkl'),r=w.getBoundingClientRect();if(!s||!r.width)return;s.setAttribute('viewBox','0 0 '+r.width+' '+r.height);let d='';
   w.querySelectorAll('.bkm[data-to]').forEach(b=>{const t=w.querySelector('.bkm[data-c="'+(+b.dataset.c+1)+'"][data-i="'+b.dataset.to+'"]');if(!t)return;const a=b.getBoundingClientRect(),z=t.getBoundingClientRect(),x1=a.right-r.left,y1=a.top+a.height/2-r.top,x2=z.left-r.left,y2=z.top+z.height/2-r.top,m=(x1+x2)/2;d+='M'+x1+' '+y1+'H'+m+'V'+y2+'H'+x2})
@@ -184,7 +201,7 @@ const nvPl=(p,c,r)=>{if(!p||!p.length)return '';const top=Math.max(...p.map(x=>x
   return p.map(x=>'<div class="nvpr'+((x.k||0)===top?' top':'')+'"><span class="nvag">'+(x.ag?'<img src="'+esc(agUrl(x.ag))+'" alt="" loading="lazy" decoding="async">':'')+'</span><em>'+esc(x.n)+'</em><span class="k num">'+(x.k??'–')+'<s> / </s>'+(x.d??'–')+(x.a!=null?'<s> / </s>'+x.a:'')+'</span></div>').join('')};
 const nvSide=(m,t,r,pl,x)=>'<div class="nvpp'+(r?' r':'')+'" style="--c:var(--'+(r?'B':'A')+')"><div class="nvpph">'+'<span class="nvtn" data-team="'+esc(t)+'">'+nvLogo(t,m.ev)+'<b>'+esc(sn(t))+(isFav(t)?' <em class="fv">'+FSTAR+'</em>':'')+'</b></span><span class="kd">K / D / A</span>'+(x||'')+'</div>'+(pl&&pl.length?nvPl(pl,0,r):'<div class="nvnote">Players appear once the map starts</div>')+'</div>';
 function nvWide(m){const mp=m.mp||[],li=mp.findIndex(x=>x.st==='l'||x.lv),cur=mp[li],vt=m.vt||[];
-  const vl=vt.length?'<div class="nvvt"><b>Veto</b> · '+vt.map(v=>v[0]==='d'?'Decider '+esc(v[2]):esc(abbr(v[1]))+(v[0]==='x'?' ban ':' pick ')+esc(v[2])).join(' · ')+'</div>':'';
+  const vl=vt.length?'<div class="nvvt" data-short="'+esc(vt.filter(v=>v[0]!=='x').map(v=>v[0]==='d'?'Decider '+v[2]:abbr(v[1])+' '+v[2]).join(' · '))+'"><b>Veto</b> · '+vt.map(v=>v[0]==='d'?'Decider '+esc(v[2]):esc(abbr(v[1]))+(v[0]==='x'?' ban ':' pick ')+esc(v[2])).join(' · ')+'</div>':'';
   return '<div class="vgp tkp nvw" style="'+nvCol(m)+'">'+nvSide(m,m.a,0,m.pl&&m.pl.a)+'<div class="nvwm">'+(nvIsB1(m)?(q=>nvBox(m,nvScore(q.a!=null?q.a:(q.over?m.sa:0),q.b!=null?q.b:(q.over?m.sb:0),[q.n,'Bo1',nvStage(m)].filter(Boolean).join(' · ')),{named:false,st:q.over?'Final':'<i class="dt"></i>Live'}))(nvB1(m)):nvBox(m,nvScore(m.sa,m.sb,nvStage(m)+(m.bo?' · Bo'+m.bo:'')),{named:false,st:nvLiveSt(m)}))+nvMaps(m)+nvRounds(m,m.rd,cur&&cur.n,li>=0?li+1:0,true)+vl+'</div>'+nvSide(m,m.b,1,m.pl&&m.pl.b,TK.lv===m.id?closeBtn(m.id):'')+'</div>'}
 /* 5. the wide summary after a favourite's match (and on tap): pick a map to see its players and rounds */
 function nvWidePost(m,i){const s=m.sm[i],A=+m.sa,B=+m.sb,maps=m.sm.map(x=>({n:x.n,a:x.a,b:x.b,st:'d'}));
