@@ -21,8 +21,12 @@ def wxm(t,rain_from=21):
   m['daily']['time']=[(b.date()+D.timedelta(days=n)).isoformat() for n in range(6)]
   return m
 FR=[('night','2026-12-13 23:40',{'dimOn':'22:00'},0,21),('daywork','2026-12-14 13:00',{},0,21),('wake','2026-12-14 07:20',{},0,21),('alert','2026-12-14 07:24',{},1,21),('day','2026-12-14 11:00',{'away':'0'},0,21),('home','2026-12-14 17:30',{'binDay':'2'},0,21),
-    ('eve','2026-12-14 20:05',{},0,30),('wind','2026-12-14 22:40',{'binDay':'2'},0,30),('sat','2026-12-12 11:00',{},0,30),('sun','2026-12-13 15:00',{},0,30),('settings','2026-12-14 11:00',{'away':'0'},0,21),('late','2026-12-13 21:45',{'dimOn':'23:30'},0,30),('satq','2026-12-12 11:00',{'cardq':'0'},0,30),('satnost','2026-12-12 11:00',{'pg_tmo_wash':'0','pg_tmo_yt':'0','pg_tmo_bin':'0','pg_tmo_sp':'0'},0,30),('thu','2026-12-10 18:00',{},0,40),('satyt','2026-12-12 11:00',{'pg_tmo_wash':'0'},0,30)]
+    ('eve','2026-12-14 20:05',{},0,30),('wind','2026-12-14 22:40',{'binDay':'2'},0,30),('sat','2026-12-12 11:00',{},0,30),('sun','2026-12-13 15:00',{},0,30),('settings','2026-12-14 11:00',{'away':'0'},0,21),('late','2026-12-13 21:45',{'dimOn':'23:30'},0,30),('vlive','2026-12-14 20:05',{},0,30),('satq','2026-12-12 11:00',{'cardq':'0'},0,30),('satnost','2026-12-12 11:00',{'pg_tmo_wash':'0','pg_tmo_yt':'0','pg_tmo_bin':'0','pg_tmo_sp':'0'},0,30),('thu','2026-12-10 18:00',{},0,40),('satyt','2026-12-12 11:00',{'pg_tmo_wash':'0'},0,30)]
 ORI=[('L',1366,1024),('P',1024,1366)] if not os.environ.get('SIZES') else [('W',1188,863)] if os.environ['SIZES']=='w' else [('P',1024,1366)] if os.environ['SIZES']=='p' else [('mL',1133,744),('mP',744,1133),('aL',1180,820),('aP',820,1180),('sL',1024,768)]
+# 'vlive': a Bo3 is live in the evening (the Valorant lead; a favourite's live match opens the wide view instead), map 2 in progress
+_V=json.load(open(os.path.join(_HERE,'..','fixtures','data','valorant.json')))
+_V['live']=[{"id":"900001","a":"LOUD","b":"ENVY","sa":"1","sb":"0","ev":"Champions Tour 2026: Americas Stage 2","ph":"Playoffs–Upper Final","ts":1797231600000,"url":"x","bo":"3","mp":[{"n":"Ascent","a":13,"b":9,"st":"d"},{"n":"Lotus","a":8,"b":6,"st":"l"},{"n":"Bind","a":0,"b":0,"st":"u"}],"rd":[['a']]*8+[['b']]*6,"v":1}]
+VLIVE=json.dumps(_V)
 async def main():
   only=sys.argv[1:] 
   async with async_playwright() as p:
@@ -54,6 +58,7 @@ async def main():
         await ctx.add_init_script("(()=>{const off=%d-Date.now(),R=Date;class F extends R{constructor(...a){a.length?super(...a):super(R.now()+off)}static now(){return R.now()+off}};window.Date=F})();"%ms+init)
         def mk(body):
           async def route(r):
+            if name=='vlive' and 'valorant.json' in r.request.url: return await r.fulfill(body=VLIVE,content_type='application/json')
             if 'open-meteo' in r.request.url: return await r.fulfill(body=body,content_type='application/json')
             if any(h in r.request.url for h in ('ytimg.com','ggpht.com','googleusercontent.com')): return await r.fulfill(path=os.path.join(_HERE,'..','..','icons','glance-512.png'),content_type='image/png')
             return await AT.route(r)

@@ -17,7 +17,7 @@ What each check proves, what it can't, and the latest results. Commands run in `
 | `pocket_logic.py` | Pocket's favourite-team rules (today/yesterday in Auckland time, finish time, live ≠ result, future ≠ result, starting soon, no score = no result, empty state), trip times in Auckland time, a forecast that doesn't cover the hours isn't shown. **Runs the browser in UTC** | Fixture | |
 | `pocket_shots.py` | Every Pocket tab and state at 402/375/440 wide, big text; nothing spills | Fixture + fake forecast + fake iPad answers | Real photos and logos (served as a placeholder) |
 | `qa.py pocket` / `qa.py ipad` | Text sizes, WCAG contrast (against a text-free screenshot), 44 pt targets | Fixture | Contrast over real news photos |
-| `shots.py` | Screenshot comparison against approved images (13 iPad + 17 Pocket screens) | Fixture | Anything not in the set (see ISS-009) |
+| `shots.py` | Screenshot comparison against approved images (14 iPad + 17 Pocket screens) | Fixture | Anything not in the set (see ISS-009) |
 | `ntfy_srv.py` + `ntfy_e2e.py` | iPad and phone talking through a relay end to end: first answer time, rain controls, home today | Mock relay (not ntfy.sh) | ntfy.sh rate limits in practice |
 | `remote_sec.py` | The iPad refuses replayed, stale, wrong-direction, unknown and junk commands | Mock | |
 | `xss.py`, `csp.py` | Poisoned data renders as text; no CSP violations | Mock | |
@@ -28,6 +28,7 @@ What each check proves, what it can't, and the latest results. Commands run in `
 
 | Date | Change | Results |
 | --- | --- | --- |
+| 14 Dec 2026 (night) | Journey lead views, Valorant lead spacing, Herald world stories | `shots.py ipad` 14 screens: wake/alert/wind/home changed (lead card only, inspected) + `vlive` new → approved; truncation check on the lead views at 1188×863 + 5 small iPad sizes: none; `guard` 270/0; `err` []; `stale` ok; `sounds` ok; `xss` 0; `csp` 0; `pocket_shots` []; `shots pocket` 0 changed; `pocket_logic` ok incl. World = RNZ + Herald, no duplicate headline; `qa.py ipad`: nothing in the new views. Herald feed **not yet live-verified** |
 | 14 Dec 2026 (evening) | Late screen, Next hours labels, Silas dates, mockups | `shots.py ipad` 13 screens: `late` new → approved; `home` changed 0.06% (hour labels only) → approved; `guard` 270/0; `err` []; Silas `Team` stub test (yesterday / on Saturday / on 4 December, finished match not "next"); mockup boards rendered in Chromium, no text overflow |
 | 14 Dec 2026 | Pocket date/time correctness (ISS-001 to 005); docs | `pocket_logic` ok (10 rules + list labels + trip times + old forecast); `pocket_shots` problems []; `qa.py pocket` 0; `shots.py` 4 changed → inspected (intended: day labels, corrected weekend forecast) → approved; `net_watch` ok; `err` []; `csp` 0; `xss` 0; `remote_sec` ok; `ntfy_e2e` first day 0.3 s, rain 1 h, home today ok |
 | 13 Dec 2026 | Pocket 2, night cards, tomorrow card | `guard` 270/0; `err` []; `csp` 0; `xss` 0; `pocket_shots` []; `qa.py pocket` 0; `net_watch`, `remote_sec`, `sounds`, `stale` ok; `atmock` ERRS []; `now_moments` all clean; `shots` 17 new Pocket approved, iPad 0 changed |

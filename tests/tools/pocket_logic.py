@@ -54,6 +54,9 @@ async def main():
     old_={'hourly':{k:(v[:6] if isinstance(v,list) else v) for k,v in wx['hourly'].items()}}
     gap=await pg.evaluate("w=>{D.wx=w;D.at.wx=Date.now();const d=document.createElement('div');d.innerHTML=tripCard();return d.textContent}",old_)
     print('old forecast:',gap[:60])
+    wdl=await pg.evaluate("()=>{D.news={rnz:[{t:'R1',l:'https://www.rnz.co.nz/a',p:2,c:'world'}],tr:[],wd:[{t:'H1',l:'https://www.nzherald.co.nz/b',p:3,s:'NZ Herald'},{t:'R1',l:'https://www.nzherald.co.nz/c',p:1,s:'NZ Herald'}]};return allStories().filter(x=>x.sec==='world').map(x=>x.t+'/'+x.src)}")
+    print('world stories:',wdl)
+    if sorted(wdl)!=['H1/NZ Herald','R1/RNZ']: bad.append(['world: RNZ + Herald, no duplicate headline',wdl])
     if 'Updating the forecast' not in gap or '12am' in gap:bad.append('old forecast shown')
     if lst[0]!='FinalSat 12' or lst[1]!='Final':bad.append('results list day labels')
     if errs:bad.append(errs[:2])

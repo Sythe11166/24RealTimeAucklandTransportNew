@@ -64,7 +64,9 @@ function nowHome(){return !!(nowRain()||(binInfo&&binInfo()))}
 const nowEl=(host,id)=>{let e=$(id);if(!e){e=document.createElement('div');e.id=id;e.className='nfv';$(host).appendChild(e)}return e};
 const nowSet=(id,host,h)=>{if(NOW.h[id]===h)return;NOW.h[id]=h;nowEl(host,id).innerHTML=h;requestAnimationFrame(nowFit)};
 /* chips sit on one row: any that would wrap are left out, most important first */
-function nowFit(){document.querySelectorAll('.nchs').forEach(r=>{const C=[...r.children];C.forEach(c=>c.hidden=false);if(!r.offsetParent)return;const t=C.length&&C[0].offsetTop;C.forEach(c=>{if(c.offsetTop>t+2)c.hidden=true})})}
+function nowFit(){document.querySelectorAll('.jr').forEach(r=>{const C=[...r.children];C.forEach(c=>c.hidden=false);if(!r.offsetParent)return;const lim=r.previousElementSibling.offsetHeight;for(let i=C.length-1;i>0&&r.scrollHeight>lim+1;i--)C[i].hidden=true;C.forEach((c,i)=>{if(i&&c.scrollWidth>c.clientWidth+1)c.hidden=true})});
+  document.querySelectorAll('.jn .nfh.txt').forEach(h=>{h.style.fontSize='';if(!h.offsetParent)return;const f=parseFloat(getComputedStyle(h).fontSize);for(let k=.95;k>=.6&&h.scrollWidth>h.clientWidth+1;k-=.05)h.style.fontSize=f*k+'px'});   /* the weather headline shrinks before it would ever be cut */
+  document.querySelectorAll('.nchs').forEach(r=>{const C=[...r.children];C.forEach(c=>c.hidden=false);if(!r.offsetParent)return;const t=C.length&&C[0].offsetTop;C.forEach(c=>{if(c.offsetTop>t+2)c.hidden=true})})}
 addEventListener('resize',()=>requestAnimationFrame(nowFit));
 const chip=(t,c)=>'<span class="nch'+(c?' '+c:'')+'">'+t+'</span>';
 function nowWalkWx(){const w=IS.W;if(!w)return '';const hx=(w.hx||[]).slice(0,2),wet=hx.some(x=>x.p>=50)||/rain|storm/.test(w.kind);
@@ -72,29 +74,33 @@ function nowWalkWx(){const w=IS.W;if(!w)return '';const hx=(w.hx||[]).slice(0,2)
 function nowBusHtml(why){
   const c=nowCatch(),cx=why==='alert'?nowCx():null,dest=b=>b.head?' to '+esc(b.head.replace(/^(to|via)\s+/i,'')):'';
   if(!c.b)return '<div class="nwl">'+(cx?'<span class="nban">The '+hmt(cx.at)+' '+esc(cx.route)+' is cancelled</span>':'')+'<small>Next bus</small><b class="nfh">—</b><p class="nfs">None you can catch in the next 2 hours</p></div>';
-  const b=c.b,lv=b.mins-c.wm,go=lv<=0,late=b.late!=null&&b.late>=60?Math.round(b.late/60)+' min late':b.live?'On time':'Scheduled';
-  const al=(IS.alerts||[]).find(a=>!a.ok&&!a.cx),of=offFor(b);
-  const left='<div class="nwl">'+(cx?'<span class="nban">The '+hmt(cx.at)+' '+esc(cx.route)+' is cancelled</span>':'')+
-    '<small>'+(go?'Leave now':'Leave in')+'</small><b class="nfh'+(lv<=2?' now':'')+'">'+(go?'Go':lv+'<i>min</i>')+'</b>'+
-    '<p class="nfs">for the '+hmt(b.exp)+' '+esc(b.route)+(cx?' instead':dest(b))+'</p>'+
-    '<div class="nchs">'+(of?chip('Off at '+hmt(of.at)+' · '+of.n+' stops','noff'):'')+(c.n?chip('Then '+hmt(c.n.exp)+' · '+esc(c.n.route)):'')+nowWalkWx()+(al?chip(esc(String(al.h).slice(0,60)),'warm'):'')+'</div></div>';
-  const tl='<div class="nft"><span><b>'+hmt(b.exp-c.wm*60)+'</b><em>Leave home</em><s>'+c.wm+' min walk</s></span><span class="on"><b>'+hmt(b.exp)+'</b><em>'+esc((stopPos&&stopPos.name)||'Your stop')+'</em><s>'+esc(b.route)+' · '+late.toLowerCase().replace(/^on time$/,'on time')+(b.away!=null&&b.away>=0?' · '+b.away+' stops away':'')+'</s></span>'+(of?'<span><b>'+hmt(of.at)+'</b><em>'+esc(of.name||'Your stop')+'</em><s>'+of.n+' stops</s></span>':b.head?'<span><b></b><em>'+esc(shortHead(b.head))+'</em></span>':'')+'</div>';
-  return left+tl}
+  const b=c.b,lv=b.mins-c.wm,go=lv<=0,late=b.late!=null&&b.late>=60?Math.round(b.late/60)+' min late':'';
+  const al=(IS.alerts||[]).find(a=>!a.ok&&!a.cx),of=offFor(b),sn=esc((stopPos&&stopPos.name)||'Your stop'),hd=b.head?esc(shortHead(b.head)):'';
+  /* Journey (owner picked A, 14 Dec 2026): the big number left, the bus right, one line of the trip along the bottom */
+  const R=cx?'<span class="nban">'+hmt(cx.at)+' '+esc(cx.route)+' cancelled</span><span class="jrs">Take the '+hmt(b.exp)+' '+esc(b.route)+'</span>':
+    '<b class="jrt">'+hmt(b.exp)+' · '+esc(b.route)+'</b>'+(hd||late?'<span class="jrs">'+(hd?'to '+hd:'')+(hd&&late?' · ':'')+late+'</span>':'');
+  const R2=(c.n?'<span class="jrs">Then '+hmt(c.n.exp)+' · '+esc(c.n.route)+'</span>':'')+nowWalkWx()+(al?chip(esc(String(al.h).slice(0,60)),'warm'):'');
+  return '<div class="jn"><div class="jtop"><div class="jl"><small>'+(go?'Leave now':'Leave in')+'</small><b class="nfh'+(lv<=2?' now':'')+'">'+(go?'Go':lv+'<i>min</i>')+'</b></div><div class="jr">'+R+R2+'</div></div>'+
+    jLine([[hmt(b.exp-c.wm*60),'Leave home',go],[hmt(b.exp),cx?esc(b.route)+' · '+sn:sn],of?[hmt(of.at),'Off · '+of.n+' stops']:hd?['',hd]:null])+'</div>'}
+/* the trip line: [time, label, now?] per stop; two or three stops */
+function jLine(S){return '<div class="jline">'+S.filter(Boolean).map(x=>'<span'+(x[2]?' class="on"':'')+'><u></u><b>'+(x[0]||'&nbsp;')+'</b><em>'+x[1]+'</em></span>').join('')+'</div>'}
 /* AT's headsigns read "New Lynn To City Centre Via Sandringham Rd": say only where it's going ("City Centre") */
 const shortHead=h=>{let x=String(h||'').replace(/\s+via\s+.*$/i,'').trim();const m=/\bto\s+(.+)$/i.exec(x);x=(m?m[1]:x).replace(/^(to|via)\s+/i,'').trim();return x.replace(/\b([A-Z]{3,})\b/g,w=>w[0]+w.slice(1).toLowerCase())};
 function nowTomHtml(){const t=NOW.tom,f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};
   const w=IS.W,am=nowMin()<120,tw=w&&(am?{hi:w.hi,lo:w.lo,txt:w.lab,pm:0}:w.tm),wet=tw&&(/^Rain/.test(tw.txt)||tw.pm>=50),bi=binInfo&&binInfo();
-  return '<div class="nwl"><small>Tomorrow, leave at</small><b class="nfh">'+f(t.leave).replace(/(am|pm)$/,'<i>$1</i>')+'</b>'+
-    '<p class="nfs">for the '+f(t.b.m)+' '+esc(t.b.route)+(t.b.head?' to '+esc(shortHead(t.b.head)):'')+'</p>'+
-    '<div class="nchs">'+(bi&&bi.when==='tonight'?chip('Bins out tonight','warm'):'')+(tw?chip(tw.lo+'° to '+tw.hi+'°'+(wet?' · '+esc(tw.txt.toLowerCase())+', take a jacket':''),wet?'cool':''):'')+(t.n?chip('Then '+f(t.n.m)+' · '+esc(t.n.route)):'')+'</div></div>'}
+  return '<div class="jn"><div class="jtop"><div class="jl"><small>Tomorrow, leave at</small><b class="nfh">'+f(t.leave).replace(/(am|pm)$/,'<i>$1</i>')+'</b></div><div class="jr">'+
+    (bi&&bi.when==='tonight'?chip('Bins out tonight','warm'):'')+(tw?chip(wet?esc(tw.txt)+' · jacket':tw.lo+'–'+tw.hi+'°',wet?'cool':''):'')+'</div></div>'+
+    jLine([[f(t.leave),'Leave home'],[f(t.b.m),esc(t.b.route)+(t.b.head?' to '+esc(shortHead(t.b.head)):'')],t.n?[f(t.n.m),'Next · '+esc(t.n.route)]:null])+'</div>'}
 function nowHomeHtml(){const w=IS.W,r=nowRain(),bi=binInfo&&binInfo(),W=washInfo&&washInfo(),m=nowMin();
   const t=r?r.t:w.t+'°',big=r?r.t.replace(/^(Rain|Storms|Snow) /,'$1 '):t;
   let sub='';if(r&&W&&W.mode!=='wk'&&/ from /.test(r.t)){const hx=(w.hx||[]).find(x=>x.p>=50);sub=hx?'Bring the washing in before '+((hx.hr%12)||12)+(hx.hr<12?'am':'pm'):''}
   if(!sub)sub=r?w.lab+' now · '+w.t+'°, down to '+w.lo+'° tonight':w.lab+' · down to '+w.lo+'° tonight';
   const bins=bi&&bi.when==='tonight'?bi.L.filter(b=>b.out).map(b=>b.n.toLowerCase()).join(' and '):'';
   const tm=w.tm;
-  return '<div class="nwl"><small>'+(r&&/ until /.test(r.t)?'Right now':m>=1080||(nowRainHr()>=18)?'Tonight':'Later today')+'</small><b class="nfh txt">'+esc(big)+'</b><p class="nfs">'+esc(sub)+'</p>'+
-    '<div class="nchs">'+(bins?chip('Bins out tonight · '+esc(bins),'warm'):'')+(tm?chip('Tomorrow '+tm.hi+'° · '+esc(LAB[tm.k]||''),''):'')+'</div></div><div class="nfi">'+ic(r?r.k:w.kind,w.day)+'</div>'}
+  const td=F5.format(new Date()),nh=Math.floor(m/60),H=(w.hx||[]).filter(x=>x.d>td||(x.d===td&&x.hr>=nh)).slice(0,7),ap=h=>h<12?'am':'pm';
+  const hrs=H.length<4?'':'<div class="jhr">'+H.map((x,i)=>'<span><i'+(x.p>=50?' class="w"':'')+' style="--p:'+(Math.min(100,x.p)/100).toFixed(2)+'"></i><b>'+x.t+'°</b><em>'+((x.hr%12)||12)+(i&&ap(x.hr)===ap(H[i-1].hr)?'':ap(x.hr))+'</em></span>').join('')+'</div>';
+  return '<div class="jn"><div class="jtop"><div class="jl"><small>'+(r&&/ until /.test(r.t)?'Right now':m>=1080||(nowRainHr()>=18)?'Tonight':'Later today')+'</small><b class="nfh txt">'+esc(big)+'</b></div><div class="jr"><div class="nfi">'+ic(r?r.k:w.kind,w.day)+'</div></div></div>'+
+    '<div class="nchs">'+(bins?chip('Bins out tonight · '+esc(bins),'warm'):'')+chip(esc(sub))+(tm?chip('Tomorrow '+tm.hi+'° · '+esc(LAB[tm.k]||''),''):'')+'</div>'+hrs+'</div>'}
 function nowDraw(lead,why){
   const fv=lead==='bus'?'bus':lead==='wx'&&why==='home'?'wx':'';
   if(fv==='bus')nowSet('bfv','bus',why==='tom'?nowTomHtml():nowBusHtml(why));

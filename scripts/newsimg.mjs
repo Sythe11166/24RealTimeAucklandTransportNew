@@ -44,7 +44,22 @@ const dec = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).repl
 const abs = (u, base) => { if (!u) return ''; u = dec(u); if (u.startsWith('//')) u = 'https:' + u; try { u = new URL(u, base).href; } catch { return ''; } return /^https:\/\//.test(u) ? u : ''; };
 
 // article links: newest items of each feed, the Valorant news the other script collected, and the current patch notes
-const links = new Set(), fromFeed = {}, rnz = [];
+const links = new Set(), fromFeed = {}, rnz = [], wd = [];
+// RNZ's World feed carries only one or two stories (14 Dec 2026), so Pocket's World section also gets the NZ Herald's world
+// stories (`wd`, Pocket only: the iPad's RNZ card never sees them). Photos come from the article's own share image, like the rest.
+const WFEEDS = [['https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/world/?outputType=xml&_website=nzh', 'NZ Herald', /^https:\/\/www\.nzherald\.co\.nz\//]];
+for (const [f, src, ok] of WFEEDS) {
+  try {
+    const x = await fetchT(f), its = [...x.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)], n0 = wd.length;
+    its.slice(0, 15).forEach(m => {
+      const g = re => { const r = m[1].match(re); return r ? dec(r[1].replace(/<!\[CDATA\[|\]\]>/g, '')).trim() : ''; };
+      const l = g(/<link>([\s\S]*?)<\/link>/), t = g(/<title[^>]*>([\s\S]*?)<\/title>/), d = g(/<description>([\s\S]*?)<\/description>/), p = Date.parse(g(/<pubDate>([\s\S]*?)<\/pubDate>/)) || 0;
+      if (!t || !ok.test(l)) return;
+      links.add(l); wd.push({ t: t.slice(0, 300), d: d.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim().slice(0, 600), l, p, s: src });
+    });
+    console.log('world feed', src, its.length, 'items,', wd.length - n0, 'stories');
+  } catch (e) { console.log('world feed failed', src, e.message); }
+}
 for (const f of FEEDS) {
   try {
     const x = await fetchT(f), cat = (/rnz\.co\.nz\/rss\/(\w+)\.xml/.exec(f) || [])[1];
@@ -148,6 +163,7 @@ console.log('transport with pictures:', tr.length, 'of', tItems.length, tr.map(x
 const key = o => JSON.stringify(Object.keys(o).sort().map(k => [k, norm(o[k])]));
 // RNZ stories: if every feed failed this time, keep the last good list rather than emptying the news card
 const rnzOut = rnz.length ? rnz : (old.rnz || []);
+const wdOut = wd.length ? wd : (old.wd || []);
 console.log('rnz stories:', rnz.length);
-if (key(img) !== key(old.img) || JSON.stringify(tr) !== JSON.stringify(old.tr || []) || JSON.stringify(rnzOut) !== JSON.stringify(old.rnz || []) || now - old.at > 6 * 36e5) fs.writeFileSync(OUT, JSON.stringify({ at: now, img, seen, tr, rnz: rnzOut }));
+if (key(img) !== key(old.img) || JSON.stringify(tr) !== JSON.stringify(old.tr || []) || JSON.stringify(rnzOut) !== JSON.stringify(old.rnz || []) || JSON.stringify(wdOut) !== JSON.stringify(old.wd || []) || now - old.at > 6 * 36e5) fs.writeFileSync(OUT, JSON.stringify({ at: now, img, seen, tr, rnz: rnzOut, wd: wdOut }));
 console.log('news images:', Object.values(img).filter(v => v.u).length, 'with a picture of', Object.keys(img).length, '·', batch.length, 'articles read');
