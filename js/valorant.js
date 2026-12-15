@@ -257,7 +257,8 @@ function tkOut(cb){const m=$('app'),v=$('vg'),n=$('nw'),q=$('q'),b=$('bus'),pt=t
 /* the next match, the latest result and your teams: the card's quiet-time pages, also previewed in the menu */
 function vgOthers(){const fa=favs().length>0,gone=new Set([...VAL.liveAll,...VAL.res].map(m=>m.id)),UPS=[...VAL.up,...VAL.fu.filter(f=>!VAL.up.some(u=>u.id===f.id))].filter(m=>!gone.has(m.id)&&m.ts>Date.now()-36e5),fv=m=>isFav(m.a)||isFav(m.b);
   const nx=(fa&&UPS.filter(fv).sort((x,y)=>x.ts-y.ts)[0])||UPS.slice().sort((x,y)=>x.ts-y.ts)[0];
-  const RS=VAL.res.slice().sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)),rs=(fa&&RS.find(fv))||RS[0];
+  /* your team's result leads only for a day after it ended (et, else start + 3 h); after that the newest result does (user, 15 Dec 2026: a two-day-old SEN v G2 kept coming back) */
+  const RS=VAL.res.slice().sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)),fresh=m=>Date.now()-(m.et||(m.ts||0)+3*36e5)<24*36e5,rs=(fa&&RS.find(m=>fv(m)&&fresh(m)))||RS[0];
   return {nx,rs,nxAll:UPS.slice().sort((x,y)=>x.ts-y.ts)[0],fd:favData(UPS,RS)}}
 function valRender(){if(typeof nowSoon==='function')nowSoon();
   const dk=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:TZ}),fa=favs().length>0;

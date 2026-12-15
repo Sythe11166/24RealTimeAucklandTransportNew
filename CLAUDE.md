@@ -157,6 +157,7 @@ Read this first. It replaces re-reading old chats.
 - Your team `nvFav` one team = poster (`.nvpost2`: `.nvpl` logo bleeding from the left inside a clipping layer so `vgFit` doesn't shrink the text, `.nvpc` eyebrow, name, rank · W–L, then Live/Next/Last/Best map/Form rows). Several teams: open rows with a team-colour bar.
 - Settings › Valorant switches (`.vopt`, LS, all on by default, `VO(k)`): `vcol` team colours, `vrd` round by round, `vmvp` MVP, `vh2h`, `vform`, `vrank`, `vbest`.
 - Best map: the loop reads each shown team's VLR stats page (`fetchTeamMaps`, 2 a run, once a day per team) into `teams[n].mp` [{n,w,l,w9,l9}] (all time + last 90 days from match rows); `nvBest()` prefers 90 days with 3+ maps, else all time with 10+. Log line `team maps <team> | …`.
+- Result page (`vgOthers`): your team's result leads only for 24 h after it ended, then the newest result (ISS-031).
 - Tests: `vpages.py` (every page at 1188×863, tap → wide view, swipe, favourite auto-wide; must print `vpages ok`; `ONLY=case`).
 
 ## Your routes (15 Dec 2026, owner picked A + B)

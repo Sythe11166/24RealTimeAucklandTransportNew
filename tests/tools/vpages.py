@@ -24,6 +24,7 @@ CASES=[
  ('live',v(live=[LIVE],results=[RES]),''),
  ('fav1',v(upcoming=[mt(7,a='Sharper Esports',b='Jade Lions',ts=NOW+30*H)],results=[RES]),'Sharper Esports'),
  ('fav3',v(upcoming=[mt(8,a='Sharper Esports',b='Jade Lions',ts=NOW+30*H)],results=[RES]),'Sharper Esports,Xipto Esports,LOUD'),
+ ('favold',v(results=[RES,mt(9,a='Sentinels',b='G2 Esports',sa="1",sb="2",ts=NOW-53*H,ev='Red Bull Home Ground 2026')]),'Sentinels'),
  ('favlive',v(live=[dict(LIVE,a='Sharper Esports')],results=[RES]),'Sharper Esports'),
 ]
 async def main():
@@ -43,7 +44,7 @@ async def main():
           await r.abort()
         return h
       pg=await b.new_page(service_workers='block',viewport={'width':1188,'height':863},device_scale_factor=1);pg.on('pageerror',lambda e:errs.append(str(e)[:160]))
-      await pg.add_init_script("try{localStorage.setItem('away','0');localStorage.setItem('vfilt','vct');"+(f"localStorage.setItem('vfav',{json.dumps(fav)})" if fav else "localStorage.removeItem('vfav')")+"}catch(e){}")
+      await pg.add_init_script("try{localStorage.setItem('away','0');localStorage.setItem('dimOn','');localStorage.setItem('vfilt','vct');"+(f"localStorage.setItem('vfav',{json.dumps(fav)})" if fav else "localStorage.removeItem('vfav')")+"}catch(e){}")
       await pg.route('**/*',mk(body));await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(3500);await pg.evaluate(SETUP);await pg.wait_for_timeout(300)
       await pg.add_style_tag(content='*{animation-duration:0s!important;transition-duration:0s!important}')
       await pg.evaluate("()=>valData()");await pg.wait_for_timeout(1500)
@@ -79,6 +80,9 @@ async def main():
         on=await pg.evaluate("()=>TK.on");print('favourite live opens wide by itself',on)
         if not on:probs.append('favourite live match did not open the wide view')
         await pg.screenshot(path=f'{OUT}/vp_favlive_full.png')
+      if name=='favold':
+        f=await pg.evaluate("()=>VG.all.filter(p=>p.t==='f').map(p=>p.d.a+' v '+p.d.b)");print('result pages',f)
+        if any('Sentinels' in x for x in f):probs.append('a two-day-old favourite result still leads the result page')
       if errs:probs.append(f'{name}: page errors {errs[:3]}')
       await pg.close()
     await b.close()
