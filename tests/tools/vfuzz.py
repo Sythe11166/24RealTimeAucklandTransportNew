@@ -63,7 +63,7 @@ async def main():
        return h
       h=mk(body)
       pg=await b.new_page(service_workers='block',viewport={'width':1188,'height':863},device_scale_factor=1);pg.on('pageerror',lambda e:errs.append(str(e)[:160]))
-      await pg.add_init_script("try{localStorage.setItem('away','0');localStorage.setItem('vfilt','vct');"+(f"localStorage.setItem('vfav',{json.dumps(fav)})" if fav else "localStorage.removeItem('vfav')")+"}catch(e){}")
+      await pg.add_init_script("try{localStorage.setItem('away','0');localStorage.setItem('dimOn','');localStorage.setItem('vfilt','vct');"+(f"localStorage.setItem('vfav',{json.dumps(fav)})" if fav else "localStorage.removeItem('vfav')")+"}catch(e){}")
       await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(3500);await pg.evaluate(SETUP);await pg.wait_for_timeout(300)
       await pg.evaluate("()=>valData()");await pg.wait_for_timeout(1500)
       n=await pg.evaluate("()=>TK.on?-1:VG.all.length")
