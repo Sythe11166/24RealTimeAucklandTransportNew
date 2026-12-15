@@ -139,9 +139,12 @@ const rms=(key,d)=>{const s=+LS.g('rs_'+key,'');return s>=3&&s<=120?s*1000:d};
 /* every card shares one once-a-second check (one timer instead of one per card); a page moves on once it has been up for its time */
 /* one heartbeat for the whole page: card rotation each second, and every repeating job (data refreshes, the bus countdown,
    Spotify, the stack) hangs off it instead of keeping a timer of its own, so the iPad wakes up once a second at most */
-const EV=[],every=(ms,f)=>{EV.push({ms,f,nx:Date.now()+ms})};
+/* each repeating job gets a plain name once, for the heat check's "Busiest" line (owner: "timer 40 ms" said nothing) */
+const EVN=[['weather()','Weather'],['stocks(','Stocks'],['news()','News'],['spPoll','Spotify'],['skSwap','Dock tiles'],['rmPoll','Phone remote'],['strmst','Settings'],['busDraw','Bus countdown'],['netCheck','Network watch'],['sysBeat','Data loop check'],['verGo','Update check'],['verCheck','Update check'],['staleTick','Stale check'],['heatRoll','Heat check'],["'rld'",'4am reload'],['WD.forEach','Card watchdog'],['ytLoad','Smart stack']];
+const evName=f=>{const t=String(f);const m=EVN.find(([k])=>t.includes(k));return m?m[1]:f.name||'Other'};
+const EV=[],every=(ms,f)=>{EV.push({ms,f,n:evName(f),nx:Date.now()+ms})};
 function beat(){const t0=pnow();if(HEAT.lb)HEAT.cur.lag=Math.max(HEAT.cur.lag,t0-HEAT.lb-1000);HEAT.lb=t0;HEAT.in++;
-  try{rotTick();const n=Date.now();for(const e of EV)if(n>=e.nx){e.nx=n+e.ms;const t1=pnow();try{e.f()}catch(x){logErr('timer',x)}HEAT.cur.by[e.f.name||'timer']=(HEAT.cur.by[e.f.name||'timer']||0)+pnow()-t1}}
+  try{rotTick();const n=Date.now();for(const e of EV)if(n>=e.nx){e.nx=n+e.ms;const t1=pnow();try{e.f()}catch(x){logErr(e.n,x)}HEAT.cur.by[e.n]=(HEAT.cur.by[e.n]||0)+pnow()-t1}}
   finally{HEAT.in--;heatAdd('heartbeat',pnow()-t0,!HEAT.in)}}
 /* once a minute: close the minute's numbers; once an hour: keep a summary (24 hours, saved so it survives the 4am reload) */
 function heatRoll(){const c=HEAT.cur;let an=[];try{an=document.getAnimations().filter(a=>a.playState==='running'&&a.effect&&a.effect.getTiming().iterations===Infinity).map(a=>a.animationName||'animation')}catch(e){}
