@@ -1099,7 +1099,7 @@ body.eco .fi{filter:none!important}
 #nrc span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 4px}
 #nhint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:15px;letter-spacing:.06em;color:rgba(255,255,255,.5)}
 /* ---------- Settings: iPad Settings app look (split view, inset grouped lists, system controls) ---------- */
-#dlg{padding:0;border:0;background:transparent;color:#fff;width:min(900px,94vw);height:min(760px,86vh);max-width:none;max-height:none;overflow:visible;font-family:var(--ft);-webkit-font-smoothing:antialiased}
+#dlg{padding:0;border:0;background:transparent;color:#fff;width:min(1040px,94vw);height:min(800px,90vh);max-width:none;max-height:none;overflow:visible;font-family:var(--ft);-webkit-font-smoothing:antialiased}
 #dlg::backdrop{background:rgba(0,0,0,.52);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #dlg[open]{animation:stOpen .5s cubic-bezier(.22,1,.36,1)}#dlg[open]::backdrop{animation:stBd .4s ease}
 #dlg.closing{animation:stClose .26s cubic-bezier(.4,0,1,1) forwards}#dlg.closing::backdrop{animation:stBd .26s ease reverse forwards}
@@ -1604,3 +1604,16 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 /* the menu beside the map strip: same height as the strip, touch area still 44 pt (14 Dec 2026) */
 #vg .vgm.fit{min-height:0;min-width:0;padding:0;justify-content:center}
 #vg .vgm.fit::after{content:"";position:absolute;inset:min(0px,calc((100% - 44px)/2))}
+
+/* sun path tile (15 Dec 2026) */
+.snarc{display:block;width:100%;margin-top:auto;overflow:visible;min-height:0;flex:1 1 auto;max-height:44%}
+.snarc path{fill:none;stroke-linecap:round}.sna0{stroke:rgba(255,255,255,.4);stroke-width:1.6;stroke-dasharray:1.2 3.4}.sna1{stroke:var(--sun-300,#FFD9A6);stroke-width:2.4}
+.snh{stroke:rgba(255,255,255,.45);stroke-width:1.2}.snd{fill:var(--sun-300,#FFD9A6)}.snd0{fill:var(--sun-300,#FFD9A6);opacity:.32}.snd.dim{opacity:.55}
+.snl{display:flex;justify-content:space-between;margin-top:.3em;font-size:max(12px,min(9cqh,8.5cqw));font-weight:700;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 3px rgba(4,12,32,.55)}
+.snl .on{color:#fff}.snl small{font-size:.8em}
+#tsn .snt{font-size:min(22cqh,22cqw)}
+#tsn .sky.day::after,#tsn .sky.dawn::after{content:'';position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,rgba(13,42,92,0),rgba(13,42,92,.5));pointer-events:none}
+.snl span{color:rgba(255,255,255,.86)}.snl .on{color:#fff}
+
+/* Settings readability (15 Dec 2026): help text 15 px and lighter; the panel uses more of the 1188-wide window */
+.st-f{font-size:15px;line-height:1.4;color:var(--gray-400)}.st-f.st-sh{font-size:13px}
