@@ -25,3 +25,10 @@ Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS desig
 | 12 Dec 2026 | Brand "Horizon": the dock is the only liquid glass; orange means "now"; vertical sky gradients only | Owner | Other logo/brand concepts on the canvas | One coherent system; orange stays meaningful |
 | 12 Dec 2026 | Landscape is the designed layout; portrait is a fallback that must not clip | Owner | Equal design effort for both | The iPad lives in landscape |
 | 12 Dec 2026 | Silas stays on the PC; the iPad never sends anything to the PC | Owner (security) | Silas on the iPad | Nobody may control the PC through the dashboard |
+
+## 15 Dec 2026 · Mockups awaiting the owner (canvas https://claude.ai/artifact/5XCEA5XC6UcsrK9xccKhA1)
+- Favourite team card: refine in place (star into the eyebrow, "Last 5" W/L letters, Next + Last side by side, team-colour vertical wash, colour bar per row in multi-team). Not built yet.
+- Sun tile: A sun path (recommended) / B light left / C horizon scene. Not built yet.
+- Smart stack: game news (Steam), Greater Auckland, next day off, Valorant news/patch, UV. Not built yet.
+- iPhone Valorant widget (Claude widget, medium + large): possible; refresh every ~5-15 min decided by iOS, countdowns tick live. Not built yet.
+- Settings: no redesign recommended; targeted changes listed in the reply (wider panel at 1188 wide, shorter help text, fixed stale rain text).
