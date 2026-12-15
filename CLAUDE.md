@@ -98,6 +98,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
 | `python3 shots.py [ipad\|pocket]` | **Screenshot tests (Cycle 6).** 15 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, late, vlive, vwide, away = `daywork`, Settings at 1188×863, day in portrait) + the Pocket 2 screens at 402 wide (iPhone 17), compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
 | `python3 pocket_logic.py` | Pocket's favourite-team and time rules in a **UTC** browser (today/yesterday by Auckland date, finish time, live/next/result, starting soon, trip times, a forecast that doesn't cover the hours); must print `pocket logic ok` |
+| `python3 vfuzz.py`, `python3 pocket_fuzz.py` | Valorant data stress tests (15 Dec 2026): 27 broken/odd valorant.json files through the real data path, every card page drawn; no errors, no undefined/NaN, nothing clipped. Must print `vfuzz ok` / `pocket fuzz ok` |
 | `python3 stale.py` | Stale state: every card made stale at 1188×863 and portrait, labels present, no clipping; must print `stale ok` |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import, and `TRUNC` (text cut by an ellipsis/clamp or squashed below its line; `now_moments.py` prints it as `CUT [...]`: only designed one-line fallbacks should appear).
 - Checking the data branch: `git fetch origin +refs/heads/data:refs/remotes/origin/data` (it is force-pushed; a plain fetch can leave a stale copy) or `gh api repos/<owner>/<repo>/branches/data`.
@@ -147,6 +148,10 @@ Read this first. It replaces re-reading old chats.
 - Tall stack cards (YouTube and Spotify) use the named container `@container tmo (min-height:230px)` (`#tmo{container-name:tmo}`): the inner `.stc` is itself a size container, so unnamed queries measured different boxes for the card and its children. Tall YouTube (12 Dec 2026): channel left and "New" right on top, thumbnail centred with the next two stacked behind it peeking above (no tilt), title (Inter Display, 2 lines), when, dots, all centred.
 - Data freshness: page fetches `DATA+'x.json?t=<bucket>'` (raw.githubusercontent max-age 300). Valorant change check uses the ETag or the file's first 48 chars (its `updated` time).
 - Stop out of the public file (done 12 Dec 2026): `GOS.stop` default is empty; with no stop the bus card and Leave now say "Add your stop". Tests use the fake stop 1234 "Test Street". The old stop is still in git history (user offered a history rewrite).
+
+## Valorant data hygiene (15 Dec 2026)
+- `MC()` (valorant.js, called from `MT`) cleans each match as it arrives; Pocket has `vClean()`. A finished non-VCT result keeps only finished maps that add up to the series score (scripts/valorant.mjs).
+- Sun tile = sun path (`tlSun`, `.snarc .snl`).
 
 ## Valorant Bo1 (13 Dec 2026, user: LOUD vs ENVY showed "1 – 0 · LIVE")
 - VLR draws no map tabs for a Bo1, so the scraper found no maps; it now falls back to the page's own `.vm-stats-game` blocks (never "all") and names the map from the veto's decider; series "need" uses `bo`.

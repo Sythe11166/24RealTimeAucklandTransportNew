@@ -32,3 +32,8 @@ Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS desig
 - Smart stack: game news (Steam), Greater Auckland, next day off, Valorant news/patch, UV. Not built yet.
 - iPhone Valorant widget (Claude widget, medium + large): possible; refresh every ~5-15 min decided by iOS, countdowns tick live. Not built yet.
 - Settings: no redesign recommended; targeted changes listed in the reply (wider panel at 1188 wide, shorter help text, fixed stale rain text).
+
+## 15 Dec 2026 (evening)
+- Sun tile: owner picked A (sun path). Built: arc from sunrise to sunset, sun at its place now, both times below, countdown under the big time; at night the arc waits empty with the sun under the horizon; a vertical shade under day/dawn skies keeps the labels readable.
+- Settings: panel min(1040px,94vw) × min(800px,90vh); help text 15 px gray-400; 20 help paragraphs shortened (Pocket's was out of date). Native time inputs left as they are (Safari shows the iPad's own format).
+- Mockups awaiting the owner (canvas): countdown states (centred, tournament on top, first meeting / rematch / soon / days away / TBD), removing the menu (A labels / B tap+swipe, recommended / C one smart page), your team without boxes (A poster / B form line / C mirrored, recommended), more Valorant settings, next day off (A calendar page recommended), Valorant news (A patch poster recommended), iPhone medium widget (live, next, final, tinted).
