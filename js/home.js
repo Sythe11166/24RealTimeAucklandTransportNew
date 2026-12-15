@@ -208,7 +208,7 @@ function stItems(){const m=$('app'),dp=m&&m.dataset.dp;
   const b=pgOn('tmo','bin')&&!(typeof NOW!=='undefined'&&NOW.bins)&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
   const w=pgOn('tmo','wash')&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
   /* network watch: a timetable change or planned disruption on your routes in the next week */
-  const nt=pgOn('tmo','net')&&typeof netItems==='function'?netItems():[];if(nt.length)it.push({t:'net',s:JSON.stringify(nt)});
+  const nt=pgOn('tmo','net')&&typeof netItems==='function'?netItems():[];if(nt.length){const tp=tripPick(nt);if(tp)it.push({t:'trip',s:JSON.stringify(tp)});it.push({t:'net',s:JSON.stringify(nt)})}
   /* new videos: one page per video (the newest three this week), so the stack really pages through them */
   if(pgOn('tmo','yt'))['main'].forEach(g=>{const L=ytList(g);L.forEach((v,i)=>it.push({t:'yt',g,i,s:g+'|'+i+'|'+v.id+'|'+ago(v.ts)}))});
   return it}
@@ -220,7 +220,7 @@ function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k
   if(STK.on!==(k?'1':'')){STK.on=k?'1':'';areasFix();setTimeout(()=>{refitAll();safe('Bus card',bNote)},120)}}
 const tmRenderTx=()=>{const was=$('app').dataset.st||'';const k=stItems().map(x=>x.t).join(',');if(!!was!==!!k)layoutTx(tmRender);else tmRender()};
 function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;delete s.dataset.fx;
-  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='net'?netPage(netItems()):it.t==='yt'?ytPage(ytList(it.g||'main')[it.i||0],it.g||'main',it.i||0):''}
+  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='net'?netPage(netItems()):it.t==='trip'?tripPage(netItems()):it.t==='yt'?ytPage(ytList(it.g||'main')[it.i||0],it.g||'main',it.i||0):''}
 const stBg=(a,b)=>{const s=$('tmo');s.style.setProperty('--t1',a);s.style.setProperty('--t2',b)};
 const nowDow=()=>new Date(F5.format(new Date())+'T12:00:00Z').getUTCDay();
 
@@ -270,21 +270,76 @@ const netTi=x=>{const R=String(cfg().routes||'').split(',').map(z=>z.trim().toUp
 const netTag=x=>!x.tag?'':'<span class="ntag '+x.k+'">'+(x.k==='tt'?NIC.cal:x.tag==='Detour'?NIC.detour:x.tag==='Stop closed'?NIC.stop:NIC.warn)+esc(x.tag||'')+'</span>';
 /* calendar badge, like the Calendar app's icon: weekday band, big day number, month (or the start time for a disruption) */
 const netCal=x=>'<span class="ncal '+x.k+(String(x.n).includes('–')?' rg':'')+'"><i>'+esc(x.b||'')+'</i><b>'+esc(x.n||'')+'</b><small>'+esc(x.tm||x.m||'')+'</small></span>';
-/* rows drop from the end until the list fits the card: a big slot shows three, a smaller one two (the photo of 13 Dec had the third cut off) */
-function netFit(){const c=document.querySelector('#tmo .stc.net');if(!c)return;const R=[...c.querySelectorAll('.nit')];R.forEach(r=>r.hidden=false);
-  for(let k=R.length-1;k>=1&&c.scrollHeight>c.clientHeight+1;k--)R[k].hidden=true;
-  /* a short card that is still too tall: the calendar badge drops its third line (month/time) first */
-  c.querySelectorAll('.ncal small').forEach(e=>e.hidden=false);
-  const over=()=>{const r=c.getBoundingClientRect();return c.scrollHeight>c.clientHeight+1||[...c.querySelectorAll('.ncal')].some(b=>b.offsetParent&&b.getBoundingClientRect().bottom>r.bottom-4)};
-  if(over())c.querySelectorAll('.nbody .ncal small').forEach(e=>e.hidden=true);
-  /* a long title shrinks a little (to 80%) before it gets an ellipsis (user's 1188 wide window cut "Stops skipped on 24R an…") */
-  c.querySelectorAll('.nti').forEach(t=>{t.style.fontSize='';if(t.scrollWidth<=t.clientWidth+1)return;const f=parseFloat(getComputedStyle(t).fontSize);
-    for(let s=.95;s>=.8&&t.scrollWidth>t.clientWidth+1;s-=.05)t.style.fontSize=(f*s).toFixed(1)+'px'})}
-addEventListener('resize',()=>requestAnimationFrame(netFit));
-function netPage(L){if(!L||!L.length)return '';const a=L[0];stBg('#fffffff6','#eaf1f9f0');[0,350,1200].forEach(t=>setTimeout(netFit,t));
-  return '<div class="stc net"><div class="nhd">'+netIc(a)+'<span class="nlb">Your routes</span>'+(L.length>1?'<span class="ncnt">'+L.length+' changes</span>':'')+'</div>'+
-    '<div class="nbody"><div class="nmain"><b class="nti">'+netTi(a)+'</b><div class="nmeta">'+netTag(a)+'<span class="nx">'+esc(a.x||'')+(a.ph?' · public holiday':'')+'</span></div></div>'+netCal(a)+'</div>'+
-    '<div class="nlist">'+L.slice(0,3).map(x=>'<div class="nit">'+netIc(x)+'<div class="nmid"><b>'+netTi(x)+'</b><div class="nr2">'+netTag(x)+'<span>'+esc(x.x||'')+'</span></div></div>'+netCal(x)+'</div>').join('')+'</div></div>'}
+
+/* ---------- Your routes (owner picked A + B, 15 Dec 2026) ----------
+   A, the stop flag: your stop as its blue AT stop flag with your routes as the white tiles on it (an orange tag on a route with
+   changes), and the week in plain sentences beside it. B, the trip line (tripPage): when a detour, a skipped stop or your own
+   stop's closure touches your trip in the next day, your trip drawn like a transit map from your stop to where you get off. */
+const netRoutes=()=>String(cfg().routes||'').split(',').map(z=>z.trim().toUpperCase()).filter(Boolean).slice(0,3);
+const netPlace=t=>{t=String(t||'').split(/,|\s+-\s+|\s+between\s+|\s+from\s+/i)[0].replace(/\bStreet\b/g,'St').replace(/\bRoad\b/g,'Rd').replace(/\bAvenue\b/g,'Ave').replace(/\bWest\b/g,'W').replace(/\s+(is |will be |are )?closed\b.*$/i,'').replace(/^(the|a)\s+/i,'').trim();return t.length>2&&t.length<=24?t:''};
+const netWhen=x=>x.live?'Now':String(x.w||'').replace(', ',' ');
+const netSent=x=>{const r=(x.rs&&x.rs.length?x.rs:x.r?[x.r]:[]).join(' and '),pl=netPlace(x.pl);
+  if(x.k==='tt')return[x.ti||x.t,[x.w,x.x].filter(Boolean).join(' · ')];
+  if(x.ms)return['Your stop is closed',[netWhen(x),r].filter(Boolean).join(' · ')];
+  if(x.kd==='Detour')return['Detour'+(pl?' around '+pl:' on '+r),[netWhen(x),r].filter(Boolean).join(' · ')];
+  if(x.kd==='Stop closed')return[(pl?pl+' skipped':'A stop is skipped'),[netWhen(x),r].filter(Boolean).join(' · ')];
+  return[x.ti||x.t,[netWhen(x),x.x].filter(Boolean).join(' · ')]};
+function netPage(L){if(!L||!L.length)return '';stBg('#0d2a5cf6','#0a1f4af6');setTimeout(netFit,0);setTimeout(netFit,400);
+  const R=netRoutes(),hit=new Set(L.flatMap(x=>(x.rs&&x.rs.length?x.rs:[x.r]).map(z=>String(z||'').toUpperCase()))),sn=esc((stopPos&&stopPos.name)||('Stop '+(cfg().stop||'')));
+  const flag='<div class="rtFlag"><span class="rtBus">'+TI.bus+'</span><b class="rtName">'+sn+'</b>'+(cfg().stop?'<small class="rtCode">Stop '+esc(cfg().stop)+'</small>':'')+'<div class="rtTiles">'+R.map(r=>'<span class="rtTile'+(hit.has(r)?' on':'')+'">'+esc(r)+'</span>').join('')+'</div></div>';
+  const rows=L.slice(0,3).map(x=>{const t=netSent(x);return '<div class="nrw '+(x.k==='tt'?'tt':'al')+'"><i></i><div><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></div></div>'}).join('');
+  const n=L.length;
+  return '<div class="stc net2">'+flag+'<div class="rtSide"><div class="rtHead"><b>'+(n===1?'1 change':n+' changes')+' this week</b><span>on your routes and at your stop</span></div><div class="rtList">'+rows+'</div>'+
+    '<div class="rtShort"><b>'+esc(netSent(L[0])[0])+'</b><span>'+esc(netSent(L[0])[1])+(n>1?', and '+(n-1)+' more':'')+'</span></div></div></div>'}
+function netFit(){const c=document.querySelector('#tmo .stc.net2');if(!c)return;const R=[...c.querySelectorAll('.nrw')];R.forEach(r=>r.hidden=false);
+  for(let k=R.length-1;k>=1&&c.scrollHeight>c.clientHeight+1;k--)R[k].hidden=true}
+function tripPick(L){const now=Date.now(),near=L.filter(x=>x.k==='al'&&x.at<now+20*36e5);
+  const det=near.find(x=>x.kd==='Detour'&&!x.ms),cl=near.find(x=>x.ms),sk=near.find(x=>x.kd==='Stop closed'&&!x.ms);
+  return det||cl||sk?{det:det?det.t:'',cl:cl?cl.t:'',sk:sk?sk.t:''}:null}
+function tripPage(L){const p=tripPick(L);if(!p)return '';stBg('#0d2a5cf6','#0a1f4af6');
+  const det=L.find(x=>x.t===p.det),cl=L.find(x=>x.t===p.cl),sk=L.find(x=>x.t===p.sk),main=det||cl||sk,r=(main.rs&&main.rs.length?main.rs:[main.r]).filter(Boolean).join(' and ');
+  const pl=netPlace(sk&&sk.pl);
+  const head=det?'Your trip goes the long way':cl?'Your stop is closed':(pl?pl+' is skipped':'A stop on your trip is skipped');
+  const sub=(main.live?'Now':netWhen(main).replace(/ (\d)/,' from $1'))+(r?' on the '+r:'');
+  const other=L.filter(x=>x!==det&&x!==cl&&x!==sk),foot=other.length?netSent(other[0])[0]+(other.length>1?', and '+(other.length-1)+' more':''):'';
+  const T={st:(stopPos&&stopPos.name)||'Your stop',end:(typeof OFF!=='undefined'&&OFF.name)||((IS.bus||[])[0]&&IS.bus[0].head?shortHead(IS.bus[0].head):'')||'Town',
+    det:!!det,dl:det?netPlace(det.pl):'',rt:det?((det.rs&&det.rs[0])||det.r||''):'',cl:!!cl,sk:sk?(pl||'Stop skipped'):'',when:det?(det.live?'now':'from '+det.tm):''};
+  TRIP.d=T;setTimeout(tripDraw,0);setTimeout(tripDraw,400);
+  return '<div class="stc trip"><div class="trh"><span>'+esc(sub)+'</span><b>'+esc(head)+'</b></div><div class="tln" role="img" aria-label="'+esc(head+'. '+(T.dl?'Detour around '+T.dl+'. ':'')+(T.sk?T.sk+' not stopping. ':''))+'"></div>'+
+    '<div class="trf"><span>'+esc(det?(det.x||''):cl?(cl.x||''):'')+'</span>'+(foot?'<span class="trn">'+esc(foot)+'</span>':'')+'</div></div>'}
+/* the line, drawn at the host's real size (crisp, never scaled): a thick route line with a dark casing, the detour leaving and
+   rejoining at 45° with rounded bends and the route's shield on it, a struck-out skipped stop, your stop as a ring, a terminus bar */
+const TRIP={d:null};
+function tripPath(P,r){let d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);for(let i=1;i<P.length-1;i++){const[a,b,c]=[P[i-1],P[i],P[i+1]],l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),q=Math.min(r,l1/2,l2/2);
+    d+=' L'+(b[0]+(a[0]-b[0])*q/l1).toFixed(1)+' '+(b[1]+(a[1]-b[1])*q/l1).toFixed(1)+' Q'+b[0].toFixed(1)+' '+b[1].toFixed(1)+' '+(b[0]+(c[0]-b[0])*q/l2).toFixed(1)+' '+(b[1]+(c[1]-b[1])*q/l2).toFixed(1)}
+  return d+' L'+P[P.length-1][0].toFixed(1)+' '+P[P.length-1][1].toFixed(1)}
+function tripDraw(){const h=document.querySelector('#tmo .fi:not(.out) .tln'),T=TRIP.d;if(!h||!T)return;const W=Math.round(h.clientWidth),H=Math.round(h.clientHeight);if(W<120||H<40)return;
+  const k=W+'x'+H+JSON.stringify(T);if(h.dataset.k===k)return;h.dataset.k=k;
+  const sm=H<110,lw=sm?8:10,fs=sm?14:16,sub=sm?13:14,L=sm?22:30,R=W-(sm?24:34),ty=sm?Math.round(H*.42):Math.round(H*.5),BL='#3B82D6',EM='#E8650F',EL='#FFB27A',NV='#0B2251',o=[];
+  const tx=(x,y,t,a,f,w,c,dec)=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+a+'" font-size="'+f+'" font-weight="'+w+'" fill="'+c+'"'+(dec?' text-decoration="line-through"':'')+'>'+esc(t)+'</text>';
+  const line=(a,b,c,w)=>'<path d="M'+a+' '+ty+' H'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/>';
+  o.push(line(L,R,NV,lw+8));
+  if(T.det){const xa=L+(R-L)*.3,xb=L+(R-L)*.62,off=sm?Math.min(22,ty-8):Math.min(46,ty-34),P=[[xa-off*.2,ty],[xa+off*.8,ty-off],[xb-off*.8,ty-off],[xb+off*.2,ty]],d=tripPath(P,sm?10:14);
+    o.push(line(L,xa,BL,lw),line(xb,R,BL,lw),'<path d="M'+xa+' '+ty+' H'+xb+'" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>',
+      '<path d="'+d+'" stroke="'+NV+'" stroke-width="'+(lw+8)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="'+d+'" stroke="'+EM+'" stroke-width="'+lw+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+      '<circle cx="'+xa+'" cy="'+ty+'" r="'+lw*.42+'" fill="#fff"/><circle cx="'+xb+'" cy="'+ty+'" r="'+lw*.42+'" fill="#fff"/>');
+    const mx=(xa+xb)/2,sf=sm?11:13,sw=String(T.rt).length*sf*.66+12;
+    if(T.rt)o.push('<rect x="'+(mx-sw/2).toFixed(1)+'" y="'+(ty-off-sf*.85).toFixed(1)+'" width="'+sw.toFixed(1)+'" height="'+(sf*1.7).toFixed(1)+'" rx="5" fill="#fff" stroke="'+NV+'" stroke-width="3"/>'+tx(mx,ty-off+sf*.36,T.rt,'middle',sf,800,'#03192e'));
+    if(!sm){o.push(tx(mx,ty-off-26,'Detour'+(T.dl?' around '+T.dl:''),'middle',fs,700,EL));}}
+  else o.push(line(L,R,BL,lw));
+  if(T.sk){const xs=L+(R-L)*(T.det?.8:.55),up=!!T.det;
+    o.push('<circle cx="'+xs+'" cy="'+ty+'" r="'+lw*.95+'" fill="'+NV+'" stroke="'+EM+'" stroke-width="3.5"/><path d="M'+(xs-lw*.5)+' '+(ty+lw*.5)+' L'+(xs+lw*.5)+' '+(ty-lw*.5)+'" stroke="'+EM+'" stroke-width="3" stroke-linecap="round"/>');
+    if(!sm||!T.det)o.push(tx(xs,up?ty-24:ty+(sm?26:34),T.sk,'middle',sm?13:fs,700,'#fff',1));
+    if(!sm&&!up)o.push(tx(xs,ty+53,'not stopping','middle',sub,500,EL))}
+  if(T.cl)o.push('<circle cx="'+L+'" cy="'+ty+'" r="'+lw*1.25+'" fill="'+NV+'" stroke="'+EM+'" stroke-width="4"/><path d="M'+(L-6)+' '+(ty-6)+' L'+(L+6)+' '+(ty+6)+' M'+(L+6)+' '+(ty-6)+' L'+(L-6)+' '+(ty+6)+'" stroke="'+EM+'" stroke-width="3" stroke-linecap="round"/>');
+  else o.push('<circle cx="'+L+'" cy="'+ty+'" r="'+lw*1.25+'" fill="#fff" stroke="'+BL+'" stroke-width="5"/><circle cx="'+L+'" cy="'+ty+'" r="'+lw*.42+'" fill="'+BL+'"/>');
+  o.push('<rect x="'+(R-3)+'" y="'+(ty-lw*1.4)+'" width="8" height="'+lw*2.8+'" rx="4" fill="#fff"/>');
+  const ly=ty+(sm?26:34),half=(R-L)*.45,cut=(t,px)=>{t=String(t);const n=Math.max(6,Math.floor(px/(fs*.58)));return t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,'')+'…':t};
+  o.push(tx(L-(sm?10:12),ly,cut(T.st,half),'start',fs,700,'#fff',T.cl));
+  if(!sm&&!T.cl&&ly+21<H)o.push(tx(L-12,ly+19,'your stop','start',sub,500,'rgba(255,255,255,.6)'));
+  o.push(tx(R+6,ly,cut(T.end,half),'end',fs,700,'#fff'));
+  h.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+o.join('')+'</svg>'}
+addEventListener('resize',()=>requestAnimationFrame(()=>{netFit();tripDraw()}));
 function binPage(b){if(!b)return '';
   const P={tonight:['#132a4a','#2c2a66'],early:['#b4580c','#e8862a'],today:['#155c3a','#1f8a52']}[b.when];stBg(P[0]+'f4',P[1]+'e6');
   const h=b.when==='tonight'?'Bin night':'Bins today',big=b.when==='tonight'?'Tonight':b.when==='early'?'Out by 7am':'Collection day';

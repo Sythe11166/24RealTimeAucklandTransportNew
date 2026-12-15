@@ -143,8 +143,9 @@ async function busAlerts(want){
     if(ap.length&&!ap.some(p=>(!+p.start||+p.start*1e3<=nw2)&&(!+p.end||+p.end*1e3>=nw2))){
       /* not on yet: network watch keeps the ones for your routes or stop that start within a week */
       const nx=ap.map(p=>({f:+p.start*1e3,t:+p.end*1e3||0})).filter(p=>p.f>nw2&&p.f<nw2+7*864e5).sort((x,y)=>x.f-y.f)[0];
-      if(rel&&nx&&!plan.some(z=>z.h===h.text))plan.push({h:h.text,d:dd&&dd.text||'',rt,f:nx.f,t:nx.t});return}
-    if(all.some(z=>z.h===h.text))return;all.push({h:h.text,d:dd&&dd.text||'',rel,rt})});
+      const ms=ie.some(x=>x.stop_id&&String(x.stop_id).split('-')[0]===base);
+      if(rel&&nx&&!plan.some(z=>z.h===h.text))plan.push({h:h.text,d:dd&&dd.text||'',rt,f:nx.f,t:nx.t,ms});return}
+    if(all.some(z=>z.h===h.text))return;all.push({h:h.text,d:dd&&dd.text||'',rel,rt,ms:ie.some(x=>x.stop_id&&String(x.stop_id).split('-')[0]===base)})});
   NWX.plan=plan.sort((x,y)=>x.f-y.f).slice(0,6);
   IS.alAll=all.sort((x,y)=>y.rel-x.rel).slice(0,20);D['service alerts']=all.length+' on the network, '+all.filter(a=>a.rel).length+' for you';tmRender();
   const fresh=all.filter(a=>a.rel).find(a=>!SEEN.has(a.h));all.filter(a=>a.rel).forEach(a=>SEEN.add(a.h));if(fresh)notify('al-'+hash(fresh.h),{ic:'⚠️',g:GR.alert,t:'Service alert',b:fresh.h.slice(0,150)},{pri:1,cool:24*HR,ms:11000})}
@@ -262,7 +263,9 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
      Say it the way you'd tell someone: "Detour on 24B" / "New Windsor Rd", your routes only (never AT's whole list), and no tag
      chip when the title already says what kind of change it is (user, 13 Dec 2026) */
   const want=String(cfg().routes||'').split(',').map(z=>z.trim().toUpperCase()).filter(Boolean);
-  NWX.plan.forEach(x=>{const d=new Date(x.f),ds=F5.format(d),tm=hmt(x.f/1000).replace(':00',''),h=String(x.h).replace(/\s+/g,' ').trim(),i=h.indexOf(':');
+  /* alerts already on now for your routes or stop join the planned ones (15 Dec 2026: the trip line shows a detour that is on right now) */
+  const now0=Date.now(),PL=[...(IS.alAll||[]).filter(a=>a.rel&&!NWX.plan.some(p=>p.h===a.h)).map(a=>({h:a.h,rt:a.rt,f:now0,live:1,ms:a.ms})),...NWX.plan];
+  PL.forEach(x=>{const d=new Date(x.f),ds=F5.format(d),tm=hmt(x.f/1000).replace(':00',''),h=String(x.h).replace(/\s+/g,' ').trim(),i=h.indexOf(':');
     const tag=/detour|divert/i.test(h)?'Detour':/will not stop|stop (is )?closed|stop closure|not be served|stops? skipped/i.test(h)?'Stop closed':/cancel/i.test(h)?'Cancelled':/road ?works|construction/i.test(h)?'Roadworks':'Disruption';
     const rt=(x.rt||[]).map(z=>String(z).toUpperCase()),inH=[...new Set((h.match(/\b\d{1,3}[A-Z]{0,2}\b/g)||[]).map(z=>z.toUpperCase()))],all=[...new Set([...rt,...inH])];
     const mine=all.filter(z=>want.includes(z)),R=(mine.length?mine:rt).slice(0,2),rl=R.join(' and ');
@@ -274,6 +277,6 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
     const generic=!head||/^(detour|detours|stops? skipped|stop closed|stop closure|disruption|service (change|disruption)|cancell?ations?|road ?works|planned works|notice)$/i.test(head);
     const ti=generic?(head||tag)+(rl?' on '+rl:''):head.length>48?head.slice(0,46).replace(/\s+\S*$/,'')+'…':head;
     const xx=rest||(generic?'':'Affects '+rl);
-    out.push({k:'al',kd:tag,tag:generic?'':tag,r:R[0]||'',ti,x:xx.length>60?xx.slice(0,58).replace(/\s+\S*$/,'')+'…':xx,t:h,w:one(ds)+', '+tm,...badge(ds),tm,at:x.f})});
+    out.push({k:'al',kd:tag,tag:generic?'':tag,r:R[0]||'',rs:R,ti,x:xx.length>60?xx.slice(0,58).replace(/\s+\S*$/,'')+'…':xx,t:h,w:x.live?'Now':one(ds)+', '+tm,...badge(ds),tm:x.live?'now':tm,at:x.f,ms:x.ms?1:0,pl:rest,live:x.live?1:0})});
   return out.sort((a,b)=>a.at-b.at).slice(0,4)}
 setTimeout(()=>{netCheck();every(30*6e4,()=>netCheck())},45000);

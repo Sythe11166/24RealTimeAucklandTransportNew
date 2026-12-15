@@ -43,3 +43,7 @@ Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS desig
 - Smart stack additions dropped (owner).
 - Card switches in Settings › Valorant (team colours, round by round, MVP, head to head, form, world rank, best map); best map from VLR team stats.
 - iPhone widget "GlanceOS Valorant" (Claude widget, artifact https://claude.ai/artifact/SfByCBJAjkE9hJowzdSDjT): medium = status + tournament, logos, live map rounds with series pips, map pills with the map winner's logo and score; small = map list; large = board + maps; Lock Screen circle/rectangle/line. Favourite fixed to Sentinels in the code. Reloads every 15 min (iOS decides).
+
+## 15 Dec 2026 (late) · Your routes = A stop flag + B trip line
+- Owner rejected round 1 (route lines / LED sign / calm list) and asked for A (stop flag) and B (trip line, developed: canvas board "B · trip line, developed").
+- iPad stack: B (`tripPage`, `.trip`) shows first when a detour, a skipped stop or your stop's closure is in the next 20 h; A (`netPage`, `.net2`) always follows. Pocket's "Your routes" = A (flag header + sentences, no date badges).

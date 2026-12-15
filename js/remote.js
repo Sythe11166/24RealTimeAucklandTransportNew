@@ -154,8 +154,13 @@ function tripCard(){const R=wxRows();if(!R.length)return D.err.wx?'<div class="c
     '<p class="tr-adv">'+I[ai].replace('<svg','<svg class="ai'+(ai==='sun'?' dry':'')+'"')+'<span>'+esc(at)+'</span></p>'+
     '<div class="tr-hrs" style="--n:'+rows.length+'">'+rows.map(r=>'<div'+(r===main?' class="on"':'')+'><em>'+esc(Math.abs(r.at-Date.now())<18e5&&pl.k==='out'?'Now':fmtT(r.at))+'</em>'+wi(r.k,r.d)+'<b class="num">'+r.t+'°</b><small>'+(r.p>=20?r.p+'%':'&nbsp;')+'</small></div>').join('')+'</div>'+
     (back?'<p class="tr-back">'+I.house+'<span>Coming home at '+esc(fmtT(pl.back))+': <b>'+back.t+'°</b>, '+esc(back.lab.toLowerCase())+(back.p>=30?' ('+back.p+'% chance)':'')+'</span></p>':'')+'</article>'}
+/* Your routes (15 Dec 2026, the iPad's stop flag): your stop as its blue AT flag with your routes as tiles, then each change as
+   one plain sentence and when. No date badges (the time used to spill out of them) */
 function routesCard(){const L=PK&&PK.nt;if(!L||!L.length)return'';
-  return '<h2 class="sh">Your routes<small>Next 7 days</small></h2><div class="list">'+L.slice(0,3).map(x=>'<div class="row"><span class="rd'+(x.k==='al'?' al':'')+'">'+(x.k==='al'?I.warn:I.bus)+'</span><div class="rx"><b>'+esc(x.ti)+'</b><small>'+esc(x.x)+'</small></div><span class="cal'+(x.k==='al'?' al':'')+'"><i>'+esc(x.b||'')+'</i><b class="num">'+esc(x.n||'')+'</b><em>'+esc(x.tm||x.m||'')+'</em></span></div>').join('')+'</div>'}
+  const R=[...new Set(L.map(x=>String(x.r||'').toUpperCase()).filter(Boolean))].slice(0,3),st=PK.bus&&PK.bus.st||'Your stop';
+  const when=x=>x.k==='al'?[x.b,x.tm].filter(Boolean).join(' '):[x.b,[x.n,x.m].filter(Boolean).join(' ')].filter(Boolean).join(' ');
+  return '<h2 class="sh">Your routes<small>Next 7 days</small></h2><div class="card rtc"><div class="rtfl"><span class="rtbu">'+I.bus+'</span><b>'+esc(st)+'</b><span class="rtts">'+R.map(t=>'<i>'+esc(t)+'</i>').join('')+'</span></div>'+
+    L.slice(0,3).map(x=>'<div class="rtr '+(x.k==='al'?'al':'tt')+'"><i></i><div><b>'+esc(x.ti)+'</b><small>'+esc([when(x),x.x].filter(Boolean).join(' · '))+'</small></div></div>').join('')+'</div>'}
 function binsCard(){const b=PK&&PK.bins;if(!b||!b.n||!b.n.length||!/tonight|today/i.test(b.w||''))return'';
   return '<div class="banner">'+I.bin+'<div><b>Bins out '+esc(b.w)+'</b><small>'+esc(b.n.join(', '))+'</small></div></div>'}
 function storyRow(x,big){const im=imgFor(x);return '<button type="button" class="story'+(big?' big':'')+'" data-story="'+esc(x.id)+'">'+

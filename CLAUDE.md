@@ -99,6 +99,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 shots.py [ipad\|pocket]` | **Screenshot tests (Cycle 6).** 15 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, late, vlive, vwide, away = `daywork`, Settings at 1188×863, day in portrait) + the Pocket 2 screens at 402 wide (iPhone 17), compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
 | `python3 pocket_logic.py` | Pocket's favourite-team and time rules in a **UTC** browser (today/yesterday by Auckland date, finish time, live/next/result, starting soon, trip times, a forecast that doesn't cover the hours); must print `pocket logic ok` |
 | `python3 vfuzz.py`, `python3 pocket_fuzz.py` | Valorant data stress tests (15 Dec 2026): 27 broken/odd valorant.json files through the real data path, every card page drawn; no errors, no undefined/NaN, nothing clipped. Must print `vfuzz ok` / `pocket fuzz ok` |
+| `python3 routes.py` | Your routes cards (stop flag + trip line), 4 cases at 1188, tall and short; no clipping or touching labels; must print `routes ok` |
 | `python3 stale.py` | Stale state: every card made stale at 1188×863 and portrait, labels present, no clipping; must print `stale ok` |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import, and `TRUNC` (text cut by an ellipsis/clamp or squashed below its line; `now_moments.py` prints it as `CUT [...]`: only designed one-line fallbacks should appear).
 - Checking the data branch: `git fetch origin +refs/heads/data:refs/remotes/origin/data` (it is force-pushed; a plain fetch can leave a stale copy) or `gh api repos/<owner>/<repo>/branches/data`.
@@ -157,6 +158,9 @@ Read this first. It replaces re-reading old chats.
 - Settings › Valorant switches (`.vopt`, LS, all on by default, `VO(k)`): `vcol` team colours, `vrd` round by round, `vmvp` MVP, `vh2h`, `vform`, `vrank`, `vbest`.
 - Best map: the loop reads each shown team's VLR stats page (`fetchTeamMaps`, 2 a run, once a day per team) into `teams[n].mp` [{n,w,l,w9,l9}] (all time + last 90 days from match rows); `nvBest()` prefers 90 days with 3+ maps, else all time with 10+. Log line `team maps <team> | …`.
 - Tests: `vpages.py` (every page at 1188×863, tap → wide view, swipe, favourite auto-wide; must print `vpages ok`; `ONLY=case`).
+
+## Your routes (15 Dec 2026, owner picked A + B)
+- A stop flag `netPage` (`.net2`, classes `rt*`): blue AT flag with your stop and route tiles (orange tag = changes), sentences from `netSent`. B trip line `tripPage` + `tripDraw()` (`.trip .tln`): SVG drawn at the host's real size: route line with casing, detour leaving/rejoining at 45° with the route shield, struck skipped stop, your stop ring (crossed when closed), terminus bar. Picked by `tripPick` (alert in the next 20 h). netItems now includes alerts already on (`live`), `ms` (names your stop), `pl` (place text). Old `.stc.net` CSS is dead. Test `routes.py` must print `routes ok`.
 
 ## Valorant data hygiene (15 Dec 2026)
 - `MC()` (valorant.js, called from `MT`) cleans each match as it arrives; Pocket has `vClean()`. A finished non-VCT result keeps only finished maps that add up to the series score (scripts/valorant.mjs).
