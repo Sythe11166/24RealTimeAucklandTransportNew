@@ -50,6 +50,9 @@ for (const [key, info] of Object.entries(ch)) {
       if (t.includes('<entry>')) { x = t; break; }
       console.log('videos: feed', r.status, u.includes('playlist') ? '(long-form)' : '(channel)', t ? 'had no entries' : '');
     }
+    // YouTube sometimes refuses a feed for a while (503). Keep the videos already known for this channel instead of
+    // dropping them (14 Dec 2026: the list drained to none and the iPad fell back to a days-old copy)
+    if (!x) { const k = old.v.filter(v => v.ch === info.n && Date.now() - v.ts <= 7 * 864e5); out.push(...k); console.log('videos: kept', k.length, 'known from', info.n); continue; }
     for (const m of [...x.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].slice(0, 5)) {
       const e = m[1], id = (e.match(/<yt:videoId>([^<]+)/) || [])[1]; if (!id) continue;
       const ts = Date.parse((e.match(/<published>([^<]+)/) || [])[1] || ''); if (!ts || Date.now() - ts > 7 * 864e5) continue;
@@ -68,7 +71,7 @@ for (const [key, info] of Object.entries(ch)) {
       out.push({ id, t: dec((e.match(/<title>([^<]*)/) || [])[1]), ch: info.n, av: info.av, ts, th, g: GRP[key] || 'main', ...(c ? { c } : {}) });
       console.log('videos: new', info.n, '·', id);
     }
-  } catch (e) { console.log('videos: feed failed', key, e.message); }
+  } catch (e) { const k = old.v.filter(v => v.ch === info.n && Date.now() - v.ts <= 7 * 864e5 && !out.some(o => o.id === v.id)); out.push(...k); console.log('videos: feed failed', key, e.message, '· kept', k.length); }
 }
 out.sort((a, b) => b.ts - a.ts);
 // the newest 8 of each group, so the daily clips never push the weekly transit videos out
