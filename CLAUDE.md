@@ -149,6 +149,15 @@ Read this first. It replaces re-reading old chats.
 - Data freshness: page fetches `DATA+'x.json?t=<bucket>'` (raw.githubusercontent max-age 300). Valorant change check uses the ETag or the file's first 48 chars (its `updated` time).
 - Stop out of the public file (done 12 Dec 2026): `GOS.stop` default is empty; with no stop the bus card and Leave now say "Add your stop". Tests use the fake stop 1234 "Test Street". The old stop is still in git history (user offered a history rewrite).
 
+## Valorant overhaul (15 Dec 2026, owner picked B + A)
+- No ≡ menu (`#vgm` hidden, `vgMenuBtn`/`vgMenuGap` are no-ops; the sheet code `#vgs`/nav* is unreachable but kept). The map strip runs the full width.
+- Pages: tap = next page, swipe sideways = next/previous (`VG.sw`; a page swipe never puts the Now lead away while the card has 2+ pages). Tap on a live match (`data-lid`) or a result with maps (`data-rid`) still opens the wide view (`TK`); a favourite's live match opens it by itself. Named dots `vgDots()`/`VGL`: this page's name left, next page's right (`#vgd.nm`).
+- Countdown `nvNext` (`.nvnx2`): tournament on top (`evFull`), countdown centred with the day under it (`.nvwhen`), stage + Bo, then head to head or "First time these two meet" (only when `fz`: the match page was read and listed no meeting). Under an hour min:sec (`vgSec` every second, only while on screen) and an orange start time; more than 48 h out the date leads (`.nvday`).
+- Your team `nvFav` one team = poster (`.nvpost2`: `.nvpl` logo bleeding from the left inside a clipping layer so `vgFit` doesn't shrink the text, `.nvpc` eyebrow, name, rank · W–L, then Live/Next/Last/Best map/Form rows). Several teams: open rows with a team-colour bar.
+- Settings › Valorant switches (`.vopt`, LS, all on by default, `VO(k)`): `vcol` team colours, `vrd` round by round, `vmvp` MVP, `vh2h`, `vform`, `vrank`, `vbest`.
+- Best map: the loop reads each shown team's VLR stats page (`fetchTeamMaps`, 2 a run, once a day per team) into `teams[n].mp` [{n,w,l,w9,l9}] (all time + last 90 days from match rows); `nvBest()` prefers 90 days with 3+ maps, else all time with 10+. Log line `team maps <team> | …`.
+- Tests: `vpages.py` (every page at 1188×863, tap → wide view, swipe, favourite auto-wide; must print `vpages ok`; `ONLY=case`).
+
 ## Valorant data hygiene (15 Dec 2026)
 - `MC()` (valorant.js, called from `MT`) cleans each match as it arrives; Pocket has `vClean()`. A finished non-VCT result keeps only finished maps that add up to the series score (scripts/valorant.mjs).
 - Sun tile = sun path (`tlSun`, `.snarc .snl`).

@@ -141,7 +141,7 @@ function nowToast(card,t){let e=card.querySelector('.ntst');if(!e){e=document.cr
       nowToast(g.c,on?'Unpinned':'Pinned for an hour');safe('Now',nowApply)},600)}},{passive:true});
   addEventListener('pointermove',e=>{if(g&&!g.held&&Math.hypot(e.clientX-g.x,e.clientY-g.y)>12)clearTimeout(g.tm)},{passive:true});
   addEventListener('pointerup',e=>{if(!g)return;clearTimeout(g.tm);const dx=e.clientX-g.x,dy=e.clientY-g.y,m=$('app');
-    if(!g.held&&Math.abs(dx)>90&&Math.abs(dy)<60&&m.dataset.lead===g.l){if(NOW.pin&&NOW.pin.l===g.l)NOW.pin=null;NOW.skip={l:g.l,u:Date.now()+18e5};nowToast(g.c,'Back in 30 minutes');setTimeout(()=>safe('Now',nowApply),500);g.sw=1}
+    if(!g.held&&Math.abs(dx)>90&&Math.abs(dy)<60&&m.dataset.lead===g.l&&!(g.l==='vg'&&RT.vg&&RT.vg.items.length>1&&!TK.on)){if(NOW.pin&&NOW.pin.l===g.l)NOW.pin=null;NOW.skip={l:g.l,u:Date.now()+18e5};nowToast(g.c,'Back in 30 minutes');setTimeout(()=>safe('Now',nowApply),500);g.sw=1}
     const h=g.held||g.sw;g=null;if(h){const k=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',k,{capture:true,once:true});setTimeout(()=>removeEventListener('click',k,{capture:true}),400)}},{passive:true});
   addEventListener('pointercancel',()=>{if(g)clearTimeout(g.tm);g=null},{passive:true});
 })();
