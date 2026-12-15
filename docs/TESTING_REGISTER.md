@@ -42,3 +42,4 @@ What each check proves, what it can't, and the latest results. Commands run in `
 - GitHub Pages deploys (Actions status).
 - Silas's route check against real AT on the PC (13 Dec), and his log of real voice commands.
 - **Not verified live by Claude:** the iPad's AT, Finnhub and Spotify calls; Open-Meteo from the phone; ntfy.sh with the real pairing. These are checked by the owner's use and the iPad's Diagnostics screen.
+| 15 Dec 2026 | yt.mjs with a mocked YouTube answering 503 to everything: keeps 2 recent known videos, drops the 9-day-old one (mock) | Settings rain text: err.py [], shots ipad 0 changed | Mockup boards: render-checked in Chromium, 0 overflows |
