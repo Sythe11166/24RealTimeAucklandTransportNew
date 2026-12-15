@@ -37,3 +37,9 @@ Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS desig
 - Sun tile: owner picked A (sun path). Built: arc from sunrise to sunset, sun at its place now, both times below, countdown under the big time; at night the arc waits empty with the sun under the horizon; a vertical shade under day/dawn skies keeps the labels readable.
 - Settings: panel min(1040px,94vw) × min(800px,90vh); help text 15 px gray-400; 20 help paragraphs shortened (Pocket's was out of date). Native time inputs left as they are (Safari shows the iPad's own format).
 - Mockups awaiting the owner (canvas): countdown states (centred, tournament on top, first meeting / rematch / soon / days away / TBD), removing the menu (A labels / B tap+swipe, recommended / C one smart page), your team without boxes (A poster / B form line / C mirrored, recommended), more Valorant settings, next day off (A calendar page recommended), Valorant news (A patch poster recommended), iPhone medium widget (live, next, final, tinted).
+
+## 15 Dec 2026 (night) · Valorant overhaul built
+- Owner picked B (no menu: tap/swipe, named dots) and A (poster team page); map strip kept and stretched full width; tap on live/result still opens the wide view; favourite matches open it by themselves. Countdown built as mocked (tournament on top, all states; the TBD-opponent state is not built: the data loop drops TBD matches).
+- Smart stack additions dropped (owner).
+- Card switches in Settings › Valorant (team colours, round by round, MVP, head to head, form, world rank, best map); best map from VLR team stats.
+- iPhone widget "GlanceOS Valorant" (Claude widget, artifact https://claude.ai/artifact/SfByCBJAjkE9hJowzdSDjT): medium = status + tournament, logos, live map rounds with series pips, map pills with the map winner's logo and score; small = map list; large = board + maps; Lock Screen circle/rectangle/line. Favourite fixed to Sentinels in the code. Reloads every 15 min (iOS decides).

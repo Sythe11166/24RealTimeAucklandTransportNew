@@ -25,3 +25,5 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - Web pages can't read the iPad's temperature or battery. The Heat check measures the dashboard's own script work, its longest stall and forever-running animations; Safari's drawing and the screen itself aren't counted directly.
 - Valorant start times can differ by up to 30 min from VLR's match page text (ISS-028); not verifiable from the build machine (vlr.gg is blocked there).
 - The data loop no longer reads team map stats (cut 11 Dec), so "best map" ideas need it back for favourites only.
+- iPhone widget: scores can lag 15–60 min (iOS decides reloads); the favourite team is fixed in the widget code (Sentinels); a Bo5's 4th and 5th map pills don't all fit on medium (3 shown around the live map; large lists all).
+- Countdown's "opponent not decided" state isn't shown: the data loop drops TBD matches.
