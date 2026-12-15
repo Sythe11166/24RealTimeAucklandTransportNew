@@ -501,12 +501,39 @@ async function fetchTeam(name, path) {
   t.rs = t.rs.slice(0, 5);
   return t;
 }
+// each team's map record (owner, 15 Dec 2026: "best map" on the countdown and the team page). VLR's team stats page lists every
+// map as a row "Bind (94) … 66% 62 32" followed by one row per match on it ("2026/12/12 G2 Esports 13/10 …"). We keep the
+// all-time W/L and the last 90 days (from the match rows). Heavy page (~400 KB): at most 2 a run, each team once a day.
+async function fetchTeamMaps(path) {
+  const m = /^\/team\/(\d+)\/([^/?#]+)/.exec(path || ''); if (!m) return null;
+  const $ = cheerio.load(await get('/team/stats/' + m[1] + '/' + m[2] + '/'));
+  const out = {}, cut = Date.now() - 90 * 864e5; let cur = null;
+  $('tr').each((_, tr) => {
+    const cells = $(tr).find('td').map((_, td) => txt($(td))).get(); if (!cells.length) return;
+    const head = /^([A-Z][A-Za-z]+)\s*\((\d+)\)$/.exec(cells[0]);
+    if (head) { const i = cells.findIndex(c => /^\d+%$/.test(c)); cur = out[head[1]] = { n: head[1], w: i > 0 ? num(cells[i + 1]) || 0 : 0, l: i > 0 ? num(cells[i + 2]) || 0 : 0, w9: 0, l9: 0 }; return; }
+    if (!cur) return;
+    const row = cells.join(' '), d = /(\d{4})\/(\d{2})\/(\d{2})/.exec(row), sc = d && /\b(\d{1,2})\/(\d{1,2})\b/.exec(row.slice(d.index + d[0].length));
+    if (!d || !sc) return; const t = Date.parse(d[1] + '-' + d[2] + '-' + d[3] + 'T12:00:00Z'); if (!(t >= cut)) return;
+    const a = +sc[1], b = +sc[2]; if (a === b || Math.max(a, b) < 13) return; a > b ? cur.w9++ : cur.l9++;
+  });
+  return Object.values(out).filter(x => x.w + x.l > 0).sort((x, y) => (y.w + y.l) - (x.w + x.l)).slice(0, 12);
+}
+const oldTeamMaps = Object.fromEntries(Object.entries(teams).filter(([, t]) => t && t.mp).map(([k, t]) => [k, { mp: t.mp, mpa: t.mpa }]));
 let tn = 0;
 for (const n of wantTeams.filter(staleTeam).sort((x, y) => (liveTeams.has(y) ? 1 : 0) - (liveTeams.has(x) ? 1 : 0))) {
   if (tn >= 5) break; tn++;
   try { await sleep(900); teams[n] = await fetchTeam(n, TID[n]); console.log('team', n, '| rank:', teams[n].rk ? '#' + teams[n].rk.n + ' ' + teams[n].rk.rg : 'none', '| roster', teams[n].ro.length, '| results', teams[n].rs.length, '| maps', (teams[n].mp || []).length); }
   catch (e) { console.log('team skipped:', n, e.message); }
 }
+{ let mn = 0;
+  for (const n of wantTeams.filter(n => teams[n]).sort((x, y) => (teams[x].mpa || 0) - (teams[y].mpa || 0))) {
+    const was = oldTeamMaps[n]; if (was && !teams[n].mp) { teams[n].mp = was.mp; teams[n].mpa = was.mpa; }
+    if (mn >= 2 || Date.now() - (teams[n].mpa || 0) < 24 * 36e5) continue; mn++;
+    try { await sleep(900); const mp = await fetchTeamMaps(TID[n]); if (mp) { teams[n].mp = mp; teams[n].mpa = Date.now(); }
+      console.log('team maps', n, '|', (mp || []).map(x => x.n + ' ' + x.w + '-' + x.l + ' (90d ' + x.w9 + '-' + x.l9 + ')').slice(0, 4).join(', ') || 'none found'); }
+    catch (e) { console.log('team maps skipped:', n, e.message); teams[n].mpa = Date.now() - 18 * 36e5; }
+  } }
 const keepTeams = new Set([...live, ...upcoming, ...results].flatMap(m => [m.a, m.b]));
 for (const k of Object.keys(teams)) if (!keepTeams.has(k)) delete teams[k];
 for (const k of Object.keys(TID)) if (!keepTeams.has(k)) delete TID[k];
