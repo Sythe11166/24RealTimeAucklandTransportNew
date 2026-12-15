@@ -67,7 +67,7 @@
         <h1 class="st-lt">Connections</h1>
         <div class="st-g"><label class="st-row"><span class="st-l">AT API key</span><input id="k1" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Required"></label>
         <label class="st-row"><span class="st-l">Finnhub key</span><input id="k3" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Optional"></label></div>
-        <p class="st-f">The AT key (free from dev-portal.at.govt.nz) powers bus times. The Finnhub key (free from finnhub.io) powers the VOO and VEU stock pill. Keys stay on this iPad and are only sent to the service they belong to.</p>
+        <p class="st-f">Free keys: AT (dev-portal.at.govt.nz) for buses, Finnhub (finnhub.io) for stocks. They stay on this iPad and go only to their own service.</p>
         <p class="st-f st-sh">Spotify</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Client ID</span><input id="k23" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="from developer.spotify.com"></label>
         <div class="st-row"><span class="st-l" id="spst">Not connected</span><span><button type="button" class="st-btn" id="spgo">Connect</button> <button type="button" class="st-btn" id="spno">Disconnect</button></span></div></div>
@@ -79,7 +79,7 @@
         <label class="st-row"><span class="st-l">Stop I get off at</span><input id="k31" inputmode="numeric" placeholder="Stop code"></label>
         <label class="st-row"><span class="st-l">Services</span><input id="k5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="24R, 24B"></label>
         <div class="st-row"><span class="st-l">Walk to the stop</span><span class="st-stp" data-t="k7" data-min="0" data-max="30" data-u=" min"><button type="button" data-d="-1" aria-label="Less">−</button><b></b><button type="button" data-d="1" aria-label="More">+</button></span><input id="k7" type="hidden"></div></div>
-        <p class="st-f">The walking time is taken off each bus so the island shows when to leave. The stop you get off at adds how many stops it is and when you arrive.</p>
+        <p class="st-f">Your walk is taken off each bus so the island shows when to leave. Your get-off stop adds the stops and arrival time.</p>
       </div>
       <div class="st-pane" data-p="wdg" data-t="Widgets">
         <h1 class="st-lt">Widgets</h1>
@@ -92,29 +92,29 @@
         <p class="st-f st-sh">News card</p>
         <div class="st-g"><label class="st-row"><span class="st-l">RNZ news</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="rnz"><i></i></span></label><label class="st-row"><span class="st-l">Transit news</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="tr"><i></i></span></label><label class="st-row"><span class="st-l">Valorant news and patches</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="val"><i></i></span></label>
         <div class="st-row"><span class="st-l">Each story shows for</span><span class="st-stp" data-t="rs_nw" data-min="6" data-max="60" data-u=" s"><button type="button" data-d="-2" aria-label="Shorter">−</button><b></b><button type="button" data-d="2" aria-label="Longer">+</button></span><input id="rs_nw" type="hidden"></div></div>
-        <p class="st-f">Transit news comes from Greater Auckland, RNZ and Google News (NZTA, Auckland Transport, KiwiRail, City Rail Link). Valorant news includes roster moves from VLR.gg and new game patches.</p>
+        <p class="st-f">Transit news: Greater Auckland, RNZ and Google News. Valorant news: VLR.gg roster moves and new patches.</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Quote card</span><span class="st-sw"><input type="checkbox" id="c_q"><i></i></span></label></div>
         <p class="st-f">Turn the quote off and the news card takes its space.</p>
       </div>
       <div class="st-pane" data-p="sch" data-t="Schedule">
         <h1 class="st-lt">Schedule</h1>
         <div class="st-g" id="stsch" style="padding:14px 14px 12px"></div>
-        <p class="st-f">The screen reshapes itself on this schedule: the bus card leads in the morning commute (weekdays), the smart stack fills the day and evening, and the night screen takes over overnight. A favourite team's match takes over on top of any of these.</p>
+        <p class="st-f">Weekday mornings the bus card leads, the smart stack fills the day and evening, and the night screen takes over overnight. A favourite team's match can lead at any time.</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Commute from</span><input class="st-tm" id="k12" type="time"></label><label class="st-row"><span class="st-l">Commute until</span><input class="st-tm" id="k13" type="time"></label><label class="st-row"><span class="st-l">Bus I usually catch</span><input class="st-tm" id="k30" type="time"></label></div>
-        <p class="st-f">On weekdays in this window the bus card fills the right side. Outside it, the bus card makes room for the smart stack whenever there's something to show. A service alert opens the commute layout too.</p>
+        <p class="st-f">In this window the bus card fills the right side. Outside it, it makes room for the smart stack. A service alert opens this layout too.</p>
 <div class="st-g"><label class="st-row"><span class="st-l">Night screen</span><span class="st-sw"><input type="checkbox" id="c_n"><i></i></span></label>
         <div class="st-cx" id="stncx"><div><label class="st-row"><span class="st-l">From</span><input class="st-tm" id="k8" type="time"></label><label class="st-row"><span class="st-l">Back to widgets at</span><input class="st-tm" id="k9" type="time"></label></div></div></div>
         <p class="st-f">The clock goes full screen and dim between these times. Tap the screen to bring the widgets back for 45 seconds.</p>
 <div class="st-g"><label class="st-row"><span class="st-l">Away while I'm at work</span><span class="st-sw"><input type="checkbox" id="c_aw"><i></i></span></label>
         <div class="st-cx" id="stawx"><div><label class="st-row"><span class="st-l">Back home at</span><input class="st-tm" id="k32" type="time"></label><label class="st-row"><span class="st-l">On leave until</span><input class="st-tm" id="k33" type="date"></label></div></div></div>
-        <p class="st-f">On weekdays from the end of your commute until you're back, the screen dims to a quiet clock. Tap it for the widgets, or tap "I'm home today" on a sick day. On leave, every weekday up to that date is a home day: no away screen and no morning bus lead.</p>
+        <p class="st-f">Weekdays from after your commute until you're home, the screen is a quiet clock. Tap it for the widgets, or “I'm home today” on a sick day. On leave, every weekday up to that date is a home day.</p>
       </div>
       <div class="st-pane" data-p="stk" data-t="Smart stack">
         <h1 class="st-lt">Smart stack</h1>
         
         <div class="st-g"><label class="st-row"><span class="st-l">Music playing (Spotify)</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="sp"><i></i></span></label><label class="st-row"><span class="st-l">Bin night</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="bin"><i></i></span></label><label class="st-row"><span class="st-l">Washing weather (Thursday to Sunday)</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="wash"><i></i></span></label><label class="st-row"><span class="st-l">New videos</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="yt"><i></i></span></label>
         <div class="st-row"><span class="st-l">Each card shows for</span><span class="st-stp" data-t="rs_tmo" data-min="4" data-max="60" data-u=" s"><button type="button" data-d="-2" aria-label="Shorter">−</button><b></b><button type="button" data-d="2" aria-label="Longer">+</button></span><input id="rs_tmo" type="hidden"></div></div>
-        <p class="st-f">It picks by itself: music that's playing comes first; in the morning commute the bus card fills the space; otherwise it shows whichever of the cards is useful right now. New videos come from the channels in data/yt-channels.json.</p>
+        <p class="st-f">It picks by itself: music that's playing first, the bus in the morning commute, otherwise whichever card is useful now.</p>
         <p class="st-f st-sh">Bins</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Collection day</span><select id="k20"><option value="-1">Off</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></label>
         <label class="st-row"><span class="st-l">Rubbish</span><select id="k25"><option value="1">Every week</option><option value="2">Every second week</option></select></label>
@@ -124,17 +124,17 @@
         <label class="st-row"><span class="st-l">Food scraps</span><select id="k27"><option value="0">Off</option><option value="1">Every week</option></select></label>
         <label class="st-row"><span class="st-l">Garden bin</span><select id="k28"><option value="0">Off</option><option value="2">Every second week</option><option value="4">Every 4 weeks</option></select></label>
         <label class="st-row"><span class="st-l">A garden bin day</span><input id="k29" type="date"></label></div>
-        <p class="st-f">The card shows every bin you have, with the ones going out this time in full colour. For anything that isn't weekly, pick any date it was (or will be) collected and the card works out the weeks from there.</p>
+        <p class="st-f">Bins going out this time show in full colour. For anything not weekly, pick any collection date and it works out the weeks.</p>
       </div>
       <div class="st-pane" data-p="val" data-t="Valorant">
         <h1 class="st-lt">Valorant</h1>
         <div class="st-g"><label class="st-row"><span class="st-l">Favourite teams</span><input id="k10" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Paper Rex, Fnatic"></label></div>
         <p class="st-f">Favourites show first with a star, take over the widget when they play, and lead the Valorant card. Leave empty to follow the next match.</p>
         <div class="st-g st-gs"><div class="st-seg" data-t="k11" style="--n:5"><i class="st-th"></i><button type="button" data-v="">All</button><button type="button" data-v="am">Americas</button><button type="button" data-v="em">EMEA</button><button type="button" data-v="pa">Pacific</button><button type="button" data-v="cn">China</button></div></div>
-        <p class="st-f">Live matches. A region limits Live to it plus your favourites. Upcoming and Results always show every region, and Masters and Champions are always included.</p><input id="k11" type="hidden">
+        <p class="st-f">A region limits Live to that region plus your favourites. Upcoming and Results show every region; Masters and Champions always show.</p><input id="k11" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="k14" style="--n:2"><i class="st-th"></i><button type="button" data-v="1">Focus on live</button><button type="button" data-v="0">Rotate everything</button></div></div>
         <div class="st-g st-gs"><div class="st-seg" data-t="k24" style="--n:2"><i class="st-th"></i><button type="button" data-v="vct">VCT only</button><button type="button" data-v="all">All matches</button></div></div><input id="k24" type="hidden">
-        <p class="st-f">Which matches the Valorant card shows. VCT only is the official league (Kickoff, Masters, Champions and the four regions). All matches adds Challengers, Game Changers and other tournaments to Live, Upcoming and Results; those show the score but not map-by-map detail.</p>
+        <p class="st-f">VCT only: the official league (Kickoff, Masters, Champions, the four regions). All matches adds Challengers, Game Changers and others, with scores but no map detail.</p>
         <p class="st-f">While matches are live. Focus keeps the card on the live games (about 45 seconds a page) and puts Upcoming, Results and the bracket in the menu button; anything you pick shows for a minute, then it goes back to live. Once nothing is live the card rotates through everything again.</p><input id="k14" type="hidden">
       </div>
       <div class="st-pane" data-p="nite" data-t="Night screen">
@@ -142,35 +142,35 @@
                 <div class="st-g st-gs"><div class="st-seg" data-t="c_nb" style="--n:4"><i class="st-th"></i><button type="button" data-v="25">Dimmest</button><button type="button" data-v="50">Dim</button><button type="button" data-v="75">Medium</button><button type="button" data-v="100">Bright</button></div></div>
         <p class="st-f">Night screen brightness. Everything turns warm amber so it never lights the room.</p><input id="c_nb" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_nr" style="--n:3"><i class="st-th"></i><button type="button" data-v="wx">When it’s raining</button><button type="button" data-v="on">Always</button><button type="button" data-v="off">Off</button></div></div>
-        <p class="st-f">Rain on the night screen. It’s drawn at a low frame rate to keep the iPad cool, and fades out by itself 2 hours after the night screen comes on.</p><input id="c_nr" type="hidden">
+        <p class="st-f">Rain on the night screen, drawn at a low frame rate to keep the iPad cool. Fades out 2 hours after the night screen comes on.</p><input id="c_nr" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_rs" style="--n:3"><i class="st-th"></i><button type="button" data-v="wx">With the rain</button><button type="button" data-v="on">Every night</button><button type="button" data-v="off">Off</button></div></div>
-        <p class="st-f">Rain sound: your chosen sound (Outside unless you change it), played whenever rain is showing on the night screen, or every night. It fades in over 20 seconds, gets a little louder in heavier rain, and fades out with the picture after 2 hours. The sound system sleeps when it stops.</p><input id="c_rs" type="hidden">
+        <p class="st-f">Plays your rain sound whenever rain shows on the night screen, or every night. Fades in over 20 seconds and out with the picture.</p><input id="c_rs" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_rv" style="--n:4"><i class="st-th"></i><button type="button" data-v="0">Very quiet</button><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
         <div class="st-g st-gs"><div class="st-seg" data-t="c_rt" style="--n:4"><i class="st-th"></i><button type="button" data-v="outside">Outside</button><button type="button" data-v="muffled">Muffled</button><button type="button" data-v="roof">Tin roof</button><button type="button" data-v="steady">Steady</button></div></div>
-        <p class="st-f">Which rain. Outside: rain beyond your window, heard from bed with the curtains drawn, drops tapping on the glass; made for falling asleep. Muffled: the rain, softened right down. Tin roof: drops drumming on an iron roof above the ceiling. Steady: an even, soft rain with every sharp drop smoothed out, the best for sleep. All four have the deep bass and sudden loud drops taken out, since those are what carry through walls and wake people.</p><input id="c_rt" type="hidden">
-        <p class="st-f">Rain sound volume (the iPad’s own volume still applies). iPads only let a web page start sound after a tap, so after the dashboard reloads, tap the screen once.</p><input id="c_rv" type="hidden">
+        <p class="st-f">Outside: rain beyond the window, heard from bed, made for sleep. Muffled: softened right down. Tin roof: drops on iron above the ceiling. Steady: even and soft. All have the deep bass and sudden loud drops taken out so they don't carry through walls.</p><input id="c_rt" type="hidden">
+        <p class="st-f">The iPad's own volume still applies. After a reload, tap the screen once before sound can play.</p><input id="c_rv" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_re" style="--n:4"><i class="st-th"></i><button type="button" data-v="1">After 1 hour</button><button type="button" data-v="2">2 hours</button><button type="button" data-v="3">3 hours</button><button type="button" data-v="at">At a time</button></div></div><input id="c_re" type="hidden">
         <div class="st-g" id="stret"><label class="st-row"><span class="st-l">Rain stops at</span><input class="st-tm" id="k_re" type="time"></label></div>
-        <p class="st-f">When the rain (sound and picture) fades out, counted from when the night screen comes on, or at a set time. You can also change it for just tonight from your phone, and Restart starts the timer again.</p>
+        <p class="st-f">When the rain fades out: counted from when the night screen comes on, or at a set time. Your phone can change it for tonight.</p>
         <div class="st-g"><label class="st-row"><span class="st-l">GlanceOS Pocket (your phone)</span><span class="st-sw"><input type="checkbox" id="c_rm"><i></i></span></label>
         <div class="st-cx" id="strmx"><div><div class="st-rmq" id="strmq"></div><button class="st-act" id="strms" type="button">Send the link to your phone</button><button class="st-act" id="strmn" type="button">Make a new link (old phones stop working)</button></div></div></div>
-        <p class="st-f" id="strmst" style="font-weight:600"></p><p class="st-f">Pocket is GlanceOS on your phone: when to leave and your next buses (straight from this iPad, so your AT key never leaves it), plus the rain and night-screen controls. Scan the code or send the link to your phone, open it in Safari, then Share → Add to Home Screen. Everything goes through ntfy.sh, a free relay, locked with a key only your phone and this iPad have. If the dashboard has just reloaded, the iPad needs one tap before it can play sound.</p>
+        <p class="st-f" id="strmst" style="font-weight:600"></p><p class="st-f">Pocket is GlanceOS on your phone: your trip home, news, VCT and the rain controls. Scan the code, open it in Safari, then Share → Add to Home Screen. It goes through ntfy.sh, a free relay, locked with a key only your phone and this iPad have.</p>
       </div>
       <div class="st-pane" data-p="snd" data-t="Sounds">
         <h1 class="st-lt">Sounds</h1>
-        <p class="st-f">Silence is the default. GlanceOS has only four sounds: three short cues and the rain. Every cue also shows on screen, cues never play in quiet hours (the night screen's hours), and only rain you start ever plays at night.</p>
+        <p class="st-f">Silence is the default. Every cue also shows on screen, never plays in quiet hours, and only rain you start plays at night.</p>
         <div class="st-g"><label class="st-row"><span class="st-l">Leave: your walk starts in 2 minutes</span><span class="st-sw"><input type="checkbox" id="c_sl"><i></i></span></label><label class="st-row"><span class="st-l">Heads-up: your bus is cancelled</span><span class="st-sw"><input type="checkbox" id="c_sh"><i></i></span></label><label class="st-row"><span class="st-l">Done: your phone's command arrived</span><span class="st-sw"><input type="checkbox" id="c_sd"><i></i></span></label></div>
-        <p class="st-f">Leave is two soft rising notes, on weekday mornings only. Heads-up is the same two notes falling, on weekday mornings and Sunday afternoons. Done is one muted tick. All are low and rounded, so they don't carry through walls.</p>
+        <p class="st-f">Leave: two soft rising notes, weekday mornings. Heads-up: the same notes falling, for a cancelled bus. Done: one muted tick. All low and rounded so they don't carry through walls.</p>
         <div class="st-g st-gs"><div class="st-seg" data-t="c_sv" style="--n:4"><i class="st-th"></i><button type="button" data-v="0">Very quiet</button><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
         <p class="st-f">Day volume for the cues.</p><input id="c_sv" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_sn" style="--n:4"><i class="st-th"></i><button type="button" data-v="0">Very quiet</button><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
-        <p class="st-f">Night ceiling for the rain: in quiet hours the rain never plays louder than this, whatever its own volume. For a light sleeper next door, Very quiet is the safe choice (measure from their doorway if you can: under 30 dB is the goal).</p><input id="c_sn" type="hidden">
+        <p class="st-f">Night ceiling: in quiet hours the rain never plays louder than this. Very quiet is the safe choice for a light sleeper next door.</p><input id="c_sn" type="hidden">
         <div class="st-g"><button class="st-act" id="stsnt" type="button">Play the Leave sound</button></div>
       </div>
       <div class="st-pane" data-p="pow" data-t="Power">
         <h1 class="st-lt">Power</h1>
         <div class="st-g"><label class="st-row"><span class="st-l">Dynamic mode</span><span class="st-sw"><input type="checkbox" id="c_dyn"><i></i></span></label><label class="st-row"><span class="st-l">Rain and snow effects</span><span class="st-sw"><input type="checkbox" id="c_fx"><i></i></span></label></div>
-        <p class="st-f">The dashboard runs in Eco by default: still backgrounds, calm transitions and no looping animations, so the iPad stays cool and the battery lasts. Dynamic mode adds the moving glow, looping icon animations, smoother page changes, rain and snow at full density and the seconds line under the date.</p>
+        <p class="st-f">Eco (default): still backgrounds and no looping animations, so the iPad stays cool. Dynamic adds the moving glow, looping icons, full rain and snow and the seconds line.</p>
       </div>
       <div class="st-pane" data-p="diag" data-t="Diagnostics">
         <h1 class="st-lt">Diagnostics</h1>

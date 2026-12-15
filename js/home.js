@@ -147,10 +147,16 @@ function tlRain(){if(dockAlt()==='hours'){tlHours();return}$('trn').classList.re
   tlSet('trn',tlHd('Rain',TI.rain)+'<div class="rnh">'+hero+'</div><div class="rns">'+sub+'</div><div class="rnb" style="--n:'+B.length+'">'+seg+'</div><div class="rnt"><span>Now</span><span>'+tm(B[B.length-1].t+9e5)+'</span></div>')}
 /* Sunrise / sunset: a small sky that follows the real one: blue by day, gold in the last hour, dawn colours before sunrise,
    stars and the moon at night. The sun rides its arc and sinks behind the hills. */
+// sun path (owner picked A, 15 Dec 2026): the day's arc from sunrise to sunset with the sun where it is now; at night the
+// arc waits empty with the sun just under the horizon. Redrawn once a minute (tlSet skips it when nothing changed)
 function tlSun(){const m=nowMin(),day=m>=SR&&m<SS,un=day?SS-m:m<SR?SR-m:1440-m+SR,nx=day?SS:SR,t=fmtM(nx);
   const ph=day?(un<=75?'gold':m-SR<45?'dawn':'day'):(un<=50?'dawn':'nite');
-  tlSet('tsn','<div class="sky '+ph+'"><i></i><i></i><i></i></div>'+
-    '<div class="snn">'+tlHd(day?'Sunset':'Sunrise')+'<div class="snt">'+t.replace(/(am|pm)$/,'<small>$1</small>')+'</div><div class="sns">in '+dur(un)+'</div></div>')}
+  const p=day?Math.max(0,Math.min(1,(m-SR)/Math.max(1,SS-SR))):0,q=1-p,x=4+92*p,y=q*q*32+2*p*q*(-26)+p*p*32,pc=Math.round(p*1000)/10;
+  const arc='<svg class="snarc" viewBox="0 0 100 36" aria-hidden="true"><path d="M4 32Q50 -26 96 32" pathLength="100" class="sna0"/>'+(day?'<path d="M4 32Q50 -26 96 32" pathLength="100" class="sna1" stroke-dasharray="'+pc+' 101"/>':'')+'<line x1="0" y1="32" x2="100" y2="32" class="snh"/>'
+    +'<circle cx="'+x.toFixed(1)+'" cy="'+(day?y:36).toFixed(1)+'" r="7" class="snd0"/><circle cx="'+x.toFixed(1)+'" cy="'+(day?y:36).toFixed(1)+'" r="4.2" class="snd'+(day?'':' dim')+'"/></svg>';
+  const sm=s=>s.replace(/(am|pm)$/,'<small>$1</small>');
+  tlSet('tsn','<div class="sky '+ph+'"><i></i><i></i><i></i></div>'+'<div class="snn">'+tlHd(day?'Sunset':'Sunrise')+'<div class="snt">'+sm(t)+'</div><div class="sns">in '+dur(un)+'</div>'+arc
+    +'<div class="snl"><span'+(day?'':' class="on"')+'>'+sm(fmtM(SR))+'</span><span'+(day?' class="on"':'')+'>'+sm(fmtM(SS))+'</span></div></div>')}
 /* shrink the Leave now tile's text in small steps until nothing in it is cut off or spills out */
 function lvFit(){const t=$('tlv');if(!t||!t.clientWidth||t.classList.contains('alt'))return;let k=1;t.style.setProperty('--k',1);
   const over=()=>{const r=t.getBoundingClientRect(),pr=parseFloat(getComputedStyle(t).paddingRight)||0;return t.scrollHeight>t.clientHeight+1||[...t.querySelectorAll('.lvt,.lvd,.lvd>*,.lvw1,.lvb1')].some(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>r.right-pr+1)};
