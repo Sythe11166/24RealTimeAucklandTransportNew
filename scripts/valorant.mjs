@@ -88,7 +88,13 @@ const xr = pastAll.filter(m => !m.v && !isTbd(m.a) && !isTbd(m.b) && m.sa !== ''
 // a non-VCT result keeps the map, Bo and veto it had while live (or in the last run's results), so a finished Bo1 still says "Summit · Bo1" and its rounds
 { const was = Object.fromEntries([...(old.xl || []), ...(old.xr || [])].map(m => [m.id, m]));
   for (const m of xr) { const o = was[m.id]; if (!o) continue; for (const k of ['bo', 'vt']) if (o[k] !== undefined && m[k] === undefined) m[k] = o[k];
-    if (o.mp && o.mp.length) m.mp = o.mp.filter(x => x.a != null && x.a + x.b > 0).map(x => ({ n: x.n, a: x.a, b: x.b, st: 'd' })); } }
+    // only maps that really finished (13 with the loser on 11 or less, or overtime won by 2), and only when they add up to
+    // the series score: the last live snapshot is often a few rounds short of the end (15 Dec 2026: "Bind 13-12", "Abyss 12-12")
+    if (o.mp && o.mp.length) { const fin = x => x.a != null && x.n && x.n !== 'TBD' && (Math.max(x.a, x.b) === 13 && Math.min(x.a, x.b) <= 11 || Math.max(x.a, x.b) > 13 && Math.abs(x.a - x.b) === 2);
+      const mp = o.mp.filter(fin).map(x => ({ n: x.n, a: x.a, b: x.b, st: 'd' })), wa = mp.filter(x => x.a > x.b).length, wb = mp.length - wa, sa = +m.sa, sb = +m.sb;
+      if (mp.length && (wa === sa && wb === sb || mp.length === 1 && sa >= 13 && sa === mp[0].a && sb === mp[0].b)) m.mp = mp;
+      else if (Math.max(sa, sb) >= 13 && o.mp.length === 1 && o.mp[0].n && o.mp[0].n !== 'TBD') m.mp = [{ n: o.mp[0].n, a: sa, b: sb, st: 'd' }]; // a Bo1: its header score is the map's final rounds
+      else delete m.mp; } } }
 console.log('other matches:', xl.length, 'live,', xu.length, 'upcoming,', xr.length, 'results');
 
 const live = list.filter(m => m.live).slice(0, 8).map(({ live, v, ...m }) => ({ ...m, ts: m.ts || oldTs[m.id] || null }));

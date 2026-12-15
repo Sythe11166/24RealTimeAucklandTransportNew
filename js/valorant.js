@@ -352,7 +352,16 @@ function vdFind(id){return [...VAL.liveAll,...VAL.res].find(m=>m.id===id)}
 /* 4. this week: live + every match in the next 7 days, by NZ day, favourites highlighted */
 /* 5. season standings (VCT circuit points) */
 /* 6. top players: best rating across finished maps (last 24 h, or the latest results if it's been quiet) */
-const AR=x=>Array.isArray(x)?x:[],OB=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},MT=m=>!!m&&typeof m==='object'&&typeof m.a==='string'&&typeof m.b==='string'&&!!m.a&&!!m.b;
+const AR=x=>Array.isArray(x)?x:[],OB=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},MT=m=>{if(!(!!m&&typeof m==='object'&&typeof m.a==='string'&&typeof m.b==='string'&&!!m.a&&!!m.b))return false;MC(m);return true};
+/* every match is cleaned once as it arrives (15 Dec 2026, vfuzz.py): a null map or player row used to throw inside the card's
+   draw and leave an error drawn over the last page. Strings stay strings, numbers numbers, lists lists of objects */
+const NUM=x=>x===null||x===undefined||x===''?null:isFinite(+x)?+x:null,STR=x=>typeof x==='string'?x:x==null?'':String(x),OBJ=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+function MC(m){['ev','ph','sa','sb','url','bo'].forEach(k=>{if(m[k]!=null&&typeof m[k]!=='string')m[k]=STR(m[k])});if(m.sa==null)m.sa='';if(m.sb==null)m.sb='';
+  m.ts=NUM(m.ts);if(m.et!=null)m.et=NUM(m.et);if(m.bo!=null&&!/^\d+$/.test(m.bo))delete m.bo;
+  if(m.mp!=null)m.mp=AR(m.mp).filter(OBJ).map(x=>({...x,n:STR(x.n),a:NUM(x.a),b:NUM(x.b)}));
+  if(m.sm!=null)m.sm=AR(m.sm).filter(OBJ).map(x=>({...x,n:STR(x.n),a:NUM(x.a),b:NUM(x.b),pa:AR(x.pa).filter(y=>OBJ(y)&&typeof y.n==='string'&&y.n),pb:AR(x.pb).filter(y=>OBJ(y)&&typeof y.n==='string'&&y.n)}));
+  if(m.rd!=null)m.rd=AR(m.rd).filter(Array.isArray);if(m.vt!=null)m.vt=AR(m.vt).filter(x=>Array.isArray(x)&&x.length>=3).map(x=>x.map(STR));
+  if(m.pl!=null){const pl=OBJ(m.pl)?m.pl:{},P=x=>AR(x).filter(y=>OBJ(y)&&typeof y.n==='string'&&y.n);m.pl={...pl,a:P(pl.a),b:P(pl.b)}}}
 async function valData(){
   try{
     /* ask GitHub 'has it changed?' (a tiny reply when it hasn't) and skip all the work if it hasn't */

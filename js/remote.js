@@ -109,8 +109,14 @@ const D={news:null,val:null,wx:null,at:{news:0,val:0,wx:0},err:{}};
 async function getJ(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12e3);try{const r=await fetch(u,{signal:c.signal,cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
 const bucket=m=>Math.floor(Date.now()/(m*6e4));
 async function loadNews(force){if(!force&&Date.now()-D.at.news<10*6e4)return;try{const j=await getJ(DATA+'newsimg.json?t='+bucket(5));if(j&&(j.rnz||j.tr)){D.news=j;D.at.news=Date.now();delete D.err.news;cacheSet('news',j)}}catch(e){D.err.news=1}render()}
+/* the same clean-up the iPad does (15 Dec 2026): lists are lists of real matches, maps and players are objects */
+function vClean(j){j=j&&typeof j==='object'?j:{};const O=x=>!!x&&typeof x==='object'&&!Array.isArray(x),N=x=>x==null||x===''||!isFinite(+x)?null:+x;
+  ['live','upcoming','results','xl','xu','xr','fu','fr','news'].forEach(k=>{j[k]=Array.isArray(j[k])?j[k].filter(O):[]});
+  ['live','upcoming','results','xl','xu','xr','fu','fr'].forEach(k=>{j[k]=j[k].filter(m=>typeof m.a==='string'&&typeof m.b==='string'&&m.a&&m.b).map(m=>({...m,ts:N(m.ts),sa:m.sa==null?'':String(m.sa),sb:m.sb==null?'':String(m.sb),ev:m.ev==null?'':String(m.ev),
+    ...(m.mp!=null?{mp:(Array.isArray(m.mp)?m.mp:[]).filter(O).map(x=>({...x,n:String(x.n||''),a:N(x.a),b:N(x.b)}))}:{}),...(m.rd!=null&&!Array.isArray(m.rd)?{rd:[]}:{})}))});
+  ['logos','colors','lc','teams'].forEach(k=>{if(!O(j[k]))j[k]={}});return j}
 async function loadVal(force){const live=D.val&&(D.val.live||[]).length;if(!force&&Date.now()-D.at.val<(live?2:10)*6e4)return;
-  try{const j=await getJ(DATA+'valorant.json?t='+bucket(live?1:5));if(j&&j.updated!==undefined){D.val=j;D.at.val=Date.now();delete D.err.val;cacheSet('val',j)}}catch(e){D.err.val=1}render()}
+  try{const j=await getJ(DATA+'valorant.json?t='+bucket(live?1:5));if(j&&j.updated!==undefined){D.val=vClean(j);D.at.val=Date.now();delete D.err.val;cacheSet('val',j)}}catch(e){D.err.val=1}render()}
 function wxLoc(){const p=PK&&PK.p2&&PK.p2.loc;if(Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1]))return p;try{const c=JSON.parse(LSg('p2loc','null'));if(Array.isArray(c))return c}catch(e){}return[-36.85,174.76]}
 async function loadWx(force){const L=wxLoc(),lk=L.join(',');if(!force&&D.wx&&D.wx.lk===lk&&Date.now()-D.at.wx<20*6e4)return;
   const u='https://api.open-meteo.com/v1/forecast?latitude='+(+L[0]).toFixed(2)+'&longitude='+(+L[1]).toFixed(2)+'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,wind_speed_10m,is_day&timezone=Pacific%2FAuckland&timeformat=unixtime&forecast_days=3';
@@ -231,8 +237,8 @@ function renderVct(){const V=D.val;$('vcUp').textContent=D.at.val?'Updated '+ago
   if(up.length){h+='<h2 class="sh">Upcoming</h2>';let day='';up.forEach(m=>{const d=dayWord(m.ts);if(d!==day){if(day)h+='</div>';h+='<p class="dh">'+esc(d)+'</p><div class="list">';day=d}h+=matchRow(m,'up')});h+='</div>'}
   else h+='<h2 class="sh">Upcoming</h2><div class="card soft"><p class="muted">No VCT matches scheduled yet. The 2027 season starts with Kickoff in January.</p></div>';
   const res=(V.results||[]).slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,6);if(res.length)h+='<h2 class="sh">Results</h2><div class="list">'+res.map(m=>matchRow(m,'res')).join('')+'</div>';
-  const nw=(V.news||[]).slice(0,6);
-  if(nw.length||V.patch)h+='<h2 class="sh">Valorant news'+(V.patch&&V.patch.p?'<small class="pill">Patch '+esc(V.patch.p)+'</small>':'')+'</h2><div class="list">'+nw.map(x=>{const u=safeUrl(x.url);return '<a class="row link" '+(u?'href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"':'')+'><div class="rx"><b>'+esc(x.t)+'</b><small>VLR.gg · '+esc(ago(x.ts))+'</small></div>'+I.chev+'</a>'}).join('')+'</div>';
+  const nw=(V.news||[]).filter(x=>x&&typeof x.t==='string'&&x.t).slice(0,6);
+  if(nw.length||V.patch)h+='<h2 class="sh">Valorant news'+(V.patch&&V.patch.p?'<small class="pill">Patch '+esc(V.patch.p)+'</small>':'')+'</h2><div class="list">'+nw.map(x=>{const u=safeUrl(x.url);return '<a class="row link" '+(u?'href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"':'')+'><div class="rx"><b>'+esc(x.t)+'</b><small>VLR.gg'+(isFinite(+x.ts)&&+x.ts>0?' · '+esc(ago(+x.ts)):'')+'</small></div>'+I.chev+'</a>'}).join('')+'</div>';
   h+='<p class="foot">From VLR.gg through the GlanceOS data loop</p>';set('vct',h)}
 
 /* ---------- Home: the rain and the iPad ---------- */
@@ -316,7 +322,7 @@ const bigText=()=>{const px=parseFloat(getComputedStyle(document.documentElement
 (()=>{const b=$('boot');if(!b)return;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;   /* the sunrise: about a second, then out of the way */
   setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),650)},rm?150:950)})();
 /* the last good copies first, so Pocket opens with something to read even with no signal */
-{const n=cacheGet('news'),v=cacheGet('val'),w=cacheGet('wx');if(n){D.news=n.v;D.at.news=n.t}if(v){D.val=v.v;D.at.val=v.t}if(w&&Date.now()-w.t<12*36e5){D.wx=w.v;D.at.wx=w.t}
+{const n=cacheGet('news'),v=cacheGet('val'),w=cacheGet('wx');if(n){D.news=n.v;D.at.news=n.t}if(v){D.val=vClean(v.v);D.at.val=v.t}if(w&&Date.now()-w.t<12*36e5){D.wx=w.v;D.at.wx=w.t}
   try{const c=JSON.parse(localStorage.getItem('pkpk')||'null');if(c&&c.v===2&&Date.now()-c.at<12*36e5)PK=c}catch(e){}}
 tab(CUR);loadAll(true);
 if(PAIRED){send('ping');connect();setInterval(poll,15000);setTimeout(()=>{if(!S){poll();render()}},9000);setTimeout(()=>{if(!S&&Date.now()>=wait)send('ping')},20000)}
