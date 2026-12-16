@@ -25,6 +25,8 @@ CASES=[
  ('fav1',v(upcoming=[mt(7,a='Sharper Esports',b='Jade Lions',ts=NOW+30*H)],results=[RES]),'Sharper Esports'),
  ('fav3',v(upcoming=[mt(8,a='Sharper Esports',b='Jade Lions',ts=NOW+30*H)],results=[RES]),'Sharper Esports,Xipto Esports,LOUD'),
  ('favold',v(results=[RES,mt(9,a='Sentinels',b='G2 Esports',sa="1",sb="2",ts=NOW-53*H,ev='Red Bull Home Ground 2026')]),'Sentinels'),
+ ('favnone',v(upcoming=[mt(10)],results=[RES]),'Sentinels'),
+ ('favteam',(lambda j:(j['teams'].__setitem__('Sentinels',{'rs':[{'o':'G2 Esports','s':'1–2','w':0,'d':'2026-12-13'},{'o':'FNATIC','s':'2–0','w':1}],'rk':{'n':4,'rg':'North America','w':30,'l':12}}),j)[1])(v(upcoming=[mt(11)],results=[RES])),'Sentinels'),
  ('favlive',v(live=[dict(LIVE,a='Sharper Esports')],results=[RES]),'Sharper Esports'),
 ]
 async def main():
@@ -80,6 +82,9 @@ async def main():
         on=await pg.evaluate("()=>TK.on");print('favourite live opens wide by itself',on)
         if not on:probs.append('favourite live match did not open the wide view')
         await pg.screenshot(path=f'{OUT}/vp_favlive_full.png')
+      if name in('favnone','favteam'):
+        y=await pg.evaluate("()=>VG.all.filter(p=>p.t==='y').map(p=>p.d.map(t=>t.n))");print('team pages',y)
+        if not y:probs.append('favourite with no matches has no team page')
       if name=='favold':
         f=await pg.evaluate("()=>VG.all.filter(p=>p.t==='f').map(p=>p.d.a+' v '+p.d.b)");print('result pages',f)
         if any('Sentinels' in x for x in f):probs.append('a two-day-old favourite result still leads the result page')

@@ -1,4 +1,4 @@
-"""Sounds: Leave fires once 2 minutes before the walk (when switched on), never in quiet hours; Done shows its note; the night ceiling
+"""Sounds: Leave fires once 2 minutes before the walk (when switched on), never in quiet hours; the night ceiling
 caps the rain. Must print 'sounds ok'."""
 import os,sys,types,asyncio,datetime as D
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
@@ -17,8 +17,6 @@ async def main():
     pg=await page(b,'2026-12-14 07:20',{**base,'sndLeave':'1'})
     r=await pg.evaluate("()=>[D['last sound']||'',(document.querySelector('.gtst')||{}).textContent||'',NOW.k]");R['leave plays in the morning']=r[0].startswith('leave') and 'walk' in r[1];print(r)
     await pg.evaluate("()=>{delete D['last sound'];nowSounds()}");R['leave only once per bus']=not await pg.evaluate("()=>D['last sound']")
-    await pg.evaluate("()=>{rmLink(1)}");m=await pg.evaluate("async()=>'c:'+await rmSeal({c:'vol',v:'1',t:Date.now(),n:'s1'},'cmd')");await pg.evaluate("m=>rmHandle(m)",m);await pg.wait_for_timeout(200)
-    r=await pg.evaluate("()=>[D['last sound']||'',(document.querySelector('.gtst')||{}).textContent||'']");R['done tick and note']=r[0].startswith('done') and r[1]=='Done';print(r)
     pg2=await page(b,'2026-12-14 23:30',{**base,'sndLeave':'1','sndDone':'1'})
     r=await pg2.evaluate("async()=>[quietNow(),await sfx('done'),await sfx('leave'),await sfx('leave',1)]");R['no cues in quiet hours']=r[0] and not r[1] and not r[2];print(r)
     r=await pg2.evaluate("()=>{LS.s('rsvol','3');LS.s('sndNight','0');return quietNow()?Math.min(RSV['3'],RSV[LS.g('sndNight')]):-1}");R['night ceiling caps the rain']=abs(r-0.1)<1e-6

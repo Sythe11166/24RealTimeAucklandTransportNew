@@ -179,12 +179,20 @@ function nvNext(m){const fa=nvForm(m.a),fb=nvForm(m.b),h=m.h2h,left=m.ts-Date.no
     +'<div class="nvnf"><div class="nvph">'+esc(nvStage(m))+(m.bo?' · Bo'+esc(m.bo):'')+'</div>'+(hh?'<div class="nvh2h">'+hh+'</div>':'')+'</div></div>'}
 /* 6. your teams: each favourite's rank, last five results and the one thing that matters now (live score, next match or last result) */
 function favData(UPS,RS){const F=favs();if(!F.length)return[];const names=new Set(Object.keys(VAL.teams||{}));[...VAL.liveAll,...UPS,...RS].forEach(m=>{names.add(m.a);names.add(m.b)});
-  const out=[],seen=new Set();F.forEach(f=>{const n=[...names].filter(x=>x&&String(x).toLowerCase().includes(f)).sort((a,b)=>a.length-b.length)[0];if(n&&!seen.has(n)){seen.add(n);out.push(n)}});
+  /* a favourite with no match in any list (the off-season) still gets its page (owner, 16 Dec 2026: the page vanished): its name
+     from the logos/remembered results, else the name as typed in Settings */
+  const MEM=(()=>{try{return JSON.parse(LS.g('vlast','{}'))||{}}catch(e){return{}}})();Object.keys(VAL.logos||{}).concat(Object.keys(MEM)).forEach(n=>names.add(n));
+  const out=[],seen=new Set();F.forEach(f=>{const n=[...names].filter(x=>x&&String(x).toLowerCase().includes(f)).sort((a,b)=>a.length-b.length)[0]||f.replace(/\b\w/g,c=>c.toUpperCase());if(n&&!seen.has(n)){seen.add(n);out.push(n)}});
   return out.slice(0,3).map(n=>{const T=(VAL.teams||{})[n]||{},side=m=>m.a===n?['a','b']:['b','a'];
     const lv=VAL.liveAll.find(m=>m.a===n||m.b===n),nx=UPS.filter(m=>m.a===n||m.b===n).sort((x,y)=>x.ts-y.ts)[0],ls=RS.find(m=>m.a===n||m.b===n);let st=null,L=null,N=null,V=null;
     if(lv){const [me,op]=side(lv);V={k:'live',x:lv['s'+me]||0,y:lv['s'+op]||0,o:lv[op]}}
     if(nx){const [,op]=side(nx);N={k:'next',ts:nx.ts,o:nx[op]}}
     if(ls){const [me,op]=side(ls),x=+ls['s'+me],y=+ls['s'+op];if(!isNaN(x)&&!isNaN(y))L={k:'last',w:x>y,x,y,o:ls[op],ts:ls.et||ls.ts}}
+    /* the last result is remembered on the iPad, so it stays after the match drops out of the loop's lists */
+    /* no result in the lists: the team page's last result (followed teams, glanceos.json) */
+    if(!L&&AR(T.rs).length){const r=T.rs[0],q=/(\d+)\D+(\d+)/.exec(String(r.s||''));if(q){const ts=r.d?Date.parse(r.d+'T12:00:00+13:00')||0:0;L={k:'last',w:!!r.w,x:+q[1],y:+q[2],o:r.o||'',ts}}}
+    if(MEM[n]){if(!VAL.logos[n]&&MEM[n].lg)VAL.logos[n]=MEM[n].lg;if(!VAL.colors[n]&&MEM[n].c)VAL.colors[n]=MEM[n].c}
+    if(L){L.lg=VAL.logos[n]||(MEM[n]&&MEM[n].lg)||'';L.c=VAL.colors[n]||(MEM[n]&&MEM[n].c)||'';const o=MEM[n];if(!o||o.ts!==L.ts||o.x!==L.x||o.y!==L.y||o.lg!==L.lg){MEM[n]=L;try{LS.s('vlast',JSON.stringify(Object.fromEntries(Object.entries(MEM).slice(-6))))}catch(e){}}}else if(MEM[n]&&MEM[n].k==='last')L=MEM[n];
     st=V||N||L;const rk=T.rk&&T.rk.w!=null&&T.rk.l!=null?T.rk:null;
     return{n,rk:nvRk(n),wl:rk?rk.w+'–'+rk.l:'',f:AR(T.rs).slice(0,5).reverse().map(r=>r.w?1:0),st,V,N,L}})}
 const nvFavSt=(s,big)=>!s?'<small>No matches soon</small>':s.k==='live'?'<span class="nvflv"><i class="dt"></i>Live</span><b class="num">'+s.x+' – '+s.y+'</b><small>vs '+esc(sn(s.o))+'</small>':
@@ -203,7 +211,7 @@ function nvFav(L){const one=L.length===1;
     const bb=VO('vbest')&&nvBest(t.n);if(bb)R.push(['Best map','<b>'+esc(bb.n)+'</b> <span>'+esc(bb.s)+(bb.lt?' lately':' all time')+'</span>']);
     if(t.f.length)R.push(['Form','<span class="nvpf">'+t.f.map(w=>'<i class="'+(w?'w':'l')+'">'+(w?'W':'L')+'</i>').join('')+'</span>']);
     if(!R.length)R.push(['','<span>No matches on the schedule</span>']);
-    return '<div class="vgp nvc nvfav one nvpost2" style="--fc:'+tcol(t.n)+'"><div class="nvpl" data-team="'+esc(t.n)+'">'+nvLogo(t.n)+'</div><div class="nvpc"><div class="nvpe">'+FSTAR+'Your team</div><b class="nvpn">'+esc(sn(t.n))+'</b><small class="nvpr">'+esc([t.rk,t.wl].filter(Boolean).join(' · '))+'</small>'
+    return '<div class="vgp nvc nvfav one nvpost2'+(VAL.logos[t.n]?'':' nolg')+'" style="--fc:'+tcol(t.n)+'"><div class="nvpl" data-team="'+esc(t.n)+'">'+nvLogo(t.n)+'</div><div class="nvpc"><div class="nvpe">'+FSTAR+'Your team</div><b class="nvpn">'+esc(sn(t.n))+'</b><small class="nvpr">'+esc([t.rk,t.wl].filter(Boolean).join(' · '))+'</small>'
       +'<div class="nvpg">'+R.map(r=>'<em>'+r[0]+'</em><div>'+r[1]+'</div>').join('')+'</div></div></div>'}
   return '<div class="vgp nvc nvfav"><div class="nvtab nvst"><b class="fvs">'+FSTAR+'</b>Your teams</div><div class="nvfl">'+L.map(t=>'<div class="nvfr'+(t.st&&t.st.k==='live'?' lv':'')+'" data-team="'+esc(t.n)+'" style="--fc:'+tcol(t.n)+'">'+nvLogo(t.n)+'<div class="nvfn"><b>'+esc(sn(t.n))+'</b><small>'+esc(t.rk)+(t.f.length?' · <span class="nvpf sm">'+t.f.map(w=>'<i class="'+(w?'w':'l')+'">'+(w?'W':'L')+'</i>').join('')+'</span>':'')+'</small></div><div class="nvfs">'+nvFavSt(t.st)+'</div></div>').join('')+'</div></div>'}
 /* 3. result: map pills, final score, MVP in their agent's colours */

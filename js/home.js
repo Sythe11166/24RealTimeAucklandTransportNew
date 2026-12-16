@@ -139,7 +139,7 @@ function tlRain(){if(dockAlt()==='hours'){tlHours();return}$('trn').classList.re
   const fw=B.findIndex(x=>x.w),fd=B.findIndex(x=>!x.w),tm=t=>hmt(t/1000).replace(':00',''),big=t=>tm(t).replace(/(am|pm)$/,'<small>$1</small>');
   const pmax=W.hx?Math.max(0,...W.hx.slice(0,5).map(x=>x.p)):0;let hero,sub;
   if(fw<0){hero=pmax>=40?pmax+'<small>%</small>':'Dry';sub=pmax>=40?'Chance of showers':'Next 3 hours'}
-  else if(fw===0){hero='Raining';sub=fd<0?'For 3+ hours':'Easing by '+tm(B[fd].t)}
+  else if(fw===0){hero='Raining';sub=fd<0?'For 3+ hours':'Dry by '+tm(B[fd].t)}
   else{hero=big(B[fw].t);sub='Rain in '+dur((B[fw].t-now)/6e4)}
   if(e){e.classList.toggle('lt',fw<0);e.classList.toggle('maybe',fw<0&&pmax>=40)}
   const mx=prob?1:Math.max(.6,...B.map(x=>x.v));

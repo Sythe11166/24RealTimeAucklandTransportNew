@@ -58,7 +58,7 @@ async def audit(pg,label,minPx,scale):
   for x in data['tap'][:40]:print('  tap',x)
   return len(data['small'])+len(low)+len(data['tap']),{'small':data['small'],'low':low,'tap':data['tap']}
 async def main():
-  which=sys.argv[1:] or ['ipad','pocket']
+  which=sys.argv[1:] or ['ipad']
   async with async_playwright() as p:
     b=await p.chromium.launch();total=0;rep={}
     async def h(r):

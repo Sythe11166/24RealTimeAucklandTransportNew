@@ -27,6 +27,10 @@ function etaMs(s) { return !s || /ago/i.test(s) ? null : dur(s); }
 
 let old = {};
 try { old = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch {}
+// teams you follow (glanceos.json "valorant.follow": { name: VLR team path }): their logo, rank and last results are kept even
+// when they have no match in the lists (owner, 16 Dec 2026: the Sentinels page vanished in the off-season)
+const FOLLOW = (() => { try { const f = JSON.parse(fs.readFileSync(new URL('../glanceos.json', import.meta.url), 'utf8')).valorant?.follow || {};
+  return Object.fromEntries(Object.entries(f).filter(([n, p]) => typeof n === 'string' && /^\/team\/\d+\/[\w-]+$/.test(p))); } catch { return {}; } })();
 const oldTs = Object.fromEntries([...(old.live || []), ...(old.upcoming || []), ...(old.results || [])].map(m => [m.id, m.ts]));
 
 function parse(html, past) {
@@ -336,6 +340,7 @@ const logos = { ...(old.logos || {}) };
 // lists (fu/fr), so a favourite like Sentinels always has its logo even when its matches sit deep in the lists
 const show = [...live, ...upcoming, ...results, ...xl, ...xu, ...xr];
 const favSrc = [...list.filter(m => !m.live && m.ts && m.ts > Date.now() - 36e5).slice(0, 60), ...pastList.slice(0, 50)].filter(m => m.url);
+const FOLLOWM = Object.entries(FOLLOW).map(([n, p]) => ({ a: n, b: n, tid: [p, p] }));   // stand-ins: logo, colour and keep rules see followed teams
 const nl = { ...(old.nl || {}) };   // teams VLR shows no logo for (placeholder): checked again after 12 hours
 const miss = t => t && !/^tbd$/i.test(t) && !logos[t] && !(nl[t] && Date.now() - nl[t] < 12 * 36e5);
 // every match the page shows gets its logos read (usually 0-3 pages a run); favourite-list matches 8 a run
@@ -358,8 +363,8 @@ for (const m of need) {
 // if that has no logo either, the team truly has none on VLR and the page shows its initials badge
 const tp = { ...(old.tp || {}) };
 {
-  const src = [...show, ...favSrc].filter(m => m.tid && m.tid.length === 2);
-  const want = [...new Set(src.flatMap(m => [m.a, m.b]))].filter(t => t && nl[t] && !logos[t] && !(tp[t] && Date.now() - tp[t] < 12 * 36e5)).slice(0, 3);
+  const src = [...show, ...favSrc, ...FOLLOWM].filter(m => m.tid && m.tid.length === 2);
+  const want = [...new Set(src.flatMap(m => [m.a, m.b]))].filter(t => t && (nl[t] || FOLLOW[t]) && !logos[t] && !(tp[t] && Date.now() - tp[t] < 12 * 36e5)).slice(0, 3);
   for (const t of want) {
     tp[t] = Date.now();
     const m = src.find(x => x.a === t || x.b === t), path = m.tid[m.a === t ? 0 : 1];
@@ -394,13 +399,13 @@ async function logoColor(url) {
 const colors = { ...(old.colors || {}) };
 if (sharp) {
   let n = 0;
-  for (const m of [...show, ...favSrc]) for (const t of [m.a, m.b]) {
+  for (const m of [...FOLLOWM, ...show, ...favSrc]) for (const t of [m.a, m.b]) {
     if (colors[t] !== undefined || !logos[t] || n >= 8) continue;
     n++;
     try { colors[t] = await logoColor(logos[t]); } catch (e) { console.log('colour skipped:', t, e.message); }
   }
 }
-const keep = new Set([...show, ...favSrc].flatMap(m => [m.a, m.b]));
+const keep = new Set([...show, ...favSrc, ...FOLLOWM].flatMap(m => [m.a, m.b]));
 // clean logo copies for the big Valorant card: backdrop removed, margins trimmed, dark ones flagged (see logoclean.mjs)
 const lc = { ...(old.lc || {}) };
 if (sharp) {
@@ -491,9 +496,10 @@ const fr = pastList.filter(m => !isTbd(m.a) && !isTbd(m.b) && m.sa !== '' && m.s
 // ids come from match pages; each team is refreshed at most every 12 h (3 h while it's live), a few teams per run
 const TID = { ...(old.tid || {}) };
 for (const m of [...live, ...upcoming, ...results]) if (m.tid) { TID[m.a] = m.tid[0]; TID[m.b] = m.tid[1]; }
+for (const n in FOLLOW) TID[n] = FOLLOW[n];
 const teams = { ...(old.teams || {}) };
 const liveTeams = new Set(live.flatMap(m => [m.a, m.b]));
-const wantTeams = [...new Set([...live, ...upcoming.slice(0, 8), ...results.slice(0, 6)].flatMap(m => [m.a, m.b]))].filter(n => TID[n] && !isTbd(n));
+const wantTeams = [...new Set([...FOLLOWM, ...live, ...upcoming.slice(0, 8), ...results.slice(0, 6)].flatMap(m => [m.a, m.b]))].filter(n => TID[n] && !isTbd(n));
 const staleTeam = n => !teams[n] || Date.now() - (teams[n].at || 0) > (liveTeams.has(n) ? 3 : 12) * 36e5;
 async function fetchTeam(name, path) {
   const $ = cheerio.load(await get(path));
@@ -548,7 +554,7 @@ for (const n of wantTeams.filter(staleTeam).sort((x, y) => (liveTeams.has(y) ? 1
       console.log('team maps', n, '|', (mp || []).map(x => x.n + ' ' + x.w + '-' + x.l + ' (90d ' + x.w9 + '-' + x.l9 + ')').slice(0, 4).join(', ') || 'none found'); }
     catch (e) { console.log('team maps skipped:', n, e.message); teams[n].mpa = Date.now() - 18 * 36e5; }
   } }
-const keepTeams = new Set([...live, ...upcoming, ...results].flatMap(m => [m.a, m.b]));
+const keepTeams = new Set([...FOLLOWM, ...live, ...upcoming, ...results].flatMap(m => [m.a, m.b]));
 for (const k of Object.keys(teams)) if (!keepTeams.has(k)) delete teams[k];
 for (const k of Object.keys(TID)) if (!keepTeams.has(k)) delete TID[k];
 

@@ -17,7 +17,9 @@ function nwCard(n){
 /* headline only (owner, 16 Dec 2026): the whole headline always shows. It starts at its normal size and steps down a pixel at a
    time until the card holds it, never below 17px; there is no line limit and no "…" */
 function nwFit(){const f=[...$('nb').children].filter(o=>o.classList.contains('fi')&&!o.classList.contains('out')).pop(),w=f&&f.querySelector('.nws'),h=w&&w.querySelector('h3');if(!h)return;
-  h.style.fontSize='';let s=parseFloat(getComputedStyle(h).fontSize),k=0;while(w.scrollHeight>w.clientHeight+1&&s>17&&k++<40){s-=1;h.style.fontSize=s+'px'}}
+  h.style.fontSize='';let s=parseFloat(getComputedStyle(h).fontSize),k=0;while(w.scrollHeight>w.clientHeight+1&&s>17&&k++<40){s-=1;h.style.fontSize=s+'px'}
+  /* the frost follows the headline (owner, 16 Dec 2026): it fades in just above the first line, so a short headline leaves more of the photo clear */
+  const b=$('nw').getBoundingClientRect(),r=h.getBoundingClientRect();if(b.height>0){const top=Math.max(20,Math.min(80,(r.top-b.top)/b.height*100));$('nw').style.setProperty('--fz',top.toFixed(1)+'%')}}
 try{new ResizeObserver(()=>requestAnimationFrame(nwFit)).observe($('nb'))}catch(e){addEventListener('resize',()=>requestAnimationFrame(nwFit))}
 /* the photo layer: two slots that cross-fade; a photo only appears once it has loaded (no flash, no broken image).
    The frost is drawn once per photo onto a small canvas (blurred, with the sharp photo underneath so no edge ever fades),

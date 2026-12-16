@@ -52,7 +52,6 @@ async def main():
           for i,t in enumerate(pages):
             if t not in('trip','net'):continue
             await pg.evaluate("i=>{RT.tmo.i=i;paint('tmo')}",i);await pg.wait_for_timeout(1300);await pg.locator('#tmo').screenshot(path=f'{OUT}/rt_{case}_{t}_short.png')
-        if case=='both' and size=='1188':print('pocket nt',json.dumps(await pg.evaluate("()=>pocketSnap().nt"))[:400])
         await pg.close()
     await b.close()
   if errs:probs.append('page errors '+str(errs[:3]))

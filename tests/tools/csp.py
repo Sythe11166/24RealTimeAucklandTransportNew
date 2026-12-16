@@ -6,7 +6,7 @@ src=open(os.path.join(H,'atmock.py')).read().split('async def main')[0];AT=types
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();V=[]
-    for page in ['index.html','remote.html#t=tdbtest&k=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA']:
+    for page in ['index.html']:
       pg=await b.new_page(service_workers='block',viewport={'width':1366,'height':1024})
       await pg.add_init_script("document.addEventListener('securitypolicyviolation',e=>{(window.__csp=window.__csp||[]).push(e.violatedDirective+' '+e.blockedURI)})")
       async def route(r):

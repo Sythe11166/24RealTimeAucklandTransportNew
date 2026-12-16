@@ -30,4 +30,7 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - Rain sound: after the iPad reloads the page (at most every 3 days at 4am, or at 4am after an update) sound needs one tap anywhere before the rain can start. iPadOS doesn't let a web page start sound by itself. A no-tap alternative outside the dashboard: an iPad Shortcuts time-of-day automation that plays the rain file (not built).
 - Bo1 results show the map on the sub line, not a one-pill map strip (it would repeat the big rounds score).
 - The fit rule's floor: text that still can't fit at 15px with three more lines would be cut; the long-text sweep found none apart from test-made doubled words.
+- No phone app any more (Pocket removed 16 Dec): nothing from the iPad on the bus; route changes need the AT key, which stays on the iPad.
+- The Shortcuts rain plays outside the dashboard: no night ceiling, no stop-time setting, no restart button; untested on the iPad.
+- glanceos.json `valorant.follow`: Sentinels' VLR path (/team/2/sentinels) is from memory; vlr.gg is blocked from the build machine, so the loop log is the first check.
 
