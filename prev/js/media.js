@@ -98,7 +98,7 @@ function rsEndAt(){if(!DM.n0)return 0;if(DM.end)return DM.end;const v=LS.g('rsen
   if(/^\d{1,2}:\d{2}$/.test(v)){const [h,m]=v.split(':').map(Number),st=new Date(DM.n0),p=prt(F2,st),start=(+p.hour%24)*60+ +p.minute+ +p.second/60;let d=h*60+m-start;if(d<=0)d+=1440;return DM.n0+d*6e4}
   return DM.n0+(+v||2)*36e5}
 const rsOver=()=>!!DM.n0&&Date.now()>=rsEndAt();
-function rsTimer(){clearTimeout(DM.rz);const left=rsEndAt()-Date.now();$('nfx').classList.toggle('nrz',!!DM.n0&&left<=0);if(DM.n0&&left>0)DM.rz=setTimeout(()=>{$('nfx').classList.add('nrz');safe('Rain sound',rsSync);rmStatus(1)},Math.min(left,2147e6))}
+function rsTimer(){clearTimeout(DM.rz);const left=rsEndAt()-Date.now();$('nfx').classList.toggle('nrz',!!DM.n0&&left<=0);if(DM.n0&&left>0)DM.rz=setTimeout(()=>{$('nfx').classList.add('nrz');safe('Rain sound',rsSync)},Math.min(left,2147e6))}
 /* the four rain sounds (all made from the same public-domain recording, equally loud, bass and sharp peaks taken out for a shared flat) */
 const RST={outside:'Outside',muffled:'Muffled',roof:'Tin roof',steady:'Steady'};const rsType=()=>RST[LS.g('rstype','outside')]?LS.g('rstype','outside'):'outside';
 function rsWant(){

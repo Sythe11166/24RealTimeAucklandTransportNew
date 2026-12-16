@@ -92,6 +92,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 shots.py [ipad\|pocket]` | **Screenshot tests (Cycle 6).** 15 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, late, vlive, vwide, away = `daywork`, Settings at 1188×863, day in portrait) compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
 | `python3 vfuzz.py` | Valorant data stress test (15 Dec 2026): 27 broken/odd valorant.json files through the real data path, every card page drawn; no errors, no undefined/NaN, nothing clipped. Must print `vfuzz ok` |
 | `python3 routes.py` | Your routes cards (E), 10 states × 4 stack sizes, plus the tap-for-full-text panel; no clipping or touching labels; must print `routes ok` |
+| `python3 night.py` | A whole night fast-forwarded (night screen, rain tap, 2 h timer, a 4am reload); `END=` sets the rain end |
 | `python3 qol.py` | Go back (prev/), problem log + report, night rain hint, live edge, night reload hold; must print `qol ok` |
 | `python3 stale.py` | Stale state: every card made stale at 1188×863 and portrait, labels present, no clipping; must print `stale ok` |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import, and `TRUNC` (text cut by an ellipsis/clamp or squashed below its line; `now_moments.py` prints it as `CUT [...]`: only designed one-line fallbacks should appear).
