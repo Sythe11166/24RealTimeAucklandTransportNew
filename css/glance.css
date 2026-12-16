@@ -1679,3 +1679,14 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 .tln{flex:1;min-height:0;margin:0 calc(-1 * clamp(16px,3.6cqw,28px))}.tln svg{display:block;font-family:var(--ft);font-variant-numeric:tabular-nums}
 .trf{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:rgba(255,255,255,.7)}.trf span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trn{color:var(--sun-300,#FFD9A6);flex:none;max-width:55%}
 @container tmo (max-height:229px){.trh span,.trf{display:none}.trh b{font-size:20px}}
+/* ---------- Fit pass (16 Dec 2026) ---------- */
+/* countdown: the tournament sits at the very top of the card, level with the result page's map strip (owner, 16 Dec 2026) */
+#vgb .nvnx2{position:relative;padding-top:2.2em}
+.nvnx2 .nvsb{position:static;padding-top:0}
+.nvnx2 .nvtab.nvst{top:.15em}
+/* news: headline only, never clamped; nwFit() sizes it to fit (owner, 16 Dec 2026) */
+#nb .nws h3{display:block;-webkit-line-clamp:none!important;overflow:visible;text-wrap:balance}
+#nb .nws .nwtx p{display:none}
+/* a long YouTube title in the short card: the thumbnails shrink, then step aside, so the whole title shows (ytFit) */
+@container tmo (max-height:229px){#tmo .stc.yt.ytlong .ytd{height:56%;margin-left:3%}#tmo .stc.yt.ytlong .ytk.k1,#tmo .stc.yt.ytlong .ytk.k2{display:none}
+#tmo .stc.yt.ytlong2 .ytd{display:none}}

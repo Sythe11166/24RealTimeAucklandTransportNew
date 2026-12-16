@@ -133,7 +133,19 @@ function svFit(){document.querySelectorAll('#bl .svi').forEach(v=>{v.classList.r
   for(let i=P.length-1;i>=0&&!fits();i--)P[i].classList.add('gone');if(!fits()){const sw=v.querySelector('.saw');if(sw)sw.classList.add('gone')}
   if(!fits())logErr('Bus card','a row still overflows at '+v.clientWidth+'×'+v.clientHeight)})}
 const svRO=typeof ResizeObserver==='function'?new ResizeObserver(()=>{clearTimeout(svRO.t);svRO.t=setTimeout(()=>safe('Bus fit',svFit),60)}):null;
-const refitAll=()=>{safe('Bus fit',svFit);safe('Clock fit',clkFit);['nw'].forEach(k=>{const r=RT[k];if(r&&r.o.fit)fitBox(r.box,fitOf(k))});fitBox('qb',26)};
+/* no "…" anywhere (owner, 16 Dec 2026): text that a card would cut with an ellipsis or a line limit steps down a pixel at a
+   time until it fits whole. Floor: 15px (or 72% for big text); text already under 17px goes no lower than 88% of its size
+   (dock tiles keep their sizes, see the Quality pass). Runs on a page change, a resize and once a minute for the dock. */
+function noCut(root){if(!root||!root.querySelectorAll)return;for(const e of root.querySelectorAll('*')){
+  if(!e.offsetParent||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const s=getComputedStyle(e);
+  if(!(s.textOverflow==='ellipsis'||(s.webkitLineClamp&&s.webkitLineClamp!=='none')))continue;
+  if(e.dataset.nc){e.style.fontSize=e.dataset.nc==='-'?'':e.dataset.nc;e.style.webkitLineClamp=''}const over=()=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+2;if(!over())continue;
+  if(!e.dataset.nc)e.dataset.nc=e.style.fontSize||'-';let f=parseFloat(getComputedStyle(e).fontSize);const lo=f>=17?Math.max(15,f*.72):f*.88;let k=0;
+  while(over()&&f>lo&&k++<40){f=Math.max(lo,f-1);e.style.fontSize=f+'px'}
+  /* still cut at the floor: a line-limited text gets up to three more lines, as many as its card has room for */
+  const n=parseInt(s.webkitLineClamp,10),c=e.closest('.stc,.tl,section');if(over()&&n&&c&&c.scrollHeight<=c.clientHeight+1){let m=n;while(over()&&m<n+3){const h0=e.clientHeight;e.style.webkitLineClamp=String(m+1);if(c.scrollHeight>c.clientHeight+1||e.clientHeight<h0+parseFloat(getComputedStyle(e).fontSize)*.8){e.style.webkitLineClamp=m>n?String(m):'';break}m++}}}}
+const noCutAll=()=>safe('Fit',()=>noCut(document.querySelector('main')));
+const refitAll=()=>{safe('Bus fit',svFit);safe('Clock fit',clkFit);['nw'].forEach(k=>{const r=RT[k];if(r&&r.o.fit)fitBox(r.box,fitOf(k))});fitBox('qb',26);setTimeout(noCutAll,60)};
 /* how long each card shows a page: Settings > Widgets can change it (seconds, saved as rs_<card>) */
 const rms=(key,d)=>{const s=+LS.g('rs_'+key,'');return s>=3&&s<=120?s*1000:d};
 /* every card shares one once-a-second check (one timer instead of one per card); a page moves on once it has been up for its time */
@@ -172,6 +184,7 @@ function paint(key){
   $(r.dots).innerHTML=r.items.length>1?r.items.map((_,k)=>'<i'+(k===r.i?' class="on"':'')+'></i>').join(''):'';
   if(r.o.fit)fitBox(r.box,fitOf(key));
   if(r.o.show)safe('Page',()=>r.o.show(it));
+  requestAnimationFrame(()=>safe('Fit',()=>noCut(n)));setTimeout(()=>safe('Fit',()=>noCut(n)),600);
 }
 
 /* ---------- quotes with meaning ---------- */

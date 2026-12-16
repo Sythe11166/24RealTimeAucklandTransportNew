@@ -392,7 +392,11 @@ const ytList=(g='main')=>{const v=ytPick(g);if(!v)return [];return [v,...YT.v.fi
 /* New video: the newest video on top of the two before it, fanned like a hand of cards (so you can see there's more
    than one), on a dark card that sits with the bus and Valorant cards. The title and channel are the top video's. */
 /* a narrow stack: "2 d ago · 3 new this week" keeps "2 d ago" rather than ending in "…" (small iPads; same as the stocks line) */
-function ytFit(){document.querySelectorAll('#tmo .yts').forEach(e=>{const w=e.querySelector('.ywk');if(!w)return;w.hidden=false;if(e.offsetParent&&e.scrollWidth>e.clientWidth+1)w.hidden=true})}
+function ytFit(){document.querySelectorAll('#tmo .yts').forEach(e=>{const w=e.querySelector('.ywk');if(!w)return;w.hidden=false;if(e.offsetParent&&e.scrollWidth>e.clientWidth+1)w.hidden=true});
+  /* a long title in the short card: the "2 d ago" line and the dots give their room to the whole title (owner, 16 Dec 2026: no "…") */
+  document.querySelectorAll('#tmo .stc.yt').forEach(c=>{const t=c.querySelector('.ytt');if(!t||!t.offsetParent)return;noCut(c);if(t.scrollHeight>t.clientHeight+2){c.querySelectorAll('.yts,.ytdots').forEach(x=>x.style.display='none');noCut(c)}
+    /* still too long: the thumbnails make room, first smaller, then out of the way */
+    if(t.scrollHeight>t.clientHeight+2){c.classList.add('ytlong');noCut(c)}if(t.scrollHeight>t.clientHeight+2){c.classList.add('ytlong2');noCut(c)}})}
 addEventListener('resize',()=>requestAnimationFrame(ytFit));
 function ytPage(v,g,i){if(!v)return '';[0,350,1200].forEach(t=>setTimeout(ytFit,t));g=g||'main';i=i||0;stBg(g==='transit'?'#132640f4':'#1b1f2bf4',g==='transit'?'#0c1a2ce6':'#10131be6');
   const L=ytList(g),n=L.length,D3=L.slice(i).concat(L.slice(0,i)),fresh=Date.now()-v.ts<6*36e5,wk=YT.v.filter(x=>x&&x.id&&ytG(x)===g&&Date.now()-x.ts<7*864e5).length;

@@ -11,10 +11,14 @@ function nwWhen(n){if(!n.dt)return n.ago||'';const d=new Date(n.dt),t=d.toLocale
 function nwCard(n){
   if(n.err)return ES('off','News unavailable','Trying again soon');
   if(n.qt){const q=qCur();return '<div class="nqt"><p class="nqq">“'+esc(q[0])+'”</p><p class="nqa">'+esc(q[1])+'</p><p class="nqm">'+esc(q[2])+'</p></div>'}
-  const sub=n.b&&n.b.toLowerCase().slice(0,40)!==String(n.t).toLowerCase().slice(0,40)?n.b:'';
   return '<div class="nws"><div class="nwtop"><span class="nwlg"><b>'+esc(nwLogo(n))+asOf('news')+'</b></span><span class="nwtm">'+esc(nwWhen(n))+'</span></div>'+
-    '<div class="nwbot"><div class="nwtx"><h3>'+esc(n.t)+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div><a class="nwgo" href="'+esc(safeUrl(n.l))+'" target="_blank" rel="noopener">Read more</a></div></div>';
+    '<div class="nwbot"><div class="nwtx"><h3>'+esc(n.t)+'</h3></div><a class="nwgo" href="'+esc(safeUrl(n.l))+'" target="_blank" rel="noopener">Read more</a></div></div>';
 }
+/* headline only (owner, 16 Dec 2026): the whole headline always shows. It starts at its normal size and steps down a pixel at a
+   time until the card holds it, never below 17px; there is no line limit and no "…" */
+function nwFit(){const f=[...$('nb').children].filter(o=>o.classList.contains('fi')&&!o.classList.contains('out')).pop(),w=f&&f.querySelector('.nws'),h=w&&w.querySelector('h3');if(!h)return;
+  h.style.fontSize='';let s=parseFloat(getComputedStyle(h).fontSize),k=0;while(w.scrollHeight>w.clientHeight+1&&s>17&&k++<40){s-=1;h.style.fontSize=s+'px'}}
+try{new ResizeObserver(()=>requestAnimationFrame(nwFit)).observe($('nb'))}catch(e){addEventListener('resize',()=>requestAnimationFrame(nwFit))}
 /* the photo layer: two slots that cross-fade; a photo only appears once it has loaded (no flash, no broken image).
    The frost is drawn once per photo onto a small canvas (blurred, with the sharp photo underneath so no edge ever fades),
    then masked to the bottom of the card. The tint under the words follows how bright that part of the photo is. */
@@ -60,7 +64,7 @@ function nwBg(n){const P=imgOf(n);const L=[...$('nwbg').children],cur=L.find(x=>
     im.onerror=next;im.src=src};
   next()}
 async function newsImg(){try{const r=await fetch(DATA+'newsimg.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};NW.trA=Array.isArray(j&&j.tr)?j.tr:null;NW.rnzA=Array.isArray(j&&j.rnz)?j.rnz:NW.rnzA;D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo'}}catch(e){}}
-rotor('nw','nb','nd',nwCard,18000,{tr:'tr-flip',show:n=>{nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
+rotor('nw','nb','nd',nwCard,18000,{tr:'tr-flip',show:n=>{nwFit();nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
 $('vg').addEventListener('click',e=>{
   if(e.target.closest('#vgm')){e.stopPropagation();navOpen('home');return}
   if(e.target.closest('#vgs')){vdTouch();

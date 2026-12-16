@@ -47,3 +47,11 @@ Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS desig
 ## 15 Dec 2026 (late) · Your routes = A stop flag + B trip line
 - Owner rejected round 1 (route lines / LED sign / calm list) and asked for A (stop flag) and B (trip line, developed: canvas board "B · trip line, developed").
 - iPad stack: B (`tripPage`, `.trip`) shows first when a detour, a skipped stop or your stop's closure is in the next 20 h; A (`netPage`, `.net2`) always follows. Pocket's "Your routes" = A (flag header + sentences, no date badges).
+
+## 16 Dec 2026 · Fit pass (owner: "I don't want … on every widget at every state")
+- One rule for the whole page (`noCut`): text is never cut with an ellipsis. It steps down a pixel at a time (floor 15px, or 72% for big text; text under 17px no lower than 88%, so dock tiles stay readable), then a line-limited text may take up to 3 more lines if its card has room. Applied on each page change, resize and once a minute for the dock.
+- News card: headline only (the RSS summary line is gone); `nwFit()` sizes the headline so it always shows whole.
+- YouTube short card, long title: the "2 d ago" line and dots give their room first, then the thumbnail shrinks (no stacked cards), then steps aside.
+- Valorant countdown: the tournament name sits at the top of the card, level with the result page's map strip; the rest is centred below.
+- Rain: no tap after an update. Self-update reloads wait for 4am while sound is unlocked; the clean-memory 4am reload waits up to 3 days.
+

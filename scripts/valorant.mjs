@@ -266,6 +266,20 @@ for (const m of results) {
   await sleep(1200);
 }
 
+// non-VCT results with no maps: read the match page once (3 a run) so the card's map strip shows for them too (owner, 16 Dec 2026).
+// `md` marks a result already read; it keeps those maps from run to run and is never read again.
+{ const wasR = Object.fromEntries((old.xr || []).map(m => [m.id, m])); let n = 0;
+  for (const m of xr) {
+    const o = wasR[m.id];
+    if (o && o.md) { for (const k of ['mp', 'bo', 'vt']) if (o[k] !== undefined) m[k] = o[k]; m.md = 1; continue; }
+    if ((m.mp && m.mp.length) || n >= 3 || !m.url) continue; n++;
+    try { const x = await fetchMatch(m.url.replace(BASE, ''), false); const mp = (x.mp || []).filter(y => y.a != null && y.n && y.n !== 'TBD').map(y => ({ n: y.n, a: y.a, b: y.b, st: 'd' }));
+      if (mp.length) m.mp = mp; for (const k of ['bo', 'vt']) if (x[k] && (k !== 'vt' || x[k].length)) m[k] = x[k]; m.md = 1;
+      console.log('other result maps', m.a, 'v', m.b, '|', mp.map(y => y.n + ' ' + y.a + '-' + y.b).join(', ') || 'none'); }
+    catch (e) { console.log('other result maps skipped:', m.url, e.message); }
+    await sleep(900);
+  } }
+
 // a match that just finished disappears from /matches before vlr lists it under results: keep it (with its final score) so it never just vanishes or sits "live"
 const resIds = new Set(results.map(m => m.id));
 for (const o of old.results || []) if (o.g && !resIds.has(o.id) && !live.some(m => m.id === o.id) && Date.now() - (o.ts || 0) < 3 * 36e5) results.unshift(o);
