@@ -1,5 +1,5 @@
 /* GlanceOS offline layer.
-   Only this site's own files are handled; requests to Auckland Transport, Spotify, Finnhub, ntfy and so on
+   Only this site's own files are handled; requests to Auckland Transport, Spotify, Finnhub and so on
    go straight to the network and are never stored. Nothing secret is cached: keys live in localStorage, not in requests here.
    - page, scripts, styles, data/*.json (and the same files from the repo's data branch on GitHub): network first; if the network fails or is slow, the last good copy
    - fonts and icons: the stored copy at once, refreshed in the background

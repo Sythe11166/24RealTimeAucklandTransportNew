@@ -57,9 +57,8 @@ def main():
                 shutil.copy(f, old); n += 1; print('approved', k)
         print(n, 'approved'); return
     shutil.rmtree(OUT, ignore_errors=True); os.makedirs(CUR, exist_ok=True)
-    which = args or ['ipad', 'pocket']
+    which = args or ['ipad']
     if 'ipad' in which: run_ipad()
-    if 'pocket' in which: run_pocket()
     shrink()
     changed, new = [], []
     for f in sorted(glob.glob(os.path.join(CUR, '*.png'))):

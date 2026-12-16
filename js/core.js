@@ -139,7 +139,7 @@ const svRO=typeof ResizeObserver==='function'?new ResizeObserver(()=>{clearTimeo
 function noCut(root){if(!root||!root.querySelectorAll)return;for(const e of root.querySelectorAll('*')){
   if(!e.offsetParent||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const s=getComputedStyle(e);
   if(!(s.textOverflow==='ellipsis'||(s.webkitLineClamp&&s.webkitLineClamp!=='none')))continue;
-  if(e.dataset.nc){e.style.fontSize=e.dataset.nc==='-'?'':e.dataset.nc;e.style.webkitLineClamp=''}const over=()=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+2;if(!over())continue;
+  if(e.dataset.nc){e.style.fontSize=e.dataset.nc==='-'?'':e.dataset.nc;e.style.webkitLineClamp=''}const one=!(s.webkitLineClamp&&s.webkitLineClamp!=='none'),over=()=>e.scrollWidth>e.clientWidth+1||(!one&&e.scrollHeight>e.clientHeight+2);   /* one-line text: only its width counts (a tight line height isn't a cut) */if(!over())continue;
   if(!e.dataset.nc)e.dataset.nc=e.style.fontSize||'-';let f=parseFloat(getComputedStyle(e).fontSize);const lo=f>=17?Math.max(15,f*.72):f*.88;let k=0;
   while(over()&&f>lo&&k++<40){f=Math.max(lo,f-1);e.style.fontSize=f+'px'}
   /* still cut at the floor: a line-limited text gets up to three more lines, as many as its card has room for */
@@ -152,7 +152,7 @@ const rms=(key,d)=>{const s=+LS.g('rs_'+key,'');return s>=3&&s<=120?s*1000:d};
 /* one heartbeat for the whole page: card rotation each second, and every repeating job (data refreshes, the bus countdown,
    Spotify, the stack) hangs off it instead of keeping a timer of its own, so the iPad wakes up once a second at most */
 /* each repeating job gets a plain name once, for the heat check's "Busiest" line (owner: "timer 40 ms" said nothing) */
-const EVN=[['weather()','Weather'],['stocks(','Stocks'],['news()','News'],['spPoll','Spotify'],['skSwap','Dock tiles'],['rmPoll','Phone remote'],['strmst','Settings'],['busDraw','Bus countdown'],['netCheck','Network watch'],['sysBeat','Data loop check'],['verGo','Update check'],['verCheck','Update check'],['staleTick','Stale check'],['heatRoll','Heat check'],["'rld'",'4am reload'],['WD.forEach','Card watchdog'],['ytLoad','Smart stack'],['vgSec','Valorant countdown']];
+const EVN=[['weather()','Weather'],['stocks(','Stocks'],['news()','News'],['spPoll','Spotify'],['skSwap','Dock tiles'],['busDraw','Bus countdown'],['netCheck','Network watch'],['sysBeat','Data loop check'],['verGo','Update check'],['verCheck','Update check'],['staleTick','Stale check'],['heatRoll','Heat check'],["'rld'",'4am reload'],['WD.forEach','Card watchdog'],['ytLoad','Smart stack'],['vgSec','Valorant countdown']];
 const evName=f=>{const t=String(f);const m=EVN.find(([k])=>t.includes(k));return m?m[1]:f.name||'Other'};
 const EV=[],every=(ms,f)=>{EV.push({ms,f,n:evName(f),nx:Date.now()+ms})};
 function beat(){const t0=pnow();if(HEAT.lb)HEAT.cur.lag=Math.max(HEAT.cur.lag,t0-HEAT.lb-1000);HEAT.lb=t0;HEAT.in++;

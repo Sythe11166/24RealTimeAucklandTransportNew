@@ -127,82 +127,12 @@ function rsUnlock(){const c=rsCtx();if(!c)return;
   const done=()=>{RS.lock=c.state!=='running';setTimeout(()=>safe('Rain sound',rsSync),200)};
   c.state==='running'?done():c.resume().then(done,()=>{})}
 ['touchend','click'].forEach(t=>addEventListener(t,e=>{if(RS.lock&&(LS.g('rsnd','wx')!=='off'||(e.target.closest&&e.target.closest('#nrc'))))rsUnlock()},{capture:true,passive:true}));
-/* ---------- phone remote for the rain sound ----------
-   Your phone and this iPad share a secret key (made here, handed to the phone in a link or QR code; the key sits after the "#",
-   so it's never sent to any server). Commands travel through ntfy.sh, a free message relay, encrypted with that key
-   (AES-GCM): the relay only sees scrambled text, and a message that wasn't made with the key is ignored. Each command carries a
-   time and a one-off id, so an old one can't be replayed. All the phone can do is play, pause, restart, set when the rain stops, change the sound or volume, show or hide the night screen, and refresh the data.
-   Once paired, the iPad listens all day so Pocket can ask for your buses; it only speaks when asked or when something changed. */
-const RM={es:null,key:null,seen:new Set(),last:''};
+/* Pocket (the phone app and its ntfy.sh relay) was removed on 16 Dec 2026 (owner); the iPad no longer listens to anything */
 const b64u={e:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),d:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0))};
-async function rmKey(){if(RM.key)return RM.key;const k=LS.g('rmk');if(!k||!crypto.subtle)return null;RM.key=await crypto.subtle.importKey('raw',b64u.d(k),'AES-GCM',false,['encrypt','decrypt']);return RM.key}
-/* each message is bound to its direction and to this pairing's channel (AES-GCM additional data), so a status message can't be
-   replayed as a command, and nothing from another channel or an old link opens here */
-const rmAad=kind=>new TextEncoder().encode('glanceos/'+kind+'/v2/'+LS.g('rmt',''));
-async function rmSeal(o,kind='status'){const k=await rmKey(),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:rmAad(kind)},k,new TextEncoder().encode(JSON.stringify(o)));return b64u.e(iv)+'.'+b64u.e(ct)}
-async function rmOpen(s,kind='cmd'){const p=s.split('.'),k=await rmKey();return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.d(p[0]),additionalData:rmAad(kind)},k,b64u.d(p[1]))))}
-function rmLink(reset){if(reset||!LS.g('rmk')){const r=n=>b64u.e(crypto.getRandomValues(new Uint8Array(n)));LS.s('rmk',r(32));LS.s('rmt','tdb'+r(18).replace(/[-_]/g,'x'));RM.key=null;RM.es&&RM.es.close();RM.es=null;setTimeout(rmConnect,300)}
-  return location.origin+location.pathname.replace(/[^/]*$/,'')+'remote.html#t='+LS.g('rmt')+'&k='+LS.g('rmk')}
-const rmWanted=()=>!!LS.g('rmt')&&LS.g('rmon','1')!=='0';   /* paired: listens all day (one quiet connection), so Pocket can ask for your buses any time */
-/* one handler for every message, whether it arrived over the live connection or the backup check */
-/* a command is acted on only if: it is the right shape and size, it opens with this pairing's key as a command, it is less than
-   90 seconds old, its one-off id has never been seen (remembered across reloads for 10 minutes), and it is on the fixed list.
-   A flood of messages that won't open (someone who only knows the channel) pauses listening for 10 minutes. */
-const RMC={play:1,pause:1,restart:1,vol:1,type:1,night:1,end:1,refresh:1,ping:1,home:1};
-const rmSeenLoad=()=>{try{const o=JSON.parse(LS.g('rmseen','{}'))||{},t=Date.now();for(const k in o)if(t-o[k]>6e5)delete o[k];return o}catch(e){return{}}};
-async function rmHandle(msg){try{if(typeof msg!=='string'||!msg.startsWith('c:')||msg.length>2048||!/^c:[\w-]{16}\.[\w-]{20,1900}$/.test(msg))return;
-  if(Date.now()<(RM.hush||0))return;
-  let c;try{c=await rmOpen(msg.slice(2),'cmd')}catch(e){RM.bad=(RM.bad||[]).filter(t=>Date.now()-t<3e5);RM.bad.push(Date.now());
-    if(RM.bad.length>20){RM.hush=Date.now()+6e5;RM.bad=[];D['phone remote']='paused 10 min: too many messages it couldn\u2019t unlock'}else D['phone remote']='ignored a message it couldn\u2019t unlock (old link?)';return}
-  if(!c||typeof c.n!=='string'||c.n.length>40||!RMC[c.c]||typeof c.t!=='number'||Math.abs(Date.now()-c.t)>9e4)return;
-  const seen=rmSeenLoad();if(seen[c.n]||RM.seen.has(c.n))return;seen[c.n]=Date.now();RM.seen.add(c.n);LS.s('rmseen',JSON.stringify(seen));if(RM.seen.size>500)RM.seen=new Set([...RM.seen].slice(-200));
-  if(c.c==='refresh'){if(Date.now()-(RM.rf||0)<12e4)return;RM.rf=Date.now()}   /* a refresh at most every 2 minutes */
-  RM.lastCmd=Date.now();D['phone remote']='listening \u00b7 last command '+hmt(Date.now()/1000);rmDo(c);if(c.c!=='ping'){if(LS.g('sndDone','1')!=='0')sfx('done');sfxNote('Done')}}catch(e){D['phone remote']='ignored a message it couldn\u2019t use'}}
-function rmConnect(){
-  if(!rmWanted()){if(RM.es){RM.es.close();RM.es=null}D['phone remote']=LS.g('rmt')?'paired, turned off':'not set up';return}
-  if(RM.es&&RM.es.readyState!==2)return;
-  const es=new EventSource('https://ntfy.sh/'+LS.g('rmt')+'/sse');RM.es=es;
-  es.onopen=()=>{if(!RM.lastCmd)D['phone remote']='listening';rmStatus()};
-  es.onerror=()=>{D['phone remote']='reconnecting';if(es.readyState===2){RM.es=null;clearTimeout(RM.rt);RM.rt=setTimeout(rmConnect,5000)}};
-  es.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.event==='message'){RM.since=Math.max(RM.since||0,m.time||0);rmHandle(m.message)}}catch(e){}}}
-/* backup: if the live connection isn't open (iPadOS sometimes drops it quietly), check the relay for new messages every 5 s */
-async function rmPoll(){if(!rmWanted()||(RM.es&&RM.es.readyState===1)||Date.now()<(RM.wait||0))return;
-  try{const r=await fetch('https://ntfy.sh/'+LS.g('rmt')+'/json?poll=1&since='+(RM.since?RM.since+1:'2m'));if(r.status===429){RM.wait=Date.now()+12e4;return}if(!r.ok)return;
-    for(const l of (await r.text()).split('\n')){if(!l.trim())continue;const m=JSON.parse(l);if(m.event==='message'){RM.since=Math.max(RM.since||0,m.time||0);await rmHandle(m.message)}}
-    if(!RM.es||RM.es.readyState===2)rmConnect()}catch(e){}}
-every(2e4,rmPoll);   /* backup only, every 20 s, and only while the live connection is down */
-every(3e3,()=>{const e=$('strmst');if(e&&$('dlg').open){const t=D['phone remote']||'not set up';e.textContent='Status: '+t;e.style.color=/^listening/.test(t)?'var(--status-ok)':/reconnect|couldn/.test(t)?'var(--status-warn)':'var(--gray-500)'}});
-function rmDo(c){
-  if(c.c==='play'){RS.force='on';if(!DM.n0||rsOver())return rsRestart(),setTimeout(()=>rmStatus(1),1500);}
-  else if(c.c==='pause')RS.force='off';
-  else if(c.c==='restart'){rsRestart();setTimeout(()=>rmStatus(1),1500);return}
-  else if(c.c==='vol'&&RSV[c.v])LS.s('rsvol',c.v);
-  else if(c.c==='type'&&RST[c.v])LS.s('rstype',c.v);
-  else if(c.c==='night'){if(c.v==='on'){DM.awake=0;clearTimeout(DM.tm);DM.force=Date.now()+8*36e5;setDim(true)}else{DM.force=0;DM.awake=Date.now()+30*6e4;setDim(false);clearTimeout(DM.tm);DM.tm=setTimeout(dimCalc,30*6e4+500)}setTimeout(()=>rmStatus(1),800);return}
-  else if(c.c==='end'){if(!DM.n0)DM.n0=Date.now();const v=String(c.v||'');
-    if(/^\d{1,3}$/.test(v))DM.end=Date.now()+(+v)*6e4;   /* minutes from now */
-    else if(/^\d{1,2}:\d{2}$/.test(v)){const [h,m]=v.split(':').map(Number),n=nowMin();let d=h*60+m-n;if(d<=0)d+=1440;DM.end=Date.now()+d*6e4}
-    else DM.end=0;RS.force=DM.end>Date.now()?'on':RS.force;rsTimer();safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),800);return}
-  else if(c.c==='home'){if(c.v==='on'){LS.s('homeDay',F5.format(new Date()));DM.awake=0}else if(c.v==='off'){try{localStorage.removeItem('homeDay')}catch(e){}}dimCalc();dpApply();if(typeof nowApply==='function')safe('Now',nowApply);setTimeout(()=>rmStatus(1),800);return}   /* "I'm home today" from Pocket */
-  else if(c.c==='ping'){if(typeof verCheck==='function')verCheck();if(cfg().at&&Date.now()-LBUS>3e5){Promise.race([buses().catch(()=>{}),new Promise(r=>setTimeout(r,3500))]).finally(()=>rmStatus(1))}else setTimeout(()=>rmStatus(1),150);return}   /* Pocket asked: answer straight away unless the bus times are over 5 min old (the bus loop rests while the night or away screen is up), and never wait more than 3.5 s for AT */
-  else if(c.c==='refresh'){weather();news();buses().catch(()=>{});stocks(true);setTimeout(()=>rmStatus(1),2500);return}
-  safe('Rain sound',rsSync);setTimeout(()=>rmStatus(1),1500)}
-/* the iPad tells the phone what it's doing (also encrypted) */
-async function rmStatus(force){if(!rmWanted()||!(await rmKey()))return;
-  /* the relay is free but limited (a few hundred messages a day, a request every few seconds), so the iPad only speaks when
-     something actually changed or the phone asks. The countdown isn't sent each minute: the phone works it out from the stop time. */
-  const on=!!(RS.src&&!RS.fo),o={end:DM.n0?Math.round(rsEndAt()/6e4)*6e4:0,p:on,ty:rsType(),v:LS.g('rsvol','2'),lock:!!RS.lock,night:DM.on,hd:typeof homeDay==='function'?homeDay():false},k=JSON.stringify(o);
-  if(!force&&k===RM.last)return;if(Date.now()<(RM.wait||0))return;
-  if(force&&Date.now()-(RM.sent||0)<1500){clearTimeout(RM.ft);RM.ft=setTimeout(()=>rmStatus(1),1600);return}   /* several replies at once become one */
-  RM.last=k;RM.sent=Date.now();
-  /* when Pocket asks (force), the reply also carries a small snapshot of your buses and the weather; never on its own, so the relay's daily limit holds */
-  let pk=null;if(force){try{pk=pocketSnap()}catch(e){pk={v:2,at:Date.now(),k:'',err:String(e&&e.message||e).slice(0,80)};logErr('Pocket',e)}}
-  try{const r=await fetch('https://ntfy.sh/'+LS.g('rmt'),{method:'POST',body:'s:'+await rmSeal({...o,up:LR||0,t:Date.now(),...(pk?{pk}:{})},'status')});
-    if(r.status===429){RM.wait=Date.now()+12e4;RM.last='';D['phone remote']='relay limit reached, pausing 2 min'}}catch(e){RM.last=''}}
 /* night-screen controls: shown whenever the rain sound isn't switched off in Settings, or you've started it yourself */
 /* Outside (rain beyond the window, made for sleep; owner 14 Dec 2026) is the main sound: switch to it once. Muffled stays a choice. */
 if(LS.g('rst_v','')!=='2'){LS.s('rstype','outside');LS.s('rst_v','2')}
-function nrcUp(lv){setTimeout(()=>rmStatus(),400);$('nrn').textContent=RST[rsType()]+' rain';const n=$('nite'),on=!!(RS.src&&!RS.fo&&lv);n.classList.toggle('rsc',LS.g('rsnd','wx')!=='off'||RS.force==='on');$('nrc').classList.toggle('on',on);$('nrp').setAttribute('aria-label',on?'Pause rain sound':'Play rain sound')}
+function nrcUp(lv){$('nrn').textContent=RST[rsType()]+' rain';const n=$('nite'),on=!!(RS.src&&!RS.fo&&lv);n.classList.toggle('rsc',LS.g('rsnd','wx')!=='off'||RS.force==='on');$('nrc').classList.toggle('on',on);$('nrp').setAttribute('aria-label',on?'Pause rain sound':'Play rain sound')}
 $('nrp').addEventListener('click',e=>{e.stopPropagation();const on=$('nrc').classList.contains('on');RS.force=on?'off':'on';
   if(!on&&rsOver())rsRestart();else safe('Rain sound',rsSync)});
 $('nrr').addEventListener('click',e=>{e.stopPropagation();rsRestart()});
@@ -301,47 +231,10 @@ function minuteChecks(){
   const m=nowMin(),d=aklParts().day;
   if(SS-m>25&&SS-m<=32)notify('sunset-'+d,{ic:'🌇',g:GR.sun,t:'Sunset soon',b:'The sun sets at '+fmtM(SS)+'. Golden hour is starting.'},{cool:20*HR});
   if(DM.on){niteRender();$('nic').style.transform='translate('+((Math.random()*28-14)|0)+'px,'+((Math.random()*20-10)|0)+'px)'}
-  updRefresh();dimCalc();dpApply();safe('Now',nowApply);safe('Bus card',bNote);safe('Rain sound',rsSync);safe('Phone remote',rmConnect);
+  updRefresh();dimCalc();dpApply();safe('Now',nowApply);safe('Bus card',bNote);safe('Rain sound',rsSync);
 }
 
 
 /* "I'm home today": the away screen goes, and the rest of the day runs as a home day */
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#nhd'))return;LS.s('homeDay',F5.format(new Date()));DM.awake=0;dimCalc();dpApply();if(typeof nowApply==='function')safe('Now',nowApply)});
-
-/* Pocket's snapshot: what the phone shows on its Now tab. Times are absolute (seconds), so the phone counts down by itself */
-/* Pocket's "glance of the day": what the iPad already knows, boiled down (~1.5-2.5 KB, kept under ntfy's 4 KB with room for the seal).
-   Never keys. The phone works out minutes itself from the times here. */
-function pocketSnap(){const c=cfg(),o={v:2,at:Date.now(),bt:typeof LBUS!=='undefined'?LBUS:0,k:typeof NOW!=='undefined'?NOW.k:'',
-    hd:typeof homeDay==='function'?homeDay():false,nb:typeof nowNoBus==='function'&&typeof NOW!=='undefined'?nowNoBus(NOW.k):false};
-  const T=(f,...a)=>{try{return f(...a)}catch(e){return null}},hm12=m=>(Math.floor(m/60)%12||12)+(m%60?':'+String(m%60).padStart(2,'0'):'')+(m%1440<720?'am':'pm');
-  /* the bus, in one line (the AT app has the rest) */
-  try{if(!c.at)o.need='key';else if(!c.stop)o.need='stop';else{
-    const wm=walkMin(),L=(IS.busAll||[]).filter(Boolean),b=L.find(x=>x.mins-wm>=0),b2=b?L[L.indexOf(b)+1]:null,of=b?T(offFor,b):null;
-    o.bus={st:((stopPos&&stopPos.name)||'').slice(0,32),wm,n:b?{r:b.route,e:Math.round(b.exp),lv:b.live?1:0,lt:b.late||0,aw:b.away!=null?b.away:null,...(of?{o:Math.round(of.at),on:of.n,of:String(of.name||'').slice(0,24)}:{})}:null,n2:b2?{r:b2.route,e:Math.round(b2.exp)}:null};
-    o.cx=(IS.cx||[]).slice(0,2).map(x=>({r:x.route,a:Math.round(x.at)}))}}catch(e){delete o.bus}
-  /* weather: now, the next hours, coming home, tomorrow */
-  try{const w=IS.W;if(w){const nx=T(wxNext,w),td=F5.format(new Date());
-    o.w={t:w.t,fl:w.fl,l:w.lab,k:w.kind,d:w.day?1:0,hi:w.hi,lo:w.lo,uv:w.uvMax,wind:w.wind,nx:nx&&nx.t?String(nx.t).slice(0,40):'',
-      h:(w.h||[]).slice(0,7).map(x=>({l:x.l,k:x.k,d:x.d?1:0,t:x.t,p:x.p}))};
-    const ae=hm(LS.g('awayEnd','16:30')),dow=nowDow();
-    if(!o.hd&&dow>0&&dow<6&&nowMin()<ae&&w.hx){const x=w.hx.find(y=>y.d===td&&y.hr===Math.floor(ae/60));if(x){const pm=Math.max(0,...w.hx.filter(y=>y.d===td&&Math.abs(y.hr-Math.floor(ae/60))<=1).map(y=>y.p));o.home={at:hm12(ae),t:x.t,k:x.k,p:pm}}}
-    if(w.tm)o.tw={k:w.tm.k,hi:w.tm.hi,lo:w.tm.lo,x:String(w.tm.txt||'').slice(0,40)}}}catch(e){}
-  const sn=T(sunCalc);if(sn)o.sun=sn;
-  const tm=typeof nowTomorrow==='function'?T(nowTomorrow):null;if(tm)o.tom={l:tm.leave,m:tm.b.m,r:tm.b.route};
-  const bi=T(binInfo);if(bi)o.bins={w:bi.when,n:bi.L.filter(b=>b.out).map(b=>b.n)};
-  if(o.bus&&typeof netItems==='function'){const L=T(netItems);if(L)o.nt=L.map(x=>({k:x.k,ti:String(x.ti||x.t).slice(0,60),x:String(x.x||'').slice(0,50),tag:x.tag||'',kd:x.kd||'',r:String(x.r||'').slice(0,6),b:x.b,n:x.n,m:x.m,tm:x.tm||'',ph:x.ph?1:0}))}   /* network watch */
-  try{if(IS.qs&&IS.qs.length)o.mk={o:IS.mk&&IS.mk.open?1:0,q:IS.qs.filter(x=>x.q).map(x=>({s:x.s,c:+x.q.c.toFixed(2),dp:+(+x.q.dp||0).toFixed(2)}))}}catch(e){delete o.mk};
-  /* your Valorant team: live now, else next, else the last result */
-  try{if(typeof VAL!=='undefined'&&typeof isFav==='function'&&LS.g('vfav','')){const F=m=>m&&(isFav(m.a)||isFav(m.b)),lg=n=>{const x=VAL.lc&&VAL.lc[n];return x&&x.f&&VAL.logos[n]===x.u?x.f:''};
-    const lv=(VAL.liveAll||[]).find(F),nx=(VAL.fu||[]).concat(VAL.up||[]).filter(m=>m.ts>Date.now()-36e5).find(F),ls=(VAL.fr||[]).concat(VAL.res||[]).find(F),m=lv||nx||ls;
-    const b1=m&&typeof nvIsB1==='function'&&nvIsB1(m)?nvB1(m):null;   /* Bo1: the map's rounds, not 1–0 */
-    if(m)o.vg={k:lv?'live':m===nx?'next':'last',a:String(m.a).slice(0,26),b:String(m.b).slice(0,26),sa:b1&&b1.a!=null?b1.a:m.sa,sb:b1&&b1.b!=null?b1.b:m.sb,...(b1?{bo:1,mn:b1.n}:{}),ev:String(m.ev||'').slice(0,44),ts:m.ts||0,la:lg(m.a),lb:lg(m.b),fa:isFav(m.a)?1:0}}}catch(e){delete o.vg}
-  /* the news: RNZ's top three */
-  try{if(typeof NW!=='undefined'&&NW.rnzA)o.nw=NW.rnzA.slice(0,3).map(x=>({t:String(x.t||'').slice(0,110),l:/^https:\/\/www\.rnz\.co\.nz\//.test(x.l||'')?x.l:'',c:String(x.c||'').slice(0,20)}))}catch(e){delete o.nw}
-  /* Pocket 2 (13 Dec 2026): Pocket fetches its own weather, news and Valorant, so it only needs these personal bits:
-     where to forecast (rounded to about 1 km), when you head home and to work, and your favourite teams */
-  try{const L=WXL();o.p2={loc:[Math.round(L.lat*100)/100,Math.round(L.lon*100)/100],ae:LS.g('awayEnd','16:30'),co:LS.g('cmOn','06:30'),wk:walkMin(),
-    fav:LS.g('vfav','').split(',').map(x=>x.trim()).filter(Boolean).slice(0,6).map(x=>x.slice(0,30))}}catch(e){}
-  /* stay well under the relay's size limit: drop the least useful parts first */
-  for(const k of ['nw','vg','mk']){if(JSON.stringify(o).length<=2600)break;if(k==='nw'&&o.nw){o.nw.forEach(x=>x.l='');if(JSON.stringify(o).length<=2600)break}delete o[k]}
-  return o}
+['rmk','rmt','rmon','rmseen','verPk'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});

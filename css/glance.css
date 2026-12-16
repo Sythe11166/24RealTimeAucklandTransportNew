@@ -1690,3 +1690,12 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 /* a long YouTube title in the short card: the thumbnails shrink, then step aside, so the whole title shows (ytFit) */
 @container tmo (max-height:229px){#tmo .stc.yt.ytlong .ytd{height:56%;margin-left:3%}#tmo .stc.yt.ytlong .ytk.k1,#tmo .stc.yt.ytlong .ytk.k2{display:none}
 #tmo .stc.yt.ytlong2 .ytd{display:none}}
+/* your team with no logo known yet: no stretched initials block; the text takes the card, a team-colour bar on its left */
+.nvpost2.nolg .nvpl{display:none}.nvpost2.nolg .nvpc{left:9%;right:9%;padding-left:1.1em;border-left:.3em solid var(--fc,#888)}
+/* rain tile: the big word and its line can never spill out of the tile (owner, 16 Dec 2026); noCut() shrinks them instead */
+#trn .rnh{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* news frost and tint start just above the headline (--fz = the headline's top, set by nwFit) instead of a fixed 36% */
+#nwbg .nfz{-webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--fz,64%) - 22%),rgba(0,0,0,.6) calc(var(--fz,64%) - 10%),#000 calc(var(--fz,64%) + 2%));mask-image:linear-gradient(to bottom,transparent calc(var(--fz,64%) - 22%),rgba(0,0,0,.6) calc(var(--fz,64%) - 10%),#000 calc(var(--fz,64%) + 2%))}
+#nwbg i::before{background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--fz,64%) - 18%),rgba(0,0,0,var(--nt,.28)) calc(var(--fz,64%) + 8%),rgba(0,0,0,calc(var(--nt,.28) + .08)) 100%)}
+/* weather lead ("focus" card): the headline column can shrink, so a long rain line is fitted beside the icon, never under it */
+#wfv .jl{min-width:0}#wfv .jtop{gap:2cqw}#wfv .nch{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

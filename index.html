@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <!-- security: only this site's own scripts can run; data can only be sent to the services the dashboard uses -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://api.at.govt.nz https://api.open-meteo.com https://finnhub.io https://api.spotify.com https://accounts.spotify.com https://ntfy.sh https://geocoding-api.open-meteo.com https://raw.githubusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://api.at.govt.nz https://api.open-meteo.com https://finnhub.io https://api.spotify.com https://accounts.spotify.com https://geocoding-api.open-meteo.com https://raw.githubusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -151,16 +151,13 @@
         <p class="st-f">The iPad's own volume still applies. After a reload, tap the screen once before sound can play.</p><input id="c_rv" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_re" style="--n:4"><i class="st-th"></i><button type="button" data-v="1">After 1 hour</button><button type="button" data-v="2">2 hours</button><button type="button" data-v="3">3 hours</button><button type="button" data-v="at">At a time</button></div></div><input id="c_re" type="hidden">
         <div class="st-g" id="stret"><label class="st-row"><span class="st-l">Rain stops at</span><input class="st-tm" id="k_re" type="time"></label></div>
-        <p class="st-f">When the rain fades out: counted from when the night screen comes on, or at a set time. Your phone can change it for tonight.</p>
-        <div class="st-g"><label class="st-row"><span class="st-l">GlanceOS Pocket (your phone)</span><span class="st-sw"><input type="checkbox" id="c_rm"><i></i></span></label>
-        <div class="st-cx" id="strmx"><div><div class="st-rmq" id="strmq"></div><button class="st-act" id="strms" type="button">Send the link to your phone</button><button class="st-act" id="strmn" type="button">Make a new link (old phones stop working)</button></div></div></div>
-        <p class="st-f" id="strmst" style="font-weight:600"></p><p class="st-f">Pocket is GlanceOS on your phone: your trip home, news, VCT and the rain controls. Scan the code, open it in Safari, then Share → Add to Home Screen. It goes through ntfy.sh, a free relay, locked with a key only your phone and this iPad have.</p>
+        <p class="st-f">When the rain fades out: counted from when the night screen comes on, or at a set time.</p>
       </div>
       <div class="st-pane" data-p="snd" data-t="Sounds">
         <h1 class="st-lt">Sounds</h1>
         <p class="st-f">Silence is the default. Every cue also shows on screen, never plays in quiet hours, and only rain you start plays at night.</p>
-        <div class="st-g"><label class="st-row"><span class="st-l">Leave: your walk starts in 2 minutes</span><span class="st-sw"><input type="checkbox" id="c_sl"><i></i></span></label><label class="st-row"><span class="st-l">Heads-up: your bus is cancelled</span><span class="st-sw"><input type="checkbox" id="c_sh"><i></i></span></label><label class="st-row"><span class="st-l">Done: your phone's command arrived</span><span class="st-sw"><input type="checkbox" id="c_sd"><i></i></span></label></div>
-        <p class="st-f">Leave: two soft rising notes, weekday mornings. Heads-up: the same notes falling, for a cancelled bus. Done: one muted tick. All low and rounded so they don't carry through walls.</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Leave: your walk starts in 2 minutes</span><span class="st-sw"><input type="checkbox" id="c_sl"><i></i></span></label><label class="st-row"><span class="st-l">Heads-up: your bus is cancelled</span><span class="st-sw"><input type="checkbox" id="c_sh"><i></i></span></label></div>
+        <p class="st-f">Leave: two soft rising notes, weekday mornings. Heads-up: the same notes falling, for a cancelled bus.. All low and rounded so they don't carry through walls.</p>
         <div class="st-g st-gs"><div class="st-seg" data-t="c_sv" style="--n:4"><i class="st-th"></i><button type="button" data-v="0">Very quiet</button><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
         <p class="st-f">Day volume for the cues.</p><input id="c_sv" type="hidden">
         <div class="st-g st-gs"><div class="st-seg" data-t="c_sn" style="--n:4"><i class="st-th"></i><button type="button" data-v="0">Very quiet</button><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>

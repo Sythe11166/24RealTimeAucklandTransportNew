@@ -39,7 +39,6 @@ async def main():
     await pg.set_viewport_size({'width':1194,'height':834});await pg.evaluate("()=>{NWX.plan=[];refitAll&&refitAll();RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(1200);await pg.locator('#tmo').screenshot(path=OUT+'/net_one.png')
     await pg.set_viewport_size({'width':1024,'height':1366});await pg.evaluate("()=>{refitAll&&refitAll();RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(1200);await pg.locator('#tmo').screenshot(path=OUT+'/net_p.png')
     aud=[a for a in await pg.evaluate(AUDIT) if 'sky' not in a.get('in','')];print('clipping portrait',aud[:3])
-    snap=await pg.evaluate("()=>pocketSnap().nt");print('pocket nt',json.dumps(snap)[:300])
     print('errors',errs)
     print('net watch ok' if ok and shown in('net','trip') and not errs else 'NWX WATCH FAILED')
     await b.close()
