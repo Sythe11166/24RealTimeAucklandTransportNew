@@ -32,4 +32,5 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - The fit rule's floor: text that still can't fit at 15px with three more lines would be cut; the long-text sweep found none apart from test-made doubled words.
 - No phone app any more (Pocket removed 16 Dec): nothing from the iPad on the bus; route changes need the AT key, which stays on the iPad.
 - glanceos.json `valorant.follow`: Sentinels' VLR path (/team/2/sentinels) is from memory; vlr.gg is blocked from the build machine, so the loop log is the first check.
-
+- The previous version (prev/) is a frozen copy of release b4f40450: it reads the same data branch and settings, but any later data-file change it doesn't understand is its own risk. Replace it with the release before each future update.
+- The problem log only sees what the page measures (Chromium-tested); iPad Safari text metrics may differ, which is the point of it: check Diagnostics › Layout problems after a day.

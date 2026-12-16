@@ -54,7 +54,7 @@ async def main():
       for i in range(max(1,n)):
         if n>0:await pg.evaluate("i=>{const r=RT.vg;r.i=i;paint('vg')}",i);await pg.wait_for_timeout(900)
         r=await pg.evaluate("""()=>{const v=document.getElementById('vg'),R=v.getBoundingClientRect();let clip=[],cut=[];
-          v.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||e.closest('.out')||e.closest('.nvpl'))return;const s=getComputedStyle(e);if(s.visibility==='hidden'||+s.opacity<.05)return;const q=e.getBoundingClientRect();if(q.width<1||q.height<1)return;
+          v.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||e.closest('.out')||e.closest('.nvpl')||e.closest('#vgpl'))return;const s=getComputedStyle(e);if(s.visibility==='hidden'||+s.opacity<.05)return;const q=e.getBoundingClientRect();if(q.width<1||q.height<1)return;
             if(q.right>R.right+1||q.bottom>R.bottom+1||q.left<R.left-1||q.top<R.top-1)clip.push((e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className)+':'+(e.textContent||'').trim().slice(0,24));
             if(e.children.length===0&&(e.scrollWidth>e.clientWidth+1)&&s.overflow!=='visible')cut.push(e.className+':'+e.textContent.trim().slice(0,30))});
           return {clip:clip.slice(0,4),cut:cut.slice(0,4),dots:document.getElementById('vgd').innerText.replace(/\\n/g,' | ')}}""")

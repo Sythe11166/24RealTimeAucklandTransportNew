@@ -264,7 +264,7 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
      chip when the title already says what kind of change it is (user, 13 Dec 2026) */
   const want=String(cfg().routes||'').split(',').map(z=>z.trim().toUpperCase()).filter(Boolean);
   /* alerts already on now for your routes or stop join the planned ones (15 Dec 2026: the trip line shows a detour that is on right now) */
-  const now0=Date.now(),PL=[...(IS.alAll||[]).filter(a=>a.rel&&!NWX.plan.some(p=>p.h===a.h)).map(a=>({h:a.h,rt:a.rt,f:now0,live:1,ms:a.ms})),...NWX.plan];
+  const now0=Date.now(),PL=[...(IS.alAll||[]).filter(a=>a.rel&&!NWX.plan.some(p=>p.h===a.h)).map(a=>({h:a.h,d:a.d,rt:a.rt,f:now0,live:1,ms:a.ms})),...NWX.plan];
   PL.forEach(x=>{const d=new Date(x.f),ds=F5.format(d),tm=hmt(x.f/1000).replace(':00',''),h=String(x.h).replace(/\s+/g,' ').trim(),i=h.indexOf(':');
     const tag=/detour|divert/i.test(h)?'Detour':/will not stop|stop (is )?closed|stop closure|not be served|stops? skipped/i.test(h)?'Stop closed':/cancel/i.test(h)?'Cancelled':/road ?works|construction/i.test(h)?'Roadworks':'Disruption';
     const rt=(x.rt||[]).map(z=>String(z).toUpperCase()),inH=[...new Set((h.match(/\b\d{1,3}[A-Z]{0,2}\b/g)||[]).map(z=>z.toUpperCase()))],all=[...new Set([...rt,...inH])];
@@ -277,6 +277,6 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
     const generic=!head||/^(detour|detours|stops? skipped|stop closed|stop closure|disruption|service (change|disruption)|cancell?ations?|road ?works|planned works|notice)$/i.test(head);
     const ti=generic?(head||tag)+(rl?' on '+rl:''):head;   /* never cut with '…': the card fits the whole title */
     const xx=rest||(generic?'':'Affects '+rl);
-    out.push({k:'al',kd:tag,tag:generic?'':tag,r:R[0]||'',rs:R,ti,x:xx,t:h,w:x.live?'Now':one(ds)+', '+tm,...badge(ds),tm:x.live?'now':tm,at:x.f,ms:x.ms?1:0,pl:rest,live:x.live?1:0})});
+    out.push({k:'al',kd:tag,tag:generic?'':tag,r:R[0]||'',rs:R,ti,x:xx,t:h,w:x.live?'Now':one(ds)+', '+tm,...badge(ds),tm:x.live?'now':tm,at:x.f,ms:x.ms?1:0,pl:rest,live:x.live?1:0,dd:String(x.d||'').replace(/\s+/g,' ').trim().slice(0,700)})});
   return out.sort((a,b)=>a.at-b.at).slice(0,4)}
 setTimeout(()=>{netCheck();every(30*6e4,()=>netCheck())},45000);

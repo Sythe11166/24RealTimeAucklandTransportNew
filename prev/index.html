@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<!-- security: only this site's own scripts can run; data can only be sent to the services the dashboard uses -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://api.at.govt.nz https://api.open-meteo.com https://finnhub.io https://api.spotify.com https://accounts.spotify.com https://geocoding-api.open-meteo.com https://raw.githubusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GlanceOS">
+<link rel="apple-touch-icon" href="icons/glance-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/glance-192.png">
+<meta name="theme-color" content="#0b1426">
+<link rel="preload" href="brand/glanceos-wordmark-dark.svg" as="image">
+<link rel="preload" href="fonts/Inter-SemiBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/InterDisplay-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<title>GlanceOS</title>
+<link rel="stylesheet" href="prev/css/tokens.css">
+<link rel="stylesheet" href="prev/css/glance.css">
+</head>
+<body>
+<div id="boot" aria-hidden="true"><div class="bsky"><div class="bsun"></div></div><div class="bgnd"><i></i><i></i><i></i></div><div class="bline"><i id="bprog"></i></div><img class="bwm" src="brand/glanceos-wordmark-dark.svg" alt="" decoding="sync"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="hS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1d6"/><stop offset=".55" stop-color="#ffd9a6"/><stop offset="1" stop-color="#ff9f2e"/></linearGradient>
+<radialGradient id="hH" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#ffd9a6" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a6" stop-opacity="0"/></radialGradient>
+<linearGradient id="hM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e6"/><stop offset="1" stop-color="#c9d3ea"/></linearGradient>
+<linearGradient id="hC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfddf0"/></linearGradient>
+<linearGradient id="hCr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fa"/><stop offset="1" stop-color="#a9bbd6"/></linearGradient>
+<linearGradient id="hCs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d2e2"/><stop offset="1" stop-color="#7c89a6"/></linearGradient>
+<linearGradient id="hB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+<linearGradient id="gSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe566"/><stop offset="1" stop-color="#ff9a1a"/></linearGradient>
+<linearGradient id="gMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cc"/><stop offset="1" stop-color="#ffd25a"/></linearGradient>
+<linearGradient id="gCl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3deee"/></linearGradient>
+<linearGradient id="gCd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fa"/><stop offset="1" stop-color="#9db0ca"/></linearGradient>
+<linearGradient id="gSt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3bdd0"/><stop offset="1" stop-color="#5c6a84"/></linearGradient>
+<linearGradient id="gBolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff08a"/><stop offset="1" stop-color="#ffae1f"/></linearGradient>
+<clipPath id="cD"><path d="M12 2.5C12 2.5 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z"/></clipPath>
+<clipPath id="cH"><rect width="24" height="17"/></clipPath>
+</defs></svg>
+<div class="glow"></div><div class="stars"></div><canvas id="fx"></canvas>
+<main id="app">
+  <section class="g w-sky" id="wx"><div class="bx" id="wb"></div><div class="dots" id="wdt"></div></section>
+  <section class="g w-at" id="bus"><div class="bx" id="bl"></div><div id="bnote" hidden></div></section>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ri-e" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 .8v2.3M6 8.9v2.3M.8 6h2.3M8.9 6h2.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol><symbol id="ri-b" viewBox="0 0 12 12"><path d="M6 .8l1.3 2.7 2.9-.5-1.4 2.6 2 2.1-2.9.2-.9 2.8L6 8.5l-1.9 2.2-.9-2.8-2.9-.2 2-2.1L1.8 3l2.9.5z" fill="currentColor"/></symbol><symbol id="ri-d" viewBox="0 0 12 12"><path d="M2.2 6.4l2.5 2.5 5.1-5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ri-t" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 3.4V6l1.8 1.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol></svg>
+  <section class="g w-val" id="vg">
+    <div class="bx" id="vgb"></div><div class="dots" id="vgd"></div><button type="button" id="vgm" class="vgm" hidden></button><div id="vgs" class="vgs" hidden></div></section>
+  <section class="g w-white" id="nw"><div id="nwbg" aria-hidden="true"><i></i><i></i></div><div class="bx" id="nb"></div><div class="dots" id="nd" hidden></div></section>
+  <section class="g w-cream" id="q"><div class="bx" id="qb"></div></section>
+  <section class="g" id="tmo"><div class="tfx" id="tfx"></div><div class="bx" id="tb"></div><div class="dots" id="tmdt" hidden></div></section>
+  <div id="ft">
+    <div class="tck" id="tclk"><div class="tckm"><div id="tm"><span class="tg" aria-hidden="true">00<i class="cn">:</i>00<i id="apg">PM</i></span><span class="tr"><span id="th">--</span><span class="cn">:</span><span id="tn">--</span><span id="ap"></span></span></div><div id="dt"></div><div id="ts"><i id="tsb"></i></div></div><div class="tcf"><button id="upd" aria-label="Data diagnostics"><span class="ui"><svg class="uok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5l3.8 3.8 7.2-8"/></svg><svg class="uwn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6.5v7M12 17.5v.1"/></svg><svg class="ubz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4a8 8 0 0 1 8 8"/></svg><svg class="uof" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3.5 9a12.5 12.5 0 0 1 17 0M6.6 12.4a8 8 0 0 1 10.8 0M9.7 15.8a3.6 3.6 0 0 1 4.6 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/><path d="M4 4l16 16"/></svg></span><span class="t"><small id="upl">Updated</small> <span id="updt">—</span></span><img class="uwm" src="brand/glanceos-wordmark-dark.svg" alt="GlanceOS"></button><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
+    <div class="tl lt" id="tlv" role="button" tabindex="-1"></div><div class="tl" id="tsk"></div><div class="tl" id="thm"></div><div class="tl" id="trn"></div><div class="tl" id="tsn"></div>
+  </div>
+</main>
+<dialog id="dlg" aria-label="Settings"><div class="st-r" id="str">
+  <nav class="st-side" aria-label="Settings sections" tabindex="-1" autofocus>
+    <h2 class="st-h">Settings</h2>
+    <div class="st-prof st-os"><img class="st-osic" src="brand/glanceos-icon.svg" alt=""><span class="st-pt"><img class="st-wm" src="brand/glanceos-wordmark-dark.svg" alt="GlanceOS"><small>Settings are saved only on this iPad</small></span></div>
+    <label class="st-srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="stq" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label><div id="stres" class="st-res" hidden></div><div id="stgr"><p class="st-gl">Everyday</p><div class="st-list"><button class="st-it" data-p="bus" type="button"><i class="st-ic ai-bus" style="--c:#ffa236,#e8650f"><svg class="fl" viewBox="0 0 24 24"><g class="a1"><path fill-rule="evenodd" d="M7.6 2.5h8.8a3.6 3.6 0 0 1 3.6 3.6v8.8a3.6 3.6 0 0 1 -3.6 3.6h-8.8a3.6 3.6 0 0 1 -3.6 -3.6v-8.8a3.6 3.6 0 0 1 3.6 -3.6zM7.6 6.8h8.8a1.4 1.4 0 0 1 1.4 1.4v3a1.4 1.4 0 0 1 -1.4 1.4h-8.8a1.4 1.4 0 0 1 -1.4 -1.4v-3a1.4 1.4 0 0 1 1.4 -1.4zM9.35 4.25h5.3a0.75 0.75 0 0 1 0.75 0.75v0a0.75 0.75 0 0 1 -0.75 0.75h-5.3a0.75 0.75 0 0 1 -0.75 -0.75v-0a0.75 0.75 0 0 1 0.75 -0.75zM6.9 15.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM14.7 15.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z"/></g><g class="a2"><path d="M6.9 17.4h0.6a1.2 1.2 0 0 1 1.2 1.2v1.4a1.2 1.2 0 0 1 -1.2 1.2h-0.6a1.2 1.2 0 0 1 -1.2 -1.2v-1.4a1.2 1.2 0 0 1 1.2 -1.2zM16.5 17.4h0.6a1.2 1.2 0 0 1 1.2 1.2v1.4a1.2 1.2 0 0 1 -1.2 1.2h-0.6a1.2 1.2 0 0 1 -1.2 -1.2v-1.4a1.2 1.2 0 0 1 1.2 -1.2z"/></g></svg></i><span>Bus</span></button><button class="st-it" data-p="sch" type="button"><i class="st-ic" style="--c:#6aa6e6,#3b82d6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></i><span>Schedule</span></button><button class="st-it" data-p="val" type="button"><i class="st-ic ai-val" style="--c:#ff6b62,#c2363a"><svg viewBox="0 0 24 24"><g class="a1"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></g><circle class="a2" cx="12" cy="12" r="1.6" fill="currentColor"/></svg></i><span>Valorant</span></button><button class="st-it" data-p="stk" type="button"><i class="st-ic" style="--c:#9cc8f7,#4f8fe0"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="9" width="14" height="10" rx="2.5"/><path d="M7 6h10M9 3.5h6" stroke-linecap="round"/></svg></i><span>Smart stack</span></button><button class="st-it" data-p="snd" type="button"><i class="st-ic" style="--c:#ffd9a6,#e8650f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5h3l4-3.5v12l-4-3.5h-3z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></i><span>Sounds</span></button></div><p class="st-gl">Setup</p><div class="st-list"><button class="st-it" data-p="conn" type="button"><i class="st-ic ai-conn" style="--c:#3b82d6,#1d4f9a"><svg viewBox="0 0 24 24"><g class="a1"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/></g><g class="a2"><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></g></svg></i><span>Connections</span></button><button class="st-it" data-p="wdg" type="button"><i class="st-ic ai-wdg" style="--c:#ffd9a6,#ff9f2e"><svg viewBox="0 0 24 24"><rect class="t1" x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect class="t2" x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect class="t3" x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect class="t4" x="13" y="13" width="7.5" height="7.5" rx="2"/></svg></i><span>Widgets</span></button><button class="st-it" data-p="nite" type="button"><i class="st-ic ai-nite" style="--c:#1d4f9a,#0a1f4a"><svg viewBox="0 0 24 24"><path class="a1" d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/><path class="a2" d="M17 3.5v3M15.5 5h3"/><path class="a3" d="M21 9v2M20 10h2"/></svg></i><span>Night screen</span></button><button class="st-it" data-p="pow" type="button"><i class="st-ic ai-pow" style="--c:#6ee7a0,#22a35a"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="16" height="9" rx="2.4"/><path d="M21.5 10.8v2.4"/><rect class="a1" x="5.2" y="9.7" width="11.6" height="4.6" rx="1" fill="currentColor" stroke="none"/></svg></i><span>Power</span></button><button class="st-it" data-p="diag" type="button"><i class="st-ic ai-diag" style="--c:#a9b6cf,#5b6782"><svg viewBox="0 0 24 24"><path class="a1" d="M3 12h4l2.2-6 4 12 2.3-6H21" pathLength="1"/></svg></i><span>Diagnostics</span><em class="st-dot" id="stdot"></em></button></div></div>
+  </nav>
+  <section class="st-main">
+    <header class="st-bar"><button class="st-back" id="stback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Settings</button><b class="st-nt" id="stnt">Connections</b><button class="st-done" id="sdone" type="button">Done</button></header>
+    <div class="st-sc" id="stsc">
+      <div class="st-pane" data-p="conn" data-t="Connections">
+        <h1 class="st-lt">Connections</h1>
+        <div class="st-g"><label class="st-row"><span class="st-l">AT API key</span><input id="k1" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Required"></label>
+        <label class="st-row"><span class="st-l">Finnhub key</span><input id="k3" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Optional"></label></div>
+        <p class="st-f">Free keys: AT (dev-portal.at.govt.nz) for buses, Finnhub (finnhub.io) for stocks. They stay on this iPad and go only to their own service.</p>
+        <p class="st-f st-sh">Spotify</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Client ID</span><input id="k23" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="from developer.spotify.com"></label>
+        <div class="st-row"><span class="st-l" id="spst">Not connected</span><span><button type="button" class="st-btn" id="spgo">Connect</button> <button type="button" class="st-btn" id="spno">Disconnect</button></span></div></div>
+        <p class="st-f" id="sphelp">Read-only: the card can see what's playing but can't control anything. Create a free app at developer.spotify.com (needs Spotify Premium), add this exact address as its Redirect URI: <b id="spuri"></b> <button type="button" class="st-btn" id="spcp">Copy</button>, then paste the app's Client ID here and press Connect.</p>
+      </div>
+      <div class="st-pane" data-p="bus" data-t="Bus">
+        <h1 class="st-lt">Bus</h1>
+        <div class="st-g"><label class="st-row"><span class="st-l">Stop code</span><input id="k4" inputmode="numeric" placeholder="Stop code"></label>
+        <label class="st-row"><span class="st-l">Stop I get off at</span><input id="k31" inputmode="numeric" placeholder="Stop code"></label>
+        <label class="st-row"><span class="st-l">Services</span><input id="k5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="24R, 24B"></label>
+        <div class="st-row"><span class="st-l">Walk to the stop</span><span class="st-stp" data-t="k7" data-min="0" data-max="30" data-u=" min"><button type="button" data-d="-1" aria-label="Less">−</button><b></b><button type="button" data-d="1" aria-label="More">+</button></span><input id="k7" type="hidden"></div></div>
+        <p class="st-f">Your walk is taken off each bus so the island shows when to leave. Your get-off stop adds the stops and arrival time.</p>
+      </div>
+      <div class="st-pane" data-p="wdg" data-t="Widgets">
+        <h1 class="st-lt">Widgets</h1>
+        <p class="st-f st-sh">Weather card</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Weather for</span><input id="k34" autocomplete="off" spellcheck="false" placeholder="Your suburb"></label></div>
+        <p class="st-f" id="stwxl">Leave it empty to use the area around your bus stop.</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Now</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="wx" data-p="now"><i></i></span></label><label class="st-row"><span class="st-l">Next hours</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="wx" data-p="hours"><i></i></span></label><label class="st-row"><span class="st-l">5 days</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="wx" data-p="days"><i></i></span></label>
+        <div class="st-row"><span class="st-l">Each page shows for</span><span class="st-stp" data-t="rs_wx" data-min="4" data-max="60" data-u=" s"><button type="button" data-d="-2" aria-label="Shorter">−</button><b></b><button type="button" data-d="2" aria-label="Longer">+</button></span><input id="rs_wx" type="hidden"></div></div>
+        <p class="st-f"></p>
+        <p class="st-f st-sh">News card</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">RNZ news</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="rnz"><i></i></span></label><label class="st-row"><span class="st-l">Transit news</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="tr"><i></i></span></label><label class="st-row"><span class="st-l">Valorant news and patches</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="nw" data-p="val"><i></i></span></label>
+        <div class="st-row"><span class="st-l">Each story shows for</span><span class="st-stp" data-t="rs_nw" data-min="6" data-max="60" data-u=" s"><button type="button" data-d="-2" aria-label="Shorter">−</button><b></b><button type="button" data-d="2" aria-label="Longer">+</button></span><input id="rs_nw" type="hidden"></div></div>
+        <p class="st-f">Transit news: Greater Auckland, RNZ and Google News. Valorant news: VLR.gg roster moves and new patches.</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Quote card</span><span class="st-sw"><input type="checkbox" id="c_q"><i></i></span></label></div>
+        <p class="st-f">Turn the quote off and the news card takes its space.</p>
+      </div>
+      <div class="st-pane" data-p="sch" data-t="Schedule">
+        <h1 class="st-lt">Schedule</h1>
+        <div class="st-g" id="stsch" style="padding:14px 14px 12px"></div>
+        <p class="st-f">Weekday mornings the bus card leads, the smart stack fills the day and evening, and the night screen takes over overnight. A favourite team's match can lead at any time.</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Commute from</span><input class="st-tm" id="k12" type="time"></label><label class="st-row"><span class="st-l">Commute until</span><input class="st-tm" id="k13" type="time"></label><label class="st-row"><span class="st-l">Bus I usually catch</span><input class="st-tm" id="k30" type="time"></label></div>
+        <p class="st-f">In this window the bus card fills the right side. Outside it, it makes room for the smart stack. A service alert opens this layout too.</p>
+<div class="st-g"><label class="st-row"><span class="st-l">Night screen</span><span class="st-sw"><input type="checkbox" id="c_n"><i></i></span></label>
+        <div class="st-cx" id="stncx"><div><label class="st-row"><span class="st-l">From</span><input class="st-tm" id="k8" type="time"></label><label class="st-row"><span class="st-l">Back to widgets at</span><input class="st-tm" id="k9" type="time"></label></div></div></div>
+        <p class="st-f">The clock goes full screen and dim between these times. Tap the screen to bring the widgets back for 45 seconds.</p>
+<div class="st-g"><label class="st-row"><span class="st-l">Away while I'm at work</span><span class="st-sw"><input type="checkbox" id="c_aw"><i></i></span></label>
+        <div class="st-cx" id="stawx"><div><label class="st-row"><span class="st-l">Back home at</span><input class="st-tm" id="k32" type="time"></label><label class="st-row"><span class="st-l">On leave until</span><input class="st-tm" id="k33" type="date"></label></div></div></div>
+        <p class="st-f">Weekdays from after your commute until you're home, the screen is a quiet clock. Tap it for the widgets, or “I'm home today” on a sick day. On leave, every weekday up to that date is a home day.</p>
+      </div>
+      <div class="st-pane" data-p="stk" data-t="Smart stack">
+        <h1 class="st-lt">Smart stack</h1>
+        
+        <div class="st-g"><label class="st-row"><span class="st-l">Music playing (Spotify)</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="sp"><i></i></span></label><label class="st-row"><span class="st-l">Bin night</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="bin"><i></i></span></label><label class="st-row"><span class="st-l">Washing weather (Thursday to Sunday)</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="wash"><i></i></span></label><label class="st-row"><span class="st-l">New videos</span><span class="st-sw"><input type="checkbox" class="pgck" data-c="tmo" data-p="yt"><i></i></span></label>
+        <div class="st-row"><span class="st-l">Each card shows for</span><span class="st-stp" data-t="rs_tmo" data-min="4" data-max="60" data-u=" s"><button type="button" data-d="-2" aria-label="Shorter">−</button><b></b><button type="button" data-d="2" aria-label="Longer">+</button></span><input id="rs_tmo" type="hidden"></div></div>
+        <p class="st-f">It picks by itself: music that's playing first, the bus in the morning commute, otherwise whichever card is useful now.</p>
+        <p class="st-f st-sh">Bins</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Collection day</span><select id="k20"><option value="-1">Off</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></label>
+        <label class="st-row"><span class="st-l">Rubbish</span><select id="k25"><option value="1">Every week</option><option value="2">Every second week</option></select></label>
+        <label class="st-row" id="k26r"><span class="st-l">A rubbish day</span><input id="k26" type="date"></label>
+        <label class="st-row"><span class="st-l">Recycling</span><select id="k21"><option value="2">Every second week</option><option value="1">Every week</option><option value="0">Off</option></select></label>
+        <label class="st-row"><span class="st-l">A recycling day</span><input id="k22" type="date"></label>
+        <label class="st-row"><span class="st-l">Food scraps</span><select id="k27"><option value="0">Off</option><option value="1">Every week</option></select></label>
+        <label class="st-row"><span class="st-l">Garden bin</span><select id="k28"><option value="0">Off</option><option value="2">Every second week</option><option value="4">Every 4 weeks</option></select></label>
+        <label class="st-row"><span class="st-l">A garden bin day</span><input id="k29" type="date"></label></div>
+        <p class="st-f">Bins going out this time show in full colour. For anything not weekly, pick any collection date and it works out the weeks.</p>
+      </div>
+      <div class="st-pane" data-p="val" data-t="Valorant">
+        <h1 class="st-lt">Valorant</h1>
+        <div class="st-g"><label class="st-row"><span class="st-l">Favourite teams</span><input id="k10" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Paper Rex, Fnatic"></label></div>
+        <p class="st-f">Favourites show first with a star, take over the widget when they play, and lead the Valorant card. Leave empty to follow the next match.</p>
+        <div class="st-g st-gs"><div class="st-seg" data-t="k11" style="--n:5"><i class="st-th"></i><button type="button" data-v="">All</button><button type="button" data-v="am">Americas</button><button type="button" data-v="em">EMEA</button><button type="button" data-v="pa">Pacific</button><button type="button" data-v="cn">China</button></div></div>
+        <p class="st-f">A region limits Live to that region plus your favourites. Upcoming and Results show every region; Masters and Champions always show.</p><input id="k11" type="hidden">
+        <div class="st-g st-gs"><div class="st-seg" data-t="k14" style="--n:2"><i class="st-th"></i><button type="button" data-v="1">Focus on live</button><button type="button" data-v="0">Rotate everything</button></div></div>
+        <div class="st-g st-gs"><div class="st-seg" data-t="k24" style="--n:2"><i class="st-th"></i><button type="button" data-v="vct">VCT only</button><button type="button" data-v="all">All matches</button></div></div><input id="k24" type="hidden">
+        <p class="st-f">VCT only: the official league (Kickoff, Masters, Champions, the four regions). All matches adds Challengers, Game Changers and others, with scores but no map detail.</p>
+        <p class="st-f">While matches are live, Focus keeps the card on the live games; tap or swipe the card for the other pages. Once nothing is live it rotates through everything.</p><p class="st-f st-sh">On the card</p><div class="st-g"><label class="st-row"><span class="st-l">Team colours</span><span class="st-sw"><input type="checkbox" class="vopt" data-k="vcol"><i></i></span></label><label class="st-row"><span class="st-l">Round by round</span><span class="st-sw"><input type="checkbox" class="vopt" data-k="vrd"><i></i></span></label><label class="st-row"><span class="st-l">Match MVP</span><span class="st-sw"><input type="checkbox" class="vopt" data-k="vmvp"><i></i></span></label></div><p class="st-f">Team colours: each corner glows in a team’s colours. Round by round: a dot for every round of the live map. MVP: the best player under a result.</p><p class="st-f st-sh">Countdown and your team</p><div class="st-g"><label class="st-row"><span class="st-l">Head to head</span><span class="st-sw"><input type="checkbox" class="vopt" data-k="vh2h"><i></i></span></label><label class="st-row"><span class="st-l">Form</span><span class="st-sw"><input type="checkbox" class="vopt" data-k="vform"><i></i></span></label><label class="st-row"><span class="st-l">World rank</span><span class="st-sw"><input type="checkbox" class="vopt" data-k="vrank"><i></i></span></label><label class="st-row"><span class="st-l">Best map</span><span class="st-sw"><input type="checkbox" class="vopt" data-k="vbest"><i></i></span></label></div><p class="st-f">Head to head: past meetings, or “First time these two meet”. Form: each team’s last five. Best map: its best map over the last 90 days (or all time), from VLR, filled in over the first day.</p><input id="k14" type="hidden">
+      </div>
+      <div class="st-pane" data-p="nite" data-t="Night screen">
+        <h1 class="st-lt">Night screen</h1>
+                <div class="st-g st-gs"><div class="st-seg" data-t="c_nb" style="--n:4"><i class="st-th"></i><button type="button" data-v="25">Dimmest</button><button type="button" data-v="50">Dim</button><button type="button" data-v="75">Medium</button><button type="button" data-v="100">Bright</button></div></div>
+        <p class="st-f">Night screen brightness. Everything turns warm amber so it never lights the room.</p><input id="c_nb" type="hidden">
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_nr" style="--n:3"><i class="st-th"></i><button type="button" data-v="wx">When it’s raining</button><button type="button" data-v="on">Always</button><button type="button" data-v="off">Off</button></div></div>
+        <p class="st-f">Rain on the night screen, drawn at a low frame rate to keep the iPad cool. Fades out 2 hours after the night screen comes on.</p><input id="c_nr" type="hidden">
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_rs" style="--n:3"><i class="st-th"></i><button type="button" data-v="wx">With the rain</button><button type="button" data-v="on">Every night</button><button type="button" data-v="off">Off</button></div></div>
+        <p class="st-f">Plays your rain sound whenever rain shows on the night screen, or every night. Fades in over 20 seconds and out with the picture.</p><input id="c_rs" type="hidden">
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_rv" style="--n:4"><i class="st-th"></i><button type="button" data-v="0">Very quiet</button><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_rt" style="--n:4"><i class="st-th"></i><button type="button" data-v="outside">Outside</button><button type="button" data-v="muffled">Muffled</button><button type="button" data-v="roof">Tin roof</button><button type="button" data-v="steady">Steady</button></div></div>
+        <p class="st-f">Outside: rain beyond the window, heard from bed, made for sleep. Muffled: softened right down. Tin roof: drops on iron above the ceiling. Steady: even and soft. All have the deep bass and sudden loud drops taken out so they don't carry through walls.</p><input id="c_rt" type="hidden">
+        <p class="st-f">The iPad's own volume still applies. After a reload, tap the screen once before sound can play.</p><input id="c_rv" type="hidden">
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_re" style="--n:4"><i class="st-th"></i><button type="button" data-v="1">After 1 hour</button><button type="button" data-v="2">2 hours</button><button type="button" data-v="3">3 hours</button><button type="button" data-v="at">At a time</button></div></div><input id="c_re" type="hidden">
+        <div class="st-g" id="stret"><label class="st-row"><span class="st-l">Rain stops at</span><input class="st-tm" id="k_re" type="time"></label></div>
+        <p class="st-f">When the rain fades out: counted from when the night screen comes on, or at a set time.</p>
+      </div>
+      <div class="st-pane" data-p="snd" data-t="Sounds">
+        <h1 class="st-lt">Sounds</h1>
+        <p class="st-f">Silence is the default. Every cue also shows on screen, never plays in quiet hours, and only rain you start plays at night.</p>
+        <div class="st-g"><label class="st-row"><span class="st-l">Leave: your walk starts in 2 minutes</span><span class="st-sw"><input type="checkbox" id="c_sl"><i></i></span></label><label class="st-row"><span class="st-l">Heads-up: your bus is cancelled</span><span class="st-sw"><input type="checkbox" id="c_sh"><i></i></span></label></div>
+        <p class="st-f">Leave: two soft rising notes, weekday mornings. Heads-up: the same notes falling, for a cancelled bus.. All low and rounded so they don't carry through walls.</p>
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_sv" style="--n:4"><i class="st-th"></i><button type="button" data-v="0">Very quiet</button><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
+        <p class="st-f">Day volume for the cues.</p><input id="c_sv" type="hidden">
+        <div class="st-g st-gs"><div class="st-seg" data-t="c_sn" style="--n:4"><i class="st-th"></i><button type="button" data-v="0">Very quiet</button><button type="button" data-v="1">Quiet</button><button type="button" data-v="2">Soft</button><button type="button" data-v="3">Medium</button></div></div>
+        <p class="st-f">Night ceiling: in quiet hours the rain never plays louder than this. Very quiet is the safe choice for a light sleeper next door.</p><input id="c_sn" type="hidden">
+        <div class="st-g"><button class="st-act" id="stsnt" type="button">Play the Leave sound</button></div>
+      </div>
+      <div class="st-pane" data-p="pow" data-t="Power">
+        <h1 class="st-lt">Power</h1>
+        <div class="st-g"><label class="st-row"><span class="st-l">Dynamic mode</span><span class="st-sw"><input type="checkbox" id="c_dyn"><i></i></span></label><label class="st-row"><span class="st-l">Rain and snow effects</span><span class="st-sw"><input type="checkbox" id="c_fx"><i></i></span></label></div>
+        <p class="st-f">Eco (default): still backgrounds and no looping animations, so the iPad stays cool. Dynamic adds the moving glow, looping icons, full rain and snow and the seconds line.</p>
+      </div>
+      <div class="st-pane" data-p="diag" data-t="Diagnostics">
+        <h1 class="st-lt">Diagnostics</h1>
+        <div id="stdg"></div>
+      </div>
+    </div>
+  </section>
+</div></dialog>
+<div id="nite" aria-hidden="true"><div class="nsky" id="nsky"></div><div id="nfx"></div><div id="nmoon"></div>
+  <div id="nic"><div class="ntop"><div id="nit"><span id="nth">--</span><span class="ncn">:</span><span id="ntn">--</span><span id="nap"></span></div><div id="nid"></div></div><div class="nbot"><div id="niw"></div><div id="nih"></div><div id="nto"></div><div id="nlv"></div><div id="naw"></div></div><i class="nwm" aria-hidden="true"></i></div>
+  <button id="ngear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div id="nhint">Tap to open widgets</div><div id="nrc" role="group" aria-label="Rain sound"><button type="button" id="nrp" aria-label="Play rain sound"><svg class="ip1" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="ip2" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/></svg></button><span id="nrn">Rain</span><button type="button" id="nrr" aria-label="Restart rain sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button></div><div id="nrs" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg>Tap once to start the rain sound</div></div>
+<script src="prev/js/core.js"></script>
+<script src="prev/js/sky.js"></script>
+<script src="prev/js/news.js"></script>
+<script src="prev/js/valorant.js"></script>
+<script src="prev/js/home.js"></script>
+<script src="prev/js/media.js"></script>
+<script src="prev/js/transit.js"></script>
+<script src="prev/js/now.js"></script>
+<script src="prev/js/app.js"></script>
+<script src="prev/js/prevbar.js"></script>
+</body>
+</html>

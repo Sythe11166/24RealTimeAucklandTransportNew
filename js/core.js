@@ -1,3 +1,6 @@
+/* the previous version (owner, 16 Dec 2026): Settings › Diagnostics › "Go back to the previous version" keeps the iPad on the copy
+   in prev/ (the release before 16 Dec evening) until "use the newest" is tapped there. Checked first, before anything else runs. */
+try{if(localStorage.getItem('glVer')==='prev'&&!/\/prev\//.test(location.pathname))location.replace('prev/')}catch(e){}
 /* ---------- core helpers (formatters are created once: Intl construction is expensive) ---------- */
 const TZ='Pacific/Auckland',$=id=>document.getElementById(id),arr=x=>x==null?[]:Array.isArray(x)?x:[x],REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const F1=new Intl.DateTimeFormat('en-NZ',{timeZone:TZ,hourCycle:'h12',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'2-digit',second:'2-digit'}),F2=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}),F3=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),F4=new Intl.DateTimeFormat('en-NZ',{timeZone:TZ,hour:'numeric',minute:'2-digit'}),F5=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}),F6=new Intl.DateTimeFormat('en-NZ',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'});
@@ -145,6 +148,17 @@ function noCut(root){if(!root||!root.querySelectorAll)return;for(const e of root
   /* still cut at the floor: a line-limited text gets up to three more lines, as many as its card has room for */
   const n=parseInt(s.webkitLineClamp,10),c=e.closest('.stc,.tl,section');if(over()&&n&&c&&c.scrollHeight<=c.clientHeight+1){let m=n;while(over()&&m<n+3){const h0=e.clientHeight;e.style.webkitLineClamp=String(m+1);if(c.scrollHeight>c.clientHeight+1||e.clientHeight<h0+parseFloat(getComputedStyle(e).fontSize)*.8){e.style.webkitLineClamp=m>n?String(m):'';break}m++}}}}
 const noCutAll=()=>safe('Fit',()=>noCut(document.querySelector('main')));
+/* problem log (owner, 16 Dec 2026): every 10 minutes the page looks for text still cut with "…" or anything spilling past its card,
+   and keeps the last 20 finds (with the time and the card) in LS 'fitlog' for Diagnostics and the copied report */
+const FITN={wx:'Weather',bus:'Bus',vg:'Valorant',nw:'News',tmo:'Stack',q:'Quote',tlv:'Leave now tile',tsk:'Stocks tile',thm:'Humidity tile',trn:'Rain tile',tsn:'Sun tile',tclk:'Clock tile'};
+function fitWatch(){if(document.hidden||(typeof DM!=='undefined'&&DM.on))return;const out=[];
+  document.querySelectorAll('main>section,#ft>.tl,#ft>.tck').forEach(c=>{if(!c.offsetParent)return;const R=c.getBoundingClientRect(),nm=FITN[c.id]||c.id||'card';
+    c.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||e.closest('.out,.fi.out'))return;const s=getComputedStyle(e);if(s.visibility==='hidden'||+s.opacity<.05)return;
+      const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+      if(own&&(s.textOverflow==='ellipsis'||(s.webkitLineClamp&&s.webkitLineClamp!=='none'))&&(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+2))out.push(nm+': cut "'+e.textContent.trim().slice(0,40)+'"');
+      else if(own){const q=e.getBoundingClientRect();if(q.width>0&&(q.right>R.right+2||q.bottom>R.bottom+2||q.left<R.left-2))out.push(nm+': spills "'+e.textContent.trim().slice(0,40)+'"')}})});
+  if(!out.length)return;let L=[];try{L=JSON.parse(LS.g('fitlog','[]'))||[]}catch(e){}const now=Date.now();
+  [...new Set(out)].slice(0,5).forEach(w=>{if(!L.some(x=>x.w===w&&now-x.t<36e5*6))L.push({t:now,w})});LS.s('fitlog',JSON.stringify(L.slice(-20)))}
 const refitAll=()=>{safe('Bus fit',svFit);safe('Clock fit',clkFit);['nw'].forEach(k=>{const r=RT[k];if(r&&r.o.fit)fitBox(r.box,fitOf(k))});fitBox('qb',26);setTimeout(noCutAll,60)};
 /* how long each card shows a page: Settings > Widgets can change it (seconds, saved as rs_<card>) */
 const rms=(key,d)=>{const s=+LS.g('rs_'+key,'');return s>=3&&s<=120?s*1000:d};

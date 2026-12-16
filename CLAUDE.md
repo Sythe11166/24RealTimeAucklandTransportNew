@@ -91,7 +91,8 @@ Read this first. It replaces re-reading old chats.
 | `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
 | `python3 shots.py [ipad\|pocket]` | **Screenshot tests (Cycle 6).** 15 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, late, vlive, vwide, away = `daywork`, Settings at 1188×863, day in portrait) compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
 | `python3 vfuzz.py` | Valorant data stress test (15 Dec 2026): 27 broken/odd valorant.json files through the real data path, every card page drawn; no errors, no undefined/NaN, nothing clipped. Must print `vfuzz ok` |
-| `python3 routes.py` | Your routes cards (stop flag + trip line), 4 cases at 1188, tall and short; no clipping or touching labels; must print `routes ok` |
+| `python3 routes.py` | Your routes cards (E), 10 states × 4 stack sizes, plus the tap-for-full-text panel; no clipping or touching labels; must print `routes ok` |
+| `python3 qol.py` | Go back (prev/), problem log + report, night rain hint, live edge, night reload hold; must print `qol ok` |
 | `python3 stale.py` | Stale state: every card made stale at 1188×863 and portrait, labels present, no clipping; must print `stale ok` |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import, and `TRUNC` (text cut by an ellipsis/clamp or squashed below its line; `now_moments.py` prints it as `CUT [...]`: only designed one-line fallbacks should appear).
 - Checking the data branch: `git fetch origin +refs/heads/data:refs/remotes/origin/data` (it is force-pushed; a plain fetch can leave a stale copy) or `gh api repos/<owner>/<repo>/branches/data`.
@@ -175,6 +176,17 @@ Read this first. It replaces re-reading old chats.
 - ✕ = solid disc, white ring, bold rounded white ✕ (`X()`). Labels measured with a canvas (`rteLabel`): ≥15px, wrap to 2 then 3 lines (top label hangs down, bottom label stacks up), never cut.
 - Fits: `rteFit` shrinks the headline (≥20 then ≥17px), hides the fact, then `.nod` (drawing steps aside) for narrow portrait stacks; ≤229 px stacks: text only; ≤125 px: labels inline with the headline. netItems no longer cuts titles with "…".
 - Test `routes.py`: 10 cases (detour, detour on now, skip, mine, cx, works, dis, three, tt, hol) × 1188 / tall 330 / short 134 / tiny 115; `LONG=1` long stop names; checks nothing outside the card or drawing, no touching labels, left column never cut. Must print `routes ok`.
+
+## Quality of life (16 Dec 2026, night; owner: "implement all")
+- **Go back:** Settings › Diagnostics › "Go back to the previous version" (two taps) sets LS `glVer=prev` and opens `prev/` (a copy of release b4f40450: `prev/index.html` with `<base href="../">`, its own `prev/css` (font urls `../../fonts/`) and `prev/js`, plus `prev/js/prevbar.js`: a pill for 20 s and whenever Settings is open, tap = clear `glVer`, back to the newest). The first line of core.js sends the root page to prev/ while `glVer=prev`. Refresh prev/ from the release before each future update (`git show <sha>:path`).
+- **Problem log:** `fitWatch()` (core.js) every 10 min (20 s after load; not hidden, not on the night screen): text cut by ellipsis/clamp or spilling past its card → LS `fitlog` (last 20, same line not repeated within 6 h). Diagnostics › Layout problems; `stReport()` (Copy report) starts with it and a heat line.
+- `verGo()` also waits while `quietNow()` (night-screen hours).
+- `#nrt` "Tap anywhere for rain" on the night screen while `#nite.rsl` (not away).
+- Route cards: tap = `.rtfull` over the card (alert header `x.t` + AT's description `x.dd`, from `busAlerts` `d`), `RT.tmo.at` +60 s, tap again closes; text steps to 15px then drops whole sentences, then the title shrinks.
+- `#tclk.flv` = steady orange left edge while a favourite is live (set in `valRender`).
+- Weather lead chips: bins, Tomorrow, then the rain line (dropped first when the row is full).
+- Your team logo: `vgLogoBleed()` (from `vgFit`) copies the poster logo into `#vgpl`, a layer straight inside `#vg` (the card body `#vgb` clips at its padding), bleeding off the left and top, ending above the page names (`#vgd`) and 24px before `.nvpc`; the poster's own `.nvpl` is hidden (measuring only). Tests skip `#vgpl` for clipping.
+- Test: `qol.py` must print `qol ok`.
 
 ## Valorant data hygiene (15 Dec 2026)
 - `MC()` (valorant.js, called from `MT`) cleans each match as it arrives; Pocket has `vClean()`. A finished non-VCT result keeps only finished maps that add up to the series score (scripts/valorant.mjs).
