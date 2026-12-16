@@ -57,8 +57,8 @@ Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS desig
 
 ## 16 Dec 2026 (evening) · Pocket removed; mockups out
 - Owner approved removing GlanceOS Pocket after the review (relay = the only way in from outside, all-day connection, mostly duplicated by iPhone apps/widgets). The iPad no longer listens to anything.
-- Rain without touch = an iPad Shortcuts automation with a 2-hour file (docs/rain-shortcut.md), not the web page.
+- Rain: a tap on the iPad (owner, 16 Dec 19:27). The Shortcuts automation and its 2-hour file were removed again.
 - News frost follows the headline. Your team page never disappears.
 - Owner (16 Dec, 18:56): keep the weather lead and the Next hours tile as they are, fix only (weather lead: headline fitted beside the icon; Next hours: checked, fits). Their mockup boards (NextHours, WeatherLead) are parked.
 - Your routes: round 3 (A Signal / B Night line / C Door diagram) was "good progress"; round 4 (canvas board Routes4) follows the transit-app convention (Transit, Citymapper, TTC, TfL Go, SEPTA): the bus's path solid in the route colour, the unserved stretch dashed, ✕ on skipped/closed stops, alarm colour only on a severity label. D Status first / E Stop by stop (vertical) / F Usual vs tonight; recommend E tall + D short. Waiting for the owner's pick.
-
+- Your routes: owner picked E (Stop by stop), on a white card, and asked for colour variants (AT colours that work together, plus others). Board Routes5.
