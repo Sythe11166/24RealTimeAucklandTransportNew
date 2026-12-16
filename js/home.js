@@ -61,7 +61,7 @@ function tlNite(){const e=$('tlv');e.classList.add('alt','nite');const on=LS.g('
   const a=hm(on),n=Math.floor(nowMin()),d=((a-n)%1440+1440)%1440,t=(Math.floor(a/60)%12||12)+(a%60?':'+String(a%60).padStart(2,'0'):'');
   const sub=DM.on?'On now':d===0||d>720?'Tap to start it again':'In '+(d>=60?Math.floor(d/60)+' h'+(d%60?' '+d%60+' min':''):d+' min')+' · tap to start';
   tlSet('tlv',tlHd('Night screen',MOON)+'<div class="alh"><b>'+t+'<i>'+(a<720?'am':'pm')+'</i></b></div><div class="als">'+sub+'</div>')}
-function niteNow(){if(typeof setDim!=='function')return;DM.awake=0;clearTimeout(DM.tm);DM.force=Date.now()+8*36e5;setDim(true)}
+function niteNow(){if(typeof setDim!=='function')return;DM.awake=0;clearTimeout(DM.tm);DM.force=Date.now()+8*36e5;if(typeof dmSave==='function')dmSave();setDim(true)}
 $('tlv').addEventListener('click',()=>{if($('tlv').classList.contains('nite'))safe('Night screen',niteNow)});
 function tlHome(){const W=IS.W,e=$('tlv');e.classList.add('alt');e.classList.remove('nite');
   if(!W||!W.hx){tlSet('tlv',tlHd('Coming home',TI.home)+ES('load','Waiting for the forecast'));return}
