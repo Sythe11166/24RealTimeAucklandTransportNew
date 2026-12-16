@@ -160,6 +160,14 @@ Read this first. It replaces re-reading old chats.
 - Result page (`vgOthers`): your team's result leads only for 24 h after it ended, then the newest result (ISS-031).
 - Tests: `vpages.py` (every page at 1188×863, tap → wide view, swipe, favourite auto-wide; must print `vpages ok`; `ONLY=case`).
 
+## Fit pass (16 Dec 2026, owner: no "…" anywhere)
+- `noCut(root)` (core.js): any text with an ellipsis/line clamp that overflows steps down (floor 15px / 72%; <17px text to 88%), then gets up to 3 more lines if its card (`.stc,.tl,section`) has room and the box really grows. Called from `paint()` (rAF + 600 ms), `refitAll` (`noCutAll`) and every minute on `#ft` (dock). Other fitters (nowFit, netFit, nwFit, svFit) still run first.
+- News card: headline only, `nwFit()` (news.js, ResizeObserver on #nb), no clamp. YouTube: `ytFit()` hides `.yts/.ytdots`, then `.ytlong` (smaller thumbnail) and `.ytlong2` (no thumbnail) in the short card.
+- Valorant countdown: `.nvnx2` tournament pinned to the card top (`#vgb .nvnx2{position:relative}`, `#vg.nvtop` also for 'n' pages).
+- Non-VCT results get maps from their match page once (`md`, 3 a run) so the result map strip shows.
+- Rain: `verGo()` doesn't reload while sound is unlocked (`!RS.lock`); the 4am reload skips when unlocked, no update waiting and the last reload (`rldAt`) <3 days.
+- Sweep: `SWEEP=1 SIZES=w python3 now_moments.py` steps every page of every card and lists cut text (`SWEEP 0 cut`); `STRESS=1` adds 40% more words first.
+
 ## Your routes (15 Dec 2026, owner picked A + B)
 - A stop flag `netPage` (`.net2`, classes `rt*`): blue AT flag with your stop and route tiles (orange tag = changes), sentences from `netSent`. B trip line `tripPage` + `tripDraw()` (`.trip .tln`): SVG drawn at the host's real size: route line with casing, detour leaving/rejoining at 45° with the route shield, struck skipped stop, your stop ring (crossed when closed), terminus bar. Picked by `tripPick` (alert in the next 20 h). netItems now includes alerts already on (`live`), `ms` (names your stop), `pl` (place text). Old `.stc.net` CSS is dead. Test `routes.py` must print `routes ok`.
 

@@ -113,8 +113,9 @@ fxSize();tick();schedTick();ilInit();minuteChecks();
 weather=guard('Weather',weather,'wb');tmRender=guard('Smart stack',tmRender,'tb');stocks=guard('Stocks',stocks);buses=guard('Bus times',buses,'bl');news=guard('News',news,'nb');valData=guard('Valorant',valData,'vgb');valRender=guard('Valorant',valRender,'vgb');quote=guard('Quote',quote,'qb');newsRender=guard('News',newsRender,'nb');wxNotify=guard('Alerts',wxNotify);ilRefresh=guard('Island',ilRefresh);dimCalc=guard('Night screen',dimCalc);niteRender=guard('Night screen',niteRender);tmRender=guard('Tomorrow',tmRender,'tb');
 /* a widget that never produced anything shows a calm "unavailable" card instead of an empty hole */
 const WD=[['wb','Weather'],['bl','Bus times'],['vgb','Valorant'],['nb','News'],['qb','Quote']];
-setTimeout(()=>{const chk=()=>WD.forEach(([b,n])=>{const x=$(b);if(x&&!x.children.length){down(b,n);if(!ERRS.some(e=>e.w===n&&Date.now()-e.t<6e5))logErr(n,'Nothing was drawn after 15 s')}});chk();every(6e4,chk);every(6e4,updRefresh);
-  every(6e4,()=>{const m=nowMin(),d=F5.format(new Date());if(m>=240&&m<250&&LS.g('rld')!==d&&navigator.onLine!==false&&!RS.src&&!$('dlg').open){LS.s('rld',d);location.reload()}})},15000);   /* 4am: a fresh start each night (new version, clean memory), never during rain or with Settings open */
+setTimeout(()=>{const chk=()=>WD.forEach(([b,n])=>{const x=$(b);if(x&&!x.children.length){down(b,n);if(!ERRS.some(e=>e.w===n&&Date.now()-e.t<6e5))logErr(n,'Nothing was drawn after 15 s')}});chk();every(6e4,chk);every(6e4,updRefresh);noCutAll();every(6e4,()=>{if(!document.hidden&&!DM.on)safe('Fit',()=>noCut($('ft')))});
+  every(6e4,()=>{const m=nowMin(),d=F5.format(new Date());if(m>=240&&m<250&&LS.g('rld')!==d&&navigator.onLine!==false&&!RS.src&&!$('dlg').open){LS.s('rld',d);if(!RS.lock&&!VER.want&&Date.now()-(+LS.g('rldAt','0'))<3*864e5)return;LS.s('rldAt',String(Date.now()));location.reload()}})},15000);   /* 4am: a fresh start each night (new version, clean memory), never during rain or with Settings open. Once a tap has
+   unlocked sound, the clean-memory reload waits up to 3 days (a reload locks sound again until the next tap; owner, 16 Dec 2026) */
 /* a new version on the site reaches the iPad within about 20 minutes instead of waiting for 4am: the page compares its own files'
    ETags (index.html, scripts, styles; HEAD requests, a few hundred bytes) and reloads at a safe moment
    (online, no rain playing, Settings closed, not more than once in 30 min). Pocket's ping asks for a check too. */
@@ -124,8 +125,9 @@ async function verSig(){const U=[location.pathname,...[...document.scripts].map(
   return R.some(x=>!x)?'':R.join('|')}
 async function verCheck(){if(Date.now()-VER.at<12e4||navigator.onLine===false)return;VER.at=Date.now();try{const s=await verSig();if(!s)return;
   if(!VER.sig){VER.sig=s;return}if(s!==VER.sig){VER.want=1;D['update']='a new version is ready'}verGo()}catch(e){}}
-function verGo(){if(!VER.want||RS.src||$('dlg').open||navigator.onLine===false)return;const last=+LS.g('verRld','0');if(Date.now()-last<18e5)return;
-  LS.s('verRld',String(Date.now()));location.reload()}
+/* with sound unlocked, a new version waits for the 4am reload instead of reloading in the evening and locking the rain again */
+function verGo(){if(!VER.want||RS.src||!RS.lock||$('dlg').open||navigator.onLine===false)return;const last=+LS.g('verRld','0');if(Date.now()-last<18e5)return;
+  LS.s('verRld',String(Date.now()));LS.s('rldAt',String(Date.now()));location.reload()}
 setTimeout(()=>{verCheck();every(20*6e4,verCheck);every(6e4,verGo)},20000);
 const later=(f,ms)=>setTimeout(f,ms);   /* every data source starts at a different moment, so work never piles up */
 later(()=>{weather();every(6e5,()=>{if(document.hidden)return;if(DM.on&&(weather.n=(weather.n||0)+1)%2)return;weather()})},300);   /* every 10 min; every 20 at night; not while the screen is off */

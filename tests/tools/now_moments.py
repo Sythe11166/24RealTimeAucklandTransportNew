@@ -83,6 +83,20 @@ async def main():
         # clipping audit of the lead + every card
         clip=await pg.evaluate("""()=>{const bad=[];document.querySelectorAll('main>section').forEach(s=>{if(!s.offsetParent)return;const c=s.getBoundingClientRect();s.querySelectorAll('*').forEach(e=>{if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;if(e.matches('.cvb1,.cvb2'))return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;if(r.right>c.right+1.5||r.bottom>c.bottom+1.5||r.left<c.left-1.5||r.top<c.top-1.5){if(getComputedStyle(e).visibility!=='hidden')bad.push(s.id+' '+e.tagName+'.'+String(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className).slice(0,20))}})});return [...new Set(bad)].slice(0,8)}""")
         cut=await pg.evaluate(TRUNC)
+        if os.environ.get('SWEEP'):   # fit pass (16 Dec 2026): every page of every card, text cut by an ellipsis/clamp or clipped
+          await pg.add_style_tag(content='*,*::before,*::after{animation-duration:0s!important;transition:none!important}')
+          for key in await pg.evaluate("()=>Object.keys(RT).filter(k=>RT[k].items.length>1)"):
+            n=await pg.evaluate("k=>RT[k].items.length",key)
+            for i in range(min(n,12)):
+              await pg.evaluate("([k,i])=>{const r=RT[k];r.i=i;paint(k);[...document.querySelectorAll('.fi.out')].forEach(o=>o.remove())}",[key,i]);await pg.wait_for_timeout(450)
+              if os.environ.get('STRESS'):   # long real-world text: each text that could be cut gets ~40% more words, then the page's own fit runs
+                await pg.evaluate("""()=>{document.querySelectorAll('main *').forEach(e=>{if(!e.offsetParent)return;const s=getComputedStyle(e);if(!(s.textOverflow==='ellipsis'||s.webkitLineClamp!=='none'))return;
+                  const t=[...e.childNodes].find(n=>n.nodeType===3&&n.textContent.trim().length>3);if(t&&!e.dataset.st){e.dataset.st=1;const w=t.textContent.trim().split(' ');t.textContent=t.textContent.trim()+' '+w.slice(0,Math.max(1,Math.ceil(w.length*.4))).join(' ')}});noCut(document.querySelector('main'))}""");await pg.wait_for_timeout(150)
+              for c in await pg.evaluate(TRUNC):
+                if c not in cut:cut.append(c+' ['+key+' p'+str(i)+']')
+          SW.update(cut)
         await pg.screenshot(path=f'{O}{name}_{o}.png');out[name+'_'+o]=(st,clip,errs[:2]);print(name,o,st,'CLIP',clip,errs[:2],'CUT',cut);await ctx.close()
     await b.close()
+SW=set()
 asyncio.run(main())
+if os.environ.get('SWEEP'):print('SWEEP',len(SW),'cut');[print('  ',c) for c in sorted(SW)]
