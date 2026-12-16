@@ -100,7 +100,7 @@ function nowHomeHtml(){const w=IS.W,r=nowRain(),bi=binInfo&&binInfo(),W=washInfo
   const td=F5.format(new Date()),nh=Math.floor(m/60),H=(w.hx||[]).filter(x=>x.d>td||(x.d===td&&x.hr>=nh)).slice(0,7),ap=h=>h<12?'am':'pm';
   const hrs=H.length<4?'':'<div class="jhr">'+H.map((x,i)=>'<span><i'+(x.p>=50?' class="w"':'')+' style="--p:'+(Math.min(100,x.p)/100).toFixed(2)+'"></i><b>'+x.t+'°</b><em>'+((x.hr%12)||12)+(i&&ap(x.hr)===ap(H[i-1].hr)?'':ap(x.hr))+'</em></span>').join('')+'</div>';
   return '<div class="jn"><div class="jtop"><div class="jl"><small>'+(r&&/ until /.test(r.t)?'Right now':m>=1080||(nowRainHr()>=18)?'Tonight':'Later today')+'</small><b class="nfh txt">'+esc(big)+'</b></div><div class="jr"><div class="nfi">'+ic(r?r.k:w.kind,w.day)+'</div></div></div>'+
-    '<div class="nchs">'+(bins?chip('Bins out tonight · '+esc(bins),'warm'):'')+chip(esc(sub))+(tm?chip('Tomorrow '+tm.hi+'° · '+esc(LAB[tm.k]||''),''):'')+'</div>'+hrs+'</div>'}
+    '<div class="nchs">'+(bins?chip('Bins out tonight · '+esc(bins),'warm'):'')+(tm?chip('Tomorrow '+tm.hi+'° · '+esc(LAB[tm.k]||''),''):'')+chip(esc(sub))+'</div>'+hrs+'</div>'}
 function nowDraw(lead,why){
   const fv=lead==='bus'?'bus':lead==='wx'&&why==='home'?'wx':'';
   if(fv==='bus')nowSet('bfv','bus',why==='tom'?nowTomHtml():nowBusHtml(why));

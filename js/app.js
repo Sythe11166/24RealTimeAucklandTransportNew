@@ -61,7 +61,10 @@ $('dlg').addEventListener('change',e=>{if(e.target.id==='c_n')$('stncx').classLi
 $('dlg').addEventListener('input',e=>{if(e.target.id==='k10')qSave(600)});
 function stDot(){const d=$('stdot');if(d)d.classList.toggle('on',staleSrc().length>0||ERRS.some(x=>Date.now()-x.t<9e5))}
 const stAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
-function stReport(){return srcReport()+'\n\n'+(ERRS.length?'Errors\n'+ERRS.map(e=>stAgo(e.t)+' · '+e.w+': '+e.m).join('\n')+'\n\n':'')+Object.entries(D).filter(([k])=>!/^error/.test(k)).map(([k,v])=>k+': '+v).join('\n')}
+const fitLog=()=>{try{return JSON.parse(LS.g('fitlog','[]'))||[]}catch(e){return[]}};
+function stReport(){const fl=fitLog(),hl=HEAT.last;return 'GlanceOS report · '+new Date().toLocaleString('en-NZ',{timeZone:TZ})+(LS.g('glVer')==='prev'?' · previous version':'')+'\n\n'+
+  (fl.length?'Layout problems\n'+fl.map(x=>stAgo(x.t)+' · '+x.w).join('\n')+'\n\n':'Layout problems: none logged\n\n')+
+  'Heat: '+(hl?(hl.w/600).toFixed(2)+'% of the last minute busy, '+hl.w+' ms, longest stall '+hl.lag+' ms'+(HEAT.log.length?', last hours '+HEAT.log.slice(-8).map(h=>(h.w/600).toFixed(2)+'%').join(' '):''):'measuring')+'\n\n'+srcReport()+'\n\n'+(ERRS.length?'Errors\n'+ERRS.map(e=>stAgo(e.t)+' · '+e.w+': '+e.m).join('\n')+'\n\n':'')+Object.entries(D).filter(([k])=>!/^error/.test(k)).map(([k,v])=>k+': '+v).join('\n')}
 function stDiag(){const el=$('stdg');if(!el)return;
   const src=Object.values(SRC).map(x=>{const s=x.bad?['bad','Failing since '+hmt(x.bad/1000)]:x.ok?['ok','OK · '+hmt(x.ok/1000)]:['','Not loaded yet'];return '<div class="st-row"><span class="st-l">'+esc(x.n)+'</span><span class="st-v '+s[0]+'">'+esc(s[1])+'</span></div>'}).join('');
   const msgs=Object.values(SRC).filter(x=>x.bad&&x.msg).map(x=>esc(x.n)+': '+esc(x.msg)).join('<br>');
@@ -84,13 +87,15 @@ function stDiag(){const el=$('stdg');if(!el)return;
     (HEAT.log.length?sr('Last hours',HEAT.log.slice(-8).map(h=>hh(h.t)+' '+pc(h.w)).join(' · '))+sr('Busiest hour',(h=>hh(h.t)+' · '+pc(h.mx)+' at peak, stall '+h.lag+' ms')(HEAT.log.reduce((a,b)=>b.mx>a.mx?b:a))):'')+
     '</div><p class="st-f">The dashboard\'s own work, as a share of each minute. Under 1% is cool; the iPad\'s screen and drawing aren\'t counted, so the longest stall and the always-moving animations are the clues for those.</p>';
   const h='<div class="st-g">'+src+'</div>'+(msgs?'<p class="st-f">'+msgs+'</p>':'<p class="st-f">Each source is checked every few minutes. A warning appears on the island after 15 minutes of failures.</p>')+
-    sys+heat+
+    sys+heat+(()=>{const fl=fitLog();return '<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">Layout problems</p><div class="st-g">'+(fl.length?fl.slice(-8).reverse().map(x=>sr(stAgo(x.t),x.w,'')).join(''):sr('Last 24 hours','None found','ok'))+'</div><p class="st-f">The page checks itself every 10 minutes for text cut short or spilling out of a card. "Copy report" includes this list.</p>'})()+
     (er?'<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">Caught errors</p>'+er:'')+
     (det.length?'<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">Details</p><div class="st-g">'+det.map(([k,v])=>'<div class="st-row"><span class="st-l st-mono">'+esc(k)+'</span><span class="st-v st-mono" style="word-break:break-all;text-align:right">'+esc(String(v).slice(0,90))+'</span></div>').join('')+'</div><p class="st-f"></p>':'')+
-    '<div class="st-g"><button class="st-act" id="stcp" type="button">Copy report</button>'+(ERRS.length?'<button class="st-act" id="stcl" type="button">Clear error log</button>':'')+'<button class="st-act dn" id="strl" type="button">Reload dashboard</button></div>';
+    '<div class="st-g"><button class="st-act" id="stcp" type="button">Copy report</button>'+(ERRS.length?'<button class="st-act" id="stcl" type="button">Clear error log</button>':'')+'<button class="st-act dn" id="strl" type="button">Reload dashboard</button><button class="st-act" id="stprev" type="button">Go back to the previous version</button></div><p class="st-f">If something on the dashboard breaks, this switches the iPad to the version from before the last update. A pill at the top lets you come back.</p>';
   if(h!==stDgH){stDgH=h;el.innerHTML=h}stDot()}
 $('stdg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='strl')location.reload();
+  else if(b.id==='stprev'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to go back';setTimeout(()=>{b.dataset.sure='';b.textContent='Go back to the previous version'},4000);return}
+    LS.s('glVer','prev');location.replace('prev/')}
   else if(b.id==='stcl'){ERRS.length=0;Object.keys(D).forEach(k=>{if(/^error/.test(k))delete D[k]});stDgH='';stDiag();updRefresh()}
   else if(b.id==='stcp'){const t=stReport(),ok=()=>{b.textContent='Copied';setTimeout(()=>{b.textContent='Copy report'},1600)};try{navigator.clipboard.writeText(t).then(ok,()=>{b.textContent='Copy not allowed here'})}catch(_){b.textContent='Copy not allowed here'}}});
 function openSet(p){const d=$('dlg');if(d.open){if(p)stShow(p);return}
@@ -107,7 +112,7 @@ fxSize();tick();schedTick();ilInit();minuteChecks();
 weather=guard('Weather',weather,'wb');tmRender=guard('Smart stack',tmRender,'tb');stocks=guard('Stocks',stocks);buses=guard('Bus times',buses,'bl');news=guard('News',news,'nb');valData=guard('Valorant',valData,'vgb');valRender=guard('Valorant',valRender,'vgb');quote=guard('Quote',quote,'qb');newsRender=guard('News',newsRender,'nb');wxNotify=guard('Alerts',wxNotify);ilRefresh=guard('Island',ilRefresh);dimCalc=guard('Night screen',dimCalc);niteRender=guard('Night screen',niteRender);tmRender=guard('Tomorrow',tmRender,'tb');
 /* a widget that never produced anything shows a calm "unavailable" card instead of an empty hole */
 const WD=[['wb','Weather'],['bl','Bus times'],['vgb','Valorant'],['nb','News'],['qb','Quote']];
-setTimeout(()=>{const chk=()=>WD.forEach(([b,n])=>{const x=$(b);if(x&&!x.children.length){down(b,n);if(!ERRS.some(e=>e.w===n&&Date.now()-e.t<6e5))logErr(n,'Nothing was drawn after 15 s')}});chk();every(6e4,chk);every(6e4,updRefresh);noCutAll();every(6e4,()=>{if(!document.hidden&&!DM.on)safe('Fit',()=>noCut($('ft')))});
+setTimeout(()=>{const chk=()=>WD.forEach(([b,n])=>{const x=$(b);if(x&&!x.children.length){down(b,n);if(!ERRS.some(e=>e.w===n&&Date.now()-e.t<6e5))logErr(n,'Nothing was drawn after 15 s')}});chk();every(6e4,chk);every(6e4,updRefresh);setTimeout(()=>safe('Fit',fitWatch),20000);every(6e5,()=>safe('Fit',fitWatch));noCutAll();every(6e4,()=>{if(!document.hidden&&!DM.on)safe('Fit',()=>noCut($('ft')))});
   every(6e4,()=>{const m=nowMin(),d=F5.format(new Date());if(m>=240&&m<250&&LS.g('rld')!==d&&navigator.onLine!==false&&!RS.src&&!$('dlg').open){LS.s('rld',d);if(!RS.lock&&!VER.want&&Date.now()-(+LS.g('rldAt','0'))<3*864e5)return;LS.s('rldAt',String(Date.now()));location.reload()}})},15000);   /* 4am: a fresh start each night (new version, clean memory), never during rain or with Settings open. Once a tap has
    unlocked sound, the clean-memory reload waits up to 3 days (a reload locks sound again until the next tap; owner, 16 Dec 2026) */
 /* a new version on the site reaches the iPad within about 20 minutes instead of waiting for 4am: the page compares its own files'
@@ -120,7 +125,7 @@ async function verSig(){const U=[location.pathname,...[...document.scripts].map(
 async function verCheck(){if(Date.now()-VER.at<12e4||navigator.onLine===false)return;VER.at=Date.now();try{const s=await verSig();if(!s)return;
   if(!VER.sig){VER.sig=s;return}if(s!==VER.sig){VER.want=1;D['update']='a new version is ready'}verGo()}catch(e){}}
 /* with sound unlocked, a new version waits for the 4am reload instead of reloading in the evening and locking the rain again */
-function verGo(){if(!VER.want||RS.src||!RS.lock||$('dlg').open||navigator.onLine===false)return;const last=+LS.g('verRld','0');if(Date.now()-last<18e5)return;
+function verGo(){if(!VER.want||RS.src||!RS.lock||$('dlg').open||navigator.onLine===false||quietNow())return; /* no update reloads in night-screen hours (owner, 16 Dec 2026): it waits for the morning */const last=+LS.g('verRld','0');if(Date.now()-last<18e5)return;
   LS.s('verRld',String(Date.now()));LS.s('rldAt',String(Date.now()));location.reload()}
 setTimeout(()=>{verCheck();every(20*6e4,verCheck);every(6e4,verGo)},20000);
 const later=(f,ms)=>setTimeout(f,ms);   /* every data source starts at a different moment, so work never piles up */

@@ -13,7 +13,7 @@ STUB=r"""()=>{LS.s('at','x');LS.s('stop','1234');LS.s('routes','24R,24B');localS
     else{add('24R',k>=4?390:360,k>=4?1410:1380,15);add('24B',365,1350,k>=4?20:15)}return{data:D}};}"""
 T0=datetime.datetime(2026,12,13,10,5,tzinfo=datetime.timezone(datetime.timedelta(hours=13)))
 PLANS={
- 'detour':"[{h:'Detour: Route 24B - New Windsor Road closed between Blockhouse Bay Road and Tiverton Road',d:'',rt:['24B'],f:Date.now()+5*36e5,t:0}]",
+ 'detour':"[{h:'Detour: Route 24B - New Windsor Road closed between Blockhouse Bay Road and Tiverton Road',d:'Due to watermain renewal works by Watercare, New Windsor Road will be closed between Blockhouse Bay Road and Tiverton Road from 8pm to 5am. Route 24B will detour via Blockhouse Bay Road, Whitney Street and Tiverton Road. Stops 8261, 8263 and 8265 will not be served during the closure. Please use temporary stops on Whitney Street. We apologise for any inconvenience.',rt:['24B'],f:Date.now()+5*36e5,t:0}]",
  'detour_now':"[{h:'Detour: Route 24B - New Windsor Road closed between Blockhouse Bay Road and Tiverton Road',d:'',rt:['24B'],f:Date.now()-36e5,t:0,live:1}]",
  'skip':"[{h:'Stops skipped: Routes 22N, 22R, 24B, 24R, R Link - Wellesley Street West, Auckland Central',d:'',rt:['24B','24R'],f:Date.now()+3*36e5,t:0}]",
  'mine':"[{h:'Stop closed: Test Street stop closed for roadworks',d:'',rt:['24R'],f:Date.now()+4*36e5,t:0,ms:true}]",
@@ -48,7 +48,7 @@ async def main():
         await pg.clock.install(time=T0);await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(3000)
         await pg.evaluate(STUB)
         st,en=('Great North Road near Bond Street Kingsland','Britomart Transport Centre Lower Albert Street') if LONG else ('Test Street','Britomart')
-        await pg.evaluate("([pl,ch,st,en])=>{window.busAlerts=async()=>{};NWX.plan=eval(pl).map(x=>({...x,h:x.h}));NWX.ch=eval(ch);stopPos.name=st;OFF.name=en;IS.alAll=NWX.plan.filter(x=>x.live).map(x=>({h:x.h,rt:x.rt,rel:1,ms:x.ms}));NWX.plan=NWX.plan.filter(x=>!x.live)}",[plan,ch,st,en])
+        await pg.evaluate("([pl,ch,st,en])=>{window.busAlerts=async()=>{};NWX.plan=eval(pl).map(x=>({...x,h:x.h}));NWX.ch=eval(ch);stopPos.name=st;OFF.name=en;IS.alAll=NWX.plan.filter(x=>x.live).map(x=>({h:x.h,d:x.d,rt:x.rt,rel:1,ms:x.ms}));NWX.plan=NWX.plan.filter(x=>!x.live)}",[plan,ch,st,en])
         await pg.evaluate("()=>{SP.now=null;YT.v=[];LS.s('binDay','-1');LS.s('away','0');document.querySelector('#app').dataset.dp='day';RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(900)
         if size=='short':await pg.evaluate("()=>{const t=$('tmo');t.style.height='134px';t.style.flex='none'}")
         if size=='tall':await pg.evaluate("()=>{const t=$('tmo');t.style.height='330px';t.style.flex='none'}")
@@ -64,6 +64,14 @@ async def main():
           if r['ov']:probs.append(f"{case} {size} p{i}: {r['ov'][:3]}")
           if size not in('short','tiny') and not r['svg']:probs.append(f'{case} {size} p{i}: no line drawn')
           await pg.locator('#tmo').screenshot(path=f'{OUT}/rt_{case}_{i}_{size}{"_long" if LONG else ""}.png')
+          # tap = AT's full text over the card (16 Dec 2026): fits, nothing outside the card, the stack holds still, tap again closes
+          await pg.evaluate("()=>document.querySelector('#tmo .fi:not(.out) .stc.rte').click()");await pg.wait_for_timeout(150)
+          fr=await pg.evaluate("""()=>{const c=$('tmo'),R=c.getBoundingClientRect(),f=c.querySelector('.fi:not(.out) .rtfull');if(!f||f.hidden)return{err:'did not open'};const q=f.getBoundingClientRect();
+            return{fits:f.scrollHeight<=f.clientHeight+1,out:q.bottom>R.bottom+1||q.right>R.right+1,hold:RT.tmo.at>Date.now()+3e4,fs:getComputedStyle(f.querySelector('b')).fontSize,txt:f.innerText.replace(/\\n+/g,' | ').slice(0,90)}}""")
+          if fr.get('err') or not fr['fits'] or fr['out'] or not fr['hold']:probs.append(f"{case} {size} p{i}: full text {fr}")
+          await pg.locator('#tmo').screenshot(path=f'{OUT}/rt_{case}_{i}_{size}_full{"_long" if LONG else ""}.png')
+          await pg.evaluate("()=>document.querySelector('#tmo .fi:not(.out) .stc.rte').click()")
+          if not await pg.evaluate("()=>document.querySelector('#tmo .fi:not(.out) .rtfull').hidden"):probs.append(f'{case} {size} p{i}: full text did not close')
         await pg.close()
     await b.close()
   if errs:probs.append('page errors '+str(errs[:3]))

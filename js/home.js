@@ -295,7 +295,16 @@ function rtePage(x){if(!x)return '';stBg('#fffffff7','#f3f7faf7');const t=rteTex
   RTE.d=T;setTimeout(rteFit,0);setTimeout(rteFit,450);
   return '<div class="stc rte" data-k="'+t.k+'"><div class="rtel"><div class="rtec">'+R.map(r=>'<span class="rtes">'+esc(r)+'</span>').join('')+'<span class="rtst" style="color:'+c[1]+';background:'+c[2]+'">'+esc(c[0])+'</span></div>'
     +'<b class="rteh">'+esc(t.h)+'</b><span class="rtew">'+esc(t.when)+'</span>'+(t.fact?'<span class="rtef">'+esc(t.fact)+'</span>':'')+'</div>'
-    +'<div class="rted" role="img" aria-label="'+esc(t.h+'. '+t.when)+'"></div></div>'}
+    +'<div class="rted" role="img" aria-label="'+esc(t.h+'. '+t.when)+'"></div>'
+    +'<div class="rtfull" hidden><b>'+esc(x.k==='al'?x.t:t.h)+'</b><span class="rtew">'+esc(t.when)+'</span>'+(x.dd&&x.dd!==x.t?'<p>'+esc(x.dd)+'</p>':t.fact?'<p>'+esc(t.fact)+'</p>':'')+'</div></div>'}
+/* tap a route card: AT's whole text over the card (owner, 16 Dec 2026), the stack holds still for a minute; tap again to close.
+   Long text steps down to 15px, then is cut at the last whole sentence that fits (the full text is never needed from 5 ft) */
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#tmo .stc.rte');if(!c)return;const f=c.querySelector('.rtfull');if(!f)return;
+  const open=f.hidden;f.hidden=!open;c.classList.toggle('full',open);RT.tmo.at=open?Date.now()+6e4:Date.now();
+  if(open){const p=f.querySelector('p');if(p){p.style.fontSize='';let fs=parseFloat(getComputedStyle(p).fontSize);while(f.scrollHeight>f.clientHeight+1&&fs>15){fs-=1;p.style.fontSize=fs+'px'}
+    if(f.scrollHeight>f.clientHeight+1){const S=p.textContent.match(/[^.!?]+[.!?]*\s*/g)||[p.textContent];while(S.length>1&&f.scrollHeight>f.clientHeight+1){S.pop();p.textContent=S.join('').trim()}
+      if(f.scrollHeight>f.clientHeight+1)p.hidden=true}}
+    const b=f.querySelector('b');let bs=20;b.style.fontSize='';while(f.scrollHeight>f.clientHeight+1&&bs>15){bs-=1;b.style.fontSize=bs+'px'}}});
 /* the left column: the headline steps down (never below 20px), then the extra fact goes, so nothing in it is ever cut */
 function rteFit(){const c=document.querySelector('#tmo .fi:not(.out) .stc.rte');if(!c)return;const L=c.querySelector('.rtel'),h=c.querySelector('.rteh'),f=c.querySelector('.rtef');
   c.classList.remove('nod');h.style.fontSize='';if(f){f.hidden=false;f.style.fontSize=''}let s=parseFloat(getComputedStyle(h).fontSize),k=0;

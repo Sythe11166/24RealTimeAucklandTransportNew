@@ -1091,6 +1091,9 @@ body.eco .fi{filter:none!important}
 #ngear{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:rgba(var(--nc),calc(var(--nb)*.5))}#ngear svg{width:22px;height:22px}
 #nrs{position:absolute;left:50%;top:max(22px,env(safe-area-inset-top));transform:translateX(-50%);display:none;align-items:center;gap:.55em;padding:.5em 1em;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap;color:rgba(var(--nc),calc(.4 + var(--nb)*.5));box-shadow:inset 0 0 0 1px rgba(var(--nc),calc(var(--nb)*.22))}#nrs svg{width:18px;height:18px}
 #nite.rsl #nrs{display:none}
+/* rain waiting for a tap (owner, 16 Dec 2026): after a reload iOS needs one touch before sound; a quiet line says so (no sound, no motion) */
+#nrt{position:absolute;left:50%;top:max(22px,env(safe-area-inset-top));transform:translateX(-50%);display:none;padding:.5em 1em;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap;color:rgba(var(--nc),calc(.45 + var(--nb)*.45));box-shadow:inset 0 0 0 1px rgba(var(--nc),calc(.12 + var(--nb)*.18))}
+#nite.rsl:not(.away) #nrt{display:block}
 /* rain sound controls: play/pause and restart (restart also restarts the 2-hour timer and the rain picture) */
 #nrc{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));display:none;align-items:center;gap:4px;padding:4px;border-radius:999px;color:rgba(var(--nc),calc(.35 + var(--nb)*.5));box-shadow:inset 0 0 0 1px rgba(var(--nc),calc(.1 + var(--nb)*.18))}
 #nite.rsc #nrc{display:flex}
@@ -1681,3 +1684,17 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 #wfv .jl{min-width:0}#wfv .jtop{gap:2cqw}#wfv .nch{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* very short stacks (portrait, ~115 px): the route and status labels run on the same line as the headline */
 @container tmo (max-height:125px){.stc.rte .rtel{display:block;align-self:center}.stc.rte .rtec{display:inline-flex;vertical-align:.12em;margin-right:10px}.stc.rte .rteh{display:inline;margin:0}.stc.rte .rtew{display:block;margin-top:4px}}
+
+/* route card full text (owner, 16 Dec 2026): tap shows AT's own words over the card, white like the card, nothing cut */
+.stc.rte .rtfull{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;gap:6px;padding:18px 22px;background:#fff;color:#03192E;overflow:hidden;border-radius:inherit}
+.stc.rte .rtfull[hidden]{display:none}
+.stc.rte .rtfull b{font:600 20px/1.25 var(--fd);overflow-wrap:anywhere}
+.stc.rte .rtfull .rtew{font-size:15px;color:#0A7CBB;font-weight:600}
+.stc.rte .rtfull p{margin:0;font-size:17px;line-height:1.35;color:#2b3a4a;overflow-wrap:anywhere}
+.stc.rte{position:relative;cursor:pointer}
+#tclk.flv::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:0 4px 4px 0;background:var(--horizon,#FF8A00);pointer-events:none}
+/* your team's logo, drawn straight in the card so it reaches the card's edge (owner, 16 Dec 2026); the poster's own copy stays for measuring only */
+.nvpost2 .nvpl{visibility:hidden}
+#vgpl{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:inherit}
+#vgpl .nvlg{position:absolute;display:flex;align-items:center;justify-content:center;background:none!important}#vgpl .nvlg img{width:100%;height:100%;object-fit:contain}
+#vg>#vgb{position:relative;z-index:1}

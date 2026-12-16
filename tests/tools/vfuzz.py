@@ -74,7 +74,7 @@ async def main():
           except Exception as e:probs.append(f'{name} p{i}: draw threw '+str(e).split('\n')[0][:150]+' '+(str(e).split('at ')[1][:60] if 'at ' in str(e) else ''))
           await pg.wait_for_timeout(700)
         r=await pg.evaluate("""()=>{const v=document.getElementById('vg'),R=v.getBoundingClientRect(),t=v.innerText;let clip=[];
-          v.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||e.closest('.out')||e.closest('.nvpl'))return;const s=getComputedStyle(e);if(s.visibility==='hidden'||+s.opacity<.05)return;const q=e.getBoundingClientRect();
+          v.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||e.closest('.out')||e.closest('.nvpl')||e.closest('#vgpl'))return;const s=getComputedStyle(e);if(s.visibility==='hidden'||+s.opacity<.05)return;const q=e.getBoundingClientRect();
             if(q.width<1||q.height<1)return;if(q.right>R.right+1||q.bottom>R.bottom+1||q.left<R.left-1||q.top<R.top-1)clip.push((e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className)+':'+(e.textContent||'').trim().slice(0,24))});
           return {t,clip:clip.slice(0,4),w:R.width}}""")
         for bw in BAD:
