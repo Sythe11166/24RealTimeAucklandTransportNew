@@ -275,8 +275,8 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
       .replace(new RegExp('^(('+T.replace('|[\\w]{1,4}','')+')\\s*(,|&|and|\\/)?\\s*)+((-|–|:)\\s*)?','i'),'').replace(/^(-|–|:)\s*/,'');
     rest=tidy(rest);
     const generic=!head||/^(detour|detours|stops? skipped|stop closed|stop closure|disruption|service (change|disruption)|cancell?ations?|road ?works|planned works|notice)$/i.test(head);
-    const ti=generic?(head||tag)+(rl?' on '+rl:''):head.length>48?head.slice(0,46).replace(/\s+\S*$/,'')+'…':head;
+    const ti=generic?(head||tag)+(rl?' on '+rl:''):head;   /* never cut with '…': the card fits the whole title */
     const xx=rest||(generic?'':'Affects '+rl);
-    out.push({k:'al',kd:tag,tag:generic?'':tag,r:R[0]||'',rs:R,ti,x:xx.length>60?xx.slice(0,58).replace(/\s+\S*$/,'')+'…':xx,t:h,w:x.live?'Now':one(ds)+', '+tm,...badge(ds),tm:x.live?'now':tm,at:x.f,ms:x.ms?1:0,pl:rest,live:x.live?1:0})});
+    out.push({k:'al',kd:tag,tag:generic?'':tag,r:R[0]||'',rs:R,ti,x:xx,t:h,w:x.live?'Now':one(ds)+', '+tm,...badge(ds),tm:x.live?'now':tm,at:x.f,ms:x.ms?1:0,pl:rest,live:x.live?1:0})});
   return out.sort((a,b)=>a.at-b.at).slice(0,4)}
 setTimeout(()=>{netCheck();every(30*6e4,()=>netCheck())},45000);
