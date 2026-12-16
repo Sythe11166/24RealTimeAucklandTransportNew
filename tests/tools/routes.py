@@ -1,6 +1,7 @@
-"""Your routes (15 Dec 2026, owner picked A + B): the stop flag card and the trip line card, tall and short, at the owner's
-1188x863 window and a big iPad, for a detour + skipped stop, a skipped stop alone, your stop closed and timetable-only weeks.
-Checks clipping inside the card and that the line was drawn; screenshots $OUT/rt_<case>_<page>_<size>.png. Must print `routes ok`."""
+"""Your routes, E "stop by stop" in AT blue (16 Dec 2026): every kind of change (detour, detour on now, skipped stop, your stop
+closed, cancelled, roadworks, other disruption, three at once, timetable, holiday) at the owner's 1188x863 window, a tall stack and
+the short stack; LONG=1 uses very long stop names. Checks: nothing outside the card or the drawing, no labels touching, the left
+column never cut, the line drawn. Screenshots $OUT/rt_<case>_<page>_<size>.png. Must print `routes ok`."""
 import os,asyncio,datetime,json
 HERE=os.path.dirname(os.path.abspath(__file__));exec(open(os.path.join(HERE,'clip.py')).read().split('async def main')[0])
 from playwright.async_api import async_playwright
@@ -12,11 +13,24 @@ STUB=r"""()=>{LS.s('at','x');LS.s('stop','1234');LS.s('routes','24R,24B');localS
     else{add('24R',k>=4?390:360,k>=4?1410:1380,15);add('24B',365,1350,k>=4?20:15)}return{data:D}};}"""
 T0=datetime.datetime(2026,12,13,10,5,tzinfo=datetime.timezone(datetime.timedelta(hours=13)))
 PLANS={
- 'both':"[{h:'Stops skipped: Routes 22N, 22R, 24B, 24R, R Link - Wellesley Street West, Auckland Central',d:'',rt:['24B','24R'],f:Date.now()+3*36e5,t:0},{h:'Detour: Route 24B - New Windsor Road closed between Blockhouse Bay Road and Tiverton Road',d:'',rt:['24B'],f:Date.now()+5*36e5,t:0}]",
- 'skip':"[{h:'Stops skipped: Routes 24B, 24R - Wellesley Street West, Auckland Central',d:'',rt:['24B','24R'],f:Date.now()+3*36e5,t:0}]",
- 'closed':"[{h:'Stop closed: Test Street stop closed for roadworks',d:'',rt:['24R'],f:Date.now()+4*36e5,t:0,ms:true}]",
- 'tt':"[]",
+ 'detour':"[{h:'Detour: Route 24B - New Windsor Road closed between Blockhouse Bay Road and Tiverton Road',d:'',rt:['24B'],f:Date.now()+5*36e5,t:0}]",
+ 'detour_now':"[{h:'Detour: Route 24B - New Windsor Road closed between Blockhouse Bay Road and Tiverton Road',d:'',rt:['24B'],f:Date.now()-36e5,t:0,live:1}]",
+ 'skip':"[{h:'Stops skipped: Routes 22N, 22R, 24B, 24R, R Link - Wellesley Street West, Auckland Central',d:'',rt:['24B','24R'],f:Date.now()+3*36e5,t:0}]",
+ 'mine':"[{h:'Stop closed: Test Street stop closed for roadworks',d:'',rt:['24R'],f:Date.now()+4*36e5,t:0,ms:true}]",
+ 'cx':"[{h:'Cancellations: Some 24R trips cancelled tonight due to driver shortages',d:'',rt:['24R'],f:Date.now()+2*36e5,t:0}]",
+ 'works':"[{h:'Roadworks: Route 24B - Sandringham Road, expect delays of up to 10 minutes',d:'',rt:['24B'],f:Date.now()+6*36e5,t:0}]",
+ 'dis':"[{h:'Service disruption: Routes 24B, 24R - Karangahape Road protest march, buses may be delayed or diverted',d:'',rt:['24B','24R'],f:Date.now()+7*36e5,t:0}]",
+ 'three':"[{h:'Detour: Route 24B - New Windsor Road closed',d:'',rt:['24B'],f:Date.now()+5*36e5,t:0},{h:'Stops skipped: Routes 24R - Wellesley Street West',d:'',rt:['24R'],f:Date.now()+26*36e5,t:0},{h:'Stop closed: Test Street stop closed',d:'',rt:['24R'],f:Date.now()+50*36e5,t:0,ms:true}]",
 }
+CH={'tt':"[{from:F5.format(new Date()),to:F5.format(new Date(Date.now()+864e5)),r:'24B',t:'Fewer 24B buses|16 fewer trips through the middle of the day',ph:0}]",
+    'hol':"[{from:F5.format(new Date(Date.now()+2*864e5)),to:F5.format(new Date(Date.now()+2*864e5)),r:'24R',t:'24R runs a Sunday timetable|Auckland Anniversary Day',ph:1}]"}
+LONG=os.environ.get('LONG')
+CHECK=r"""()=>{const c=$('tmo'),R=c.getBoundingClientRect(),f=c.querySelector('.fi:not(.out)');let clip=[];f.querySelectorAll('*').forEach(e=>{if(!(e instanceof SVGElement)&&!e.offsetParent)return;if(e.hidden)return;const q=e.getBoundingClientRect();if(q.width<1||q.height<1)return;
+  if(q.right>R.right+1||q.bottom>R.bottom+1||q.left<R.left-1||q.top<R.top-1)clip.push((e.getAttribute('class')||e.tagName)+':'+(e.textContent||'').trim().slice(0,20))});
+  const svg=f.querySelector('.rted svg');let ov=[];if(svg){const S=svg.getBoundingClientRect();svg.querySelectorAll('path,circle,rect,text').forEach(e=>{const q=e.getBoundingClientRect();if(q.left<S.left-1||q.right>S.right+1||q.top<S.top-1||q.bottom>S.bottom+1)ov.push('outside drawing: '+e.tagName+' '+(e.textContent||'').slice(0,20))});
+    const T=[...svg.querySelectorAll('text')],B=T.map(t=>t.getBoundingClientRect());B.forEach((a,i)=>B.forEach((b2,j)=>{if(j>i&&a.left<b2.right-1&&b2.left<a.right-1&&a.top<b2.bottom-1&&b2.top<a.bottom-1)ov.push('labels touch: '+T[i].textContent+' / '+T[j].textContent)}))}
+  const L=f.querySelector('.rtel');const cut=L&&L.scrollHeight>L.clientHeight+1?['left column cut']:[];
+  return {h:Math.round(R.height),clip:clip.slice(0,4),svg:!!svg,ov:ov.concat(cut),txt:f.innerText.replace(/\n+/g,' | ').slice(0,150)}}"""
 async def main():
   probs=[]
   async with async_playwright() as p:
@@ -26,32 +40,30 @@ async def main():
       if u.startswith('https://ipad.test/'):
         pth=ROOT+FX(u.split('https://ipad.test/')[1].split('?')[0]);return await (r.fulfill(path=pth) if os.path.exists(pth) else r.fulfill(status=404,body=''))
       await r.abort()
-    for case,plan in PLANS.items():
-      for size in ('1188','tall'):
-        W,H=(1188,863) if size=='1188' else (1366,1024)
+    cases=[(k,v,'[]') for k,v in PLANS.items()]+[(k,'[]',v) for k,v in CH.items()]
+    for case,plan,ch in cases:
+      for size in ('1188','tall','short','tiny'):
+        W,H=(1366,1024) if size=='tall' else (1188,863)
         pg=await b.new_page(service_workers='block',viewport={'width':W,'height':H},device_scale_factor=1);pg.on('pageerror',lambda e:errs.append(str(e)[:150]))
         await pg.clock.install(time=T0);await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(3000)
-        await pg.evaluate(STUB);await pg.evaluate("async()=>{await netCheck(true);NWX.plan=%s;OFF.name='Britomart'}"%plan)
-        await pg.evaluate("()=>{SP.now=null;YT.v=[];LS.s('binDay','-1');LS.s('away','0');document.querySelector('#app').dataset.dp='day';refitAll&&refitAll();RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(1200)
+        await pg.evaluate(STUB)
+        st,en=('Great North Road near Bond Street Kingsland','Britomart Transport Centre Lower Albert Street') if LONG else ('Test Street','Britomart')
+        await pg.evaluate("([pl,ch,st,en])=>{window.busAlerts=async()=>{};NWX.plan=eval(pl).map(x=>({...x,h:x.h}));NWX.ch=eval(ch);stopPos.name=st;OFF.name=en;IS.alAll=NWX.plan.filter(x=>x.live).map(x=>({h:x.h,rt:x.rt,rel:1,ms:x.ms}));NWX.plan=NWX.plan.filter(x=>!x.live)}",[plan,ch,st,en])
+        await pg.evaluate("()=>{SP.now=null;YT.v=[];LS.s('binDay','-1');LS.s('away','0');document.querySelector('#app').dataset.dp='day';RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(900)
+        if size=='short':await pg.evaluate("()=>{const t=$('tmo');t.style.height='134px';t.style.flex='none'}")
+        if size=='tall':await pg.evaluate("()=>{const t=$('tmo');t.style.height='330px';t.style.flex='none'}")
+        if size=='tiny':await pg.evaluate("()=>{const t=$('tmo');t.style.height='115px';t.style.flex='none'}")
         pages=await pg.evaluate("()=>RT.tmo.items.map(x=>x.t)")
+        if pages.count('rte')<1:probs.append(f'{case} {size}: no routes page')
         for i,t in enumerate(pages):
-          if t not in('trip','net'):continue
-          await pg.evaluate("i=>{RT.tmo.i=i;paint('tmo')}",i);await pg.wait_for_timeout(1300)
-          r=await pg.evaluate("""()=>{const c=$('tmo'),R=c.getBoundingClientRect();let clip=[];c.querySelectorAll('.fi:not(.out) *').forEach(e=>{if(!e.offsetParent&&e.tagName!=='svg'&&!(e instanceof SVGElement))return;const q=e.getBoundingClientRect();if(q.width<1||q.height<1)return;
-            if(q.right>R.right+1||q.bottom>R.bottom+1||q.left<R.left-1||q.top<R.top-1)clip.push((e.getAttribute('class')||e.tagName)+':'+(e.textContent||'').trim().slice(0,20))});
-            const svg=c.querySelector('.fi:not(.out) .tln svg');let ov=[];if(svg){const S=svg.getBoundingClientRect(),T=[...svg.querySelectorAll('text')].map(t=>t.getBoundingClientRect());
-            T.forEach((a,i)=>{if(a.left<S.left-1||a.right>S.right+1||a.top<S.top-1||a.bottom>S.bottom+1)ov.push('text out: '+svg.querySelectorAll('text')[i].textContent);T.forEach((b2,j)=>{if(j>i&&a.left<b2.right&&b2.left<a.right&&a.top<b2.bottom&&b2.top<a.bottom)ov.push('texts touch: '+svg.querySelectorAll('text')[i].textContent+' / '+svg.querySelectorAll('text')[j].textContent)})})}
-            return {h:Math.round(R.height),clip:clip.slice(0,4),svg:!!svg,ov,txt:c.querySelector('.fi:not(.out)').innerText.replace(/\\n+/g,' | ').slice(0,160)}}""")
-          print(case,size,t,r['h'],r['txt'],r['ov'])
-          if r['clip']:probs.append(f"{case} {size} {t}: clipped {r['clip']}")
-          if r['ov']:probs.append(f"{case} {size} {t}: {r['ov']}")
-          if t=='trip' and not r['svg']:probs.append(f'{case} {size}: no line drawn')
-          await pg.locator('#tmo').screenshot(path=f'{OUT}/rt_{case}_{t}_{size}.png')
-        if size=='1188':
-          await pg.evaluate("()=>{const t=$('tmo');t.style.height='134px';t.style.flex='none'}")
-          for i,t in enumerate(pages):
-            if t not in('trip','net'):continue
-            await pg.evaluate("i=>{RT.tmo.i=i;paint('tmo')}",i);await pg.wait_for_timeout(1300);await pg.locator('#tmo').screenshot(path=f'{OUT}/rt_{case}_{t}_short.png')
+          if t!='rte':continue
+          await pg.evaluate("i=>{RT.tmo.i=i;paint('tmo')}",i);await pg.wait_for_timeout(1100)
+          r=await pg.evaluate(CHECK)
+          print(case,size,i,r['h'],r['txt'],r['ov'][:3])
+          if r['clip']:probs.append(f"{case} {size} p{i}: clipped {r['clip']}")
+          if r['ov']:probs.append(f"{case} {size} p{i}: {r['ov'][:3]}")
+          if size not in('short','tiny') and not r['svg']:probs.append(f'{case} {size} p{i}: no line drawn')
+          await pg.locator('#tmo').screenshot(path=f'{OUT}/rt_{case}_{i}_{size}{"_long" if LONG else ""}.png')
         await pg.close()
     await b.close()
   if errs:probs.append('page errors '+str(errs[:3]))

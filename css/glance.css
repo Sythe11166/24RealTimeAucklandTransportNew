@@ -1647,38 +1647,18 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 .nvfr{border-top:0!important;position:relative;padding-left:1.1em!important}.nvfr::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:.28em;border-radius:.2em;background:var(--fc,#888)}
 .nvpost2 .nvpr{display:block!important;border:0!important;padding:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-template-columns:none}
 .nvbm{display:block;margin-top:.35em;font-size:max(13px,.85em);font-weight:650;color:rgba(255,255,255,.62);white-space:nowrap}
-/* ---------- Your routes (15 Dec 2026): A stop flag (.net2), B trip line (.trip) ---------- */
-#tmo .stc.net2,#tmo .stc.trip{color:#fff}
-.net2,#tmo .stc.net2{height:100%;display:grid!important;flex-direction:initial;grid-template-columns:minmax(0,clamp(150px,30cqw,190px)) minmax(0,1fr);gap:clamp(14px,3cqw,24px);padding:clamp(12px,2.4cqw,18px);box-sizing:border-box}
-.rtFlag{border-radius:20px;background:linear-gradient(180deg,#0b86c9,#0866a0);padding:14px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.rtBus{width:34px;height:34px;border-radius:50%;background:#fff;color:#0866a0;padding:7px;box-sizing:border-box;flex:none}.rtBus svg{width:100%;height:100%;display:block}
-.rtName{font-family:var(--fd);font-size:clamp(19px,5cqh,24px);font-weight:800;line-height:1.05;letter-spacing:-.01em;margin-top:10px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.rtCode{font-size:15px;color:rgba(255,255,255,.75);margin-top:3px}
-.rtTiles{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:10px}
-.rtTile{position:relative;padding:4px 10px;border-radius:9px;background:#fff;color:#03192e;font-family:var(--fd);font-size:21px;font-weight:800;line-height:1.2}
-.rtTile.on::after{content:"";position:absolute;right:-5px;top:-5px;width:13px;height:13px;border-radius:50%;background:#E8650F;box-shadow:0 0 0 2.5px #0975b4}
-.rtSide{min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:6px 4px 4px 0}
-.rtHead b{display:block;font-family:var(--fd);font-size:clamp(22px,7.5cqh,30px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.rtHead span{display:block;font-size:15px;color:rgba(255,255,255,.62);margin-top:5px}
-.rtList{display:flex;flex-direction:column;gap:12px;margin-top:12px}
-.nrw{display:grid;grid-template-columns:8px minmax(0,1fr);column-gap:10px;align-items:baseline}
-.nrw>i{width:8px;height:8px;border-radius:50%;background:#E8650F;transform:translateY(-2px)}.nrw.tt>i{background:var(--sun-300,#FFD9A6)}
-.nrw b{display:block;font-size:17px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nrw span{display:block;font-size:15px;color:rgba(255,255,255,.68);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rtShort{display:none}
-@container tmo (max-height:229px){
-  #tmo .stc.net2{grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:stretch}
-  .rtFlag{padding:10px 12px;border-radius:16px}.rtBus,.rtCode{display:none}.rtName{margin-top:0;font-size:18px;-webkit-line-clamp:1;white-space:nowrap}
-  .rtTiles{gap:8px;padding-top:8px;flex-wrap:nowrap}.rtTile{font-size:17px;padding:3px 8px}
-  .rtHead,.rtList{display:none}.rtShort{display:flex;flex-direction:column;justify-content:center;height:100%;min-width:0}
-  .rtShort b{font-family:var(--fd);font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rtShort span{font-size:15px;color:rgba(255,255,255,.68);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.trip,#tmo .stc.trip{height:100%;display:flex!important;flex-direction:column;padding:clamp(12px,2.4cqw,20px) clamp(16px,3.6cqw,28px);box-sizing:border-box}
-.trh span{display:block;font-size:15px;font-weight:600;color:rgba(255,255,255,.62)}
-.trh b{display:block;font-family:var(--fd);font-size:clamp(22px,8cqh,30px);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tln{flex:1;min-height:0;margin:0 calc(-1 * clamp(16px,3.6cqw,28px))}.tln svg{display:block;font-family:var(--ft);font-variant-numeric:tabular-nums}
-.trf{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:rgba(255,255,255,.7)}.trf span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trn{color:var(--sun-300,#FFD9A6);flex:none;max-width:55%}
-@container tmo (max-height:229px){.trh span,.trf{display:none}.trh b{font-size:20px}}
+/* ---------- Your routes, E "stop by stop" in AT blue (16 Dec 2026) ---------- */
+#tmo .stc.rte{height:100%;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(10px,2.4cqw,20px);padding:clamp(14px,2.6cqw,22px) clamp(14px,2.6cqw,22px) clamp(14px,2.6cqw,22px) clamp(18px,3.6cqw,26px);box-sizing:border-box;background:#fff;color:#03192E;border-radius:inherit}
+.rtel{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.rtec{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rtes{background:#0A7CBB;color:#fff;font-family:var(--fd);font-weight:800;font-size:17px;line-height:1;padding:5px 9px;border-radius:7px}
+.rtst{font-weight:750;font-size:15px;line-height:1;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.rteh{font-family:var(--fd);font-size:clamp(22px,9.5cqh,30px);font-weight:800;letter-spacing:-.015em;line-height:1.08;margin-top:12px;overflow-wrap:anywhere}
+.rtew{font-size:16px;font-weight:650;color:#4D6170;margin-top:7px}
+.rtef{font-size:15px;font-weight:600;color:#4D6170;margin-top:8px;line-height:1.3;overflow-wrap:anywhere}
+.rted{min-width:0;min-height:0;position:relative}#tmo .stc.rte.nod{grid-template-columns:minmax(0,1fr)}.stc.rte.nod .rted{display:none}.rted svg{position:absolute;inset:0;display:block;font-family:var(--ft);font-variant-numeric:tabular-nums}
+/* short stack: the drawing needs height it doesn't have there, so the card keeps the route, the label, the headline and when */
+@container tmo (max-height:229px){#tmo .stc.rte{grid-template-columns:minmax(0,1fr)}.stc.rte .rtel{justify-content:center}.rted,.rtef{display:none}.rteh{margin-top:8px;font-size:clamp(19px,15cqh,24px)}.rtew{margin-top:4px}}
 /* ---------- Fit pass (16 Dec 2026) ---------- */
 /* countdown: the tournament sits at the very top of the card, level with the result page's map strip (owner, 16 Dec 2026) */
 #vgb .nvnx2{position:relative;padding-top:2.2em}
@@ -1699,3 +1679,5 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 #nwbg i::before{background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--fz,64%) - 18%),rgba(0,0,0,var(--nt,.28)) calc(var(--fz,64%) + 8%),rgba(0,0,0,calc(var(--nt,.28) + .08)) 100%)}
 /* weather lead ("focus" card): the headline column can shrink, so a long rain line is fitted beside the icon, never under it */
 #wfv .jl{min-width:0}#wfv .jtop{gap:2cqw}#wfv .nch{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* very short stacks (portrait, ~115 px): the route and status labels run on the same line as the headline */
+@container tmo (max-height:125px){.stc.rte .rtel{display:block;align-self:center}.stc.rte .rtec{display:inline-flex;vertical-align:.12em;margin-right:10px}.stc.rte .rteh{display:inline;margin:0}.stc.rte .rtew{display:block;margin-top:4px}}

@@ -15,4 +15,4 @@ The detailed plan lives in the Claude Doc **"GlanceOS: what ships next"** (https
 ## Decisions waiting on the owner
 - Gym days and times; payday date and rhythm.
 - Rewrite the old stop out of git history, or leave it (ISS-011).
-| Your routes redesign (16 Dec) | — | Mockups out (rounds 3 and 4) | Next hours and weather lead stay, fixed only (owner) | Owner's pick from round 4 |
+| Your routes redesign (16 Dec) | — | Shipped: E in AT blue | Next hours and weather lead stay, fixed only (owner) | Owner's feedback on the iPad |
