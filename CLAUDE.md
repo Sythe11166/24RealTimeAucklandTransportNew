@@ -154,7 +154,7 @@ Read this first. It replaces re-reading old chats.
 
 ## Pocket removed (16 Dec 2026, owner)
 - The phone app (remote.html, pocket.css, remote.js, the QR library), the iPad's ntfy.sh relay (rm*, pocketSnap, Settings pairing, the Done chime) and their tests are gone; ntfy.sh is out of the CSP. On load the iPad deletes the old pairing keys (`rmk rmt rmon rmseen`). The iPad listens to nothing from outside now. Mentions of Pocket further down this file are history.
-- Rain with no touch: an iPad Shortcuts time-of-day automation plays `data/rain-outside-2h.m4a` (2 h, 20 s fade in, 60 s fade out, 48 kbps, made from the outside loop). See docs/rain-shortcut.md.
+- Rain stays a tap on the iPad (owner, 16 Dec 2026: the Shortcuts automation was not what he wanted; its 2-hour file and guide were removed). One tap anywhere unlocks sound until the page reloads, and reloads now wait (see Fit pass).
 
 ## Fixes (16 Dec 2026, evening)
 - Your team page never disappears: `favData` falls back to the name typed in Settings; the last result, logo and colour are remembered on the iPad (LS `vlast`); the loop follows teams in glanceos.json `valorant.follow` ({name: VLR team path}, Sentinels = /team/2/sentinels): team page (rank, last 5) and logo every run-set, kept even with no match in the lists; `teams[n].rs[0]` is the Last row when no result is listed. No logo known: `.nvpost2.nolg` (no initials block). Test cases `favnone`, `favteam` in vpages.py.
