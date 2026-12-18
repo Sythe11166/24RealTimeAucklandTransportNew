@@ -1467,7 +1467,7 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
   #tmo .stc.sp .spt{position:absolute;left:max(16px,4cqw);right:max(16px,4cqw);top:max(12px,4.5cqh)}
   #tmo .stc.sp .spl,#tmo .stc.sp .spl0{width:max(24px,min(9cqh,6cqw))}
   /* the device name takes the whole row beside the logo (owner, 19 Dec 2026: the PC's name was cut at 34%) */
-  #tmo .stc.sp .spd{display:none}   /* tall card: the device name sits between the two times (.spdt), where a long PC name has room (owner, 19 Dec 2026) */
+  #tmo .stc.sp .spd{font-size:max(15px,min(4.6cqh,3.2cqw));max-width:calc((100% - var(--cv)) / 2 - 10px);margin-left:auto;text-overflow:clip}   /* beside the cover, never over it; a long name glides (.spdn.mq) */
   #tmo .stc.sp .spart{display:block;width:var(--cv);aspect-ratio:1;flex:none;border-radius:calc(var(--cv)*.07);background:center/cover no-repeat;box-shadow:0 10px 28px rgba(0,0,0,.38)}
   #tmo .stc.sp .spn{margin:max(8px,3.2cqh) 0 0;max-width:86%;font:700 max(20px,min(7.6cqh,5.4cqw))/1.12 var(--fd);letter-spacing:-.012em;color:#fff}
   #tmo .stc.sp .spr{max-width:80%;margin-top:.15em;font-size:max(15px,min(5.2cqh,3.6cqw));color:rgba(255,255,255,.72)}
@@ -1699,6 +1699,23 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 #vgpl{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:inherit}
 #vgpl .nvlg{position:absolute;display:flex;align-items:center;justify-content:center;background:none!important}#vgpl .nvlg img{width:100%;height:100%;object-fit:contain}
 #vg>#vgb{position:relative;z-index:1}
-/* Spotify device name in the tall card's times row: shrinks to 15px, then wraps to a second line, never cut */
-.spdt{display:none}
-@container tmo (min-height:230px){#tmo .stc.sp .sptm{align-items:center;gap:10px;width:100%}#tmo .stc.sp .spdt{display:inline-flex;align-items:center;gap:.4em;min-width:0;padding:.2em .7em .2em .5em;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-size:15px;font-weight:700;line-height:1.2;text-align:left;overflow-wrap:break-word}#tmo .stc.sp .spdt svg{flex:none;width:1.1em;height:1.1em}#tmo .stc.sp #spe,#tmo .stc.sp #spx{flex:none}}
+/* device name: its own clip box so a long name can glide inside the pill */
+.spdn{display:block;min-width:0;overflow:hidden;white-space:nowrap}.spdn i{display:inline-block;font-style:normal}
+.spdn.mq{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
+.spdn.mq i{padding:0 6px;animation:spdGlide 12s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+@keyframes spdGlide{0%,22%{transform:translateX(0)}50%,72%{transform:translateX(var(--mx,0))}100%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.spdn.mq i{animation:none}.spdn.mq{-webkit-mask-image:none;mask-image:none}.spdn{text-overflow:ellipsis}}
+
+/* Smart stack motion A (19 Dec 2026). One shared curve: Apple's critically damped spring as a cubic-bezier, .62 s */
+:root{--spring:cubic-bezier(.32,.72,0,1)}
+.tr-stack .fi{border-radius:inherit;animation:stkIn .62s var(--spring) both;transform-origin:50% 0;box-shadow:0 -14px 30px rgba(8,16,40,.2)}   /* the shadow only shows while the card rises over the last one */
+.tr-stack .fi.out{animation:stkOut .62s var(--spring) both}
+@keyframes stkIn{from{transform:translateY(100%) scale(.94)}}
+@keyframes stkOut{to{transform:translateY(-38%) scale(.9);opacity:0}}
+.stkd{position:absolute;right:9px;top:50%;z-index:5;display:flex;flex-direction:column;gap:6px;transform:translate(6px,-50%) scale(.8);opacity:0;pointer-events:none;
+  transition:opacity .35s ease,transform .45s var(--spring)}
+.stkd.show{opacity:1;transform:translate(0,-50%)}
+.stkd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:0 0 0 1px rgba(0,0,0,.12)}.stkd i.on{background:#fff}
+#tmo[data-pg=rte] .stkd i{background:rgba(3,25,46,.25);box-shadow:none}#tmo[data-pg=rte] .stkd i.on{background:#03192E}
+body.eco .tr-stack .fi,body.eco .tr-stack .fi.out{animation-duration:.4s!important}
+@media (prefers-reduced-motion:reduce){.tr-stack .fi{animation:fin .01s both}.tr-stack .fi.out{animation:fout .01s both}.stkd{transition:none}}

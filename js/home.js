@@ -196,7 +196,7 @@ const TMI={
    means "maybe" (30–49%); no badge means it's dry. */
 const hlab=h=>(h%12||12)+(h<12?'am':'pm');
 /* the one extra thing worth knowing for each half (never the umbrella: the badge does that) */
-rotor('tmo','tb','tmdt',stPage,12000,{tr:'tr-sky',dwell:it=>it&&it.t==='sp'?6e4:0});
+rotor('tmo','tb','tmdt',stPage,12000,{tr:'tr-stack',dwell:it=>it&&it.t==='sp'?6e4:0});
 /* ---------- Smart stack: the slot under the bus card ----------
    Music that's playing (Spotify, any device) comes first. In the morning commute the bus card takes the slot.
    Otherwise it shows whichever card is useful right now: bin night, washing weather (Thursday to Sunday), a new video.
