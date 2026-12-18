@@ -72,6 +72,7 @@ function vgSwap(o,n){if(o._sw){o._sw.n=n;return}
   o._sw={n};const a=o.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'});
   a.onfinish=()=>{const nn=o._sw.n;if(!o.isConnected)return;o.replaceWith(nn);vgFade(nn,340,5);setTimeout(()=>{vgFit();vgMq();vgBk()},60)}}
 function vgMorphEl(o,n){
+  if(o.hasAttribute('data-rk')){if(o.textContent!==n.textContent||o.children.length)o.textContent=n.textContent;return}   /* rolled by mv() after the morph */
   if(o.hasAttribute('data-sw')){if(o.innerHTML!==n.innerHTML)vgSwap(o,n);return}
   if(o.classList.contains('tkv')){if(o.textContent!==n.textContent){o.replaceWith(n);vgFade(n,300)}return}
   const root=o.classList.contains('vgp'),os=o.tagName==='IMG'?o.getAttribute('src'):null;
@@ -117,7 +118,7 @@ function nvPair(m){if(!VO('vcol'))return['#7d8494','#4f5666'];const a=tcol(m.a),
   return[a,'hsl('+Math.round((A[0]+180)%360)+' '+Math.max(55,Math.round(B[1]))+'% '+Math.min(58,Math.max(46,Math.round(B[2])))+'%)']}
 const nvCol=m=>{const c=nvPair(m);return '--A:'+c[0]+';--B:'+c[1]};
 const nvBox=(m,mid,o)=>{o=o||{};return '<div class="nvsb'+(o.cls?' '+o.cls:'')+'"'+(o.attr||'')+'>'+nvTab(m,o.st)+nvTeam(m.a,m.ev,o.dimA,o.named,o.xA)+'<div class="nvmid">'+mid+'</div>'+nvTeam(m.b,m.ev,o.dimB,o.named,o.xB)+'</div>'};
-const nvScore=(a,b,sub,f)=>'<div class="nvn num"><span'+(f&&f.ma?' class="fl" style="--c:var(--A)"':'')+'>'+esc(a)+'</span>'+'<img class="nvsep" src="icons/vct-mark.png" alt="" decoding="async">'+'<span'+(f&&f.mb?' class="fl" style="--c:var(--B)"':'')+'>'+esc(b)+'</span></div>'+(sub?'<div class="nvph">'+esc(sub)+'</div>':'');
+const nvScore=(a,b,sub,f)=>'<div class="nvn num"><span data-rk="sa"'+(f&&f.ma?' class="fl" style="--c:var(--A)"':'')+'>'+esc(a)+'</span>'+'<img class="nvsep" src="icons/vct-mark.png" alt="" decoding="async">'+'<span data-rk="sb"'+(f&&f.mb?' class="fl" style="--c:var(--B)"':'')+'>'+esc(b)+'</span></div>'+(sub?'<div class="nvph">'+esc(sub)+'</div>':'');
 const nvStage0=m=>String(m.ph||'').replace(/^Main Event[–-]\s*/i,'').replace(/^Playoffs[–-]\s*/i,'')||evNo(m.ev);
 /* the stale time (Cycle 6) rides on the stage line, the Valorant card's sub line */
 const nvStage=m=>{const a=nvStage0(m),r=nvRegName(m),s=typeof asOfT==='function'?asOfT('valorant'):'';return (r?a+' · '+r:a)+(s?' · '+s:'')};

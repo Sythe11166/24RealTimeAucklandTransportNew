@@ -15,8 +15,7 @@ function sunCalc(){
 function secBar(s){if(ECO)return;const b=$('tsb');b.style.transition='none';b.style.transform='scaleX('+(s/60)+')';void b.offsetWidth;b.style.transition='transform '+(60-s)+'s linear';b.style.transform='scaleX(1)'}
 function tick(){
   const p=aklParts();
-  safe('Clock',()=>{if($('tn').textContent!==p.minute){const t=$('tm');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
-    $('th').textContent=p.hour;$('tn').textContent=p.minute;$('ap').textContent=p.dayPeriod||''});
+  safe('Clock',()=>{roll($('th'),p.hour);roll($('tn'),p.minute);$('ap').textContent=p.dayPeriod||''});
   safe('Date',()=>{const day=Math.floor(Date.UTC(+p.year,+p.month-1,+p.day)/864e5);
     if(day!==qDay){qDay=day;{const d=new Date(),o={timeZone:TZ};setTimeout(()=>safe('Clock fit',clkFit),50);$('dt').innerHTML='<b>'+esc(d.toLocaleDateString('en-NZ',{...o,weekday:'long'}))+'</b><span>'+esc(d.toLocaleDateString('en-NZ',{...o,day:'numeric',month:'long'}))+'</span>'}[SR,SS]=sunCalc()}});
   safe('Valorant',()=>{if(TK.exp&&Date.now()>TK.exp)valRender()});
@@ -122,9 +121,11 @@ function skyBg(at){
 }
 
 /* ---------- weather effects: canvas only for rain/snow/storm, 30fps, 1x pixel ratio ---------- */
-if(LS.g('mode_v','')!=='2'){LS.s('eco','1');LS.s('mode_v','2')}   /* Eco is the default from now on */
-let ECO=LS.g('eco','1')==='1';
-function applyEco(){ECO=LS.g('eco','1')==='1';document.body.classList.toggle('eco',ECO);if(!ECO&&typeof secBar==='function')try{secBar(+prt(F2).second)}catch(e){}}
+/* One mode (owner, 19 Dec 2026): Dynamic mode is gone. Eco is always on and carries the smart motion: changes move once, on the
+   graphics chip (transform and opacity only), and nothing loops to get attention. The old setting is cleared. */
+if(LS.g('eco')!==null)try{localStorage.removeItem('eco')}catch(e){}
+const ECO=true;
+function applyEco(){document.body.classList.add('eco')}
 applyEco();
 const fxc=$('fx'),fx=fxc.getContext('2d');let FW=0,FH=0,FP=[],FM='none',FN=0,FL=0,FT=0,NX=4,raf=0;
 function fxSet(m,n){FM=m;FN=n;const k=innerWidth*innerHeight/800000*.6;FP=Array.from({length:Math.round(n*k*(ECO?.6:1))},()=>({x:Math.random()*FW,y:Math.random()*FH,v:.6+Math.random()*.8,r:Math.random()}))}
@@ -171,7 +172,7 @@ function wxNext(w){const td=F5.format(new Date()),nh=Math.floor(nowMin()/60),H=(
   const r=H.find(wet);if(r)return {k:r.k==='storm'||r.k==='snow'?r.k:'rain',t:nm(r.k)+' from '+lab(r)};
   return {k:'sun',d:w.day,t:'Dry for the next day'}}
 const PG={
-  now:w=>{const n=wxNext(w);return '<div class="w2n"><div class="w2l"><div class="w2t">'+w.t+'°</div><div class="w2c">'+w.lab+asOf('weather')+'</div><div class="w2h">H '+w.hi+'° · L '+w.lo+'° · Feels '+w.fl+'°</div>'+
+  now:w=>{const n=wxNext(w);return '<div class="w2n"><div class="w2l"><div class="w2t"><span data-rk="t">'+w.t+'</span>°</div><div class="w2c">'+w.lab+asOf('weather')+'</div><div class="w2h">H '+w.hi+'° · L '+w.lo+'° · Feels '+w.fl+'°</div>'+
     '<div class="w2x">'+ic(n.k,n.d==null?1:n.d)+'<span>'+esc(n.t)+'</span></div></div><div class="w2i">'+ic(w.kind,w.day)+'</div></div>'},
   hours:w=>{const H=[{l:'Now',k:w.kind,d:w.day,t:w.t,p:0}].concat(w.h).slice(0,5),t0=Math.max(...H.map(x=>x.t)),t1=Math.min(...H.map(x=>x.t)),sp=Math.max(t0-t1,6),mx=(t0+t1)/2+sp/2,
       y=x=>(30+(mx-x.t)/sp*50),n=H.length,pts=H.map((x,q)=>((q+.5)/n*1000).toFixed(1)+' '+y(x).toFixed(1));

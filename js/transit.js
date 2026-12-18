@@ -72,7 +72,7 @@ function row(b){
   if(b.dis)pl.unshift('<button type="button" class="pdis" aria-label="'+b.dis+' service disruption'+(b.dis>1?'s':'')+'">'+TMI.wn+(b.dis>1?'<b>'+b.dis+'</b>':'')+'</button>');
   const a=b.away,aw=b.live&&a!=null&&a>=0&&a<=40?'<div class="saw">'+(a===0?'At your stop':a===1?'1 stop away':a+' stops away')+'</div>':'';
   const dest=b.head||RN[b.route]||'';
-  return '<div class="sv"><div class="svi"><div class="sv1"><div class="svl"><b class="rt">'+esc(b.route)+'</b>'+(dest?'<span class="hs">'+esc(dest)+(b===(IS.bus||[])[0]?asOf('bus'):'')+'</span>':'')+'</div><div class="svr"><div class="mn2">'+(b.live?LIVEIC:'')+(b.mins<1?'Due':b.mins+'<small>min</small>')+'</div>'+aw+'</div></div><div class="pls">'+pl.join('')+'</div></div></div>';
+  return '<div class="sv"><div class="svi"><div class="sv1"><div class="svl"><b class="rt">'+esc(b.route)+'</b>'+(dest?'<span class="hs">'+esc(dest)+(b===(IS.bus||[])[0]?asOf('bus'):'')+'</span>':'')+'</div><div class="svr"><div class="mn2">'+(b.live?LIVEIC:'')+(b.mins<1?'Due':'<span data-rk="m'+esc(b.trip||b.route)+'">'+b.mins+'</span><small>min</small>')+'</div>'+aw+'</div></div><div class="pls">'+pl.join('')+'</div></div></div>';
 }
 /* ---------- bus card footer: disruptions for your routes/stop (only when there are any) + commute weather ---------- */
 const BN={i:0,h:''};
@@ -163,12 +163,12 @@ function busDraw(){
   IS.svc=L.map(x=>x.mins);IS.bus=L;
   IS.next=L[0]?{route:L[0].route,mins:L[0].mins,st:L[0].late==null?'scheduled':Math.abs(L[0].late)<60?'on time':L[0].late>0?Math.round(L[0].late/60)+' min late':Math.round(-L[0].late/60)+' min early'}:null;
   const h='<div class="bk">'+(L.length?L.map(row).join(''):'<div class="sv none">'+ES('quiet','No '+(want.join(' or ')||'bus')+' due','in the next 2 hours')+'</div>')+'</div>';
-  if(h!==BH){BH=h;box.innerHTML=h;safe('Bus fit',svFit);if(svRO){svRO.disconnect();box.querySelectorAll('.sv').forEach(e=>svRO.observe(e))}}
+  if(h!==BH){BH=h;box.innerHTML=h;mv(box,'bus');safe('Bus fit',svFit);if(svRO){svRO.disconnect();box.querySelectorAll('.sv').forEach(e=>svRO.observe(e))}}
   const A=L[0];if(A&&A.live&&A.mins<1){const k=A.route+'|'+Math.floor(now/600);if(k!==dueKey){dueKey=k;notify('bus-'+A.route,{ic:'🚌',g:GR.bus,t:A.route+' arriving now',b:(A.head||RN[A.route]||'Your stop')+(A.late>60?' · running late':'')},{cool:45*60000})}}
   ilRefresh('l');return L}
 async function buses(){
   const c=cfg(),box=$('bl');LBUS=Date.now();
-  const draw=h=>{if(h!==BH){BH=h;box.innerHTML=h;safe('Bus fit',svFit);if(svRO){svRO.disconnect();box.querySelectorAll('.sv').forEach(e=>svRO.observe(e))}}};
+  const draw=h=>{if(h!==BH){BH=h;box.innerHTML=h;mv(box,'bus');safe('Bus fit',svFit);if(svRO){svRO.disconnect();box.querySelectorAll('.sv').forEach(e=>svRO.observe(e))}}};
   if(!c.at){draw('<div class="bk"><div class="sv none">'+ES('key','Add your free AT key','Settings → Connections')+'</div></div>');return}
   if(!c.stop){draw('<div class="bk"><div class="sv none">'+ES('key','Add your stop code','Settings → Bus')+'</div></div>');return}
   try{

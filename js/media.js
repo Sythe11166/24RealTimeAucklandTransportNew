@@ -208,7 +208,7 @@ function schedToday(){const t=x=>{const q=String(x||'').split(':');return +q[0]*
 function schedDraw(){const e=$('stsch');if(!e)return;const S=schedToday(),m=Math.round(nowMin()),f=x=>{const h=Math.floor(x/60)%24,mm=x%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm')};
   e.innerHTML='<div class="sdl">'+S.map(x=>'<i class="'+x.k+'" style="left:'+(x.a/14.4)+'%;width:'+((x.b-x.a)/14.4)+'%"></i>').join('')+'<s style="left:'+(m/14.4)+'%"></s></div><div class="sdll">'+S.filter(x=>x.b>x.a).map(x=>'<span><i class="'+x.k+'"></i>'+x.n+' <em>'+f(x.a)+' – '+f(x.b)+'</em></span>').join('')+'</div>'}
 /* layout changes morph smoothly where the browser can (cards slide to their new places); otherwise they swap instantly */
-const layoutTx=fn=>{if(document.startViewTransition&&!document.hidden&&!document.body.classList.contains('eco')&&!DM.on){try{document.startViewTransition(fn);return}catch(e){}}fn()};
+const layoutTx=fn=>glide(fn);   /* was a View Transition (only in Dynamic mode); now the cheaper card glide in core.js */
 function dpApply(){
   const k=dpKey();if(k===DPR.k)return;const first=!DPR.k,main=document.querySelector('main');DPR.k=k;
   const go=()=>{main.dataset.dp=k;$('bus').classList.toggle('quiet',k!=='am');main.style.opacity='';safe('Smart stack',tmRender);areasFix();safe('Bus card',bNote);setTimeout(()=>{refitAll();if(typeof vgFit==='function')vgFit();ilRefreshAll()},120)};

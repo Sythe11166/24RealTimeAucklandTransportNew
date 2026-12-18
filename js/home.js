@@ -37,7 +37,10 @@ const walkMin=()=>Math.max(0,+cfg().walk||0);
 const akTs=t=>{const m=/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(t||'');if(!m)return 0;const p=prt(F2),d=F5.format(new Date()).split('-'),u=Date.UTC(+d[0],+d[1]-1,+d[2],+p.hour%24,+p.minute,+p.second),off=Math.round((u-Date.now())/9e5)*9e5;
   return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])-off};
 const TL={h:{},sk:0,skT:0,sd:{},sp:{},skAt:0};
-const tlSet=(id,h)=>{if(TL.h[id]===h)return;TL.h[id]=h;const e=$(id);if(e)e.innerHTML=h};
+const tlSet=(id,h)=>{if(TL.h[id]===h)return;TL.h[id]=h;const e=$(id);if(!e)return;
+  /* a tile that changes job (Leave now to Coming home, Rain to Next hours, the wind-down time) lets its new contents rise in, once */
+  const job=e.classList.contains('alt')+'|'+e.classList.contains('nite');if(e._job!=null&&e._job!==job&&mvOk()){e.classList.remove('tlchg');void e.offsetWidth;e.classList.add('tlchg');clearTimeout(e._jt);e._jt=setTimeout(()=>e.classList.remove('tlchg'),500)}e._job=job;
+  e.innerHTML=h;mv(e,id)};
 const tlHd=(t,ic,c)=>'<div class="tlh"><b>'+t+'</b>'+(ic?'<i class="tli" style="--ac:'+(c||'#fff')+'">'+ic+'</i>':'')+'</div>';
 const TI={
   walk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M12.6 8.4 10.4 13.6l-4.6 6.4M10.4 13.6l4.4 1.4-1.2 5.4M12.6 8.4l-3.8 1-2 3.2M12.8 8.6l3 2 2.8-1.8"/></svg>',
@@ -80,7 +83,7 @@ function tlLeave(){
   if(!cfg().at){tlSet('tlv',ES('key','Add your AT key','Settings → Connections'));return}
   if(!cfg().stop){tlSet('tlv',ES('key','Add your stop','Settings → Bus'));return}
   if(!b){const n=L[0];tlSet('tlv','<div class="lvt"><span class="lvb na">—</span><span class="lvd"><small>'+(n?'Too late for':'No bus soon')+'</small><b>'+(n?esc(n.route)+' in '+n.mins+' min':'None in 2 hours')+'</b></span></div>');return}
-  const lv=b.mins-wm,st=lv<=0?'go':lv<=2?'soon':'',big=lv<=0?'Go':lv+'<small>min</small>';
+  const lv=b.mins-wm,st=lv<=0?'go':lv<=2?'soon':'',big=lv<=0?'Go':'<span data-rk="lv">'+lv+'</span><small>min</small>';
   const a=b.live&&b.away!=null&&b.away>=0&&b.away<=40?b.away:null,nd=a==null?5:Math.max(1,Math.min(a,8));
   const of=offFor(b),lt=b.late!=null&&b.late>=60?Math.round(b.late/60)+' min late':'';
   const late=lt||of?'<em class="lvl'+(lt?'':' ok')+'">'+[lt,of?'off '+hmt(of.at):''].filter(Boolean).join(' · ')+'</em>':'';
@@ -88,7 +91,7 @@ function tlLeave(){
      edge · home · walk dots · your stop · bus stops · work · edge */
   const w=3,bs=5,n=w+bs+5,sch=a==null?' sch':'';   /* the same rhythm on every card: 3 walk dots, 5 stops; the label says how far the bus really is */
   const C=(k,h)=>'<span class="lc '+k+'">'+(h||'')+'</span>';
-  tlSet('tlv','<div class="lvt"><span class="lvb '+st+'">'+big+'</span><span class="lvd"><small>'+(lv<=0?'Walk now':'Walk')+'</small><b>→ '+sn+'</b>'+late+'</span></div>'+
+  tlSet('tlv','<div class="lvt"><span class="lvb '+st+'"'+(st==='go'?' data-pop="go"':'')+'>'+big+'</span><span class="lvd"><small>'+(lv<=0?'Walk now':'Walk')+'</small><b>→ '+sn+'</b>'+late+'</span></div>'+
     '<div class="lvj'+sch+'" style="--n:'+n+'"><span class="lvw1" style="grid-column:2/span '+(w+1)+'">'+TI.walk+wm+' min</span><span class="lvb1" style="grid-column:'+(w+3)+'/span '+(bs+2)+'"><span class="lvbus">'+TI.bus+esc(b.route)+(of?'<s> · '+of.n+' stops</s>':'')+'</span></span>'+
     C('e')+C('h',TI.home)+C('w').repeat(w)+C('s')+C('b').repeat(bs)+C('k',TI.work)+C('x')+'</div>')}
 /* Stocks: the reference's look (ticker, big price, change pills, the day's line), swapping between VOO and VEU */
@@ -416,6 +419,6 @@ function ytPage(v,g,i){if(!v)return '';[0,350,1200].forEach(t=>setTimeout(ytFit,
   const card=(x,k)=>'<div class="ytk k'+k+'"><img src="'+esc(x.th)+'" alt="" decoding="async">'+(k===0?'<span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>':'')+'</div>';
   return '<div class="stc yt"><div class="ytl"><div class="ytm">'+(v.av?'<img class="yta" src="'+esc(v.av)+'" alt="" decoding="async">':'<i class="yta"></i>')+'<b>'+esc(v.ch)+'</b>'+(fresh?'<em>New</em>':'')+(g==='transit'?'<i class="ytg">'+TI.bus+'Transit</i>':'')+'</div>'+
     '<div class="ytt">'+esc(v.t)+'</div><div class="yts">'+ago(v.ts)+(wk>1&&i===0?'<span class="ywk"> · '+wk+' new this week</span>':'')+'</div>'+
-    (n>1?'<div class="ytdots">'+L.map((x,k)=>'<i'+(k===i?' class="on"':'')+'></i>').join('')+'</div>':'')+'</div>'+
+    '</div>'+   /* no dots of its own: the stack's side dots show which video this is (one dot per video, grouped) */
     '<div class="ytd n'+D3.length+'">'+D3.map(card).reverse().join('')+'</div></div>'}
 
