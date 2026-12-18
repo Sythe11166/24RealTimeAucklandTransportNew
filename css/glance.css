@@ -1466,7 +1466,8 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
   #tmo .stc.sp .spi{align-items:center;justify-content:center;text-align:center;padding:max(12px,4.5cqh) max(16px,4cqw)}
   #tmo .stc.sp .spt{position:absolute;left:max(16px,4cqw);right:max(16px,4cqw);top:max(12px,4.5cqh)}
   #tmo .stc.sp .spl,#tmo .stc.sp .spl0{width:max(24px,min(9cqh,6cqw))}
-  #tmo .stc.sp .spd{font-size:max(15px,min(4.6cqh,3.2cqw));max-width:34%}
+  /* the device name takes the whole row beside the logo (owner, 19 Dec 2026: the PC's name was cut at 34%) */
+  #tmo .stc.sp .spd{display:none}   /* tall card: the device name sits between the two times (.spdt), where a long PC name has room (owner, 19 Dec 2026) */
   #tmo .stc.sp .spart{display:block;width:var(--cv);aspect-ratio:1;flex:none;border-radius:calc(var(--cv)*.07);background:center/cover no-repeat;box-shadow:0 10px 28px rgba(0,0,0,.38)}
   #tmo .stc.sp .spn{margin:max(8px,3.2cqh) 0 0;max-width:86%;font:700 max(20px,min(7.6cqh,5.4cqw))/1.12 var(--fd);letter-spacing:-.012em;color:#fff}
   #tmo .stc.sp .spr{max-width:80%;margin-top:.15em;font-size:max(15px,min(5.2cqh,3.6cqw));color:rgba(255,255,255,.72)}
@@ -1698,3 +1699,6 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 #vgpl{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:inherit}
 #vgpl .nvlg{position:absolute;display:flex;align-items:center;justify-content:center;background:none!important}#vgpl .nvlg img{width:100%;height:100%;object-fit:contain}
 #vg>#vgb{position:relative;z-index:1}
+/* Spotify device name in the tall card's times row: shrinks to 15px, then wraps to a second line, never cut */
+.spdt{display:none}
+@container tmo (min-height:230px){#tmo .stc.sp .sptm{align-items:center;gap:10px;width:100%}#tmo .stc.sp .spdt{display:inline-flex;align-items:center;gap:.4em;min-width:0;padding:.2em .7em .2em .5em;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-size:15px;font-weight:700;line-height:1.2;text-align:left;overflow-wrap:break-word}#tmo .stc.sp .spdt svg{flex:none;width:1.1em;height:1.1em}#tmo .stc.sp #spe,#tmo .stc.sp #spx{flex:none}}
