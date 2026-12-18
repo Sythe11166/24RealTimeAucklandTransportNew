@@ -91,6 +91,9 @@ function sepCards(){const P=WX.pal;if(!P)return;const K=skyCanvas(),sc=K.W/inner
          small text (user, 13 Dec 2026). When the sky is too dark to go deeper, leave the card as it is; its shadow separates it. */
       const night=Lb<30&&Lc<30;if(night)up=false;
       /* the overlay is the card's own hue, very deep or very light, so the card gets richer or paler, never greyer */
+      /* a white card (Your routes) on a bright or overcast sky: going deeper with its own hue meant a grey wash (white has no hue),
+         so it read dull grey (user, 19 Dec 2026). Leave light, colourless cards white: their shadow separates them */
+      if(!up&&Lc>85&&rgb2hsl(m)[1]<.2){c.style.removeProperty('--tone');if(big)big.style.removeProperty('--tone');out.push((c.id||'?')+' '+Math.round(Lc)+'/'+Math.round(Lb)+' (white card, left alone)');return}
       const tL=up?Lb+need:Lb-need,[h,sa]=rgb2hsl(m),O=hsl2rgb(h,Math.min(1,sa*1.15+.05),up?.9:.13),L=a=>Lof(Yof(m.map((v,j)=>v+(O[j]-v)*a)));
       if(night&&Lb-need<2){c.style.removeProperty('--tone');if(big)big.style.removeProperty('--tone');out.push((c.id||'?')+' '+Math.round(Lc)+'/'+Math.round(Lb)+' (night, left alone)');return}
       let lo=0,hi=.6;for(let i=0;i<14;i++){const mid=(lo+hi)/2;(up?L(mid)<tL:L(mid)>tL)?lo=mid:hi=mid}

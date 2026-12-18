@@ -190,6 +190,13 @@ Read this first. It replaces re-reading old chats.
 - Your team logo: `vgLogoBleed()` (from `vgFit`) copies the poster logo into `#vgpl`, a layer straight inside `#vg` (the card body `#vgb` clips at its padding), bleeding off the left and top, ending above the page names (`#vgd`) and 24px before `.nvpc`; the poster's own `.nvpl` is hidden (measuring only). Tests skip `#vgpl` for clipping.
 - Test: `qol.py` must print `qol ok`.
 
+## Fixes (19 Dec 2026)
+- `sepCards` leaves light, colourless cards (the white Your routes card) alone on bright skies: deepening white "in its own hue" was a grey wash.
+- Spotify tall card: device name in the times row (`.spdt`, between #spe and #spx); the top pill `.spd` is hidden in the tall card.
+- Drying (`washInfo`): Thursday/Friday compare Saturday and Sunday only.
+- YouTube: data/yt-channels.json takes handles or pasted channel links (`norm` in scripts/yt.mjs); edit it on GitHub to add channels.
+- Greater Auckland pictures: the post's header image from `/wp-json/wp/v2/posts` (newsimg.mjs, after the feed loops); feed picture if refused.
+
 ## Valorant data hygiene (15 Dec 2026)
 - `MC()` (valorant.js, called from `MT`) cleans each match as it arrives; Pocket has `vClean()`. A finished non-VCT result keeps only finished maps that add up to the series score (scripts/valorant.mjs).
 - Sun tile = sun path (`tlSun`, `.snarc .snl`).

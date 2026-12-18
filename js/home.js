@@ -364,14 +364,14 @@ function binPage(b){if(!b)return '';
     b.L.map(x=>'<figure class="bnf'+(x.out?'':' off')+'">'+binSvg(x,x.out)+'<figcaption>'+esc(x.n.split(' ')[0])+'</figcaption></figure>').join('')+'</div></div></div>'}
 
 /* Washing: Thursday afternoon to Sunday afternoon. Each day is scored from its 9am-4pm forecast: rain chance, humidity,
-   cloud and a breeze (which helps). Thursday/Friday: the best day this weekend. Saturday/Sunday: today, and until when. */
+   cloud and a breeze (which helps). Thursday/Friday: the better of Saturday and Sunday (Friday is a work day, owner 19 Dec 2026). Saturday/Sunday: today, and until when. */
 const washScore=x=>Math.max(0,Math.min(100,Math.round(100-1.1*x.p-Math.max(0,x.hu-60)*1.6-Math.max(0,x.cc-50)*.35+Math.min(x.w,25)*.6-Math.max(0,x.w-40)*1.5)));
 const washLab=s2=>s2>=75?['Great drying','great']:s2>=55?['Good drying','good']:s2>=35?['Slow drying','slow']:['Not a washing day','poor'];
 const windW=w=>w<8?'still':w<20?'light breeze':w<35?'breezy':'windy';
 function washInfo(){const W=IS.W;if(!W||!W.dd)return null;const dow=nowDow(),m=nowMin();
   if(!((dow===4&&m>=900)||dow===5||dow===6||(dow===0&&m<960)))return null;
   const day=k=>W.dd.find(x=>x.d===F5.format(new Date(Date.now()+k*864e5))),nm=dt=>new Date(dt+'T12:00:00Z').toLocaleDateString('en-NZ',{timeZone:'UTC',weekday:'long'});
-  if(dow===4||dow===5){const L=(dow===4?[1,2,3]:[1,2]).map(day).filter(Boolean).map(x=>({n:nm(x.d),s:washScore(x),w:windW(x.w),p:x.p,hu:x.hu}));if(!L.length)return null;
+  if(dow===4||dow===5){const L=(dow===4?[2,3]:[1,2]).map(day).filter(Boolean).map(x=>({n:nm(x.d),s:washScore(x),w:windW(x.w),p:x.p,hu:x.hu}));if(!L.length)return null;
     const best=L.reduce((a,c)=>c.s>a.s?c:a,L[0]);return{mode:'wk',L,best}}
   const t=day(0);if(!t)return null;const sc=washScore(t),hrNow=Math.floor(m/60),H=t.hr.filter(x=>x.hr>=8&&x.hr<=17);
   const dry=x=>x.p<25&&x.hu<82;let until=null;const fut=H.filter(x=>x.hr>=hrNow);

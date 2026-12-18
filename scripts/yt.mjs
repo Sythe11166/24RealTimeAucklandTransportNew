@@ -13,7 +13,10 @@ let sharp = null; try { sharp = (await import('sharp')).default; } catch {}
 let chans = ['@atrioc'];
 try { const j = JSON.parse(fs.readFileSync('data/yt-channels.json', 'utf8')); if (Array.isArray(j) && j.length) chans = j; } catch {}
 // an entry is a handle ("@atrioc", the main group) or { h: handle, g: group } (e.g. "transit"); each group gets its own card
-const GRP = {}; chans = chans.map(x => { const h = typeof x === 'string' ? x : x && x.h; if (h) GRP[String(h).trim()] = (x && x.g) || 'main'; return String(h || ''); });
+// a pasted link works too (owner, 19 Dec 2026: adds channels by hand on GitHub): youtube.com/@name, /channel/UC…, /c/name or /user/name
+const norm = h => { h = String(h || '').trim(); const m = h.match(/youtube\.com\/(?:(@[\w.-]+)|channel\/(UC[\w-]{22})|(?:c|user)\/([\w.-]+))/i);
+  return m ? (m[1] || m[2] || '@' + m[3]) : h; };
+const GRP = {}; chans = chans.map(x => { const h = norm(typeof x === 'string' ? x : x && x.h); if (h) GRP[h] = (x && x.g) || 'main'; return h; });
 let old = { ch: {}, v: [] };
 try { old = { ...old, ...JSON.parse(fs.readFileSync(OUT, 'utf8')) }; } catch {}
 

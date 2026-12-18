@@ -103,6 +103,20 @@ for (const [f, src, all] of TFEEDS) {
     console.log('transport:', src, n, 'stories of', cnt, 'in the feed', cnt ? '' : '(no items: ' + x.slice(0, 80).replace(/\s+/g, ' ') + ')');
   } catch (e) { console.log('transport feed failed', src, e.message); }
 }
+// (after both feed loops, so it wins over the feed's picture)
+// Greater Auckland: each post's header picture (WordPress's featured image), not the first picture in the post, which is often
+// a diagram or a map (owner, 19 Dec 2026). Its pages refuse GitHub's servers, so this asks the site's own post list; if that is
+// refused too, the feed's picture stays.
+try {
+  const ga = JSON.parse(await fetchT('https://www.greaterauckland.org.nz/wp-json/wp/v2/posts?per_page=30&_fields=link,jetpack_featured_media_url,yoast_head_json.og_image'));
+  let n = 0;
+  for (const x of Array.isArray(ga) ? ga : []) {
+    const l = typeof x.link === 'string' ? x.link : '', og = x.yoast_head_json && Array.isArray(x.yoast_head_json.og_image) && x.yoast_head_json.og_image[0] && x.yoast_head_json.og_image[0].url;
+    const u = abs(x.jetpack_featured_media_url || og || '', l);
+    if (l && u && !/\.svg(\?|$)/i.test(u)) { fromFeed[l] = u; fromFeed[l.replace(/\/$/, '')] = u; n++; }
+  }
+  console.log('greater auckland header images', n);
+} catch (e) { console.log('greater auckland header images failed', e.message, '(feed pictures kept)'); }
 try {
   const v = JSON.parse(fs.readFileSync('data/valorant.json', 'utf8'));
   (v.news || []).slice(0, 10).forEach(n => n.url && links.add(n.url));
