@@ -35,3 +35,4 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - The previous version (prev/) is a frozen copy of release b4f40450: it reads the same data branch and settings, but any later data-file change it doesn't understand is its own risk. Replace it with the release before each future update.
 - The problem log only sees what the page measures (Chromium-tested); iPad Safari text metrics may differ, which is the point of it: check Diagnostics › Layout problems after a day.
 - The Spotify device-name glide is one looping animation while a long name is on screen (off in quiet hours). Its heat on the iPad is not measured yet: check Diagnostics › Heat check after a day of music.
+- The glide scales each moving card for 0.62 s, so its rounded corners stretch slightly during the move (its contents are hidden until it lands). Motion has not been seen or heat-measured on the iPad yet.

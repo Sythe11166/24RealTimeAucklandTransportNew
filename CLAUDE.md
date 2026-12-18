@@ -95,6 +95,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 night.py` | A whole night fast-forwarded (night screen, rain tap, 2 h timer, a 4am reload); `END=` sets the rain end |
 | `python3 qol.py` | Go back (prev/), problem log + report, night rain hint, live edge, night reload hold; must print `qol ok` |
 | `python3 stale.py` | Stale state: every card made stale at 1188×863 and portrait, labels present, no clipping; must print `stale ok` |
+| `python3 motion.py` | Motion: stack dots per page/grouped, rolling numbers, pops once, glide, tile change, quiet hours; must print `motion ok` |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import, and `TRUNC` (text cut by an ellipsis/clamp or squashed below its line; `now_moments.py` prints it as `CUT [...]`: only designed one-line fallbacks should appear).
 - Checking the data branch: `git fetch origin +refs/heads/data:refs/remotes/origin/data` (it is force-pushed; a plain fetch can leave a stale copy) or `gh api repos/<owner>/<repo>/branches/data`.
 
@@ -201,6 +202,10 @@ Read this first. It replaces re-reading old chats.
 - Stack change `tr-stack` (rotor option in home.js): `stkCard()` (core.js, from `paint()`) gives the new `.fi` its own background from `#tmo`'s `--t1/--t2` (or `--spb`) and shows the vertical dots `.stkd` for 1.6 s. CSS `--spring: cubic-bezier(.32,.72,0,1)` (never `linear()`: not accelerated in WebKit), `stkIn`/`stkOut` 0.62 s, eco 0.4 s, reduced motion fades. Animate transform and opacity only.
 - Spotify tall card: device back in the top-right pill `.spd` > `.spdn` > `i`; `spdFit()` (media.js) adds `.mq` and `--mx` for a slow side-to-side glide (`spdGlide`) when the name is too long; not in quiet hours.
 - `ANIM=1 python3 now_moments.py` lists the visible forever-running animations per moment (should be none in daytime moments).
+- **One mode (owner, 19 Dec 2026, noon):** Dynamic mode removed; `ECO` is always true, `body.eco` always on, the old LS `eco` is cleared. Settings › Power keeps only Rain and snow effects.
+- Motion helpers (core.js): `mvOk()` (not hidden, not on the night screen, not quiet hours, not Reduce Motion); `roll(el,v)` rolls changed digits (`.rl`, `.dn` when falling); `mv(root,scope)` after any draw (paint, quiet updates, `tlSet`, `nowSet`, bus card) rolls `[data-rk]` numbers against the last value in that scope and pops `[data-pop]` once when it appears (`.pop1`); `glide(fn)` = `layoutTx`: FLIP of `#app>section` cards on the spring, contents fade back in. Marked: clock hour/minute, bus row minutes, Leave now minutes + Go, bus lead minutes + Go + cancelled, weather temperature, Valorant score (`vgMorphEl` leaves `data-rk` to mv).
+- News `tr-push` (replaces tr-flip): sideways push, photo `#nwbg i.on` parallax (`pxIn`). Dock tiles changing job get `.tlchg` (rise in). `#tclk.flv` edge grows in once. Base `.fi` 0.5 s spring, weather `tr-sky` 0.7 s.
+- Stack side dots `.stkd`: one per page, `.gp` gap where the widget changes, shown 2.4 s; YouTube has no `.ytdots` now. Test `motion.py` must print `motion ok`.
 
 ## Valorant data hygiene (15 Dec 2026)
 - `MC()` (valorant.js, called from `MT`) cleans each match as it arrives; Pocket has `vClean()`. A finished non-VCT result keeps only finished maps that add up to the series score (scripts/valorant.mjs).

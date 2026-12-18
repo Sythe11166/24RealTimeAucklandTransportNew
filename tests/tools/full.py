@@ -27,7 +27,7 @@ async def main():
     async with async_playwright() as p:
         # 1. layouts + modes
         for (w,h,lab) in [(1112,834,'landscape'),(834,1112,'portrait'),(1366,1024,'12.9 landscape')]:
-            for eco in ['1','0']:
+            for eco in ['1']:
                 pg,errs=await page(p,w,h,{'eco':eco})
                 r=await pg.evaluate("""(()=>{const ids={};document.querySelectorAll('[id]').forEach(e=>ids[e.id]=(ids[e.id]||0)+1);
                   const dup=Object.entries(ids).filter(([k,v])=>v>1).map(([k])=>k);
@@ -56,11 +56,10 @@ async def main():
             try: await pg.tap(f'.st-it[data-p="{n}"]',timeout=3000); await pg.wait_for_timeout(250)
             except Exception as e: bad.append(n)
         await pg.tap('.st-it[data-p="pow"]'); await pg.wait_for_timeout(200)
-        await pg.tap('label:has(#c_dyn)'); await pg.wait_for_timeout(400)
-        dyn=await pg.evaluate("({eco:document.body.classList.contains('eco'),stored:localStorage.getItem('eco'),secbar:getComputedStyle(document.getElementById('ts')).display})")
+        dyn=await pg.evaluate("({eco:document.body.classList.contains('eco'),toggle:!!document.getElementById('c_dyn'),secbar:getComputedStyle(document.getElementById('ts')).display})")
         await pg.tap('#sdone'); await pg.wait_for_timeout(400)
         diag=await pg.evaluate("D['screen fit']")
         await pg.evaluate("LS.s('dimOn','00:00');LS.s('dimOff','23:59');dimCalc()"); await pg.wait_for_timeout(2000)
         nite=await pg.evaluate("({on:document.getElementById('nite').classList.contains('on'),time:document.getElementById('nth').textContent+':'+document.getElementById('ntn').textContent})")
-        print('SETTINGS panes',names,'failed',bad,'| dynamic toggle ->',dyn,'| fit:',diag,'| night',nite,'| errors',errs[4:8])
+        print('SETTINGS panes',names,'failed',bad,'| eco only (no toggle) ->',dyn,'| fit:',diag,'| night',nite,'| errors',errs[4:8])
 asyncio.run(main())
