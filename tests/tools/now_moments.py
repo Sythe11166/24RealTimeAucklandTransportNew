@@ -95,6 +95,8 @@ async def main():
               for c in await pg.evaluate(TRUNC):
                 if c not in cut:cut.append(c+' ['+key+' p'+str(i)+']')
           SW.update(cut)
+        if os.environ.get('ANIM'):   # what keeps moving forever in this moment (heat): name and where, visible ones only
+          print('ANIM',name,o,await pg.evaluate("()=>{const L={};document.getAnimations().forEach(a=>{const t=a.effect&&a.effect.getTiming&&a.effect.getTiming();if(!t||t.iterations!==Infinity||a.playState!=='running')return;const el=a.effect.target;if(!el||!el.isConnected)return;const r=el.getBoundingClientRect();if(r.width<1||!el.checkVisibility||!el.checkVisibility({opacityProperty:true,visibilityProperty:true}))return;const k=(a.animationName||'?')+' @'+((el.closest('section,#ft,#nite,.tl')||{}).id||el.className||'');L[k]=(L[k]||0)+1});return L}"))
         await pg.screenshot(path=f'{O}{name}_{o}.png');out[name+'_'+o]=(st,clip,errs[:2]);print(name,o,st,'CLIP',clip,errs[:2],'CUT',cut);await ctx.close()
     await b.close()
 SW=set()

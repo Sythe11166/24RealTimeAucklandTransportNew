@@ -197,6 +197,11 @@ Read this first. It replaces re-reading old chats.
 - YouTube: data/yt-channels.json takes handles or pasted channel links (`norm` in scripts/yt.mjs); edit it on GitHub to add channels.
 - Greater Auckland pictures: the post's header image from `/wp-json/wp/v2/posts` (newsimg.mjs, after the feed loops); feed picture if refused.
 
+## Motion (19 Dec 2026)
+- Stack change `tr-stack` (rotor option in home.js): `stkCard()` (core.js, from `paint()`) gives the new `.fi` its own background from `#tmo`'s `--t1/--t2` (or `--spb`) and shows the vertical dots `.stkd` for 1.6 s. CSS `--spring: cubic-bezier(.32,.72,0,1)` (never `linear()`: not accelerated in WebKit), `stkIn`/`stkOut` 0.62 s, eco 0.4 s, reduced motion fades. Animate transform and opacity only.
+- Spotify tall card: device back in the top-right pill `.spd` > `.spdn` > `i`; `spdFit()` (media.js) adds `.mq` and `--mx` for a slow side-to-side glide (`spdGlide`) when the name is too long; not in quiet hours.
+- `ANIM=1 python3 now_moments.py` lists the visible forever-running animations per moment (should be none in daytime moments).
+
 ## Valorant data hygiene (15 Dec 2026)
 - `MC()` (valorant.js, called from `MT`) cleans each match as it arrives; Pocket has `vClean()`. A finished non-VCT result keeps only finished maps that add up to the series score (scripts/valorant.mjs).
 - Sun tile = sun path (`tlSun`, `.snarc .snl`).

@@ -41,11 +41,11 @@ const SPI={shuf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
   computer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>',
   smartphone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
   speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.2"/><circle cx="12" cy="7" r="1" fill="currentColor"/></svg>'};
-function spPage(){const n=SP.now;if(!n)return '';spColour(n.art);const di=SPI[n.dt]||SPI[/phone/.test(n.dt)?'smartphone':/speaker|cast|tv|avr|stb/.test(n.dt)?'speaker':'computer'];
+function spPage(){const n=SP.now;if(!n)return '';spColour(n.art);[0,400,1300].forEach(t=>setTimeout(spdFit,t));const di=SPI[n.dt]||SPI[/phone/.test(n.dt)?'smartphone':/speaker|cast|tv|avr|stb/.test(n.dt)?'speaker':'computer'];
   return '<div class="stc sp">'+(n.art?'<div class="spa" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spg"></div>'+
-    (n.art?'<div class="spbl" style="background-image:url(&quot;'+esc(n.art64||n.art)+'&quot;)"></div>':'')+'<div class="spi">'+(n.art?'<div class="spart" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spt"><span class="spl" aria-label="Spotify"></span><span class="spl0">'+SPI.note+'</span>'+(n.dev?'<span class="spd">'+di+esc(n.dev)+'</span>':'')+'</div>'+
+    (n.art?'<div class="spbl" style="background-image:url(&quot;'+esc(n.art64||n.art)+'&quot;)"></div>':'')+'<div class="spi">'+(n.art?'<div class="spart" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spt"><span class="spl" aria-label="Spotify"></span><span class="spl0">'+SPI.note+'</span>'+(n.dev?'<span class="spd">'+di+'<span class="spdn"><i>'+esc(n.dev)+'</i></span></span>':'')+'</div>'+
     '<div class="spn">'+esc(n.ti)+'</div><div class="spr">'+esc(n.ar)+'</div>'+
-    '<div class="spb"><div class="spp"><i></i><s></s></div><span class="sic'+(n.sh?' on':'')+'" title="Shuffle '+(n.sh?'on':'off')+'">'+SPI.shuf+'</span><span class="sic'+(n.rp!=='off'?' on':'')+'" title="Repeat '+(n.rp==='track'?'this song':n.rp)+'">'+(n.rp==='track'?SPI.rep1:SPI.rep)+'</span></div><div class="sptm"><span id="spe"></span>'+(n.dev?'<span class="spdt">'+di+esc(n.dev)+'</span>':'')+'<span id="spx"></span></div></div></div>'}
+    '<div class="spb"><div class="spp"><i></i><s></s></div><span class="sic'+(n.sh?' on':'')+'" title="Shuffle '+(n.sh?'on':'off')+'">'+SPI.shuf+'</span><span class="sic'+(n.rp!=='off'?' on':'')+'" title="Repeat '+(n.rp==='track'?'this song':n.rp)+'">'+(n.rp==='track'?SPI.rep1:SPI.rep)+'</span></div><div class="sptm"><span id="spe"></span><span id="spx"></span></div></div></div>'}
 /* the progress line moves on its own between checks */
 function spTick(){const n=SP.now,s=$('tmo');if(!n||!s||s.dataset.pg!=='sp')return;const p=n.dur?Math.min(1,(n.pos+(Date.now()-n.at))/n.dur):0;
   /* the tall card also shows time gone and time left (only written when the card is tall enough to show them) */
@@ -246,3 +246,11 @@ function minuteChecks(){
 /* "I'm home today": the away screen goes, and the rest of the day runs as a home day */
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#nhd'))return;LS.s('homeDay',F5.format(new Date()));DM.awake=0;dimCalc();dpApply();if(typeof nowApply==='function')safe('Now',nowApply)});
 ['rmk','rmt','rmon','rmseen','verPk'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+
+/* the tall card's device name (owner, 19 Dec 2026): top right beside the cover; a name too long for that space glides side to side
+   like Spotify's long song titles: a 3 s rest, a slow glide (32 px/s), a rest, then back. Only the transform moves (the graphics
+   chip does it), only while the card is on screen, and never in the night-screen hours */
+function spdFit(){const w=document.querySelector('#tmo .fi:not(.out) .stc.sp .spdn');if(!w)return;const i=w.firstElementChild;if(!i)return;
+  w.classList.remove('mq');i.style.removeProperty('--mx');const over=i.scrollWidth-w.clientWidth;
+  if(over>2&&!(typeof quietNow==='function'&&quietNow())){const d=Math.max(8,(over/32)*2+7);i.style.setProperty('--mx',-(over+4)+'px');i.style.animationDuration=d.toFixed(1)+'s';w.classList.add('mq')}}
+addEventListener('resize',()=>setTimeout(spdFit,300));
