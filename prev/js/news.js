@@ -66,7 +66,7 @@ function nwBg(n){const P=imgOf(n);const L=[...$('nwbg').children],cur=L.find(x=>
     im.onerror=next;im.src=src};
   next()}
 async function newsImg(){try{const r=await fetch(DATA+'newsimg.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};NW.trA=Array.isArray(j&&j.tr)?j.tr:null;NW.rnzA=Array.isArray(j&&j.rnz)?j.rnz:NW.rnzA;D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo'}}catch(e){}}
-rotor('nw','nb','nd',nwCard,18000,{tr:'tr-flip',show:n=>{nwFit();nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
+rotor('nw','nb','nd',nwCard,18000,{tr:'tr-push',show:n=>{nwFit();nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
 $('vg').addEventListener('click',e=>{
   if(e.target.closest('#vgm')){e.stopPropagation();navOpen('home');return}
   if(e.target.closest('#vgs')){vdTouch();

@@ -32,8 +32,8 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - The fit rule's floor: text that still can't fit at 15px with three more lines would be cut; the long-text sweep found none apart from test-made doubled words.
 - No phone app any more (Pocket removed 16 Dec): nothing from the iPad on the bus; route changes need the AT key, which stays on the iPad.
 - glanceos.json `valorant.follow`: Sentinels' VLR path (/team/2/sentinels) is from memory; vlr.gg is blocked from the build machine, so the loop log is the first check.
-- The previous version (prev/) is a frozen copy of release b4f40450: it reads the same data branch and settings, but any later data-file change it doesn't understand is its own risk. Replace it with the release before each future update.
+- The previous version (prev/) is a frozen copy of a release (refreshed 19 Dec 2026 from 578073e3 with tools/build-prev.py; see prev/RELEASE): it reads the same data branch and settings, but any later data-file change it doesn't understand is its own risk. Replace it with the release before each future update.
 - The problem log only sees what the page measures (Chromium-tested); iPad Safari text metrics may differ, which is the point of it: check Diagnostics › Layout problems after a day.
 - The Spotify device-name glide is one looping animation while a long name is on screen (off in quiet hours). Its heat on the iPad is not measured yet: check Diagnostics › Heat check after a day of music.
 - The glide scales each moving card for 0.62 s, so its rounded corners stretch slightly during the move (its contents are hidden until it lands). Motion has not been seen or heat-measured on the iPad yet.
-- YouTube handles resolved by the loop (19 Dec, 2pm): @Sentinels → Sentinels, @Ludwin → Ludwin, @CityMoose → a channel named "Moose" (owner to confirm it is the right one).
+- YouTube handles resolved by the loop (19 Dec, 2pm): @Sentinels → Sentinels, @Ludwin → Ludwin, @CityMoose was the wrong channel ("Moose"); replaced by the owner's link @City-Moose.

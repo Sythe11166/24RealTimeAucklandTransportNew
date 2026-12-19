@@ -72,7 +72,7 @@ function row(b){
   if(b.dis)pl.unshift('<button type="button" class="pdis" aria-label="'+b.dis+' service disruption'+(b.dis>1?'s':'')+'">'+TMI.wn+(b.dis>1?'<b>'+b.dis+'</b>':'')+'</button>');
   const a=b.away,aw=b.live&&a!=null&&a>=0&&a<=40?'<div class="saw">'+(a===0?'At your stop':a===1?'1 stop away':a+' stops away')+'</div>':'';
   const dest=b.head||RN[b.route]||'';
-  return '<div class="sv"><div class="svi"><div class="sv1"><div class="svl"><b class="rt">'+esc(b.route)+'</b>'+(dest?'<span class="hs">'+esc(dest)+(b===(IS.bus||[])[0]?asOf('bus'):'')+'</span>':'')+'</div><div class="svr"><div class="mn2">'+(b.live?LIVEIC:'')+(b.mins<1?'Due':b.mins+'<small>min</small>')+'</div>'+aw+'</div></div><div class="pls">'+pl.join('')+'</div></div></div>';
+  return '<div class="sv"><div class="svi"><div class="sv1"><div class="svl"><b class="rt">'+esc(b.route)+'</b>'+(dest?'<span class="hs">'+esc(dest)+(b===(IS.bus||[])[0]?asOf('bus'):'')+'</span>':'')+'</div><div class="svr"><div class="mn2">'+(b.live?LIVEIC:'')+(b.mins<1?'Due':'<span data-rk="m'+esc(b.trip||b.route)+'">'+b.mins+'</span><small>min</small>')+'</div>'+aw+'</div></div><div class="pls">'+pl.join('')+'</div></div></div>';
 }
 /* ---------- bus card footer: disruptions for your routes/stop (only when there are any) + commute weather ---------- */
 const BN={i:0,h:''};
@@ -163,12 +163,12 @@ function busDraw(){
   IS.svc=L.map(x=>x.mins);IS.bus=L;
   IS.next=L[0]?{route:L[0].route,mins:L[0].mins,st:L[0].late==null?'scheduled':Math.abs(L[0].late)<60?'on time':L[0].late>0?Math.round(L[0].late/60)+' min late':Math.round(-L[0].late/60)+' min early'}:null;
   const h='<div class="bk">'+(L.length?L.map(row).join(''):'<div class="sv none">'+ES('quiet','No '+(want.join(' or ')||'bus')+' due','in the next 2 hours')+'</div>')+'</div>';
-  if(h!==BH){BH=h;box.innerHTML=h;safe('Bus fit',svFit);if(svRO){svRO.disconnect();box.querySelectorAll('.sv').forEach(e=>svRO.observe(e))}}
+  if(h!==BH){BH=h;box.innerHTML=h;mv(box,'bus');safe('Bus fit',svFit);if(svRO){svRO.disconnect();box.querySelectorAll('.sv').forEach(e=>svRO.observe(e))}}
   const A=L[0];if(A&&A.live&&A.mins<1){const k=A.route+'|'+Math.floor(now/600);if(k!==dueKey){dueKey=k;notify('bus-'+A.route,{ic:'🚌',g:GR.bus,t:A.route+' arriving now',b:(A.head||RN[A.route]||'Your stop')+(A.late>60?' · running late':'')},{cool:45*60000})}}
   ilRefresh('l');return L}
 async function buses(){
   const c=cfg(),box=$('bl');LBUS=Date.now();
-  const draw=h=>{if(h!==BH){BH=h;box.innerHTML=h;safe('Bus fit',svFit);if(svRO){svRO.disconnect();box.querySelectorAll('.sv').forEach(e=>svRO.observe(e))}}};
+  const draw=h=>{if(h!==BH){BH=h;box.innerHTML=h;mv(box,'bus');safe('Bus fit',svFit);if(svRO){svRO.disconnect();box.querySelectorAll('.sv').forEach(e=>svRO.observe(e))}}};
   if(!c.at){draw('<div class="bk"><div class="sv none">'+ES('key','Add your free AT key','Settings → Connections')+'</div></div>');return}
   if(!c.stop){draw('<div class="bk"><div class="sv none">'+ES('key','Add your stop code','Settings → Bus')+'</div></div>');return}
   try{
@@ -264,7 +264,7 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
      chip when the title already says what kind of change it is (user, 13 Dec 2026) */
   const want=String(cfg().routes||'').split(',').map(z=>z.trim().toUpperCase()).filter(Boolean);
   /* alerts already on now for your routes or stop join the planned ones (15 Dec 2026: the trip line shows a detour that is on right now) */
-  const now0=Date.now(),PL=[...(IS.alAll||[]).filter(a=>a.rel&&!NWX.plan.some(p=>p.h===a.h)).map(a=>({h:a.h,rt:a.rt,f:now0,live:1,ms:a.ms})),...NWX.plan];
+  const now0=Date.now(),PL=[...(IS.alAll||[]).filter(a=>a.rel&&!NWX.plan.some(p=>p.h===a.h)).map(a=>({h:a.h,d:a.d,rt:a.rt,f:now0,live:1,ms:a.ms})),...NWX.plan];
   PL.forEach(x=>{const d=new Date(x.f),ds=F5.format(d),tm=hmt(x.f/1000).replace(':00',''),h=String(x.h).replace(/\s+/g,' ').trim(),i=h.indexOf(':');
     const tag=/detour|divert/i.test(h)?'Detour':/will not stop|stop (is )?closed|stop closure|not be served|stops? skipped/i.test(h)?'Stop closed':/cancel/i.test(h)?'Cancelled':/road ?works|construction/i.test(h)?'Roadworks':'Disruption';
     const rt=(x.rt||[]).map(z=>String(z).toUpperCase()),inH=[...new Set((h.match(/\b\d{1,3}[A-Z]{0,2}\b/g)||[]).map(z=>z.toUpperCase()))],all=[...new Set([...rt,...inH])];
@@ -275,8 +275,8 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
       .replace(new RegExp('^(('+T.replace('|[\\w]{1,4}','')+')\\s*(,|&|and|\\/)?\\s*)+((-|–|:)\\s*)?','i'),'').replace(/^(-|–|:)\s*/,'');
     rest=tidy(rest);
     const generic=!head||/^(detour|detours|stops? skipped|stop closed|stop closure|disruption|service (change|disruption)|cancell?ations?|road ?works|planned works|notice)$/i.test(head);
-    const ti=generic?(head||tag)+(rl?' on '+rl:''):head.length>48?head.slice(0,46).replace(/\s+\S*$/,'')+'…':head;
+    const ti=generic?(head||tag)+(rl?' on '+rl:''):head;   /* never cut with '…': the card fits the whole title */
     const xx=rest||(generic?'':'Affects '+rl);
-    out.push({k:'al',kd:tag,tag:generic?'':tag,r:R[0]||'',rs:R,ti,x:xx.length>60?xx.slice(0,58).replace(/\s+\S*$/,'')+'…':xx,t:h,w:x.live?'Now':one(ds)+', '+tm,...badge(ds),tm:x.live?'now':tm,at:x.f,ms:x.ms?1:0,pl:rest,live:x.live?1:0})});
+    out.push({k:'al',kd:tag,tag:generic?'':tag,r:R[0]||'',rs:R,ti,x:xx,t:h,w:x.live?'Now':one(ds)+', '+tm,...badge(ds),tm:x.live?'now':tm,at:x.f,ms:x.ms?1:0,pl:rest,live:x.live?1:0,dd:String(x.d||'').replace(/\s+/g,' ').trim().slice(0,700)})});
   return out.sort((a,b)=>a.at-b.at).slice(0,4)}
 setTimeout(()=>{netCheck();every(30*6e4,()=>netCheck())},45000);
