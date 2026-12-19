@@ -19,6 +19,11 @@ async def main():
         pth=ROOT+FX(u.split('https://ipad.test/')[1].split('?')[0])
         if pth.endswith('data/yt.json'): return await r.fulfill(body=YTJ,content_type='application/json')
         return await (r.fulfill(path=pth) if os.path.exists(pth) else r.fulfill(status=404,body=''))
+      m=re.search(r'ytimg\.test/th_(\w+)\.jpg',u)
+      if m:
+        import io
+        from PIL import Image as _I
+        bb=io.BytesIO();_I.new('RGB',(320,180),{'red':(200,40,50),'blue':(40,90,200),'green':(40,160,80)}[m.group(1)]).save(bb,'JPEG');return await r.fulfill(body=bb.getvalue(),content_type='image/jpeg',headers={'access-control-allow-origin':'*'})
       await r.abort()
     errs=[];bad=[]
     import datetime
@@ -27,25 +32,47 @@ async def main():
     await pg.evaluate("()=>{localStorage.setItem('dimOn','');localStorage.setItem('away','0');localStorage.setItem('cmOn','05:00');localStorage.setItem('cmOff','05:01');LS.s('at','x')}");await pg.reload();await pg.wait_for_timeout(3000)
     await pg.evaluate(SETUP);await pg.clock.set_fixed_time(t)
     await pg.evaluate("()=>{const dd=[];for(let k=0;k<6;k++){const dt=F5.format(new Date(Date.now()+k*864e5));dd.push({d:dt,p:5,hu:50,w:20,cc:20,hr:[8,9,10,11,12,13,14,15].map(x=>({h:x,p:5,hu:50,w:20}))})}IS.W=IS.W||{};IS.W.dd=dd}")
-    # 1. side dots: one per page, grouped by widget, the current one on
-    await pg.evaluate("()=>{YT.t=0;const n=Date.now();YT.v.forEach((v,i)=>v.ts=n-(2+i*20)*36e5);LS.s('binDay','-1');RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(300)
-    d=await pg.evaluate("()=>{const it=RT.tmo.items.map(x=>x.t),d=document.querySelector('#tmo .stkd');return {it,n:d?d.children.length:0,gp:d?[...d.children].map(i=>i.classList.contains('gp')):[],on:d?[...d.children].findIndex(i=>i.classList.contains('on')):-1,show:d&&d.classList.contains('show'),yd:!!document.querySelector('#tmo .ytdots')}}")
-    print('dots',d)
-    if d['n']!=len(d['it']) or d['on']!=0 or not d['show'] or d['yd']: bad.append('dots')
-    exp=[i>0 and d['it'][i]!=d['it'][i-1] for i in range(len(d['it']))]
-    if d['gp']!=exp: bad.append('dot groups')
-    await pg.evaluate("step('tmo',1)");await pg.wait_for_timeout(700)
-    d2=await pg.evaluate("()=>[...document.querySelectorAll('#tmo .stkd i')].findIndex(i=>i.classList.contains('on'))")
-    if d2!=1: bad.append('dots follow page')
-    await pg.locator('#tmo').screenshot(path=OUT+'/motion_dots.png')
+    # 1. side dots like iOS: one per page, the current one in the middle of the window, the column slides with the page
+    await pg.evaluate("()=>{YT.t=0;const n=Date.now();YT.v.forEach((v,i)=>v.ts=n-(2+i*20)*36e5);LS.s('binDay','-1');RT.tmo.s='';tmRender();paint('tmo')}");await pg.wait_for_timeout(800)
+    DOTS="()=>{const d=document.querySelector('#tmo .stkd'),R=d&&d.firstChild,it=RT.tmo.items.length,on=R?[...R.children].findIndex(i=>i.classList.contains('on')):-1,w=d.getBoundingClientRect(),o=R.children[on].getBoundingClientRect();return {it,n:R?R.children.length:0,on,mid:Math.round((o.top+o.height/2)-(w.top+w.height/2)),show:d.classList.contains('show'),yd:!!document.querySelector('#tmo .ytdots'),vis:[...R.children].filter(i=>+getComputedStyle(i).opacity>.05).length}}"
+    d=await pg.evaluate(DOTS);print('dots',d)
+    if d['n']!=d['it'] or d['on']!=0 or abs(d['mid'])>1 or not d['show'] or d['yd']: bad.append('dots')
+    for k in (1,2,3):
+      await pg.evaluate("step('tmo',1)");await pg.wait_for_timeout(1100)
+      d=await pg.evaluate(DOTS)
+      if d['on']!=k or abs(d['mid'])>1 or d['vis']>5: bad.append('dots centred page %d %s'%(k,d))
     await pg.wait_for_timeout(2600)
     if await pg.evaluate("()=>document.querySelector('#tmo .stkd').classList.contains('show')"): bad.append('dots stay')
+    # 1b. glass swap, filmed frame by frame at three stack heights (natural, tall 330, short 134)
+    for sz in ('nat','tall','short'):
+      await pg.evaluate("()=>{const t=$('tmo');t.style.height="+("'330px'" if sz=='tall' else "'134px'" if sz=='short' else "''")+";t.style.flex="+("''" if sz=='nat' else "'none'")+";refitAll()}");await pg.wait_for_timeout(600)
+      await pg.evaluate("()=>{RT.tmo.i=0;RT.tmo.lastIt=RT.tmo.items[0];step('tmo',1)}")
+      gl=await pg.evaluate("()=>$('tmo').classList.contains('sg')")
+      if not gl: bad.append('glass '+sz)
+      for f,t in enumerate((0,180,300,480,620,760,950)):
+        await pg.evaluate("t=>{document.getAnimations().filter(a=>a.effect&&a.effect.target&&a.effect.target.closest&&a.effect.target.closest('#tmo')).forEach(a=>{a.pause();a.currentTime=t})}",t)
+        await pg.locator('#tmo').screenshot(path=OUT+'/glass_%s_%d.png'%(sz,f))
+      await pg.evaluate("()=>document.getAnimations().forEach(a=>{if(a.playState==='paused')a.finish()})");await pg.wait_for_timeout(1200)
+      if await pg.evaluate("()=>$('tmo').classList.contains('sg')"): bad.append('glass stays '+sz)
+      # YouTube deal between videos: no glass, the thumbnail stack deals the next one forward
+      await pg.evaluate("()=>{const k=RT.tmo.items.findIndex(x=>x.t==='yt');RT.tmo.i=k;RT.tmo.lastIt=RT.tmo.items[k];paint('tmo')}");await pg.wait_for_timeout(1200)
+      await pg.evaluate("()=>{RT.tmo.lastIt=RT.tmo.items[RT.tmo.i];step('tmo',1)}")
+      dl=await pg.evaluate("()=>[$('tb').classList.contains('ytdeal'),$('tmo').classList.contains('sg')]")
+      if dl!=[True,False]: bad.append('deal '+sz+' '+str(dl))
+      for f,t in enumerate((0,120,240,360,500,700)):
+        await pg.evaluate("t=>{document.getAnimations().filter(a=>a.effect&&a.effect.target&&a.effect.target.closest&&a.effect.target.closest('#tmo')).forEach(a=>{a.pause();a.currentTime=t})}",t)
+        await pg.locator('#tmo').screenshot(path=OUT+'/deal_%s_%d.png'%(sz,f))
+      await pg.evaluate("()=>document.getAnimations().forEach(a=>{if(a.playState==='paused')a.finish()})");await pg.wait_for_timeout(1200)
+    await pg.evaluate("()=>{const t=$('tmo');t.style.height='';t.style.flex=''}")
     # 2. rolling numbers: a value that changes rolls, only its changed digits, down when it falls
-    r=await pg.evaluate("""()=>{const e=document.createElement('b');e.textContent='12';document.body.appendChild(e);roll(e,'12');roll(e,'11');const a=e.querySelectorAll('.rl').length,dn=!!e.querySelector('.rl.dn');roll(e,'21');const up=!e.querySelector('.rl.dn');return {a,dn,up}}""")
+    r=await pg.evaluate("""()=>{const e=document.createElement('b');e.textContent='12';document.body.appendChild(e);roll(e,'12');roll(e,'11');const a=e.querySelectorAll('.rl').length,ic=e.querySelectorAll('.rl i').length,dn=!!e.querySelector('.rl.dn');roll(e,'21');const up=!e.querySelector('.rl.dn');return {a,dn,up,ic}}""")
     print('roll',r)
-    if r!={'a':1,'dn':True,'up':True}: bad.append('roll')
+    if r!={'a':1,'dn':True,'up':True,'ic':0}: bad.append('roll')
     r2=await pg.evaluate("""()=>{const h=$('tn').textContent;roll($('tn'),h==='59'?'00':String(+h+1).padStart(2,'0'));return !!$('tn').querySelector('.rl')}""")
     if not r2: bad.append('clock roll')
+    col=await pg.evaluate("""()=>{const L=[...document.querySelectorAll('#tlv [data-rk],#bl [data-rk],.w2t [data-rk],#tn')];return L.map(e=>{const c=getComputedStyle(e).color;roll(e,e.textContent);const v=e.textContent,n=v.replace(/\\d/,d=>String((+d+1)%10));roll(e,n);const r=[...e.querySelectorAll('.rl>span')].map(x=>getComputedStyle(x).color);roll(e,v);return r.every(x=>x===c)})}""")
+    print('roll colours same',col)
+    if not all(col): bad.append('roll colour')
     # 3. pops: once when it appears, not again on a redraw that still has it
     pp=await pg.evaluate("""()=>{const r=document.createElement('div');document.body.appendChild(r);r.innerHTML='<span data-pop="go">Go</span>';mv(r,'tp');const a=r.querySelector('.pop1')?1:0;r.innerHTML='<span data-pop="go">Go</span>';mv(r,'tp');const b=r.querySelector('.pop1')?1:0;r.innerHTML='<span>3</span>';mv(r,'tp');r.innerHTML='<span data-pop="go">Go</span>';mv(r,'tp');const c=r.querySelector('.pop1')?1:0;return [a,b,c]}""")
     print('pop',pp)
