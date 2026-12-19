@@ -214,7 +214,7 @@ function stItems(){const m=$('app'),dp=m&&m.dataset.dp;
   /* network watch: a timetable change or planned disruption on your routes in the next week */
   const nt=pgOn('tmo','net')&&typeof netItems==='function'?netItems():[];nt.slice(0,3).forEach((x,i)=>it.push({t:'rte',i,s:JSON.stringify(x)}));
   /* new videos: one page per video (the newest three this week), so the stack really pages through them */
-  if(pgOn('tmo','yt'))['main'].forEach(g=>{const L=ytList(g);L.forEach((v,i)=>it.push({t:'yt',g,i,s:g+'|'+i+'|'+v.id+'|'+ago(v.ts)}))});
+  if(pgOn('tmo','yt'))['main','transit'].forEach(g=>{const L=ytList(g);L.forEach((v,i)=>it.push({t:'yt',g,i,s:g+'|'+i+'|'+v.id+'|'+ago(v.ts)}))});
   return it}
 function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k=it.map(x=>x.t).join(',');
   const st0=m.dataset.st||'';if(it.length){m.dataset.st=k;setItems('tmo',it,1)}else{delete m.dataset.st;RT.tmo.items=[];RT.tmo.s=''}
@@ -415,9 +415,11 @@ function ytFit(){document.querySelectorAll('#tmo .yts').forEach(e=>{const w=e.qu
     /* still too long: the thumbnails make room, first smaller, then out of the way */
     if(t.scrollHeight>t.clientHeight+2){c.classList.add('ytlong');noCut(c)}if(t.scrollHeight>t.clientHeight+2){c.classList.add('ytlong2');noCut(c)}})}
 addEventListener('resize',()=>requestAnimationFrame(ytFit));
+/* YouTube's own mark (official path from the YouTube brand files, via simple-icons; YouTube red #FF0000), white play inside */
+const YTLOGO='<svg viewBox="0 0 24 24" aria-label="YouTube" role="img"><path fill="#fff" d="M9.545 15.568V8.432L15.818 12z"/><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>';
 function ytPage(v,g,i){if(!v)return '';[0,350,1200].forEach(t=>setTimeout(ytFit,t));g=g||'main';i=i||0;stBg(g==='transit'?'#132640f4':'#1b1f2bf4',g==='transit'?'#0c1a2ce6':'#10131be6');
   const L=ytList(g),n=L.length,D3=L.slice(i).concat(L.slice(0,i)),fresh=Date.now()-v.ts<6*36e5,wk=YT.v.filter(x=>x&&x.id&&ytG(x)===g&&Date.now()-x.ts<7*864e5).length;
-  const card=(x,k)=>'<div class="ytk k'+k+'"><img src="'+esc(x.th)+'" alt="" decoding="async">'+(k===0?'<span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>':'')+'</div>';
+  const card=(x,k)=>'<div class="ytk k'+k+'"><img src="'+esc(x.th)+'" alt="" decoding="async">'+(k===0?'<span class="ytp">'+YTLOGO+'</span>':'')+'</div>';
   return '<div class="stc yt"><div class="ytl"><div class="ytm">'+(v.av?'<img class="yta" src="'+esc(v.av)+'" alt="" decoding="async">':'<i class="yta"></i>')+'<b>'+esc(v.ch)+'</b>'+(fresh?'<em>New</em>':'')+(g==='transit'?'<i class="ytg">'+TI.bus+'Transit</i>':'')+'</div>'+
     '<div class="ytt">'+esc(v.t)+'</div><div class="yts">'+ago(v.ts)+(wk>1&&i===0?'<span class="ywk"> · '+wk+' new this week</span>':'')+'</div>'+
     '</div>'+   /* no dots of its own: the stack's side dots show which video this is (one dot per video, grouped) */

@@ -1798,3 +1798,7 @@ main>section.g#tmo.sg{background:linear-gradient(140deg,rgba(255,255,255,.3),rgb
 @keyframes ytStep0{from{transform:var(--f1)}}@keyframes ytStep1{from{transform:var(--f2)}}@keyframes ytStep2{from{transform:var(--f3);opacity:0}}
 @keyframes ytLift{from{opacity:.45}}
 @media (prefers-reduced-motion:reduce){#tmo #tb.ytdeal .fi,#tmo #tb.ytdeal .fi.out,#tmo #tb.ytdeal .ytk,#tmo #tb.ytdeal .ytk::after{animation-duration:.01s!important}}
+
+/* YouTube mark on the front thumbnail (owner, 19 Dec 2026), in place of the plain play badge: no plate behind it, a soft shadow */
+.ytp{background:none;width:auto;height:auto;border-radius:0;right:.5em;bottom:.45em;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.ytp svg{width:2.1em;height:2.1em;display:block}
