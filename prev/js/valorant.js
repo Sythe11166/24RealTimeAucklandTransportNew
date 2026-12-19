@@ -30,8 +30,19 @@ const vhead=(c,lbl,ev,r)=>'<div class="vh"><span class="vch'+(c?' '+c:'')+'">'+(
 const when=ts=>F6.format(new Date(ts)).replace(',','');
 /* shrink the whole page a touch if anything would overflow (other iPad sizes, long names) */
 function vgFit(){const g=document.querySelector('#vgb .fi:not(.out) .vgp');if(!g)return;g.style.setProperty('--vf',1);let v=1;
+  /* your team's logo reaches the card's own edges (owner, 16 Dec 2026: it stopped short of them): the logo layer is left out while the
+     text is measured, then stretched from the poster's box out to the card's left, top and bottom edges (the card clips it) */
+  const pl=g.querySelector('.nvpl');
   const bad=()=>[...g.querySelectorAll('.vl,.lv1,.bcs,.bkw,.swg')].some(e=>{const k=e.children;if(!k.length)return false;const f=k[0],l=k[k.length-1];return l.offsetTop+l.offsetHeight-f.offsetTop>e.clientHeight-parseFloat(getComputedStyle(e).paddingBottom)-1})||g.scrollHeight>g.clientHeight+1||g.scrollWidth>g.clientWidth+1;
-  for(let i=0;i<10&&bad();i++){v-=.04;g.style.setProperty('--vf',v.toFixed(2))}vgMenuGap();vgNames()}
+  for(let i=0;i<10&&bad();i++){v-=.04;g.style.setProperty('--vf',v.toFixed(2))}vgMenuGap();vgNames();
+  vgLogoBleed(g,pl)}
+/* the card body (#vgb) clips at its padding, so the poster logo is drawn in its own layer straight inside the card (#vgpl): it bleeds
+   off the card's left edge and the card's own rounded corner clips it. Its right side stops 16px short of the text column */
+function vgLogoBleed(g,pl){const v=$('vg');let L=$('vgpl');if(!L){L=document.createElement('div');L.id='vgpl';L.setAttribute('aria-hidden','true');v.insertBefore(L,v.firstChild)}
+  if(!pl||!g.isConnected||TK.on||g.classList.contains('nolg')){if(L.innerHTML)L.innerHTML='';return}
+  const C=v.getBoundingClientRect(),c=g.querySelector('.nvpc');if(!c){L.innerHTML='';return}const d=$('vgd'),dt=d&&d.offsetParent&&d.innerText.trim()?d.getBoundingClientRect().top-C.top-6:C.height*1.06,R=c.getBoundingClientRect().left-C.left-24,h=dt+C.height*.06,w=R*1.3;   /* stops above the page names along the bottom */
+  const k=pl.innerHTML;if(L.dataset.k!==k){L.dataset.k=k;L.innerHTML=k}const lg=L.firstElementChild;if(!lg)return;
+  Object.assign(lg.style,{left:(R-w)+'px',top:(-C.height*.06)+'px',width:w+'px',height:h+'px'})}
 /* a team name that won't fit its two lines drops the filler words first ("KRÜ Esports Academy" → "KRÜ Academy"), then a single long
    word may break across the two lines ("Gesichten|hausen") rather than end in "…" (owner, 14 Dec 2026: text conflicts on the card) */
 function vgNames(){document.querySelectorAll('#vg .nvtm small').forEach(e=>{if(!e.offsetParent)return;if(e.dataset.full)e.textContent=e.dataset.full;e.style.overflowWrap='';
@@ -61,6 +72,7 @@ function vgSwap(o,n){if(o._sw){o._sw.n=n;return}
   o._sw={n};const a=o.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'});
   a.onfinish=()=>{const nn=o._sw.n;if(!o.isConnected)return;o.replaceWith(nn);vgFade(nn,340,5);setTimeout(()=>{vgFit();vgMq();vgBk()},60)}}
 function vgMorphEl(o,n){
+  if(o.hasAttribute('data-rk')){if(o.textContent!==n.textContent||o.children.length)o.textContent=n.textContent;return}   /* rolled by mv() after the morph */
   if(o.hasAttribute('data-sw')){if(o.innerHTML!==n.innerHTML)vgSwap(o,n);return}
   if(o.classList.contains('tkv')){if(o.textContent!==n.textContent){o.replaceWith(n);vgFade(n,300)}return}
   const root=o.classList.contains('vgp'),os=o.tagName==='IMG'?o.getAttribute('src'):null;
@@ -106,7 +118,7 @@ function nvPair(m){if(!VO('vcol'))return['#7d8494','#4f5666'];const a=tcol(m.a),
   return[a,'hsl('+Math.round((A[0]+180)%360)+' '+Math.max(55,Math.round(B[1]))+'% '+Math.min(58,Math.max(46,Math.round(B[2])))+'%)']}
 const nvCol=m=>{const c=nvPair(m);return '--A:'+c[0]+';--B:'+c[1]};
 const nvBox=(m,mid,o)=>{o=o||{};return '<div class="nvsb'+(o.cls?' '+o.cls:'')+'"'+(o.attr||'')+'>'+nvTab(m,o.st)+nvTeam(m.a,m.ev,o.dimA,o.named,o.xA)+'<div class="nvmid">'+mid+'</div>'+nvTeam(m.b,m.ev,o.dimB,o.named,o.xB)+'</div>'};
-const nvScore=(a,b,sub,f)=>'<div class="nvn num"><span'+(f&&f.ma?' class="fl" style="--c:var(--A)"':'')+'>'+esc(a)+'</span>'+'<img class="nvsep" src="icons/vct-mark.png" alt="" decoding="async">'+'<span'+(f&&f.mb?' class="fl" style="--c:var(--B)"':'')+'>'+esc(b)+'</span></div>'+(sub?'<div class="nvph">'+esc(sub)+'</div>':'');
+const nvScore=(a,b,sub,f)=>'<div class="nvn num"><span data-rk="sa"'+(f&&f.ma?' class="fl" style="--c:var(--A)"':'')+'>'+esc(a)+'</span>'+'<img class="nvsep" src="icons/vct-mark.png" alt="" decoding="async">'+'<span data-rk="sb"'+(f&&f.mb?' class="fl" style="--c:var(--B)"':'')+'>'+esc(b)+'</span></div>'+(sub?'<div class="nvph">'+esc(sub)+'</div>':'');
 const nvStage0=m=>String(m.ph||'').replace(/^Main Event[–-]\s*/i,'').replace(/^Playoffs[–-]\s*/i,'')||evNo(m.ev);
 /* the stale time (Cycle 6) rides on the stage line, the Valorant card's sub line */
 const nvStage=m=>{const a=nvStage0(m),r=nvRegName(m),s=typeof asOfT==='function'?asOfT('valorant'):'';return (r?a+' · '+r:a)+(s?' · '+s:'')};
@@ -269,6 +281,8 @@ function vgOthers(){const fa=favs().length>0,gone=new Set([...VAL.liveAll,...VAL
   const RS=VAL.res.slice().sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)),fresh=m=>Date.now()-(m.et||(m.ts||0)+3*36e5)<24*36e5,rs=(fa&&RS.find(m=>fv(m)&&fresh(m)))||RS[0];
   return {nx,rs,nxAll:UPS.slice().sort((x,y)=>x.ts-y.ts)[0],fd:favData(UPS,RS)}}
 function valRender(){if(typeof nowSoon==='function')nowSoon();
+  /* your team is live (owner, 16 Dec 2026): a steady orange edge on the clock tile, so it shows even when the card is on another page. No motion */
+  {const t=$('tclk');if(t)t.classList.toggle('flv',!!favs().length&&(VAL.liveAll||[]).some(m=>isFav(m.a)||isFav(m.b)))}
   const dk=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:TZ}),fa=favs().length>0;
   const pin=TK.lv?VAL.liveAll.find(m=>m.id===TK.lv):null;if(TK.lv&&!pin)TK.lv=null;
   const T=pin?[pin]:fa?VAL.liveAll.filter(m=>(isFav(m.a)||isFav(m.b))&&m.mp&&m.mp.some(x=>x.st)):[];

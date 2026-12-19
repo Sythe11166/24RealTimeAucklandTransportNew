@@ -38,16 +38,24 @@ async def main():
         # 2. Valorant flows with real taps
         pg,errs=await page(p,1112,834,{})
         await pg.evaluate("window.showNote=()=>{}")   # banners would cover the buttons being tapped
-        # simplified menu (Dec 2026): four rows; each jumps the card (Live opens the wide view)
-        steps=[('menu','#vgm'),('upcoming','#vgs .vnr[data-go="n"]'),('menu','#vgm'),('latest result','#vgs .vnr[data-go="f"]'),('menu','#vgm'),('live','#vgs .vnr[data-go="lv"]')]
+        # Valorant since 15 Dec 2026: no menu; tap = next page, tap a live match = the wide view, its close button = back
         bad=[]
-        for name,sel in steps:
-            try: await pg.tap(sel,timeout=4000); await pg.wait_for_timeout(700)
-            except Exception as e: bad.append(name+': '+str(e).split('\n')[0][:80])
-        st=await pg.evaluate("({tk:TK.on,menu:!document.getElementById('vgs').hidden})")
-        try: await pg.tap('#vgb .fi:not(.out) .tkclose',timeout=4000)
-        except Exception as e: bad.append('close big view: '+str(e).split('\n')[0][:80])
-        print('VALORANT FLOWS | after expand:',st,'| failed steps:',bad,'| errors:',errs[:4])
+        n=await pg.evaluate("RT.vg.items.length")
+        i0=await pg.evaluate("(()=>{const k=RT.vg.items.findIndex(x=>x.t!=='l');if(k>=0){RT.vg.i=k;paint('vg')}return RT.vg.i})()");await pg.wait_for_timeout(900)
+        try: await pg.tap('#vgb',timeout=4000,position={'x':40,'y':60}); await pg.wait_for_timeout(900)
+        except Exception as e: bad.append('tap page: '+str(e).split('\n')[0][:80])
+        i1=await pg.evaluate("RT.vg.i")
+        if n>1 and i1==i0: bad.append('tap did not turn the page')
+        lv=await pg.evaluate("(()=>{const k=RT.vg.items.findIndex(x=>x.t==='l');if(k<0)return false;RT.vg.i=k;paint('vg');return true})()");await pg.wait_for_timeout(900)
+        if lv:
+          try: await pg.tap('#vgb .fi:not(.out) [data-lid]',timeout=4000); await pg.wait_for_timeout(900)
+          except Exception as e: bad.append('live: '+str(e).split('\n')[0][:80])
+        st=await pg.evaluate("({pages:RT.vg.items.length,tk:TK.on})")
+        if lv and not st['tk']: bad.append('live tap did not open the wide view')
+        if st['tk']:
+          try: await pg.tap('#vgb .fi:not(.out) .tkclose',timeout=4000); await pg.wait_for_timeout(600)
+          except Exception as e: bad.append('close big view: '+str(e).split('\n')[0][:80])
+        print('VALORANT FLOWS | pages/wide view:',st,'| failed steps:',bad,'| errors:',errs[:4])
         # 3. settings panes + night screen
         names=await pg.evaluate("[...document.querySelectorAll('.st-it')].map(b=>b.dataset.p)")
         bad=[]

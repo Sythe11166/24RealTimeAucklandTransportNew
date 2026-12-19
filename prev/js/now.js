@@ -62,7 +62,7 @@ function nowWashAlarm(){const W=washInfo&&washInfo(),w=IS.W;if(!W||W.mode==='wk'
 function nowHome(){return !!(nowRain()||(binInfo&&binInfo()))}
 /* ---------- drawing ---------- */
 const nowEl=(host,id)=>{let e=$(id);if(!e){e=document.createElement('div');e.id=id;e.className='nfv';$(host).appendChild(e)}return e};
-const nowSet=(id,host,h)=>{if(NOW.h[id]===h)return;NOW.h[id]=h;nowEl(host,id).innerHTML=h;requestAnimationFrame(nowFit)};
+const nowSet=(id,host,h)=>{if(NOW.h[id]===h)return;NOW.h[id]=h;const e=nowEl(host,id);e.innerHTML=h;mv(e,id);requestAnimationFrame(nowFit)};
 /* chips sit on one row: any that would wrap are left out, most important first */
 function nowFit(){document.querySelectorAll('.jr').forEach(r=>{const C=[...r.children];C.forEach(c=>c.hidden=false);if(!r.offsetParent)return;const lim=r.previousElementSibling.offsetHeight;for(let i=C.length-1;i>0&&r.scrollHeight>lim+1;i--)C[i].hidden=true;C.forEach((c,i)=>{if(i&&c.scrollWidth>c.clientWidth+1)c.hidden=true})});
   document.querySelectorAll('.jn .nfh.txt').forEach(h=>{h.style.fontSize='';if(!h.offsetParent)return;const f=parseFloat(getComputedStyle(h).fontSize);for(let k=.95;k>=.6&&h.scrollWidth>h.clientWidth+1;k-=.05)h.style.fontSize=f*k+'px'});   /* the weather headline shrinks before it would ever be cut */
@@ -73,14 +73,14 @@ function nowWalkWx(){const w=IS.W;if(!w)return '';const hx=(w.hx||[]).slice(0,2)
   return chip(w.t+'° · '+(wet?'rain about, take an umbrella':'dry for your walk'),wet?'cool':'')}
 function nowBusHtml(why){
   const c=nowCatch(),cx=why==='alert'?nowCx():null,dest=b=>b.head?' to '+esc(b.head.replace(/^(to|via)\s+/i,'')):'';
-  if(!c.b)return '<div class="nwl">'+(cx?'<span class="nban">The '+hmt(cx.at)+' '+esc(cx.route)+' is cancelled</span>':'')+'<small>Next bus</small><b class="nfh">—</b><p class="nfs">None you can catch in the next 2 hours</p></div>';
+  if(!c.b)return '<div class="nwl">'+(cx?'<span class="nban" data-pop="cx">The '+hmt(cx.at)+' '+esc(cx.route)+' is cancelled</span>':'')+'<small>Next bus</small><b class="nfh">—</b><p class="nfs">None you can catch in the next 2 hours</p></div>';
   const b=c.b,lv=b.mins-c.wm,go=lv<=0,late=b.late!=null&&b.late>=60?Math.round(b.late/60)+' min late':'';
   const al=(IS.alerts||[]).find(a=>!a.ok&&!a.cx),of=offFor(b),sn=esc((stopPos&&stopPos.name)||'Your stop'),hd=b.head?esc(shortHead(b.head)):'';
   /* Journey (owner picked A, 14 Dec 2026): the big number left, the bus right, one line of the trip along the bottom */
-  const R=cx?'<span class="nban">'+hmt(cx.at)+' '+esc(cx.route)+' cancelled</span><span class="jrs">Take the '+hmt(b.exp)+' '+esc(b.route)+'</span>':
+  const R=cx?'<span class="nban" data-pop="cx">'+hmt(cx.at)+' '+esc(cx.route)+' cancelled</span><span class="jrs">Take the '+hmt(b.exp)+' '+esc(b.route)+'</span>':
     '<b class="jrt">'+hmt(b.exp)+' · '+esc(b.route)+'</b>'+(hd||late?'<span class="jrs">'+(hd?'to '+hd:'')+(hd&&late?' · ':'')+late+'</span>':'');
   const R2=(c.n?'<span class="jrs">Then '+hmt(c.n.exp)+' · '+esc(c.n.route)+'</span>':'')+nowWalkWx()+(al?chip(esc(String(al.h).slice(0,60)),'warm'):'');
-  return '<div class="jn"><div class="jtop"><div class="jl"><small>'+(go?'Leave now':'Leave in')+'</small><b class="nfh'+(lv<=2?' now':'')+'">'+(go?'Go':lv+'<i>min</i>')+'</b></div><div class="jr">'+R+R2+'</div></div>'+
+  return '<div class="jn"><div class="jtop"><div class="jl"><small>'+(go?'Leave now':'Leave in')+'</small><b class="nfh'+(lv<=2?' now':'')+'">'+(go?'<span data-pop="go">Go</span>':'<span data-rk="lv">'+lv+'</span><i>min</i>')+'</b></div><div class="jr">'+R+R2+'</div></div>'+
     jLine([[hmt(b.exp-c.wm*60),'Leave home',go],[hmt(b.exp),cx?esc(b.route)+' · '+sn:sn],of?[hmt(of.at),'Off · '+of.n+' stops']:hd?['',hd]:null])+'</div>'}
 /* the trip line: [time, label, now?] per stop; two or three stops */
 function jLine(S){return '<div class="jline">'+S.filter(Boolean).map(x=>'<span'+(x[2]?' class="on"':'')+'><u></u><b>'+(x[0]||'&nbsp;')+'</b><em>'+x[1]+'</em></span>').join('')+'</div>'}
@@ -100,7 +100,7 @@ function nowHomeHtml(){const w=IS.W,r=nowRain(),bi=binInfo&&binInfo(),W=washInfo
   const td=F5.format(new Date()),nh=Math.floor(m/60),H=(w.hx||[]).filter(x=>x.d>td||(x.d===td&&x.hr>=nh)).slice(0,7),ap=h=>h<12?'am':'pm';
   const hrs=H.length<4?'':'<div class="jhr">'+H.map((x,i)=>'<span><i'+(x.p>=50?' class="w"':'')+' style="--p:'+(Math.min(100,x.p)/100).toFixed(2)+'"></i><b>'+x.t+'°</b><em>'+((x.hr%12)||12)+(i&&ap(x.hr)===ap(H[i-1].hr)?'':ap(x.hr))+'</em></span>').join('')+'</div>';
   return '<div class="jn"><div class="jtop"><div class="jl"><small>'+(r&&/ until /.test(r.t)?'Right now':m>=1080||(nowRainHr()>=18)?'Tonight':'Later today')+'</small><b class="nfh txt">'+esc(big)+'</b></div><div class="jr"><div class="nfi">'+ic(r?r.k:w.kind,w.day)+'</div></div></div>'+
-    '<div class="nchs">'+(bins?chip('Bins out tonight · '+esc(bins),'warm'):'')+chip(esc(sub))+(tm?chip('Tomorrow '+tm.hi+'° · '+esc(LAB[tm.k]||''),''):'')+'</div>'+hrs+'</div>'}
+    '<div class="nchs">'+(bins?chip('Bins out tonight · '+esc(bins),'warm'):'')+(tm?chip('Tomorrow '+tm.hi+'° · '+esc(LAB[tm.k]||''),''):'')+chip(esc(sub))+'</div>'+hrs+'</div>'}
 function nowDraw(lead,why){
   const fv=lead==='bus'?'bus':lead==='wx'&&why==='home'?'wx':'';
   if(fv==='bus')nowSet('bfv','bus',why==='tom'?nowTomHtml():nowBusHtml(why));

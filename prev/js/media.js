@@ -41,9 +41,9 @@ const SPI={shuf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
   computer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>',
   smartphone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
   speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.2"/><circle cx="12" cy="7" r="1" fill="currentColor"/></svg>'};
-function spPage(){const n=SP.now;if(!n)return '';spColour(n.art);const di=SPI[n.dt]||SPI[/phone/.test(n.dt)?'smartphone':/speaker|cast|tv|avr|stb/.test(n.dt)?'speaker':'computer'];
+function spPage(){const n=SP.now;if(!n)return '';spColour(n.art);[0,400,1300].forEach(t=>setTimeout(spdFit,t));const di=SPI[n.dt]||SPI[/phone/.test(n.dt)?'smartphone':/speaker|cast|tv|avr|stb/.test(n.dt)?'speaker':'computer'];
   return '<div class="stc sp">'+(n.art?'<div class="spa" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spg"></div>'+
-    (n.art?'<div class="spbl" style="background-image:url(&quot;'+esc(n.art64||n.art)+'&quot;)"></div>':'')+'<div class="spi">'+(n.art?'<div class="spart" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spt"><span class="spl" aria-label="Spotify"></span><span class="spl0">'+SPI.note+'</span>'+(n.dev?'<span class="spd">'+di+esc(n.dev)+'</span>':'')+'</div>'+
+    (n.art?'<div class="spbl" style="background-image:url(&quot;'+esc(n.art64||n.art)+'&quot;)"></div>':'')+'<div class="spi">'+(n.art?'<div class="spart" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spt"><span class="spl" aria-label="Spotify"></span><span class="spl0">'+SPI.note+'</span>'+(n.dev?'<span class="spd">'+di+'<span class="spdn"><i>'+esc(n.dev)+'</i></span></span>':'')+'</div>'+
     '<div class="spn">'+esc(n.ti)+'</div><div class="spr">'+esc(n.ar)+'</div>'+
     '<div class="spb"><div class="spp"><i></i><s></s></div><span class="sic'+(n.sh?' on':'')+'" title="Shuffle '+(n.sh?'on':'off')+'">'+SPI.shuf+'</span><span class="sic'+(n.rp!=='off'?' on':'')+'" title="Repeat '+(n.rp==='track'?'this song':n.rp)+'">'+(n.rp==='track'?SPI.rep1:SPI.rep)+'</span></div><div class="sptm"><span id="spe"></span><span id="spx"></span></div></div></div>'}
 /* the progress line moves on its own between checks */
@@ -82,7 +82,7 @@ function setDim(v){if(!v)$('nite').classList.remove('away');
   if(v===DM.on)return;DM.on=v;clearTimeout(setDim.t);
   if(v){niteRender();niteSky();$('nite').classList.add('on');
     /* 2-hour sleep timer for rain (picture and sound), counted from when the night started, so peeking at the widgets doesn't restart it */
-    if(!DM.n0&&!$('nite').classList.contains('away'))DM.n0=Date.now();rsTimer();
+    if(!DM.n0&&!$('nite').classList.contains('away')){DM.n0=Date.now();dmSave()}rsTimer();
     setDim.t=setTimeout(()=>{if(DM.on)document.body.classList.add('nite')},1700)}
   else{document.body.classList.remove('nite');$('nite').classList.remove('on');ilRefreshAll();later(buses,600);later(()=>stocks(),1800);later(valData,3200);later(news,4400)}
   fxStart();safe('Rain sound',rsSync);
@@ -97,6 +97,14 @@ const RSV={'0':.1,'1':.2,'2':.35,'3':.55};
 function rsEndAt(){if(!DM.n0)return 0;if(DM.end)return DM.end;const v=LS.g('rsend','2');
   if(/^\d{1,2}:\d{2}$/.test(v)){const [h,m]=v.split(':').map(Number),st=new Date(DM.n0),p=prt(F2,st),start=(+p.hour%24)*60+ +p.minute+ +p.second/60;let d=h*60+m-start;if(d<=0)d+=1440;return DM.n0+d*6e4}
   return DM.n0+(+v||2)*36e5}
+/* tonight's timer survives a reload (16 Dec 2026: a reload after the rain had stopped started the 2 hours again, so the rain picture
+   and "Tap anywhere for rain" came back and a touch restarted the rain). Kept: when the night started, a set end, your play/stop
+   choice and an early night screen. Forgotten when the night's hours end, or after 12 hours */
+function dmSave(){try{LS.s('nightT',JSON.stringify({n0:DM.n0||0,end:DM.end||0,f:RS.force||null,fz:DM.force||0}))}catch(e){}}
+(()=>{try{const o=JSON.parse(LS.g('nightT','')||'null');if(!o)return;const now=Date.now();
+  const night=inWin(LS.g('dimOn','22:00'),LS.g('dimOff','05:30'))||o.fz>now;   /* only while it's still that night: a morning reload never carries an old timer into the next evening */
+  if(night&&o.n0&&now-o.n0<12*36e5){DM.n0=o.n0;DM.end=o.end||0;RS.force=o.f||null}else if(!night)LS.s('nightT','')
+  if(o.fz>now)DM.force=o.fz}catch(e){}})();
 const rsOver=()=>!!DM.n0&&Date.now()>=rsEndAt();
 function rsTimer(){clearTimeout(DM.rz);const left=rsEndAt()-Date.now();$('nfx').classList.toggle('nrz',!!DM.n0&&left<=0);if(DM.n0&&left>0)DM.rz=setTimeout(()=>{$('nfx').classList.add('nrz');safe('Rain sound',rsSync)},Math.min(left,2147e6))}
 /* the four rain sounds (all made from the same public-domain recording, equally loud, bass and sharp peaks taken out for a shared flat) */
@@ -134,10 +142,10 @@ const b64u={e:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'
 if(LS.g('rst_v','')!=='2'){LS.s('rstype','outside');LS.s('rst_v','2')}
 function nrcUp(lv){$('nrn').textContent=RST[rsType()]+' rain';const n=$('nite'),on=!!(RS.src&&!RS.fo&&lv);n.classList.toggle('rsc',LS.g('rsnd','wx')!=='off'||RS.force==='on');$('nrc').classList.toggle('on',on);$('nrp').setAttribute('aria-label',on?'Pause rain sound':'Play rain sound')}
 $('nrp').addEventListener('click',e=>{e.stopPropagation();const on=$('nrc').classList.contains('on');RS.force=on?'off':'on';
-  if(!on&&rsOver())rsRestart();else safe('Rain sound',rsSync)});
+  dmSave();if(!on&&rsOver())rsRestart();else safe('Rain sound',rsSync)});
 $('nrr').addEventListener('click',e=>{e.stopPropagation();rsRestart()});
 /* restart: the sound starts again from silence with its 20 s fade-in, and the 2-hour timer (sound and picture) starts over */
-function rsRestart(){RS.force='on';DM.n0=Date.now();DM.end=0;rsTimer();
+function rsRestart(){RS.force='on';DM.n0=Date.now();DM.end=0;dmSave();rsTimer();
   if(RS.src){clearTimeout(RS.st);try{RS.src.stop()}catch(e){}RS.src=null;RS.fo=0;RS.vol=-1;if(RS.g&&RS.ctx){RS.g.gain.cancelScheduledValues(RS.ctx.currentTime);RS.g.gain.setValueAtTime(0,RS.ctx.currentTime)}}
   safe('Rain sound',rsSync)}
 async function rsSync(){
@@ -200,7 +208,7 @@ function schedToday(){const t=x=>{const q=String(x||'').split(':');return +q[0]*
 function schedDraw(){const e=$('stsch');if(!e)return;const S=schedToday(),m=Math.round(nowMin()),f=x=>{const h=Math.floor(x/60)%24,mm=x%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm')};
   e.innerHTML='<div class="sdl">'+S.map(x=>'<i class="'+x.k+'" style="left:'+(x.a/14.4)+'%;width:'+((x.b-x.a)/14.4)+'%"></i>').join('')+'<s style="left:'+(m/14.4)+'%"></s></div><div class="sdll">'+S.filter(x=>x.b>x.a).map(x=>'<span><i class="'+x.k+'"></i>'+x.n+' <em>'+f(x.a)+' – '+f(x.b)+'</em></span>').join('')+'</div>'}
 /* layout changes morph smoothly where the browser can (cards slide to their new places); otherwise they swap instantly */
-const layoutTx=fn=>{if(document.startViewTransition&&!document.hidden&&!document.body.classList.contains('eco')&&!DM.on){try{document.startViewTransition(fn);return}catch(e){}}fn()};
+const layoutTx=fn=>glide(fn);   /* was a View Transition (only in Dynamic mode); now the cheaper card glide in core.js */
 function dpApply(){
   const k=dpKey();if(k===DPR.k)return;const first=!DPR.k,main=document.querySelector('main');DPR.k=k;
   const go=()=>{main.dataset.dp=k;$('bus').classList.toggle('quiet',k!=='am');main.style.opacity='';safe('Smart stack',tmRender);areasFix();safe('Bus card',bNote);setTimeout(()=>{refitAll();if(typeof vgFit==='function')vgFit();ilRefreshAll()},120)};
@@ -219,7 +227,7 @@ function dimCalc(){
   const aw=awayNow();$('nite').classList.toggle('away',aw);if(aw){setDim(Date.now()>DM.awake);return}
   const a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
   if(!a||!b){DM.n0=0;setDim((DM.force||0)>Date.now()&&Date.now()>DM.awake);return}
-  if(!inWin(a,b)){if(DM.inw){DM.n0=0;DM.end=0;RS.force=null}DM.inw=0}else DM.inw=1                /* a new night: your stop/start choice from last night is forgotten */                                  /* a new night starts the 2-hour rain timer afresh */
+  if(!inWin(a,b)){if(DM.inw){DM.n0=0;DM.end=0;RS.force=null;LS.s('nightT','')}DM.inw=0}else DM.inw=1                /* a new night: your stop/start choice from last night is forgotten */                                  /* a new night starts the 2-hour rain timer afresh */
   setDim((inWin(a,b)||(DM.force||0)>Date.now())&&Date.now()>DM.awake);   /* the phone can also put the night screen up early (for up to 8 hours) */
 }
 /* a touch opens the widgets for 45 s (and keeps them open while you keep touching), then the night screen returns */
@@ -238,3 +246,11 @@ function minuteChecks(){
 /* "I'm home today": the away screen goes, and the rest of the day runs as a home day */
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#nhd'))return;LS.s('homeDay',F5.format(new Date()));DM.awake=0;dimCalc();dpApply();if(typeof nowApply==='function')safe('Now',nowApply)});
 ['rmk','rmt','rmon','rmseen','verPk'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+
+/* the tall card's device name (owner, 19 Dec 2026): top right beside the cover; a name too long for that space glides side to side
+   like Spotify's long song titles: a 3 s rest, a slow glide (32 px/s), a rest, then back. Only the transform moves (the graphics
+   chip does it), only while the card is on screen, and never in the night-screen hours */
+function spdFit(){const w=document.querySelector('#tmo .fi:not(.out) .stc.sp .spdn');if(!w)return;const i=w.firstElementChild;if(!i)return;
+  w.classList.remove('mq');i.style.removeProperty('--mx');const over=i.scrollWidth-w.clientWidth;
+  if(over>2&&!(typeof quietNow==='function'&&quietNow())){const d=Math.max(8,(over/32)*2+7);i.style.setProperty('--mx',-(over+4)+'px');i.style.animationDuration=d.toFixed(1)+'s';w.classList.add('mq')}}
+addEventListener('resize',()=>setTimeout(spdFit,300));
