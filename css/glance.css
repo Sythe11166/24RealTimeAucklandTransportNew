@@ -1715,7 +1715,6 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 .stkd{position:absolute;right:9px;top:50%;z-index:5;display:flex;flex-direction:column;gap:6px;transform:translate(6px,-50%) scale(.8);opacity:0;pointer-events:none;
   transition:opacity .35s ease,transform .45s var(--spring)}
 .stkd.show{opacity:1;transform:translate(0,-50%)}
-.stkd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:0 0 0 1px rgba(0,0,0,.12)}.stkd i.on{background:#fff}
 #tmo[data-pg=rte] .stkd i{background:rgba(3,25,46,.25);box-shadow:none}#tmo[data-pg=rte] .stkd i.on{background:#03192E}
 
 @media (prefers-reduced-motion:reduce){.tr-stack .fi{animation:fin .01s both}.tr-stack .fi.out{animation:fout .01s both}.stkd{transition:none}}
@@ -1736,12 +1735,13 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 @keyframes pushOut{to{opacity:0;transform:translateX(-30%)}}
 #nwbg i.on{animation:pxIn .9s var(--spring) both}
 @keyframes pxIn{from{transform:translateX(9%) scale(1.04)}}
-/* numbers roll: the old digit leaves, the new one arrives, up when the number rises and down when it falls */
-.rl{display:inline-block;position:relative}
-.rl i{font-style:normal;display:inline-block}
-.rl i:first-child{position:absolute;left:0;top:0;animation:rlOut .45s var(--spring) both}
-.rl i:last-child{animation:rlIn .45s var(--spring) both}
-.rl.dn i:first-child{animation-name:rlOutD}.rl.dn i:last-child{animation-name:rlInD}
+/* numbers roll: the old digit leaves, the new one arrives, up when the number rises and down when it falls. Plain spans that
+   inherit everything from the number (they used to be <i>, which picked up the unit styling and showed red for a moment) */
+.rl,.rl>span{all:unset!important}
+.rl{display:inline-block!important;position:relative!important}
+.rl>.r0{position:absolute!important;left:0!important;top:0!important;animation:rlOut .45s var(--spring) both!important}
+.rl>.r1{display:inline-block!important;animation:rlIn .45s var(--spring) both!important}
+.rl.dn>.r0{animation-name:rlOutD!important}.rl.dn>.r1{animation-name:rlInD!important}
 @keyframes rlOut{to{opacity:0;transform:translateY(-.55em)}}@keyframes rlIn{from{opacity:0;transform:translateY(.55em)}}
 @keyframes rlOutD{to{opacity:0;transform:translateY(.55em)}}@keyframes rlInD{from{opacity:0;transform:translateY(-.55em)}}
 /* moments, once: a small pop when something needs you, then still */
@@ -1754,6 +1754,47 @@ span[data-pop]:not(.lvb):not(.nban){display:inline-block}
 .tl.tlchg>*{animation:tlIn .35s var(--spring2) both}
 @keyframes tlIn{from{opacity:0;transform:translateY(28%)}}
 /* side dots: one per page, a little gap between widgets */
-.stkd i.gp{margin-top:5px}
-@media (prefers-reduced-motion:reduce){.fi,.fi.out,.tr-push .fi,.tr-push .fi.out,.tr-sky .fi,.tr-sky .fi.out,#nwbg i.on,.rl i,.pop1,.tl.tlchg>*,#tclk.flv::after{animation-duration:.01s!important;animation-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.fi,.fi.out,.tr-push .fi,.tr-push .fi.out,.tr-sky .fi,.tr-sky .fi.out,#nwbg i.on,.rl>span,.pop1,.tl.tlchg>*,#tclk.flv::after{animation-duration:.01s!important;animation-delay:0s!important}}
 .w2t [data-rk]{display:inline-block;line-height:inherit;vertical-align:top}
+
+/* ---------- Smart stack, 19 Dec 2026 (afternoon) ----------
+   Page dots like iOS: a window of five slots at the right edge; the column slides so the current dot sits in the middle,
+   neighbours shrink and fade with distance (no holes, no gaps). */
+.stkd{height:60px;width:8px;display:block}
+.stkr{position:absolute;left:1px;top:27px;display:flex;flex-direction:column;gap:6px;transition:transform .62s var(--spring)}
+.stkr i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.14);transition:transform .62s var(--spring),opacity .62s var(--spring)}
+.stkr i.n1{transform:scale(.8);opacity:.55}.stkr i.n2{transform:scale(.6);opacity:.3}.stkr i.nx{transform:scale(.4);opacity:0}
+#tmo[data-pg=rte] .stkr i{background:#03192E;box-shadow:none}
+/* glass swap: the card steps back onto the dock's glass, the next scrolls in, then grows to fill the slot */
+#tmo.gl .tr-stack .fi{transform-origin:50% 50%;box-shadow:0 10px 24px rgba(8,16,40,.18);animation:stkGIn .95s both}
+#tmo.gl .tr-stack .fi.out{animation:stkGOut .95s both}
+@keyframes stkGIn{0%{transform:translateY(108%) scale(var(--ss,.94));animation-timing-function:var(--spring)}
+  28%{transform:translateY(108%) scale(var(--ss,.94));animation-timing-function:var(--spring)}
+  70%{transform:translateY(0) scale(var(--ss,.94));animation-timing-function:var(--spring)}100%{transform:none}}
+@keyframes stkGOut{0%{transform:none;animation-timing-function:var(--spring)}
+  28%{transform:scale(var(--ss,.94));animation-timing-function:var(--spring)}
+  70%{transform:translateY(-108%) scale(var(--ss,.94));opacity:1}100%{transform:translateY(-108%) scale(var(--ss,.94));opacity:0}}
+main>section.g#tmo.sg{background:linear-gradient(140deg,rgba(255,255,255,.3),rgba(255,255,255,.07) 50%,rgba(255,255,255,.18)),rgba(10,16,30,.58);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.22),0 18px 38px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:reduce){#tmo.gl .tr-stack .fi,#tmo.gl .tr-stack .fi.out{animation-duration:.01s}.stkr,.stkr i{transition:none}}
+
+/* YouTube deal (owner, 19 Dec 2026): between videos the thumbnail stack moves like real cards. The front thumbnail lifts up and
+   away, each card behind steps forward into the next place and the last one fades in at the back. Transform and opacity only;
+   the dimming of the cards behind is a dark layer whose opacity moves (brightness itself is not animated). Once per change. */
+.ytd{--f1:translate(-9%,-2%) rotate(-5deg) scale(.94);--f2:translate(-17%,-3%) rotate(-10deg) scale(.88);--f3:translate(-24%,-4%) rotate(-15deg) scale(.82)}
+@container tmo (min-height:230px){#tmo .ytd{--f1:translateY(-8%) scale(.92);--f2:translateY(-15%) scale(.84);--f3:translateY(-21%) scale(.76)}}
+.ytk::after{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#tmo #tb.ytdeal .fi{animation:ytCardIn .3s ease-out both}
+#tmo #tb.ytdeal .fi.out{animation:ytCardOut .45s ease-in both;z-index:2;background:none!important}
+#tmo #tb.ytdeal .fi.out .ytl *{animation:ytCardOut .15s ease-out both}
+#tmo #tb.ytdeal .fi.out .ytk:not(.k0){opacity:0}
+#tmo #tb.ytdeal .fi.out .ytk.k0{animation:ytFling .5s var(--spring) both}
+#tmo #tb.ytdeal .fi:not(.out) .ytk.k0{animation:ytStep0 .62s var(--spring) .08s both}
+#tmo #tb.ytdeal .fi:not(.out) .ytk.k0::after{animation:ytLift .62s var(--spring) .08s both}
+#tmo #tb.ytdeal .fi:not(.out) .ytk.k1{animation:ytStep1 .62s var(--spring) .08s both}
+#tmo #tb.ytdeal .fi:not(.out) .ytk.k2{animation:ytStep2 .62s var(--spring) .16s both}
+@keyframes ytCardIn{from{opacity:0}}@keyframes ytCardOut{to{opacity:0}}
+@keyframes ytFling{to{transform:translateY(-55%) rotate(5deg) scale(1.03);opacity:0}}
+@keyframes ytStep0{from{transform:var(--f1)}}@keyframes ytStep1{from{transform:var(--f2)}}@keyframes ytStep2{from{transform:var(--f3);opacity:0}}
+@keyframes ytLift{from{opacity:.45}}
+@media (prefers-reduced-motion:reduce){#tmo #tb.ytdeal .fi,#tmo #tb.ytdeal .fi.out,#tmo #tb.ytdeal .ytk,#tmo #tb.ytdeal .ytk::after{animation-duration:.01s!important}}

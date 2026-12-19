@@ -208,9 +208,20 @@ function paint(key){
    fall back to the main thread). Vertical page dots show for 1.6 s at the right edge, then fade. Only transform and opacity move. */
 function stkCard(n,r){const s=$(r.box).closest('section');if(!s)return;const st=s.style,sp=s.dataset.pg==='sp',a=(sp?st.getPropertyValue('--spb'):st.getPropertyValue('--t1')).trim(),
     b=(sp?st.getPropertyValue('--spb'):st.getPropertyValue('--t2')).trim();if(a)n.style.background='linear-gradient(145deg,'+a+','+(b||a)+')';
-  let d=s.querySelector('.stkd');if(!d){d=document.createElement('div');d.className='stkd';d.setAttribute('aria-hidden','true');s.appendChild(d)}
-  /* one dot per page, grouped by widget: the three videos sit together, the route changes together, a gap between widgets */
-  const L=r.items.length;if(L<2){d.innerHTML='';return}d.innerHTML=r.items.map((x,k)=>'<i class="'+(k===r.i?'on':'')+(k&&r.items[k-1].t!==x.t?' gp':'')+'"></i>').join('');
+  /* glass swap (owner, 19 Dec 2026, like iOS's Smart Stack): the card steps back a little, showing a glass outline in its slot (the
+     dock's own glass, no blur filter), the next card scrolls in, then it grows back to fill the slot and the glass is gone */
+  /* from one new video to the next: the card stays put and its thumbnail stack deals the next video forward (the front one lifts
+     away, the one behind steps up); everything else is a normal stack change */
+  const p=r.lastIt,it=r.items[r.i],box=$(r.box),deal=!!(p&&it&&p.t==='yt'&&it.t==='yt'&&(p.g||'main')===(it.g||'main')&&p.i!==it.i&&mvOk());r.lastIt=it;
+  box.classList.toggle('ytdeal',deal);   /* stays until the next change: taking it off early would restart the cards' animations */
+  if(!deal&&s.classList.contains('gl')&&mvOk()&&r.at0){const h=s.clientHeight||200;s.style.setProperty('--ss',Math.max(.9,Math.min(.95,1-16/h)).toFixed(3));
+    s.classList.add('sg');clearTimeout(s._sg);s._sg=setTimeout(()=>s.classList.remove('sg'),980)}r.at0=1;
+  /* page dots like iOS: one per page, the current one always in the middle; the column slides as the page changes and the
+     dots fade and shrink with distance, so up to five show and none leaves a hole */
+  let d=s.querySelector('.stkd');if(!d){d=document.createElement('div');d.className='stkd';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="stkr"></div>';s.appendChild(d)}
+  const R=d.firstChild,L=r.items.length;if(L<2){d.classList.remove('show');R.innerHTML='';return}
+  if(R.children.length!==L){R.style.transition='none';R.innerHTML='<i></i>'.repeat(L);void R.offsetWidth;R.style.transition=''}
+  [...R.children].forEach((e,k)=>{const q=Math.abs(k-r.i);e.className=q===0?'on':q===1?'n1':q===2?'n2':'nx'});R.style.transform='translateY('+(-r.i*12)+'px)';
   d.classList.add('show');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('show'),2400)}
 
 /* ---------- Motion (owner, 19 Dec 2026: every motion plan, in eco, smart about heat) ----------
@@ -223,7 +234,7 @@ const MV={rk:{},pop:{}},RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 const mvOk=()=>!document.hidden&&!RMQ.matches&&!(typeof DM!=='undefined'&&DM.on)&&!(typeof quietNow==='function'&&quietNow());
 function roll(el,v,o){v=String(v);if(o==null)o=el.dataset.rv;el.dataset.rv=v;if(o==null||o===v||!mvOk()||o.length!==v.length||!el.isConnected){if(el.textContent!==v&&!el.children.length)el.textContent=v;return}
   const a=parseFloat(o.replace(/[^\d.-]/g,'')),b=parseFloat(v.replace(/[^\d.-]/g,'')),dn=isFinite(a)&&isFinite(b)&&b<a;
-  el.innerHTML=[...v].map((c,i)=>c===o[i]?esc(c):'<span class="rl'+(dn?' dn':'')+'"><i>'+esc(o[i])+'</i><i>'+esc(c)+'</i></span>').join('');
+  el.innerHTML=[...v].map((c,i)=>c===o[i]?esc(c):'<span class="rl'+(dn?' dn':'')+'"><span class="r0">'+esc(o[i])+'</span><span class="r1">'+esc(c)+'</span></span>').join('');
   clearTimeout(el._rt);el._rt=setTimeout(()=>{if(el.dataset.rv===v&&el.isConnected)el.textContent=v},700)}
 function mv(root,scope){if(!root||!root.querySelectorAll)return;scope=scope||root.id||'x';
   root.querySelectorAll('[data-rk]').forEach(e=>{if(e.children.length)return;const k=scope+'/'+e.dataset.rk,v=e.textContent,o=MV.rk[k];MV.rk[k]=v;if(o!=null&&o!==v)roll(e,v,o);else e.dataset.rv=v});
