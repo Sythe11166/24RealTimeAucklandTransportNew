@@ -195,7 +195,7 @@ Read this first. It replaces re-reading old chats.
 - `sepCards` leaves light, colourless cards (the white Your routes card) alone on bright skies: deepening white "in its own hue" was a grey wash.
 - Spotify tall card: device name in the times row (`.spdt`, between #spe and #spx); the top pill `.spd` is hidden in the tall card.
 - Drying (`washInfo`): Thursday/Friday compare Saturday and Sunday only.
-- YouTube: data/yt-channels.json takes handles or pasted channel links (`norm` in scripts/yt.mjs); edit it on GitHub to add channels.
+- YouTube: data/yt-channels.json takes handles or pasted channel links (`norm` in scripts/yt.mjs); edit it on GitHub to add channels. Channels: @atrioc, @AtriocClips, @Sentinels, @Ludwin (main) and @CityMoose (transit). Both groups page in the stack (`stItems` main + transit). The front thumbnail carries YouTube's official mark (`YTLOGO`, home.js) instead of a play badge.
 - Greater Auckland pictures: the post's header image from `/wp-json/wp/v2/posts` (newsimg.mjs, after the feed loops); feed picture if refused.
 
 ## Motion (19 Dec 2026)
