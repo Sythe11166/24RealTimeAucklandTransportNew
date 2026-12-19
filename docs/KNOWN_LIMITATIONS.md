@@ -37,3 +37,5 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - The Spotify device-name glide is one looping animation while a long name is on screen (off in quiet hours). Its heat on the iPad is not measured yet: check Diagnostics › Heat check after a day of music.
 - The glide scales each moving card for 0.62 s, so its rounded corners stretch slightly during the move (its contents are hidden until it lands). Motion has not been seen or heat-measured on the iPad yet.
 - YouTube handles resolved by the loop (19 Dec, 2pm): @Sentinels → Sentinels, @Ludwin → Ludwin, @CityMoose was the wrong channel ("Moose"); replaced by the owner's link @City-Moose, which the loop resolves to "CityMoose".
+
+- Desktop tests use Chromium; Safari/WebKit differences (the iPad's engine) are only seen through Settings › Diagnostics › Self-test on the iPad and screen recordings, until WebKit can be installed for the tests (ISS-064).
