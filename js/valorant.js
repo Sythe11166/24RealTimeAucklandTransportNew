@@ -280,9 +280,12 @@ function vgOthers(){const fa=favs().length>0,gone=new Set([...VAL.liveAll,...VAL
   /* your team's result leads only for a day after it ended (et, else start + 3 h); after that the newest result does (user, 15 Dec 2026: a two-day-old SEN v G2 kept coming back) */
   const RS=VAL.res.slice().sort((x,y)=>(y.et||y.ts||0)-(x.et||x.ts||0)),fresh=m=>Date.now()-(m.et||(m.ts||0)+3*36e5)<24*36e5,rs=(fa&&RS.find(m=>fv(m)&&fresh(m)))||RS[0];
   return {nx,rs,nxAll:UPS.slice().sort((x,y)=>x.ts-y.ts)[0],fd:favData(UPS,RS)}}
+/* orange edge on the clock tile: your team is live but the big live view is closed (owner, 19 Dec 2026: next to the open
+   live view it read as a stray line) */
+function flvSet(){const t=$('tclk');if(t)t.classList.toggle('flv',!TK.on&&!!favs().length&&(VAL.liveAll||[]).some(m=>isFav(m.a)||isFav(m.b)))}
 function valRender(){if(typeof nowSoon==='function')nowSoon();
   /* your team is live (owner, 16 Dec 2026): a steady orange edge on the clock tile, so it shows even when the card is on another page. No motion */
-  {const t=$('tclk');if(t)t.classList.toggle('flv',!!favs().length&&(VAL.liveAll||[]).some(m=>isFav(m.a)||isFav(m.b)))}
+  flvSet();
   const dk=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:TZ}),fa=favs().length>0;
   const pin=TK.lv?VAL.liveAll.find(m=>m.id===TK.lv):null;if(TK.lv&&!pin)TK.lv=null;
   const T=pin?[pin]:fa?VAL.liveAll.filter(m=>(isFav(m.a)||isFav(m.b))&&m.mp&&m.mp.some(x=>x.st)):[];
@@ -295,7 +298,7 @@ function valRender(){if(typeof nowSoon==='function')nowSoon();
   const TP=T.length?T.map(m=>({t:'k',d:m})):F.map(m=>({t:'k',d:m,pm:Math.min(TK.pm[m.id]||0,m.sm.length-1)})),on=TP.length>0;
   if(TK.busy)return;
   if(on!==TK.on){
-    if(on){tkIn(!TK.seen);TK.on=true;TK.out=0;TK.seen=1;if(typeof ilRefreshAll==='function')ilRefreshAll()}
+    if(on){tkIn(!TK.seen);TK.on=true;TK.out=0;TK.seen=1;flvSet();if(typeof ilRefreshAll==='function')ilRefreshAll()}
     else{TK.busy=1;TK.out=1;if(typeof ilRefreshAll==='function')ilRefreshAll();tkOut(()=>{TK.on=false;TK.busy=0;RT.nw.s='';RT.nw.items=[];newsRender();valRender()});return}
   }
   TK.seen=1;
