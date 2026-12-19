@@ -1272,7 +1272,7 @@ html.warm #upd .uwm{filter:brightness(0) invert(1)}
 .w2h{font:500 max(15px,min(6.6cqh,2.8cqw))/1.2 var(--ft);opacity:.85;margin-top:1.8cqh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .w2x{margin-top:auto;align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:.5em;height:max(36px,min(13cqh,5.6cqw));padding:0 1.1em 0 .6em;border-radius:999px;background:rgba(255,255,255,.18);
   font:600 max(15px,min(6cqh,2.6cqw))/1 var(--ft);white-space:nowrap;overflow:hidden}
-.w2x span{overflow:hidden;text-overflow:ellipsis}
+.w2x span{overflow:hidden;text-overflow:ellipsis;padding-bottom:.16em;margin-bottom:-.16em}
 .w2x svg{flex:none;width:1.8em;height:1.8em}
 .w2i{flex:none;width:min(60cqh,25cqw);display:flex;align-items:center;justify-content:center;padding-right:1cqw}
 .w2i svg{width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 1.2cqh 2cqh rgba(30,40,80,.2))}
@@ -1641,7 +1641,7 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 .nvpl .nvlg{position:absolute;left:-7%;top:-9%;width:46%!important;height:118%!important;background:none!important;display:flex;align-items:center;justify-content:center}.nvpl .nvlg img{width:100%;height:100%;object-fit:contain}
 .nvpc{position:absolute;left:43%;right:4%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column}
 .nvpe{display:flex;align-items:center;gap:.45em;font-size:max(15px,.95em);font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--sun-300,#FFD9A6)}.nvpe svg{width:1.05em;height:1.05em}
-.nvpn{font-family:var(--fd);font-size:2.7em;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin-top:.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvpn{font-family:var(--fd);font-size:2.7em;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin-top:.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.12em;margin-bottom:-.12em}
 .nvpr{font-size:1.05em;font-weight:650;color:rgba(255,255,255,.7);margin-top:.3em}
 .nvpg{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1em;row-gap:.55em;align-items:baseline;margin-top:1em;padding-top:.85em;border-top:1px solid rgba(255,255,255,.16);font-size:1.12em}
 .nvpg em{font-style:normal;font-weight:650;color:rgba(255,255,255,.55)}.nvpg>div{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}.nvpg>div span{color:rgba(255,255,255,.66)}
@@ -1677,7 +1677,7 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 /* your team with no logo known yet: no stretched initials block; the text takes the card, a team-colour bar on its left */
 .nvpost2.nolg .nvpl{display:none}.nvpost2.nolg .nvpc{left:9%;right:9%;padding-left:1.1em;border-left:.3em solid var(--fc,#888)}
 /* rain tile: the big word and its line can never spill out of the tile (owner, 16 Dec 2026); noCut() shrinks them instead */
-#trn .rnh{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#trn .rnh{overflow:hidden;text-overflow:ellipsis;max-width:100%;padding-bottom:.14em;margin-bottom:-.14em}   /* room for the tail of y, g, p (20 Dec 2026: "Dry" lost its tail) */
 /* news frost and tint start just above the headline (--fz = the headline's top, set by nwFit) instead of a fixed 36% */
 #nwbg .nfz{-webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--fz,64%) - 22%),rgba(0,0,0,.6) calc(var(--fz,64%) - 10%),#000 calc(var(--fz,64%) + 2%));mask-image:linear-gradient(to bottom,transparent calc(var(--fz,64%) - 22%),rgba(0,0,0,.6) calc(var(--fz,64%) - 10%),#000 calc(var(--fz,64%) + 2%))}
 #nwbg i::before{background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--fz,64%) - 18%),rgba(0,0,0,var(--nt,.28)) calc(var(--fz,64%) + 8%),rgba(0,0,0,calc(var(--nt,.28) + .08)) 100%)}
@@ -1737,13 +1737,17 @@ main[data-lead=vg] #vgb .nvc{justify-content:space-between}
 @keyframes pxIn{from{transform:translateX(9%) scale(1.04)}}
 /* numbers roll: the old digit leaves, the new one arrives, up when the number rises and down when it falls. Plain spans that
    inherit everything from the number (they used to be <i>, which picked up the unit styling and showed red for a moment) */
-.rl,.rl>span{all:unset!important}
-.rl{display:inline-block!important;position:relative!important}
-.rl>.r0{position:absolute!important;left:0!important;top:0!important;animation:rlOut .45s var(--spring) both!important}
-.rl>.r1{display:inline-block!important;animation:rlIn .45s var(--spring) both!important}
-.rl.dn>.r0{animation-name:rlOutD!important}.rl.dn>.r1{animation-name:rlInD!important}
-@keyframes rlOut{to{opacity:0;transform:translateY(-.55em)}}@keyframes rlIn{from{opacity:0;transform:translateY(.55em)}}
-@keyframes rlOutD{to{opacity:0;transform:translateY(.55em)}}@keyframes rlInD{from{opacity:0;transform:translateY(-.55em)}}
+/* Reset only what a unit style could put on them (colour, size, spacing, boxes). Never opacity or transform with !important:
+   an !important declaration beats an animation, so the old and new digits sat on top of each other and never moved (owner,
+   20 Dec 2026: the clock and Leave now looked scrambled). Clipped to the digit's own line, like a counter wheel. */
+.rl,.rl>span{color:inherit!important;font:inherit!important;letter-spacing:inherit!important;background:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;text-transform:none!important;vertical-align:baseline!important;line-height:inherit!important;min-width:0!important;width:auto!important;height:auto!important}
+.rl{display:inline-grid!important;vertical-align:bottom!important;overflow:hidden!important;-webkit-clip-path:inset(0 -.2em);clip-path:inset(0 -.2em)}
+.rl>span{grid-area:1/1!important;display:block!important;justify-self:start}
+.rl>.r0{animation:rlOut .45s var(--spring) both}
+.rl>.r1{animation:rlIn .45s var(--spring) both}
+.rl.dn>.r0{animation-name:rlOutD}.rl.dn>.r1{animation-name:rlInD}
+@keyframes rlOut{55%{opacity:0}to{opacity:0;transform:translateY(-.45em)}}@keyframes rlIn{from{opacity:0;transform:translateY(.45em)}25%{opacity:0}}
+@keyframes rlOutD{55%{opacity:0}to{opacity:0;transform:translateY(.45em)}}@keyframes rlInD{from{opacity:0;transform:translateY(-.45em)}25%{opacity:0}}
 /* moments, once: a small pop when something needs you, then still */
 span[data-pop]:not(.lvb):not(.nban){display:inline-block}
 .pop1{animation:pop1 .42s var(--spring2) both}

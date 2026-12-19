@@ -26,7 +26,10 @@ AUDIT="""()=>{const out=[];const vis=e=>{const s=getComputedStyle(e);return s.di
 # fallbacks); lists each so a review can tell a designed fallback from a defect (ISS-018: "Rain from 9p..." passed the AUDIT)
 TRUNC="""()=>{const out=[];document.querySelectorAll('main *, #dock *').forEach(e=>{if(!e.offsetParent)return;const s=getComputedStyle(e);
   if(!(s.textOverflow==='ellipsis'||s.webkitLineClamp!=='none'))return;if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;
-  if(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+2)out.push(((e.closest('section,.tl')||{}).id||'')+' .'+[...e.classList].join('.')+': '+e.textContent.trim().slice(0,40))});return out}"""
+  const one=s.whiteSpace==='nowrap'&&s.webkitLineClamp==='none',w=((e.closest('section,.tl')||{}).id||'')+' .'+[...e.classList].join('.')+': ';
+  if(e.scrollWidth>e.clientWidth+1||(!one&&e.scrollHeight>e.clientHeight+2))out.push(w+e.textContent.trim().slice(0,40));
+  /* one line, overflow hidden: the tails of y g p q j cut off by a tight line height (20 Dec 2026, the Rain tile's "Dry") */
+  else if(one&&s.overflow!=='visible'&&e.scrollHeight>e.clientHeight+1)out.push(w+'letters clipped at the bottom: '+e.textContent.trim().slice(0,40))});return out}"""
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch()

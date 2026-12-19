@@ -71,6 +71,15 @@ async def main():
     r2=await pg.evaluate("""()=>{const h=$('tn').textContent;roll($('tn'),h==='59'?'00':String(+h+1).padStart(2,'0'));return !!$('tn').querySelector('.rl')}""")
     if not r2: bad.append('clock roll')
     col=await pg.evaluate("""()=>{const L=[...document.querySelectorAll('#tlv [data-rk],#bl [data-rk],.w2t [data-rk],#tn')];return L.map(e=>{const c=getComputedStyle(e).color;roll(e,e.textContent);const v=e.textContent,n=v.replace(/\\d/,d=>String((+d+1)%10));roll(e,n);const r=[...e.querySelectorAll('.rl>span')].map(x=>getComputedStyle(x).color);roll(e,v);return r.every(x=>x===c)})}""")
+    # the digits really move: halfway through, the old one is fading and both are shifted (an !important reset once froze them)
+    mvr=await pg.evaluate("""()=>{const e=document.createElement('b');e.style.fontSize='60px';e.textContent='5';document.body.appendChild(e);roll(e,'5');roll(e,'4');
+      const A=e.getAnimations({subtree:true});A.forEach(a=>{a.pause();a.currentTime=150});const r0=e.querySelector('.r0'),r1=e.querySelector('.r1'),g=x=>getComputedStyle(x);
+      const o0=+g(r0).opacity,t0=g(r0).transform,t1=g(r1).transform,y0=r0.getBoundingClientRect().top,y1=r1.getBoundingClientRect().top;roll(e,'10');const w=e.querySelectorAll('.rl').length;roll(e,'9');const one=e.querySelectorAll('.rl').length===1&&e.querySelector('.r0').textContent==='10';
+      return {n:A.length,o0,t0,t1,dy:Math.round(y1-y0),w,one}}""")
+    print('roll moves',mvr)
+    if mvr['n']<2 or mvr['o0']>=.9 or mvr['t0'] in ('none','') or mvr['t1'] in ('none','') or abs(mvr['dy'])<10 or not mvr['one']: bad.append('roll does not move')
+    up=await pg.evaluate("()=>{const e=$('tn');e.textContent='59';e.dataset.rv='59';roll(e,'00');return !e.querySelector('.rl.dn')}")
+    if not up: bad.append('clock rolls down at the hour')
     print('roll colours same',col)
     if not all(col): bad.append('roll colour')
     # 3. pops: once when it appears, not again on a redraw that still has it
