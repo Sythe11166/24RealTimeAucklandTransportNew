@@ -1841,20 +1841,25 @@ main>section.g#tmo.sg{background:linear-gradient(140deg,rgba(255,255,255,.3),rgb
 .stc.cal .clt{color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums;white-space:nowrap}
 .stc.cal .cli{min-width:0}.stc.cal .cli b{font:700 max(16px,min(7cqh,3.9cqw)) var(--ft)}.stc.cal .cli small{font:600 15px var(--ft);color:rgba(255,255,255,.6)}
 .stc.cal .clh{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14);font:700 15px var(--ft);color:#6AA6E6}
-/* Inbox: Gmail's widget, our way: a light header with the count in a red badge, the newest message under it */
-#tmo .stc.mail{padding:0;color:#202124;background:transparent}
-.stc.mail .mlh{flex:none;display:flex;align-items:center;gap:10px;padding:0 max(16px,5cqw);height:max(40px,32cqh);background:#eef3fb}
-.stc.mail .mli{width:28px;height:28px;color:#C5221F;flex:none}.stc.mail .mli svg,.stc.mail .mli img{width:100%;height:100%;display:block;object-fit:contain}
-.stc.mail .mlh b{font:600 max(17px,min(15cqh,4.6cqw)) var(--fd);color:#3c4043}
-.stc.mail .mlb{margin-left:auto;min-width:2.1em;padding:3px 10px;border-radius:999px;background:#C5221F;color:#fff;font:800 max(15px,min(12cqh,3.9cqw)) var(--ft);text-align:center;font-variant-numeric:tabular-nums}
-.stc.mail .mlr{flex:1;min-height:0;display:flex;flex-direction:column}
-.stc.mail .mlm{padding:max(8px,4cqh) max(16px,5cqw) 0;min-width:0}
-.stc.mail .mlm.ml2{display:none;border-top:1px solid #e3e7ee;margin-top:6px}
-.stc.mail .mlf{display:flex;align-items:baseline;gap:10px;min-width:0}
-.stc.mail .mlf b{flex:1;font:700 max(16px,min(13cqh,4.2cqw)) var(--ft)}
-.stc.mail .mlf small{font:600 15px var(--ft);color:#5f6368;white-space:nowrap}
-.stc.mail .mls{font:600 max(15px,min(12cqh,3.9cqw)) var(--ft);color:#202124}
-.stc.mail .mlp{display:none;font:500 15px var(--ft);color:#5f6368}
+/* Inbox (crisp pass, 20 Dec 2026): one white surface, no header band. Short = the count as the hero (readable across the room)
+   beside the newest message; tall = header row + the newest three with previews. Gmail's ink colours, Apple-style blue unread dot */
+#tmo .stc.mail{padding:0;flex-direction:row;align-items:stretch;color:#202124;background:transparent}
+#tmo .stc.mail .mlc{flex:none;width:min(26cqw,118px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-right:1px solid #e8eaed;margin:14px 0}
+#tmo .stc.mail .mli{width:26px;height:26px;color:#C5221F;flex:none}#tmo .stc.mail .mli svg,#tmo .stc.mail .mli img{width:100%;height:100%;display:block;object-fit:contain}
+#tmo .stc.mail .mlt{display:none}
+#tmo .stc.mail .mlk{display:flex;flex-direction:column;align-items:center;line-height:1}
+#tmo .stc.mail .mln{font:700 max(34px,min(32cqh,10.5cqw))/1 var(--fd);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#202124}
+#tmo .stc.mail .mln.w3{font-size:max(28px,min(24cqh,8cqw))}
+#tmo .stc.mail .mlk small{margin-top:3px;font:600 15px var(--ft);color:#5f6368}
+#tmo .stc.mail .mlr{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 max(28px,6cqw) 0 max(14px,4cqw)}   /* clear of the page dots */
+#tmo .stc.mail .mlm{min-width:0}
+#tmo .stc.mail .mlm.ml2{display:none}
+#tmo .stc.mail .mlf{display:flex;align-items:center;gap:8px;min-width:0}
+#tmo .stc.mail .mld{flex:none;width:9px;height:9px;border-radius:50%;background:#1a73e8}
+#tmo .stc.mail .mlf b{flex:1;font:700 max(17px,min(14cqh,4.4cqw))/1.25 var(--ft);color:#202124}
+#tmo .stc.mail .mlf small{font:600 15px var(--ft);color:#5f6368;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tmo .stc.mail .mls{margin:3px 0 0 17px;font:500 max(15px,min(12.5cqh,3.9cqw))/1.3 var(--ft);color:#3c4043;white-space:normal;max-height:2.6em}   /* short: up to two lines */
+#tmo .stc.mail .mlp{display:none;margin:2px 0 0 17px;font:500 15px/1.3 var(--ft);color:#5f6368}
 @container tmo (min-height:230px){
   #tmo .stc.hol{justify-content:flex-start;gap:16px}
   .stc.hol .hlt{width:min(24cqw,104px);height:min(27cqw,118px)}.stc.hol .hld{font-size:min(17cqh,12cqw)}
@@ -1870,8 +1875,19 @@ main>section.g#tmo.sg{background:linear-gradient(140deg,rgba(255,255,255,.3),rgb
   .stc.hol .hlb>b{font:800 34px/1 var(--fd)}.stc.hol .hlb span{font:600 15px/1.35 var(--ft);color:#3a4558}.stc.hol .hlb em{font-style:normal;font-weight:800;color:#0B1426}
   .stc.cal .clhd{display:block}.stc.cal .cls{display:none}.stc.cal .clrows{display:flex;flex-direction:column;margin-top:10px;min-height:0;overflow:hidden}
   .stc.cal .clti{font-size:max(24px,min(10cqh,7.5cqw))}
-  .stc.mail .mlh{height:max(48px,17cqh)}.stc.mail .mlm{padding-top:12px}.stc.mail .mlm.ml2{display:block;margin-top:10px}.stc.mail .mlp{display:block}
-  .stc.mail .mlf b{font-size:max(17px,min(6.5cqh,4.4cqw))}
 }
 #tmo .stc [hidden]{display:none!important}   /* rows the fitter steps aside stay out, whatever their display rule */
 #tmo[data-pg=hol] .stkr i,#tmo[data-pg=mail] .stkr i{background:#0B1426;box-shadow:none}   /* navy page dots on the paper cards */
+@container tmo (min-height:230px){
+  #tmo .stc.mail{flex-direction:column}
+  #tmo .stc.mail .mlc{width:auto;flex-direction:row;justify-content:flex-start;gap:10px;margin:0;padding:18px max(18px,5cqw) 10px;border:0;border-bottom:1px solid #e8eaed}
+  #tmo .stc.mail .mlt{display:block;font:600 max(20px,min(7cqh,5.4cqw)) var(--fd);color:#202124}
+  #tmo .stc.mail .mlk{margin-left:auto;flex-direction:row;align-items:baseline;gap:6px}
+  #tmo .stc.mail .mln,#tmo .stc.mail .mln.w3{font-size:max(24px,min(9cqh,6.6cqw))}
+  #tmo .stc.mail .mlk small{margin:0}
+  #tmo .stc.mail .mlr{justify-content:flex-start;padding:0 max(18px,5cqw)}
+  #tmo .stc.mail .mlm{padding:8px 0}#tmo .stc.mail .mlm.ml2{display:block;border-top:1px solid #f1f3f4}
+  #tmo .stc.mail .mlf b{font-size:max(17px,min(6cqh,4.4cqw))}#tmo .stc.mail .mls{white-space:nowrap;max-height:none;font-size:max(15px,min(5.2cqh,4cqw))}
+  #tmo .stc.mail .mlc{padding-bottom:8px}
+  #tmo .stc.mail .mlp{display:block}
+}
