@@ -21,16 +21,18 @@ const GOS={stop:'',routes:'24R,24B',walk:'4',offline:true,flags:{}};
    Matariki dates come from the Te Kāhui o Matariki Public Holiday Act schedule. */
 const MATARIKI={2026:'07-10',2027:'06-25',2028:'07-14',2029:'07-06',2030:'06-21',2031:'07-11',2032:'07-02',2033:'06-24',2034:'07-07',2035:'06-29',2036:'07-18',2037:'07-10',2038:'06-25'};
 const HOL={};
-function nzHolidays(y){if(HOL[y])return HOL[y];const S=new Set(),d=(m,dd)=>new Date(Date.UTC(y,m-1,dd)),k=t=>t.toISOString().slice(0,10),add=(t,n)=>new Date(t.getTime()+n*864e5),dow=t=>t.getUTCDay();
+function nzHolidays(y){if(HOL[y])return HOL[y];const S=new Set(),N=new Map(),d=(m,dd)=>new Date(Date.UTC(y,m-1,dd)),k=t=>t.toISOString().slice(0,10),add=(t,n)=>new Date(t.getTime()+n*864e5),dow=t=>t.getUTCDay(),
+    A=(t,n)=>{const x=k(t);S.add(x);if(!N.has(x))N.set(x,n)};                     /* each day off with its name (Day off card, 20 Dec 2026) */
   const mon=t=>dow(t)===6?add(t,2):dow(t)===0?add(t,1):t;                       /* Waitangi, Anzac: a weekend day moves to Monday */
-  const pair=(a,b)=>{const A=dow(a),B=dow(b);                                     /* Christmas + Boxing, 1 + 2 January */
-    if(A===6){S.add(k(add(a,2)));S.add(k(add(b,2)))}else if(A===5){S.add(k(a));S.add(k(add(b,2)))}else if(A===0){S.add(k(add(a,2)));S.add(k(b))}else{S.add(k(a));S.add(k(b))}};
-  pair(d(1,1),d(1,2));pair(d(12,25),d(12,26));S.add(k(mon(d(2,6))));S.add(k(mon(d(4,25))));
+  const pair=(a,b,na,nb)=>{const D=dow(a);                                       /* Christmas + Boxing, 1 + 2 January */
+    if(D===6){A(add(a,2),na);A(add(b,2),nb)}else if(D===5){A(a,na);A(add(b,2),nb)}else if(D===0){A(add(a,2),na);A(b,nb)}else{A(a,na);A(b,nb)}};
+  pair(d(1,1),d(1,2),"New Year's Day","Day after New Year's Day");pair(d(12,25),d(12,26),'Christmas Day','Boxing Day');A(mon(d(2,6)),'Waitangi Day');A(mon(d(4,25)),'Anzac Day');
   const a=y%19,b=Math.floor(y/100),c=y%100,e=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,i=Math.floor(c/4),l=(32+2*(b%4)+2*i-e-c%4)%7,m=Math.floor((a+11*e+22*l)/451),
-    em=Math.floor((e+l-7*m+114)/31),ed=(e+l-7*m+114)%31+1,easter=d(em,ed);S.add(k(add(easter,-2)));S.add(k(add(easter,1)));   /* Good Friday, Easter Monday */
-  const nth=(mo,n)=>{let t=d(mo,1);while(dow(t)!==1)t=add(t,1);return add(t,7*(n-1))};S.add(k(nth(6,1)));S.add(k(nth(10,4)));   /* King's Birthday, Labour Day */
-  const j=d(1,29),off=[1,0,-1,-2,-3,3,2][dow(j)];S.add(k(add(j,off)));                                                            /* Auckland Anniversary: the Monday nearest 29 January */
-  if(MATARIKI[y])S.add(y+'-'+MATARIKI[y]);return HOL[y]=S}
+    em=Math.floor((e+l-7*m+114)/31),ed=(e+l-7*m+114)%31+1,easter=d(em,ed);A(add(easter,-2),'Good Friday');A(add(easter,1),'Easter Monday');   /* Good Friday, Easter Monday */
+  const nth=(mo,n)=>{let t=d(mo,1);while(dow(t)!==1)t=add(t,1);return add(t,7*(n-1))};A(nth(6,1),"King's Birthday");A(nth(10,4),'Labour Day');   /* King's Birthday, Labour Day */
+  const j=d(1,29),off=[1,0,-1,-2,-3,3,2][dow(j)];A(add(j,off),'Auckland Anniversary Day');                                         /* Auckland Anniversary: the Monday nearest 29 January */
+  if(MATARIKI[y])A(new Date(y+'-'+MATARIKI[y]+'T00:00:00Z'),'Matariki');HOLN[y]=N;return HOL[y]=S}
+const HOLN={},holName=ds=>{nzHolidays(+ds.slice(0,4));return (HOLN[+ds.slice(0,4)]||new Map()).get(ds)||'Public holiday'};
 const isHoliday=ds=>nzHolidays(+ds.slice(0,4)).has(ds);
 /* where the data loop's files live: on GitHub Pages, the repo's "data" branch (read straight from GitHub, so the data loop never
    commits to the main branch); anywhere else (tests, a local copy), the data/ folder next to the page */
@@ -211,6 +213,9 @@ function paint(key){
    fall back to the main thread). Vertical page dots show for 1.6 s at the right edge, then fade. Only transform and opacity move. */
 function stkCard(n,r){const s=$(r.box).closest('section');if(!s)return;const st=s.style,sp=s.dataset.pg==='sp',a=(sp?st.getPropertyValue('--spb'):st.getPropertyValue('--t1')).trim(),
     b=(sp?st.getPropertyValue('--spb'):st.getPropertyValue('--t2')).trim();if(a)n.style.background='linear-gradient(145deg,'+a+','+(b||a)+')';
+  /* a page of another colour: the card's separation from the sky is worked out again for it now, not at the next sky update a
+     minute later (a white page after a dark one sat under the dark page's grey wash; found 20 Dec 2026) */
+  if(a&&s._sep!==a){s._sep=a;if(typeof sepCards==='function')setTimeout(()=>safe('Card separation',sepCards),1050)}   /* after the glass swap (980 ms): measured mid-swap it read the glass, not the card */
   /* glass swap (owner, 19 Dec 2026, like iOS's Smart Stack): the card steps back a little, showing a glass outline in its slot (the
      dock's own glass, no blur filter), the next card scrolls in, then it grows back to fill the slot and the glass is gone */
   /* from one new video to the next: the card stays put and its thumbnail stack deals the next video forward (the front one lifts

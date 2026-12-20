@@ -113,9 +113,12 @@ const nvTeam=(n,ev,dim,named,x)=>'<div class="nvtm'+(dim?' dim':'')+'" data-team
 const hexHsl=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(c||'').trim());if(!m){const h=/hsl\(\s*([\d.]+)/.exec(c);return h?[+h[1],60,50]:null}const n=parseInt(m[1],16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
   if(!d)return[0,0,l*100];const s2=d/(1-Math.abs(2*l-1));let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,s2*100,l*100]};
 function nvPair(m){if(!VO('vcol'))return['#7d8494','#4f5666'];const a=tcol(m.a),b=tcol(m.b),A=hexHsl(a),B=hexHsl(b);if(!A||!B)return[a,b];
-  const dh=Math.min(Math.abs(A[0]-B[0]),360-Math.abs(A[0]-B[0])),grey=A[1]<18||B[1]<18;
-  if(dh>=45&&!(grey&&Math.abs(A[2]-B[2])<25))return[a,b];
-  return[a,'hsl('+Math.round((A[0]+180)%360)+' '+Math.max(55,Math.round(B[1]))+'% '+Math.min(58,Math.max(46,Math.round(B[2])))+'%)']}
+  /* each team keeps its own colour unless the two are really alike (Sentinels red v FNATIC orange are 37° apart and easy to tell
+     apart, but the old 45° rule swapped FNATIC for mint green, a colour of neither team; owner, 20 Dec 2026). When they do clash,
+     the second side gets a lighter (or deeper) shade of its OWN colour, never an invented one. */
+  const dh=Math.min(Math.abs(A[0]-B[0]),360-Math.abs(A[0]-B[0])),grey=A[1]<18||B[1]<18,dl=Math.abs(A[2]-B[2]);
+  if(grey?dl>=22:(dh>=25||dl>=20))return[a,b];
+  const L=A[2]<55?76:30;return[a,'hsl('+Math.round(B[0])+' '+Math.round(Math.max(B[1],grey?0:45))+'% '+L+'%)']}
 const nvCol=m=>{const c=nvPair(m);return '--A:'+c[0]+';--B:'+c[1]};
 const nvBox=(m,mid,o)=>{o=o||{};return '<div class="nvsb'+(o.cls?' '+o.cls:'')+'"'+(o.attr||'')+'>'+nvTab(m,o.st)+nvTeam(m.a,m.ev,o.dimA,o.named,o.xA)+'<div class="nvmid">'+mid+'</div>'+nvTeam(m.b,m.ev,o.dimB,o.named,o.xB)+'</div>'};
 const nvScore=(a,b,sub,f)=>'<div class="nvn num"><span data-rk="sa"'+(f&&f.ma?' class="fl" style="--c:var(--A)"':'')+'>'+esc(a)+'</span>'+'<img class="nvsep" src="icons/vct-mark.png" alt="" decoding="async">'+'<span data-rk="sb"'+(f&&f.mb?' class="fl" style="--c:var(--B)"':'')+'>'+esc(b)+'</span></div>'+(sub?'<div class="nvph">'+esc(sub)+'</div>':'');
