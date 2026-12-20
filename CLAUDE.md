@@ -201,6 +201,7 @@ Read this first. It replaces re-reading old chats.
 - Spotify tall card: device name in the times row (`.spdt`, between #spe and #spx); the top pill `.spd` is hidden in the tall card.
 - Drying (`washInfo`): Thursday/Friday compare Saturday and Sunday only.
 - YouTube: data/yt-channels.json takes handles or pasted channel links (`norm` in scripts/yt.mjs); edit it on GitHub to add channels. Channels: @atrioc, @AtriocClips, @Sentinels, @Ludwin (main) and @City-Moose (transit, the owner's link). Both groups page in the stack (`stItems` main + transit). The front thumbnail carries YouTube's official mark (`YTLOGO`, home.js) instead of a play badge.
+- YouTube slot (20 Dec 2026, 5pm): one slot a round, two videos at 2/3 of a page each (`ytSlot()`, `YTR.rd` moved on in `step()` when the stack wraps; rotor option `len(it,base)` can set a page shorter than the base); no "ago" line (`.yts` gone), title two lines even in the short card.
 - Greater Auckland pictures: the post's header image from `/wp-json/wp/v2/posts` (newsimg.mjs, after the feed loops); feed picture if refused.
 
 ## Motion (19 Dec 2026)

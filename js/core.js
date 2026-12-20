@@ -189,12 +189,15 @@ every(6e4,heatRoll);
 setInterval(beat,1000);
 function rotor(key,box,dots,render,ms,o){RT[key]={i:0,items:[],box,dots,render,o:o||{},ms};if(o&&o.tr)$(box).classList.add(o.tr)}
 function rotTick(){if(document.hidden||DM.on)return;for(const key in RT){if((key==='nw'&&TK.on)||(key==='tmo'&&!$('tmo').offsetParent))continue;
-  const R=RT[key];if(R.items.length<2)continue;const base=Math.max(rms(key,R.ms),R.o.dwell?R.o.dwell(R.items[R.i]):0),calm=Date.now()-(R.chg||0)>base*R.items.length?2:1,need=base*calm;   /* nothing new for a full round: each page stays twice as long */if(Date.now()-(R.at||0)<need-400)continue;
+  const R=RT[key];if(R.items.length<2)continue;const b0=rms(key,R.ms),base=(R.o.len&&R.o.len(R.items[R.i],b0))||Math.max(b0,R.o.dwell?R.o.dwell(R.items[R.i]):0),calm=Date.now()-(R.chg||0)>base*R.items.length?2:1,need=base*calm;   /* nothing new for a full round: each page stays twice as long */if(Date.now()-(R.at||0)<need-400)continue;
   safe(key==='vg'?'Valorant':key==='nw'?'News':'Page',()=>step(key,1))}}
 function setItems(key,items,quiet){const r=RT[key],s=JSON.stringify(items);if(r.s===s)return;r.chg=Date.now();const same=r.items.length===items.length;
   if(quiet&&same&&r.items[r.i]&&items[r.i]&&r.items[r.i].t===items[r.i].t){const f=[...$(r.box).children].filter(o=>o.classList.contains('fi')&&!o.classList.contains('out')).pop();if(f){r.s=s;r.items=items;f.classList.add('q');const h=r.render(items[r.i],r.i,items.length);if(r.o.morph)r.o.morph(f,h);else f.innerHTML=h;mv(f,key+'|'+r.i+'|'+(items[r.i].t||''));return}}
   r.s=s;r.items=items;r.i=same?Math.min(r.i,items.length-1):0;paint(key)}
-function step(key,d){const r=RT[key];if(r.items.length>1){r.i=(r.i+d+r.items.length)%r.items.length;paint(key)}}
+function step(key,d){const r=RT[key];if(r.items.length>1){const w=d>0&&r.i+d>=r.items.length;r.i=(r.i+d+r.items.length)%r.items.length;
+  /* a new round of the stack: YouTube's two-video window moves on (home.js) */
+  if(w&&key==='tmo'&&typeof YTR!=='undefined'){YTR.rd++;const it=stItems();if(it.length){r.items=it;r.s=JSON.stringify(it);r.i=Math.min(r.i,it.length-1)}}
+  paint(key)}}
 function swapIn(boxId,html){const box=$(boxId);[...box.children].forEach(o=>{if(!o.classList.contains('fi'))return;if(o.classList.contains('out'))o.remove();else{o.classList.add('out');setTimeout(()=>o.remove(),1100)}});const n=document.createElement('div');n.className='fi';n.innerHTML=html;box.appendChild(n);return n}
 function paint(key){
   const r=RT[key],it=r.items[r.i];if(it===undefined)return;const box=$(r.box);r.at=Date.now();

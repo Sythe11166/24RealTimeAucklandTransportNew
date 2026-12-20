@@ -1398,9 +1398,9 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 /* new videos: a bigger channel badge and name, readable from across the room (nothing under 15px) */
 #tmo .ytm{font-size:max(17px,min(14cqh,4.2cqw));gap:.5em;font-weight:750}
 #tmo .yta{width:2.3em;height:2.3em;box-shadow:0 0 0 2px rgba(255,255,255,.22),0 4px 12px rgba(0,0,0,.35)}
-#tmo .ytt{font-size:max(17px,min(15cqh,4.4cqw))}
+#tmo .ytt{font-size:max(19px,min(17cqh,4.9cqw));line-height:1.12}   /* bigger since the "ago" line went (20 Dec 2026) */
 #tmo .yts{font-size:max(15px,min(9.5cqh,2.9cqw))}
-#tmo .ytm em{font-size:.78em}
+#tmo .ytm em{font-size:max(15px,.78em)}   /* the "New" chip had been 13px, under the 15px floor */
 /* tall (two rows), in the same family as the tall music card: the channel and "New" on one line at the top, the newest
    thumbnail centred with the next ones stacked behind it (peeking above, no tilt), then the title, when, and the page dots,
    all centred. Everything scales with the card, so small iPads shrink it to fit */
@@ -1414,7 +1414,7 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
   #tmo .ytk{border-radius:max(10px,min(4.4cqh,3cqw))}
   #tmo .ytk.k1{transform:translateY(-8%) scale(.92);filter:brightness(.55) saturate(.7)}
   #tmo .ytk.k2{transform:translateY(-15%) scale(.84);filter:brightness(.38) saturate(.5)}
-  #tmo .ytt{order:3;margin-top:0;max-width:92%;font:700 max(18px,min(7.4cqh,5cqw))/1.12 var(--fd);letter-spacing:-.012em;-webkit-line-clamp:2}
+  #tmo .ytt{order:3;margin-top:0;max-width:92%;font:700 max(20px,min(8.4cqh,5.6cqw))/1.12 var(--fd);letter-spacing:-.012em;-webkit-line-clamp:2}
   #tmo .yts{order:4;margin-top:.3em;font-size:max(15px,min(4.8cqh,3.2cqw))}
   #tmo .ytdots{order:5;justify-content:center;margin-top:max(6px,2.4cqh)}
 }
@@ -1554,7 +1554,7 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 .nit[hidden]{display:none!important}
 .ncal small[hidden]{display:none}
 /* a short stack (about 150 px or less, e.g. 1188×863): the YouTube title keeps to one line so it never runs into "1 d ago · 3 new" */
-@container tmo (max-height:150px){#tmo .ytt{-webkit-line-clamp:1}}
+@container tmo (max-height:150px){#tmo .ytt{-webkit-line-clamp:2}}   /* two lines now the "ago" line is gone */
 .skn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Stale state (Cycle 6, option B): the card's numbers fade a little and "· as of 4:12pm" joins its sub line in sun orange.
    Only the figures fade; the label itself stays full strength so it reads from across the room. */

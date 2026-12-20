@@ -74,6 +74,22 @@ async def main():
         await pg.locator('#tmo').screenshot(path=OUT+'/stackx_%s_%s.png'%(k,sz))
         if r: bad.append('%s %s: %s'%(k,sz,r[:3]))
         print(k,sz,'ok' if not r else r[:3])
+    # YouTube (20 Dec 2026): one slot a round (2 videos at 2/3 of a page each), no "ago" line, title has room
+    await pg.evaluate("async()=>{YT.t=0;if(typeof ytLoad==='function')await ytLoad();YT.v.forEach((x,k)=>x.ts=Date.now()-[2,26,60,80][k%4]*36e5);tmRender()}");await pg.wait_for_timeout(600)
+    yi=await pg.evaluate("()=>{const r=RT.tmo,y=r.items.filter(x=>x.t==='yt');return {n:y.length,ids:y.map(x=>x.s),len:y.map(x=>r.o.len(x,12000)),all:r.items.length}}")
+    print('yt slot',yi)
+    if yi['n']==0: bad.append('yt: no YouTube pages')
+    elif yi['n']>2: bad.append('yt: more than 2 pages a round')
+    elif yi['n']==2 and yi['len']!=[8000,8000]: bad.append('yt: page length %s'%yi['len'])
+    r2=await pg.evaluate("()=>{const r=RT.tmo;r.i=r.items.length-1;step('tmo',1);return r.items.filter(x=>x.t==='yt').map(x=>x.s)}")
+    if yi['n']==2 and r2==yi['ids']: bad.append('yt: window did not move on a new round')
+    for sz,hgt in (('short','134px'),('tall','330px'),('natural','')):
+      await pg.evaluate("h=>{const t=$('tmo');t.style.height=h;t.style.flex=h?'none':'';refitAll()}",hgt);await pg.wait_for_timeout(300)
+      await pg.evaluate("()=>{YTR.rd=0;tmRender();const r=RT.tmo,i=r.items.findIndex(x=>x.t==='yt');r.i=i;paint('tmo')}");await pg.wait_for_timeout(1600)
+      r=await pg.evaluate(CHK)
+      if await pg.evaluate("()=>!!document.querySelector('#tmo .fi:not(.out) .yts')"): r.append('ago line still there')
+      await pg.locator('#tmo').screenshot(path=OUT+'/stackx_yt_%s.png'%sz)
+      if r: bad.append('yt %s: %s'%(sz,r[:3]))
     await pg.evaluate("()=>{const t=$('tmo');t.style.height='';t.style.flex='';refitAll()}")
     # after a swap from a white page to a dark one (YouTube), the separation is the dark page's own, not the white page's leftover
     await pg.evaluate("k=>{const r=RT.tmo,i=r.items.findIndex(x=>x.t===k);r.i=i;paint('tmo')}",'hol');await pg.wait_for_timeout(1600)
