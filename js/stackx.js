@@ -93,12 +93,16 @@ const GMAIL='https://storage.googleapis.com/gweb-workspace-assets/uploads/7uffzv
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('mlgm')){const i=t.parentNode;if(i)i.innerHTML=ENV}},true);
 const ENV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>';
 const agoS=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'now':m<60?m+' min':m<1440?Math.round(m/60)+' h':DFMT.format(new Date(F5.format(new Date(t))+'T12:00:00Z')).split(' ').slice(1).join(' ')};
-function mailPage(k){if(!k)return '';stBg('#fffffffa','#f6f8fcfa');const txt=LS.g('mailTxt','1')!=='0';
-  const msg=(x,i)=>'<div class="mlm'+(i?' ml2':'')+'"><div class="mlf"><b class="wf">'+esc(x.f)+'</b><small>'+esc(agoS(x.t))+'</small></div>'+
-    (txt&&x.s?'<span class="mls wf">'+esc(x.s)+'</span>':'')+(txt&&x.p?'<span class="mlp wf">'+esc(x.p)+'</span>':'')+'</div>';
-  return '<div class="stc mail'+(txt?'':' notxt')+'"><div class="mlh"><i class="mli"><img class="mlgm" src="'+GMAIL+'" alt="Gmail" decoding="async"></i><b>Inbox</b><span class="mlb" data-rk="mn">'+(k.n>=100||k.more?'99+':k.n)+'</span></div>'+
+function mailPage(k){if(!k)return '';stBg('#fffffffa','#fbfcfefa');const txt=LS.g('mailTxt','1')!=='0';
+  /* short: the unread count is the hero on the left, the newest message on the right (blue unread dot, sender, time, subject);
+     tall: a header row, then the newest three with their previews. Researched against Gmail's own widgets (sender, subject, time;
+     no opening line) and Apple Mail (blue unread dot), 20 Dec 2026 */
+  const msg=(x,i)=>'<div class="mlm'+(i?' ml2':'')+'"><div class="mlf"><i class="mld" aria-label="Unread"></i><b class="wf">'+esc(x.f)+'</b><small>'+esc(agoS(x.t))+'</small></div>'+
+    (txt&&x.s?'<span class="mls wf wf2">'+esc(x.s)+'</span>':'')+(txt&&x.p?'<span class="mlp wf">'+esc(x.p)+'</span>':'')+'</div>';
+  const n=k.n>=100||k.more?'99+':String(k.n);
+  return '<div class="stc mail'+(txt?'':' notxt')+'"><div class="mlc"><i class="mli"><img class="mlgm" src="'+GMAIL+'" alt="Gmail" decoding="async"></i><b class="mlt">Inbox</b>'+
+    '<span class="mlk"><b class="mln'+(n.length>2?' w3':'')+'" data-rk="mn">'+n+'</b><small>unread</small></span></div>'+
     '<div class="mlr">'+k.m.map(msg).join('')+'</div></div>'}
-
 /* ---------- the stack: what shows, in what order, and when one comes forward ---------- */
 function stX(){const X={};if(pgOn('tmo','hol')){const h=holInfo();if(h)X.hol={t:'hol',s:h.d+'|'+h.n+'|'+h.run+'|'+(h.br?h.br.tot:0)}}
   if(gbOn()){if(pgOn('tmo','cal')){const k=calInfo();if(k){X.cal={t:'cal',s:k.lead.id+'|'+k.lead.s+'|'+k.mins+'|'+k.td.length+'|'+k.tm.length+'|'+Math.floor(Date.now()/6e4)};X.calSoon=k.soon}}
@@ -115,8 +119,10 @@ function stFocus(){const r=RT.tmo;if(!r||r.items.length<2)return;const u=stUrgen
 
 /* ---------- fitting: long words never get "…"; a line drops whole words, then the row steps aside ---------- */
 function wordFit(el){if(!el||!el.isConnected)return;el.style.fontSize='';if(el.dataset.full)el.textContent=el.dataset.full;else el.dataset.full=el.textContent;
-  if(el.scrollWidth<=el.clientWidth+1)return;const W=el.dataset.full.split(' ');
-  while(W.length>1&&el.scrollWidth>el.clientWidth+1){W.pop();el.textContent=W.join(' ').replace(/[,:;\-–|·]+$/,'')}
+  const cs=getComputedStyle(el),two=el.classList.contains('wf2')&&cs.whiteSpace!=='nowrap',lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.3,
+    over=()=>two?el.scrollHeight>lh*2+2:el.scrollWidth>el.clientWidth+1;
+  if(!over())return;const W=el.dataset.full.split(' ');
+  while(W.length>1&&over()){W.pop();el.textContent=W.join(' ').replace(/[,:;\-–|·]+$/,'')}
   if(el.scrollWidth>el.clientWidth+1){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(15,fs*.82)+'px';if(el.scrollWidth>el.clientWidth+1)el.textContent=''}}
 function stxFit(){const c=document.querySelector('#tmo .fi:not(.out) .stc.hol,#tmo .fi:not(.out) .stc.cal,#tmo .fi:not(.out) .stc.mail');if(!c)return;
   c.querySelectorAll('.wf').forEach(wordFit);

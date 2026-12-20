@@ -200,31 +200,36 @@ const TMI={
 const hlab=h=>(h%12||12)+(h<12?'am':'pm');
 /* the one extra thing worth knowing for each half (never the umbrella: the badge does that) */
 const stkGlass=()=>{const t=$('tmo');if(t)t.classList.toggle('gl',LS.g('stkGlass','1')==='1')};stkGlass();
-rotor('tmo','tb','tmdt',stPage,12000,{tr:'tr-stack',dwell:it=>it&&it.t==='sp'?6e4:0});
+rotor('tmo','tb','tmdt',stPage,12000,{tr:'tr-stack',dwell:it=>it&&it.t==='sp'?6e4:it&&it.t==='cal'&&typeof stX==='function'&&stX().calSoon?3e4:0});
 /* ---------- Smart stack: the slot under the bus card ----------
    Music that's playing (Spotify, any device) comes first. In the morning commute the bus card takes the slot.
    Otherwise it shows whichever card is useful right now: bin night, washing weather (Thursday to Sunday), a new video.
    Nothing useful: the bus card takes the slot. */
 const STK={on:''};
-function stItems(){const m=$('app'),dp=m&&m.dataset.dp;
-  if(SP.now&&pgOn('tmo','sp'))return[{t:'sp',s:SP.now.id+'|'+SP.now.sh+SP.now.rp+SP.now.dev}];
+function stItems(){const m=$('app'),dp=m&&m.dataset.dp,X=typeof stX==='function'?stX():{};
+  /* music keeps the slot to itself, except for an event starting in the next 15 minutes (20 Dec 2026) */
+  if(SP.now&&pgOn('tmo','sp'))return[{t:'sp',s:SP.now.id+'|'+SP.now.sh+SP.now.rp+SP.now.dev}].concat(X.calSoon?[X.cal]:[]);
   if(dp==='am')return[];const it=[];
+  if(X.calSoon)it.push(X.cal);   /* an event about to start goes first */
   const b=pgOn('tmo','bin')&&!(typeof NOW!=='undefined'&&NOW.bins)&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
   const w=pgOn('tmo','wash')&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
   /* network watch: a timetable change or planned disruption on your routes in the next week */
   const nt=pgOn('tmo','net')&&typeof netItems==='function'?netItems():[];nt.slice(0,3).forEach((x,i)=>it.push({t:'rte',i,s:JSON.stringify(x)}));
   /* new videos: one page per video (the newest three this week), so the stack really pages through them */
+  /* Day off (14 days or less), Up next, Inbox: each only while it has something to say (stackx.js) */
+  if(X.hol)it.push(X.hol);if(X.cal&&!X.calSoon)it.push(X.cal);if(X.mail)it.push(X.mail);
   if(pgOn('tmo','yt'))['main','transit'].forEach(g=>{const L=ytList(g);L.forEach((v,i)=>it.push({t:'yt',g,i,s:g+'|'+i+'|'+v.id+'|'+ago(v.ts)}))});
   return it}
 function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k=it.map(x=>x.t).join(',');
-  const st0=m.dataset.st||'';if(it.length){m.dataset.st=k;setItems('tmo',it,1)}else{delete m.dataset.st;RT.tmo.items=[];RT.tmo.s=''}
+  const st0=m.dataset.st||'';if(it.length){m.dataset.st=k;setItems('tmo',it,1);if(typeof stFocus==='function')safe('Smart stack',stFocus)}else{delete m.dataset.st;RT.tmo.items=[];RT.tmo.s=''}
   if(!!st0!==!!(m.dataset.st||'')&&(m.style.gridTemplateAreas||m.hasAttribute('data-nobus')))areasFix();   /* the layout's areas changed under a rewritten template */
   /* the bus card only goes compact when the stack is showing something; when it fills the slot it's the full card (same as mornings) */
   const bus=$('bus'),quiet=m.dataset.dp!=='am'&&!!k;if(bus&&bus.classList.contains('quiet')!==quiet){bus.classList.toggle('quiet',quiet);safe('Bus card',busDraw)}
   if(STK.on!==(k?'1':'')){STK.on=k?'1':'';areasFix();setTimeout(()=>{refitAll();safe('Bus card',bNote)},120)}}
 const tmRenderTx=()=>{const was=$('app').dataset.st||'';const k=stItems().map(x=>x.t).join(',');if(!!was!==!!k)layoutTx(tmRender);else tmRender()};
 function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;delete s.dataset.fx;
-  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='rte'?rtePage(JSON.parse(it.s||'null')):it.t==='yt'?ytPage(ytList(it.g||'main')[it.i||0],it.g||'main',it.i||0):''}
+  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='rte'?rtePage(JSON.parse(it.s||'null')):it.t==='yt'?ytPage(ytList(it.g||'main')[it.i||0],it.g||'main',it.i||0):
+    it.t==='hol'?(setTimeout(stxFit,0),setTimeout(stxFit,450),holPage(holInfo())):it.t==='cal'?(setTimeout(stxFit,0),setTimeout(stxFit,450),calPage(calInfo())):it.t==='mail'?(setTimeout(stxFit,0),setTimeout(stxFit,450),mailPage(mailInfo())):''}
 const stBg=(a,b)=>{const s=$('tmo');s.style.setProperty('--t1',a);s.style.setProperty('--t2',b)};
 const nowDow=()=>new Date(F5.format(new Date())+'T12:00:00Z').getUTCDay();
 
