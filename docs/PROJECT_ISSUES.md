@@ -80,3 +80,7 @@ Started 14 Dec 2026 under the working agreement (`docs/working-agreement.md`). E
 
 ## ISS-070 · Weather card reads muddy (open, design)
 - Evidence: real page at 1188×863, partly cloudy day: SKYD.part bottom #e8b86a under sepCards' shade renders olive brown (tests/tools/now_moments.py with WXSHOT=1 saves each weather page). Options on the canvas board "Weather card · ideas"; owner to choose.
+- ISS-070: fixed 20 Dec 2026 (option A skies).
+
+## ISS-071 · Card said "Rain" on a windy, mostly dry day (fixed 20 Dec 2026)
+- Evidence: owner's report; WeatherWatch for Sun 20 Dec: windy and partly cloudy, isolated shower possible, 20% chance, trace. Root cause: the card took Open-Meteo's current weather code (a light-shower code) at face value and had no wind condition. Fix: `kindNow` + `windy` (sky.js). Place checked: WXL() uses Settings › Widgets › Weather for, else the stop's area once the stop loads (it refetches then), else central Auckland; logic correct. Not seen on the iPad.
