@@ -955,7 +955,7 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nvw .nvlg{width:5.4em;height:5.4em}.nvpph .nvlg{width:2.4em;height:2.4em}
 .nvlg img.nvli{object-fit:contain;background:none;padding:0;border-radius:0;filter:drop-shadow(0 .3em .6em rgba(0,0,0,.5))}
 .nvlg img.nvli.d{filter:drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 0 .7em rgba(255,255,255,.3))}
-.nvlg img.nvli.p{border-radius:22%;filter:drop-shadow(0 .3em .6em rgba(0,0,0,.5))}
+.nvlg img.nvli.p{border-radius:0;filter:drop-shadow(0 .3em .6em rgba(0,0,0,.5))}   /* a logo on its own square (Sentinels) keeps its real corners; rounding it changed the official mark (owner, 20 Dec 2026) */
 
 /* countdown */
 .nvcd{display:flex;align-items:flex-start;justify-content:center;gap:.35em;margin:.2em 0 .15em;line-height:1}
@@ -1806,3 +1806,72 @@ main>section.g#tmo.sg{background:linear-gradient(140deg,rgba(255,255,255,.3),rgb
 /* YouTube mark on the front thumbnail (owner, 19 Dec 2026), in place of the plain play badge: no plate behind it, a soft shadow */
 .ytp{background:none;width:auto;height:auto;border-radius:0;right:.5em;bottom:.45em;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
 .ytp svg{width:2.1em;height:2.1em;display:block}
+
+/* ---------- Day off, Up next, Inbox (Smart Stack pages that only appear when they matter; 20 Dec 2026) ----------
+   Short stack first (most of the week, ~134 px), then the tall card at the same switch as the others (@container tmo ≥230px).
+   Lines that run long lose whole words (wordFit in stackx.js), never a "…". */
+#tmo .stc .wf{display:block;white-space:nowrap;overflow:hidden;min-width:0}
+/* Day off: paper card, tear-off calendar page (owner picked the first layout in Paper) */
+#tmo .stc.hol{color:#0B1426;justify-content:center;gap:2.4cqh}
+.stc.hol .hlt0{display:flex;align-items:center;gap:max(14px,4cqw);min-width:0}
+.stc.hol .hlt{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;width:min(19cqw,66cqh);height:min(21.5cqw,75cqh);border-radius:14px;background:#fff;box-shadow:0 6px 14px rgba(20,30,50,.16),0 0 0 1px rgba(11,20,38,.06)}
+.stc.hol .hlr{position:absolute;top:-7px;left:24%;width:7px;height:12px;border-radius:4px;background:#0B1426;z-index:1}.stc.hol .hlr.r2{left:auto;right:24%}
+.stc.hol .hlm{align-self:stretch;height:28%;display:grid;place-items:end center;padding-bottom:2px;box-sizing:border-box;border-radius:14px 14px 0 0;background:var(--ember,#E8650F);color:#fff;font:800 max(15px,min(6.2cqh,3.5cqw)) var(--ft);letter-spacing:.04em}
+.stc.hol .hld{flex:1;display:grid;place-items:center;font:800 min(34cqh,10.5cqw)/1 var(--fd);font-variant-numeric:tabular-nums;color:#0B1426}
+.stc.hol .hlt small{font:700 15px var(--ft);color:#5b6780;padding-bottom:6%}
+.stc.hol .hlx{min-width:0;flex:1}
+.stc.hol .hle{display:block;font:700 15px var(--ft);color:#5b6780}
+.stc.hol .hln{font:800 max(20px,min(24cqh,7cqw))/1.12 var(--fd);letter-spacing:-.02em}
+.stc.hol .hlw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font:600 max(15px,min(12.5cqh,3.8cqw)) var(--ft);color:#3a4558}
+.stc.hol .hlc{font:700 15px var(--ft);font-style:normal;padding:3px 11px;border-radius:999px;background:#0B1426;color:#fff;white-space:nowrap}
+.stc.hol .hls,.stc.hol .hlb{display:none}
+/* Up next: deep blue, the orange "now" line */
+#tmo .stc.cal{color:#fff;justify-content:flex-start}
+.stc.cal .cle{display:flex;align-items:baseline;gap:10px;font:700 15px var(--ft);min-width:0}
+.stc.cal .cle b{color:#6AA6E6}.stc.cal .cle span{color:rgba(255,255,255,.78)}.stc.cal .cle .soon{color:#FFB066}
+.stc.cal .clhd{display:none;margin-left:auto;font-style:normal;color:rgba(255,255,255,.6);white-space:nowrap}
+.stc.cal .clti{margin-top:.4cqh;font:800 max(20px,min(23cqh,7cqw))/1.12 var(--fd);letter-spacing:-.015em}
+.stc.cal .clsub{font:600 max(15px,min(12cqh,3.6cqw)) var(--ft);color:rgba(255,255,255,.72)}
+.stc.cal .cls{position:relative;margin-top:auto;height:12px;flex:none}
+.stc.cal .cls i{position:absolute;top:0;bottom:0;border-radius:5px}
+.stc.cal .cls i.now{width:3px;margin-left:-1.5px;top:-5px;bottom:-5px;border-radius:2px;background:#FF8A00}
+.stc.cal .clrows{display:none}
+.stc.cal .clr{display:grid;grid-template-columns:5.4em 4px 1fr;gap:10px;align-items:center;min-height:2.6em;border-top:1px solid rgba(255,255,255,.08);font:600 15px var(--ft)}
+.stc.cal .clr.on{opacity:.72}.stc.cal .clr i{align-self:stretch;margin:6px 0;border-radius:2px}
+.stc.cal .clt{color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stc.cal .cli{min-width:0}.stc.cal .cli b{font:700 max(16px,min(7cqh,3.9cqw)) var(--ft)}.stc.cal .cli small{font:600 15px var(--ft);color:rgba(255,255,255,.6)}
+.stc.cal .clh{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14);font:700 15px var(--ft);color:#6AA6E6}
+/* Inbox: Gmail's widget, our way: a light header with the count in a red badge, the newest message under it */
+#tmo .stc.mail{padding:0;color:#202124;background:transparent}
+.stc.mail .mlh{flex:none;display:flex;align-items:center;gap:10px;padding:0 max(16px,5cqw);height:max(40px,32cqh);background:#eef3fb}
+.stc.mail .mli{width:28px;height:28px;color:#C5221F;flex:none}.stc.mail .mli svg,.stc.mail .mli img{width:100%;height:100%;display:block;object-fit:contain}
+.stc.mail .mlh b{font:600 max(17px,min(15cqh,4.6cqw)) var(--fd);color:#3c4043}
+.stc.mail .mlb{margin-left:auto;min-width:2.1em;padding:3px 10px;border-radius:999px;background:#C5221F;color:#fff;font:800 max(15px,min(12cqh,3.9cqw)) var(--ft);text-align:center;font-variant-numeric:tabular-nums}
+.stc.mail .mlr{flex:1;min-height:0;display:flex;flex-direction:column}
+.stc.mail .mlm{padding:max(8px,4cqh) max(16px,5cqw) 0;min-width:0}
+.stc.mail .mlm.ml2{display:none;border-top:1px solid #e3e7ee;margin-top:6px}
+.stc.mail .mlf{display:flex;align-items:baseline;gap:10px;min-width:0}
+.stc.mail .mlf b{flex:1;font:700 max(16px,min(13cqh,4.2cqw)) var(--ft)}
+.stc.mail .mlf small{font:600 15px var(--ft);color:#5f6368;white-space:nowrap}
+.stc.mail .mls{font:600 max(15px,min(12cqh,3.9cqw)) var(--ft);color:#202124}
+.stc.mail .mlp{display:none;font:500 15px var(--ft);color:#5f6368}
+@container tmo (min-height:230px){
+  #tmo .stc.hol{justify-content:flex-start;gap:16px}
+  .stc.hol .hlt{width:min(24cqw,104px);height:min(27cqw,118px)}.stc.hol .hld{font-size:min(17cqh,12cqw)}
+  .stc.hol .hln{font-size:max(24px,min(11cqh,8cqw))}
+  .stc.hol .hls{display:grid;grid-template-columns:repeat(var(--n),1fr);position:relative;padding-top:4px}
+  .stc.hol .hls::before{content:"";position:absolute;left:calc(50%/var(--n));right:calc(50%/var(--n));top:15px;height:6px;border-radius:3px;background:rgba(11,20,38,.14)}
+  .stc.hol .hls span{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+  .stc.hol .hls i{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #0B1426;box-sizing:border-box}
+  .stc.hol .hls .on i{background:#0B1426;box-shadow:0 0 0 5px rgba(232,101,15,.3)}
+  .stc.hol .hls b{margin-top:6px;font:800 max(16px,min(6cqh,4.2cqw)) var(--fd);white-space:nowrap}
+  .stc.hol .hls small{font:600 15px var(--ft);color:#5b6780;white-space:nowrap}
+  .stc.hol .hlb{display:flex;align-items:center;gap:12px;margin-top:auto;padding:10px 14px;border-radius:18px;background:#f1f4f8}
+  .stc.hol .hlb>b{font:800 34px/1 var(--fd)}.stc.hol .hlb span{font:600 15px/1.35 var(--ft);color:#3a4558}.stc.hol .hlb em{font-style:normal;font-weight:800;color:#0B1426}
+  .stc.cal .clhd{display:block}.stc.cal .cls{display:none}.stc.cal .clrows{display:flex;flex-direction:column;margin-top:10px;min-height:0;overflow:hidden}
+  .stc.cal .clti{font-size:max(24px,min(10cqh,7.5cqw))}
+  .stc.mail .mlh{height:max(48px,17cqh)}.stc.mail .mlm{padding-top:12px}.stc.mail .mlm.ml2{display:block;margin-top:10px}.stc.mail .mlp{display:block}
+  .stc.mail .mlf b{font-size:max(17px,min(6.5cqh,4.4cqw))}
+}
+#tmo .stc [hidden]{display:none!important}   /* rows the fitter steps aside stay out, whatever their display rule */
+#tmo[data-pg=hol] .stkr i,#tmo[data-pg=mail] .stkr i{background:#0B1426;box-shadow:none}   /* navy page dots on the paper cards */

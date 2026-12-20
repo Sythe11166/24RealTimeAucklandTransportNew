@@ -151,8 +151,11 @@ const noCutAll=()=>safe('Fit',()=>noCut(document.querySelector('main')));
 /* problem log (owner, 16 Dec 2026): every 10 minutes the page looks for text still cut with "…" or anything spilling past its card,
    and keeps the last 20 finds (with the time and the card) in LS 'fitlog' for Diagnostics and the copied report */
 const FITN={wx:'Weather',bus:'Bus',vg:'Valorant',nw:'News',tmo:'Stack',q:'Quote',tlv:'Leave now tile',tsk:'Stocks tile',thm:'Humidity tile',trn:'Rain tile',tsn:'Sun tile',tclk:'Clock tile'};
+/* a card mid-animation (a stack swap, a glide, a tile change) is moved and scaled for a moment: measuring it then reports
+   text "spilling" that is fine once it settles (found by the self-test, 20 Dec 2026), so busy cards are skipped */
+const cardBusy=c=>{try{return c.getAnimations({subtree:true}).some(a=>a.playState==='running'&&a.effect&&a.effect.getTiming().iterations!==Infinity)}catch(e){return false}};
 function fitWatch(){if(document.hidden||(typeof DM!=='undefined'&&DM.on))return;const out=[];
-  document.querySelectorAll('main>section,#ft>.tl,#ft>.tck').forEach(c=>{if(!c.offsetParent)return;const R=c.getBoundingClientRect(),nm=FITN[c.id]||c.id||'card';
+  document.querySelectorAll('main>section,#ft>.tl,#ft>.tck').forEach(c=>{if(!c.offsetParent||cardBusy(c))return;const R=c.getBoundingClientRect(),nm=FITN[c.id]||c.id||'card';
     c.querySelectorAll('*').forEach(e=>{if(!e.offsetParent||e.closest('.out,.fi.out'))return;const s=getComputedStyle(e);if(s.visibility==='hidden'||+s.opacity<.05)return;
       const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
       if(own&&(s.textOverflow==='ellipsis'||(s.webkitLineClamp&&s.webkitLineClamp!=='none'))&&(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+2))out.push(nm+': cut "'+e.textContent.trim().slice(0,40)+'"');
@@ -232,9 +235,12 @@ function stkCard(n,r){const s=$(r.box).closest('section');if(!s)return;const st=
    - things marked data-pop give one small pop the moment they appear (Go, a cancelled bus, a live match), then sit still */
 const MV={rk:{},pop:{}},RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 const mvOk=()=>!document.hidden&&!RMQ.matches&&!(typeof DM!=='undefined'&&DM.on)&&!(typeof quietNow==='function'&&quietNow());
-function roll(el,v,o){v=String(v);if(o==null)o=el.dataset.rv;el.dataset.rv=v;if(o==null||o===v||!mvOk()||o.length!==v.length||!el.isConnected){if(el.textContent!==v&&!el.children.length)el.textContent=v;return}
-  const a=parseFloat(o.replace(/[^\d.-]/g,'')),b=parseFloat(v.replace(/[^\d.-]/g,'')),dn=isFinite(a)&&isFinite(b)&&b<a;
-  el.innerHTML=[...v].map((c,i)=>c===o[i]?esc(c):'<span class="rl'+(dn?' dn':'')+'"><span class="r0">'+esc(o[i])+'</span><span class="r1">'+esc(c)+'</span></span>').join('');
+function roll(el,v,o){v=String(v);if(o==null)o=el.dataset.rv;el.dataset.rv=v;if(o==null||o===v||!mvOk()||!el.isConnected){if(el.textContent!==v&&!el.children.length)el.textContent=v;return}
+  const a=parseFloat(o.replace(/[^\d.-]/g,'')),b=parseFloat(v.replace(/[^\d.-]/g,'')),dn=!el.dataset.up&&isFinite(a)&&isFinite(b)&&b<a,   /* the clock always rolls up (59 -> 00 is later, not less) */
+    
+    R=(x,y)=>'<span class="rl'+(dn?' dn':'')+'"><span class="r0">'+esc(x)+'</span><span class="r1">'+esc(y)+'</span></span>';
+  /* same length: only the digits that changed move; 10 -> 9 or 12 -> 1: the whole number rolls as one */
+  el.innerHTML=o.length===v.length?[...v].map((c,i)=>c===o[i]?esc(c):R(o[i],c)).join(''):R(o,v);
   clearTimeout(el._rt);el._rt=setTimeout(()=>{if(el.dataset.rv===v&&el.isConnected)el.textContent=v},700)}
 function mv(root,scope){if(!root||!root.querySelectorAll)return;scope=scope||root.id||'x';
   root.querySelectorAll('[data-rk]').forEach(e=>{if(e.children.length)return;const k=scope+'/'+e.dataset.rk,v=e.textContent,o=MV.rk[k];MV.rk[k]=v;if(o!=null&&o!==v)roll(e,v,o);else e.dataset.rv=v});
