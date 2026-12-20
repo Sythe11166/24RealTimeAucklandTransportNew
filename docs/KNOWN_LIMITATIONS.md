@@ -39,3 +39,5 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - YouTube handles resolved by the loop (19 Dec, 2pm): @Sentinels → Sentinels, @Ludwin → Ludwin, @CityMoose was the wrong channel ("Moose"); replaced by the owner's link @City-Moose, which the loop resolves to "CityMoose".
 
 - Desktop tests use Chromium; Safari/WebKit differences (the iPad's engine) are only seen through Settings › Diagnostics › Self-test on the iPad and screen recordings, until WebKit can be installed for the tests (ISS-064).
+- The Google bridge is proven only with fake Google services and a mocked endpoint; the first real run is the owner's setup (docs/google-bridge.md). iCloud calendars are not read.
+- The Gmail icon loads from Google's Workspace asset URL; if Google moves it, the Inbox card shows a plain envelope until the URL is updated.
