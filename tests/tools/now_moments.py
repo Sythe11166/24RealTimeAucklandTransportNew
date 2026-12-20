@@ -19,6 +19,7 @@ def wxm(t,rain_from=21):
   m['hourly']['precipitation_probability']=[80 if rain_from<=n<=rain_from+9 else 30 if rain_from-3<=n<rain_from else 5 for n in range(len(hrs))]
   m['hourly']['is_day']=[1 if 6<=h.hour<=20 else 0 for h in hrs]
   m['current']['time']=t.strftime('%Y-%m-%dT%H:00');m['current']['is_day']=1 if 6<=t.hour<=20 else 0;m['current']['weather_code']=2 if 6<=t.hour<=20 else 1
+  if os.environ.get('WXCUR'): m['current'].update(json.loads(os.environ['WXCUR']))   # e.g. '{"wind_speed_10m":34}' (weather card states)
   m['daily']['time']=[(b.date()+D.timedelta(days=n)).isoformat() for n in range(6)]
   return m
 FR=[('night','2026-12-13 23:40',{'dimOn':'22:00'},0,21),('fav1','2026-12-14 11:00',{'away':'0','vfav':'Sharper Esports'},0,21),('fav3','2026-12-14 11:00',{'away':'0','vfav':'Sharper Esports,GODX,Jade Lions'},0,21),('daywork','2026-12-14 13:00',{},0,21),('wake','2026-12-14 07:20',{},0,21),('alert','2026-12-14 07:24',{},1,21),('day','2026-12-14 11:00',{'away':'0'},0,21),('home','2026-12-14 17:30',{'binDay':'2'},0,21),

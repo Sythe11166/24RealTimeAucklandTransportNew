@@ -200,7 +200,7 @@ const TMI={
 const hlab=h=>(h%12||12)+(h<12?'am':'pm');
 /* the one extra thing worth knowing for each half (never the umbrella: the badge does that) */
 const stkGlass=()=>{const t=$('tmo');if(t)t.classList.toggle('gl',LS.g('stkGlass','1')==='1')};stkGlass();
-rotor('tmo','tb','tmdt',stPage,12000,{tr:'tr-stack',dwell:it=>it&&it.t==='sp'?6e4:it&&it.t==='cal'&&typeof stX==='function'&&stX().calSoon?3e4:0});
+rotor('tmo','tb','tmdt',stPage,12000,{tr:'tr-stack',len:(it,base)=>it&&it.t==='yt'?ytLen(it,base):0,dwell:it=>it&&it.t==='sp'?6e4:it&&it.t==='cal'&&typeof stX==='function'&&stX().calSoon?3e4:0});
 /* ---------- Smart stack: the slot under the bus card ----------
    Music that's playing (Spotify, any device) comes first. In the morning commute the bus card takes the slot.
    Otherwise it shows whichever card is useful right now: bin night, washing weather (Thursday to Sunday), a new video.
@@ -218,8 +218,15 @@ function stItems(){const m=$('app'),dp=m&&m.dataset.dp,X=typeof stX==='function'
   /* new videos: one page per video (the newest three this week), so the stack really pages through them */
   /* Day off (14 days or less), Up next, Inbox: each only while it has something to say (stackx.js) */
   if(X.hol)it.push(X.hol);if(X.cal&&!X.calSoon)it.push(X.cal);if(X.mail)it.push(X.mail);
-  if(pgOn('tmo','yt'))['main','transit'].forEach(g=>{const L=ytList(g);L.forEach((v,i)=>it.push({t:'yt',g,i,s:g+'|'+i+'|'+v.id+'|'+ago(v.ts)}))});
+  /* YouTube gets ONE slot a round, like every other widget (owner, 20 Dec 2026: it had one page per video, up to six, so it held the
+     stack most of the time): two videos back to back (the deal between them), the next two on the next round */
+  if(pgOn('tmo','yt'))ytSlot().forEach(x=>it.push({t:'yt',g:x.g,i:x.i,s:x.g+'|'+x.i+'|'+x.v.id}));
   return it}
+const YTR={rd:0};   /* which round of the stack we're on: moves YouTube's two-video window along */
+function ytSlot(){const C=[];['main','transit'].forEach(g=>ytList(g).forEach((v,i)=>C.push({g,i,v})));const n=C.length;if(!n)return C;
+  const k=Math.min(2,n),o=(YTR.rd*k)%n,out=[];for(let j=0;j<k;j++)out.push(C[(o+j)%n]);return out}
+/* YouTube's slot lasts about a third longer than one widget's page: 2 videos × 2/3 of a page, or 1 video × 1¼ */
+const ytLen=(it,base)=>{const n=((RT.tmo&&RT.tmo.items)||[]).filter(x=>x.t==='yt').length;return n>1?Math.round(base*2/3):Math.round(base*1.25)};
 function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k=it.map(x=>x.t).join(',');
   const st0=m.dataset.st||'';if(it.length){m.dataset.st=k;setItems('tmo',it,1);if(typeof stFocus==='function')safe('Smart stack',stFocus)}else{delete m.dataset.st;RT.tmo.items=[];RT.tmo.s=''}
   if(!!st0!==!!(m.dataset.st||'')&&(m.style.gridTemplateAreas||m.hasAttribute('data-nobus')))areasFix();   /* the layout's areas changed under a rewritten template */
@@ -426,7 +433,7 @@ function ytPage(v,g,i){if(!v)return '';[0,350,1200].forEach(t=>setTimeout(ytFit,
   const L=ytList(g),n=L.length,D3=L.slice(i).concat(L.slice(0,i)),fresh=Date.now()-v.ts<6*36e5,wk=YT.v.filter(x=>x&&x.id&&ytG(x)===g&&Date.now()-x.ts<7*864e5).length;
   const card=(x,k)=>'<div class="ytk k'+k+'"><img src="'+esc(x.th)+'" alt="" decoding="async">'+(k===0?'<span class="ytp">'+YTLOGO+'</span>':'')+'</div>';
   return '<div class="stc yt"><div class="ytl"><div class="ytm">'+(v.av?'<img class="yta" src="'+esc(v.av)+'" alt="" decoding="async">':'<i class="yta"></i>')+'<b>'+esc(v.ch)+'</b>'+(fresh?'<em>New</em>':'')+(g==='transit'?'<i class="ytg">'+TI.bus+'Transit</i>':'')+'</div>'+
-    '<div class="ytt">'+esc(v.t)+'</div><div class="yts">'+ago(v.ts)+(wk>1&&i===0?'<span class="ywk"> · '+wk+' new this week</span>':'')+'</div>'+
+    '<div class="ytt">'+esc(v.t)+'</div>'+   /* no "4d ago" line (owner, 20 Dec 2026): the room goes to the title; "New" still marks a fresh one */
     '</div>'+   /* no dots of its own: the stack's side dots show which video this is (one dot per video, grouped) */
     '<div class="ytd n'+D3.length+'">'+D3.map(card).reverse().join('')+'</div></div>'}
 

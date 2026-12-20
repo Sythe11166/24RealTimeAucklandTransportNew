@@ -163,7 +163,20 @@ const ICONS={
 const ic=(k,d)=>'<svg class="wi" viewBox="0 0 64 64" aria-hidden="true">'+ICONS[k](d?1:0)+'</svg>';
 const kind=c=>c===0?'sun':c<3?'part':c===3?'cloud':c<50?'fog':c<70?'rain':c<80?'snow':c<83?'rain':c<90?'snow':'storm';
 const LAB={sun:'Clear',part:'Partly cloudy',cloud:'Overcast',fog:'Fog',rain:'Rain',snow:'Snow',storm:'Thunderstorms'};
-const SKYD={sun:['#2f8cf5','#ffc561'],part:['#4a90d9','#e8b86a'],cloud:['#6c86a3','#a5b6c9'],fog:['#7b8896','#a3adb9'],rain:['#3f566c','#6a859d'],snow:['#6f93b8','#a9c6e0'],storm:['#262c3d','#4a5470']},SKYN={sun:['#070d24','#1d2f6b'],part:['#0a1230','#22346e'],cloud:['#131a28','#2a3550'],fog:['#1a2029','#323c4a'],rain:['#0a1320','#233a55'],snow:['#18243a','#3a5276'],storm:['#0a0c18','#2c2e55']};
+/* Card skies (owner picked A, 20 Dec 2026): one vertical gradient per condition in brand blues and nothing warm at the bottom;
+   partly cloudy's old sand (#e8b86a) turned to olive mud under the card-separation shade. Sunset is the one warm moment (skyFor) */
+const SKYD={sun:['#1B57B3','#4F90DC'],part:['#24508F','#5F88BD'],cloud:['#3E5470','#6A7F99'],fog:['#4A5A70','#76879C'],rain:['#1B3049','#38557A'],snow:['#3F6492','#7FA2C8'],storm:['#141C2E','#2E3A58']},
+  SKYN={sun:['#0B1426','#17295A'],part:['#0B1426','#1B2C58'],cloud:['#121A2A','#26324A'],fog:['#151C28','#2C3646'],rain:['#0A1320','#1F3450'],snow:['#16223A','#34507A'],storm:['#08090F','#232845']};
+/* the hour before sunset on a clear or partly cloudy day: gold at the bottom */
+function skyFor(k,day){const s=(day?SKYD:SKYN)[k]||SKYD.part;if(!day||(k!=='sun'&&k!=='part'))return s;
+  const ss=sunCalc()[1],m=nowMin();return ss-m>=0&&ss-m<=60?['#244A86','#C98F6A']:s}
+/* Strong wind (20 Dec 2026: the card said Rain on a day every forecast called windy and partly cloudy): sustained 30 km/h or gusts of 50 */
+const windy=c=>(c.wind_speed_10m||0)>=30||(c.wind_gusts_10m||0)>=50;
+/* The model's "now" code can be a light shower or drizzle while nothing is falling and nothing is due in the next hour;
+   then the sky is described by its cloud cover instead of calling it rain */
+function kindNow(c,m){const k=kind(c.weather_code),light=[51,53,56,61,80].includes(c.weather_code);if(k!=='rain'||!light)return k;
+  const next=((m&&m.precipitation)||[]).slice(0,4).reduce((a,b)=>a+(b||0),0);if((c.precipitation||0)>0||next>=.2)return k;
+  const cc=c.cloud_cover==null?60:c.cloud_cover;return cc<30?'sun':cc<75?'part':'cloud'}
 const DIRS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 
 /* ---------- weather pages: now, next 6 hours, 5 days ---------- */
@@ -174,7 +187,7 @@ function wxNext(w){const td=F5.format(new Date()),nh=Math.floor(nowMin()/60),H=(
   const r=H.find(wet);if(r)return {k:r.k==='storm'||r.k==='snow'?r.k:'rain',t:nm(r.k)+' from '+lab(r)};
   return {k:'sun',d:w.day,t:'Dry for the next day'}}
 const PG={
-  now:w=>{const n=wxNext(w);return '<div class="w2n"><div class="w2l"><div class="w2t"><span data-rk="t">'+w.t+'</span>°</div><div class="w2c">'+w.lab+asOf('weather')+'</div><div class="w2h">H '+w.hi+'° · L '+w.lo+'° · Feels '+w.fl+'°</div>'+
+  now:w=>{const n=wxNext(w);return '<div class="w2n"><div class="w2l"><div class="w2t"><span data-rk="t">'+w.t+'</span>°</div><div class="w2c">'+w.lab+asOf('weather')+'</div><div class="w2h">H '+w.hi+'° · L '+w.lo+'° · '+(w.wy?'Gusts '+w.gust+' km/h':'Feels '+w.fl+'°')+'</div>'+
     '<div class="w2x">'+ic(n.k,n.d==null?1:n.d)+'<span>'+esc(n.t)+'</span></div></div><div class="w2i">'+ic(w.kind,w.day)+'</div></div>'},
   hours:w=>{const H=[{l:'Now',k:w.kind,d:w.day,t:w.t,p:0}].concat(w.h).slice(0,5),t0=Math.max(...H.map(x=>x.t)),t1=Math.min(...H.map(x=>x.t)),sp=Math.max(t0-t1,6),mx=(t0+t1)/2+sp/2,
       y=x=>(30+(mx-x.t)/sp*50),n=H.length,pts=H.map((x,q)=>((q+.5)/n*1000).toFixed(1)+' '+y(x).toFixed(1));
@@ -193,9 +206,9 @@ const wxPages=()=>{const p=PGS.wx.map(x=>x[0]).filter(x=>pgOn('wx',x));return p.
 setItems('wx',wxPages());
 async function weather(){
   try{
-    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+WXL().lat+'&longitude='+WXL().lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,apparent_temperature,is_day,uv_index,pressure_msl,cloud_cover&daily=sunrise,weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max,wind_speed_10m_max&minutely_15=precipitation&forecast_minutely_15=16&timezone=Pacific%2FAuckland&forecast_days=6&wind_speed_unit=kmh');
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+WXL().lat+'&longitude='+WXL().lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,cloud_cover,is_day&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,apparent_temperature,is_day,uv_index,pressure_msl,cloud_cover&daily=sunrise,weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max,wind_speed_10m_max&minutely_15=precipitation&forecast_minutely_15=16&timezone=Pacific%2FAuckland&forecast_days=6&wind_speed_unit=kmh');
     if(!r.ok)throw new Error(r.status);
-    const j=await r.json(),c=j.current,k=kind(c.weather_code),h=j.hourly,d=j.daily;
+    const j=await r.json(),c=j.current,k=kindNow(c,j.minutely_15),h=j.hourly,d=j.daily,wy=windy(c);
     WX={kind:k,code:c.weather_code,day:c.is_day};
     let i=h.time.findIndex(t=>t>c.time);if(i<0)i=1;
     const idx=[0,1,2,3,4,5].map(n=>i+n).filter(n=>n<h.time.length);
@@ -206,10 +219,10 @@ async function weather(){
     const DD=d.time.map(dt=>{const Q=h.time.map((t,q)=>q).filter(q=>h.time[q].startsWith(dt)&&+h.time[q].slice(11,13)>=9&&+h.time[q].slice(11,13)<=16),av=a=>a&&Q.length?Q.reduce((s2,q)=>s2+(a[q]||0),0)/Q.length:0;
       return{d:dt,p:Q.length?Math.max(...Q.map(q=>h.precipitation_probability[q]||0)):100,hu:Math.round(av(h.relative_humidity_2m)),w:Math.round(av(h.wind_speed_10m)),cc:Math.round(av(h.cloud_cover)),
         hr:Q.concat(Q.length?[Q[Q.length-1]+1]:[]).filter(q=>q<h.time.length).map(q=>({hr:+h.time[q].slice(11,13),p:h.precipitation_probability[q]||0,hu:h.relative_humidity_2m?h.relative_humidity_2m[q]||0:60}))}});
-    IS.W={dd:DD,kind:k,day:c.is_day,t:Math.round(c.temperature_2m),fl:Math.round(c.apparent_temperature),hi:Math.round(d.temperature_2m_max[0]),lo:Math.round(d.temperature_2m_min[0]),lab:(k==='sun'&&!c.is_day)?'Clear night':LAB[k],hum:c.relative_humidity_2m,wind:Math.round(c.wind_speed_10m),deg:c.wind_direction_10m,dir:DIRS[Math.round(c.wind_direction_10m/22.5)%16],
+    IS.W={dd:DD,kind:k,day:c.is_day,t:Math.round(c.temperature_2m),fl:Math.round(c.apparent_temperature),hi:Math.round(d.temperature_2m_max[0]),lo:Math.round(d.temperature_2m_min[0]),lab:wy?(k==='rain'||k==='storm'||k==='snow'?LAB[k]+' and wind':'Windy'):(k==='sun'&&!c.is_day)?'Clear night':LAB[k],wy,gust:Math.round(c.wind_gusts_10m||0),hum:c.relative_humidity_2m,wind:Math.round(c.wind_speed_10m),deg:c.wind_direction_10m,dir:DIRS[Math.round(c.wind_direction_10m/22.5)%16],
       h:idx.map(n=>{const hr=+h.time[n].slice(11,13);return{l:(hr%12||12)+(hr<12?'am':'pm'),k:kind(h.weather_code[n]),d:h.is_day[n],t:Math.round(h.temperature_2m[n]),p:h.precipitation_probability[n]||0}}),d:dd,gmin,gsp:Math.max(1,gmax-gmin),uv:h.uv_index?Math.round(h.uv_index[Math.max(0,i-1)]):null,uvMax:d.uv_index_max?Math.round(d.uv_index_max[0]):null,pr:h.pressure_msl?Math.round(h.pressure_msl[Math.max(0,i-1)]):null,cc:h.cloud_cover?Math.round(h.cloud_cover[Math.max(0,i-1)]):null,pd:h.pressure_msl?h.pressure_msl[Math.max(0,i-1)]-h.pressure_msl[Math.max(0,i-4)]:0,tm:TM,m15:j.minutely_15&&j.minutely_15.time?j.minutely_15.time.map((t,q)=>({t:akTs(t),mm:+j.minutely_15.precipitation[q]||0})):null,
       hx:h.time.slice(Math.max(0,i-2),i+40).map((t,q)=>{const n=q+Math.max(0,i-2);return{d:t.slice(0,10),hr:+t.slice(11,13),p:h.precipitation_probability[n]||0,k:kind(h.weather_code[n]),c:h.weather_code[n],t:Math.round(h.temperature_2m[n]),w:h.wind_speed_10m?Math.round(h.wind_speed_10m[n]||0):0,fl:h.apparent_temperature?Math.round(h.apparent_temperature[n]):null,day:h.is_day?h.is_day[n]:null}})};
-    const sk=(c.is_day?SKYD:SKYN)[k];$('wx').style.setProperty('--c1',sk[0]);$('wx').style.setProperty('--c2',sk[1]);WX.sk=sk;
+    const sk=skyFor(k,c.is_day);$('wx').style.setProperty('--c1',sk[0]);$('wx').style.setProperty('--c2',sk[1]);WX.sk=sk;
     IS.werr='';srcOk('weather');if(typeof nowSoon==='function')nowSoon();if(RT.wx.items[0]==='err')setItems('wx',wxPages());paint('wx');const f=fxFor(c.weather_code);fxSet(f[0],f[1]);fxStart();skyBg();ilRefreshAll();wxNotify();tmRender();niteRender();niteSky();safe('Bus card',bNote);rsSync();
   }catch(e){srcBad('weather',e.message);IS.werr=e.message;if(!IS.W){RT.wx.s='';setItems('wx',['err']);ilRefresh()}}
 }
