@@ -77,3 +77,6 @@ Started 14 Dec 2026 under the working agreement (`docs/working-agreement.md`). E
 | ISS-067 | Valorant | Defect (fixed) | Owner: Sentinels' logo shown with rounded corners; it is a sharp square. `.nvli.p` (plate logos) had border-radius 22% | radius 0: logos keep their real shape |
 | ISS-068 | Bus card | Defect (pre-existing, open) | The compact bus card (stack showing, 461×135 at 1188×863) logs "a row still overflows at 423×97" for any minutes value; overflowing parts are one-line items 3–4 px taller than their line box (rt 37/34, pls 34/30). guard.py shows no visible clipping; same on main before today. Needs a look at svFit's overflow test vs glyph height | selftest.py reports it; marked known there |
 | ISS-069 | Tests | Defect (fixed) | selftest.py ran at a fixed 10 Dec while fixtures use today: the bus read "14611 min" | Test clock = the fixtures' day; bus redrawn with the test's own bus |
+
+## ISS-070 · Weather card reads muddy (open, design)
+- Evidence: real page at 1188×863, partly cloudy day: SKYD.part bottom #e8b86a under sepCards' shade renders olive brown (tests/tools/now_moments.py with WXSHOT=1 saves each weather page). Options on the canvas board "Weather card · ideas"; owner to choose.

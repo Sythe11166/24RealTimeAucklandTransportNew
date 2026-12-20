@@ -84,7 +84,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 full.py` | Full-page checks |
 | `python3 soak.py` | 24-hour fast-forward: errors, node counts |
 | `python3 leave_now.py`, `stack.py` | Leave now states; stack cards (YouTube etc.) screenshots |
-| `python3 now_moments.py [moment…]` | Now engine: each moment at a fake time, mocked AT + weather; prints moment/lead + clipping (`SIZES=1` for small iPads) |
+| `python3 now_moments.py [moment…]` | Now engine: each moment at a fake time, mocked AT + weather; prints moment/lead + clipping (`SIZES=1` for small iPads; `WXSHOT=1` saves each weather page as `wx_<moment>_<size>_<page>.png`) |
 | `python3 offline.py` | Real localhost server: sw.js installs, then the page loads with the network off |
 | `python3 net_watch.py` | Network watch with fake timetables for 8 days + a planned detour: changes found and merged across days, normal days learnt, stack card short/tall; must print `net watch ok` |
 | `python3 qa.py [ipad] [pocket]` | Quality bar audit: text under 15 px (iPad) / 12 px (Pocket), contrast under 4.5:1 (3:1 large) against a screenshot with all text hidden, tap targets under 44 pt; six iPad moments + Settings and every Pocket screen. Report in `$OUT/qa.json`. Pocket is at 0; iPad leftovers are mostly sampling noise on light tiles and the Valorant map pills (kept small on purpose: bigger overflows the 9-size guard) |
