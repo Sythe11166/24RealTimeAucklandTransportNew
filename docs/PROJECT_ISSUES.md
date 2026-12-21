@@ -87,3 +87,18 @@ Started 14 Dec 2026 under the working agreement (`docs/working-agreement.md`). E
 
 ## ISS-072 · Long get-off stop names lose words in the Off at tile (open, design)
 - Evidence: focus.py screens: "Customs Street West" shows as "Off at Customs" at 1188x863. Fits (no cut), but reads oddly. Owner to adjust on the tile board. The Tomorrow/Morning range bar is dropped at 1188x863 for room.
+
+## ISS-073 · Square-tile team logos (Sentinels) drawn huge and off centre on Your team (fixed 21 Dec 2026)
+- Owner, 21 Dec 2026: "the Sentinels team logo on the team page, it's huge and extremely not on centre".
+- Cause: `vgLogoBleed()` bleeds every logo off the card's top-left corner at ~card height. That suits a transparent mark; Sentinels' official file is a solid red square (`lc.p`), so it became a giant red block cut off by the corner. Its white V is transparent in the file, so it also read as a hole.
+- Fix: a `.p` logo sits whole, centred in the space left of the text, at most 62% of that height, white behind it (the real mark). Test: vpages.py `favtile` (the real file, copied to tests/fixtures/data/logos). Before/after checked by eye.
+- Same root cause elsewhere: none. The other logo places draw `.p` logos at their natural size (`.nvli.p`).
+
+## ISS-074 · Focus tiles repeated the card's big answer (fixed 21 Dec 2026)
+- Owner: "considering these are on the focus widgets why does one display what time to leave". The card's big answer already says the leave time; Your bus and Cancelled now show the bus (time at your stop) and the bus to take instead.
+
+## ISS-075 · New focus tiles had no motion (fixed 21 Dec 2026)
+- Audit against the 19 Dec motion rules (owner, 21 Dec): the focus tiles' numbers didn't roll and late/cancelled/disruption didn't pop; dock temperatures (Coming home, Next hours), humidity and stock prices jumped. All marked (`data-rk`/`data-pop`). Kept still on purpose: the sunset countdown and Spotify times (they change every minute/second; rolling them would mean constant motion).
+
+## ISS-076 · Fitters measured numbers mid-roll (fixed 21 Dec 2026)
+- Found by focus.py (Next buses in the `later`/`nooff` cases): a rolling number is narrower mid-roll than once it lands, so `wbFit` kept "+9 min" that then spilled past the tile. Root cause applies to every card that rolls numbers: `roll()` now refits the card it landed in (focus `wbFit`, bus `svFit`, Leave now `lvFit`, anything else `noCut`).

@@ -80,10 +80,10 @@ function wbFit(){document.querySelectorAll('.wb').forEach(w=>{if(!w.offsetParent
   if(L.scrollHeight>L.clientHeight+1)L.querySelectorAll('.opt').forEach(o=>hide(o,true));
   const lay=()=>{const V=T.filter(t=>!t.hasAttribute('hidden'));g.dataset.n=V.length;V.forEach((t,i)=>t.classList.toggle('wide',V.length===3&&i===2));return V};
   const over=e=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1;
-  const bad=t=>over(t)||[...t.querySelectorAll('.wbrow,.wbts,.wbhd,.wbnr,.wbrg,small,em,.wbbn>span,.wbol,.wbor,.wbos>span,.wbsign,.wf')].some(e=>!e.hasAttribute('hidden')&&e.scrollWidth>e.clientWidth+1)||[...t.querySelectorAll('.wbol')].some(e=>e.scrollHeight>e.clientHeight+1);
+  const bad=t=>over(t)||[...t.querySelectorAll('.wbrow,.wbts,.wbhd,.wbnr,.wbrg,.wbft,.wbfd,.wbbh,small,em,.wbbn>span,.wbol,.wbor,.wbos>span,.wbsign,.wf')].some(e=>!e.hasAttribute('hidden')&&e.scrollWidth>e.clientWidth+1)||[...t.querySelectorAll('.wbol')].some(e=>e.scrollHeight>e.clientHeight+1);
   let V=lay();
   for(let n=0;n<10;n++){V.forEach(t=>t.querySelectorAll('.wf').forEach(e=>typeof wordFit==='function'&&wordFit(e)));const B=V.filter(bad);if(!B.length)break;
-    let did=false;B.forEach(t=>{const O=[...t.querySelectorAll('.opt:not([hidden])')];if(!O.length)return;const r=O.find(o=>{const p=o.parentElement.closest('.wbnr,.wbhd,.wbrow');return p&&p.scrollWidth>p.clientWidth+1});hide(r||O[O.length-1],true);did=true});if(did)continue;   /* one optional part at a time, from the end */
+    let did=false;B.forEach(t=>{const O=[...t.querySelectorAll('.opt:not([hidden])')];if(!O.length)return;const r=O.find(o=>{const p=o.parentElement.closest('.wbnr,.wbhd,.wbrow,.wbft');return p&&p.scrollWidth>p.clientWidth+1});hide(r||O[O.length-1],true);did=true});if(did)continue;   /* one optional part at a time, from the end */
     B.forEach(t=>t.querySelectorAll('.wf2:not(.one)').forEach(o=>{o.classList.add('one');did=true}));if(did)continue;   /* a two-line name goes to one line (whole words drop) before a tile goes */
     if(V.length<=1)break;hide(V[V.length-1],true);V=lay()}})}
 const chip=(t,c)=>'<span class="nch'+(c?' '+c:'')+'">'+t+'</span>';
@@ -93,35 +93,58 @@ function nowWalkWx(){const w=IS.W;if(!w)return '';const hx=(w.hx||[]).slice(0,2)
    tiles on the right, each a small copy of a widget already on the dashboard (the Leave now tile, Your routes' stop line, the
    weather card with its own sky, Day off's paper for the bins, Your routes' red Cancelled label). Tiles come most important first;
    wbFit() hides a tile's optional lines, then drops tiles from the end, so 4, 3 or 2 always fit. ---------- */
-const wbTm=t=>esc(t).replace(/(am|pm)$/,'<i>$1</i>');
+const wbTm=(t,k)=>{const m=String(t).match(/^(.*?)(am|pm)$/);return k?(m?'<span data-rk="'+k+'">'+esc(m[1])+'</span><i>'+m[2]+'</i>':'<span data-rk="'+k+'">'+esc(t)+'</span>'):esc(t).replace(/(am|pm)$/,'<i>$1</i>')};   /* k: the digits roll when they change (mv) */
 const wbR=r=>'<span class="wbr">'+esc(r)+'</span>';
 const wbTile=(cls,inner,st)=>'<div class="wbt '+cls+'"'+(st?' style="'+st+'"':'')+'>'+inner+'</div>';
 const wbHd=(l,r)=>'<div class="wbhd">'+l+(r||'')+'</div>';
 /* the Leave now tile's journey band, small: home · walk dots · your stop · the ride in orange · work */
 const wbBand=go=>'<div class="wbband opt'+(go?' go':'')+'"><i class="h">'+TI.home+'</i><i class="wd"></i><i class="st"></i><i class="rd"></i><i class="k">'+TI.work+'</i></div>';
-function wbBus(b,go,late,lab){const st=b.live?(late?'<em class="wbst late opt">'+esc(late)+'</em>':'<em class="wbst ok opt">On time</em>'):'<em class="wbst opt">Timetable</em>';
-  return wbTile('t-bus',wbHd('<small>'+(lab||'Your bus')+'</small>',st)+'<div class="wbrow">'+wbR(b.route)+'<b class="wbv">'+wbTm(hmt(b.exp))+'</b></div>'+wbBand(go))}
+/* Focus tiles "A · Quiet" (owner picked 21 Dec 2026, after a round of widget research): Apple's own widget grammar. A small grey
+   label (and one status or glyph) on top, one big answer, one quiet line at the foot. White, lifted, one accent. The tiles never
+   repeat the card's big answer (the leave time): Your bus is the bus itself, when it reaches your stop. */
+const wbDest=b=>b&&b.head?shortHead(b.head):'';
+const wbFoot=(r,d,o)=>'<div class="wbft'+(o?' opt':'')+'">'+wbR(r)+(d?'<span class="wbfd opt">'+esc(d)+'</span>':'')+'</div>';
+const WBX='<span class="wbxg" aria-hidden="true" data-pop="cx"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E5243B"/><path d="M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>';
+const WBW='<span class="wbwg" aria-hidden="true" data-pop="al"><svg viewBox="0 0 20 20"><path d="M10 1.6c.6 0 1.1.3 1.4.8l7.6 13.4c.6 1.1-.2 2.4-1.4 2.4H2.4C1.2 18.2.4 16.9 1 15.8L8.6 2.4c.3-.5.8-.8 1.4-.8z" fill="#F5A300"/><path d="M10 6.6v5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.3" fill="#fff"/></svg></span>';
+function wbBus(b,go,late,lab){const st=b.live?(late?'<em class="wbst late opt" data-pop="late">'+esc(late)+'</em>':'<em class="wbst ok opt">On time</em>'):'<em class="wbst opt">Timetable</em>';
+  return wbTile('t-bus',wbHd('<small>'+(lab||'At stop')+'</small>',st)+'<b class="wbv'+(late?' late':'')+'">'+wbTm(hmt(b.exp),'bt')+'</b>'+wbFoot(b.route,wbDest(b)))}
 /* where you get off (owner, 21 Dec 2026: "mimic" Apple Maps' navigation widget): left = the arrival time and the stop on an
    AT-blue road sign; right = an inset panel with the ride as a vertical track (your stop at the bottom, the puck glowing there,
    the ride ahead filled in blue) and the numbers stacked beside it. Optional parts drop from the end: stops, then the panel. */
 function wbOff(name,t,n,ride,board,route){
-  const st=t?[ride?['<b>'+ride+'</b>','min']:null,n?['<b>'+n+'</b>','stops']:null].filter(Boolean):route?[['<b class="rt">'+esc(route)+'</b>','bus']]:[];   /* Going to: the time is already the card's big answer, so the panel carries the route */
+  const st=t?[ride?['<b data-rk="or">'+ride+'</b>','min']:null,n?['<b data-rk="os">'+n+'</b>','stops']:null].filter(Boolean):route?[['<b class="rt">'+esc(route)+'</b>','bus']]:[];   /* Going to: the time is already the card's big answer, so the panel carries the route */
   const panel=st.length?'<div class="wbor opt"><i class="trk"><i class="fill"></i><i class="puck"></i></i><div class="wbos">'+st.map((x,i)=>'<span'+(i?' class="opt"':'')+'>'+x[0]+'<em>'+x[1]+'</em></span>').join('')+'</div></div>':'';
-  return wbTile('t-off','<div class="wbol"><small>'+(t?'Off at':'Going to')+'</small>'+(t?'<b class="wbv">'+wbTm(t)+'</b>':'')+
+  return wbTile('t-off','<div class="wbol"><small>'+(t?'Off at':'Going to')+'</small>'+(t?'<b class="wbv">'+wbTm(t,'ot')+'</b>':'')+
     '<span class="wbsign"><span class="wf wf2">'+esc(name||'Your stop')+'</span></span></div>'+panel)}
 /* the next buses after yours: one row each, with how much later it is */
-function wbNext(L,base){return wbTile('t-then','<small>'+(L.length>1?'Next buses':'Then')+'</small><div class="wbnx">'+L.map((x,i)=>'<div class="wbnr'+(i?' opt':'')+'">'+wbR(x.route)+'<b>'+wbTm(x.t)+'</b>'+
-  (base!=null&&x.m!=null?'<em class="opt">+'+Math.max(1,x.m-base)+' min</em>':'')+'</div>').join('')+'</div>')}
+/* next buses in A: one bus = the A grammar (label + how much later, the time big, the route at the foot); two = a short list */
+function wbNext(L,base){const later=x=>base!=null&&x.m!=null?'+'+Math.max(1,x.m-base)+' min':'';
+  if(L.length===1){const x=L[0];return wbTile('t-then',wbHd('<small>Then</small>',later(x)?'<em class="wbst opt">'+later(x)+'</em>':'')+'<b class="wbv">'+wbTm(x.t,'n0')+'</b>'+wbFoot(x.route,''))}
+  return wbTile('t-then','<small>Next buses</small><div class="wbnx">'+L.map((x,i)=>'<div class="wbnr'+(i?' opt':'')+'">'+wbR(x.route)+'<b>'+wbTm(x.t,'n'+i)+'</b>'+
+  (later(x)?'<em class="opt">'+later(x)+'</em>':'')+'</div>').join('')+'</div>')}
 /* weather tiles = the Apple-style small weather widget: label left, icon right, the temperature, one line, then a mini chart
    (rain chance over the next hours, blue when likely) or the day's low–high range */
 function wbWx(lab,k,day,t,sub,o){o=o||{};const g=skyFor(k,day);
-  const bars=o.bars&&o.bars.length>=4?'<div class="wbbars opt">'+o.bars.map(p=>'<i'+(p>=50?' class="w"':'')+' style="--p:'+(Math.max(8,Math.min(100,p))/100).toFixed(2)+'"></i>').join('')+'</div>':'';
-  const rg=o.rg?'<div class="wbrg opt"><span>'+o.rg[0]+'°</span><i><b style="left:'+o.rg[2]+'%;right:'+o.rg[3]+'%"></b></i><span>'+o.rg[1]+'°</span></div>':'';
-  return wbTile('t-wx',wbHd('<small>'+lab+'</small>','<span class="wbwi">'+ic(k,day)+'</span>')+'<b class="wbv">'+t+'°</b>'+(sub?'<p class="wbts">'+esc(sub)+'</p>':'')+bars+rg,'--g1:'+g[0]+';--g2:'+g[1])}
+  /* no bars or range line (owner, 21 Dec 2026): label + icon, the temperature light and big, the condition at the foot */
+  return wbTile('t-wx',wbHd('<small>'+lab+'</small>','<span class="wbwi">'+ic(k,day)+'</span>')+'<b class="wbv"><span data-rk="w'+esc(lab)+'">'+t+'</span>°</b>'+(sub?'<p class="wbts">'+esc(sub)+'</p>':''),'--g1:'+g[0]+';--g2:'+g[1])}
 /* bins = Day off's paper, each bin standing in its own little bay with its name (like the AirPods battery widget) */
-function wbBins(bi){const L=bi.L.filter(x=>x.out);return wbTile('t-bins','<small>Bins out tonight</small><div class="wbbn">'+L.map(x=>'<span>'+binSvg(x,true)+'<em class="opt">'+esc(x.n)+'</em></span>').join('')+'</div>')}
-function wbCx(cx,b){return wbTile('t-cx',wbHd('<span class="wbcx">Cancelled</span>')+'<div class="wbrow">'+wbR(cx.route)+'<b class="wbv wbx">'+wbTm(hmt(cx.at))+'</b></div>'+(b?'<p class="wbts opt">Take the '+esc(b.route)+' instead</p>':''))}
-function wbAl(al){return wbTile('t-al',wbHd('<span class="wbdia"><b>!</b></span><small>Disruption</small>')+'<p class="wbat wf wf2">'+esc(String(al.h||'').split(':')[0].slice(0,90))+'</p>')}
+/* bins: "Tonight" with each bin's lid colour and symbol as a small disc, "Bins out" big, which bins at the foot */
+function wbBins(bi){const L=bi.L.filter(x=>x.out),nm=L.map(x=>x.n.split(' ')[0]),lst=nm.length>1?nm.slice(0,-1).join(', ')+', '+nm[nm.length-1].toLowerCase():nm[0]||'';
+  const disc=x=>'<svg class="wbbd" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="11" fill="'+x.lid+'"/><g transform="scale(.82)">'+BSYM[x.k]+'</g></svg>';
+  return wbTile('t-bins',wbHd('<small>Tonight</small>','<span class="wbbl">'+L.slice(0,3).map(disc).join('')+'</span>')+'<b class="wbbh">Bins out</b><p class="wbts opt">'+esc(lst)+'</p>')}
+/* cancelled: the card's big answer already says which bus is gone, so the tile leads with the one to take instead */
+function wbCx(cx,b){return b?wbTile('t-cx',wbHd('<small>Take instead</small>',WBX)+'<b class="wbv">'+wbTm(hmt(b.exp),'ct')+'</b>'+wbFoot(b.route,wbDest(b)))
+  :wbTile('t-cx',wbHd('<small>Cancelled</small>',WBX)+'<b class="wbv wbx">'+wbTm(hmt(cx.at))+'</b>'+wbFoot(cx.route,wbDest(cx)))}
+/* disruption: the kind (and when) on top, where in one calm line, your routes at the foot. Worded like Your routes' cards
+   (netItems: "Detour around Sandringham Rd", your routes only); the routes drop first when the line needs two rows */
+function wbAl(al){const want=String(cfg().routes||'').split(',').map(z=>z.trim().toUpperCase()).filter(Boolean),A=(IS.alAll||[]).find(x=>x.h===al.h);
+  const t=netAlText(al.h,A&&A.rt,want),pl=netPlace(t.rest),generic=!t.head||/^(detour|detours|stops? skipped|stop closed|stop closure|disruption|service (change|disruption)|notice)$/i.test(t.head);
+  /* the header already says the kind, so the line keeps only where: "Detoured via Ponsonby Road because of…" → "Via Ponsonby Rd" */
+  const cut=x=>{x=String(x||'').replace(/^(detoured|diverted|detour)\s+/i,'').replace(/[.;]\s.*$/,'').replace(/\s+(because|due to|while|for|until|from)\b.*$/i,'')
+    .replace(/\bRoad\b/g,'Rd').replace(/\bStreet\b/g,'St').replace(/\bAvenue\b/g,'Ave').trim();return x?x.charAt(0).toUpperCase()+x.slice(1):''};
+  const body=pl&&t.tag==='Detour'&&!/^(detour|via|around)/i.test(pl)?'Around '+pl:pl&&t.tag==='Stop closed'?pl+' skipped':cut(t.rest)||(generic?'On '+(t.rl||'your route'):t.head);
+  return wbTile('t-al',wbHd('<small>'+WBW+esc(t.tag)+'</small>','<em class="wbst opt">Now</em>')+'<p class="wbat wf wf2">'+esc(body.slice(0,80))+'</p>'+
+    (t.R.length?'<div class="wbft opt">'+t.R.map(wbR).join('')+'</div>':''))}
 const wbHrs=n=>{const w=IS.W,td=F5.format(new Date()),nh=Math.floor(nowMin()/60);return (w&&w.hx||[]).filter(x=>x.d>td||(x.d===td&&x.hr>=nh)).slice(0,n)};
 function wbWalk(){const w=IS.W;if(!w)return null;const hx=(w.hx||[]).slice(0,2),wet=hx.some(x=>x.p>=50)||/rain|storm/.test(w.kind),H=wbHrs(6);
   const r=H.find(x=>x.p>=50),hh=x=>((x.hr%12)||12)+(x.hr<12?'am':'pm');
@@ -138,7 +161,7 @@ function nowBusHtml(why){
   const sub=cx?['Your '+hmt(cx.at)+' '+esc(cx.route),'is cancelled','bad']:go?['Walk to '+sn,c.wm+' min walk','',TI.walk]:['Leave home '+hmt(b.exp-c.wm*60),'Walk to '+sn,'',TI.home];
   const ride=of?Math.round((of.at-b.exp)/60):0,off=of?wbOff(of.name||hd,hmt(of.at),of.n,ride>0&&ride<180?ride:0):hd?wbOff(hd,null,null,0,hmt(b.exp),b.route):null;
   const i=c.L.indexOf(b),NX=c.L.slice(i+1).filter(x=>x.route).slice(0,2).map(x=>({route:x.route,t:hmt(x.exp),m:Math.round(x.exp/60)})),nx=NX.length?wbNext(NX,Math.round(b.exp/60)):null;
-  const T=cx?[wbCx(cx,b),wbBus(b,go,late,'Instead'),off,wbWalk(),nx]:[wbBus(b,go,late),al?wbAl(al):off,al?off:null,nx,wbWalk()];
+  const T=cx?[wbCx(cx,b),off,wbWalk(),nx]:[wbBus(b,go,late),al?wbAl(al):off,al?off:null,nx,wbWalk()];
   return wbCard(go?'Leave now':'Leave in',hero,sub,T.filter(Boolean))}
 /* the trip line: [time, label, now?] per stop; two or three stops */
 function jLine(S){return '<div class="jline">'+S.filter(Boolean).map(x=>'<span'+(x[2]?' class="on"':'')+'><u></u><b>'+(x[0]||'&nbsp;')+'</b><em>'+x[1]+'</em></span>').join('')+'</div>'}

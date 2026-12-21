@@ -1976,3 +1976,24 @@ main[data-fv=bus] #bus[data-why],main[data-fv=bus] #bus[data-why=alert],main[dat
 .wbdia{flex:none;display:grid;place-items:center;width:22px;height:22px;margin:0 4px 0 2px;transform:rotate(45deg);border-radius:4px;background:#F9EA07;box-shadow:0 0 0 1.5px #03192E}
 .wbdia b{transform:rotate(-45deg);font:900 15px/1 var(--ft);color:#03192E}
 .wbat{margin-top:min(1.6cqh,.7cqw);font:600 max(16px,min(6cqh,2.6cqw))/1.25 var(--ft);color:#0B1426}
+/* Off at = Apple Maps' navigation widget (owner, 21 Dec 2026): dark tile, time + road sign left, the ride as a track right */
+.t-off{background:#0B1426;color:#fff;flex-direction:row;gap:min(2cqh,.9cqw);padding:min(2.4cqh,1.1cqw) min(2.4cqh,1.1cqw) min(2.4cqh,1.1cqw) min(4.2cqh,1.9cqw)}
+.wbol{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;padding:min(.9cqh,.4cqw) 0}
+.wbol>small{font:600 max(15px,min(5.3cqh,2.3cqw))/1.15 var(--ft);color:rgba(255,255,255,.66);white-space:nowrap}
+.wbol>.wbv{color:#fff;margin-top:min(.8cqh,.4cqw)}
+.wbsign{margin-top:auto;align-self:flex-start;max-width:100%;box-sizing:border-box;padding:.16em .5em .2em;border-radius:.42em;background:#0A7CBB;box-shadow:inset 0 0 0 2px #fff;
+  font:700 max(15px,min(5.2cqh,2.2cqw))/1.15 var(--ft);color:#fff}
+.wbsign .wf{display:block;white-space:normal;overflow:hidden}
+.wbsign.big{margin-top:auto;font-size:max(17px,min(6.6cqh,2.9cqw))}
+.wbor{flex:0 0 auto;min-width:0;display:flex;gap:max(11px,min(3.2cqh,1.4cqw));padding:min(2.6cqh,1.2cqw) min(2.6cqh,1.2cqw) min(2.6cqh,1.2cqw) max(12px,min(3.4cqh,1.5cqw));border-radius:min(4.6cqh,2cqw);background:rgba(255,255,255,.11)}
+.wbor .trk{position:relative;flex:none;width:6px;border-radius:3px;background:rgba(255,255,255,.2)}
+.wbor .fill{position:absolute;left:0;right:0;top:0;bottom:10px;border-radius:3px;background:linear-gradient(180deg,#9CC4FF,#0A7CBB)}
+.wbor .puck{position:absolute;left:50%;bottom:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#3B82D6;box-shadow:0 0 0 2px #fff,0 0 8px 2px rgba(59,130,214,.6)}
+.wbor .puck::after{content:"";position:absolute;left:3px;top:3px;border:4px solid transparent;border-top:0;border-bottom:6px solid #fff;margin-top:.5px}
+.wbos{display:flex;flex-direction:column;justify-content:space-around;align-items:center;gap:min(1cqh,.5cqw);min-width:0}
+.wbos>span{display:flex;flex-direction:column;align-items:center;min-width:0}
+.wbos b{font:600 max(20px,min(8.4cqh,3.6cqw))/1 var(--fd);font-variant-numeric:tabular-nums;white-space:nowrap}.wbos b i{font-size:max(15px,.55em);font-style:normal}
+.wbos em{font:600 15px/1.1 var(--ft);font-style:normal;color:rgba(255,255,255,.62);white-space:nowrap}
+.wbos>span[hidden]{display:none}
+.wbsign .wf.one{white-space:nowrap}
+.wbos b.rt{font:800 max(17px,min(6.6cqh,2.9cqw))/1 var(--ft)}

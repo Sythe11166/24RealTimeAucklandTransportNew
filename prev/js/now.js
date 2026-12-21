@@ -75,15 +75,16 @@ addEventListener('resize',()=>requestAnimationFrame(nowFit));
 function wbFit(){document.querySelectorAll('.wb').forEach(w=>{if(!w.offsetParent)return;
   const g=w.querySelector('.wbg'),T=[...g.children],L=w.querySelector('.wbl'),h=w.querySelector('.wbh');
   const hide=(e,on)=>e.toggleAttribute('hidden',on);   /* an attribute, not .hidden: SVG elements (the trip line) have no .hidden */
-  T.forEach(t=>{hide(t,false);t.querySelectorAll('.opt').forEach(o=>hide(o,false))});L.querySelectorAll('.opt').forEach(o=>hide(o,false));
+  T.forEach(t=>{hide(t,false);t.querySelectorAll('.opt').forEach(o=>hide(o,false));t.querySelectorAll('.wf2.one').forEach(o=>o.classList.remove('one'))});L.querySelectorAll('.opt').forEach(o=>hide(o,false));
   if(h){h.style.fontSize='';const f=parseFloat(getComputedStyle(h).fontSize);for(let k=.95;k>=.5&&(h.scrollWidth>h.clientWidth+1||L.scrollHeight>L.clientHeight+1);k-=.05)h.style.fontSize=f*k+'px'}
   if(L.scrollHeight>L.clientHeight+1)L.querySelectorAll('.opt').forEach(o=>hide(o,true));
   const lay=()=>{const V=T.filter(t=>!t.hasAttribute('hidden'));g.dataset.n=V.length;V.forEach((t,i)=>t.classList.toggle('wide',V.length===3&&i===2));return V};
   const over=e=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1;
-  const bad=t=>over(t)||[...t.querySelectorAll('.wbrow,.wbts,.wbhd,.wbnr,.wbrg,small,em,.wbbn>span')].some(e=>!e.hasAttribute('hidden')&&e.scrollWidth>e.clientWidth+1);
+  const bad=t=>over(t)||[...t.querySelectorAll('.wbrow,.wbts,.wbhd,.wbnr,.wbrg,small,em,.wbbn>span,.wbol,.wbor,.wbos>span,.wbsign,.wf')].some(e=>!e.hasAttribute('hidden')&&e.scrollWidth>e.clientWidth+1)||[...t.querySelectorAll('.wbol')].some(e=>e.scrollHeight>e.clientHeight+1);
   let V=lay();
   for(let n=0;n<10;n++){V.forEach(t=>t.querySelectorAll('.wf').forEach(e=>typeof wordFit==='function'&&wordFit(e)));const B=V.filter(bad);if(!B.length)break;
     let did=false;B.forEach(t=>{const O=[...t.querySelectorAll('.opt:not([hidden])')];if(!O.length)return;const r=O.find(o=>{const p=o.parentElement.closest('.wbnr,.wbhd,.wbrow');return p&&p.scrollWidth>p.clientWidth+1});hide(r||O[O.length-1],true);did=true});if(did)continue;   /* one optional part at a time, from the end */
+    B.forEach(t=>t.querySelectorAll('.wf2:not(.one)').forEach(o=>{o.classList.add('one');did=true}));if(did)continue;   /* a two-line name goes to one line (whole words drop) before a tile goes */
     if(V.length<=1)break;hide(V[V.length-1],true);V=lay()}})}
 const chip=(t,c)=>'<span class="nch'+(c?' '+c:'')+'">'+t+'</span>';
 function nowWalkWx(){const w=IS.W;if(!w)return '';const hx=(w.hx||[]).slice(0,2),wet=hx.some(x=>x.p>=50)||/rain|storm/.test(w.kind);
@@ -100,12 +101,14 @@ const wbHd=(l,r)=>'<div class="wbhd">'+l+(r||'')+'</div>';
 const wbBand=go=>'<div class="wbband opt'+(go?' go':'')+'"><i class="h">'+TI.home+'</i><i class="wd"></i><i class="st"></i><i class="rd"></i><i class="k">'+TI.work+'</i></div>';
 function wbBus(b,go,late,lab){const st=b.live?(late?'<em class="wbst late opt">'+esc(late)+'</em>':'<em class="wbst ok opt">On time</em>'):'<em class="wbst opt">Timetable</em>';
   return wbTile('t-bus',wbHd('<small>'+(lab||'Your bus')+'</small>',st)+'<div class="wbrow">'+wbR(b.route)+'<b class="wbv">'+wbTm(hmt(b.exp))+'</b></div>'+wbBand(go))}
-/* where you get off = Your routes' stop line, laid flat: your stop (ring) → the ride (AT blue) → the terminus bar */
-function wbOff(name,t,n,ride){const line='<div class="wbrt"><i class="st"></i><i class="ln"></i><i class="tm"></i></div>';
-  if(!t)return wbTile('t-off',wbHd('<small>Going to</small>')+'<div class="wbrow"><b class="wbv wbn wf">'+esc(name)+'</b></div>'+line);
-  /* the stop's name leads (whole words drop when it's long), the arrival time, the ride's length, the stop line along the bottom */
-  return wbTile('t-off',wbHd('<small><span class="wf">'+(name?'Off at '+esc(name):'Where you get off')+'</span></small>')+'<div class="wbrow"><b class="wbv">'+wbTm(t)+'</b>'+
-    (ride?'<em class="opt">'+ride+' min'+(n?' · '+n+' stops':'')+'</em>':n?'<em class="opt">'+n+' stops</em>':'')+'</div>'+line)}
+/* where you get off (owner, 21 Dec 2026: "mimic" Apple Maps' navigation widget): left = the arrival time and the stop on an
+   AT-blue road sign; right = an inset panel with the ride as a vertical track (your stop at the bottom, the puck glowing there,
+   the ride ahead filled in blue) and the numbers stacked beside it. Optional parts drop from the end: stops, then the panel. */
+function wbOff(name,t,n,ride,board,route){
+  const st=t?[ride?['<b>'+ride+'</b>','min']:null,n?['<b>'+n+'</b>','stops']:null].filter(Boolean):route?[['<b class="rt">'+esc(route)+'</b>','bus']]:[];   /* Going to: the time is already the card's big answer, so the panel carries the route */
+  const panel=st.length?'<div class="wbor opt"><i class="trk"><i class="fill"></i><i class="puck"></i></i><div class="wbos">'+st.map((x,i)=>'<span'+(i?' class="opt"':'')+'>'+x[0]+'<em>'+x[1]+'</em></span>').join('')+'</div></div>':'';
+  return wbTile('t-off','<div class="wbol"><small>'+(t?'Off at':'Going to')+'</small>'+(t?'<b class="wbv">'+wbTm(t)+'</b>':'')+
+    '<span class="wbsign"><span class="wf wf2">'+esc(name||'Your stop')+'</span></span></div>'+panel)}
 /* the next buses after yours: one row each, with how much later it is */
 function wbNext(L,base){return wbTile('t-then','<small>'+(L.length>1?'Next buses':'Then')+'</small><div class="wbnx">'+L.map((x,i)=>'<div class="wbnr'+(i?' opt':'')+'">'+wbR(x.route)+'<b>'+wbTm(x.t)+'</b>'+
   (base!=null&&x.m!=null?'<em class="opt">+'+Math.max(1,x.m-base)+' min</em>':'')+'</div>').join('')+'</div>')}
@@ -133,7 +136,7 @@ function nowBusHtml(why){
   const al=(IS.alerts||[]).find(a=>!a.ok&&!a.cx),of=offFor(b),hd=b.head?shortHead(b.head):'';
   const hero=go?'<b class="wbh go"><span data-pop="go">Go</span></b>':'<b class="wbh'+(lv<=2?' soon':'')+'"><span data-rk="lv">'+lv+'</span><i>min</i></b>';
   const sub=cx?['Your '+hmt(cx.at)+' '+esc(cx.route),'is cancelled','bad']:go?['Walk to '+sn,c.wm+' min walk','',TI.walk]:['Leave home '+hmt(b.exp-c.wm*60),'Walk to '+sn,'',TI.home];
-  const ride=of?Math.round((of.at-b.exp)/60):0,off=of?wbOff(of.name||hd,hmt(of.at),of.n,ride>0&&ride<180?ride:0):hd?wbOff(hd,null,null):null;
+  const ride=of?Math.round((of.at-b.exp)/60):0,off=of?wbOff(of.name||hd,hmt(of.at),of.n,ride>0&&ride<180?ride:0):hd?wbOff(hd,null,null,0,hmt(b.exp),b.route):null;
   const i=c.L.indexOf(b),NX=c.L.slice(i+1).filter(x=>x.route).slice(0,2).map(x=>({route:x.route,t:hmt(x.exp),m:Math.round(x.exp/60)})),nx=NX.length?wbNext(NX,Math.round(b.exp/60)):null;
   const T=cx?[wbCx(cx,b),wbBus(b,go,late,'Instead'),off,wbWalk(),nx]:[wbBus(b,go,late),al?wbAl(al):off,al?off:null,nx,wbWalk()];
   return wbCard(go?'Leave now':'Leave in',hero,sub,T.filter(Boolean))}
@@ -144,7 +147,7 @@ const shortHead=h=>{let x=String(h||'').replace(/\s+via\s+.*$/i,'').trim();const
 function nowTomHtml(){const t=NOW.tom,f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};
   const w=IS.W,am=nowMin()<120,tw=w&&(am?{hi:w.hi,lo:w.lo,txt:w.lab,pm:0,k:w.kind}:w.tm),wet=tw&&(/^Rain/.test(tw.txt)||tw.pm>=50),bi=binInfo&&binInfo();
   const td=nowTomDate(),dn=new Date(td+'T12:00:00').toLocaleDateString('en-NZ',{weekday:'long'}),sn=esc((stopPos&&stopPos.name)||'your stop');
-  const T=[t.b.head?wbOff(shortHead(t.b.head),null,null):null,t.n?wbNext([{route:t.n.route,t:f(t.n.m),m:t.n.m}],t.b.m):null,
+  const T=[t.b.head?wbOff(shortHead(t.b.head),null,null,0,f(t.b.m),t.b.route):null,t.n?wbNext([{route:t.n.route,t:f(t.n.m),m:t.n.m}],t.b.m):null,
     tw?wbWx('Morning',wet?'rain':(tw.k||'part'),1,tw.lo,wet?(tw.txt&&/^Rain/.test(tw.txt)?tw.txt:'Rain about'):'Dry',{rg:wbRange(tw.lo,tw.hi)}):null,
     bi&&bi.when==='tonight'?wbBins(bi):null];
   return wbCard('Tomorrow, leave at','<b class="wbh tm">'+wbTm(f(t.leave))+'</b>',[dn+' · '+esc(t.b.route)+' at '+f(t.b.m),'from '+sn],T.filter(Boolean))}

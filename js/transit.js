@@ -253,6 +253,18 @@ async function netCheck(force){const c=cfg();if(NWX.busy||!c.at||!c.stop||!stopP
   catch(e){D['network watch']='failed: '+e.message}finally{NWX.busy=0}}
 /* what network watch has to say, soonest first: planned alerts and timetable changes from today to a week out */
 /* items for the card and Pocket: title, one short detail, and the date as calendar-badge parts (b = band, n = number(s), tm = time) */
+/* one AT alert header in plain words (shared by Your routes' cards and the focus card's Disruption tile): its kind, your routes
+   in it (never AT's whole list), the part before ':' and the rest with the route list stripped */
+function netAlText(h,rt0,want){h=String(h||'').replace(/\s+/g,' ').trim();const i=h.indexOf(':');
+  const tidy=s2=>{s2=String(s2||'').replace(/^\s*(route|routes|services?)\s+[\w ,&]+?\s+(will|won't|are|is)\s+/i,(m0,a,b)=>b.toLowerCase()==='will'?'Will ':'').replace(/^will not /i,"Won't ").replace(/^will /i,'').trim();return s2?s2.charAt(0).toUpperCase()+s2.slice(1):''};
+  const tag=/detour|divert/i.test(h)?'Detour':/will not stop|stop (is )?closed|stop closure|not be served|stops? skipped/i.test(h)?'Stop closed':/cancel/i.test(h)?'Cancelled':/road ?works|construction/i.test(h)?'Roadworks':'Disruption';
+  const rt=(rt0||[]).map(z=>String(z).toUpperCase()),inH=[...new Set((h.match(/\b\d{1,3}[A-Z]{0,2}\b/g)||[]).map(z=>z.toUpperCase()))],all=[...new Set([...rt,...inH])];
+  const mine=all.filter(z=>want.includes(z)),R=(mine.length?mine:rt).slice(0,2),rl=R.join(' and ');
+  let head=i>0&&i<60?h.slice(0,i).trim():'',rest=i>0&&i<60?h.slice(i+1).trim():h;
+  const T='(?:(?:city|inner|outer|tamaki|airport|r)\\s?link|[\\w]{1,4})';   /* a route in AT's list: 24B, NX1, or a named one like R Link */
+  rest=rest.replace(new RegExp('^(bus\\s+)?(routes?|services?)\\s+('+T+'\\s*(,|&|and|\\/)\\s*)*'+T+'(\\s*\\.\\.\\.|…)?\\s*((-|–|:)\\s*)?','i'),'')
+    .replace(new RegExp('^(('+T.replace('|[\\w]{1,4}','')+')\\s*(,|&|and|\\/)?\\s*)+((-|–|:)\\s*)?','i'),'').replace(/^(-|–|:)\s*/,'');
+  return{tag,R,rl,head,rest:tidy(rest)}}
 function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const dd=ds=>{const k=Math.round((Date.parse(ds)-Date.parse(td))/864e5),d=new Date(ds+'T12:00:00Z');return{k,w:WD[d.getUTCDay()],n:d.getUTCDate(),m:MO[d.getUTCMonth()]}};
   const one=ds=>{const x=dd(ds);return x.k<=0?'Today':x.k===1?'Tomorrow':x.w+' '+x.n+' '+x.m};
@@ -265,15 +277,8 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
   const want=String(cfg().routes||'').split(',').map(z=>z.trim().toUpperCase()).filter(Boolean);
   /* alerts already on now for your routes or stop join the planned ones (15 Dec 2026: the trip line shows a detour that is on right now) */
   const now0=Date.now(),PL=[...(IS.alAll||[]).filter(a=>a.rel&&!NWX.plan.some(p=>p.h===a.h)).map(a=>({h:a.h,d:a.d,rt:a.rt,f:now0,live:1,ms:a.ms})),...NWX.plan];
-  PL.forEach(x=>{const d=new Date(x.f),ds=F5.format(d),tm=hmt(x.f/1000).replace(':00',''),h=String(x.h).replace(/\s+/g,' ').trim(),i=h.indexOf(':');
-    const tag=/detour|divert/i.test(h)?'Detour':/will not stop|stop (is )?closed|stop closure|not be served|stops? skipped/i.test(h)?'Stop closed':/cancel/i.test(h)?'Cancelled':/road ?works|construction/i.test(h)?'Roadworks':'Disruption';
-    const rt=(x.rt||[]).map(z=>String(z).toUpperCase()),inH=[...new Set((h.match(/\b\d{1,3}[A-Z]{0,2}\b/g)||[]).map(z=>z.toUpperCase()))],all=[...new Set([...rt,...inH])];
-    const mine=all.filter(z=>want.includes(z)),R=(mine.length?mine:rt).slice(0,2),rl=R.join(' and ');
-    let head=i>0&&i<60?h.slice(0,i).trim():'',rest=i>0&&i<60?h.slice(i+1).trim():h;
-    const T='(?:(?:city|inner|outer|tamaki|airport|r)\\s?link|[\\w]{1,4})';   /* a route in AT's list: 24B, NX1, or a named one like R Link */
-    rest=rest.replace(new RegExp('^(bus\\s+)?(routes?|services?)\\s+('+T+'\\s*(,|&|and|\\/)\\s*)*'+T+'(\\s*\\.\\.\\.|…)?\\s*((-|–|:)\\s*)?','i'),'')
-      .replace(new RegExp('^(('+T.replace('|[\\w]{1,4}','')+')\\s*(,|&|and|\\/)?\\s*)+((-|–|:)\\s*)?','i'),'').replace(/^(-|–|:)\s*/,'');
-    rest=tidy(rest);
+  PL.forEach(x=>{const d=new Date(x.f),ds=F5.format(d),tm=hmt(x.f/1000).replace(':00',''),h=String(x.h).replace(/\s+/g,' ').trim();
+    const{tag,R,rl,head,rest}=netAlText(h,x.rt,want);
     const generic=!head||/^(detour|detours|stops? skipped|stop closed|stop closure|disruption|service (change|disruption)|cancell?ations?|road ?works|planned works|notice)$/i.test(head);
     const ti=generic?(head||tag)+(rl?' on '+rl:''):head;   /* never cut with '…': the card fits the whole title */
     const xx=rest||(generic?'':'Affects '+rl);
