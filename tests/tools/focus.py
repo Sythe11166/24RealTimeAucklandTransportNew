@@ -12,6 +12,7 @@ AT=G['AT'];NZ=G['NZ'];wxm=G['wxm'];base_resp=G['base_resp'];FRD={f[0]:f for f in
 OUT=os.path.join(os.environ.get('OUT','/tmp/glance-shots'),'focus');os.makedirs(OUT,exist_ok=True)
 SIZES=[('L11',1112,834),('L13',1366,1024),('L10',1080,810),('mini',1133,744),('L11M',1180,820),('L13w',1188,863)]
 if os.environ.get('ONLYW'):SIZES=[('L13w',1188,863)]
+if os.environ.get('ONLY'):SIZES=[x for x in SIZES if x[0]==os.environ['ONLY']]
 LONGSTOP="stopPos.name='Great North Road opposite Countdown Grey Lynn';"
 LONGOFF="OFF.name='Customs Street West opposite Commercial Bay';"
 LONGHEAD="(IS.busAll||[]).forEach(b=>b.head='New Lynn To Wynyard Quarter Via Sandringham Road And Dominion Road');"
@@ -40,6 +41,7 @@ AUDIT=r"""()=>{const w=document.querySelector('main[data-fv] .nfv .wb');if(!w||!
  if(T.length===3&&!T[2].classList.contains('wide'))P.push('third tile not wide');
  if(T.length>4)P.push('more than 4 tiles');
  return {n:T.length,cand,P,tiles:T.map(t=>t.className.replace('wbt ','').replace(' wide','')+(t.classList.contains('wide')?'*':''))}}"""
+if os.environ.get('DBG'):AUDIT=AUDIT.replace('return {n:T.length','return {dbg:(()=>{const t=w.querySelector(".t-off");if(!t)return 0;const r=t.getBoundingClientRect(),g=t.querySelector(".wbsign").getBoundingClientRect(),l=t.querySelector(".wbol");return [r.top,r.bottom,g.top,g.bottom,t.clientHeight,t.scrollHeight,l.clientHeight,l.scrollHeight,getComputedStyle(t).paddingBottom,t.className,t.querySelector(".wf").className]})(),n:T.length')
 TL=[]
 async def main():
   bad=[];rows=[]
@@ -77,7 +79,7 @@ async def main():
           await pg.wait_for_timeout(700)
           a=await pg.evaluate(AUDIT);cut=[c for c in await pg.evaluate(TRUNC) if '#bus' in c or '#wx' in c or 'wb' in c]
           P=(a.get('P') or [])+([a['err']] if a.get('err') else [])+cut+errs[-1:]
-          rows.append((name,cn,o,a.get('n'),a.get('cand'),a.get('tiles')))
+          rows.append((name,cn,o,a.get('n'),a.get('cand'),a.get('tiles'),a.get('dbg','')))
           if P:bad.append((name,cn,o,P[:4]))
           if o=='L13w':
             bb=await pg.evaluate("()=>{const s=document.querySelector('main[data-fv] .nfv .wb');if(!s)return null;const r=s.closest('section').getBoundingClientRect();return [r.x,r.y,r.width,r.height]}")
