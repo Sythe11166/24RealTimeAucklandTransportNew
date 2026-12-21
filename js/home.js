@@ -72,11 +72,11 @@ function tlHome(){const W=IS.W,e=$('tlv');e.classList.add('alt');e.classList.rem
   const nb=W.hx.filter(y=>y.d===td&&y.hr>=Math.floor(b/60)-1&&y.hr<=Math.floor(b/60)+1),pm=Math.max(0,...nb.map(y=>y.p));
   const t=(Math.floor(b/60)%12||12)+(b%60?':'+String(b%60).padStart(2,'0'):'')+(b<720?'am':'pm');
   const sub=pm>=60?'Rain likely, take a jacket':pm>=30?'Chance of showers':'Dry';
-  tlSet('tlv',tlHd('Coming home',TI.home)+'<div class="alh"><b>'+x.t+'°</b>'+ic(x.k,1)+'</div><div class="als">'+t+' · '+sub+'</div>')}
+  tlSet('tlv',tlHd('Coming home',TI.home)+'<div class="alh"><b><span data-rk="ch">'+x.t+'</span>°</b>'+ic(x.k,1)+'</div><div class="als">'+t+' · '+sub+'</div>')}
 function tlHours(){const W=IS.W,e=$('trn');e.classList.add('alt');e.classList.remove('lt','maybe');
   const H=(W&&W.h||[]).slice(1,5);if(!H.length){tlSet('trn',tlHd('Next hours')+ES('load','Waiting for the forecast'));return}
   const sx=l=>(/(am|pm)$/.exec(l)||[])[1],L=H.map((x,i)=>i&&sx(x.l)===sx(H[i-1].l)?String(x.l).replace(/(am|pm)$/,''):x.l);   // "7pm 8 9 10": four "10pm"s don't fit the tile
-  tlSet('trn',tlHd('Next hours')+'<div class="alr">'+H.map((x,i)=>'<span><em>'+L[i]+'</em>'+ic(x.k,x.d)+'<b>'+x.t+'°</b></span>').join('')+'</div>')}
+  tlSet('trn',tlHd('Next hours')+'<div class="alr">'+H.map((x,i)=>'<span><em>'+L[i]+'</em>'+ic(x.k,x.d)+'<b><span data-rk="h'+i+'">'+x.t+'</span>°</b></span>').join('')+'</div>')}
 function tlLeave(){
   const da=dockAlt();if(da==='home'){tlHome();return}if(da==='nite'){tlNite();return}$('tlv').classList.remove('alt','nite');
   const L=(IS.busAll||IS.bus||[]).filter(Boolean),wm=walkMin(),b=L.find(x=>x.mins-wm>=0),sn=esc((stopPos&&stopPos.name)||('Stop '+(cfg().stop||'')));
@@ -121,7 +121,7 @@ function tlStock(){const e=$('tsk');
   if(e)e.classList.toggle('dn',cur.q.d<0);
   tlSet('tsk',L.map((x,i)=>{const q=x.q,up=q.d>=0,a=TL.sl[x.s],pts=a&&a.c&&a.c.length>1?a.c:null,p=q.c.toFixed(2).split('.');
     return '<div class="sk'+(x===cur?' on':'')+'" data-d="'+(up?'up':'dn')+'"><div class="skh"><b class="sktk">'+esc(x.s)+'</b><span class="skn">'+esc(SKN[x.s]||x.s)+'<small>'+stt+'</small></span></div>'+
-      '<div class="skm"><span class="skp">$'+p[0]+'<small>.'+p[1]+'</small></span><span class="skc '+(up?'up':'dn')+'"><em>'+(up?'+':'−')+'$'+Math.abs(q.d).toFixed(2)+'</em><em>'+(up?'▲ ':'▼ ')+Math.abs(q.dp).toFixed(2)+'%</em></span></div>'+
+      '<div class="skm"><span class="skp">$<span data-rk="p'+esc(x.s)+'">'+p[0]+'</span><small data-rk="c'+esc(x.s)+'">.'+p[1]+'</small></span><span class="skc '+(up?'up':'dn')+'"><em>'+(up?'+':'−')+'$'+Math.abs(q.d).toFixed(2)+'</em><em>'+(up?'▲ ':'▼ ')+Math.abs(q.dp).toFixed(2)+'%</em></span></div>'+
       (pts?skLine(pts,a.pc||q.pc,up):skRange(q))+'</div>'}).join(''));
   /* a narrow tile: the status line keeps "Open"/"Closed" and drops the "4m ago" rather than being cut off (user's 1188 wide window) */
   requestAnimationFrame(()=>{const t=$('tsk');if(t)t.querySelectorAll('.skn small').forEach(m=>{if(m.scrollWidth>m.clientWidth+1)m.textContent=sto?'A'+sto.slice(1):IS.mk.open?'Open':'Closed'})})}
@@ -132,7 +132,7 @@ function tlHum(){const W=IS.W;if(!W){tlSet('thm',tlHd('Humidity')+(IS.werr?ES('o
   $('thm').style.setProperty('--hb',lv[3]);
   const wave=(o,a)=>'M'+(-100+o)+' '+y+' '+[0,1,2,3,4,5,6,7,8,9,10,11].map(k=>'q12.5 '+(k%2?a:-a)+' 25 0').join(' ')+' V100 H-100Z';
   tlSet('thm','<svg class="hmw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="hw1" d="'+wave(6,3.6)+'" fill="'+lv[2]+'" opacity=".55"/><path class="hw2" d="'+wave(-6,2.8)+'" fill="'+lv[1]+'"/></svg>'+
-    tlHd('Humidity')+'<div class="hms">'+lv[0]+'</div><div class="hmv" style="--ac:'+lv[1]+'"><i>'+TI.drop+'</i>'+h+'<small>%</small></div>')}
+    tlHd('Humidity')+'<div class="hms">'+lv[0]+'</div><div class="hmv" style="--ac:'+lv[1]+'"><i>'+TI.drop+'</i><span data-rk="hm">'+h+'</span><small>%</small></div>')}
 /* Rain: 15-minute bars for the next 3 hours, with a plain sentence on top */
 function tlRain(){if(dockAlt()==='hours'){tlHours();return}$('trn').classList.remove('alt');const W=IS.W,e=$('trn');if(!W){tlSet('trn',tlHd('Rain',TI.rain)+(IS.werr?ES('off','Unavailable'):ES('load','Loading')));return}
   const now=Date.now(),q0=Math.floor(now/9e5)*9e5;let B=null,prob=false;

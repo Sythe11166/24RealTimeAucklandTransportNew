@@ -42,7 +42,10 @@ function vgLogoBleed(g,pl){const v=$('vg');let L=$('vgpl');if(!L){L=document.cre
   if(!pl||!g.isConnected||TK.on||g.classList.contains('nolg')){if(L.innerHTML)L.innerHTML='';return}
   const C=v.getBoundingClientRect(),c=g.querySelector('.nvpc');if(!c){L.innerHTML='';return}const d=$('vgd'),dt=d&&d.offsetParent&&d.innerText.trim()?d.getBoundingClientRect().top-C.top-6:C.height*1.06,R=c.getBoundingClientRect().left-C.left-24,h=dt+C.height*.06,w=R*1.3;   /* stops above the page names along the bottom */
   const k=pl.innerHTML;if(L.dataset.k!==k){L.dataset.k=k;L.innerHTML=k}const lg=L.firstElementChild;if(!lg)return;
-  Object.assign(lg.style,{left:(R-w)+'px',top:(-C.height*.06)+'px',width:w+'px',height:h+'px'})}
+  /* a logo on its own square (Sentinels: lc.p) is a tile, not a mark: blown up and bled off the corner it read as a huge off-centre block
+     (owner, 21 Dec 2026), so it sits whole, centred in the space left of the text, at most 62% of that height */
+  if(lg.querySelector('img.p')){const s=Math.round(Math.min(R*.74,dt*.62));L.classList.add('tile');Object.assign(lg.style,{left:Math.round((R-s)/2+6)+'px',top:Math.round((dt-s)/2)+'px',width:s+'px',height:s+'px'});return}
+  L.classList.remove('tile');Object.assign(lg.style,{left:(R-w)+'px',top:(-C.height*.06)+'px',width:w+'px',height:h+'px'})}
 /* a team name that won't fit its two lines drops the filler words first ("KRÜ Esports Academy" → "KRÜ Academy"), then a single long
    word may break across the two lines ("Gesichten|hausen") rather than end in "…" (owner, 14 Dec 2026: text conflicts on the card) */
 function vgNames(){document.querySelectorAll('#vg .nvtm small').forEach(e=>{if(!e.offsetParent)return;if(e.dataset.full)e.textContent=e.dataset.full;e.style.overflowWrap='';

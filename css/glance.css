@@ -1997,3 +1997,30 @@ main[data-fv=bus] #bus[data-why],main[data-fv=bus] #bus[data-why=alert],main[dat
 .wbos>span[hidden]{display:none}
 .wbsign .wf.one{white-space:nowrap}
 .wbos b.rt{font:800 max(17px,min(6.6cqh,2.9cqw))/1 var(--ft)}
+#vgpl.tile .nvlg img{border-radius:0;background:#fff;filter:drop-shadow(0 .4em 1em rgba(0,0,0,.45))}   /* square-tile logos sit whole (vgLogoBleed) */
+/* ── Focus tiles "A · Quiet" (owner picked 21 Dec 2026): Apple's widget grammar. Grey label + one status or glyph on top, one big
+   answer, one quiet line at the foot. White and lifted (weather keeps its own sky); one accent per tile. ── */
+.t-bus,.t-cx,.t-al,.t-bins{background:#fff;box-shadow:0 3px 14px rgba(11,20,38,.10),0 0 0 1px rgba(11,20,38,.05)}
+.t-bus>.wbv,.t-cx>.wbv{margin-top:min(.6cqh,.3cqw);font-size:max(24px,min(11.4cqh,5cqw))}
+.wbv.late{color:var(--ember-800)}
+.wbft{flex:none;margin-top:auto;display:flex;align-items:center;gap:.4em;min-width:0;overflow:hidden}
+.wbfd{min-width:0;font:600 max(15px,min(5.3cqh,2.3cqw))/1.15 var(--ft);color:#0B1426;white-space:nowrap;overflow:hidden}
+.wbxg,.wbwg{flex:none;display:block;width:max(17px,1.15em);height:max(17px,1.15em)}.wbxg svg,.wbwg svg{display:block;width:100%;height:100%}
+.t-cx .wbx{color:#8A93A3;text-decoration:line-through;text-decoration-color:#C8102E;text-decoration-thickness:3px}
+/* disruption */
+.t-al .wbhd>small{display:flex;align-items:center;gap:.35em;color:#8A5200;font-weight:700}
+.t-al .wbat{margin-top:auto;font:700 max(16px,min(6.2cqh,2.7cqw))/1.2 var(--ft);color:#0B1426}
+.t-al .wbat.wf2:not(.one){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.t-al .wbft{margin-top:min(1.1cqh,.5cqw)}
+/* weather: the condition sits at the foot */
+.t-wx>.wbv{font-weight:300;font-size:max(26px,min(12.6cqh,5.5cqw));letter-spacing:-.02em}
+.t-wx .wbts{margin-top:auto}
+/* bins */
+.t-bins{background:#fff}
+.wbbl{flex:none;display:flex;gap:4px}.wbbd{display:block;width:max(20px,min(7.4cqh,3.2cqw));height:max(20px,min(7.4cqh,3.2cqw))}
+.wbbh{flex:none;margin-top:min(.6cqh,.3cqw);font:700 max(20px,min(9.4cqh,4.1cqw))/1.05 var(--fd);letter-spacing:-.01em;color:#0B1426;white-space:nowrap}
+.t-bins .wbts{color:#0B1426}
+.t-al .wbhd{justify-content:space-between}
+.t-then{background:#fff;box-shadow:0 3px 14px rgba(11,20,38,.10),0 0 0 1px rgba(11,20,38,.05)}
+.t-then>.wbv{margin-top:min(.6cqh,.3cqw);font-size:max(24px,min(11.4cqh,5cqw))}
+.t-then .wbnx{justify-content:flex-end;gap:min(1.6cqh,.7cqw)}

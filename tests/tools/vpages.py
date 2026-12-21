@@ -27,6 +27,7 @@ CASES=[
  ('favold',v(results=[RES,mt(9,a='Sentinels',b='G2 Esports',sa="1",sb="2",ts=NOW-53*H,ev='Red Bull Home Ground 2026')]),'Sentinels'),
  ('favnone',v(upcoming=[mt(10)],results=[RES]),'Sentinels'),
  ('favteam',(lambda j:(j['teams'].__setitem__('Sentinels',{'rs':[{'o':'G2 Esports','s':'1–2','w':0,'d':'2026-12-13'},{'o':'FNATIC','s':'2–0','w':1}],'rk':{'n':4,'rg':'North America','w':30,'l':12}}),j)[1])(v(upcoming=[mt(11)],results=[RES])),'Sentinels'),
+ ('favtile',(lambda j:(j['logos'].__setitem__('Sentinels','https://owcdn.net/img/62875027c8e06.png'),j['lc'].__setitem__('Sentinels',{'u':'https://owcdn.net/img/62875027c8e06.png','f':'data/logos/0ced63cf2e05.png','v':2,'p':1}),j['teams'].__setitem__('Sentinels',{'rs':[{'o':'FNATIC','s':'1–2','w':0,'d':'2026-12-20'},{'o':'LOUD','s':'2–1','w':1}],'rk':{'n':15,'rg':'North America','w':5,'l':4}}),j)[3])(v(upcoming=[mt(11)],results=[RES])),'Sentinels'),
  ('favlive',v(live=[dict(LIVE,a='Sharper Esports')],results=[RES]),'Sharper Esports'),
 ]
 async def main():
@@ -82,7 +83,7 @@ async def main():
         on=await pg.evaluate("()=>TK.on");print('favourite live opens wide by itself',on)
         if not on:probs.append('favourite live match did not open the wide view')
         await pg.screenshot(path=f'{OUT}/vp_favlive_full.png')
-      if name in('favnone','favteam'):
+      if name in('favnone','favteam','favtile'):
         y=await pg.evaluate("()=>VG.all.filter(p=>p.t==='y').map(p=>p.d.map(t=>t.n))");print('team pages',y)
         if not y:probs.append('favourite with no matches has no team page')
       if name=='favold':
