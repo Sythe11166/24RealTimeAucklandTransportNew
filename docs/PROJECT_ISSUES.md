@@ -84,3 +84,6 @@ Started 14 Dec 2026 under the working agreement (`docs/working-agreement.md`). E
 
 ## ISS-071 · Card said "Rain" on a windy, mostly dry day (fixed 20 Dec 2026)
 - Evidence: owner's report; WeatherWatch for Sun 20 Dec: windy and partly cloudy, isolated shower possible, 20% chance, trace. Root cause: the card took Open-Meteo's current weather code (a light-shower code) at face value and had no wind condition. Fix: `kindNow` + `windy` (sky.js). Place checked: WXL() uses Settings › Widgets › Weather for, else the stop's area once the stop loads (it refetches then), else central Auckland; logic correct. Not seen on the iPad.
+
+## ISS-072 · Long get-off stop names lose words in the Off at tile (open, design)
+- Evidence: focus.py screens: "Customs Street West" shows as "Off at Customs" at 1188x863. Fits (no cut), but reads oddly. Owner to adjust on the tile board. The Tomorrow/Morning range bar is dropped at 1188x863 for room.
