@@ -1891,3 +1891,88 @@ main>section.g#tmo.sg{background:linear-gradient(140deg,rgba(255,255,255,.3),rgb
   #tmo .stc.mail .mlc{padding-bottom:8px}
   #tmo .stc.mail .mlp{display:block}
 }
+/* ---------- Focus cards W-B (owner picked 21 Dec 2026): white card, big answer left, up to four tiles borrowed from other widgets ---------- */
+main[data-fv=bus] #bus,main[data-fv=wx] #wx{--c1:#fff;--c2:#fff;background:#fff!important;color:#0B1426}
+main[data-fv=bus] #bus[data-why],main[data-fv=bus] #bus[data-why=alert],main[data-fv=bus] #bus[data-why=tom]{--c1:#fff;--c2:#fff}
+.nfv:has(>.wb){padding:min(6cqh,3cqw) min(6cqh,3.2cqw);gap:0}
+.wb{flex:1;min-height:0;width:100%;display:flex;gap:min(5.4cqh,2.6cqw)}
+.wbl{flex:0 0 35%;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.wbl>small{font:600 max(15px,min(6cqh,2.6cqw))/1.2 var(--ft);color:#5B6472;white-space:nowrap}
+.wbh{display:block;margin-top:min(3cqh,1.4cqw);font:600 min(42cqh,19cqw)/.9 var(--fd);letter-spacing:-.02em;color:#0B1426;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wbh i{font:600 .4em/1 var(--fd);font-style:normal;margin-left:.08em;letter-spacing:0}
+.wbh.go,.wbh.soon{color:var(--ember)}   /* on white the "now" orange is ember: #FF8A00 is 2.3:1 on white */
+.wbh.tm{font-size:min(30cqh,13cqw)}
+.wbh.txt{font-size:min(18cqh,7.6cqw);line-height:1.02;white-space:nowrap}
+.wbs{margin-top:auto;padding-top:min(2cqh,1cqw);font:600 max(16px,min(6.4cqh,2.8cqw))/1.3 var(--ft);color:#0B1426}
+.wbs>span{display:block;color:#5B6472;white-space:nowrap}.wbs>span.wbic{display:inline-block;white-space:normal}.wbs>span.bad{color:#C8102E;font-weight:700}.wbs [hidden]{display:none}
+.wbg{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:min(3.6cqh,1.6cqw)}
+.wbg[data-n="2"]{grid-template-rows:1fr}.wbg[data-n="1"]{grid-template-columns:1fr;grid-template-rows:1fr}
+.wbg>.wide{grid-column:1/-1}.wbg>[hidden]{display:none!important}
+.wbt{position:relative;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;border-radius:min(6.2cqh,2.8cqw);background:#F1F4F9;color:#0B1426;
+  padding:min(3.3cqh,1.6cqw) min(4.4cqh,2cqw)}
+.wbt>small{flex:none;font:600 max(15px,min(5.3cqh,2.3cqw))/1.15 var(--ft);color:#5B6472;white-space:nowrap;overflow:hidden}
+.wbrow{display:flex;align-items:center;gap:min(2.4cqh,1.1cqw);margin-top:min(1.2cqh,.6cqw);min-width:0;overflow:hidden;flex:none}
+.wbv{font:600 max(22px,min(10cqh,4.4cqw))/1.08 var(--fd);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wbv i{font:600 max(15px,.55em)/1 var(--fd);font-style:normal;margin-left:.04em}
+.wbv.wbn{font-size:max(19px,min(8cqh,3.4cqw));overflow:hidden}
+.wbr{flex:none;padding:.16em .42em;border-radius:.34em;background:#0A7CBB;color:#fff;font:800 max(15px,min(5.8cqh,2.5cqw))/1.1 var(--ft)}
+.wbts{margin-top:auto;padding-top:min(.8cqh,.4cqw);flex:none;font:600 max(15px,min(5.2cqh,2.3cqw))/1.2 var(--ft);color:#5B6472;white-space:nowrap;overflow:hidden}
+.wbts.late{color:var(--ember-800)}.wbts .wf{display:block;white-space:nowrap}.wbt [hidden]{display:none!important}
+/* tile header: label left, a status or icon right */
+.wbhd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:.5em;min-width:0;overflow:hidden}
+.wbhd>small{flex:0 1 auto;min-width:0;font:600 max(15px,min(5.3cqh,2.3cqw))/1.15 var(--ft);color:#5B6472;white-space:nowrap}.wbhd .wf{display:block;white-space:nowrap;overflow:hidden}
+.wbst{flex:none;font:700 max(15px,min(5cqh,2.2cqw))/1 var(--ft);font-style:normal;color:#5B6472;white-space:nowrap}
+.wbst.ok{color:#1E7B34}.wbst.late{color:var(--ember-800)}.wbst.blue{color:#0A6CA6}
+.wbic{display:inline-block;width:1.05em;height:1.05em;margin-right:.3em;vertical-align:-.15em;color:var(--ember)}.wbic svg{width:100%;height:100%;display:block}
+/* Your bus = the Leave now dock tile: white, lifted, the journey band along the bottom */
+.t-bus{background:#fff;box-shadow:0 3px 14px rgba(11,20,38,.10),0 0 0 1px rgba(11,20,38,.05)}
+.wbband{flex:none;margin-top:auto;display:flex;align-items:center;gap:min(1.4cqh,.6cqw);height:max(20px,min(8cqh,3.4cqw));color:#4A5363}
+.wbband>i{display:block;flex:none}
+.wbband .h,.wbband .k{width:max(18px,min(7cqh,3cqw));height:max(18px,min(7cqh,3cqw))}.wbband svg{width:100%;height:100%;display:block;stroke-width:2.3}
+.wbband .k{color:var(--ember)}.wbband.go .h{color:var(--ember)}
+.wbband .wd{flex:1;height:6px;background:radial-gradient(circle,#9AA3B1 1.7px,transparent 2.2px) 0 50%/8px 6px repeat-x}
+.wbband .st{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--ember)}
+.wbband .rd{flex:1.6;height:4px;border-radius:2px;background:var(--ember)}
+/* where you get off = Your routes' AT-blue stop line, laid flat, ring → ride → terminus bar */
+.t-off{background:linear-gradient(180deg,#EEF6FC,#DDEEF9)}
+.wbrt{flex:none;margin-top:auto;display:flex;align-items:center;height:14px}
+.wbrt>i{display:block;flex:none}
+.wbrt .st{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #0A7CBB}
+.wbrt .ln{flex:1;position:relative;height:4px;margin:0 2px;border-radius:2px;background:#0A7CBB}
+.wbrt .ln em{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);font:700 15px/1 var(--ft);font-style:normal;color:#0A6CA6;white-space:nowrap}
+.wbrt .tm{width:5px;height:14px;border-radius:2px;background:#0A7CBB}
+.t-off .wbhd>small{color:#0B1426;font-weight:700;overflow:hidden}.t-off .wbrow em{font:600 max(15px,min(5cqh,2.2cqw))/1 var(--ft);font-style:normal;color:#0A6CA6;white-space:nowrap}
+/* next buses: neat rows like a Reminders list, each with how much later it is */
+.t-then{background:#F1F4F9}
+.wbnx{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:min(1.2cqh,.5cqw);min-height:0;margin-top:min(1cqh,.5cqw)}
+.wbnr{display:flex;align-items:center;gap:.5em;min-width:0;overflow:hidden}
+.wbnr b{font:600 max(19px,min(7.6cqh,3.3cqw))/1 var(--fd);font-variant-numeric:tabular-nums;white-space:nowrap}.wbnr b i{font-size:max(15px,.6em);font-style:normal}
+.wbnr em{margin-left:auto;font:600 15px/1 var(--ft);font-style:normal;color:#5B6472;white-space:nowrap}
+/* weather tiles = the small Apple-style weather widget with its own sky */
+.t-wx{background:linear-gradient(180deg,var(--g1),var(--g2));color:#fff}.t-wx .wbhd>small{color:rgba(255,255,255,.85)}
+.t-wx .wbts{margin-top:0;padding-top:0;line-height:1.12;color:#fff;font-weight:700}
+.t-wx>.wbv{margin-top:min(.4cqh,.2cqw);font-size:max(22px,min(9.6cqh,4.2cqw))}
+.wbwi{flex:none;display:block;width:max(20px,min(7.4cqh,3.2cqw));height:max(20px,min(7.4cqh,3.2cqw))}.wbwi svg{width:100%;height:100%;display:block}
+.wbbars{flex:none;margin-top:auto;display:flex;align-items:flex-end;gap:3px;height:max(10px,min(4cqh,1.8cqw))}
+.wbbars i{flex:1;height:calc(var(--p)*100%);border-radius:2px;background:rgba(255,255,255,.42)}.wbbars i.w{background:#9CC4FF}
+.wbrg{flex:none;margin-top:auto;display:flex;align-items:center;gap:.45em;font:700 15px/1 var(--ft);white-space:nowrap}
+.wbrg>i{flex:1;position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
+.wbrg>i>b{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#9CC4FF,#FFD9A6)}
+.wbrg span{opacity:.9}
+/* bins = Day off's paper; each bin in its own bay with its name */
+.t-bins{background:#F4F1EA}
+.wbbn{flex:1;display:flex;gap:min(1.6cqh,.7cqw);min-height:0;margin-top:min(1.2cqh,.5cqw)}
+.wbbn>span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:min(4cqh,1.8cqw);background:rgba(255,255,255,.7)}
+.wbbn svg{height:max(26px,min(11cqh,4.8cqw));width:auto;flex:none}
+.wbbn em{flex:none;font:700 15px/1.1 var(--ft);font-style:normal;color:#0B1426;white-space:nowrap;max-width:100%;overflow:hidden}
+/* cancelled = Your routes' red label, the time struck through */
+.t-cx{background:linear-gradient(180deg,#FDF0F1,#FBE1E4)}
+.wbx{color:#8A93A3;text-decoration:line-through;text-decoration-color:#C8102E;text-decoration-thickness:3px}
+.wbcx{display:inline-block;padding:.14em .5em;border-radius:.35em;background:#C8102E;color:#fff;font:800 max(15px,min(5cqh,2.2cqw))/1.1 var(--ft)}
+.t-cx .wbts{color:#8A1020}
+/* disruption = Your routes' yellow diamond */
+.t-al{background:linear-gradient(180deg,#FFFBE0,#FFF3B8)}
+.t-al .wbhd{justify-content:flex-start}
+.wbdia{flex:none;display:grid;place-items:center;width:22px;height:22px;margin:0 4px 0 2px;transform:rotate(45deg);border-radius:4px;background:#F9EA07;box-shadow:0 0 0 1.5px #03192E}
+.wbdia b{transform:rotate(-45deg);font:900 15px/1 var(--ft);color:#03192E}
+.wbat{margin-top:min(1.6cqh,.7cqw);font:600 max(16px,min(6cqh,2.6cqw))/1.25 var(--ft);color:#0B1426}
