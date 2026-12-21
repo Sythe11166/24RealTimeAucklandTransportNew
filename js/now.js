@@ -61,46 +61,111 @@ function nowWashAlarm(){const W=washInfo&&washInfo(),w=IS.W;if(!W||W.mode==='wk'
   const td=F5.format(new Date()),h0=Math.floor(m/60);return (w.hx||[]).some(x=>x.d===td&&x.hr>=h0&&x.hr<=h0+3&&x.p>=50)}
 function nowHome(){return !!(nowRain()||(binInfo&&binInfo()))}
 /* ---------- drawing ---------- */
-const nowEl=(host,id)=>{let e=$(id);if(!e){e=document.createElement('div');e.id=id;e.className='nfv';$(host).appendChild(e)}return e};
+const nowEl=(host,id)=>{let e=$(id);if(!e){e=document.createElement('div');e.id=id;e.className='nfv';$(host).appendChild(e);
+  if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(wbFit)).observe(e)}return e};   /* the focus card refits whenever its slot changes size */
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>requestAnimationFrame(nowFit));
 const nowSet=(id,host,h)=>{if(NOW.h[id]===h)return;NOW.h[id]=h;const e=nowEl(host,id);e.innerHTML=h;mv(e,id);requestAnimationFrame(nowFit)};
 /* chips sit on one row: any that would wrap are left out, most important first */
-function nowFit(){document.querySelectorAll('.jr').forEach(r=>{const C=[...r.children];C.forEach(c=>c.hidden=false);if(!r.offsetParent)return;const lim=r.previousElementSibling.offsetHeight;for(let i=C.length-1;i>0&&r.scrollHeight>lim+1;i--)C[i].hidden=true;C.forEach((c,i)=>{if(i&&c.scrollWidth>c.clientWidth+1)c.hidden=true})});
+function nowFit(){wbFit();document.querySelectorAll('.jr').forEach(r=>{const C=[...r.children];C.forEach(c=>c.hidden=false);if(!r.offsetParent)return;const lim=r.previousElementSibling.offsetHeight;for(let i=C.length-1;i>0&&r.scrollHeight>lim+1;i--)C[i].hidden=true;C.forEach((c,i)=>{if(i&&c.scrollWidth>c.clientWidth+1)c.hidden=true})});
   document.querySelectorAll('.jn .nfh.txt').forEach(h=>{h.style.fontSize='';if(!h.offsetParent)return;const f=parseFloat(getComputedStyle(h).fontSize);for(let k=.95;k>=.6&&h.scrollWidth>h.clientWidth+1;k-=.05)h.style.fontSize=f*k+'px'});   /* the weather headline shrinks before it would ever be cut */
   document.querySelectorAll('.nchs').forEach(r=>{const C=[...r.children];C.forEach(c=>c.hidden=false);if(!r.offsetParent)return;const t=C.length&&C[0].offsetTop;C.forEach(c=>{if(c.offsetTop>t+2)c.hidden=true})})}
 addEventListener('resize',()=>requestAnimationFrame(nowFit));
+/* W-B fit: the big answer shrinks to fit its column; a tile that doesn't fit first loses its optional lines, then the last tile
+   goes (4 → 3 → 2), and the grid re-lays out (three tiles: the third runs the full width) */
+function wbFit(){document.querySelectorAll('.wb').forEach(w=>{if(!w.offsetParent)return;
+  const g=w.querySelector('.wbg'),T=[...g.children],L=w.querySelector('.wbl'),h=w.querySelector('.wbh');
+  const hide=(e,on)=>e.toggleAttribute('hidden',on);   /* an attribute, not .hidden: SVG elements (the trip line) have no .hidden */
+  T.forEach(t=>{hide(t,false);t.querySelectorAll('.opt').forEach(o=>hide(o,false))});L.querySelectorAll('.opt').forEach(o=>hide(o,false));
+  if(h){h.style.fontSize='';const f=parseFloat(getComputedStyle(h).fontSize);for(let k=.95;k>=.5&&(h.scrollWidth>h.clientWidth+1||L.scrollHeight>L.clientHeight+1);k-=.05)h.style.fontSize=f*k+'px'}
+  if(L.scrollHeight>L.clientHeight+1)L.querySelectorAll('.opt').forEach(o=>hide(o,true));
+  const lay=()=>{const V=T.filter(t=>!t.hasAttribute('hidden'));g.dataset.n=V.length;V.forEach((t,i)=>t.classList.toggle('wide',V.length===3&&i===2));return V};
+  const over=e=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1;
+  const bad=t=>over(t)||[...t.querySelectorAll('.wbrow,.wbts,.wbhd,.wbnr,.wbrg,small,em,.wbbn>span')].some(e=>!e.hasAttribute('hidden')&&e.scrollWidth>e.clientWidth+1);
+  let V=lay();
+  for(let n=0;n<10;n++){V.forEach(t=>t.querySelectorAll('.wf').forEach(e=>typeof wordFit==='function'&&wordFit(e)));const B=V.filter(bad);if(!B.length)break;
+    let did=false;B.forEach(t=>{const O=[...t.querySelectorAll('.opt:not([hidden])')];if(!O.length)return;const r=O.find(o=>{const p=o.parentElement.closest('.wbnr,.wbhd,.wbrow');return p&&p.scrollWidth>p.clientWidth+1});hide(r||O[O.length-1],true);did=true});if(did)continue;   /* one optional part at a time, from the end */
+    if(V.length<=1)break;hide(V[V.length-1],true);V=lay()}})}
 const chip=(t,c)=>'<span class="nch'+(c?' '+c:'')+'">'+t+'</span>';
 function nowWalkWx(){const w=IS.W;if(!w)return '';const hx=(w.hx||[]).slice(0,2),wet=hx.some(x=>x.p>=50)||/rain|storm/.test(w.kind);
   return chip(w.t+'° · '+(wet?'rain about, take an umbrella':'dry for your walk'),wet?'cool':'')}
+/* ---------- Focus cards, W-B (owner picked 21 Dec 2026): a white card with the big answer on the left and up to four small
+   tiles on the right, each a small copy of a widget already on the dashboard (the Leave now tile, Your routes' stop line, the
+   weather card with its own sky, Day off's paper for the bins, Your routes' red Cancelled label). Tiles come most important first;
+   wbFit() hides a tile's optional lines, then drops tiles from the end, so 4, 3 or 2 always fit. ---------- */
+const wbTm=t=>esc(t).replace(/(am|pm)$/,'<i>$1</i>');
+const wbR=r=>'<span class="wbr">'+esc(r)+'</span>';
+const wbTile=(cls,inner,st)=>'<div class="wbt '+cls+'"'+(st?' style="'+st+'"':'')+'>'+inner+'</div>';
+const wbHd=(l,r)=>'<div class="wbhd">'+l+(r||'')+'</div>';
+/* the Leave now tile's journey band, small: home · walk dots · your stop · the ride in orange · work */
+const wbBand=go=>'<div class="wbband opt'+(go?' go':'')+'"><i class="h">'+TI.home+'</i><i class="wd"></i><i class="st"></i><i class="rd"></i><i class="k">'+TI.work+'</i></div>';
+function wbBus(b,go,late,lab){const st=b.live?(late?'<em class="wbst late opt">'+esc(late)+'</em>':'<em class="wbst ok opt">On time</em>'):'<em class="wbst opt">Timetable</em>';
+  return wbTile('t-bus',wbHd('<small>'+(lab||'Your bus')+'</small>',st)+'<div class="wbrow">'+wbR(b.route)+'<b class="wbv">'+wbTm(hmt(b.exp))+'</b></div>'+wbBand(go))}
+/* where you get off = Your routes' stop line, laid flat: your stop (ring) → the ride (AT blue) → the terminus bar */
+function wbOff(name,t,n,ride){const line='<div class="wbrt"><i class="st"></i><i class="ln"></i><i class="tm"></i></div>';
+  if(!t)return wbTile('t-off',wbHd('<small>Going to</small>')+'<div class="wbrow"><b class="wbv wbn wf">'+esc(name)+'</b></div>'+line);
+  /* the stop's name leads (whole words drop when it's long), the arrival time, the ride's length, the stop line along the bottom */
+  return wbTile('t-off',wbHd('<small><span class="wf">'+(name?'Off at '+esc(name):'Where you get off')+'</span></small>')+'<div class="wbrow"><b class="wbv">'+wbTm(t)+'</b>'+
+    (ride?'<em class="opt">'+ride+' min'+(n?' · '+n+' stops':'')+'</em>':n?'<em class="opt">'+n+' stops</em>':'')+'</div>'+line)}
+/* the next buses after yours: one row each, with how much later it is */
+function wbNext(L,base){return wbTile('t-then','<small>'+(L.length>1?'Next buses':'Then')+'</small><div class="wbnx">'+L.map((x,i)=>'<div class="wbnr'+(i?' opt':'')+'">'+wbR(x.route)+'<b>'+wbTm(x.t)+'</b>'+
+  (base!=null&&x.m!=null?'<em class="opt">+'+Math.max(1,x.m-base)+' min</em>':'')+'</div>').join('')+'</div>')}
+/* weather tiles = the Apple-style small weather widget: label left, icon right, the temperature, one line, then a mini chart
+   (rain chance over the next hours, blue when likely) or the day's low–high range */
+function wbWx(lab,k,day,t,sub,o){o=o||{};const g=skyFor(k,day);
+  const bars=o.bars&&o.bars.length>=4?'<div class="wbbars opt">'+o.bars.map(p=>'<i'+(p>=50?' class="w"':'')+' style="--p:'+(Math.max(8,Math.min(100,p))/100).toFixed(2)+'"></i>').join('')+'</div>':'';
+  const rg=o.rg?'<div class="wbrg opt"><span>'+o.rg[0]+'°</span><i><b style="left:'+o.rg[2]+'%;right:'+o.rg[3]+'%"></b></i><span>'+o.rg[1]+'°</span></div>':'';
+  return wbTile('t-wx',wbHd('<small>'+lab+'</small>','<span class="wbwi">'+ic(k,day)+'</span>')+'<b class="wbv">'+t+'°</b>'+(sub?'<p class="wbts">'+esc(sub)+'</p>':'')+bars+rg,'--g1:'+g[0]+';--g2:'+g[1])}
+/* bins = Day off's paper, each bin standing in its own little bay with its name (like the AirPods battery widget) */
+function wbBins(bi){const L=bi.L.filter(x=>x.out);return wbTile('t-bins','<small>Bins out tonight</small><div class="wbbn">'+L.map(x=>'<span>'+binSvg(x,true)+'<em class="opt">'+esc(x.n)+'</em></span>').join('')+'</div>')}
+function wbCx(cx,b){return wbTile('t-cx',wbHd('<span class="wbcx">Cancelled</span>')+'<div class="wbrow">'+wbR(cx.route)+'<b class="wbv wbx">'+wbTm(hmt(cx.at))+'</b></div>'+(b?'<p class="wbts opt">Take the '+esc(b.route)+' instead</p>':''))}
+function wbAl(al){return wbTile('t-al',wbHd('<span class="wbdia"><b>!</b></span><small>Disruption</small>')+'<p class="wbat wf wf2">'+esc(String(al.h||'').split(':')[0].slice(0,90))+'</p>')}
+const wbHrs=n=>{const w=IS.W,td=F5.format(new Date()),nh=Math.floor(nowMin()/60);return (w&&w.hx||[]).filter(x=>x.d>td||(x.d===td&&x.hr>=nh)).slice(0,n)};
+function wbWalk(){const w=IS.W;if(!w)return null;const hx=(w.hx||[]).slice(0,2),wet=hx.some(x=>x.p>=50)||/rain|storm/.test(w.kind),H=wbHrs(6);
+  const r=H.find(x=>x.p>=50),hh=x=>((x.hr%12)||12)+(x.hr<12?'am':'pm');
+  return wbWx('Outside',wet&&!/rain|storm|snow/.test(w.kind)?'rain':w.kind,w.day,w.t,wet?'Rain about · umbrella':r?'Rain at '+hh(r):'Dry for your walk',{bars:H.map(x=>x.p)})}
+/* left column: eyebrow, the big answer, two short lines (the second is optional) */
+const wbCard=(eye,hero,sub,T)=>'<div class="wb"><div class="wbl"><small>'+eye+'</small>'+hero+'<p class="wbs">'+(sub[3]?'<span class="wbic">'+sub[3]+'</span>':'')+sub[0]+(sub[1]?'<span class="opt'+(sub[2]?' '+sub[2]:'')+'">'+sub[1]+'</span>':'')+'</p></div>'+
+  '<div class="wbg" data-n="'+Math.min(4,T.filter(Boolean).length)+'">'+T.filter(Boolean).slice(0,4).join('')+'</div></div>';
 function nowBusHtml(why){
-  const c=nowCatch(),cx=why==='alert'?nowCx():null,dest=b=>b.head?' to '+esc(b.head.replace(/^(to|via)\s+/i,'')):'';
-  if(!c.b)return '<div class="nwl">'+(cx?'<span class="nban" data-pop="cx">The '+hmt(cx.at)+' '+esc(cx.route)+' is cancelled</span>':'')+'<small>Next bus</small><b class="nfh">—</b><p class="nfs">None you can catch in the next 2 hours</p></div>';
+  const c=nowCatch(),cx=why==='alert'?nowCx():null,sn=esc((stopPos&&stopPos.name)||'your stop');
+  if(!c.b)return wbCard('Next bus','<b class="wbh">—</b>',['None you can catch','in the next 2 hours'],[cx&&wbCx(cx,null),wbWalk()]);
   const b=c.b,lv=b.mins-c.wm,go=lv<=0,late=b.late!=null&&b.late>=60?Math.round(b.late/60)+' min late':'';
-  const al=(IS.alerts||[]).find(a=>!a.ok&&!a.cx),of=offFor(b),sn=esc((stopPos&&stopPos.name)||'Your stop'),hd=b.head?esc(shortHead(b.head)):'';
-  /* Journey (owner picked A, 14 Dec 2026): the big number left, the bus right, one line of the trip along the bottom */
-  const R=cx?'<span class="nban" data-pop="cx">'+hmt(cx.at)+' '+esc(cx.route)+' cancelled</span><span class="jrs">Take the '+hmt(b.exp)+' '+esc(b.route)+'</span>':
-    '<b class="jrt">'+hmt(b.exp)+' · '+esc(b.route)+'</b>'+(hd||late?'<span class="jrs">'+(hd?'to '+hd:'')+(hd&&late?' · ':'')+late+'</span>':'');
-  const R2=(c.n?'<span class="jrs">Then '+hmt(c.n.exp)+' · '+esc(c.n.route)+'</span>':'')+nowWalkWx()+(al?chip(esc(String(al.h).slice(0,60)),'warm'):'');
-  return '<div class="jn"><div class="jtop"><div class="jl"><small>'+(go?'Leave now':'Leave in')+'</small><b class="nfh'+(lv<=2?' now':'')+'">'+(go?'<span data-pop="go">Go</span>':'<span data-rk="lv">'+lv+'</span><i>min</i>')+'</b></div><div class="jr">'+R+R2+'</div></div>'+
-    jLine([[hmt(b.exp-c.wm*60),'Leave home',go],[hmt(b.exp),cx?esc(b.route)+' · '+sn:sn],of?[hmt(of.at),'Off · '+of.n+' stops']:hd?['',hd]:null])+'</div>'}
+  const al=(IS.alerts||[]).find(a=>!a.ok&&!a.cx),of=offFor(b),hd=b.head?shortHead(b.head):'';
+  const hero=go?'<b class="wbh go"><span data-pop="go">Go</span></b>':'<b class="wbh'+(lv<=2?' soon':'')+'"><span data-rk="lv">'+lv+'</span><i>min</i></b>';
+  const sub=cx?['Your '+hmt(cx.at)+' '+esc(cx.route),'is cancelled','bad']:go?['Walk to '+sn,c.wm+' min walk','',TI.walk]:['Leave home '+hmt(b.exp-c.wm*60),'Walk to '+sn,'',TI.home];
+  const ride=of?Math.round((of.at-b.exp)/60):0,off=of?wbOff(of.name||hd,hmt(of.at),of.n,ride>0&&ride<180?ride:0):hd?wbOff(hd,null,null):null;
+  const i=c.L.indexOf(b),NX=c.L.slice(i+1).filter(x=>x.route).slice(0,2).map(x=>({route:x.route,t:hmt(x.exp),m:Math.round(x.exp/60)})),nx=NX.length?wbNext(NX,Math.round(b.exp/60)):null;
+  const T=cx?[wbCx(cx,b),wbBus(b,go,late,'Instead'),off,wbWalk(),nx]:[wbBus(b,go,late),al?wbAl(al):off,al?off:null,nx,wbWalk()];
+  return wbCard(go?'Leave now':'Leave in',hero,sub,T.filter(Boolean))}
 /* the trip line: [time, label, now?] per stop; two or three stops */
 function jLine(S){return '<div class="jline">'+S.filter(Boolean).map(x=>'<span'+(x[2]?' class="on"':'')+'><u></u><b>'+(x[0]||'&nbsp;')+'</b><em>'+x[1]+'</em></span>').join('')+'</div>'}
 /* AT's headsigns read "New Lynn To City Centre Via Sandringham Rd": say only where it's going ("City Centre") */
 const shortHead=h=>{let x=String(h||'').replace(/\s+via\s+.*$/i,'').trim();const m=/\bto\s+(.+)$/i.exec(x);x=(m?m[1]:x).replace(/^(to|via)\s+/i,'').trim();return x.replace(/\b([A-Z]{3,})\b/g,w=>w[0]+w.slice(1).toLowerCase())};
 function nowTomHtml(){const t=NOW.tom,f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};
-  const w=IS.W,am=nowMin()<120,tw=w&&(am?{hi:w.hi,lo:w.lo,txt:w.lab,pm:0}:w.tm),wet=tw&&(/^Rain/.test(tw.txt)||tw.pm>=50),bi=binInfo&&binInfo();
-  return '<div class="jn"><div class="jtop"><div class="jl"><small>Tomorrow, leave at</small><b class="nfh">'+f(t.leave).replace(/(am|pm)$/,'<i>$1</i>')+'</b></div><div class="jr">'+
-    (bi&&bi.when==='tonight'?chip('Bins out tonight','warm'):'')+(tw?chip(wet?esc(tw.txt)+' · jacket':tw.lo+'–'+tw.hi+'°',wet?'cool':''):'')+'</div></div>'+
-    jLine([[f(t.leave),'Leave home'],[f(t.b.m),esc(t.b.route)+(t.b.head?' to '+esc(shortHead(t.b.head)):'')],t.n?[f(t.n.m),'Next · '+esc(t.n.route)]:null])+'</div>'}
-function nowHomeHtml(){const w=IS.W,r=nowRain(),bi=binInfo&&binInfo(),W=washInfo&&washInfo(),m=nowMin();
-  const t=r?r.t:w.t+'°',big=r?r.t.replace(/^(Rain|Storms|Snow) /,'$1 '):t;
-  let sub='';if(r&&W&&W.mode!=='wk'&&/ from /.test(r.t)){const hx=(w.hx||[]).find(x=>x.p>=50);sub=hx?'Bring the washing in before '+((hx.hr%12)||12)+(hx.hr<12?'am':'pm'):''}
-  if(!sub)sub=r?w.lab+' now · '+w.t+'°, down to '+w.lo+'° tonight':w.lab+' · down to '+w.lo+'° tonight';
-  const bins=bi&&bi.when==='tonight'?bi.L.filter(b=>b.out).map(b=>b.n.toLowerCase()).join(' and '):'';
-  const tm=w.tm;
-  const td=F5.format(new Date()),nh=Math.floor(m/60),H=(w.hx||[]).filter(x=>x.d>td||(x.d===td&&x.hr>=nh)).slice(0,7),ap=h=>h<12?'am':'pm';
-  const hrs=H.length<4?'':'<div class="jhr">'+H.map((x,i)=>'<span><i'+(x.p>=50?' class="w"':'')+' style="--p:'+(Math.min(100,x.p)/100).toFixed(2)+'"></i><b>'+x.t+'°</b><em>'+((x.hr%12)||12)+(i&&ap(x.hr)===ap(H[i-1].hr)?'':ap(x.hr))+'</em></span>').join('')+'</div>';
-  return '<div class="jn"><div class="jtop"><div class="jl"><small>'+(r&&/ until /.test(r.t)?'Right now':m>=1080||(nowRainHr()>=18)?'Tonight':'Later today')+'</small><b class="nfh txt">'+esc(big)+'</b></div><div class="jr"><div class="nfi">'+ic(r?r.k:w.kind,w.day)+'</div></div></div>'+
-    '<div class="nchs">'+(bins?chip('Bins out tonight · '+esc(bins),'warm'):'')+(tm?chip('Tomorrow '+tm.hi+'° · '+esc(LAB[tm.k]||''),''):'')+chip(esc(sub))+'</div>'+hrs+'</div>'}
+  const w=IS.W,am=nowMin()<120,tw=w&&(am?{hi:w.hi,lo:w.lo,txt:w.lab,pm:0,k:w.kind}:w.tm),wet=tw&&(/^Rain/.test(tw.txt)||tw.pm>=50),bi=binInfo&&binInfo();
+  const td=nowTomDate(),dn=new Date(td+'T12:00:00').toLocaleDateString('en-NZ',{weekday:'long'}),sn=esc((stopPos&&stopPos.name)||'your stop');
+  const T=[t.b.head?wbOff(shortHead(t.b.head),null,null):null,t.n?wbNext([{route:t.n.route,t:f(t.n.m),m:t.n.m}],t.b.m):null,
+    tw?wbWx('Morning',wet?'rain':(tw.k||'part'),1,tw.lo,wet?(tw.txt&&/^Rain/.test(tw.txt)?tw.txt:'Rain about'):'Dry',{rg:wbRange(tw.lo,tw.hi)}):null,
+    bi&&bi.when==='tonight'?wbBins(bi):null];
+  return wbCard('Tomorrow, leave at','<b class="wbh tm">'+wbTm(f(t.leave))+'</b>',[dn+' · '+esc(t.b.route)+' at '+f(t.b.m),'from '+sn],T.filter(Boolean))}
+/* the low–high bar: placed on a scale wide enough for today and tomorrow, so it says warmer or cooler at a glance */
+function wbRange(lo,hi){const w=IS.W,a=Math.min(lo,w&&w.lo!=null?w.lo:lo)-2,z=Math.max(hi,w&&w.hi!=null?w.hi:hi)+2,sp=Math.max(1,z-a);
+  return [lo,hi,Math.round((lo-a)/sp*100),Math.round((z-hi)/sp*100)]}
+/* the rain ahead: when it starts, its wettest hour and when it's dry again (hours with a 50%+ chance) */
+function nowRainRun(){const w=IS.W,td=F5.format(new Date()),nh=Math.floor(nowMin()/60),H=(w&&w.hx||[]).filter(x=>x.d>td||(x.d===td&&x.hr>=nh));
+  const s=H.findIndex(x=>x.p>=50);if(s<0)return null;let e=s;while(e<H.length&&H[e].p>=50)e++;const R=H.slice(s,e),pk=R.reduce((a,x)=>x.p>a.p?x:a,R[0]);
+  const h=x=>((x.hr%12)||12)+(x.hr<12?'am':'pm');return {start:h(H[s]),peak:h(pk),dry:e<H.length?h(H[e]):null,now:s===0}}
+function nowHomeHtml(){const w=IS.W,r=nowRain(),bi=binInfo&&binInfo(),W=washInfo&&washInfo(),m=nowMin(),RR=nowRainRun();
+  const binsTo=bi&&bi.when==='tonight';
+  const eye=r&&/ until /.test(r.t)?'Right now':m>=1080||(nowRainHr()>=18)?'Tonight':'Later today';
+  const hero=r?'<b class="wbh txt">'+esc(r.t).replace(/ (from|until) /,'<br>$1 ')+'</b>':binsTo?'<b class="wbh txt">Bins out<br>tonight</b>':'<b class="wbh"><span data-rk="t">'+w.t+'</span><i>°</i></b>';
+  let sub=null;if(r&&W&&W.mode!=='wk'&&/ from /.test(r.t)&&RR)sub=['Bring the washing in','before '+RR.start];
+  if(!sub&&RR)sub=RR.dry?['Heaviest about '+RR.peak+',','dry by '+RR.dry]:['Heaviest about '+RR.peak,'rain into tomorrow'];
+  if(!sub)sub=[esc(w.lab)+' now','down to '+w.lo+'° tonight'];
+  const td=F5.format(new Date()),ov=(w.hx||[]).find(x=>x.d>td&&x.hr===3)||(w.hx||[]).find(x=>x.d>td),tm=w.tm;
+  const T=[wbWx('Now',w.kind,w.day,w.t,w.lab,{bars:wbHrs(8).map(x=>x.p)}),binsTo&&r?wbBins(bi):null,
+    ov?wbWx('Overnight',ov.k,0,w.lo,ov.p>=50?'Rain about':'Dry'):null,tm?wbWx('Tomorrow',tm.k||'part',1,tm.hi,LAB[tm.k]||'',{rg:wbRange(tm.lo,tm.hi)}):null];
+  return wbCard(eye,hero,sub,T.filter(Boolean))}
 function nowDraw(lead,why){
   const fv=lead==='bus'?'bus':lead==='wx'&&why==='home'?'wx':'';
   if(fv==='bus')nowSet('bfv','bus',why==='tom'?nowTomHtml():nowBusHtml(why));

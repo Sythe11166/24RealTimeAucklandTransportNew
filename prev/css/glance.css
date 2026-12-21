@@ -1269,9 +1269,9 @@ html.warm #upd .uwm{filter:brightness(0) invert(1)}
 .w2l{flex:1;min-width:0;display:flex;flex-direction:column}
 .w2t{font:500 min(40cqh,17cqw)/.9 var(--fd);letter-spacing:-.01em;font-variant-numeric:proportional-nums;margin-left:-.04em}
 .w2c{font:600 max(17px,min(10cqh,4.3cqw))/1.15 var(--fd);margin-top:4cqh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.w2h{font:500 max(15px,min(6.6cqh,2.8cqw))/1.2 var(--ft);opacity:.85;margin-top:1.8cqh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.w2x{margin-top:auto;align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:.5em;height:max(36px,min(13cqh,5.6cqw));padding:0 1.1em 0 .6em;border-radius:999px;background:rgba(255,255,255,.18);
-  font:600 max(15px,min(6cqh,2.6cqw))/1 var(--ft);white-space:nowrap;overflow:hidden}
+.w2h{font:600 max(17px,min(8.4cqh,3.4cqw))/1.2 var(--ft);opacity:.8;margin-top:1.8cqh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w2x{margin-top:auto;align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:.5em;height:max(40px,min(15cqh,6.4cqw));padding:0 1.1em 0 .6em;border-radius:999px;background:rgba(255,255,255,.18);
+  font:600 max(17px,min(7.4cqh,3.1cqw))/1 var(--ft);white-space:nowrap;overflow:hidden}   /* bigger H/L and pill (A, 20 Dec 2026) */
 .w2x span{overflow:hidden;text-overflow:ellipsis;padding-bottom:.16em;margin-bottom:-.16em}
 .w2x svg{flex:none;width:1.8em;height:1.8em}
 .w2i{flex:none;width:min(60cqh,25cqw);display:flex;align-items:center;justify-content:center;padding-right:1cqw}
