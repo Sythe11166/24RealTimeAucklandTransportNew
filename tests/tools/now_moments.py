@@ -98,6 +98,9 @@ async def main():
           SW.update(cut)
         if os.environ.get('ANIM'):   # what keeps moving forever in this moment (heat): name and where, visible ones only
           print('ANIM',name,o,await pg.evaluate("()=>{const L={};document.getAnimations().forEach(a=>{const t=a.effect&&a.effect.getTiming&&a.effect.getTiming();if(!t||t.iterations!==Infinity||a.playState!=='running')return;const el=a.effect.target;if(!el||!el.isConnected)return;const r=el.getBoundingClientRect();if(r.width<1||!el.checkVisibility||!el.checkVisibility({opacityProperty:true,visibilityProperty:true}))return;const k=(a.animationName||'?')+' @'+((el.closest('section,#ft,#nite,.tl')||{}).id||el.className||'');L[k]=(L[k]||0)+1});return L}"))
+        if os.environ.get('LEADSHOT'):   # the Now lead card alone (design review)
+          bb=await pg.evaluate("()=>{const l=document.querySelector('main').dataset.lead;const e=l==='bus'?$('bus'):l==='wx'?$('wx'):l==='vg'?$('vg'):null;if(!e)return null;const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}")
+          if bb: await pg.screenshot(path=f'{O}lead_{name}_{o}.png',clip={'x':bb[0],'y':bb[1],'width':bb[2],'height':bb[3]})
         if os.environ.get('WXSHOT'):   # the weather card's pages, one picture each (design review)
           for k in range(await pg.evaluate("()=>RT.wx?RT.wx.items.length:0")):
             await pg.evaluate("k=>{RT.wx.i=k;paint('wx')}",k);await pg.wait_for_timeout(900);bb=await pg.evaluate("()=>{const r=$('wx').getBoundingClientRect();return r.width?[r.x,r.y,r.width,r.height]:null}")
