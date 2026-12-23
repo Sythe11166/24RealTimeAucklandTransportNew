@@ -135,3 +135,16 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 
 ## ISS-087 · Shortened lines ended on "for" or "the" (fixed 23 Dec 2026)
 - `wordFit` dropped whole words but could stop on a joining word, also in Up next and Inbox. Joining words now go too, and lines where half would be wrong (which bins, high and low) show whole or not at all.
+
+## ISS-088 · Night and away screens left with a slow fade; the away screen flashed black (fixed 24 Dec 2026)
+- The away look was removed at the start of the fade, so the black night screen showed through. Waking now plays the start-up's unlock (`wake.py`).
+## ISS-089 · One frame without a time as the start-up clock landed (fixed 24 Dec 2026)
+- The clean-up ran on a timer that could beat the animation on a busy frame. Now tied to the animation's end.
+## ISS-090 · "No 24R or 24B due" from old data after waking (fixed 24 Dec 2026)
+- With nothing left on an old list the card claimed no buses. It now says it is getting them, or that they are unavailable.
+## ISS-091 · Settings dropped frames (fixed 24 Dec 2026)
+- A full-screen blur behind it: 40-70 ms a frame in tests, now about 17 when turning pages. Opening still has some 30 ms frames.
+## ISS-092 · Settings icons stopped animating on 19 Dec (fixed 24 Dec 2026)
+- The rule that hid Dynamic mode's motion also matched them.
+## ISS-093 · Spotify's progress line re-laid out the card on every frame while music played (fixed 24 Dec 2026)
+## ISS-094 · "Changes on your bus routes" had no switch in Settings (fixed 24 Dec 2026)

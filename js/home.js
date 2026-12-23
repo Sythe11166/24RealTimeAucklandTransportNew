@@ -79,7 +79,7 @@ function tlLeave(){
   const L=(IS.busAll||IS.bus||[]).filter(Boolean),wm=walkMin(),b=L.find(x=>x.mins-wm>=0),sn=esc((stopPos&&stopPos.name)||('Stop '+(cfg().stop||'')));
   if(!cfg().at){tlSet('tlv',ES('key','Add your AT key','Settings → Connections'));return}
   if(!cfg().stop){tlSet('tlv',ES('key','Add your stop','Settings → Bus'));return}
-  if(!b){const n=L[0];tlSet('tlv','<div class="lvt"><span class="lvb na">—</span><span class="lvd"><small>'+(n?'Too late for':'No bus soon')+'</small><b>'+(n?esc(n.route)+' in '+n.mins+' min':'None in 2 hours')+'</b></span></div>');return}
+  if(!b){const n=L[0];if(!n&&busStale()){tlSet('tlv',tlHd('Leave now',TI.home)+busNone());return}tlSet('tlv','<div class="lvt"><span class="lvb na">—</span><span class="lvd"><small>'+(n?'Too late for':'No bus soon')+'</small><b>'+(n?esc(n.route)+' in '+n.mins+' min':'None in 2 hours')+'</b></span></div>');return}
   const lv=b.mins-wm,st=lv<=0?'go':lv<=2?'soon':'',big=lv<=0?'Go':'<span data-rk="lv">'+lv+'</span><small>min</small>';
   const a=b.live&&b.away!=null&&b.away>=0&&b.away<=40?b.away:null,nd=a==null?5:Math.max(1,Math.min(a,8));
   const of=offFor(b),lt=b.late!=null&&b.late>=60?Math.round(b.late/60)+' min late':'';
@@ -243,7 +243,7 @@ function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k
   const bus=$('bus'),quiet=m.dataset.dp!=='am'&&!!k;if(bus&&bus.classList.contains('quiet')!==quiet){bus.classList.toggle('quiet',quiet);safe('Bus card',busDraw)}
   if(STK.on!==(k?'1':'')){STK.on=k?'1':'';areasFix();setTimeout(()=>{refitAll();safe('Bus card',bNote)},120)}}
 const tmRenderTx=()=>{const was=$('app').dataset.st||'';const k=stItems().map(x=>x.t).join(',');if(!!was!==!!k)layoutTx(tmRender);else tmRender()};
-function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;delete s.dataset.fx;
+function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;
   return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='rte'?rtePage(JSON.parse(it.s||'null')):it.t==='yt'?ytPage(ytBy(it.id)):
     it.t==='hol'?holPage(holInfo()):it.t==='cal'?calPage(calInfo()):it.t==='mail'?mailPage(mailInfo()):it.t==='wsh'?wshPage(wshInfo()):it.t==='clash'?clashPage(clashInfo()):it.t==='tom'?tomPage(tomInfo()):''}
 const stBg=(a,b)=>{const s=$('tmo');s.style.setProperty('--t1',a);s.style.setProperty('--t2',b)};

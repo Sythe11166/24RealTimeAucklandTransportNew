@@ -122,11 +122,11 @@ function smDisc(k,o){o=o||{};if(k==='rain')return '<i class="smd rain">'+ic('rai
   if(k==='bin'&&o.lids)return '<i class="smb2">'+o.lids.slice(0,3).map(x=>'<svg viewBox="-11 -11 22 22"><circle r="11" fill="'+x[1]+'"/><g transform="scale(.8)">'+BSYM[x[0]]+'</g></svg>').join('')+'</i>';   /* each bin that goes out, by its lid */
   return '<i class="smd '+k+'"'+(k==='cal'&&o.c?' style="--dc:'+o.c+'"':'')+'>'+(k==='bus'?TI.bus:SMG[k]||'')+'</i>'}
 /* a clash: the two facts as two discs that overlap, then what to do about it */
-function clashPage(k){if(!k)return '';const x=k.L[0],r=x.k==='rain';stBg(r?SKYD.rain[0]+'f4':'#0d2a5cf4',r?SKYD.rain[1]+'f4':'#0a1f4af4');
+function clashPage(k){if(!k)return '';const x=k.L[0];stBg('#ffffff','#ffffff');   /* white, so the two discs carry the colour (owner, 24 Dec 2026) */
   const pair=x=>'<span class="smv" aria-hidden="true">'+smDisc(x.a,{c:x.c,tm:x.tm})+smDisc(x.b,{c:x.c2||x.c,tm:x.tm})+'</span>';
   return '<div class="stc smc"><div class="smh">'+pair(x)+'<div class="smx"><b class="smb wf">'+esc(x.t)+'</b><span class="sms wf wf2">'+esc(x.s)+'</span></div></div>'+
     (k.L.length>1?'<div class="smr">'+k.L.slice(1).map(y=>'<div class="smw">'+pair(y)+'<span><b class="wf">'+esc(y.t)+'</b><small class="wf">'+esc(y.s)+'</small></span></div>').join('')+'</div>':'')+'</div>'}
-function tomPage(k){if(!k)return '';stBg('#0A1F4Af6','#1D4F9Af0');const x=k.L[0],d=DFMT.format(new Date(k.ds+'T12:00:00Z')).replace(',','');
+function tomPage(k){if(!k)return '';stBg('#ffffff','#ffffff');const x=k.L[0],d=DFMT.format(new Date(k.ds+'T12:00:00Z')).replace(',','');
   return '<div class="stc smt'+(k.L.length===1?' one':'')+'"><div class="smh"><div class="smx"><span class="sme"><b>Tomorrow</b><em>'+esc(d)+'</em></span><b class="smb wf">'+esc(x.b)+'</b><span class="sms wf wf2">'+esc(x.s)+'</span></div>'+
     (k.L.length===1?smDisc(x.k,x):'')+'</div>'+(k.L.length>1?'<div class="smr">'+k.L.slice(1).map(y=>'<div class="smw'+(y.k==='bin'?' bin':'')+'">'+smDisc(y.k,y)+'<span><b class="wf">'+esc(y.b)+'</b>'+(y.s?'<small class="wf'+(y.keep?' keep':'')+'">'+esc(y.s)+'</small>':'')+'</span></div>').join('')+'</div>':'')+'</div>'}
 /* the washer's door: the water in the glass is the time left, so it drains as the load finishes */

@@ -100,6 +100,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 bo1.py` | Bo1 Valorant matches: live shows the map's rounds, a won Bo1 shows Final with the map (rounds when VLR has them); screenshots `bo1_*.png` |
 | `python3 sounds.py` | Leave/Done fire once with their notes, nothing in quiet hours, night ceiling |
 | `python3 boot.py` | Start-up in 14 situations (day, sunset, dawn, late, night, away, portrait, small iPad, Reduce Motion, dead / slow network, a photo that fails, a broken script, second visit): right time and sky on the first frame, lands within 1.5 px, nothing flashes or is left over; `FILM=1` saves frames; must print `boot ok` |
+| `python3 wake.py` | Waking from the night and away screens (tap, "I'm home today", ending by themselves, twice, Reduce Motion): starts on that screen's clock, lands on the tile, a time on screen in every frame, no flash of the wrong screen; `FILM=1`, `SLOW=6`. Must print `wake ok` |
 | `python3 smart.py` | Smart features: what is said and when nothing is, tomorrow's bus around the calendar (4am read, arrivals, asked again the next evening), washing timer through its buttons, reload, night, broken storage; every page in six stack shapes. Must print `smart ok` |
 | `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
 | `python3 shots.py` | **Screenshot tests (Cycle 6).** 15 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, late, vlive, vwide, away = `daywork`, Settings at 1188×863, day in portrait) compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
@@ -253,6 +254,8 @@ Read this first. It replaces re-reading old chats.
 - `bootReady()` (app.js): weather, news, Valorant, buses (when set up), videos, fonts and the front news photo (1.7 s at most) have answered, good or bad. Soonest 0.9 s, latest 3 s. All first fetches start together in the first 200 ms; the repeating timers keep their own offsets. `rotTick` waits while `BOOT.on`.
 - `bootGo()`: the time travels into `#tm` (measured, WAAPI transform only), cards settle from slightly nearer, middle first, dock last, 860 ms on the spring. Reduce Motion or a hidden page = plain fade.
 - Night-screen hours (`html.bnight`): black, no big time, the night screen fades up. Away: the time fades, then the away screen. The cards never show on the way.
+- **Waking (24 Dec 2026, owner):** `setDim(false)` → `wakeGo()` plays the same `unlock()` from the night or away screen's own clock (tap, "I'm home today", or the screen ending by itself). Everything is refreshed and laid out first; `html.waking` stops other motion. The away class goes only once the screen has faded. Clean-up hangs on the animation's end (`unlEnd`), never on a timer.
+- After waking, a bus answer older than 5 minutes is never read as "none due" (`busStale`, `busNone`).
 - Failsafe: if the scripts break, CSS shows everything after 7 s.
 - A new feed that shows on the first screen belongs in `bootReady()` only if it answers fast; never let one hold the page.
 
@@ -265,6 +268,10 @@ Read this first. It replaces re-reading old chats.
 - **Washing timer** (`wsh`): LS `wsh` {st run|hang|out, s, len, at}; length `washLen` (Settings › Smart stack, default 60); buttons are `[data-wsh]`. `dryFrom(ms)`: outside = 2 h+ before rain (40%+) or sunset. `sfx('wash')` once (`sndWash`, on), never in quiet hours. Shows beside music.
 - Colours (owner, 24 Dec 2026): Tomorrow and clashes are white with ink text; the washing timer stays navy.
 - `wordFit` never leaves a line ending on a joining word ("for", "the"); `.keep` lines show whole or not at all.
+
+## Settings
+- No blur behind Settings (24 Dec 2026): it re-blurred the whole page on every frame. Plain dark scrim.
+- Dynamic mode's leftovers are gone (always-on icon motion, `.tfx`, `.glow`, the seconds bar); its hiding rule had also silenced the Settings icons since 19 Dec.
 
 ## Self-test on the iPad (20 Dec 2026, owner: "a way to test the page even on my iPad")
 - `js/selftest.js` (loaded last, runs only when tapped): Settings › Diagnostics › Self-test. **Run self-test** checks in the iPad's own engine: numbers roll (measured halfway), clock rolls up, 10 → 9 as one number, pop, tile change, motion allowed, fonts, CSP blocks (`CSPV`, counted from load), errors in the last hour, text cut / spilling / letters clipped at the bottom right now, always-moving animations, heat; plus the engine line (iPadOS, Safari, size, Home Screen app). Results in LS `selftest`, shown in Diagnostics and in Copy report. **Show the motions** (and in slow motion, ¼ speed) closes Settings and plays the clock, Leave now, bus minutes, weather temperature, a pop and a stack swap once on the real cards.

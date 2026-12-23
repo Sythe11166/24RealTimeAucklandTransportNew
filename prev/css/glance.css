@@ -1647,14 +1647,17 @@ main[data-fv=bus] #bus[data-why],main[data-fv=bus] #bus[data-why=alert],main[dat
 #tmo .stc .sms.wf2{white-space:normal;max-height:2.6em}
 .smd{flex:none;display:grid;place-items:center;width:var(--ds,46px);height:var(--ds,46px);border-radius:50%;background:#3B82D6;color:#fff;overflow:hidden}
 .smd svg{width:56%;height:56%;display:block}
-.smd.cal{background:var(--dc,#6AA6E6);color:#0A1F4A}.smd.rain{background:#DCE8F7}.smd.rain svg{width:74%;height:74%}.smd.temp{background:#FFD9A6;color:#0A1F4A}.smb2{flex:none;display:flex}.smb2 svg{width:30px;height:30px;border-radius:50%}.smb2 svg+svg{margin-left:-7px;box-shadow:0 0 0 2px #143467}.smb2 svg:only-child{width:36px;height:36px}
+.smd.cal{background:var(--dc,#6AA6E6);color:#0A1F4A}.smd.rain{background:#DCE8F7}.smd.rain svg{width:74%;height:74%}.smd.temp{background:#FFD9A6;color:#0A1F4A}.smb2{flex:none;display:flex}.smb2 svg{width:30px;height:30px;border-radius:50%}.smb2 svg+svg{margin-left:-7px;box-shadow:0 0 0 2px #fff}.smb2 svg:only-child{width:36px;height:36px}
 .smd.vg{background:#0B1426}.smd.vg .nvlg{width:68%;height:68%;display:grid;place-items:center}.smd.vg .nvlg img{width:100%;height:100%;object-fit:contain}
-.smv{flex:none;display:flex}.smv .smd{--ds:max(50px,min(58cqh,14cqw))}.smv .smd+.smd{margin-left:calc(var(--ds)*-.24);box-shadow:0 0 0 4px #1b3558}
+.smv{flex:none;display:flex}.smv .smd{--ds:max(50px,min(58cqh,14cqw))}.smv .smd+.smd{margin-left:calc(var(--ds)*-.24);box-shadow:0 0 0 4px #fff}
+/* Tomorrow and clashes are white with ink text (owner, 24 Dec 2026); the washing timer stays navy */
+#tmo .stc:is(.smc,.smt){color:#0B1426}:is(.smc,.smt) .sms{color:#2F3B50}:is(.smc,.smt) .smw small,.smt .sme em{color:#46536A}.smt .sme b{color:#1D5FB4}
+#tmo:is([data-pg=clash],[data-pg=tom]) .stkr i{background:#0B1426;box-shadow:none}
 .smw{display:flex;align-items:center;gap:11px;min-width:0}.smw>span:last-child{flex:1;min-width:0}
 .smw b{display:block;font:700 max(16px,min(6.4cqh,3.4cqw))/1.22 var(--ft)}.smw small{display:block;font:600 15px/1.25 var(--ft);color:rgba(255,255,255,.8)}
 .smw .smd{--ds:36px}.smw [hidden],.smw[hidden]{display:none!important}
 #tmo .stc.smt{flex-direction:row;align-items:center;gap:3.4cqw}
-.smt .smh{flex:1.12}.smt .smr{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding-left:3.4cqw;border-left:1px solid rgba(255,255,255,.2);margin-right:14px}
+.smt .smh{flex:1.12}.smt .smr{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding-left:3.4cqw;border-left:1px solid rgba(11,20,38,.14);margin-right:14px}
 .smt.one .smd{--ds:max(50px,min(56cqh,14cqw));margin-right:14px}
 .smt .smr>:nth-child(n+3){display:none}   /* short: the answer and two more */
 .smc .smr{display:none}
@@ -1672,11 +1675,11 @@ main[data-fv=bus] #bus[data-why],main[data-fv=bus] #bus[data-why=alert],main[dat
   .wsgo{height:36px}.stc.wash .wbest~.wsgo{display:none}.wchs .wsgo{align-self:center}   /* the best hours keep the header; the button sits with the facts */
   .stc.wash .sth:not(:has(.wbest))~.wchs .wsgo{display:none}
   #tmo .stc.smt{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:min(6cqh,20px)}
-  .smt .smh{flex:none}.smt .smr{flex:none;border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.2);padding-top:min(5cqh,16px);gap:12px;margin-right:0}
+  .smt .smh{flex:none}.smt .smr{flex:none;border-left:0;padding-left:0;border-top:1px solid rgba(11,20,38,.14);padding-top:min(5cqh,16px);gap:12px;margin-right:0}
   .smt .smr>:nth-child(n+3){display:flex}.smt.one{justify-content:center!important}
   .smb{font-size:max(26px,min(11.5cqh,7.4cqw))}.sms{font-size:max(17px,min(6.6cqh,4cqw))}.smw .smd{--ds:42px}
   .smv .smd{--ds:max(64px,min(26cqh,17cqw))}.smw .smv .smd{--ds:38px}
-  .smc .smr{display:flex;flex-direction:column;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}
+  .smc .smr{display:flex;flex-direction:column;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(11,20,38,.14)}
   #tmo .stc.wst{flex-wrap:wrap;align-content:center;row-gap:min(7cqh,24px)}
   .wsg{width:min(44cqh,30cqw)}.wsx{flex:1 1 50%}.wsn{font-size:max(30px,min(15cqh,9.6cqw))}
   .wsk{flex:1 1 100%;flex-direction:row;margin:0}.wsb{flex:1;height:50px;font-size:18px}
