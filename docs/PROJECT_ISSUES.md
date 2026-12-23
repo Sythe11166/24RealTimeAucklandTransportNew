@@ -158,6 +158,8 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 ## ISS-099 · Data loop: a run that failed at once restarted at once; packages below the first level weren't pinned; Node 20 actions (fixed 24 Dec 2026)
 ## ISS-100 · Tests that couldn't fail, and holes in the ones that could (fixed 24 Dec 2026)
 - `full`, `stack` and `leave_now` only took pictures (removed). Planted bugs showed nobody checked quotes in outside text, the wording of the security policy, or whether the weather, prices and buses shown were right.
+## ISS-101 · "+9 min" just outside its tile on the morning bus card, in Safari's engine only (fixed 24 Dec 2026)
+- Found the first time the checks ran in WebKit (GitHub, `checks.yml`), at the owner's own window size. The fitter trusted scrollWidth; it now measures where things are. Closes most of ISS-064.
 ## RISK-1 · The data loop runs all day on GitHub's free machines (open, owner to decide)
 - GitHub's terms rule out use whose burden is out of proportion to its benefit. The loop mostly sleeps, and nothing has been flagged. If it ever is, "Needs you" says the loop stopped. Lighter option: run only every 15 minutes, and non-stop only while a match is live.
 ## RISK-2 · cheerio's parser can be slowed by a hostile page (open, contained)
