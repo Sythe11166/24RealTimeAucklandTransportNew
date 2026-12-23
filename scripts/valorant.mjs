@@ -471,19 +471,19 @@ if (sharp) {
   let n = 0;
   for (const t of keep) {
     const u = logos[t];
-    if (!u || (lc[t] && lc[t].u === u && lc[t].v === 3) || n >= 16) continue;
+    if (!u || (lc[t] && lc[t].u === u && lc[t].v === 4) || n >= 24) continue;
     n++;
     try {
       const r = await fetch(u, { headers: { 'user-agent': UA } });
       if (!r.ok) continue;
       const { data, info } = await sharp(Buffer.from(await r.arrayBuffer())).resize(320, 320, { fit: 'inside', withoutEnlargement: true }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
       const c = cleanLogo(data, info.width, info.height);
-      if (!c) { lc[t] = { u, v: 3 }; continue; }
+      if (!c) { lc[t] = { u, v: 4 }; continue; }
       // p: a picture on its own solid square (Sentinels), shown whole; everything else: dark parts that would vanish are turned light
       if (!c.plate) c.data = liftLogo(c.data, info.width, info.height).data;
-      const f = 'data/logos/' + createHash('sha1').update(u + '|v3').digest('hex').slice(0, 12) + '.png';
+      const f = 'data/logos/' + createHash('sha1').update(u + '|v4').digest('hex').slice(0, 12) + '.png';
       await sharp(c.data, { raw: { width: info.width, height: info.height, channels: 4 } }).extract(c.box).resize(256, 256, { fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 9, palette: false }).toFile(f);
-      lc[t] = { u, f, v: 3, ...(c.plate ? { p: 1 } : {}) };
+      lc[t] = { u, f, v: 4, ...(c.plate ? { p: 1 } : {}) };
     } catch (e) { console.log('logo clean skipped:', t, e.message); }
   }
 }
