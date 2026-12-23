@@ -16,10 +16,12 @@ async def main():
       await r.abort()
     pg=await b.new_page(service_workers='block',viewport={'width':1366,'height':1024},device_scale_factor=1);pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.route('**/*',h);await pg.add_init_script("localStorage.setItem('away','0');localStorage.setItem('dimOn','')");await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(3500);await pg.evaluate(SETUP);await pg.wait_for_timeout(500)
+    bad=[];WANT={'result_no_detail':(['LIVE','13 9'],['Final','13 9']),'live_header_only':(['LIVE','1 0'],['Final','1 0']),'won_rounds':(['LIVE','13 9','Summit'],['Final','13 9','Summit']),'live':(['ROUND 13','7 5','Summit'],['7 5','Summit'])}
     for n,m in CASES:
       txt=await pg.evaluate("m=>{const box=document.querySelector('#vgb');box.innerHTML=nvLive(m);return box.innerText.replace(/\\s+/g,' ')}",m)
       print(n,'| card:',txt);await pg.locator('#vg').screenshot(path=OUT+f'/bo1_{n}.png')
       r=await pg.evaluate("m=>nvResult(m).replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ')",m);print('   result:',r[:120])
-    print('errors',errs)
+      bad+=[n+' card lacks '+x for x in WANT[n][0] if x not in txt]+[n+' result lacks '+x for x in WANT[n][1] if x not in r]
+    print('errors',errs);print('bo1 ok' if not bad and not errs else 'bo1 FAILED '+str(bad))
     await b.close()
 asyncio.run(main())

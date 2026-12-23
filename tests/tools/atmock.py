@@ -39,7 +39,7 @@ async def route(r):
 async def main():
   from playwright.async_api import async_playwright
   async with async_playwright() as p:
-    b=await p.chromium.launch()
+    b=await p.chromium.launch();bad=[]
     for lab,w,hh,mode in ([('L',1112,834,'day'),('L',1112,834,'am'),('P',834,1112,'day')] if not os.environ.get('SIZE') else [('S',int(os.environ['SIZE'].split('x')[0]),int(os.environ['SIZE'].split('x')[1]),m) for m in ('day','am')]):
       pg=await b.new_page(service_workers='block',viewport={'width':w,'height':hh});errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e)))
@@ -50,7 +50,9 @@ async def main():
       print(' ERRS',await pg.evaluate("()=>JSON.stringify((typeof ERRS!=='undefined'?ERRS:[]).map(e=>[e.w,String(e.m||e.e||e.msg||'').slice(0,200)]))"))
       print(' D',(await pg.evaluate("()=>JSON.stringify(Object.fromEntries(Object.entries(D).filter(([k])=>/bus|stop|timetable|fail|empty|spotify|video|stack/i.test(k))))"))[:700])
       print(' st',await pg.evaluate("()=>[$('app').dataset.dp,$('app').dataset.st,getComputedStyle($('tmo')).display,$('bus').innerText.replace(/\\s+/g,' ').slice(0,160),$('tlv').innerText.replace(/\\s+/g,' ').slice(0,100)]"))
+      T=await pg.evaluate("()=>({bus:$('bus').innerText,tl:$('tlv').innerText,e:ERRS.length,n:IS.busAll.length,off:OFF.name||''})")
+      bad+=[f'{lab} {mode}: '+m for m,x in (('page errors',errs),('caught errors',T['e']),('no 24R on the card','24R' not in T['bus']),('no Leave now',not re.search(r'Go|min|Coming home',T['tl'],re.I)),('buses missing (%s)'%T['n'],T['n']<4),('get-off stop missing','Customs' not in T['off'])) if x]
       if os.environ.get('DBG'):print(' DBG',await pg.evaluate(open('/tmp/svdbg.js').read()))
       await pg.screenshot(path=OUT+f'/atm_{lab}_{mode}.png');await pg.close()
-    await b.close()
+    print('bus ok' if not bad else 'bus FAILED '+str(bad));await b.close()
 asyncio.run(main())

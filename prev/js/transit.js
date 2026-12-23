@@ -155,6 +155,9 @@ async function busAlerts(want){
 }
 let BH='',LBUS=0;
 /* draws from the saved rows, so the countdown can tick on the iPad without asking AT again */
+/* nothing left on the list and the last answer is over 5 minutes old (just woken, or no connection): we don't know, so never "none due" */
+const busStale=()=>!!(cfg().at&&cfg().stop)&&Date.now()-BUS.at>3e5;
+const busNone=()=>SRC.bus.bad?ES('off','Bus times unavailable','Trying again soon'):ES('load','Getting the next buses');
 function busDraw(){
   const box=$('bl'),now=Date.now()/1000,want=cfg().routes.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
   const AB=BUS.rows.filter(r=>r.exp>=now-(r.live?45:60)).sort((a,b)=>a.exp-b.exp).map(r=>({...r,mins:Math.max(0,Math.floor((r.exp-now)/60))})),L=AB.slice(0,2);
@@ -162,7 +165,7 @@ function busDraw(){
   const nd=(IS.cx||[]).length+(IS.alAll||[]).filter(a=>a.rel).length;if(L[0])L[0].dis=nd;
   IS.svc=L.map(x=>x.mins);IS.bus=L;
   IS.next=L[0]?{route:L[0].route,mins:L[0].mins,st:L[0].late==null?'scheduled':Math.abs(L[0].late)<60?'on time':L[0].late>0?Math.round(L[0].late/60)+' min late':Math.round(-L[0].late/60)+' min early'}:null;
-  const h='<div class="bk">'+(L.length?L.map(row).join(''):'<div class="sv none">'+ES('quiet','No '+(want.join(' or ')||'bus')+' due','in the next 2 hours')+'</div>')+'</div>';
+  const h='<div class="bk">'+(L.length?L.map(row).join(''):'<div class="sv none">'+(busStale()?busNone():ES('quiet','No '+(want.join(' or ')||'bus')+' due','in the next 2 hours'))+'</div>')+'</div>';
   if(h!==BH){BH=h;box.innerHTML=h;mv(box,'bus');safe('Bus fit',svFit);if(svRO){svRO.disconnect();box.querySelectorAll('.sv').forEach(e=>svRO.observe(e))}}
   ilRefresh('l');return L}
 async function buses(){

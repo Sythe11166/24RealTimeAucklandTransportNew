@@ -24,6 +24,7 @@ Read this first. It replaces re-reading old chats.
 | `css/glance.css` | All dashboard styles (fonts at `../fonts/`) |
 | `js/*.js` | Classic scripts sharing one global scope, loaded in this order: `boot` (in `<head>`: the sky maths and the first frame, see Start-up) … then at the end of the body `core` (helpers, LS, GOS, SRC, network health) → `rotor` (the one rotation and page-change engine) → `sky` (time, sky, weather) → `news` → `valorant` → `home` (island, tiles, smart stack) → `media` (Spotify, rain, phone remote) → `transit` (markets, bus, Leave now) → `now` (Now engine) → `app` (Settings, Diagnostics, system, start-up). Not ES modules on purpose: tests call globals |
 | `js/stackx.js` | Day off, Up next, Inbox stack pages + the Google bridge reader (loaded after now.js, before app.js) |
+| `js/care.js` | Needs you: what only the owner can fix, said once it has lasted (loaded after smart.js). See A year on its own |
 | `js/smart.js` | Tomorrow sorted, the clash spotter, the washing timer (loaded after stackx.js). See Smart features |
 | `tools/google-bridge/` | `Code.gs` + `appsscript.json`: the owner's read-only Apps Script (Gmail + Calendar advanced services, read-only scopes, key check, 4-min cache). Setup: `docs/google-bridge.md` |
 | `glanceos.json` | Public, non-secret settings (routes, walk, `offline`, `flags`). Read by the page (and Silas). Never keys, and nothing that locates the user: the stop lives only in the iPad's localStorage (Settings › Bus) |
@@ -46,7 +47,9 @@ Read this first. It replaces re-reading old chats.
 3. **Every source survives the Wi-Fi going out.** Keep the old data on failure, call `srcOk` only for a live answer (`netOld(r)` = a stored copy), `srcBad` otherwise, retry within 2 minutes, add it to `netBack()`. If the offline layer can't keep it and it is public, `KEEP.put`.
 4. **Always running.** No new timers: use `every()`. Caches and lists have a size limit. Nothing is redrawn when its HTML hasn't changed. Nothing is fetched or moved while hidden or on the night screen.
 5. **Replace means remove.** When a design or feature goes, its JS, CSS, tests and files go in the same change. `python3 tools/unused.py` must say none / none before a merge (names built at run time, like `'p-'+x`, are listed but fine).
-6. **Prove it.** A bug gets a test that fails first. Visit things twice: several bugs only showed on the second visit.
+6. **Prove it.** A bug gets a test that fails first. Visit things twice: several bugs only showed on the second visit. Look at the picture as well: a check once passed a card that read "Spotify has".
+7. **Count days on the calendar.** Never add 864e5 to get tomorrow: use `dsNow(n)`, `dsAdd(ds,n)`, and `smDay0(ds)` for clock times on a day. Two days a year aren't 24 hours.
+8. **Say when it needs its owner.** Anything that can stop working for good (a key, a sign-in, a source) reports to `careNote()` and gets a line in `careInfo()`: 21 characters at most, then where to fix it.
 
 ## Hard rules (from the owner — never break)
 - **Security:** nobody may control the iPad or PC through this. The iPad never sends commands to the PC. Never print or commit secrets/keys (AT key, Finnhub, Spotify live in iPad localStorage only).
@@ -58,9 +61,18 @@ Read this first. It replaces re-reading old chats.
 - **Spotify read-only.** Keep existing design unless asked; show concepts/mockups before redesigns.
 - Silas (voice assistant) lives on the **PC only**; never add him back to the iPad.
 
+## What the owner cares about (from his requests, Dec 2026: use it to judge a change before showing it)
+- Reads from 5 ft, with room around it. Less text, bigger; whole sentences or none; nothing that looks cut, crammed or shrunk.
+- Colour with a reason: from the subject, or white. "Why does the widget have to be black" and white Tomorrow cards. Don't default to navy.
+- Real brand marks, crisp, blended into the card. He notices a low-res icon, a plate behind a logo, or a colour that isn't the team's.
+- Motion that feels like the iPad's own. He notices a stutter, a flash or two styles for the same action.
+- Smart, but quiet: it says something only when it changes what he does. No "4d ago", no filler lines.
+- Pictures beat descriptions: show options on the real page, recommend one, then build the pick exactly. When he corrects a pick, the latest words win.
+- He is often away or asleep while work happens: small fixes go ahead, big changes wait as mockups, and the report says plainly what wasn't tested on the real iPad.
+
 ## Security (sweep 12 Dec 2026)
 - `index.html` and `remote.html` carry a Content-Security-Policy meta: scripts only from this site (no inline scripts, no `on*=` handlers), data only to AT, Open-Meteo (+ its place search), Finnhub, Spotify, raw.githubusercontent.com (the data branch) and script.google.com / script.googleusercontent.com (the owner's Google bridge, 20 Dec 2026). **Adding a new outside service means adding its host to `connect-src`**, or it fails silently. Inline styles are allowed.
-- Workflow: actions pinned to commit SHAs, npm packages exact (`cheerio@1.2.0 sharp@0.35.6`) with `--ignore-scripts`. Bump deliberately.
+- Workflow: actions pinned to commit SHAs (Node 24 versions), every npm package pinned with its checksum in `scripts/package-lock.json` (`npm ci --prefix scripts --ignore-scripts`), 5 minutes at most per reader, `ubuntu-24.04`. Bump deliberately; `npm audit` in `scripts/` first. Known and accepted: cheerio's parser can be slowed or crashed by a hostile page (no fixed release on 24 Dec 2026), which the time limit contains. `checks.yml` has read access only.
 - Outside text is always escaped (`esc`). `tests/tools/xss.py` poisons every feed and data file with HTML/script payloads (must print `xss hits 0`); `csp.py` runs the page, Settings, night and away screens under the CSP (must print `csp violations 0`).
 - Silas: panel server on 127.0.0.1 only, random key + Host check; reads glanceos.json read-only.
 
@@ -87,16 +99,19 @@ Read this first. It replaces re-reading old chats.
 ## Testing (`tests/tools/`, Python + Playwright Chromium; screenshots go to `$OUT`, default /tmp/glance-shots)
 | Command (run inside tests/tools) | Checks |
 | --- | --- |
+| **`python3 run.py`** | **Everything a change must pass (about 25 min; `run.py full` adds screenshots, the 24-hour soak and the whole year; `run.py smart csp` runs just those). GitHub runs it on every pull request, and the key ones again in WebKit, the iPad's engine family** |
+| `python3 year.py` | A year on its own: 703 moments from Christmas 2026 to 2028 (every public holiday, both clock changes by the half hour, New Year, a leap day), bins in holiday weeks, each "Needs you" case, full storage; `QUICK=1`; must print `year ok` |
+| `python3 facts.py` | Is what the cards say true? Known weather, buses, prices and keys in, the words compared; must print `facts ok` |
+| `python3 mutate.py` | Tests the tests: plants a small bug at a time and checks something notices. Run after changing tests or adding logic that matters (add a bug for it); must print `mutate ok` |
+| `python3 secrets_check.py` | No keys, bridge address or stop in the repo; must print `secrets ok` |
 | `python3 guard.py` | Layout guard: 10 iPad sizes (incl. the user's 1188×863) × 3 modes × bus × Leave now states — must print `checks 270 failures 0` |
 | `python3 err.py` | No page errors on load — must print `[]` |
-| `python3 atmock.py` | Full page with a mocked AT API (real bus flow) + screenshots |
-| `python3 full.py` | Full-page checks |
+| `python3 atmock.py` | The bus flow from a pretend AT to the cards; must print `bus ok`. Also the AT mock other tests share |
 | `python3 soak.py` | 24-hour fast-forward: errors, node counts |
-| `python3 leave_now.py`, `stack.py` | Leave now states; stack cards (YouTube etc.) screenshots |
 | `python3 now_moments.py [moment…]` | Now engine: each moment at a fake time, mocked AT + weather; prints moment/lead + clipping (`SIZES=1` for small iPads; `WXSHOT=1` saves each weather page as `wx_<moment>_<size>_<page>.png`; `LEADSHOT=1` saves the Now lead card as `lead_<moment>_<size>.png`) |
 | `python3 offline.py` | Real server and offline layer: Wi-Fi lost, reloaded while offline, back by itself, a short blip; must print `offline ok` |
 | `python3 net_watch.py` | Network watch with fake timetables for 8 days + a planned detour: changes found and merged across days, normal days learnt, stack card short/tall; must print `net watch ok` |
-| `python3 qa.py [ipad] [pocket]` | Quality bar audit: text under 15 px (iPad) / 12 px (Pocket), contrast under 4.5:1 (3:1 large) against a screenshot with all text hidden, tap targets under 44 pt; six iPad moments + Settings and every Pocket screen. Report in `$OUT/qa.json`. Pocket is at 0; iPad leftovers are mostly sampling noise on light tiles and the Valorant map pills (kept small on purpose: bigger overflows the 9-size guard) |
+| `python3 qa.py` | Quality bar audit (a report to read, not pass or fail): text under 15 px, contrast under 4.5:1 (3:1 large) against a screenshot with all text hidden, tap targets under 44 pt; six iPad moments + Settings and every Pocket screen. Report in `$OUT/qa.json`. Pocket is at 0; iPad leftovers are mostly sampling noise on light tiles and the Valorant map pills (kept small on purpose: bigger overflows the 9-size guard) |
 | `python3 bo1.py` | Bo1 Valorant matches: live shows the map's rounds, a won Bo1 shows Final with the map (rounds when VLR has them); screenshots `bo1_*.png` |
 | `python3 sounds.py` | Leave/Done fire once with their notes, nothing in quiet hours, night ceiling |
 | `python3 boot.py` | Start-up in 14 situations (day, sunset, dawn, late, night, away, portrait, small iPad, Reduce Motion, dead / slow network, a photo that fails, a broken script, second visit): right time and sky on the first frame, lands within 1.5 px, nothing flashes or is left over; `FILM=1` saves frames; must print `boot ok` |
@@ -269,6 +284,13 @@ Read this first. It replaces re-reading old chats.
 - Colours (owner, 24 Dec 2026): Tomorrow and clashes are white with ink text; the washing timer stays navy.
 - `wordFit` never leaves a line ending on a joining word ("for", "the"); `.keep` lines show whole or not at all.
 
+## A year on its own (24 Dec 2026; the audit is `docs/AUDIT_2026-12.md`)
+- `js/care.js`: `careNote(what, bad, since)` remembers trouble (LS `care`), `careUp` = it has lasted 20 hours and was seen in the last two days, `careInfo()` = the list, most important first. The card shows one ("and 2 more"), Diagnostics shows all. Wired: AT and Finnhub 401/403, the Google bridge, the loop's heartbeat (stopped 3 h+, or one feed with nothing good for 2 days), a route or the whole stop missing from eight days of timetable, storage full.
+- Spotify ends a sign-in six months after you agreed: LS `spSince` (unknown = 9 Dec 2026), `spEnds()`, two weeks' notice in the evenings, `spGone` once refused.
+- `LS.s` makes room when storage is full (stored copies and logs go first). `navigator.storage.persist()` is asked for at start.
+- Bins: `binFor(ds, weekday)` + `binLate(ds)`: Auckland Council's "one day later on or after a public holiday that week". Exceptions: `glanceos.json` `bins.asUsual` (check the council's page each December).
+- Once a year: `MATARIKI` runs to 2038; council bin exceptions; GitHub action versions; `npm audit`; run `run.py full`.
+
 ## Settings
 - No blur behind Settings (24 Dec 2026): it re-blurred the whole page on every frame. Plain dark scrim.
 - Dynamic mode's leftovers are gone (always-on icon motion, `.tfx`, `.glow`, the seconds bar); its hiding rule had also silenced the Settings icons since 19 Dec.
@@ -293,7 +315,6 @@ Read this first. It replaces re-reading old chats.
 
 ## Quality pass (13 Dec 2026)
 - iPad: an end-of-file block in glance.css ("Quality pass"). **Dock tiles keep their original text sizes**: 15 px floors (`.tlh .rns .sns .hms .rnt .lvd small .lvl .skh .skc #dt .saw .lvw1`) made text spill out of the tiles on the real iPad and the bus rows overflow (user, 13 Dec 2026), so they were taken out again; don't raise dock text without checking on the device. The block still darkens muted text on light tiles (`.tl.lt --mu .68`), late text to ember-800, the Leave tile's route chip to ember, a firm shadow under the sunset countdown, brighter Valorant sub-lines/MVP strip, night-screen am/pm and hint (15 px, 50%). Touch: `#gear` 44, `#upd` 44 high, `.vgm` and `.nwgo` ≥44, `.pdis` gets an invisible bigger hit area (::after). The guard still passes on all 9 sizes.
-- Pocket: tab labels 12 px with a brighter active colour; sunny/cloudy weather tiles, the hero top and the cancelled-bus hero darkened so white text passes 4.5:1; light tiles' muted text darker; route chip ember-800; sound tiles' sub-lines brighter; calendar badges 12 px with an ember-800 band for disruptions. qa.py: Pocket 0 problems.
 - Not done yet from the quality bar: screenshot (visual regression) tests against approved images.
 
 ## iPad fixes (13 Dec 2026, evening)
@@ -303,7 +324,6 @@ Read this first. It replaces re-reading old chats.
 
 ## Cycle 6 · Proof (started 13 Dec 2026)
 - **Stale state (user picked option B):** a card whose data is older than it should be fades its numbers (`.stale`, .68) and its own sub line gets "· as of 4:12pm" (`.asof`, sun-300; ember-800 on light tiles). Limits in `STALE` (core.js, minutes): weather 60, news 180, stocks 20 (market hours only), Valorant 45 (10 while a match is live), bus 10 (not in demo mode / no key). Data times from `dataAt()`: SRC.weather.ok, SRC.news.ok, LSTK, VAL.upd, BUS.at. `staleTick()` runs every minute and after a good fetch of a stale source; it redraws only cards whose state flipped (`STL`). Where: weather Now page `.w2c`, first bus row's destination, news source (`.nwlg b`), stocks status line (`.skn small`, which falls back to "As of 4:12pm" when narrow), Valorant stage line (`nvStage`, plain text). Diagnostics lists `stale: <source>`.
-- **Pocket:** when the iPad's answer is >10 min old, the hero eyebrow and every section heading get "as of 4:12pm" (`.asof`) and the widgets' numbers fade (`#grid.old`).
 - **Heartbeat per feed:** heartbeat.json keeps `ok` (last good pass) and `last` (last failed) per feed. One failed pass is "Missed one pass" in Diagnostics; a feed with no good pass for 60+ min is named on the island ("Valorant failing since 12:57pm"). Names in `HBN` (app.js).
 - **Valorant map strip:** left as it is (user, 13 Dec 2026); its small map names are a deliberate exception in qa.py.
 - Cycle 6 icons done 19 Dec 2026: the design system's Icons group has the Your routes set (at-roundel, at-roundel-detour, at-roundel-stop-closed, detour, stop-closed, calendar, calendar-badge, calendar-badge-disruption, route-stop-skipped, route-stop-closed), copied from home.js (NIC, TI.bus, X(), netCal). Left: qa.py iPad leftovers.

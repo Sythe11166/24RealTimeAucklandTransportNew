@@ -28,15 +28,15 @@ async function gbLoad(force){if(!gbOn())return;
     if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j||j.ok!==true)throw new Error(j&&j.e==='key'?'the key does not match':'refused');
     const first=!GB.at;GB.mail=gbMail(j.mail);GB.cal=gbCal(j.cal);safe('Calendar',evNote);GB.at=Date.now();GB.err=j.mailErr||j.calErr?'could not read '+(j.mailErr||j.calErr):'';
     if(first&&GB.mail)GB.seen=Math.max(0,...GB.mail.m.map(x=>x.t));   /* what was already there when the page loaded is not "new" */
-    if(SRC.google)srcOk('google');D.google=(GB.mail?GB.mail.n+' unread':'no mail')+' · '+(GB.cal?GB.cal.ev.length+' events':'no calendar');
+    careNote('google',0);if(SRC.google)srcOk('google');D.google=(GB.mail?GB.mail.n+' unread':'no mail')+' · '+(GB.cal?GB.cal.ev.length+' events':'no calendar');
     safe('Smart stack',tmRenderTx)}
-  catch(e){GB.err=e.message;if(SRC.google)srcBad('google',e.message);D.google='failed: '+e.message;if(netErr(e))GB.t=Date.now()-GBMS+6e4}
+  catch(e){GB.err=e.message;if(!netErr(e))careNote('google',1);if(SRC.google)srcBad('google',e.message);D.google='failed: '+e.message;if(netErr(e))GB.t=Date.now()-GBMS+6e4}
   gbStatus()}
 function gbStatus(){const el=$('stgb');if(!el)return;el.textContent=!gbOn()?'Not set up':GB.err?'Problem: '+GB.err:GB.at?'Connected · '+stAgo(GB.at):'Connecting'}
 const gbFresh=()=>GB.at&&Date.now()-GB.at<GBFRESH;
 
 /* ---------- days ---------- */
-const dsAdd=(ds,n)=>new Date(Date.parse(ds+'T12:00:00Z')+n*864e5).toISOString().slice(0,10),dsDow=ds=>new Date(ds+'T12:00:00Z').getUTCDay(),
+const dsDow=ds=>new Date(ds+'T12:00:00Z').getUTCDay(),
   dsDiff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5),dsOff=ds=>{const w=dsDow(ds);return w===0||w===6||isHoliday(ds)};
 const DFMT=new Intl.DateTimeFormat('en-NZ',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'});
 const dsWd=ds=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dsDow(ds)],dsMon=ds=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+ds.slice(5,7)-1];
@@ -72,7 +72,7 @@ function calEyebrow(k){const L=k.lead;return k.isTom?['Tomorrow',L.ad?'All day':
 function calPage(k){if(!k)return '';stBg('#0d2a5cf4','#0a1f4af4');const L=k.lead,eb=calEyebrow(k),now=Date.now();
   const when=L.ad?(k.isTom?'Tomorrow':'Today')+', all day':calT(L.s)+' – '+calT(L.e);
   /* short: a strip of the day (7am to 11pm) with the orange "now" line; tall: the rest of today as rows, then tomorrow */
-  const day=k.isTom?k.tm:k.td,a=7,b=23,base=Date.parse((k.isTom?dsAdd(F5.format(new Date()),1):F5.format(new Date()))+'T00:00:00'+aklOff()),pos=t=>Math.max(0,Math.min(100,((t-base)/36e5-a)/(b-a)*100));
+  const day=k.isTom?k.tm:k.td,a=7,b=23,base=smDay0(dsNow(k.isTom?1:0)),pos=t=>Math.max(0,Math.min(100,((t-base)/36e5-a)/(b-a)*100));
   const strip='<div class="cls" aria-hidden="true">'+day.filter(e=>!e.ad).map(e=>'<i style="left:'+pos(e.s).toFixed(1)+'%;width:'+Math.max(1.6,pos(e.e)-pos(e.s)).toFixed(1)+'%;background:'+(e.c||'#6AA6E6')+'"></i>').join('')+
     (k.isTom?'':'<i class="now" style="left:'+pos(now).toFixed(1)+'%"></i>')+'</div>';
   const row=(e,on)=>'<div class="clr'+(on?' on':'')+'"><span class="clt">'+(e.ad?'All day':calT(e.s))+'</span><i style="background:'+(e.c||'#6AA6E6')+'"></i><span class="cli"><b class="wf">'+esc(e.t)+'</b>'+(e.loc?'<small class="wf">'+esc(e.loc)+'</small>':'')+'</span></div>';
@@ -83,7 +83,6 @@ function calPage(k){if(!k)return '';stBg('#0d2a5cf4','#0a1f4af4');const L=k.lead
   const hd=DFMT.format(new Date((k.isTom?dsAdd(F5.format(new Date()),1):F5.format(new Date()))+'T12:00:00Z')).replace(',','');
   return '<div class="stc cal"><div class="cle"><b>'+esc(eb[0])+'</b><span'+(eb[1].startsWith('in ')?' class="soon"':'')+'>'+(eb[1].startsWith('in ')?'in <span data-rk="cm">'+k.mins+'</span> min':esc(eb[1]))+'</span><em class="clhd">'+esc(hd)+'</em></div>'+
     '<b class="clti wf">'+esc(L.t)+'</b><span class="clsub wf">'+esc(when)+(L.loc?' · '+esc(L.loc):'')+'</span>'+strip+'<div class="clrows">'+rows+'</div></div>'}
-const aklOff=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:TZ,timeZoneName:'longOffset'}).formatToParts(new Date()).find(x=>x.type==='timeZoneName');const m=p&&p.value.match(/([+-]\d\d:\d\d)/);return m?m[1]:'+13:00'};
 
 /* ---------- Inbox ---------- */
 function mailInfo(){const m=GB.mail;if(!m||!gbFresh()||!(m.n>0))return null;const top=m.m[0];return{...m,fresh:!!(top&&top.t>GB.seen&&Date.now()-top.t<15*6e4)}}

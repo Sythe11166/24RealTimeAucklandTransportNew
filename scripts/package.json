@@ -1,0 +1,7 @@
+{
+  "name": "glanceos-data-loop",
+  "private": true,
+  "description": "What the data loop needs. Installed with `npm ci --ignore-scripts`; bump on purpose, never automatically.",
+  "engines": { "node": ">=22" },
+  "dependencies": { "cheerio": "1.2.0", "sharp": "0.35.6" }
+}

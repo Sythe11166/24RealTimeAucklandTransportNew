@@ -10,7 +10,7 @@ _HERE=os.path.dirname(os.path.abspath(__file__))
 src=open(os.path.join(_HERE,'atmock.py')).read().split('async def main')[0]
 AT=types.ModuleType('atm');AT.__dict__['__file__']=os.path.join(_HERE,'atmock.py');exec(src,AT.__dict__)
 
-P='<img src=x data-xss=1 onerror="window.__xss=(window.__xss||0)+1">'
+P='" data-xss="1" y="'+"' data-xss='1"+'<img src=x data-xss=1 onerror="window.__xss=(window.__xss||0)+1">'
 def poison(o,k=''):
   if isinstance(o,dict): return {kk:poison(v,kk) for kk,v in o.items()}
   if isinstance(o,list): return [poison(v,k) for v in o]

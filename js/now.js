@@ -46,7 +46,7 @@ function nowTomorrow(){
   const td0=nowTomDate(),old=!NOW.tom||NOW.tom.d!==td0||tomFrom(td0,NOW.tom.h0)<NOW.tom.h0;   /* yesterday's answer, or something early came into the calendar: ask again */
   if(old&&Date.now()-NOW.tomAt>15*6e4&&stopPos){NOW.tomAt=Date.now();nowTomFetch().catch(e=>{D['tomorrow timetable']=e.message})}
   return NOW.tom&&NOW.tom.d===td0?tomPlan(NOW.tom):null}   /* the bus that suits tomorrow's calendar (smart.js) */
-const nowTomDate=()=>F5.format(new Date(Date.now()+(nowMin()<120?0:864e5)));
+const nowTomDate=()=>dsNow(nowMin()<120?0:1);
 async function nowTomFetch(){
   const d=nowTomDate(),st=hm(LS.g('cmOn','06:30')),u=LS.g('busUsual',''),h0=tomFrom(d,Math.max(4,Math.floor((u?Math.min(st,hm(u)):st)/60))),id=encodeURIComponent(stopPos.id),want=String(cfg().routes||'').toUpperCase().split(/[,\s]+/).filter(Boolean);
   const j=await at('/gtfs/v3/stops/'+id+'/stoptrips?filter[date]='+d+'&filter[start_hour]='+h0+'&filter[hour_range]=4');

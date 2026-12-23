@@ -86,7 +86,9 @@ function stDiag(){const el=$('stdg');if(!el)return;
      :sr('Last minute','Measuring, back in a minute'))+
     (HEAT.log.length?sr('Last hours',HEAT.log.slice(-8).map(h=>hh(h.t)+' '+pc(h.w)).join(' · '))+sr('Busiest hour',(h=>hh(h.t)+' · '+pc(h.mx)+' at peak, stall '+h.lag+' ms')(HEAT.log.reduce((a,b)=>b.mx>a.mx?b:a))):'')+
     '</div><p class="st-f">The dashboard\'s own work, as a share of each minute. Under 1% is cool; the iPad\'s screen and drawing aren\'t counted, so the longest stall and the always-moving animations are the clues for those.</p>';
-  const h='<div class="st-g">'+src+'</div>'+(msgs?'<p class="st-f">'+msgs+'</p>':'<p class="st-f">Each source is checked every few minutes. A warning appears on the island after 15 minutes of failures.</p>')+
+  /* what only you can fix, now and next */
+  const cn=careInfo(),se=spEnds(),need='<div class="st-g">'+(cn?cn.L.map(x=>sr(esc(x.b),x.s,'bad')).join(''):sr('Needs you','Nothing','ok'))+(se?sr('Spotify sign-in lasts until',new Date(se).toLocaleDateString('en-NZ',{day:'numeric',month:'long',year:'numeric',timeZone:TZ})):'')+'</div><p class="st-f"></p>';
+  const h=need+'<div class="st-g">'+src+'</div>'+(msgs?'<p class="st-f">'+msgs+'</p>':'<p class="st-f">Each source is checked every few minutes. A warning appears on the island after 15 minutes of failures.</p>')+
     sys+heat+(()=>{const fl=fitLog();return '<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">Layout problems</p><div class="st-g">'+(fl.length?fl.slice(-8).reverse().map(x=>sr(stAgo(x.t),x.w,'')).join(''):sr('Last 24 hours','None found','ok'))+'</div><p class="st-f">The page checks itself every 10 minutes for text cut short or spilling out of a card. "Copy report" includes this list.</p>'})()+
     (er?'<p class="st-f" style="margin:0 18px 8px;text-transform:uppercase;letter-spacing:.06em">Caught errors</p>'+er:'')+
     (typeof stTestHtml==='function'?stTestHtml():'')+
@@ -147,8 +149,8 @@ later(vLoop,350);
 const SYS={cfg:0,hb:null,sw:'Starting'};
 const sysCfg=()=>fetch('glanceos.json?t='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
   for(const k of ['stop','routes'])if(typeof j[k]==='string'&&j[k].trim())GOS[k]=j[k].trim();if(j.walk!=null&&isFinite(j.walk))GOS.walk=String(j.walk);
-  if(typeof j.offline==='boolean')GOS.offline=j.offline;if(j.flags&&typeof j.flags==='object')GOS.flags=j.flags;SYS.cfg=Date.now()}).catch(()=>{});
-const sysBeat=()=>fetch(DATA+'heartbeat.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SYS.hb=j;
+  if(typeof j.offline==='boolean')GOS.offline=j.offline;if(j.flags&&typeof j.flags==='object')GOS.flags=j.flags;if(j.bins&&Array.isArray(j.bins.asUsual))GOS.binUsual=j.bins.asUsual.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x));SYS.cfg=Date.now()}).catch(()=>{});
+const sysBeat=()=>fetch(DATA+'heartbeat.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SYS.hb=j;safe('Needs you',()=>careBeat(j));
   const age=Math.round((Date.now()-Date.parse(j.t))/6e4),bad=Object.entries(j.res||{}).filter(([,v])=>v!=='ok').map(([k])=>k);
   /* one bad pass isn't a problem (VLR or a feed hiccups); a feed with no good pass for 60+ min is, and it is named */
   const down=bad.map(k=>hbFeed(j,k)).filter(f=>f.down);
@@ -164,6 +166,8 @@ function hbFeed(hb,k){const n=HBN[k]||k[0].toUpperCase()+k.slice(1),v=(hb.res||{
 const sysSW=()=>{try{const n=navigator.serviceWorker;if(!n||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
   if(GOS.offline)n.register('sw.js').then(()=>{SYS.sw='on'},e=>{SYS.sw='Failed: '+e.message});
   else n.getRegistrations().then(rs=>{rs.forEach(r=>r.unregister());SYS.sw='Off (glanceos.json)';if(window.caches)caches.keys().then(ks=>ks.filter(k=>k.startsWith('glanceos')).forEach(k=>caches.delete(k)))})}catch(e){SYS.sw='Failed: '+e.message}};
+/* ask Safari to keep this page's storage, so its settings aren't cleared to make room */
+later(()=>{const s=navigator.storage;if(s&&s.persist)s.persist().then(y=>{D.storage=y?'kept for good':'normal (Safari decides)'},()=>{})},4500);
 later(()=>{sysCfg().finally(sysSW);sysBeat();every(6e5,()=>{if(document.hidden)return;sysBeat();sysCfg()})},5500);
 /* the brand fonts load from fonts/: once they're in, re-measure everything that fits text to its box */
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>later(()=>{safe('Fonts',()=>{clkFit();svFit();lvFit();ilRefreshAll()})},50));

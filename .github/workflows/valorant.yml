@@ -4,7 +4,7 @@ name: Update Valorant data
 # The cron below is only a safety net that restarts the chain if it ever breaks.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '7,22,37,52 * * * *'   # off the hour: GitHub delays or drops runs at busy times such as :00
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,16 +14,18 @@ concurrency:
   cancel-in-progress: false
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # a fixed image, so a new default can't change things unannounced
     timeout-minutes: 30
     steps:
       # security: actions pinned to exact commits and npm packages to exact versions with install scripts off,
       # so a hijacked release can't run code with this job's write access
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node 24)
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0 (Node 24)
         with:
-          node-version: 22
-      - run: npm install --no-save --no-package-lock --ignore-scripts cheerio@1.2.0 sharp@0.35.6
+          node-version: 24
+          package-manager-cache: false
+      # every package, including the ones those two bring with them, at the exact version and checksum in scripts/package-lock.json
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
       # The data lives on its own "data" branch as ONE commit that is replaced each time, so the main branch only ever
       # holds code (no thousands of data commits) and the repo doesn't grow. The page reads it from raw.githubusercontent.com.
       - name: Get the latest data from the data branch
@@ -47,19 +49,23 @@ jobs:
             C=$(git -C ../pub commit-tree "$T" -m "Latest data")
             git -C ../pub push -qf origin "$C:refs/heads/data" && LAST=$T || echo 'publish failed, will retry next loop'
           }
+          # each reader gets 5 minutes at most: a page built to be slow (or a site that never answers) can't hold up the others
           while true; do
             git pull -q --ff-only || echo 'could not update the code, carrying on'
             V=ok; N=ok; Y=ok; B=ok
-            node scripts/valorant.mjs || { V=fail; echo 'scrape failed, will retry'; }
-            node scripts/newsimg.mjs || { N=fail; echo 'news images failed, will retry'; }
-            node scripts/yt.mjs || { Y=fail; echo 'videos failed, will retry'; }
-            node scripts/brand.mjs || { B=fail; echo 'brand icon failed'; }
+            timeout 300 node scripts/valorant.mjs || { V=fail; echo 'scrape failed, will retry'; }
+            timeout 300 node scripts/newsimg.mjs || { N=fail; echo 'news images failed, will retry'; }
+            timeout 300 node scripts/yt.mjs || { Y=fail; echo 'videos failed, will retry'; }
+            timeout 300 node scripts/brand.mjs || { B=fail; echo 'brand icon failed'; }
             node scripts/heartbeat.mjs valorant=$V news=$N videos=$Y brand=$B || echo 'heartbeat failed'
             publish
             WAIT=$(node -e "try{const j=require('./data/valorant.json'),n=Date.now();const L=[...(j.live||[]),...(j.xl||[])],U=[...(j.upcoming||[]),...(j.xu||[])];console.log(L.length||U.some(m=>m.ts-n<30*60000&&m.ts-n>-36e5)?60:300)}catch{console.log(300)}")
             [ $((SECONDS+WAIT+60)) -lt $END ] || break
             sleep $WAIT
           done
+      - name: Wait before trying again if this run broke
+        if: failure()
+        run: sleep 600   # a run that fails at once (npm down, say) must not restart itself over and over
       - name: Start the next run
         if: always()
         env:
@@ -68,4 +74,7 @@ jobs:
           # always keep going (14 Dec 2026): the same loop feeds news, YouTube and the heartbeat, not just Valorant. Stopping when
           # no match was due left everything to GitHub's cron, which skipped two hours, and the iPad warned "Data loop".
           # The repo is public, so Actions minutes are free; with nothing live each pass waits 5 minutes, so VLR sees little traffic.
+          # GitHub switches scheduled workflows off after 60 days without activity in the repo, which would end this chain too.
+          # Saying "enabled" again on every run keeps that clock from running out.
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/valorant.yml/enable" >/dev/null 2>&1 || true
           gh workflow run valorant.yml || echo 'could not queue the next run'

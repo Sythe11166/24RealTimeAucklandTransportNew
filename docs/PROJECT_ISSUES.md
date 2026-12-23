@@ -148,3 +148,16 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 - The rule that hid Dynamic mode's motion also matched them.
 ## ISS-093 · Spotify's progress line re-laid out the card on every frame while music played (fixed 24 Dec 2026)
 ## ISS-094 · "Changes on your bus routes" had no switch in Settings (fixed 24 Dec 2026)
+## ISS-095 · "Tomorrow" wrong around the clock changes (fixed 24 Dec 2026)
+- Tomorrow was now + 24 hours: on the evening before the clocks go forward it skipped a day (bus, bins, washing, Your routes, match days), and tomorrow's clock times were an hour out for the 24 hours before both changes. Days are now counted on the calendar. Proof: `year.py` fails on the old code, passes on the new.
+## ISS-096 · Bin night ignored public holidays (fixed 24 Dec 2026)
+- Auckland Council collects a day later on or after a holiday that week. Exceptions are in glanceos.json.
+## ISS-097 · Nothing said when a key, sign-in or route stopped for good (fixed 24 Dec 2026)
+- Each only looked like "trying again soon", for ever. Spotify's comes round every six months (about 9 June 2027). See `js/care.js`.
+## ISS-098 · A full iPad silently dropped settings (fixed 24 Dec 2026)
+## ISS-099 · Data loop: a run that failed at once restarted at once; packages below the first level weren't pinned; Node 20 actions (fixed 24 Dec 2026)
+## ISS-100 · Tests that couldn't fail, and holes in the ones that could (fixed 24 Dec 2026)
+- `full`, `stack` and `leave_now` only took pictures (removed). Planted bugs showed nobody checked quotes in outside text, the wording of the security policy, or whether the weather, prices and buses shown were right.
+## RISK-1 · The data loop runs all day on GitHub's free machines (open, owner to decide)
+- GitHub's terms rule out use whose burden is out of proportion to its benefit. The loop mostly sleeps, and nothing has been flagged. If it ever is, "Needs you" says the loop stopped. Lighter option: run only every 15 minutes, and non-stop only while a match is live.
+## RISK-2 · cheerio's parser can be slowed by a hostile page (open, contained)
