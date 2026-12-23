@@ -1,5 +1,5 @@
-"""Quality pass audit (the plan's quality bar): for the iPad page (day, night screen, Settings) and Pocket it lists
-- text smaller than 15 px (iPad) / 13 px (Pocket), and far-view numbers
+"""Quality pass audit (the plan's quality bar): for the iPad page (day, night screen, Settings) it lists
+- text smaller than 15 px, and far-view numbers
 - text with contrast under 4.5:1 (3:1 for large text) against what is really behind it (sampled from a screenshot with all text hidden)
 - tap targets smaller than 44 x 44 points
 Prints a summary per screen and 'qa problems N'. Run inside tests/tools."""

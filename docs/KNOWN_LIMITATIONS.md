@@ -8,16 +8,12 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - **Silas** is tested off the PC with stubs. His real behaviour (speech recognition, voice) is only proven by the owner's use and `silas.log`.
 
 ## Platform limits
-- **Pocket is a Home Screen web app**, not an App Store app: no home-screen widgets, Live Activities or Lock Screen widgets (they need a paid developer account). Notifications would come through the free ntfy app (Cycle 8, decision pending).
-- **News in Pocket is the summary** from each feed's RSS; the full story opens in Safari. Copying full articles isn't done.
 - **GitHub Pages caches for up to 10 minutes**, so a change can take that long to reach the phone. The iPad also self-updates within 20 minutes.
-- **ntfy.sh** (the relay) allows about 250 messages a day per IP. Pocket and the iPad stay well under it, but heavy use could hit it.
 - **VLR.gg is scraped**, so a layout change on their side can break Valorant data until the scraper is updated. The heartbeat names the failing feed after an hour.
 
 ## Accuracy limits
 - **Forecasts** are Open-Meteo's, for a spot rounded to about 1 km.
 - **Network watch learns "normal" from what it sees.** Weekends need a couple of weeks; school holidays can look like changes until Cycle 7 learns term vs holiday weekdays.
-- **Times across a daylight-saving change:** Pocket's "minutes after Auckland midnight" can be an hour out on the night the clocks change (fine for a forecast, noted in `nzAt`).
 - **Valorant finish times** (`et`) exist only for matches the loop saw live; others fall back to the start time.
 - **Buses:** arrival predictions are AT's. GlanceOS shows them and marks them stale after 10 minutes, but can't correct them.
 
@@ -45,3 +41,6 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - Smoothness is measured in desktop Chromium with the processor slowed; Safari on the iPad may differ.
 - Smart features: calendar clashes need the Google bridge; choosing tomorrow's bus also needs the stop you get off at. An event's address isn't checked, only that it has one. A routine event can be called early or clashing the first two times.
 - The washing timer runs from a set length, it can't hear the machine; the notes only play after a tap since the last reload.
+- "Needs you" waits most of a day before it speaks, so a key that dies this morning is said tomorrow. Before that the card itself says it's unavailable.
+- The bin rule is the council's general one; its exceptions have to be added by hand (`glanceos.json`).
+- A new Spotify date is only known after the next sign-in; until then 9 Dec 2026 is assumed.

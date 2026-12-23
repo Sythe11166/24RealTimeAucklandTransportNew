@@ -175,25 +175,42 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){fxStop()}e
 function bootReady(){const has=k=>SRC[k].ok||SRC[k].bad;return ['weather','news','valorant'].every(has)&&(!LS.g('at','')||!LS.g('stop','')||has('bus'))&&(YT.v.length||YT.bad)&&(!document.fonts||document.fonts.status==='loaded')&&bootPhoto()}
 /* the front story's photo: asked for once, waited for up to 1.7 s in all (a photo that fails or is slow must not hold the page) */
 function bootPhoto(){const n=RT.nw.items[RT.nw.i],P=n&&!n.err&&!n.qt&&imgOf(n);if(!P||performance.now()-BOOT.t0>1700)return true;if(BOOT.pu!==P.u){BOOT.pu=P.u;BOOT.ph=nwPhoto(P)}return BOOT.ph.ok>0}
-function bootGo(){const b=$('boot'),H=document.documentElement;if(!BOOT.on||!b)return;BOOT.on=0;const now=Date.now();for(const k in RT)RT[k].at=now;   /* every page gets its full time from here */
+/* the unlock itself, shared by the start-up and by waking from the night or away screen: the big time becomes the clock tile's time and the
+   cards settle around it. from = where the time starts (the night clock's box), or nothing when it is already in its place */
+const UNL={ms:860,wait:110,over:70,   /* wait: waking, the two clocks swap in place before anything moves; over: the travelling time stays this long after the tile's own time is back, so there is never a frame without one */
+  sp:'cubic-bezier(.32,.72,0,1)'};
+function unlock(b,from){const D=UNL.ms,w=from?UNL.wait:0,sp=UNL.sp,t=b.querySelector('.btime'),q=t.getBoundingClientRect(),h=$('th').getBoundingClientRect(),m=$('tn').getBoundingClientRect(),k=(m.right-h.left)/q.width;
+  if(!(k>0&&k<2))throw 0;const to=(l,cy,s)=>'translate('+(l-q.left).toFixed(2)+'px,'+(cy-q.top-q.height*s/2).toFixed(2)+'px) scale('+s.toFixed(5)+')';
+  const cards=[...document.querySelectorAll('#app>*')].filter(e=>e.offsetParent&&e.getBoundingClientRect().width),R=cards.map(e=>e.getBoundingClientRect()),cx=innerWidth/2,cy=innerHeight/2,far=Math.hypot(cx,cy);
+  b.classList.add('go');document.documentElement.classList.remove('booting');
+  /* drawn large and scaled down, so it stays sharp; swapped for the real one as it lands */
+  t.style.animation='none';t.animate([{transform:from?to(from.l,from.cy,from.w/q.width):'none'},{transform:to(h.left,h.top+h.height/2,k)}],{duration:D,delay:w,easing:sp,fill:'both'});
+  const back=$('tm').animate([{opacity:0},{opacity:0,offset:.999},{opacity:1}],{duration:D,delay:w,fill:'backwards'});$('ap').animate([{opacity:0},{opacity:1}],{duration:320,delay:w+D-60,fill:'backwards',easing:'ease-out'});
+  /* the cards: from a little nearer to you and spread outwards, onto their places; the middle first, the dock rising last */
+  cards.forEach((e,i)=>{const r=R[i],x=r.left+r.width/2-cx,y=r.top+r.height/2-cy,dock=e.id==='ft',dl=w+(dock?90:Math.round(Math.hypot(x,y)/far*130));
+    e.animate([{transform:dock?'translateY(70px)':'translate('+(x*.16).toFixed(1)+'px,'+(y*.16).toFixed(1)+'px) scale(1.1)'},{transform:'none'}],{duration:D-90,delay:dl,easing:sp,fill:'backwards'});
+    e.animate([{opacity:0},{opacity:1}],{duration:340,delay:dl,easing:'ease-out',fill:'backwards'})});
+  return back}
+/* tidy up once the tile's own time is really back (the animation's end, not a timer that can run ahead of it on a busy frame) */
+const unlEnd=(a,end)=>{let d=0;const go=()=>{if(!d){d=1;end()}};a.onfinish=()=>setTimeout(go,UNL.over);setTimeout(go,UNL.wait+UNL.ms+1200)};
+const pagesNow=()=>{const now=Date.now();for(const k in RT)RT[k].at=now};   /* every page gets its full time from here */
+function bootGo(){const b=$('boot'),H=document.documentElement;if(!BOOT.on||!b)return;BOOT.on=0;pagesNow();
   const end=()=>{b.remove();H.classList.remove('bnight');H.style.removeProperty('--bt');H.style.removeProperty('--bd')},gone=ms=>{b.classList.add('go');H.classList.remove('booting');b.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'});setTimeout(end,ms+40)};
   /* the night or away screen: the big time goes, then that screen fades up. The cards stay out of sight the whole way */
   if(DM.on){document.body.classList.add('nite');b.classList.add('go');b.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out',fill:'forwards'});setTimeout(()=>{H.classList.remove('booting');end()},900);return}
   if(REDUCE||!b.animate||document.hidden||!$('tclk').offsetParent){gone(300);return}
-  try{const t=b.querySelector('.btime'),q=t.getBoundingClientRect(),h=$('th').getBoundingClientRect(),m=$('tn').getBoundingClientRect(),ls=parseFloat(getComputedStyle($('tm')).letterSpacing)||0,k=(m.right-h.left)/q.width;
-    if(!(k>0&&k<2))throw 0;const dx=h.left-q.left,dy=h.top+h.height/2-(q.top+q.height/2)*1,sp='cubic-bezier(.32,.72,0,1)',D=860;
-    const cards=[...document.querySelectorAll('#app>*')].filter(e=>e.offsetParent&&e.getBoundingClientRect().width),R=cards.map(e=>e.getBoundingClientRect()),cx=innerWidth/2,cy=innerHeight/2,far=Math.hypot(cx,cy);
-    b.classList.add('go');H.classList.remove('booting');
-    /* the time becomes the clock tile's time: drawn large and scaled down, so it stays sharp; swapped for the real one as it lands */
-    t.style.animation='none';t.animate([{transform:'none'},{transform:'translate('+dx.toFixed(2)+'px,'+(h.top+h.height/2-q.top-q.height*k/2).toFixed(2)+'px) scale('+k.toFixed(5)+')'}],{duration:D,easing:sp,fill:'forwards'});
-    $('tm').animate([{opacity:0},{opacity:0,offset:.999},{opacity:1}],{duration:D});$('ap').animate([{opacity:0},{opacity:1}],{duration:320,delay:D-60,fill:'backwards',easing:'ease-out'});
+  try{unlEnd(unlock(b),end);
     const d=b.querySelector('.bdate');d.style.animation='none';d.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-18px)'}],{duration:170,easing:'cubic-bezier(.4,0,.8,.5)',fill:'forwards'});
-    b.querySelectorAll('.bveil,.bsun').forEach(e=>e.animate([{opacity:0}],{duration:600,easing:'ease-out',fill:'forwards'}));
-    /* the cards: from a little nearer to you and spread outwards, onto their places; the middle first, the dock rising last */
-    cards.forEach((e,i)=>{const r=R[i],x=r.left+r.width/2-cx,y=r.top+r.height/2-cy,dock=e.id==='ft',dl=dock?90:Math.round(Math.hypot(x,y)/far*130);
-      e.animate([{transform:dock?'translateY(70px)':'translate('+(x*.16).toFixed(1)+'px,'+(y*.16).toFixed(1)+'px) scale(1.1)'},{transform:'none'}],{duration:D-90,delay:dl,easing:sp,fill:'backwards'});
-      e.animate([{opacity:0},{opacity:1}],{duration:340,delay:dl,easing:'ease-out',fill:'backwards'})});
-    setTimeout(end,D)}catch(e){gone(300)}}
+    b.querySelectorAll('.bveil,.bsun').forEach(e=>e.animate([{opacity:0}],{duration:600,easing:'ease-out',fill:'forwards'}))}catch(e){gone(300)}}
+/* Waking from the night or away screen (a tap, "I'm home today", or the time it ends by itself; owner, 24 Dec 2026): the same unlock.
+   Called by setDim when that screen goes. Everything is brought up to date and laid out first, then the clock on that screen travels
+   into its tile while the screen fades behind it. */
+function wakeGo(){const H=document.documentElement,n=$('nth').getBoundingClientRect(),z=$('ntn').getBoundingClientRect(),old=$('boot');if(old)old.remove();
+  const b=document.createElement('div');b.id='boot';b.className='wake go';b.setAttribute('aria-hidden','true');b.innerHTML='<b class="btime"></b>';
+  const p=aklParts();H.style.setProperty('--bt','"'+p.hour+':'+p.minute+'"');H.classList.add('waking');document.body.appendChild(b);pagesNow();
+  let nc=null;const end=()=>{b.remove();if(nc)nc.cancel();H.classList.remove('waking');H.style.removeProperty('--bt')};
+  try{unlEnd(unlock(b,{l:n.left,cy:n.top+n.height/2,w:z.right-n.left}),end);b.querySelector('.btime').animate([{opacity:0},{opacity:1}],{duration:UNL.wait,easing:'ease-out'});
+    nc=$('nic').animate([{opacity:1},{opacity:0}],{duration:UNL.wait,easing:'ease-in',fill:'forwards'});   /* the two clocks swap on the same frames */}catch(e){end()}}
 (()=>{const t0=BOOT.t0=performance.now();if(!BOOT.on){const b=$('boot');if(b)b.remove();return}
   const go=()=>{if(!BOOT.on)return;const el=performance.now()-t0;let ok=0;try{ok=bootReady()}catch(e){}if(DM.on||el>3000||(el>900&&ok))requestAnimationFrame(()=>safe('Start-up',bootGo));else setTimeout(go,80)};setTimeout(go,DM.on?60:200)})();
 

@@ -14,7 +14,8 @@ const SM={binCut:0};
 const smT=ms=>hmt(ms/1000).replace(':00',''),smM=m=>fmtM(((m%1440)+1440)%1440).replace(':00','');
 /* whole words only, up to n letters: long names never end in "…" */
 const smW=(t,n)=>{const W=String(t||'').trim().split(' ');let i=1,l=(W[0]||'').length;while(i<W.length&&l+1+W[i].length<=n)l+=1+W[i++].length;if(i<W.length)while(i>1&&/^(a|an|the|and|or|of|for|at|to|in|on|by|with|from)$/i.test(W[i-1]))i--;return W.slice(0,i).join(' ').replace(/[,:;\-–|·&(]+$/,'').trim()};
-const smDay0=ds=>Date.parse(ds+'T00:00:00'+aklOff());
+/* the start of a day to count its clock times from: noon less 12 hours, the way timetables do, so 7am is right on the days the clocks change too */
+const smDay0=ds=>Date.parse(ds+'T12:00:00'+aklOff(new Date(ds+'T00:00:00Z')))-432e5;
 const smOnline=l=>/zoom|teams|google meet|meet\.|webex|online|https?:/i.test(l||'');
 
 /* ---------- your calendar, day by day ---------- */
@@ -82,6 +83,8 @@ function tomInfo(){const m=nowMin();if(!(m>=1080||m<120))return null;const ds=no
   if(work&&!said&&!S.some(x=>x.k==='rain')){const d0=smDay0(ds),lv=t?t.leave:hm(LS.g('cmOn','06:30')),hb=hm(LS.g('awayEnd','16:30')),a=smRain(d0+lv*6e4),b=smRain(d0+hb*6e4);
     if(a)S.push({k:'rain',b:'Rain when you leave',s:a.p+'% at '+hlab(a.hr)+', take a jacket'});else if(b)S.push({k:'rain',b:'Rain on the way home',s:b.p+'% at '+hlab(b.hr)+', take a jacket'})}
   if(w&&w.tm&&m>=1080){const d=w.tm.hi-w.hi;if(Math.abs(d)>=5)S.push({k:'temp',keep:1,b:Math.abs(d)+'° '+(d>0?'warmer':'cooler'),s:'High of '+w.tm.hi+'°, '+w.hi+'° today'})}
+  const cg=aklOff(new Date(ds+'T00:00:00Z')),cw=aklOff(new Date(dsAdd(ds,-1)+'T00:00:00Z'));   /* the clocks change overnight */
+  if(cg!==cw)S.push({k:'clock',b:'Clocks go '+(cg>cw?'forward':'back')+' tonight',s:cg>cw?'You lose an hour':'You get an extra hour'});
   const bi=pgOn('tmo','bin')&&!NOW.bins&&!SM.binCut&&binInfo(),L=bi&&bi.when==='tonight'?bi.L.filter(x=>x.out):[];
   if(L.length)C.push({k:'bin',lids:L.map(x=>[x.k,x.lid]),keep:1,b:'Bins out tonight',s:L.map((x,i)=>{const n=x.n.split(' ')[0];return i?n.toLowerCase():n}).join(', ')});
   const rt=pgOn('tmo','net')&&typeof netItems==='function'?netItems().find(x=>/^Tomorrow/.test(x.w||'')):null;if(rt&&work)C.push({k:'bus',b:smW(rt.ti,34),s:rt.x?smW(rt.x,40):''});
@@ -113,7 +116,10 @@ function wshDo(a){const o=wshGet(),now=Date.now();if(a==='start'){delete STF['ws
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wsh]');if(!b||b.closest('.fi.out'))return;e.preventDefault();wshDo(b.dataset.wsh);if(b.id==='wsgo'){b.textContent='Started';setTimeout(()=>b.textContent='Start a load',3000)}});
 
 /* ---------- drawing ---------- */
-const SMG={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3.2"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>',
+const SMG={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="15.5" r="4"/><path d="m11.5 12.5 7.5-7.5M15.5 8.5l2.5 2.5"/></svg>',
+  loop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 4.5v3.4h-3.4"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3.2"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>',
   temp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14.6 13.6V5.6a2.6 2.6 0 0 0-5.2 0v8a4.6 4.6 0 1 0 5.2 0z"/><path d="M12 12.5v4.5"/><circle cx="12" cy="17.3" r="1.6" fill="currentColor"/></svg>',
   vg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7.5 4.5h9v5a4.5 4.5 0 0 1-9 0zM12 14v5M8.5 19.5h7M7.5 6H4.8c0 3 1 4.6 3.2 5M16.5 6h2.7c0 3-1 4.6-3.2 5"/></svg>'};
 /* one fact as a disc: the weather keeps its own icon, your team its own logo, a calendar event its own colour */

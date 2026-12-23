@@ -99,6 +99,14 @@ async def main():
      'tom_one':(WED+'19:30',dict(tmhi=16),'tom'),
      'tom_two':(WED+'19:30',dict(cal=[ev(THU+'07:15',THU+'08:00','Breakfast with Sam')],extra=TOM+";LS.s('binDay','4')"),'tom'),
      'tom_full':(WED+'19:30',dict(tmhi=16,wet=['2026-12-17 7','2026-12-17 18'],cal=[ev(THU+'07:15',THU+'08:00',LONG,'Ponsonby'),ev(THU+'18:00',THU+'19:00','Dinner','Mt Eden')],extra=TOM+";LS.s('binDay','4')"),'tom'),
+     'care_one':(THU+'11:30',dict(extra="LS.s('spId','c');LS.s('spGone','1')"),'care'),
+     'care_loop':(THU+'11:30',dict(extra="LS.s('spGone','');careNote('loop',1,Date.now()-30*36e5);careNote('loop',1)"),'care'),
+     'care_three':(THU+'11:30',dict(extra="LS.s('spGone','1');careNote('google',1,Date.now()-30*36e5);careNote('google',1);LS.s('gbu','https://script.google.com/macros/s/AKfycbTESTtestTESTtestTESTtest1234/exec');LS.s('gbk','k'.repeat(32))"),'care'),
+     'care_long':(THU+'11:30',dict(extra="LS.s('spGone','');careNote('google',0);LS.s('gbu','');careNote('loop',0);careNote('feed:valorant',1,Date.now()-30*36e5);careNote('feed:valorant',1)"),'care'),
+     'care_route':(THU+'11:30',dict(extra="careNote('feed:valorant',0);careNote('route:24B',1,Date.now()-30*36e5);careNote('route:24B',1)"),'care'),
+     'care_key':(THU+'11:30',dict(extra="careNote('route:24B',0);LS.s('at','x');LS.s('fh','x');careNote('at',1,Date.now()-30*36e5);careNote('at',1);careNote('fh',1,Date.now()-30*36e5);careNote('fh',1)"),'care'),
+     'care_ends':(THU+'18:30',dict(extra="careNote('at',0);careNote('fh',0);LS.s('spRt','r');LS.s('spSince',String(Date.now()-170*864e5))"),'care'),
+     'tom_clock':('2027-04-03 19:30',dict(extra="LS.s('spRt','');LS.s('spGone','');LS.s('gbu','');careNote('loop',0);careNote('google',0)"),'tom'),
      'wash_run':(SAT+'10:18',dict(wet=['2026-12-19 16'],extra="LS.s('wsh',JSON.stringify({st:'run',s:Date.now()-18*6e4,len:60,at:Date.now()-18*6e4}))"),'wsh'),
      'wash_long':(SAT+'10:01',dict(extra="LS.s('wsh',JSON.stringify({st:'run',s:Date.now()-6e4,len:180,at:Date.now()-6e4}))"),'wsh'),
      'wash_hang':(SAT+'11:00',dict(wet=['2026-12-19 16'],extra="LS.s('wsh',JSON.stringify({st:'hang',s:Date.now()-36e5,len:60,at:Date.now()}))"),'wsh'),
@@ -117,9 +125,11 @@ async def main():
         o=await js(CHK);o=[x for x in o if not(pgk=='wash' and x.startswith('small '))]   # the washing card's own short look is older than the 15 px rule
         o+=await js("()=>[...document.querySelectorAll('#tmo .fi:not(.out) .wsb')].filter(b=>{const r=b.getBoundingClientRect();return r.height<43.5}).map(b=>'small button '+b.textContent)")
         o+=await js("""()=>{const R=[...document.querySelectorAll('#tmo .fi:not(.out) :is(.wsg,.wsx,.wsk,.smh,.smr,.wsgo,.wbest,.stb,.sts,.wdy,.whr,.wrows,.wtl)')].filter(e=>e.offsetParent&&!e.hidden).map(e=>[e.className,e.getBoundingClientRect(),e]),out=[];for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i][1],b=R[j][1];if(R[i][2].contains(R[j][2]))continue;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)out.push('touching: '+R[i][0]+' '+R[j][0])}return out}""")
-        o+=await js("()=>[...document.querySelectorAll('#tmo .fi:not(.out) .wf')].filter(e=>e.offsetParent&&/\\s(a|an|the|and|for|at|to|with|until|then|during)$/i.test(e.textContent)).map(e=>'hanging: '+e.textContent)")
+        o+=await js("()=>[...document.querySelectorAll('#tmo .fi:not(.out) .wf')].filter(e=>e.offsetParent&&/\\s(a|an|the|and|for|at|to|with|until|then|during|has|have|is|are|›)$/i.test(e.textContent)).map(e=>'hanging: '+e.textContent)")
         o+=await js("()=>[...document.querySelectorAll('#tmo .fi:not(.out) .smw.bin small')].filter(e=>e.offsetParent&&e.textContent!=='Rubbish, recycling').map(e=>'half the bins: '+e.textContent)")
-        if pgk in('tom','clash'):   # every line against what is really drawn behind it (text hidden for the picture)
+        if pgk=='care' or n=='tom_clock':   # words of our own are shown whole, always
+          o+=await js("()=>[...document.querySelectorAll('#tmo .fi:not(.out) .wf')].filter(e=>e.dataset.full&&e.textContent!==e.dataset.full).map(e=>'cut: '+e.textContent+' | '+e.dataset.full)")
+        if pgk in('tom','clash','care'):   # every line against what is really drawn behind it (text hidden for the picture)
           B=await js("()=>{const t=$('tmo').getBoundingClientRect();return [...document.querySelectorAll('#tmo .fi:not(.out) .stc :is(b,small,em,span.sms)')].filter(e=>e.offsetParent&&!e.hidden&&e.textContent).map(e=>{const r=e.getBoundingClientRect();return [r.left-t.left,r.top-t.top,r.right-t.left,r.bottom-t.top,getComputedStyle(e).color,e.textContent.slice(0,24)]})}")
           await js("()=>document.querySelectorAll('#tmo .fi:not(.out) .stc').forEach(e=>e.style.visibility='hidden')");im=Image.open(io.BytesIO(await pg.locator('#tmo').screenshot())).convert('RGB');await js("()=>document.querySelectorAll('#tmo .stc').forEach(e=>e.style.visibility='')")
           lum=lambda c:sum(w*((v/255/12.92) if v/255<=.04045 else ((v/255+.055)/1.055)**2.4) for w,v in zip((.2126,.7152,.0722),c))

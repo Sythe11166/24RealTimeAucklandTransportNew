@@ -21,3 +21,4 @@ The detailed plan lives in the Claude Doc **"GlanceOS: what ships next"** (https
 
 - 23 Dec 2026: start-up rebuilt (the page unlocks). Smart features: proposals with the owner, nothing built.
 - 23 Dec 2026 (night): Tomorrow sorted, clash spotter and washing timer shipped. Not built from the list: bus memory, a stack that learns, inbox sorting, commute recap.
+- 24 Dec 2026: a year on its own (audit, year test, Needs you, holiday bins, data loop hardening, one test command). Waiting on the owner: Settings A, B or C; softer white cards at night; which new cards.

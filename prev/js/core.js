@@ -210,7 +210,7 @@ setInterval(beat,1000);
    - numbers marked data-rk roll: only the digits that changed move, up when the number rises and down when it falls (iOS numeric text)
    - things marked data-pop give one small pop the moment they appear (Go, a cancelled bus, a live match), then sit still */
 const MV={rk:{},pop:{}},RMQ=matchMedia('(prefers-reduced-motion: reduce)');
-const mvOk=()=>!document.hidden&&!RMQ.matches&&!(typeof DM!=='undefined'&&DM.on)&&!(typeof quietNow==='function'&&quietNow());
+const mvOk=()=>!document.hidden&&!document.documentElement.classList.contains('waking')&&!RMQ.matches&&!(typeof DM!=='undefined'&&DM.on)&&!(typeof quietNow==='function'&&quietNow());
 function roll(el,v,o){v=String(v);if(o==null)o=el.dataset.rv;el.dataset.rv=v;if(o==null||o===v||!mvOk()||!el.isConnected){if(el.textContent!==v&&!el.children.length)el.textContent=v;return}
   const a=parseFloat(o.replace(/[^\d.-]/g,'')),b=parseFloat(v.replace(/[^\d.-]/g,'')),dn=!el.dataset.up&&isFinite(a)&&isFinite(b)&&b<a,   /* the clock always rolls up (59 -> 00 is later, not less) */
 

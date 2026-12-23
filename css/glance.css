@@ -1615,12 +1615,12 @@ main[data-fv=bus] #bus[data-why],main[data-fv=bus] #bus[data-why=alert],main[dat
 #tmo .stc .sms.wf2{white-space:normal;max-height:2.6em}
 .smd{flex:none;display:grid;place-items:center;width:var(--ds,46px);height:var(--ds,46px);border-radius:50%;background:#3B82D6;color:#fff;overflow:hidden}
 .smd svg{width:56%;height:56%;display:block}
-.smd.cal{background:var(--dc,#6AA6E6);color:#0A1F4A}.smd.rain{background:#DCE8F7}.smd.rain svg{width:74%;height:74%}.smd.temp{background:#FFD9A6;color:#0A1F4A}.smb2{flex:none;display:flex}.smb2 svg{width:30px;height:30px;border-radius:50%}.smb2 svg+svg{margin-left:-7px;box-shadow:0 0 0 2px #fff}.smb2 svg:only-child{width:36px;height:36px}
+.smd.cal{background:var(--dc,#6AA6E6);color:#0A1F4A}.smd.rain{background:#DCE8F7}.smd.rain svg{width:74%;height:74%}.smd.temp{background:#FFD9A6;color:#0A1F4A}.smd:is(.key,.loop,.clock){background:#0D2A5C;color:#fff}.smb2{flex:none;display:flex}.smb2 svg{width:30px;height:30px;border-radius:50%}.smb2 svg+svg{margin-left:-7px;box-shadow:0 0 0 2px #fff}.smb2 svg:only-child{width:36px;height:36px}
 .smd.vg{background:#0B1426}.smd.vg .nvlg{width:68%;height:68%;display:grid;place-items:center}.smd.vg .nvlg img{width:100%;height:100%;object-fit:contain}
 .smv{flex:none;display:flex}.smv .smd{--ds:max(50px,min(58cqh,14cqw))}.smv .smd+.smd{margin-left:calc(var(--ds)*-.24);box-shadow:0 0 0 4px #fff}
 /* Tomorrow and clashes are white with ink text (owner, 24 Dec 2026); the washing timer stays navy */
 #tmo .stc:is(.smc,.smt){color:#0B1426}:is(.smc,.smt) .sms{color:#2F3B50}:is(.smc,.smt) .smw small,.smt .sme em{color:#46536A}.smt .sme b{color:#1D5FB4}
-#tmo:is([data-pg=clash],[data-pg=tom]) .stkr i{background:#0B1426;box-shadow:none}
+#tmo:is([data-pg=clash],[data-pg=tom],[data-pg=care]) .stkr i{background:#0B1426;box-shadow:none}
 .smw{display:flex;align-items:center;gap:11px;min-width:0}.smw>span:last-child{flex:1;min-width:0}
 .smw b{display:block;font:700 max(16px,min(6.4cqh,3.4cqw))/1.22 var(--ft)}.smw small{display:block;font:600 15px/1.25 var(--ft);color:rgba(255,255,255,.8)}
 .smw .smd{--ds:36px}.smw [hidden],.smw[hidden]{display:none!important}

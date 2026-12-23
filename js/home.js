@@ -202,7 +202,7 @@ function stTx(a,b){RT.tmo.dir=a&&b&&a.t==='sp'&&b.t!=='sp'?-1:1;   /* music come
   if(a.t==='rte')return a.s===b.s?'':'board';                       /* the next alert: the words turn like a departure board */
   if(a.t==='sp')return a.id===b.id?'':'song';return ''}
 /* a new page is measured once, before it moves */
-function stFit(it){if(it.t==='yt')ytFit();else if(it.t==='rte')rteFit();else if(it.t==='sp')spdFit();else if(it.t==='hol'||it.t==='cal'||it.t==='mail')stxFit();else if(it.t==='wsh'||it.t==='clash'||it.t==='tom')smFit()}
+function stFit(it){if(it.t==='yt')ytFit();else if(it.t==='rte')rteFit();else if(it.t==='sp')spdFit();else if(it.t==='hol'||it.t==='cal'||it.t==='mail')stxFit();else if(it.t==='wsh'||it.t==='clash'||it.t==='tom'||it.t==='care')smFit()}
 function stPrep(it){if(!it||it.t!=='yt')return true;const v=ytBy(it.id);return !v||(picReady(v.av),picReady(v.th))}
 /* ---------- Smart stack: the slot under the bus card ----------
    Music that's playing (Spotify, any device) comes first. In the morning commute the bus card takes the slot.
@@ -219,6 +219,7 @@ function stItems(){const m=$('app'),dp=m&&m.dataset.dp,X=typeof stX==='function'
   const w=pgOn('tmo','wash')&&!X.wsh&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
   /* network watch: a timetable change or planned disruption on your routes in the next week */
   const nt=pgOn('tmo','net')&&typeof netItems==='function'?netItems():[];nt.slice(0,3).forEach(x=>it.push({t:'rte',id:x.k+'|'+(x.r||'')+'|'+(x.t||x.ti)+'|'+(x.w||x.n||''),s:JSON.stringify(x)}));
+  const ca=careInfo();if(ca)it.push({t:'care',s:JSON.stringify(ca)});   /* something only you can fix (care.js) */
   /* new videos: one page per video (the newest three this week), so the stack really pages through them */
   /* Day off (14 days or less), Up next, Inbox: each only while it has something to say (stackx.js) */
   if(X.hol)it.push(X.hol);if(X.cal&&!X.calSoon)it.push(X.cal);if(X.mail)it.push(X.mail);
@@ -245,7 +246,7 @@ function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k
 const tmRenderTx=()=>{const was=$('app').dataset.st||'';const k=stItems().map(x=>x.t).join(',');if(!!was!==!!k)layoutTx(tmRender);else tmRender()};
 function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;
   return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='rte'?rtePage(JSON.parse(it.s||'null')):it.t==='yt'?ytPage(ytBy(it.id)):
-    it.t==='hol'?holPage(holInfo()):it.t==='cal'?calPage(calInfo()):it.t==='mail'?mailPage(mailInfo()):it.t==='wsh'?wshPage(wshInfo()):it.t==='clash'?clashPage(clashInfo()):it.t==='tom'?tomPage(tomInfo()):''}
+    it.t==='hol'?holPage(holInfo()):it.t==='cal'?calPage(calInfo()):it.t==='mail'?mailPage(mailInfo()):it.t==='wsh'?wshPage(wshInfo()):it.t==='clash'?clashPage(clashInfo()):it.t==='tom'?tomPage(tomInfo()):it.t==='care'?carePage(careInfo()):''}
 const stBg=(a,b)=>{const s=$('tmo');s.style.setProperty('--t1',a);s.style.setProperty('--t2',b)};
 const nowDow=()=>new Date(F5.format(new Date())+'T12:00:00Z').getUTCDay();
 
@@ -256,12 +257,16 @@ const nowDow=()=>new Date(F5.format(new Date())+'T12:00:00Z').getUTCDay();
 const BINS=[{k:'rub',n:'Rubbish',lid:'#d7332f',lid2:'#a8201d'},{k:'rec',n:'Recycling',lid:'#f3c300',lid2:'#c99700'},{k:'food',n:'Food scraps',lid:'#8cc83c',lid2:'#5f9a22',caddy:1},{k:'gar',n:'Garden',lid:'#2f8a45',lid2:'#1d5e2e'}];
 const binEvery=(k,day)=>{const f=+LS.g('binF_'+k,k==='rec'?'2':k==='rub'?'1':'0');if(!f)return false;if(f===1)return true;
   const anc=LS.g(k==='rec'?'binRecDate':'binA_'+k,'');if(!anc)return true;const wk=Math.round((Date.parse(day)-Date.parse(anc))/6048e5);return ((wk%f)+f)%f===0};
-function binInfo(){const d=+LS.g('binDay','-1');if(!(d>=0))return null;const dow=nowDow(),m=nowMin();
-  const when=dow===d&&m<600?(m<420?'early':'today'):(dow+1)%7===d&&m>=960?'tonight':'';if(!when)return null;
+/* Auckland Council: a collection on or after a public holiday is one day later that week. Its exceptions (28 Dec 2026 is one) are in
+   glanceos.json "bins.asUsual". binFor(ds, weekday) = the normal date of the collection that happens on ds, or '' */
+const binLate=ds=>{const w=(new Date(ds+'T12:00:00Z').getUTCDay()+6)%7;for(let i=0;i<=w;i++){const x=dsAdd(ds,-i);if((w-i)<5&&isHoliday(x)&&!arr(GOS.binUsual).includes(x))return true}return false};
+const binFor=(ds,d)=>{const y=dsAdd(ds,-1),dw=x=>new Date(x+'T12:00:00Z').getUTCDay();return dw(ds)===d&&!binLate(ds)?ds:dw(y)===d&&binLate(y)?y:''};
+function binInfo(){const d=+LS.g('binDay','-1');if(!(d>=0))return null;const m=nowMin(),d0=dsNow(0),d1=dsNow(1),a=binFor(d0,d),b=binFor(d1,d);
+  const when=a&&m<600?(m<420?'early':'today'):b&&m>=960?'tonight':'';if(!when)return null;
   if(LS.g('binF_rec')==null&&LS.g('binRec'))LS.s('binF_rec',LS.g('binRec'));   /* older setting */
-  const day=F5.format(new Date(Date.now()+(when==='tonight'?864e5:0)));
+  const day=when==='tonight'?b:a,late=day!==(when==='tonight'?d1:d0);   /* the day it is normally due, which is what the fortnights count from */
   const L=BINS.filter(b=>+LS.g('binF_'+b.k,b.k==='rec'?'2':b.k==='rub'?'1':'0')>0).map(b=>({...b,out:binEvery(b.k,day)}));
-  return L.some(b=>b.out)?{when,L}:null}
+  return L.some(b=>b.out)?{when,L,...(late?{late}:{})}:null}
 /* a bin drawn properly: ground shadow, a tapered body with side shading and ribs, a lid with a lip, hinge and
    handle, and a printed label with the bin's own symbol. The food caddy is its own small shape. */
 const BSYM={rub:'<path d="M-5 -3.5h10l-1 9.5h-8z" fill="#fff"/><path d="M-6.5 -5.5h13" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-2 -7h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
@@ -376,8 +381,9 @@ function binPage(b){if(!b)return '';
   const h=b.when==='tonight'?'Bin night':'Bins today',big=b.when==='tonight'?'Tonight':b.when==='early'?'Out by 7am':'Collection day';
   const out=b.L.filter(x=>x.out),not=b.L.filter(x=>!x.out),nm=x=>x.n.toLowerCase();
   /* short enough to always fit: two bins are named, more are summed up */
-  const sub=out.length<=2?out.map((x,i)=>i?nm(x):x.n).join(' + ')+(out.length===1&&not.length?' only':'')+(not.length===1&&out.length<=2?' · '+nm(not[0])+' next time':''):
+  let sub=out.length<=2?out.map((x,i)=>i?nm(x):x.n).join(' + ')+(out.length===1&&not.length?' only':'')+(not.length===1&&out.length<=2?' · '+nm(not[0])+' next time':''):
     !not.length?'All '+out.length+' bins':'All but '+not.map(nm).join(' and ');
+  if(b.late)sub+=' · a day later, holiday week';
   return '<div class="stc bin '+b.when+'"><div class="sth">'+h+'</div><div class="stm"><div><div class="stb">'+big+'</div><div class="sts">'+esc(sub)+'</div></div><div class="bns" style="--bn:'+b.L.length+'">'+(b.when==='tonight'?'<svg class="bnm" viewBox="0 0 24 24"><path d="M15.5 3.2a8.6 8.6 0 1 0 5.3 15.1A7.6 7.6 0 0 1 15.5 3.2z" fill="#fff2c4"/></svg>':'')+
     b.L.map(x=>'<figure class="bnf'+(x.out?'':' off')+'">'+binSvg(x,x.out)+'<figcaption>'+esc(x.n.split(' ')[0])+'</figcaption></figure>').join('')+'</div></div></div>'}
 
@@ -388,7 +394,7 @@ const washLab=s2=>s2>=75?['Great drying','great']:s2>=55?['Good drying','good']:
 const windW=w=>w<8?'still':w<20?'light breeze':w<35?'breezy':'windy';
 function washInfo(){const W=IS.W;if(!W||!W.dd)return null;const dow=nowDow(),m=nowMin();
   if(!((dow===4&&m>=900)||dow===5||dow===6||(dow===0&&m<960)))return null;
-  const day=k=>W.dd.find(x=>x.d===F5.format(new Date(Date.now()+k*864e5))),nm=dt=>new Date(dt+'T12:00:00Z').toLocaleDateString('en-NZ',{timeZone:'UTC',weekday:'long'});
+  const day=k=>W.dd.find(x=>x.d===dsNow(k)),nm=dt=>new Date(dt+'T12:00:00Z').toLocaleDateString('en-NZ',{timeZone:'UTC',weekday:'long'});
   if(dow===4||dow===5){const L=(dow===4?[2,3]:[1,2]).map(day).filter(Boolean).map(x=>({n:nm(x.d),s:washScore(x),w:windW(x.w),p:x.p,hu:x.hu}));if(!L.length)return null;
     const best=L.reduce((a,c)=>c.s>a.s?c:a,L[0]);return{mode:'wk',L,best}}
   const t=day(0);if(!t)return null;const sc=washScore(t),hrNow=Math.floor(m/60),H=t.hr.filter(x=>x.hr>=8&&x.hr<=17);
