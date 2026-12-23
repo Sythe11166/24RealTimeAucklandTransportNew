@@ -86,9 +86,7 @@ function wbFit(){document.querySelectorAll('.wb').forEach(w=>{if(!w.offsetParent
     let did=false;B.forEach(t=>{const O=[...t.querySelectorAll('.opt:not([hidden])')];if(!O.length)return;const r=O.find(o=>{const p=o.parentElement.closest('.wbnr,.wbhd,.wbrow,.wbft');return p&&p.scrollWidth>p.clientWidth+1});hide(r||O[O.length-1],true);did=true});if(did)continue;   /* one optional part at a time, from the end */
     B.forEach(t=>t.querySelectorAll('.wf2:not(.one)').forEach(o=>{o.classList.add('one');did=true}));if(did)continue;   /* a two-line name goes to one line (whole words drop) before a tile goes */
     if(V.length<=1)break;hide(V[V.length-1],true);V=lay()}})}
-const chip=(t,c)=>'<span class="nch'+(c?' '+c:'')+'">'+t+'</span>';
-function nowWalkWx(){const w=IS.W;if(!w)return '';const hx=(w.hx||[]).slice(0,2),wet=hx.some(x=>x.p>=50)||/rain|storm/.test(w.kind);
-  return chip(w.t+'° · '+(wet?'rain about, take an umbrella':'dry for your walk'),wet?'cool':'')}
+
 /* ---------- Focus cards, W-B (owner picked 21 Dec 2026): a white card with the big answer on the left and up to four small
    tiles on the right, each a small copy of a widget already on the dashboard (the Leave now tile, Your routes' stop line, the
    weather card with its own sky, Day off's paper for the bins, Your routes' red Cancelled label). Tiles come most important first;
@@ -98,7 +96,7 @@ const wbR=r=>'<span class="wbr">'+esc(r)+'</span>';
 const wbTile=(cls,inner,st)=>'<div class="wbt '+cls+'"'+(st?' style="'+st+'"':'')+'>'+inner+'</div>';
 const wbHd=(l,r)=>'<div class="wbhd">'+l+(r||'')+'</div>';
 /* the Leave now tile's journey band, small: home · walk dots · your stop · the ride in orange · work */
-const wbBand=go=>'<div class="wbband opt'+(go?' go':'')+'"><i class="h">'+TI.home+'</i><i class="wd"></i><i class="st"></i><i class="rd"></i><i class="k">'+TI.work+'</i></div>';
+
 /* Focus tiles "A · Quiet" (owner picked 21 Dec 2026, after a round of widget research): Apple's own widget grammar. A small grey
    label (and one status or glyph) on top, one big answer, one quiet line at the foot. White, lifted, one accent. The tiles never
    repeat the card's big answer (the leave time): Your bus is the bus itself, when it reaches your stop. */
@@ -164,7 +162,7 @@ function nowBusHtml(why){
   const T=cx?[wbCx(cx,b),off,wbWalk(),nx]:[wbBus(b,go,late),al?wbAl(al):off,al?off:null,nx,wbWalk()];
   return wbCard(go?'Leave now':'Leave in',hero,sub,T.filter(Boolean))}
 /* the trip line: [time, label, now?] per stop; two or three stops */
-function jLine(S){return '<div class="jline">'+S.filter(Boolean).map(x=>'<span'+(x[2]?' class="on"':'')+'><u></u><b>'+(x[0]||'&nbsp;')+'</b><em>'+x[1]+'</em></span>').join('')+'</div>'}
+
 /* AT's headsigns read "New Lynn To City Centre Via Sandringham Rd": say only where it's going ("City Centre") */
 const shortHead=h=>{let x=String(h||'').replace(/\s+via\s+.*$/i,'').trim();const m=/\bto\s+(.+)$/i.exec(x);x=(m?m[1]:x).replace(/^(to|via)\s+/i,'').trim();return x.replace(/\b([A-Z]{3,})\b/g,w=>w[0]+w.slice(1).toLowerCase())};
 function nowTomHtml(){const t=NOW.tom,f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};

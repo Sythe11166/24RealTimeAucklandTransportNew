@@ -17,7 +17,7 @@ async def main():
       await r.abort()
     for lab,w,hh in [('L',1112,834),('P',834,1112),('L13',1366,1024),('mini',1133,744),('P13',1024,1366)]:
       pg=await b.new_page(service_workers='block',viewport={'width':w,'height':hh},device_scale_factor=2);await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
-      await pg.evaluate("()=>{localStorage.setItem('dimOn','');localStorage.setItem('cmOn','05:00');localStorage.setItem('cmOff','05:01')}");await pg.reload();await pg.wait_for_timeout(3000)
+      await pg.evaluate("()=>{localStorage.setItem('dimOn','');localStorage.setItem('away','0');localStorage.setItem('cmOn','05:00');localStorage.setItem('cmOff','05:01')}");await pg.reload();await pg.wait_for_timeout(3000)
       await pg.evaluate("()=>LS.s('at','x')");await pg.evaluate(SETUP);await pg.wait_for_timeout(600)
       for k,js in [('norm',"stopPos=stopPos||{};stopPos.name='Test Street';IS.bus=[{route:'24R',mins:9,live:1,away:6},{route:'24B',mins:21,live:1,away:3}]"),('soon',"IS.bus[0].mins=walkMin()+1;IS.bus[0].away=3"),('go',"IS.bus[0].mins=walkMin();IS.bus[0].away=1"),('sch',"IS.bus[0].mins=walkMin()+6;IS.bus[0].live=0")]:
         await pg.evaluate("()=>{"+js+";IS.busAll=IS.bus;tlAll()}");await pg.wait_for_timeout(250)

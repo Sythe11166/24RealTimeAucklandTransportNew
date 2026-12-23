@@ -1,6 +1,5 @@
 # Screenshot tests (Cycle 6): renders the key screens and compares them with the approved images in tests/shots/.
-#   python3 shots.py                 iPad (15 screens) + Pocket; prints "N changed" (must be 0 on main)
-#   python3 shots.py ipad            only the iPad set;  python3 shots.py pocket   only Pocket
+#   python3 shots.py                 the iPad's 15 screens; prints "N changed" (must be 0 on main)
 #   python3 shots.py approve [name…] after looking at the diffs, makes the new images the approved ones (all changed, or the names given)
 # New images, diffs (changed pixels in orange over a dimmed copy) and a side-by-side for each change go to $OUT/shots/.
 # A screen counts as changed when more than 0.05% of its pixels moved by more than 40 levels (anti-aliasing noise stays under that).
@@ -10,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(HERE, '..', 'shots')
 OUT = os.path.join(os.environ.get('OUT', '/tmp/glance-shots'), 'shots')
 CUR = os.path.join(OUT, 'cur')
-# Pocket: every tab and state at the iPhone 17's 402 wide (pocket_shots.py); iPad: every Now moment, the cancelled-bus interrupt, night, away (weekday 1pm), Settings at the user's 1188×863 window, and portrait
+# iPad: every Now moment, the cancelled-bus interrupt, night, away (weekday 1pm), Settings at the user's 1188×863 window, and portrait
 IPAD_W = ['wake', 'alert', 'day', 'home', 'eve', 'wind', 'sat', 'sun', 'night', 'late', 'vlive', 'vwide', 'daywork', 'settings']
 IPAD_P = ['day']
 TOL, MAXFRAC = 40, 0.0005
@@ -20,13 +19,6 @@ def run_ipad():
         env = dict(os.environ, NOUT=CUR + '/ipad_', SIZES=sizes, FREEZE='1')
         r = subprocess.run([sys.executable, os.path.join(HERE, 'now_moments.py'), *names], env=env, capture_output=True, text=True)
         if r.returncode: print(r.stdout[-800:], r.stderr[-1500:]); sys.exit('iPad run failed')
-
-def run_pocket():
-    env = dict(os.environ, OUT=CUR, SHOTS='1')
-    r = subprocess.run([sys.executable, os.path.join(HERE, 'pocket_shots.py')], env=env, capture_output=True, text=True)
-    if r.returncode: print(r.stdout[-800:], r.stderr[-1500:]); sys.exit('Pocket run failed')
-    for f in glob.glob(os.path.join(CUR, 'pocket-*.png')):   # the boot screen is caught mid-sunrise; other widths are covered by pocket_shots' overflow check
-        if 'boot' in f or f.endswith('-top.png') or ('-402-' not in f and 'pocket-pair' not in f): os.remove(f)
 
 def shrink():   # approved images are kept at half size so the repo stays small (about 5 MB for the set)
     for f in glob.glob(os.path.join(CUR, '*.png')):
@@ -57,8 +49,7 @@ def main():
                 shutil.copy(f, old); n += 1; print('approved', k)
         print(n, 'approved'); return
     shutil.rmtree(OUT, ignore_errors=True); os.makedirs(CUR, exist_ok=True)
-    which = args or ['ipad']
-    if 'ipad' in which: run_ipad()
+    run_ipad()
     shrink()
     changed, new = [], []
     for f in sorted(glob.glob(os.path.join(CUR, '*.png'))):

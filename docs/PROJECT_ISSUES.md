@@ -102,3 +102,23 @@ Started 14 Dec 2026 under the working agreement (`docs/working-agreement.md`). E
 
 ## ISS-076 · Fitters measured numbers mid-roll (fixed 21 Dec 2026)
 - Found by focus.py (Next buses in the `later`/`nooff` cases): a rolling number is narrower mid-roll than once it lands, so `wbFit` kept "+9 min" that then spilled past the tile. Root cause applies to every card that rolls numbers: `roll()` now refits the card it landed in (focus `wbFit`, bus `svFit`, Leave now `lvFit`, anything else `noCut`).
+## ISS-077 · Your team's logo vanished after the first look (fixed 23 Dec 2026)
+Defect, reproduced. Leaving the Your team page emptied the logo layer but kept its "already drawn" note, so from the second visit on nothing was drawn. The 21 Dec test only looked once. `vpages.py favtile` now visits three times.
+
+## ISS-078 · Stack changes interrupted each other (fixed 23 Dec 2026)
+Defects, found by reading: any item's change (the calendar's minute tick) redrew the page on show and replayed its animation; a list growing jumped to page one; an urgent page painted twice; taps cut a change off; text was measured three times during a change. All changes now go through `js/rotor.js`. Test `stackmove.py`.
+
+## ISS-079 · News change dropped frames (fixed 23 Dec 2026)
+Defect, measured (processor slowed 6x): longest frame about 125 ms, now about 25 ms. The photo was fetched, decoded and blurred while the page slid; it is now prepared while the card is still. `lag.py`.
+
+## ISS-080 · Wi-Fi loss (fixed 23 Dec 2026)
+Defects, found by reading and proven by `offline.py`: copies from the offline layer counted as live answers (offline/online could flip and old news counted as fresh); after a drop under 45 s, and for prices, videos, music and Google after any drop, nothing was asked again until the next scheduled check; a failed video read waited 15 minutes; a failed route name was never asked again; a half-read Valorant file was never read again; after an offline reload weather, prices and buses were empty; "Offline since…" was cut.
+
+## ISS-081 · Bus row too tall with a disruption and old data (fixed 23 Dec 2026)
+Defect, found by the 24-hour run, also at 1188x863. The disruption dot could not step aside (the hide rule only matched pills). Guard case `old`.
+
+## ISS-082 · Tests failed on weekday afternoons (fixed 23 Dec 2026)
+Test defect: guard, leave_now, bo1 and atmock ran with the away screen up. They switch it off now.
+
+## ISS-083 · "Tomorrow 9:04pm v Ja…" on Your team (fixed 23 Dec 2026)
+Defect, depends on the time of day. The day becomes the weekday when the row is too long; the opponent steps aside whole after that. `vpages.py fav1`.

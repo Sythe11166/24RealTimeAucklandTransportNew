@@ -9,31 +9,38 @@ function mkt(){
   IS.mk={open:MKT_OPEN,txt:t,cd:t.replace(/^US market /,''),fr:MKT_OPEN?Math.max(.04,(m-O)/(C-O)):.04};ilRefresh('k');
 }
 const ETF=['VOO','VEU'];
+/* the last prices (up to 4 days: a long weekend) until the first answer comes */
+function stkKept(){const k=KEEP.get('stk',4*864e5);if(k&&!IS.qs.length&&Array.isArray(k.v)){IS.qs=k.v;LSTK=k.t}}
 async function stocks(force){
   const k=cfg().fh;if(!k){ilRefresh('k');return}
   if(!force&&!MKT_OPEN&&LSTK&&Date.now()-LSTK<6e5)return;
   try{
     const qs=await Promise.all(ETF.map(s=>fetch('https://finnhub.io/api/v1/quote?symbol='+s+'&token='+encodeURIComponent(k)).then(r=>{if(!r.ok)throw new Error('Finnhub '+r.status);return r.json()})));
-    LSTK=Date.now();srcOk('stocks');IS.qs=ETF.map((s,i)=>({s,q:qs[i]}));IS.qerr='';skSample();skData();IS.qs.forEach(x=>{if(x.q&&Math.abs(x.q.dp)>=1.5){const up=x.q.d>=0;notify('stk-'+x.s+'-'+aklParts().day,{ic:up?'📈':'📉',g:up?GR.up:GR.down,t:x.s+(up?' is up ':' is down ')+Math.abs(x.q.dp).toFixed(2)+'%',b:'$'+x.q.c.toFixed(2)+' · US market '+(IS.mk.open?'open':'closed')},{cool:20*HR})}});
+    LSTK=Date.now();srcOk('stocks');IS.qs=ETF.map((s,i)=>({s,q:qs[i]}));KEEP.put('stk',IS.qs);IS.qerr='';skSample();
   }catch(e){srcBad('stocks',e.message);IS.qerr=e.message+(e instanceof TypeError?' (blocked)':'')}
   ilRefresh('k');
 }
 
 /* ---------- bus: black AT board, two nearest services, full destinations ---------- */
-const RN={};let stopPos=null,ST={t:0,rows:null},SEEN=new Set(),dueKey='';
+const RN={};let stopPos=null,ST={t:0,rows:null};
 const secs=t=>{const m=/^(\d+):(\d+):(\d+)/.exec(t||'');return m?+m[1]*3600+ +m[2]*60+ +m[3]:null};
 const tc=s=>s&&s===s.toUpperCase()?s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):s;
 async function at(p){const r=await fetch('https://api.at.govt.nz'+p,{headers:{'Ocp-Apim-Subscription-Key':cfg().at}});if(!r.ok)throw new Error('AT returned '+r.status+' for '+p.split('?')[0]);return r.json()}
 const ents=j=>(j&&j.response&&(j.response.entity||j.response.entities))||(j&&(j.entity||j.entities))||[],rows=j=>arr(j.data||j.response);
 async function first(paths,ok){let last;for(const p of paths){const n=p.split('?')[0];try{const j=await at(p);if(!ok||ok(j)){D['ok: '+n]='yes';return j}D['empty: '+n]='no data'}catch(e){last=e;D['failed: '+n]=e.message}}throw last||new Error('No data')}
 async function findStop(){
-  const c=cfg(),j=await first(['/gtfs/v3/stops?filter[stop_code]='+encodeURIComponent(c.stop)],j=>rows(j).length),d=rows(j)[0],a=d.attributes||d;
-  stopPos={id:a.stop_id||d.id,lat:+a.stop_lat,lon:+a.stop_lon,code:c.stop,name:tc(String(a.stop_name||'').replace(/\s*\(?stop\s*\d+\)?\s*$/i,''))};D.stop=stopPos.id+' ('+(a.stop_name||'')+')';if(!LS.g('wxLat'))later(()=>{weather();sunCalc()},400);   /* the weather follows your stop's area until you set a suburb */
+  const c=cfg(),k=KEEP.get('stop',30*864e5);let j;try{j=await first(['/gtfs/v3/stops?filter[stop_code]='+encodeURIComponent(c.stop)],j=>rows(j).length)}catch(e){if(netErr(e)&&k&&k.v.code===c.stop){stopPos=k.v;return}throw e}   /* no connection: the stop as we last knew it */
+  const d=rows(j)[0],a=d.attributes||d;
+  stopPos={id:a.stop_id||d.id,lat:+a.stop_lat,lon:+a.stop_lon,code:c.stop,name:tc(String(a.stop_name||'').replace(/\s*\(?stop\s*\d+\)?\s*$/i,''))};KEEP.put('stop',stopPos);D.stop=stopPos.id+' ('+(a.stop_name||'')+')';if(!LS.g('wxLat'))later(()=>{weather();sunCalc()},400);   /* the weather follows your stop's area until you set a suburb */
 }
-async function routeName(r){if(RN[r]!==undefined)return;RN[r]='';try{const j=await first(['/gtfs/v3/routes?filter[route_short_name]='+encodeURIComponent(r)],j=>rows(j).length),a=rows(j)[0].attributes||rows(j)[0];RN[r]=tc(a.route_long_name||'')}catch(e){}}
+async function routeName(r){if(RN[r]!==undefined)return;RN[r]='';try{const j=await first(['/gtfs/v3/routes?filter[route_short_name]='+encodeURIComponent(r)],j=>rows(j).length),a=rows(j)[0].attributes||rows(j)[0];RN[r]=tc(a.route_long_name||'')}catch(e){delete RN[r]}}   /* asked again next time */
 /* timetable: the stop's next 3 hours (full trip ids, stop sequence, departure times), kept 5 minutes, refetched early if it runs short */
 async function timetable(){
   const nowS=Date.now()/1000;if(ST.rows&&Date.now()-ST.t<3e5&&ST.rows.some(r=>r.at>nowS+2400))return ST.rows;
+  try{return await ttRead()}catch(e){
+    /* no connection: the timetable we already have, while it still has buses to come (also after a reload) */
+    if(!netErr(e))throw e;const k=KEEP.get('tt',12*36e5);if(!ST.rows&&k&&k.v.code===stopPos.code)ST.rows=k.v.rows;if(ST.rows&&ST.rows.some(r=>r.at>nowS)){BUS.old=1;return ST.rows}throw e}}
+async function ttRead(){
   const p=aklParts(),hr=Math.floor(nowMin()/60),id=encodeURIComponent(stopPos.id),date=p.year+'-'+p.month+'-'+p.day;
   const j=await first(['/gtfs/v3/stops/'+id+'/stoptrips?filter[date]='+date+'&filter[start_hour]='+hr+'&filter[hour_range]=3','/gtfs/v3/stops/'+id+'/stoptrips'],j=>rows(j).length);
   const mid=Date.now()/1000-nowMin()*60,u=Date.UTC(+p.year,+p.month-1,+p.day),R=rows(j);
@@ -41,7 +48,7 @@ async function timetable(){
     return {route:String(a.route_id||'').split('-')[0].toUpperCase(),trip:tid?String(tid):null,seq:a.stop_sequence!=null?+a.stop_sequence:null,at:s==null?null:mid+off+s,head:tc(a.trip_headsign||a.stop_headsign||''),pu:+a.pickup_type||0}})
     .filter(r=>r.at&&r.pu!==1);                                  /* pickup_type 1 = the bus terminates here, so you can't board it */
   D['timetable rows']=ST.rows.length;D['timetable trip ids']=ST.rows.some(r=>r.trip)?'yes':'no';
-  ST.t=Date.now();return ST.rows;
+  ST.t=Date.now();KEEP.put('tt',{code:stopPos.code,rows:ST.rows});return ST.rows;
 }
 /* where you get off (Settings › Bus): one timetable read for that stop, kept 10 minutes, gives every trip's stop number and arrival time there,
    so the stop count and "off at" time need no lookups per trip. A long ride is fine: it is a count and a time, never a dot per stop */
@@ -75,7 +82,7 @@ function row(b){
   return '<div class="sv"><div class="svi"><div class="sv1"><div class="svl"><b class="rt">'+esc(b.route)+'</b>'+(dest?'<span class="hs">'+esc(dest)+(b===(IS.bus||[])[0]?asOf('bus'):'')+'</span>':'')+'</div><div class="svr"><div class="mn2">'+(b.live?LIVEIC:'')+(b.mins<1?'Due':'<span data-rk="m'+esc(b.trip||b.route)+'">'+b.mins+'</span><small>min</small>')+'</div>'+aw+'</div></div><div class="pls">'+pl.join('')+'</div></div></div>';
 }
 /* ---------- bus card footer: disruptions for your routes/stop (only when there are any) + commute weather ---------- */
-const BN={i:0,h:''};
+const BN={h:''};
 /* the hour you'll be walking: when you need to leave for the next bus you can still catch (or now, if there's no bus data) */
 function commuteWx(){
   const W=IS.W;if(!W||!W.hx||dpKey()!=='am')return null;
@@ -89,13 +96,10 @@ function commuteWx(){
 }
 function bNote(){
   const el=$('bnote');if(!el)return;
-  const A=[...(IS.cx||[]).map(c=>({h:'The '+hmt(c.at)+' '+c.route+' is cancelled',s:c.head||''})),...(IS.alAll||[]).filter(a=>a.rel).map(a=>({h:a.h,s:a.rt.join(' · ')}))];
   let h='';
-  if(0&&A.length){const i=BN.i%A.length,a=A[i];h+='<div class="bna"><i>'+TMI.wn+'</i><span><b>'+esc(a.h)+'</b><small>'+(A.length>1?(i+1)+' of '+A.length+' · tap for the next':esc(a.s||'Auckland Transport'))+'</small></span></div>'}
   const w=commuteWx();if(w)h+='<div class="bnw '+w.c+'"><i>'+w.ic+'</i><span>'+esc(w.t)+'</span></div>';
   el.hidden=!h;$('bus').classList.toggle('hn',!!h);$('bus').classList.remove('hn2');if(h!==BN.h){BN.h=h;el.innerHTML=h}
 }
-$('bnote').addEventListener('click',e=>{if(!e.target.closest('.bna'))return;if(!$('bus').classList.contains('quiet'))e.stopPropagation();BN.i++;bNote()});
 /* ---------- live times, the way AT's own apps work them out ----------
    1. the stop's timetable (above) gives each trip's full id, its stop number along the route and its departure time;
    2. one small request asks AT for live updates on just the next few trips (not the whole city, which used to be ~1000x more data);
@@ -148,11 +152,7 @@ async function busAlerts(want){
     if(all.some(z=>z.h===h.text))return;all.push({h:h.text,d:dd&&dd.text||'',rel,rt,ms:ie.some(x=>x.stop_id&&String(x.stop_id).split('-')[0]===base)})});
   NWX.plan=plan.sort((x,y)=>x.f-y.f).slice(0,6);
   IS.alAll=all.sort((x,y)=>y.rel-x.rel).slice(0,20);D['service alerts']=all.length+' on the network, '+all.filter(a=>a.rel).length+' for you';tmRender();
-  const fresh=all.filter(a=>a.rel).find(a=>!SEEN.has(a.h));all.filter(a=>a.rel).forEach(a=>SEEN.add(a.h));if(fresh)notify('al-'+hash(fresh.h),{ic:'⚠️',g:GR.alert,t:'Service alert',b:fresh.h.slice(0,150)},{pri:1,cool:24*HR,ms:11000})}
-/* the amber circle on the bus card: tap it and the disruption drops down from the island (the Tomorrow card keeps the full list) */
-$('bus').addEventListener('click',e=>{const d=e.target.closest('.pdis');if(!d)return;e.stopPropagation();
-  const A=[...(IS.cx||[]).map(c=>({h:'The '+hmt(c.at)+' '+c.route+' is cancelled',s:c.head||''})),...(IS.alAll||[]).filter(a=>a.rel).map(a=>({h:a.h,s:a.rt.join(' · ')}))];if(!A.length)return;
-  const a=A[BN.i++%A.length];showNote({ic:'⚠️',g:GR.alert,t:A.length>1?'Disruption '+((BN.i-1)%A.length+1)+' of '+A.length:'Service disruption',b:a.h},9000)},true);
+}
 let BH='',LBUS=0;
 /* draws from the saved rows, so the countdown can tick on the iPad without asking AT again */
 function busDraw(){
@@ -164,7 +164,6 @@ function busDraw(){
   IS.next=L[0]?{route:L[0].route,mins:L[0].mins,st:L[0].late==null?'scheduled':Math.abs(L[0].late)<60?'on time':L[0].late>0?Math.round(L[0].late/60)+' min late':Math.round(-L[0].late/60)+' min early'}:null;
   const h='<div class="bk">'+(L.length?L.map(row).join(''):'<div class="sv none">'+ES('quiet','No '+(want.join(' or ')||'bus')+' due','in the next 2 hours')+'</div>')+'</div>';
   if(h!==BH){BH=h;box.innerHTML=h;mv(box,'bus');safe('Bus fit',svFit);if(svRO){svRO.disconnect();box.querySelectorAll('.sv').forEach(e=>svRO.observe(e))}}
-  const A=L[0];if(A&&A.live&&A.mins<1){const k=A.route+'|'+Math.floor(now/600);if(k!==dueKey){dueKey=k;notify('bus-'+A.route,{ic:'🚌',g:GR.bus,t:A.route+' arriving now',b:(A.head||RN[A.route]||'Your stop')+(A.late>60?' · running late':'')},{cool:45*60000})}}
   ilRefresh('l');return L}
 async function buses(){
   const c=cfg(),box=$('bl');LBUS=Date.now();
@@ -172,12 +171,13 @@ async function buses(){
   if(!c.at){draw('<div class="bk"><div class="sv none">'+ES('key','Add your free AT key','Settings → Connections')+'</div></div>');return}
   if(!c.stop){draw('<div class="bk"><div class="sv none">'+ES('key','Add your stop code','Settings → Bus')+'</div></div>');return}
   try{
-    if(!stopPos||stopPos.code!==c.stop){await findStop();ST.rows=null}
+    BUS.old=0;if(!stopPos||stopPos.kept||stopPos.code!==c.stop){ST.rows=null;await findStop()}
     const want=c.routes.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
     const tt=await timetable();await Promise.all(want.map(routeName));try{await offTT()}catch(e){D['off stop']=e.message}
     const now=Date.now()/1000,win=tt.filter(r=>(!want.length||want.includes(r.route))&&r.at>now-1800&&r.at<now+7500).sort((a,b)=>a.at-b.at);
     const ids=[...new Set(win.filter(r=>r.trip).map(r=>r.trip))].slice(0,12);
-    const R=ids.length?await rtTrips(ids):{};
+    /* live times can't be read: what is on the card stays for 3 minutes, then the timetable takes over, marked "Timetable" */
+    const R=ids.length?await rtTrips(ids).catch(e=>{if(!netErr(e)||Date.now()-BUS.at<18e4)throw e;BUS.old=1;return{}}):{};
     const rowsOut=[],cx=[];let live=0;
     win.forEach(t=>{const l=t.trip?liveFor(t,R):null;
       if(l&&l.cx){if(t.at>now-60&&t.at<now+5400)cx.push({route:t.route,at:t.at,head:t.head,trip:t.trip});return}
@@ -188,13 +188,12 @@ async function buses(){
     rowsOut.sort((a,b)=>a.exp-b.exp);
     const shown=rowsOut.slice(0,2),V=await vehFor(shown.filter(r=>r.live&&r.trip).map(r=>r.trip));
     shown.forEach(r=>{r.v=V[r.trip]||V['~'+rtSeq(r.trip)]||null});
-    BUS.rows=rowsOut.slice(0,6);BUS.at=Date.now();
+    BUS.rows=rowsOut.slice(0,6);if(!BUS.old)BUS.at=Date.now();
     const two=busDraw();
     IS.cx=cx;await busAlerts(want);busDraw();
     const rel=(IS.alAll||[]).filter(a=>a.rel).map(a=>({h:a.h})),cxa=cx.map(c=>({h:'The '+hmt(c.at)+' '+c.route+' is cancelled',cx:1}));
     IS.alerts=cxa.length||rel.length?[...cxa,...rel]:[{ok:1,routes:want.join(' / ')||'this stop'}];
-    cx.forEach(c=>{if(c.at-now<75*60)notify('bus-cx-'+c.trip,{ic:'🚫',g:GR.alert,t:'The '+hmt(c.at)+' '+c.route+' is cancelled',b:(two[0]?'Next: '+two[0].route+' in '+two[0].mins+' min':'No other bus due soon')+(c.head?' · '+c.head:'')},{pri:1,cool:24*HR,ms:11000})});
-    srcOk('bus');BUS.fail=0;if(typeof nowSoon==='function')nowSoon();ilRefresh('a');bNote();
+    if(BUS.old)srcBad('bus','no connection, showing the timetable');else srcOk('bus');BUS.fail=0;if(typeof nowSoon==='function')nowSoon();ilRefresh('a');bNote();
     D['cancelled on your routes']=cx.length?cx.map(c=>c.route+' '+hmt(c.at)).join(', '):'none';
     D['live trips on your routes']=live+' of '+ids.length+' checked';D['due per route']=want.map(r=>r+':'+rowsOut.filter(x=>x.route===r).length).join(' ');D['bus realtime']=BUS.mode;
   }catch(e){BUS.fail++;srcBad('bus',e.message);if(!BUS.rows.length)draw('<div class="bk"><div class="sv none" style="color:#ffb4b4">'+esc(e.message)+(e instanceof TypeError?' (blocked before AT replied; often a wrong key or CORS)':'')+'</div></div>')}
@@ -204,7 +203,6 @@ async function buses(){
 function busNext(){if(DPR.k!=='am')return 6e4;const n=IS.svc[0];return n!=null&&n<=20?2e4:4e4}
 let busTm;function busLoop(){clearTimeout(busTm);busTm=setTimeout(async()=>{try{if(!document.hidden&&!DM.on&&cfg().at)await buses()}catch(e){logErr('Bus times',e)}finally{busLoop()}},busNext())}   /* a failed check never stops the loop */
 every(15e3,()=>{if(!document.hidden&&!DM.on&&BUS.rows.length)safe('Bus times',busDraw)});   /* local countdown, no network */
-
 
 /* ---------- Network watch: what's about to change on your routes ----------
    Once a day (after 4:30am) the iPad reads your stop's timetable for today and the next 7 days and compares each day with a normal day

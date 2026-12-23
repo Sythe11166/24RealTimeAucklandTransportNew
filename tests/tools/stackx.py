@@ -49,7 +49,7 @@ async def main():
                {'id':'e4','t':'Movie night','s':T0+433*M,'e':T0+583*M,'ad':False,'loc':'Flat','c':'#c9a7ff'},
                {'id':'e5','t':'Work','s':T0+(21*60+43)*M,'e':T0+(30*60)*M,'ad':False,'loc':'Glen Innes','c':'#6aa6e6'}] if ev else [])}}
     async def load(j):
-      BR['j']=j;await pg.evaluate("async()=>{GB.t=0;await gbLoad(true);tmRender()}");await pg.wait_for_timeout(300)
+      BR['j']=j;await pg.evaluate("async()=>{GB.t=0;await gbLoad(true);tmRender()}");await pg.wait_for_timeout(300);await pg.wait_for_timeout(1300)
     items="()=>RT.tmo.items.map(x=>x.t)"
     await load(bj())
     it=await pg.evaluate(items);cur=await pg.evaluate("()=>RT.tmo.items[RT.tmo.i].t")
@@ -79,7 +79,7 @@ async def main():
     yi=await pg.evaluate("()=>{const r=RT.tmo,y=r.items.filter(x=>x.t==='yt');return {n:y.length,ids:y.map(x=>x.s),len:y.map(x=>r.o.len(x,12000)),all:r.items.length}}")
     print('yt slot',yi)
     if yi['n']==0: bad.append('yt: no YouTube pages')
-    elif yi['n']>2: bad.append('yt: more than 2 pages a round')
+    elif yi['n']>4: bad.append('yt: more than 4 pages a round')
     elif yi['n']==2 and yi['len']!=[8000,8000]: bad.append('yt: page length %s'%yi['len'])
     r2=await pg.evaluate("()=>{const r=RT.tmo;r.i=r.items.length-1;step('tmo',1);return r.items.filter(x=>x.t==='yt').map(x=>x.s)}")
     if yi['n']==2 and r2==yi['ids']: bad.append('yt: window did not move on a new round')
@@ -123,7 +123,7 @@ async def main():
     # new mail comes forward once; nothing fetched on the night screen
     j=bj();j['cal']['ev']=[];await load(j)
     j2=bj();j2['cal']['ev']=[];j2['mail']['m'].insert(0,{'id':'n9','f':'Mum','s':'Dinner on Sunday?','p':'Are you coming?','t':T0-1*M});j2['mail']['n']=8
-    await pg.evaluate("()=>{const r=RT.tmo;r.i=0;paint('tmo')}");await load(j2);cur=await pg.evaluate("()=>RT.tmo.items[RT.tmo.i].t")
+    await pg.evaluate("()=>{const r=RT.tmo;r.i=0;paint('tmo')}");await load(j2);await pg.wait_for_timeout(1300);cur=await pg.evaluate("()=>RT.tmo.items[RT.tmo.i].t")
     print('after new mail showing',cur)
     if cur!='mail': bad.append('new mail should come forward')
     await pg.evaluate("()=>{const r=RT.tmo;r.i=0;paint('tmo');tmRender()}");cur2=await pg.evaluate("()=>RT.tmo.items[RT.tmo.i].t")

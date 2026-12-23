@@ -37,6 +37,7 @@ async def main():
     DOTS="()=>{const d=document.querySelector('#tmo .stkd'),R=d&&d.firstChild,it=RT.tmo.items.length,on=R?[...R.children].findIndex(i=>i.classList.contains('on')):-1,w=d.getBoundingClientRect(),o=R.children[on].getBoundingClientRect();return {it,n:R?R.children.length:0,on,mid:Math.round((o.top+o.height/2)-(w.top+w.height/2)),show:d.classList.contains('show'),yd:!!document.querySelector('#tmo .ytdots'),vis:[...R.children].filter(i=>+getComputedStyle(i).opacity>.05).length}}"
     d=await pg.evaluate(DOTS);print('dots',d)
     if d['n']!=d['it'] or d['on']!=0 or abs(d['mid'])>1 or not d['show'] or d['yd']: bad.append('dots')
+    await pg.evaluate("()=>{settle('tmo',1);RT.tmo.i=0;paint('tmo')}");await pg.wait_for_timeout(1200)
     for k in (1,2,3):
       await pg.evaluate("step('tmo',1)");await pg.wait_for_timeout(1100)
       d=await pg.evaluate(DOTS)
@@ -46,7 +47,7 @@ async def main():
     # 1b. glass swap, filmed frame by frame at three stack heights (natural, tall 330, short 134)
     for sz in ('nat','tall','short'):
       await pg.evaluate("()=>{const t=$('tmo');t.style.height="+("'330px'" if sz=='tall' else "'134px'" if sz=='short' else "''")+";t.style.flex="+("''" if sz=='nat' else "'none'")+";refitAll()}");await pg.wait_for_timeout(600)
-      await pg.evaluate("()=>{RT.tmo.i=0;RT.tmo.lastIt=RT.tmo.items[0];step('tmo',1)}")
+      await pg.evaluate("()=>{const r=RT.tmo,n=r.items.length;settle('tmo',1);r.i=r.items.findIndex((x,k)=>x.t!==r.items[(k+1)%n].t);redraw('tmo');step('tmo',1)}")
       gl=await pg.evaluate("()=>$('tmo').classList.contains('sg')")
       if not gl: bad.append('glass '+sz)
       for f,t in enumerate((0,180,300,480,620,760,950)):
@@ -54,14 +55,14 @@ async def main():
         await pg.locator('#tmo').screenshot(path=OUT+'/glass_%s_%d.png'%(sz,f))
       await pg.evaluate("()=>document.getAnimations().forEach(a=>{if(a.playState==='paused')a.finish()})");await pg.wait_for_timeout(1200)
       if await pg.evaluate("()=>$('tmo').classList.contains('sg')"): bad.append('glass stays '+sz)
-      # YouTube deal between videos: no glass, the thumbnail stack deals the next one forward
-      await pg.evaluate("()=>{const k=RT.tmo.items.findIndex(x=>x.t==='yt');RT.tmo.i=k;RT.tmo.lastIt=RT.tmo.items[k];paint('tmo')}");await pg.wait_for_timeout(1200)
-      await pg.evaluate("()=>{RT.tmo.lastIt=RT.tmo.items[RT.tmo.i];step('tmo',1)}")
-      dl=await pg.evaluate("()=>[$('tb').classList.contains('ytdeal'),$('tmo').classList.contains('sg')]")
-      if dl!=[True,False]: bad.append('deal '+sz+' '+str(dl))
+      # YouTube, next video of the same channel: no glass, the thumbnail turns over (all kinds of change: stackmove.py)
+      await pg.evaluate("()=>{const k=RT.tmo.items.findIndex(x=>x.t==='yt');settle('tmo',1);RT.tmo.i=k;redraw('tmo')}");await pg.wait_for_timeout(1200)
+      await pg.evaluate("()=>{step('tmo',1)}")
+      dl=await pg.evaluate("()=>[$('tb').lastElementChild.dataset.tx,$('tmo').classList.contains('sg')]")
+      if dl!=['flip',False]: bad.append('flip '+sz+' '+str(dl))
       for f,t in enumerate((0,120,240,360,500,700)):
         await pg.evaluate("t=>{document.getAnimations().filter(a=>a.effect&&a.effect.target&&a.effect.target.closest&&a.effect.target.closest('#tmo')).forEach(a=>{a.pause();a.currentTime=t})}",t)
-        await pg.locator('#tmo').screenshot(path=OUT+'/deal_%s_%d.png'%(sz,f))
+        await pg.locator('#tmo').screenshot(path=OUT+'/flip_%s_%d.png'%(sz,f))
       await pg.evaluate("()=>document.getAnimations().forEach(a=>{if(a.playState==='paused')a.finish()})");await pg.wait_for_timeout(1200)
     await pg.evaluate("()=>{const t=$('tmo');t.style.height='';t.style.flex=''}")
     # 2. rolling numbers: a value that changes rolls, only its changed digits, down when it falls

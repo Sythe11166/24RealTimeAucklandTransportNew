@@ -41,3 +41,5 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - Desktop tests use Chromium; Safari/WebKit differences (the iPad's engine) are only seen through Settings › Diagnostics › Self-test on the iPad and screen recordings, until WebKit can be installed for the tests (ISS-064).
 - The Google bridge is proven only with fake Google services and a mocked endpoint; the first real run is the owner's setup (docs/google-bridge.md). iCloud calendars are not read.
 - The Gmail icon loads from Google's Workspace asset URL; if Google moves it, the Inbox card shows a plain envelope until the URL is updated.
+- After a reload with no Wi-Fi: weather up to 6 h old, prices up to 4 days, and the timetable while it still has buses to come (about 2 to 3 hours). Calendar and inbox are not kept on the iPad on purpose, so they stay hidden until the connection is back.
+- Smoothness is measured in desktop Chromium with the processor slowed; Safari on the iPad may differ.

@@ -53,7 +53,7 @@ function skyPal(el,rising){let i=SKYK.findIndex(k=>el<k[0]);if(i<0)i=SKYK.length
    differences in the dark), and shadows are made stronger on bright skies, where they actually show. */
 const sRGB=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
 const Yof=c=>.2126*sRGB(c[0])+.7152*sRGB(c[1])+.0722*sRGB(c[2]);
-const Lof=Y=>Y>.008856?116*Math.cbrt(Y)-16:903.3*Y,YofL=L=>L>8?Math.pow((L+16)/116,3):L/903.3;
+const Lof=Y=>Y>.008856?116*Math.cbrt(Y)-16:903.3*Y;
 const rgb2hsl=c=>{const [r,g,b]=c.map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(!d)return[0,0,l];
   const s2=d/(1-Math.abs(2*l-1));let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,s2,l]};
 const hsl2rgb=(h,s2,l)=>{const c=(1-Math.abs(2*l-1))*s2,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,[r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return[r,g,b].map(v=>(v+m)*255)};
@@ -198,12 +198,15 @@ const PG={
   days:w=>{const D=[{n:'Today',k:w.kind,hi:w.hi,lo:w.lo}].concat(w.d).slice(0,5),mn=Math.min(...D.map(x=>x.lo)),mx=Math.max(...D.map(x=>x.hi)),sp=Math.max(1,mx-mn);
     return '<div class="w2dy">'+D.map((x,q)=>{const p=w.dd&&w.dd[q]?w.dd[q].p:0;return '<div class="w2col'+(q?'':' on')+'"><span class="w2lb">'+x.n+'</span>'+ic(x.k,1)+'<span class="w2p">'+(p>=30?p+'%':'')+'</span><b>'+x.hi+'°</b><div class="w2bar"><i style="top:'+((mx-x.hi)/sp*100).toFixed(0)+'%;bottom:'+((x.lo-mn)/sp*100).toFixed(0)+'%"></i></div><small>'+x.lo+'°</small></div>'}).join('')+'</div>'}
 };
-rotor('wx','wb','wdt',pg=>IS.W?PG[PG[pg]?pg:'now'](IS.W):IS.werr?ES('off','Weather unavailable','Trying again soon'):ES('load','Loading weather'),12000,{tr:'tr-sky'});
+rotor('wx','wb','wdt',pg=>IS.W?PG[PG[pg]?pg:'now'](IS.W):IS.werr?ES('off','Weather unavailable','Trying again soon'):ES('load','Loading weather'),12000,{tr:'tr-sky',time:900,key:pg=>pg});
 /* pages each card rotates through: Settings > Widgets can switch any of them off (at least one always stays) */
 const PGS={wx:[['now','Now'],['hours','Next hours'],['days','5 days']],nw:[['rnz','RNZ news'],['tr','Transit news'],['val','Valorant news']],tmo:[['sp','Music'],['bin','Bin night'],['wash','Washing'],['net','Network watch'],['yt','New videos']]};
 const pgOn=(c,p)=>LS.g('pg_'+c+'_'+p,'1')!=='0';
 const wxPages=()=>{const p=PGS.wx.map(x=>x[0]).filter(x=>pgOn('wx',x));return p.length?p:['now']};
 setItems('wx',wxPages());
+/* the last forecast (up to 6 hours old, same place) shows until the first answer comes, or while there is no connection */
+function wxKept(){const p=KEEP.get('stop',30*864e5);if(!stopPos&&p&&p.v.code===cfg().stop)stopPos={...p.v,kept:1};   /* where the weather is for; the bus card still looks the stop up */
+  const k=KEEP.get('wx',6*36e5);if(!k||IS.W||!k.v.W||k.v.at!==WXL().lat+','+WXL().lon)return;IS.W=k.v.W;WX=k.v.WX||WX;SRC.weather.ok=k.t;const sk=WX.sk;if(sk){$('wx').style.setProperty('--c1',sk[0]);$('wx').style.setProperty('--c2',sk[1])}paint('wx')}
 async function weather(){
   try{
     const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+WXL().lat+'&longitude='+WXL().lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,cloud_cover,is_day&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,apparent_temperature,is_day,uv_index,pressure_msl,cloud_cover&daily=sunrise,weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max,wind_speed_10m_max&minutely_15=precipitation&forecast_minutely_15=16&timezone=Pacific%2FAuckland&forecast_days=6&wind_speed_unit=kmh');
@@ -219,11 +222,11 @@ async function weather(){
     const DD=d.time.map(dt=>{const Q=h.time.map((t,q)=>q).filter(q=>h.time[q].startsWith(dt)&&+h.time[q].slice(11,13)>=9&&+h.time[q].slice(11,13)<=16),av=a=>a&&Q.length?Q.reduce((s2,q)=>s2+(a[q]||0),0)/Q.length:0;
       return{d:dt,p:Q.length?Math.max(...Q.map(q=>h.precipitation_probability[q]||0)):100,hu:Math.round(av(h.relative_humidity_2m)),w:Math.round(av(h.wind_speed_10m)),cc:Math.round(av(h.cloud_cover)),
         hr:Q.concat(Q.length?[Q[Q.length-1]+1]:[]).filter(q=>q<h.time.length).map(q=>({hr:+h.time[q].slice(11,13),p:h.precipitation_probability[q]||0,hu:h.relative_humidity_2m?h.relative_humidity_2m[q]||0:60}))}});
-    IS.W={dd:DD,kind:k,day:c.is_day,t:Math.round(c.temperature_2m),fl:Math.round(c.apparent_temperature),hi:Math.round(d.temperature_2m_max[0]),lo:Math.round(d.temperature_2m_min[0]),lab:wy?(k==='rain'||k==='storm'||k==='snow'?LAB[k]+' and wind':'Windy'):(k==='sun'&&!c.is_day)?'Clear night':LAB[k],wy,gust:Math.round(c.wind_gusts_10m||0),hum:c.relative_humidity_2m,wind:Math.round(c.wind_speed_10m),deg:c.wind_direction_10m,dir:DIRS[Math.round(c.wind_direction_10m/22.5)%16],
+    const had=IS.W;IS.W={dd:DD,kind:k,day:c.is_day,t:Math.round(c.temperature_2m),fl:Math.round(c.apparent_temperature),hi:Math.round(d.temperature_2m_max[0]),lo:Math.round(d.temperature_2m_min[0]),lab:wy?(k==='rain'||k==='storm'||k==='snow'?LAB[k]+' and wind':'Windy'):(k==='sun'&&!c.is_day)?'Clear night':LAB[k],wy,gust:Math.round(c.wind_gusts_10m||0),hum:c.relative_humidity_2m,wind:Math.round(c.wind_speed_10m),deg:c.wind_direction_10m,dir:DIRS[Math.round(c.wind_direction_10m/22.5)%16],
       h:idx.map(n=>{const hr=+h.time[n].slice(11,13);return{l:(hr%12||12)+(hr<12?'am':'pm'),k:kind(h.weather_code[n]),d:h.is_day[n],t:Math.round(h.temperature_2m[n]),p:h.precipitation_probability[n]||0}}),d:dd,gmin,gsp:Math.max(1,gmax-gmin),uv:h.uv_index?Math.round(h.uv_index[Math.max(0,i-1)]):null,uvMax:d.uv_index_max?Math.round(d.uv_index_max[0]):null,pr:h.pressure_msl?Math.round(h.pressure_msl[Math.max(0,i-1)]):null,cc:h.cloud_cover?Math.round(h.cloud_cover[Math.max(0,i-1)]):null,pd:h.pressure_msl?h.pressure_msl[Math.max(0,i-1)]-h.pressure_msl[Math.max(0,i-4)]:0,tm:TM,m15:j.minutely_15&&j.minutely_15.time?j.minutely_15.time.map((t,q)=>({t:akTs(t),mm:+j.minutely_15.precipitation[q]||0})):null,
       hx:h.time.slice(Math.max(0,i-2),i+40).map((t,q)=>{const n=q+Math.max(0,i-2);return{d:t.slice(0,10),hr:+t.slice(11,13),p:h.precipitation_probability[n]||0,k:kind(h.weather_code[n]),c:h.weather_code[n],t:Math.round(h.temperature_2m[n]),w:h.wind_speed_10m?Math.round(h.wind_speed_10m[n]||0):0,fl:h.apparent_temperature?Math.round(h.apparent_temperature[n]):null,day:h.is_day?h.is_day[n]:null}})};
     const sk=skyFor(k,c.is_day);$('wx').style.setProperty('--c1',sk[0]);$('wx').style.setProperty('--c2',sk[1]);WX.sk=sk;
-    IS.werr='';srcOk('weather');if(typeof nowSoon==='function')nowSoon();if(RT.wx.items[0]==='err')setItems('wx',wxPages());paint('wx');const f=fxFor(c.weather_code);fxSet(f[0],f[1]);fxStart();skyBg();ilRefreshAll();wxNotify();tmRender();niteRender();niteSky();safe('Bus card',bNote);rsSync();
+    KEEP.put('wx',{W:IS.W,WX,at:WXL().lat+','+WXL().lon});IS.werr='';srcOk('weather');if(typeof nowSoon==='function')nowSoon();if(RT.wx.items[0]==='err')setItems('wx',wxPages());else had?redraw('wx'):paint('wx');const f=fxFor(c.weather_code);fxSet(f[0],f[1]);fxStart();skyBg();ilRefreshAll();tmRender();niteRender();niteSky();safe('Bus card',bNote);rsSync();
   }catch(e){srcBad('weather',e.message);IS.werr=e.message;if(!IS.W){RT.wx.s='';setItems('wx',['err']);ilRefresh()}}
 }
 

@@ -22,16 +22,21 @@ async function spPoll(){if(document.hidden||DM.on||SP.busy||!LS.g('spRt')||!pgOn
     const im=AR(it.album&&it.album.images).concat(AR(it.images));
     spSet({id:it.id||it.uri||it.name,ti:it.name||'',ar:AR(it.artists).map(a=>a.name).join(', ')||(it.show&&it.show.name)||'',art:(im[0]||{}).url||'',art64:(im[im.length-1]||{}).url||'',dur:it.duration_ms||0,pos:j.progress_ms||0,at:Date.now(),dev:(j.device&&j.device.name)||'',dt:((j.device&&j.device.type)||'').toLowerCase(),sh:j.shuffle_state?1:0,rp:j.repeat_state||'off'})}
   catch(e){D.spotify='failed: '+e.message}finally{SP.busy=0}}
-function spSet(n){if(!n){if(SP.now){SP.now=null;D.spotify='nothing playing';tmRender()}return}
-  D.spotify='playing on '+(n.dev||'a device');const same=SP.now&&SP.now.id===n.id;SP.now=n;spColour(n.art);if(!same||RT.tmo.items[0]&&RT.tmo.items[0].t!=='sp')tmRender();else{tmRender();spTick()}}
+/* a new song waits (1.5 s at most) for its cover and colours, so the card comes forward complete, once. The stack's own animation brings
+   music in and out (tmRender); if another change is running it plays right after it, never over it */
+function spSet(n){if(!n){SP.wait=null;if(SP.now){SP.now=null;D.spotify='nothing playing';tmRenderTx()}return}
+  D.spotify='playing on '+(n.dev||'a device');const same=SP.now&&SP.now.id===n.id,go=()=>{if(SP.wait!==n)return;SP.wait=null;SP.now=n;spColour(n.art);tmRenderTx();spTick()};SP.wait=n;
+  if(same||!n.art||SP.col[n.art]){go();return}picReady(n.art);spColour(n.art,go);setTimeout(go,1500)}
 /* colours from the album art: a muted version for the card, a pale one for the logo, pill and icons (like Android's media card) */
-function spColour(u){const s=$('tmo');const set=c=>{s.style.setProperty('--spb',c[0]);s.style.setProperty('--spf',c[1]);s.style.setProperty('--spk',c[2])};
+function spColour(u,cb){const s=$('tmo');const set=c=>{s.style.setProperty('--spb',c[0]);s.style.setProperty('--spf',c[1]);s.style.setProperty('--spk',c[2])};
   if(!u){set(['#3a4250','#dfe6ef','#1d2430']);return}if(SP.col[u]){set(SP.col[u]);return}
   const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=12;const x=c.getContext('2d');x.drawImage(im,0,0,12,12);const d=x.getImageData(0,0,12,12).data;
     let best=null,bs=-1,R=0,G=0,B=0;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];R+=r;G+=g;B+=b;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx?(mx-mn)/mx:0,sc=sat*(mx/255>.18?1:.2);if(sc>bs){bs=sc;best=[r,g,b]}}
     const n=d.length/4,avg=[R/n,G/n,B/n],base=bs>.25?best.map((v,i)=>v*.55+avg[i]*.45):avg;
-    const [h,sa]=rgbHsl(base),hs=(l,sx)=>'hsl('+Math.round(h)+' '+Math.round(Math.min(sa,sx)*100)+'% '+l+'%)',col=[hs(34,.38),hs(88,.55),hs(22,.5)];SP.col[u]=col;if(SP.now&&SP.now.art===u)set(col)}catch(e){set(['#3a4250','#dfe6ef','#1d2430'])}};
-  im.onerror=()=>set(['#3a4250','#dfe6ef','#1d2430']);im.src=u}
+    const [h,sa]=rgbHsl(base),hs=(l,sx)=>'hsl('+Math.round(h)+' '+Math.round(Math.min(sa,sx)*100)+'% '+l+'%)',col=[hs(34,.38),hs(88,.55),hs(22,.5)];SP.col[u]=col;const K=Object.keys(SP.col);if(K.length>40)delete SP.col[K[0]]}catch(e){}done()};
+  /* cb: the caller draws once the colours are known; otherwise the card on show takes them now. A cover that can't be read: neutral */
+  const done=()=>{if(cb){cb();return}if(SP.now&&SP.now.art===u){set(SP.col[u]||['#3a4250','#dfe6ef','#1d2430']);const f=rotLive(RT.tmo);if(f&&s.dataset.pg==='sp'&&!RT.tmo.busy)stkTone(f)}};
+  if(!cb)set(['#3a4250','#dfe6ef','#1d2430']);im.onerror=done;im.src=u}
 function rgbHsl(c){const [r,g,b]=c.map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0;
   if(d){h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,d?d/(1-Math.abs(2*l-1)):0,l]}
 const SPI={shuf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5h2.7c1.7 0 3.2.9 4.1 2.3l2.6 4.4c.9 1.4 2.4 2.3 4.1 2.3h2.7"/><path d="M3.5 16.5h2.7c1.3 0 2.5-.5 3.4-1.4M14.4 8.9c.9-.9 2.1-1.4 3.4-1.4h2.7"/><path d="M17.8 4.8l2.7 2.7-2.7 2.7M17.8 13.8l2.7 2.7-2.7 2.7"/></svg>',
@@ -41,7 +46,7 @@ const SPI={shuf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
   computer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>',
   smartphone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
   speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.2"/><circle cx="12" cy="7" r="1" fill="currentColor"/></svg>'};
-function spPage(){const n=SP.now;if(!n)return '';spColour(n.art);[0,400,1300].forEach(t=>setTimeout(spdFit,t));const di=SPI[n.dt]||SPI[/phone/.test(n.dt)?'smartphone':/speaker|cast|tv|avr|stb/.test(n.dt)?'speaker':'computer'];
+function spPage(){const n=SP.now;if(!n)return '';spColour(n.art);const di=SPI[n.dt]||SPI[/phone/.test(n.dt)?'smartphone':/speaker|cast|tv|avr|stb/.test(n.dt)?'speaker':'computer'];
   return '<div class="stc sp">'+(n.art?'<div class="spa" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spg"></div>'+
     (n.art?'<div class="spbl" style="background-image:url(&quot;'+esc(n.art64||n.art)+'&quot;)"></div>':'')+'<div class="spi">'+(n.art?'<div class="spart" style="background-image:url(&quot;'+esc(n.art)+'&quot;)"></div>':'')+'<div class="spt"><span class="spl" aria-label="Spotify"></span><span class="spl0">'+SPI.note+'</span>'+(n.dev?'<span class="spd">'+di+'<span class="spdn"><i>'+esc(n.dev)+'</i></span></span>':'')+'</div>'+
     '<div class="spn">'+esc(n.ti)+'</div><div class="spr">'+esc(n.ar)+'</div>'+
@@ -236,12 +241,9 @@ addEventListener('pointerdown',e=>{
   if(DM.on||DM.awake>Date.now()){DM.awake=Date.now()+45000;setDim(false);clearTimeout(DM.tm);DM.tm=setTimeout(dimCalc,45500)}
 },{capture:true,passive:true});
 function minuteChecks(){
-  const m=nowMin(),d=aklParts().day;
-  if(SS-m>25&&SS-m<=32)notify('sunset-'+d,{ic:'🌇',g:GR.sun,t:'Sunset soon',b:'The sun sets at '+fmtM(SS)+'. Golden hour is starting.'},{cool:20*HR});
   if(DM.on){niteRender();$('nic').style.transform='translate('+((Math.random()*28-14)|0)+'px,'+((Math.random()*20-10)|0)+'px)'}
   updRefresh();dimCalc();dpApply();safe('Now',nowApply);safe('Bus card',bNote);safe('Rain sound',rsSync);
 }
-
 
 /* "I'm home today": the away screen goes, and the rest of the day runs as a home day */
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#nhd'))return;LS.s('homeDay',F5.format(new Date()));DM.awake=0;dimCalc();dpApply();if(typeof nowApply==='function')safe('Now',nowApply)});

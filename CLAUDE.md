@@ -22,7 +22,7 @@ Read this first. It replaces re-reading old chats.
 | `index.html` | The dashboard's markup (~160 lines); loads `css/` then `js/` in order |
 | `css/tokens.css` | Brand tokens, **generated** by `python3 tools/build-tokens.py` from `tools/glanceos-tokens.json` (design system tokens.json). Don't hand-edit |
 | `css/glance.css` | All dashboard styles (fonts at `../fonts/`) |
-| `js/*.js` | Classic scripts sharing one global scope, loaded in this order: `core` (helpers, LS, GOS, SRC) → `sky` (time, sky, weather) → `news` → `valorant` → `home` (island, tiles, smart stack) → `media` (Spotify, rain, phone remote) → `transit` (markets, bus, Leave now) → `now` (Now engine) → `app` (Settings, Diagnostics, system, start-up). Not ES modules on purpose: tests call globals |
+| `js/*.js` | Classic scripts sharing one global scope, loaded in this order: `core` (helpers, LS, GOS, SRC, network health) → `rotor` (the one rotation and page-change engine) → `sky` (time, sky, weather) → `news` → `valorant` → `home` (island, tiles, smart stack) → `media` (Spotify, rain, phone remote) → `transit` (markets, bus, Leave now) → `now` (Now engine) → `app` (Settings, Diagnostics, system, start-up). Not ES modules on purpose: tests call globals |
 | `js/stackx.js` | Day off, Up next, Inbox stack pages + the Google bridge reader (loaded after now.js, before app.js) |
 | `tools/google-bridge/` | `Code.gs` + `appsscript.json`: the owner's read-only Apps Script (Gmail + Calendar advanced services, read-only scopes, key check, 4-min cache). Setup: `docs/google-bridge.md` |
 | `glanceos.json` | Public, non-secret settings (routes, walk, `offline`, `flags`). Read by the page (and Silas). Never keys, and nothing that locates the user: the stop lives only in the iPad's localStorage (Settings › Bus) |
@@ -38,6 +38,14 @@ Read this first. It replaces re-reading old chats.
 | `icons/` | App icons (`glance-*.png` = GlanceOS Horizon icon, full-bleed; `rain-*.png`), `vct-mark.png` fallback |
 | `fonts/` | Inter + Inter Display (Latin subset, woff, OFL) — `--ft` text, `--fd` display in index.html |
 | `tests/tools/` | Playwright checks (see Testing); all block service workers except `offline.py` |
+
+## Writing code here (owner, 23 Dec 2026: "ensure future code implementation keeps this in mind")
+1. **Page changes go through `js/rotor.js`.** Never swap a card's page, add a transition class or time a clean-up by hand. A new page needs a `key`; a change inside a widget needs a `tx` name, its CSS under `[data-tx=…]` and its length in `TXMS`. Read the rules at the top of the file.
+2. **Nothing heavy while something moves.** Measure text in `fit` (before the first frame), fetch and decode pictures in `prep`, everything else after `settle()`. Animate `transform` and `opacity` only: no `filter`, size or colour.
+3. **Every source survives the Wi-Fi going out.** Keep the old data on failure, call `srcOk` only for a live answer (`netOld(r)` = a stored copy), `srcBad` otherwise, retry within 2 minutes, add it to `netBack()`. If the offline layer can't keep it and it is public, `KEEP.put`.
+4. **Always running.** No new timers: use `every()`. Caches and lists have a size limit. Nothing is redrawn when its HTML hasn't changed. Nothing is fetched or moved while hidden or on the night screen.
+5. **Replace means remove.** When a design or feature goes, its JS, CSS, tests and files go in the same change. `python3 tools/unused.py` must say none / none before a merge (names built at run time, like `'p-'+x`, are listed but fine).
+6. **Prove it.** A bug gets a test that fails first. Visit things twice: several bugs only showed on the second visit.
 
 ## Hard rules (from the owner — never break)
 - **Security:** nobody may control the iPad or PC through this. The iPad never sends commands to the PC. Never print or commit secrets/keys (AT key, Finnhub, Spotify live in iPad localStorage only).
@@ -85,13 +93,13 @@ Read this first. It replaces re-reading old chats.
 | `python3 soak.py` | 24-hour fast-forward: errors, node counts |
 | `python3 leave_now.py`, `stack.py` | Leave now states; stack cards (YouTube etc.) screenshots |
 | `python3 now_moments.py [moment…]` | Now engine: each moment at a fake time, mocked AT + weather; prints moment/lead + clipping (`SIZES=1` for small iPads; `WXSHOT=1` saves each weather page as `wx_<moment>_<size>_<page>.png`; `LEADSHOT=1` saves the Now lead card as `lead_<moment>_<size>.png`) |
-| `python3 offline.py` | Real localhost server: sw.js installs, then the page loads with the network off |
+| `python3 offline.py` | Real server and offline layer: Wi-Fi lost, reloaded while offline, back by itself, a short blip; must print `offline ok` |
 | `python3 net_watch.py` | Network watch with fake timetables for 8 days + a planned detour: changes found and merged across days, normal days learnt, stack card short/tall; must print `net watch ok` |
 | `python3 qa.py [ipad] [pocket]` | Quality bar audit: text under 15 px (iPad) / 12 px (Pocket), contrast under 4.5:1 (3:1 large) against a screenshot with all text hidden, tap targets under 44 pt; six iPad moments + Settings and every Pocket screen. Report in `$OUT/qa.json`. Pocket is at 0; iPad leftovers are mostly sampling noise on light tiles and the Valorant map pills (kept small on purpose: bigger overflows the 9-size guard) |
 | `python3 bo1.py` | Bo1 Valorant matches: live shows the map's rounds, a won Bo1 shows Final with the map (rounds when VLR has them); screenshots `bo1_*.png` |
 | `python3 sounds.py` | Leave/Done fire once with their notes, nothing in quiet hours, night ceiling |
 | `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
-| `python3 shots.py [ipad\|pocket]` | **Screenshot tests (Cycle 6).** 15 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, late, vlive, vwide, away = `daywork`, Settings at 1188×863, day in portrait) compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
+| `python3 shots.py` | **Screenshot tests (Cycle 6).** 15 iPad screens (wake, alert, day, home, eve, wind, sat, sun, night, late, vlive, vwide, away = `daywork`, Settings at 1188×863, day in portrait) compared with the approved images in `tests/shots/` (half size). Must print `0 changed 0 new` on main |
 | `python3 vfuzz.py` | Valorant data stress test (15 Dec 2026): 27 broken/odd valorant.json files through the real data path, every card page drawn; no errors, no undefined/NaN, nothing clipped. Must print `vfuzz ok` |
 | `python3 routes.py` | Your routes cards (E), 10 states × 4 stack sizes, plus the tap-for-full-text panel; no clipping or touching labels; must print `routes ok` |
 | `python3 night.py` | A whole night fast-forwarded (night screen, rain tap, 2 h timer, a 4am reload); `END=` sets the rain end |
@@ -99,6 +107,8 @@ Read this first. It replaces re-reading old chats.
 | `python3 stale.py` | Stale state: every card made stale at 1188×863 and portrait, labels present, no clipping; must print `stale ok` |
 | `python3 selftest.py` | The Diagnostics self-test passes on the test page, its rows/buttons/report exist, Show the motions closes Settings and rolls numbers; must print `selftest ok` |
 | `python3 stackx.py` | Day off / Up next / Inbox with a mocked bridge: each page short, tall and natural (nothing outside, no …, nothing under 15 px, no cut lines, no grey wash on white cards), hide rules (no unread, nothing left today/tomorrow, holiday >14 days), event in 15 min leads, new mail comes forward once, poisoned data, no fetch on the night screen, music + event; must print `stackx ok` |
+| `python3 stackmove.py` | Every kind of page change at four stack heights, and that new data, clock steps and taps never interrupt one; music in and out; `FILM=1` saves frames; must print `stackmove ok` |
+| `python3 lag.py` | Longest frame, slow frames and work per change with the processor slowed 6x (`ROOTDIR=` compares another checkout) |
 | `python3 focus.py` | Focus cards W-B: 22 hard-data cases x 6 landscape sizes, every tile inside its card, nothing under 15px, no …, 2-4 tiles; must print `focus ok` |
 | `node bridge_test.mjs` | The Apps Script with fake Google services: key gate, read calls only, no addresses, declined/hidden skipped, cache; must print `bridge ok` |
 | `python3 motion.py` | Motion: stack dots per page/grouped, rolling numbers, pops once, glide, tile change, quiet hours; must print `motion ok` |
@@ -156,7 +166,7 @@ Read this first. It replaces re-reading old chats.
 - Stop out of the public file (done 12 Dec 2026): `GOS.stop` default is empty; with no stop the bus card and Leave now say "Add your stop". Tests use the fake stop 1234 "Test Street". The old stop is still in git history (user offered a history rewrite).
 
 ## Valorant overhaul (15 Dec 2026, owner picked B + A)
-- No ≡ menu (`#vgm` hidden, `vgMenuBtn`/`vgMenuGap` are no-ops; the sheet code `#vgs`/nav* is unreachable but kept). The map strip runs the full width.
+- No ≡ menu (its code was removed 23 Dec 2026). The map strip runs the full width.
 - Pages: tap = next page, swipe sideways = next/previous (`VG.sw`; a page swipe never puts the Now lead away while the card has 2+ pages). Tap on a live match (`data-lid`) or a result with maps (`data-rid`) still opens the wide view (`TK`); a favourite's live match opens it by itself. Named dots `vgDots()`/`VGL`: this page's name left, next page's right (`#vgd.nm`).
 - Countdown `nvNext` (`.nvnx2`): tournament on top (`evFull`), countdown centred with the day under it (`.nvwhen`), stage + Bo, then head to head or "First time these two meet" (only when `fz`: the match page was read and listed no meeting). Under an hour min:sec (`vgSec` every second, only while on screen) and an orange start time; more than 48 h out the date leads (`.nvday`).
 - Your team `nvFav` one team = poster (`.nvpost2`: `.nvpl` logo bleeding from the left inside a clipping layer so `vgFit` doesn't shrink the text, `.nvpc` eyebrow, name, rank · W–L, then Live/Next/Last/Best map/Form rows). Several teams: open rows with a team-colour bar.
@@ -225,6 +235,13 @@ Read this first. It replaces re-reading old chats.
 - Bridge: LS `gbu` (must match `https://script.google.com/macros/s/…/exec`) + `gbk` (≥16 chars), Settings › Smart stack › Google calendar and Gmail; `gbLoad()` every 5 min at most, never hidden / night screen / away; everything cleaned by `gbMail`/`gbCal` and escaped; data older than 90 min hides both pages. `SRC.google` in Diagnostics when set up.
 - Smart: `stX()` builds the items; `stItems` puts an event starting within 15 min first (and next to the music card when Spotify plays); `stFocus()` (after `setItems` in `tmRender`) jumps once to an event within 15 min, a new email from the last 15 min, or a day off tomorrow/today (after 7am), holding it 20–30 s; `STF` remembers each moment. Rows that don't fit hide from the end (`stxFit`), long lines lose whole words (`wordFit`), never "…". Navy page dots on the paper cards.
 - Card separation is recalculated 1.05 s after the stack changes to a page of another colour (`stkCard`, after the glass swap), and "colourless" now means R/G/B within 24 (HSL saturation misread near-white): white pages (Your routes, Day off, Inbox) had kept a dark page's grey wash and dark pages a white page's.
+
+## Stack motion, music, recovery (23 Dec 2026; replaces the older notes on `stkCard`, `ytdeal`, `tr-stack` clean-up, `YTR` windows and `vgMenu*`)
+- `js/rotor.js`: `setItems(key,items,quiet,to,hold)`, `step`, `redraw` (in place), `paint` (with motion), `settle` (always ends a change). `r.busy` while moving; `r.pend` = data waiting, `r.next` = a tap waiting. One card moves at a time (`rotTick`). In the first 15 s, before a card has turned, the most important page takes the front.
+- Stack (`home.js`): `stTx` picks flip / chan / board / song / '' (glass swap); `stkDress/stkTone/stkRest/stkDots` in rotor.js. YouTube: `ytChans()`, `ytSlot()`; items carry the video id.
+- Music: `spSet` waits up to 1.5 s for the cover and colours (`SP.wait`), then `tmRenderTx`. `STK.was` = the page it covered; `RT.tmo.dir=-1` scrolls back (`--dir`).
+- News: `nwPhoto` prepares the next photo and frost; stories carry `tm` (the loop reads the team from the article: `articleTeams`, `pickTeam` in scripts/valorant.mjs, 4 a run, remembered).
+- Offline: sw.js marks stored JSON `x-glance-old`; `netBack(ms)` refreshes one source every 0.7 s; `KEEP` holds wx, stk, stop, tt.
 
 ## Self-test on the iPad (20 Dec 2026, owner: "a way to test the page even on my iPad")
 - `js/selftest.js` (loaded last, runs only when tapped): Settings › Diagnostics › Self-test. **Run self-test** checks in the iPad's own engine: numbers roll (measured halfway), clock rolls up, 10 → 9 as one number, pop, tile change, motion allowed, fonts, CSP blocks (`CSPV`, counted from load), errors in the last hour, text cut / spilling / letters clipped at the bottom right now, always-moving animations, heat; plus the engine line (iPadOS, Safari, size, Home Screen app). Results in LS `selftest`, shown in Diagnostics and in Copy report. **Show the motions** (and in slow motion, ¼ speed) closes Settings and plays the clock, Leave now, bus minutes, weather temperature, a pop and a stack swap once on the real cards.
