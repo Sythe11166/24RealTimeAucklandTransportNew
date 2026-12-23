@@ -23,28 +23,7 @@ function tick(){
   safe('Island',()=>{ilRefresh('s');ilRefresh('l')});
 }
 function schedTick(){const d=new Date();setTimeout(()=>{safe('Clock',tick);safe('Alerts',minuteChecks);schedTick()},60000-(d.getSeconds()*1000+d.getMilliseconds())+40)}
-const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>a.map((c,i)=>{const x=hx(c),y=hx(b[i]);return '#'+x.map((v,k)=>Math.round(v+(y[k]-v)*t).toString(16).padStart(2,'0')).join('')});
 let WX={kind:'sun',code:0,day:1};
-/* ---------- sky: worked out from where the sun actually is over Auckland (elevation and compass direction), not from fixed times.
-   Facing north (where the NZ sun sits), the glow rises on the right in the morning, crosses high at midday and sets on the left.
-   Twilight steps through the real phases (golden hour, sunset, civil "blue hour", nautical, night); clouds grey it in proportion
-   to the cloud cover, and a cloudy night picks up Auckland's warm city glow. It's one still gradient, repainted once a minute. ---------- */
-function sunPos(d){const R=Math.PI/180,L0=WXL(),lat=L0.lat,lon=L0.lon,jd=d.getTime()/864e5+2440587.5,n=jd-2451545,L=(280.46+.9856474*n)%360,g=(357.528+.9856003*n)%360*R,
-  lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,eps=(23.439-4e-7*n)*R,ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam)),
-  gmst=(18.697374558+24.06570982441908*n)%24,ha=((gmst*15+lon)*R-ra),la=lat*R,el=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha)),
-  az=Math.atan2(-Math.sin(ha),Math.tan(dec)*Math.cos(la)-Math.sin(la)*Math.cos(ha));return{el:el/R,az:((az/R)+360)%360}}
-/* zenith, middle, horizon, sun glow, opposite-sky glow, horizon band, accent — keyed by the sun's elevation in degrees */
-const SKYK=[[-90,['#02040a','#050b1c','#0a142c','#0b1534','#0c1636','#101b3e','#24346e']],[-18,['#02040a','#060c1f','#0c1734','#0e1a3c','#0d173a','#141f46','#2a3a78']],
-  [-12,['#040a1c','#0b1838','#1b2d5e','#26397a','#151f48','#2c3c7c','#3a52a8']],[-6,['#0b1a3f','#1d3772','#4b5f9e','#7a72bc','#2c3672','#8670ae','#5a6cd0']],
-  [-2,['#1b3370','#4762a6','#d9927e','#ff9a5c','#a87cb4','#ffae7a','#ff8a5c']],[1,['#36639f','#7a9fd2','#ffbf86','#ffb04a','#d79ab8','#ffcf96','#ffa64d']],
-  [6,['#3f82d4','#86bbee','#ffe0b2','#ffd27a','#a8cdf2','#ffe7c4','#ffc561']],[20,['#2f7ee0','#6eb2f2','#bfe2ff','#fff1c0','#8cc8ff','#d8efff','#6ec1ff']],
-  [50,['#2873da','#5ea8ef','#b2dbff','#fffbe2','#7cbcff','#cde9ff','#79c4f4']]];
-const OVC=['#7c8796','#98a3b1','#c0c8d2','#d9dee5','#aab4c0','#d0d6de','#c7d0dc'];
-const lum=h=>{const c=hx(h);return (.2126*c[0]+.7152*c[1]+.0722*c[2])/255};
-function skyPal(el,rising){let i=SKYK.findIndex(k=>el<k[0]);if(i<0)i=SKYK.length;let p;
-  if(i===0)p=SKYK[0][1];else if(i===SKYK.length)p=SKYK[i-1][1];else{const a=SKYK[i-1],b=SKYK[i];p=mix(a[1],b[1],(el-a[0])/(b[0]-a[0]))}
-  if(!rising&&el>-8&&el<8)p=mix(p,p.map((c,j)=>j>=2&&j!==4?mix([c],['#ff7a45'],.18)[0]:c),1-Math.abs(el)/8);   /* sunsets run warmer than sunrises */
-  return p}
 /* ---------- keeping every card distinct from the sky behind it ----------
    The cards float with no rims, so what separates a card from the page is only its tone. For each card this measures
    the lightness (CIE L*, the scale the eye perceives as even steps) of the card and of the sky right behind it, and if
@@ -103,20 +82,7 @@ function sepCards(){const P=WX.pal;if(!P)return;const K=skyCanvas(),sc=K.W/inner
     out.push((c.id||'?')+' '+Math.round(Lc)+'/'+Math.round(Lb)+(tone?' → '+tone:''))});
   D['card separation']=out.join(' · ')}
 function skyBg(at){
-  const now=at||new Date(),s=sunPos(now),s2=sunPos(new Date(now.getTime()+6e5)),rising=s2.el>s.el,k=WX.kind;
-  let pal=skyPal(s.el,rising);
-  const cc=IS.W&&IS.W.cc!=null?IS.W.cc/100:(k==='cloud'||k==='fog'||k==='rain'||k==='storm'?.9:k==='part'?.45:.1);
-  let cl=Math.max(0,cc-.15)/.85;if(k==='rain'||k==='fog')cl=Math.max(cl,.85);if(k==='storm')cl=1;
-  if(cl>0){const L=Math.max(.05,Math.min(1,lum(pal[1])*1.25)),grey=OVC.map(c=>mix([c],['#000000'],1-L)[0]);
-    if(s.el<-6)grey[2]=mix([grey[2]],['#3b2a22'],.55)[0],grey[5]=mix([grey[5]],['#4a3424'],.5)[0];   /* city glow under night cloud */
-    pal=mix(pal,grey,cl*.88)}
-  if(k==='rain'||k==='storm')pal=mix(pal,pal.map(()=>'#05070c'),k==='storm'?.35:.18);
-  document.documentElement.classList.toggle('warm',s.el>-6&&s.el<12&&cl<.6);   /* golden hour: the clock-tile wordmark goes white */
-  WX.pal=pal;const st=document.documentElement.style;['b1','b2','b3','o1','o2','o3','glow'].forEach((x,j)=>st.setProperty('--'+x,pal[j]));
-  const sx=50+Math.sin(s.az*Math.PI/180)*46,sy=s.el<0?100+Math.min(12,-s.el):100-Math.min(1,s.el/60)*104;
-  st.setProperty('--sx',sx.toFixed(1)+'%');st.setProperty('--sy',sy.toFixed(1)+'%');
-  st.setProperty('--sun',(Math.max(0,Math.min(1,(s.el+10)/14))*(1-cl*.75)).toFixed(2));                 /* how strong the sun glow is (fades out in deep twilight) */
-  st.setProperty('--stars',(Math.max(0,Math.min(1,(-s.el-5)/8))*(1-cl*.92)).toFixed(2));
+  const S=skyNow(at||new Date(),IS.W&&IS.W.cc!=null?IS.W.cc:BOOT.cc,IS.W?WX.kind:BOOT.kind||WX.kind);WX.pal=S.pal;skySet(S);const s=S,pal=S.pal,cl=S.cl;
   document.querySelector('meta[name=theme-color]').content=pal[1];
   D.sky='sun '+s.el.toFixed(1)+'° · '+Math.round(s.az)+'° · cloud '+Math.round(cl*100)+'%';
   setTimeout(()=>safe('Card separation',sepCards),60);

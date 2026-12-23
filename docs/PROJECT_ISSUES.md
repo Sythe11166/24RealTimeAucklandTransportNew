@@ -124,3 +124,8 @@ Test defect: guard, leave_now, bo1 and atmock ran with the away screen up. They 
 Defect, depends on the time of day. The day becomes the weekday when the row is too long; the opponent steps aside whole after that. `vpages.py fav1`.
 ## ISS-084 · Black logos vanished on the dark cards (fixed 23 Dec 2026)
 Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two causes in the data loop: only logos that were almost entirely black were turned light (100 Thieves and ELEVATE are part black), and a logo reaching the edges of its picture was taken for one with its own backdrop and skipped (Karmine Corp, ZETA DIVISION, Gentle Mates). `scripts/logoclean.mjs` now judges each dark part by what it touches. Test `logo_test.mjs`. Follow-up the same evening: the first version read Sentinels' square (faint see-through rim) as an ordinary logo; caught in the live files, now measured just inside the edge.
+
+## ISS-085 · Start-up hid slow loading behind a scene (fixed 23 Dec 2026)
+- Found: a dark sunrise with the wordmark even at 11am, 2 to 2.8 s, then a cross-fade with both pictures visible. Buses were only asked for at 3.1 s, the stack at 2.5 s and news at 4.5 s, so cards changed again just after the reveal.
+- Fixed: `js/boot.js` draws the real sky and time first; every feed is asked for at once; the reveal waits for them (0.9 to 3 s).
+- Found while testing: a news photo that fails held the page for the full 3 s (now a limit of 1.7 s); at night the cards flashed through as the night screen faded in, with two clocks on top of each other (now black, then the night screen).
