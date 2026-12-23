@@ -26,7 +26,7 @@ async function gbLoad(force){if(!gbOn())return;
   if(!force&&(document.hidden||(typeof DM!=='undefined'&&DM.on)||(typeof awayNow==='function'&&awayNow())||Date.now()-GB.t<GBMS))return;GB.t=Date.now();
   try{const r=await fetch(gbUrl()+'?k='+encodeURIComponent(String(LS.g('gbk','')).trim()),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
     if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j||j.ok!==true)throw new Error(j&&j.e==='key'?'the key does not match':'refused');
-    const first=!GB.at;GB.mail=gbMail(j.mail);GB.cal=gbCal(j.cal);GB.at=Date.now();GB.err=j.mailErr||j.calErr?'could not read '+(j.mailErr||j.calErr):'';
+    const first=!GB.at;GB.mail=gbMail(j.mail);GB.cal=gbCal(j.cal);safe('Calendar',evNote);GB.at=Date.now();GB.err=j.mailErr||j.calErr?'could not read '+(j.mailErr||j.calErr):'';
     if(first&&GB.mail)GB.seen=Math.max(0,...GB.mail.m.map(x=>x.t));   /* what was already there when the page loaded is not "new" */
     if(SRC.google)srcOk('google');D.google=(GB.mail?GB.mail.n+' unread':'no mail')+' · '+(GB.cal?GB.cal.ev.length+' events':'no calendar');
     safe('Smart stack',tmRenderTx)}
@@ -104,13 +104,13 @@ function mailPage(k){if(!k)return '';stBg('#fffffffa','#fbfcfefa');const txt=LS.
     '<span class="mlk"><b class="mln'+(n.length>2?' w3':'')+'" data-rk="mn">'+n+'</b><small>unread</small></span></div>'+
     '<div class="mlr">'+k.m.map(msg).join('')+'</div></div>'}
 /* ---------- the stack: what shows, in what order, and when one comes forward ---------- */
-function stX(){const X={};if(pgOn('tmo','hol')){const h=holInfo();if(h)X.hol={t:'hol',s:h.d+'|'+h.n+'|'+h.run+'|'+(h.br?h.br.tot:0)}}
+function stX(){const X=smX();if(pgOn('tmo','hol')){const h=holInfo();if(h)X.hol={t:'hol',s:h.d+'|'+h.n+'|'+h.run+'|'+(h.br?h.br.tot:0)}}
   if(gbOn()){if(pgOn('tmo','cal')){const k=calInfo();if(k){X.cal={t:'cal',s:k.lead.id+'|'+k.lead.s+'|'+k.mins+'|'+k.td.length+'|'+k.tm.length+'|'+Math.floor(Date.now()/6e4)};X.calSoon=k.soon}}
     if(pgOn('tmo','mail')){const k=mailInfo();if(k)X.mail={t:'mail',s:k.n+'|'+(k.more?1:0)+'|'+k.m.map(x=>x.id+x.t).join(',')+'|'+LS.g('mailTxt','1')+'|'+Math.floor(Date.now()/6e5)}}}
   return X}
 /* the one moment worth jumping to, at most one at a time; each is shown that way once */
-function stUrgent(){const X=stX();if(X.calSoon){const k=calInfo();return{t:'cal',k:'cal|'+k.lead.id+'|'+k.lead.s,hold:3e4}}
-  const m=X.mail&&mailInfo();if(m&&m.fresh)return{t:'mail',k:'mail|'+m.m[0].id+'|'+m.m[0].t,hold:2e4};
+function stUrgent(){const X=stX(),u=smUrgent();if(u&&u.t==='wsh')return u;if(X.calSoon){const k=calInfo();return{t:'cal',k:'cal|'+k.lead.id+'|'+k.lead.s,hold:3e4}}
+  if(u)return u;const m=X.mail&&mailInfo();if(m&&m.fresh)return{t:'mail',k:'mail|'+m.m[0].id+'|'+m.m[0].t,hold:2e4};
   const h=X.hol&&holInfo();if(h&&h.n<=1&&nowMin()>=420)return{t:'hol',k:'hol|'+h.d+'|'+F5.format(new Date()),hold:2e4};return null}
 const STF={};
 function stFocus(it){if(it.length<2)return null;const u=stUrgent();if(!u||STF[u.k])return null;const i=it.findIndex(x=>x.t===u.t);if(i<0)return null;
@@ -122,7 +122,7 @@ function wordFit(el){if(!el||!el.isConnected)return;el.style.fontSize='';if(el.d
   const cs=getComputedStyle(el),two=el.classList.contains('wf2')&&cs.whiteSpace!=='nowrap',lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.3,
     over=()=>two?el.scrollHeight>lh*2+2:el.scrollWidth>el.clientWidth+1;
   if(!over())return;const W=el.dataset.full.split(' ');
-  while(W.length>1&&over()){W.pop();el.textContent=W.join(' ').replace(/[,:;\-–|·]+$/,'')}
+  while(W.length>1&&over()){W.pop();while(W.length>1&&/^(a|an|the|and|or|of|for|at|to|in|on|by|with|from|until|then|during|after|before|[&·|–-])$/i.test(W[W.length-1]))W.pop();el.textContent=W.join(' ').replace(/[,:;\-–|·]+$/,'')}   /* never left hanging on "for" or "the" */
   if(el.scrollWidth>el.clientWidth+1){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(15,fs*.82)+'px';if(el.scrollWidth>el.clientWidth+1)el.textContent=''}}
 function stxFit(){const c=document.querySelector('#tmo .fi:not(.out) .stc.hol,#tmo .fi:not(.out) .stc.cal,#tmo .fi:not(.out) .stc.mail');if(!c)return;
   c.querySelectorAll('.wf').forEach(wordFit);

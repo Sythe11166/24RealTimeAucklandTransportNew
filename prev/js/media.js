@@ -176,14 +176,14 @@ async function rsSync(){
 /* ---------- the four sounds: Leave, Heads-up, Done (made here: soft low-mid notes, no files) and Rain ----------
    Cues never play in quiet hours (the night screen's hours, or while it's up); each has a visual twin (a short note on screen). */
 const SNDV={'0':.06,'1':.11,'2':.18,'3':.28};
-const SFX={leave:[[349.2,0],[440,.24]],head:[[440,0],[349.2,.26]],done:[[523.3,0]]};
+const SFX={leave:[[349.2,0],[440,.24]],head:[[440,0],[349.2,.26]],wash:[[523.3,0],[659.3,.2],[784,.4]]};
 function quietNow(){const a=LS.g('dimOn0',LS.g('dimOn','22:00'))||'22:00',b=LS.g('dimOff','05:30')||'05:30';return inWin(a,b)||(DM.on&&!$('nite').classList.contains('away'))}
 async function sfx(kind,test){try{
   if(!SFX[kind]||(!test&&quietNow()))return false;const c=rsCtx();if(!c)return false;
   if(c.state!=='running'){try{await c.resume()}catch(e){}}if(c.state!=='running'){RS.lock=true;return false}
-  const t=c.currentTime+.03,out=c.createGain(),lp=c.createBiquadFilter();out.gain.value=(SNDV[LS.g('sndVol','1')]||.11)*(kind==='done'?.6:1);
+  const t=c.currentTime+.03,out=c.createGain(),lp=c.createBiquadFilter();out.gain.value=SNDV[LS.g('sndVol','1')]||.11;
   lp.type='lowpass';lp.frequency.value=1500;lp.Q.value=.5;lp.connect(out);out.connect(c.destination);
-  for(const [f,d] of SFX[kind]){const o=c.createOscillator(),g=c.createGain(),len=kind==='done'?.11:.34;o.type='triangle';o.frequency.value=f;
+  for(const [f,d] of SFX[kind]){const o=c.createOscillator(),g=c.createGain(),len=.34;o.type='triangle';o.frequency.value=f;
     g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(1,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+len);o.connect(g);g.connect(lp);o.start(t+d);o.stop(t+d+len+.05)}
   D['last sound']=kind+' at '+hmt(Date.now()/1000);setTimeout(()=>{if(!RS.src&&c.state==='running')c.suspend().catch(()=>{})},1500);return true}catch(e){return false}}
 /* the visual twin: a small note at the top of the screen (or the night screen) for a few seconds */
