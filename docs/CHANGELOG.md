@@ -2,7 +2,7 @@
 
 Every change to GlanceOS, newest first. One line per release, taken from the pull requests (the number in brackets opens the detail on GitHub). A new release adds its line here in the same change.
 
-## 24 December 2026 · A year on its own
+## 24 December 2026 · A year on its own (#214)
 
 - **Days are counted on the calendar.** On the nights the clocks change, "tomorrow" could be the wrong day and tomorrow's times an hour out. Fixed everywhere (ISS-095).
 - **Bins follow the council's holiday rule:** a day later on or after a public holiday that week. Exceptions live in `glanceos.json` (28 December 2026 is one).
