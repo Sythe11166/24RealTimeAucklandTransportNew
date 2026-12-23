@@ -1528,8 +1528,8 @@ main[data-fv=bus] #bus[data-why],main[data-fv=bus] #bus[data-why=alert],main[dat
 .t-off .wbhd>small{color:#0B1426;font-weight:700;overflow:hidden}.t-off .wbrow em{font:600 max(15px,min(5cqh,2.2cqw))/1 var(--ft);font-style:normal;color:#0A6CA6;white-space:nowrap}
 /* next buses: neat rows like a Reminders list, each with how much later it is */
 .t-then{background:#F1F4F9}
-.wbnx{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:min(1.2cqh,.5cqw);min-height:0;margin-top:min(1cqh,.5cqw)}
-.wbnr{display:flex;align-items:center;gap:.5em;min-width:0;overflow:hidden}
+.wbnx{flex:1;min-width:0;max-width:100%;display:flex;flex-direction:column;justify-content:space-evenly;gap:min(1.2cqh,.5cqw);min-height:0;margin-top:min(1cqh,.5cqw)}
+.wbnr{display:flex;align-items:center;gap:.5em;min-width:0;max-width:100%;overflow:hidden}
 .wbnr b{font:600 max(19px,min(7.6cqh,3.3cqw))/1 var(--fd);font-variant-numeric:tabular-nums;white-space:nowrap}.wbnr b i{font-size:max(15px,.6em);font-style:normal}
 .wbnr em{margin-left:auto;font:600 15px/1 var(--ft);font-style:normal;color:#5B6472;white-space:nowrap}
 /* weather tiles = the small Apple-style weather widget with its own sky */

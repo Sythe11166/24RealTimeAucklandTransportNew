@@ -70,6 +70,7 @@ async def main():
         await ctx.add_init_script("(()=>{const off=%d-Date.now(),R=Date;class F extends R{constructor(...a){a.length?super(...a):super(R.now()+off)}static now(){return R.now()+off}};window.Date=F})();"%ms+init)
         def mk(body):
           async def route(r):
+            if '/fonts/' in r.request.url and os.environ.get('SLOWFONTS'): await asyncio.sleep(9.9)   # a font that comes after the card was fitted
             if 'open-meteo' in r.request.url: return await r.fulfill(body=body,content_type='application/json')
             return await AT.route(r)
           return route

@@ -85,8 +85,9 @@ function wbFit(){document.querySelectorAll('.wb').forEach(w=>{if(!w.offsetParent
   if(L.scrollHeight>L.clientHeight+1)L.querySelectorAll('.opt').forEach(o=>hide(o,true));
   const lay=()=>{const V=T.filter(t=>!t.hasAttribute('hidden'));g.dataset.n=V.length;V.forEach((t,i)=>t.classList.toggle('wide',V.length===3&&i===2));return V};
   const over=e=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1;
-  /* a row whose last part sits past its end. Measured, because Safari's engine doesn't count it in scrollWidth (24 Dec 2026) */
-  const spill=p=>{if(p.scrollWidth>p.clientWidth+1)return true;const R=p.getBoundingClientRect().right+.6;return [...p.children].some(c=>c.offsetWidth&&c.getBoundingClientRect().right>R)};
+  /* a row whose last part sits past its end, or past the tile's own padding when the whole row grew. Measured, because Safari's engine
+     doesn't always count it in scrollWidth (24 Dec 2026) */
+  const spill=p=>{if(p.scrollWidth>p.clientWidth+1)return true;const t=p.closest('.wbt'),R=Math.min(p.getBoundingClientRect().right,t.getBoundingClientRect().right-(parseFloat(getComputedStyle(t).paddingRight)||0))+.6;return [...p.children].some(c=>c.offsetWidth&&c.getBoundingClientRect().right>R)};
   const bad=t=>over(t)||[...t.querySelectorAll('.wbnr,.wbhd,.wbrow,.wbft')].some(e=>e.offsetWidth&&spill(e))||[...t.querySelectorAll('.wbrow,.wbts,.wbhd,.wbnr,.wbrg,.wbft,.wbfd,.wbbh,small,em,.wbbn>span,.wbol,.wbor,.wbos>span,.wbsign,.wf')].some(e=>!e.hasAttribute('hidden')&&e.scrollWidth>e.clientWidth+1)||[...t.querySelectorAll('.wbol')].some(e=>e.scrollHeight>e.clientHeight+1);
   let V=lay();
   for(let n=0;n<10;n++){V.forEach(t=>t.querySelectorAll('.wf').forEach(e=>typeof wordFit==='function'&&wordFit(e)));const B=V.filter(bad);if(!B.length)break;
