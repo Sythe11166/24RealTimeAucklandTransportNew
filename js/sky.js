@@ -12,14 +12,13 @@ function sunCalc(){
     return Math.round((((((T-lh)%24)+24)%24)*60+off)%1440);};
   return [f(true),f(false)];
 }
-function secBar(s){if(ECO)return;const b=$('tsb');b.style.transition='none';b.style.transform='scaleX('+(s/60)+')';void b.offsetWidth;b.style.transition='transform '+(60-s)+'s linear';b.style.transform='scaleX(1)'}
 function tick(){
   const p=aklParts();
   safe('Clock',()=>{roll($('th'),p.hour);roll($('tn'),p.minute);$('ap').textContent=p.dayPeriod||''});
   safe('Date',()=>{const day=Math.floor(Date.UTC(+p.year,+p.month-1,+p.day)/864e5);
     if(day!==qDay){qDay=day;{const d=new Date(),o={timeZone:TZ};setTimeout(()=>safe('Clock fit',clkFit),50);$('dt').innerHTML='<b>'+esc(d.toLocaleDateString('en-NZ',{...o,weekday:'long'}))+'</b><span>'+esc(d.toLocaleDateString('en-NZ',{...o,day:'numeric',month:'long'}))+'</span>'}[SR,SS]=sunCalc()}});
   safe('Valorant',()=>{if(TK.exp&&Date.now()>TK.exp)valRender()});
-  safe('Clock',()=>secBar(+p.second));safe('Stocks',mkt);safe('Quote',quote);safe('Sky',skyBg);safe('Countdowns',tickCountdowns);
+  safe('Stocks',mkt);safe('Quote',quote);safe('Sky',skyBg);safe('Countdowns',tickCountdowns);
   safe('Island',()=>{ilRefresh('s');ilRefresh('l')});
 }
 function schedTick(){const d=new Date();setTimeout(()=>{safe('Clock',tick);safe('Alerts',minuteChecks);schedTick()},60000-(d.getSeconds()*1000+d.getMilliseconds())+40)}
@@ -46,7 +45,6 @@ function skyCanvas(){const P=WX.pal,W=64,H=Math.round(64*innerHeight/innerWidth)
     r.addColorStop(0,'rgba('+c+','+a+')');r.addColorStop(stop,'rgba('+c+',0)');x.fillStyle=r;x.fillRect(-rx*2,-rx*2,rx*4,rx*4);x.restore()};
   const sx=num('--sx')/100||.8,sy=num('--sy')/100||.9;
   rad(sx*W,sy*H,.58*W,.52*H,P[3],num('--sun'),.72);rad((1-sx)*W,.82*H,.6*W,.4*H,P[4],.7,.7);rad(.5*W,1.06*H,.9*W,.38*H,P[5],1,.72);
-  const gl=document.querySelector('.glow');if(gl&&getComputedStyle(gl).display!=='none'){const q=gl.getBoundingClientRect(),k=W/innerWidth;rad((q.left+q.width/2)*k,(q.top+q.height/2)*k,q.width/2*k,q.height/2*k,P[6],.62,.62)}
   return {x,W,H}}
 function sepCards(){const P=WX.pal;if(!P)return;const K=skyCanvas(),sc=K.W/innerWidth;
   const avg=r=>{const x0=Math.max(0,Math.floor(r.left*sc)),y0=Math.max(0,Math.floor(r.top*sc)),w=Math.max(1,Math.min(K.W-x0,Math.ceil(r.width*sc))),h=Math.max(1,Math.min(K.H-y0,Math.ceil(r.height*sc)));

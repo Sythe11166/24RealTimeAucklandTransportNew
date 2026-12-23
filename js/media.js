@@ -83,13 +83,17 @@ function niteSky(){
   $('nfx').innerHTML=h;
   $('nmoon').innerHTML=night&&(k==='sun'||k==='part')?G.moon(moonInfo().f):'';
 }
-function setDim(v){if(!v)$('nite').classList.remove('away');
-  if(v===DM.on)return;DM.on=v;clearTimeout(setDim.t);
+function setDim(v){
+  if(v===DM.on)return;const wake=!v&&document.body.classList.contains('nite')&&!document.hidden&&!REDUCE&&!$('dlg').open;DM.on=v;clearTimeout(setDim.t);
   if(v){niteRender();niteSky();$('nite').classList.add('on');
     /* 2-hour sleep timer for rain (picture and sound), counted from when the night started, so peeking at the widgets doesn't restart it */
     if(!DM.n0&&!$('nite').classList.contains('away')){DM.n0=Date.now();dmSave()}rsTimer();
     setDim.t=setTimeout(()=>{if(DM.on)document.body.classList.add('nite')},1700)}
-  else{document.body.classList.remove('nite');$('nite').classList.remove('on');ilRefreshAll();later(buses,600);later(()=>stocks(),1800);later(valData,3200);later(news,4400)}
+  else{document.body.classList.remove('nite');$('nite').classList.remove('on');
+    if(wake){document.documentElement.classList.add('waking');safe('Sky',skyBg);safe('Layout',dpApply);safe('Now',nowApply);safe('Tiles',tlAll);if(cfg().at&&cfg().stop)safe('Bus card',busDraw);refitAll();if($('tclk').offsetParent)safe('Wake',wakeGo);else document.documentElement.classList.remove('waking')}
+    else ilRefreshAll();
+    setDim.t=setTimeout(()=>{if(!DM.on)$('nite').classList.remove('away')},wake?900:1700);   /* it keeps its own colours until it has gone (it used to flash black) */
+    later(buses,300);later(()=>stocks(),1000);later(()=>{ytLoad();gbLoad()},1400);later(valData,1800);later(news,2600)}   /* the answers land once the cards are still */
   fxStart();safe('Rain sound',rsSync);
 }
 /* ---------- rain sound: real recordings (data/rain-<type>.m4a, public domain) looped without gaps through Web Audio.
@@ -229,11 +233,11 @@ const homeDay=()=>{const d=F5.format(new Date()),t=LS.g('leaveTo','');return LS.
 function awayNow(){if(LS.g('away','1')!=='1'||homeDay()||RS.src)return false;const dow=nowDow();if(dow<1||dow>5)return false;
   return inWin(LS.g('cmOff','09:00'),LS.g('awayEnd','16:30'))}
 function dimCalc(){
-  const aw=awayNow();$('nite').classList.toggle('away',aw);if(aw){setDim(Date.now()>DM.awake);return}
+  const aw=awayNow(),dim=v=>{if(v)$('nite').classList.remove('away');setDim(v)};if(aw){$('nite').classList.add('away');setDim(Date.now()>DM.awake);return}
   const a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
-  if(!a||!b){DM.n0=0;setDim((DM.force||0)>Date.now()&&Date.now()>DM.awake);return}
+  if(!a||!b){DM.n0=0;dim((DM.force||0)>Date.now()&&Date.now()>DM.awake);return}
   if(!inWin(a,b)){if(DM.inw){DM.n0=0;DM.end=0;RS.force=null;LS.s('nightT','')}DM.inw=0}else DM.inw=1                /* a new night: your stop/start choice from last night is forgotten */                                  /* a new night starts the 2-hour rain timer afresh */
-  setDim((inWin(a,b)||(DM.force||0)>Date.now())&&Date.now()>DM.awake);   /* the phone can also put the night screen up early (for up to 8 hours) */
+  dim((inWin(a,b)||(DM.force||0)>Date.now())&&Date.now()>DM.awake);   /* the phone can also put the night screen up early (for up to 8 hours) */
 }
 /* a touch opens the widgets for 45 s (and keeps them open while you keep touching), then the night screen returns */
 addEventListener('pointerdown',e=>{
