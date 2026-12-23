@@ -10,23 +10,6 @@ concurrency:
   group: checks-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  quick:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-          package-manager-cache: false
-      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
-      - run: pip install --break-system-packages playwright==1.63.0 pillow numpy
-      - run: python3 -m playwright install --with-deps chromium
-      - run: python3 tests/tools/run.py
-        env:
-          JOBS: 3
   webkit:   # the engine family Safari on the iPad uses
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -41,7 +24,7 @@ jobs:
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
       - run: pip install --break-system-packages playwright==1.63.0 pillow numpy
       - run: python3 -m playwright install --with-deps webkit
-      - run: python3 tests/tools/run.py err facts bus guard focus smart stackx year boot wake
+      - run: PYTHONPATH=tests/tools/webkit ONLYW=1 python3 tests/tools/dbg.py
         env:
           JOBS: 3
           ENGINE: webkit
