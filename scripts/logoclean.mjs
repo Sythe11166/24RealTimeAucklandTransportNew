@@ -47,8 +47,12 @@ export function cleanLogo(src, w, h) {
   const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.02);
   const box = { left: Math.max(0, x0 - pad), top: Math.max(0, y0 - pad) };
   box.width = Math.min(w, x1 + pad + 1) - box.left; box.height = Math.min(h, y1 + pad + 1) - box.top;
-  // plate: a picture on its own solid square (Sentinels). A logo that only happens to reach the edges isn't one
-  return { data: d, box, removed, plate: !removed && opaque / edge > 0.85 };
+  // plate: a picture on its own solid square (Sentinels): fills its file and is solid all the way round, looking 3% inside the trimmed edge, because such files
+  // often have a faint see-through rim. A logo that only happens to reach the edges isn't one
+  const m = Math.max(2, Math.round(Math.min(x1 - x0, y1 - y0) * 0.03)); let ring = 0, solid = 0;
+  const look = (x, y) => { ring++; if (d[at(x, y) + 3] > 230) solid++; };
+  if (x1 - x0 > 4 * m && y1 - y0 > 4 * m) { for (let x = x0 + m; x <= x1 - m; x++) { look(x, y0 + m); look(x, y1 - m); } for (let y = y0 + m; y <= y1 - m; y++) { look(x0 + m, y); look(x1 - m, y); } }
+  return { data: d, box, removed, plate: !removed && box.width >= w * 0.98 && box.height >= h * 0.98 && solid / Math.max(1, ring) > 0.93 };
 }
 
 // Make a cleaned logo read on the dark card, with nothing added behind it (owner, 23 Dec 2026: 100 Thieves' black "100" vanished, and no

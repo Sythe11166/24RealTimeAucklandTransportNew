@@ -23,4 +23,6 @@ const need = (ok, w) => { if (!ok) bad.push(w); };
 { const d = img(); rect(d, 20, 40, 100, 80, NAVY); const p = at(run(d).d, 60, 60); need(contrast(lumOf(...p)) > 2.6 && p[2] > p[0] + 60, 'navy alone not lifted, or not blue any more'); }
 { const d = img(); rect(d, 20, 20, 100, 100, GOLD); rect(d, 24, 24, 96, 96, NAVY); need(at(run(d).d, 60, 60).join() === '13,40,112,255', 'framed navy lost its exact colour'); }
 { const d = img(); rect(d, 0, 0, 120, 120, [207, 0, 55]); rect(d, 40, 40, 80, 80, BLK); for (let x = 0; x < 120; x++) for (const y of [0, 119]) d.set([(x * 7) % 256, (x * 13) % 256, 60, 255], (y * W + x) * 4); need(run(d).plate && at(run(d).d, 60, 60)[0] < 40, 'a logo on its own square was changed'); }
+{ const d = img(); rect(d, 0, 0, 120, 120, [207, 0, 55]); rect(d, 40, 40, 80, 80, BLK); for (let k = 0; k < 120; k++) for (const i of [k, 119 * W + k, k * W, k * W + 119]) d[i * 4 + 3] = 120;   // Sentinels: a square with a faint rim
+  for (let y = 45; y < 75; y++) for (let x = 45; x < 75; x++) d[(y * W + x) * 4 + 3] = 0; need(run(d).plate, 'a square with a faint rim not seen as one'); }
 console.log(bad.length ? 'logos FAILED\n' + bad.join('\n') : 'logos ok');
