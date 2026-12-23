@@ -20,11 +20,14 @@ ALERT="IS.alerts=[{h:'Detour: Routes 22N, 22R, 24B and 24R detoured via Ponsonby
 CASES={
  'wake':[('base',''),('long',LONGSTOP+LONGOFF+LONGHEAD),('alert',ALERT),('alertlong',ALERT+LONGSTOP+LONGOFF+LONGHEAD),
    ('late',"(IS.busAll||[]).forEach(b=>{b.late=1260});"),('nonext',"IS.busAll=(IS.busAll||[]).slice(0,1);"),
-   ('later',"(IS.busAll||[]).forEach(b=>{b.mins+=40;b.exp+=2400});"),('nobus',"IS.busAll=[];"),('nooff',"OFF.rows={};"),('nowx',"IS.W=null;")],
+   ('later',"(IS.busAll||[]).forEach(b=>{b.mins+=40;b.exp+=2400});"),('nobus',"IS.busAll=[];"),('nooff',"OFF.rows={};"),('nowx',"IS.W=null;"),
+   ('jacket',"IS.W.kind='part';IS.W.hx.forEach(x=>x.p=x.hr===16&&x.d===F5.format(new Date())?80:5);"),
+   ('eventfirst',"LS.s('gbu','https://script.google.com/macros/s/AKfycbTESTtestTESTtestTESTtest1234/exec');LS.s('gbk','k'.repeat(32));GB.at=Date.now();GB.cal={ev:[{id:'e',t:'Breakfast with the regional leadership group',s:Date.now()+25*6e4,e:Date.now()+85*6e4,ad:false,loc:'',c:''}]};")],
  'alert':[('base',''),('long',LONGSTOP+LONGOFF+LONGHEAD)],
  'home':[('base',''),('binsonly',"IS.W.hx.forEach(x=>x.p=5);"),('raining',"IS.W.hx.forEach((x,i)=>x.p=i<5?90:5);"),
    ('allnight',"IS.W.hx.forEach(x=>x.p=90);"),('nobins',"LS.s('binDay','-1');"),('washing',"LS.s('washMode','auto');")],
- 'wind':[('base',''),('nobins',"LS.s('binDay','-1');"),('longhead',"NOW.tom&&(NOW.tom.b.head='New Lynn To Wynyard Quarter Via Sandringham Road');"+LONGSTOP),('nonext',"NOW.tom&&(NOW.tom.n=null);")]}
+ 'wind':[('base',''),('nobins',"LS.s('binDay','-1');"),('longhead',"NOW.tom&&(NOW.tom.b.head='New Lynn To Wynyard Quarter Via Sandringham Road');"+LONGSTOP),('nonext',"NOW.tom&&(NOW.tom.n=null);"),
+   ('early',"GB.at=Date.now();{const d0=smDay0(nowTomDate()),t=NOW.tom;t.R.forEach(r=>r.ar=r.m+30);t.b.ar=t.b.m+30;const s=t.b.ar-9;GB.cal={ev:[{id:'e',t:'Breakfast with the regional leadership group',s:d0+s*6e4,e:d0+(s+60)*6e4,ad:false,loc:'',c:''}]}};")]}
 AUDIT=r"""()=>{const w=document.querySelector('main[data-fv] .nfv .wb');if(!w||!w.offsetParent)return {err:'no focus card'};
  const P=[],card=w.closest('section').getBoundingClientRect(),T=[...w.querySelectorAll('.wbg>.wbt')].filter(t=>!t.hidden),cand=w.querySelectorAll('.wbg>.wbt').length;
  const inside=(r,c)=>r.left>=c.left-1&&r.right<=c.right+1&&r.top>=c.top-1&&r.bottom<=c.bottom+1;

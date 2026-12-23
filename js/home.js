@@ -202,7 +202,7 @@ function stTx(a,b){RT.tmo.dir=a&&b&&a.t==='sp'&&b.t!=='sp'?-1:1;   /* music come
   if(a.t==='rte')return a.s===b.s?'':'board';                       /* the next alert: the words turn like a departure board */
   if(a.t==='sp')return a.id===b.id?'':'song';return ''}
 /* a new page is measured once, before it moves */
-function stFit(it){if(it.t==='yt')ytFit();else if(it.t==='rte')rteFit();else if(it.t==='sp')spdFit();else if(it.t==='hol'||it.t==='cal'||it.t==='mail')stxFit()}
+function stFit(it){if(it.t==='yt')ytFit();else if(it.t==='rte')rteFit();else if(it.t==='sp')spdFit();else if(it.t==='hol'||it.t==='cal'||it.t==='mail')stxFit();else if(it.t==='wsh'||it.t==='clash'||it.t==='tom')smFit()}
 function stPrep(it){if(!it||it.t!=='yt')return true;const v=ytBy(it.id);return !v||(picReady(v.av),picReady(v.th))}
 /* ---------- Smart stack: the slot under the bus card ----------
    Music that's playing (Spotify, any device) comes first. In the morning commute the bus card takes the slot.
@@ -210,12 +210,13 @@ function stPrep(it){if(!it||it.t!=='yt')return true;const v=ytBy(it.id);return !
    Nothing useful: the bus card takes the slot. */
 const STK={on:''};
 function stItems(){const m=$('app'),dp=m&&m.dataset.dp,X=typeof stX==='function'?stX():{};
-  /* music keeps the slot to itself, except for an event starting in the next 15 minutes (20 Dec 2026) */
-  if(SP.now&&pgOn('tmo','sp'))return[{t:'sp',id:SP.now.id,s:SP.now.id+'|'+SP.now.sh+SP.now.rp+SP.now.dev}].concat(X.calSoon?[X.cal]:[]);
+  /* music keeps the slot to itself, except for a wash that's running, an event in the next 15 minutes or a clash in the next hour */
+  if(SP.now&&pgOn('tmo','sp'))return[{t:'sp',id:SP.now.id,s:SP.now.id+'|'+SP.now.sh+SP.now.rp+SP.now.dev}].concat(X.wsh?[X.wsh]:[],X.calSoon?[X.cal]:[],X.clashSoon?[X.clash]:[]);
   if(dp==='am')return[];const it=[];
-  if(X.calSoon)it.push(X.cal);   /* an event about to start goes first */
-  const b=pgOn('tmo','bin')&&!(typeof NOW!=='undefined'&&NOW.bins)&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
-  const w=pgOn('tmo','wash')&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
+  if(X.wsh)it.push(X.wsh);if(X.calSoon)it.push(X.cal);   /* a wash you started, then an event about to start, go first */
+  if(X.clash)it.push(X.clash);if(X.tom)it.push(X.tom);
+  const b=pgOn('tmo','bin')&&!(typeof NOW!=='undefined'&&NOW.bins)&&!X.tomBins&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
+  const w=pgOn('tmo','wash')&&!X.wsh&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
   /* network watch: a timetable change or planned disruption on your routes in the next week */
   const nt=pgOn('tmo','net')&&typeof netItems==='function'?netItems():[];nt.slice(0,3).forEach(x=>it.push({t:'rte',id:x.k+'|'+(x.r||'')+'|'+(x.t||x.ti)+'|'+(x.w||x.n||''),s:JSON.stringify(x)}));
   /* new videos: one page per video (the newest three this week), so the stack really pages through them */
@@ -244,7 +245,7 @@ function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k
 const tmRenderTx=()=>{const was=$('app').dataset.st||'';const k=stItems().map(x=>x.t).join(',');if(!!was!==!!k)layoutTx(tmRender);else tmRender()};
 function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;delete s.dataset.fx;
   return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='rte'?rtePage(JSON.parse(it.s||'null')):it.t==='yt'?ytPage(ytBy(it.id)):
-    it.t==='hol'?holPage(holInfo()):it.t==='cal'?calPage(calInfo()):it.t==='mail'?mailPage(mailInfo()):''}
+    it.t==='hol'?holPage(holInfo()):it.t==='cal'?calPage(calInfo()):it.t==='mail'?mailPage(mailInfo()):it.t==='wsh'?wshPage(wshInfo()):it.t==='clash'?clashPage(clashInfo()):it.t==='tom'?tomPage(tomInfo()):''}
 const stBg=(a,b)=>{const s=$('tmo');s.style.setProperty('--t1',a);s.style.setProperty('--t2',b)};
 const nowDow=()=>new Date(F5.format(new Date())+'T12:00:00Z').getUTCDay();
 
@@ -394,11 +395,12 @@ function washInfo(){const W=IS.W;if(!W||!W.dd)return null;const dow=nowDow(),m=n
   const dry=x=>x.p<25&&x.hu<82;let until=null;const fut=H.filter(x=>x.hr>=hrNow);
   if(fut.length&&dry(fut[0])){const k=fut.findIndex(x=>!dry(x));until=k<0?null:fut[k].hr}
   if(m>=960)return null;return{mode:'day',s:sc,w:windW(t.w),ws:t.w,hu:t.hu,until,H:H.map(x=>({hr:x.hr,q:dry(x)?(x.hu<65?2:1):0})),hrNow}}
+const WSGO='<button type="button" class="wsgo" data-wsh="start">Start a load</button>';   /* the washing timer (smart.js) */
 const teeSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.6 3.2 4 5.4a1 1 0 0 0-.5 1.2l1 3a1 1 0 0 0 1.3.6l1.2-.5V19a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 17 19v-9.3l1.2.5a1 1 0 0 0 1.3-.6l1-3a1 1 0 0 0-.5-1.2l-4.6-2.2a3.6 3.6 0 0 1-6.8 0z"/></svg>';
 function washPage(w){if(!w)return '';const sc=w.mode==='wk'?w.best.s:w.s,lb=washLab(sc);
   const P={great:['#121a33','#1d2a52'],good:['#2f86d8','#58b4f0'],slow:['#5d6f85','#8597ad'],poor:['#2a3445','#46546a']}[lb[1]];   /* great: the same warm orange, deeper and softer so it sits with the page instead of glaring */stBg(P[0]+'f4',P[1]+'e6');
   if(w.mode==='wk'){const L=w.L;
-    return '<div class="stc wash '+lb[1]+'"><div class="sth">'+teeSvg+'Washing this weekend</div><div class="stm"><div><div class="stb">'+(w.best.s>=55?esc(w.best.n):'Indoors')+'</div><div class="sts">'+(w.best.s>=55?lb[0]+' · '+w.best.w:'No good drying days')+'</div></div>'+
+    return '<div class="stc wash '+lb[1]+'"><div class="sth">'+teeSvg+'Washing this weekend'+WSGO+'</div><div class="stm"><div><div class="stb">'+(w.best.s>=55?esc(w.best.n):'Indoors')+'</div><div class="sts">'+(w.best.s>=55?lb[0]+' · '+w.best.w:'No good drying days')+'</div></div>'+
       '<div class="wdy">'+L.map(x=>'<div class="'+(x===w.best&&x.s>=55?'on':'')+'"><i style="--h:'+Math.max(8,x.s)+'%"></i><small>'+x.n.slice(0,3)+'</small></div>').join('')+'</div></div>'+
       /* tall card: each day as its own row, so the best one reads from across the room */
       '<div class="wrows">'+L.map(x=>{const l=washLab(x.s);return '<div class="'+(x===w.best&&x.s>=55?'on ':'')+l[1]+'"><b>'+esc(x.n)+'</b><span class="wbar"><i style="width:'+Math.max(6,x.s)+'%"></i></span><em>'+l[0].replace(' drying','').replace('Not a washing day','Indoors')+'</em></div>'}).join('')+'</div></div>'}
@@ -407,9 +409,9 @@ function washPage(w){if(!w)return '';const sc=w.mode==='wk'?w.best.s:w.s,lb=wash
   let best=null;if(sc>=35){let a=null;w.H.forEach((x,i)=>{const ok=x.q>0&&x.hr>=w.hrNow;if(ok&&a==null)a=i;if((!ok||i===w.H.length-1)&&a!=null){const e=ok?i:i-1;if(!best||e-a>best[1]-best[0])best=[a,e];a=null}})}
   const bw=best?hlab(w.H[best[0]].hr)+' – '+hlab(w.H[best[1]].hr+1):'';
   const tl=sc<35?'':'<div class="wtl"><div class="wtb">'+w.H.map(x=>'<i class="q'+x.q+(x.hr<w.hrNow?' past':'')+(x.hr===w.hrNow?' now':'')+'"></i>').join('')+'</div><div class="wtt">'+w.H.map(x=>'<small>'+(x.hr%2===0?hlab(x.hr):'')+'</small>').join('')+'</div></div>';
-  return '<div class="stc wash '+lb[1]+'"><div class="sth">'+teeSvg+'Washing today'+(bw?'<span class="wbest">Best '+bw+'</span>':'')+'</div><div class="stm"><div><div class="stb">'+lb[0]+'</div><div class="sts">'+sub+'</div></div>'+
+  return '<div class="stc wash '+lb[1]+'"><div class="sth">'+teeSvg+'Washing today'+(bw?'<span class="wbest">Best '+bw+'</span>':'')+WSGO+'</div><div class="stm"><div><div class="stb">'+lb[0]+'</div><div class="sts">'+sub+'</div></div>'+
     (sc<35?'':'<div class="whr">'+w.H.map(x=>'<i class="q'+x.q+(x.hr<w.hrNow?' past':'')+'"></i>').join('')+'<small>8am</small><small>5pm</small></div>')+'</div>'+tl+
-    '<div class="wchs"><span>'+(w.ws!=null?w.ws+' km/h · '+w.w:w.w)+'</span>'+(w.hu!=null?'<span>Humidity '+w.hu+'%</span>':'')+'</div></div>'}
+    '<div class="wchs">'+(w.ws!=null?'<span>'+w.ws+' km/h</span>':'')+(w.hu!=null?'<span>Humidity '+w.hu+'%</span>':'')+WSGO+'</div></div>'}
 
 /* New videos: from data/yt.json (the GitHub Action reads the channels' public feeds and measures each thumbnail's colour) */
 const YT={v:[],t:0};

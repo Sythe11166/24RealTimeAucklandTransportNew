@@ -20,3 +20,4 @@ The detailed plan lives in the Claude Doc **"GlanceOS: what ships next"** (https
 - 23 Dec 2026: in-widget animations, music coming forward, team logos (team page and news), Wi-Fi recovery, full code audit. Next: how it feels on the real iPad (Self-test › Show the motions); ISS-072.
 
 - 23 Dec 2026: start-up rebuilt (the page unlocks). Smart features: proposals with the owner, nothing built.
+- 23 Dec 2026 (night): Tomorrow sorted, clash spotter and washing timer shipped. Not built from the list: bus memory, a stack that learns, inbox sorting, commute recap.

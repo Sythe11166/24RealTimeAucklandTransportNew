@@ -43,3 +43,5 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - The Gmail icon loads from Google's Workspace asset URL; if Google moves it, the Inbox card shows a plain envelope until the URL is updated.
 - After a reload with no Wi-Fi: weather up to 6 h old, prices up to 4 days, and the timetable while it still has buses to come (about 2 to 3 hours). Calendar and inbox are not kept on the iPad on purpose, so they stay hidden until the connection is back.
 - Smoothness is measured in desktop Chromium with the processor slowed; Safari on the iPad may differ.
+- Smart features: calendar clashes need the Google bridge; choosing tomorrow's bus also needs the stop you get off at. An event's address isn't checked, only that it has one. A routine event can be called early or clashing the first two times.
+- The washing timer runs from a set length, it can't hear the machine; the notes only play after a tap since the last reload.
