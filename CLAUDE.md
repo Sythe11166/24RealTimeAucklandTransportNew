@@ -263,6 +263,7 @@ Read this first. It replaces re-reading old chats.
 - **Tomorrow's bus** (`tomPlan`): `nowTomorrow()` returns the bus that suits the first non-routine event; the lead and the night screen follow. Needs the get-off stop: one extra timetable read (`r.ar`), only when tomorrow has events. `tomFrom` reads from earlier for early events. It is asked again when the date changes.
 - **Routine** (`evUsual`): the same title at the same clock time today/tomorrow, or on 2 other days in 21. LS `evh` = scrambled number → day numbers only, never titles.
 - **Washing timer** (`wsh`): LS `wsh` {st run|hang|out, s, len, at}; length `washLen` (Settings › Smart stack, default 60); buttons are `[data-wsh]`. `dryFrom(ms)`: outside = 2 h+ before rain (40%+) or sunset. `sfx('wash')` once (`sndWash`, on), never in quiet hours. Shows beside music.
+- Colours (owner, 24 Dec 2026): Tomorrow and clashes are white with ink text; the washing timer stays navy.
 - `wordFit` never leaves a line ending on a joining word ("for", "the"); `.keep` lines show whole or not at all.
 
 ## Self-test on the iPad (20 Dec 2026, owner: "a way to test the page even on my iPad")

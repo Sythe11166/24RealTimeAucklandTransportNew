@@ -43,16 +43,21 @@ function nowLead(k){const t=Date.now();
 function nowTomorrow(){
   const dow=(nowDow()+(nowMin()<120?0:1))%7;if(dow===0||dow===6)return null;    /* only for a weekday morning */
   const td=nowTomDate(),lt=LS.g('leaveTo','');if(isHoliday(td)||(lt&&td<=lt))return null;   /* not a public holiday or a day of leave */
-  if(!NOW.tom&&Date.now()-NOW.tomAt>15*6e4&&stopPos){NOW.tomAt=Date.now();nowTomFetch().catch(e=>{D['tomorrow timetable']=e.message})}
-  return NOW.tom&&NOW.tom.d===nowTomDate()?NOW.tom:null}
+  const td0=nowTomDate(),old=!NOW.tom||NOW.tom.d!==td0||tomFrom(td0,NOW.tom.h0)<NOW.tom.h0;   /* yesterday's answer, or something early came into the calendar: ask again */
+  if(old&&Date.now()-NOW.tomAt>15*6e4&&stopPos){NOW.tomAt=Date.now();nowTomFetch().catch(e=>{D['tomorrow timetable']=e.message})}
+  return NOW.tom&&NOW.tom.d===td0?tomPlan(NOW.tom):null}   /* the bus that suits tomorrow's calendar (smart.js) */
 const nowTomDate=()=>F5.format(new Date(Date.now()+(nowMin()<120?0:864e5)));
 async function nowTomFetch(){
-  const d=nowTomDate(),st=hm(LS.g('cmOn','06:30')),h0=Math.max(4,Math.floor(st/60)),id=encodeURIComponent(stopPos.id),want=String(cfg().routes||'').toUpperCase().split(/[,\s]+/).filter(Boolean);
+  const d=nowTomDate(),st=hm(LS.g('cmOn','06:30')),u=LS.g('busUsual',''),h0=tomFrom(d,Math.max(4,Math.floor((u?Math.min(st,hm(u)):st)/60))),id=encodeURIComponent(stopPos.id),want=String(cfg().routes||'').toUpperCase().split(/[,\s]+/).filter(Boolean);
   const j=await at('/gtfs/v3/stops/'+id+'/stoptrips?filter[date]='+d+'&filter[start_hour]='+h0+'&filter[hour_range]=4');
-  const R=rows(j).map(r=>{const a=r.attributes||r,s=secs(a.departure_time||a.arrival_time);return {route:String(a.route_id||'').split('-')[0].toUpperCase(),m:s==null?null:Math.round(s/60),head:tc(a.trip_headsign||''),pu:+a.pickup_type||0}})
+  const R=rows(j).map(r=>{const a=r.attributes||r,s=secs(a.departure_time||a.arrival_time);return {route:String(a.route_id||'').split('-')[0].toUpperCase(),trip:String(a.trip_id||''),seq:+a.stop_sequence||0,m:s==null?null:Math.round(s/60),head:tc(a.trip_headsign||''),pu:+a.pickup_type||0}})
     .filter(r=>r.m!=null&&r.pu!==1&&(!want.length||want.includes(r.route))).sort((a,b)=>a.m-b.m);
-  const u=LS.g('busUsual',''),wm=walkMin(),t0=u?hm(u):st+wm,i=R.findIndex(r=>r.m>=t0);
-  NOW.tom=i<0?null:{d,b:R[i],n:R[i+1]||null,leave:R[i].m-wm};D['tomorrow timetable']=R.length+' buses';nowSoon();if(DM.on)niteRender()}
+  const wm=walkMin(),t0=u?hm(u):st+wm,i=R.findIndex(r=>r.m>=t0);
+  if(i>=0&&OFF.id&&evOn(d).length)try{   /* when each bus reaches the stop you get off at: one more read, only when tomorrow has something on */
+    const k=await at('/gtfs/v3/stops/'+encodeURIComponent(OFF.id)+'/stoptrips?filter[date]='+d+'&filter[start_hour]='+h0+'&filter[hour_range]=4'),A={};
+    rows(k).forEach(r=>{const a=r.attributes||r,s=secs(a.arrival_time||a.departure_time);if(a.trip_id&&s!=null)A[a.trip_id]={s:+a.stop_sequence||0,m:Math.ceil(s/60)}});
+    R.forEach(r=>{const x=A[r.trip];if(x&&x.s>r.seq&&x.m>r.m)r.ar=x.m})}catch(e){D['tomorrow arrivals']=e.message}
+  NOW.tom=i<0?null:{d,h0,b:R[i],n:R[i+1]||null,leave:R[i].m-wm,R};D['tomorrow timetable']=R.length+' buses';nowSoon();if(DM.on)niteRender()}
 /* ---------- weather "home" view: only when there is something to say tonight ---------- */
 function nowRain(){const w=IS.W;if(!w)return null;const n=wxNext(w);return /^(Rain|Storms|Snow) (from|until)/.test(n.t)?n:null}
 /* washing out (a washing day) and rain due within 3 hours: the weather takes the lead to say bring it in */
@@ -157,21 +162,21 @@ function nowBusHtml(why){
   const al=(IS.alerts||[]).find(a=>!a.ok&&!a.cx),of=offFor(b),hd=b.head?shortHead(b.head):'';
   const hero=go?'<b class="wbh go"><span data-pop="go">Go</span></b>':'<b class="wbh'+(lv<=2?' soon':'')+'"><span data-rk="lv">'+lv+'</span><i>min</i></b>';
   const sub=cx?['Your '+hmt(cx.at)+' '+esc(cx.route),'is cancelled','bad']:go?['Walk to '+sn,c.wm+' min walk','',TI.walk]:['Leave home '+hmt(b.exp-c.wm*60),'Walk to '+sn,'',TI.home];
-  const ride=of?Math.round((of.at-b.exp)/60):0,off=of?wbOff(of.name||hd,hmt(of.at),of.n,ride>0&&ride<180?ride:0):hd?wbOff(hd,null,null,0,hmt(b.exp),b.route):null;
+  const ride=of?Math.round((of.at-b.exp)/60):0,cl=smBusTile(b,of),off=of?wbOff(of.name||hd,hmt(of.at),of.n,ride>0&&ride<180?ride:0):hd?wbOff(hd,null,null,0,hmt(b.exp),b.route):null;
   const i=c.L.indexOf(b),NX=c.L.slice(i+1).filter(x=>x.route).slice(0,2).map(x=>({route:x.route,t:hmt(x.exp),m:Math.round(x.exp/60)})),nx=NX.length?wbNext(NX,Math.round(b.exp/60)):null;
-  const T=cx?[wbCx(cx,b),off,wbWalk(),nx]:[wbBus(b,go,late),al?wbAl(al):off,al?off:null,nx,wbWalk()];
+  const T=cx?[wbCx(cx,b),off,cl||wbWalk(),nx]:[wbBus(b,go,late),al?wbAl(al):off,cl,al?off:null,nx,cl?null:wbWalk()];   /* a clash (rain when you get off, something that starts before you get in) goes before the next buses */
   return wbCard(go?'Leave now':'Leave in',hero,sub,T.filter(Boolean))}
 /* the trip line: [time, label, now?] per stop; two or three stops */
 
 /* AT's headsigns read "New Lynn To City Centre Via Sandringham Rd": say only where it's going ("City Centre") */
 const shortHead=h=>{let x=String(h||'').replace(/\s+via\s+.*$/i,'').trim();const m=/\bto\s+(.+)$/i.exec(x);x=(m?m[1]:x).replace(/^(to|via)\s+/i,'').trim();return x.replace(/\b([A-Z]{3,})\b/g,w=>w[0]+w.slice(1).toLowerCase())};
-function nowTomHtml(){const t=NOW.tom,f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};
+function nowTomHtml(){const t=nowTomorrow()||NOW.tom,f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};
   const w=IS.W,am=nowMin()<120,tw=w&&(am?{hi:w.hi,lo:w.lo,txt:w.lab,pm:0,k:w.kind}:w.tm),wet=tw&&(/^Rain/.test(tw.txt)||tw.pm>=50),bi=binInfo&&binInfo();
   const td=nowTomDate(),dn=new Date(td+'T12:00:00').toLocaleDateString('en-NZ',{weekday:'long'}),sn=esc((stopPos&&stopPos.name)||'your stop');
   const T=[t.b.head?wbOff(shortHead(t.b.head),null,null,0,f(t.b.m),t.b.route):null,t.n?wbNext([{route:t.n.route,t:f(t.n.m),m:t.n.m}],t.b.m):null,
     tw?wbWx('Morning',wet?'rain':(tw.k||'part'),1,tw.lo,wet?(tw.txt&&/^Rain/.test(tw.txt)?tw.txt:'Rain about'):'Dry',{rg:wbRange(tw.lo,tw.hi)}):null,
     bi&&bi.when==='tonight'?wbBins(bi):null];
-  return wbCard('Tomorrow, leave at','<b class="wbh tm">'+wbTm(f(t.leave))+'</b>',[dn+' · '+esc(t.b.route)+' at '+f(t.b.m),'from '+sn],T.filter(Boolean))}
+  return wbCard('Tomorrow, leave at','<b class="wbh tm">'+wbTm(f(t.leave))+'</b>',[dn+' · '+esc(t.b.route)+' at '+f(t.b.m),t.ev?esc(smW(t.ev.t,22))+(t.none?' starts before it gets in':' at '+smT(t.ev.s)):'from '+sn],T.filter(Boolean))}
 /* the low–high bar: placed on a scale wide enough for today and tomorrow, so it says warmer or cooler at a glance */
 function wbRange(lo,hi){const w=IS.W,a=Math.min(lo,w&&w.lo!=null?w.lo:lo)-2,z=Math.max(hi,w&&w.hi!=null?w.hi:hi)+2,sp=Math.max(1,z-a);
   return [lo,hi,Math.round((lo-a)/sp*100),Math.round((z-hi)/sp*100)]}
@@ -197,6 +202,7 @@ function nowDraw(lead,why){
   const m=$('app');if((m.dataset.fv||'')!==fv){if(fv)m.dataset.fv=fv;else delete m.dataset.fv}
   const bv=$('bus');if(bv)bv.dataset.why=fv==='bus'?why:'';
   const dk=fv+'|'+(fv==='bus'?why:'')+'|'+(NOW.k==='wind');if(NOW.dk!==dk){NOW.dk=dk;TL.h.tlv=TL.h.trn=null;ilRefresh()}   /* the dock tiles swap with the lead */
+  const sd=fv==='bus'&&why==='tom';if(!!NOW.said!==sd){NOW.said=sd;safe('Stack',tmRenderTx)}   /* the lead says tomorrow's bus and rain, so Tomorrow leaves them out */
   const bi=typeof binInfo==='function'&&binInfo(),bl=!!(bi&&bi.when==='tonight'&&(fv==='wx'||(fv==='bus'&&why==='tom')));if(NOW.bins!==bl){NOW.bins=bl;safe('Stack',tmRenderTx)}   /* bins are said by the lead, so the stack leaves them out */
 }
 function nowApply(){const m=$('app');if(!m)return;

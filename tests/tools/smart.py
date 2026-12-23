@@ -1,10 +1,11 @@
 """Smart features (23 Dec 2026): Tomorrow sorted, the clash spotter, the washing timer (js/smart.js), plus tomorrow's bus chosen around
 tomorrow's calendar and the clash tile in the bus card. Fake clock, fake calendar, weather, timetable. Checks WHAT is said (and that
 nothing is said when nothing is worth saying) and that every page fits short, natural, tall and narrow stacks. Must print `smart ok`."""
-import os,asyncio,json,datetime as D
+import os,re,io,asyncio,json,datetime as D
 HERE=os.path.dirname(os.path.abspath(__file__));exec(open(os.path.join(HERE,'clip.py')).read().split('async def main')[0])
 SRC=open(os.path.join(HERE,'stackx.py')).read();CHK=SRC.split('CHK="""')[1].split('"""')[0]
 from playwright.async_api import async_playwright
+from PIL import Image
 NZ=D.timezone(D.timedelta(hours=13))
 def T(s):return D.datetime.strptime(s,'%Y-%m-%d %H:%M').replace(tzinfo=NZ)
 def ev(a,b,t,loc='',c='#6aa6e6'):return {'id':a+t,'t':t,'s':int(T(a).timestamp()*1000),'e':int(T(b).timestamp()*1000),'ad':False,'loc':loc,'c':c}
@@ -118,6 +119,15 @@ async def main():
         o+=await js("""()=>{const R=[...document.querySelectorAll('#tmo .fi:not(.out) :is(.wsg,.wsx,.wsk,.smh,.smr,.wsgo,.wbest,.stb,.sts,.wdy,.whr,.wrows,.wtl)')].filter(e=>e.offsetParent&&!e.hidden).map(e=>[e.className,e.getBoundingClientRect(),e]),out=[];for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i][1],b=R[j][1];if(R[i][2].contains(R[j][2]))continue;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)out.push('touching: '+R[i][0]+' '+R[j][0])}return out}""")
         o+=await js("()=>[...document.querySelectorAll('#tmo .fi:not(.out) .wf')].filter(e=>e.offsetParent&&/\\s(a|an|the|and|for|at|to|with|until|then|during)$/i.test(e.textContent)).map(e=>'hanging: '+e.textContent)")
         o+=await js("()=>[...document.querySelectorAll('#tmo .fi:not(.out) .smw.bin small')].filter(e=>e.offsetParent&&e.textContent!=='Rubbish, recycling').map(e=>'half the bins: '+e.textContent)")
+        if pgk in('tom','clash'):   # every line against what is really drawn behind it (text hidden for the picture)
+          B=await js("()=>{const t=$('tmo').getBoundingClientRect();return [...document.querySelectorAll('#tmo .fi:not(.out) .stc :is(b,small,em,span.sms)')].filter(e=>e.offsetParent&&!e.hidden&&e.textContent).map(e=>{const r=e.getBoundingClientRect();return [r.left-t.left,r.top-t.top,r.right-t.left,r.bottom-t.top,getComputedStyle(e).color,e.textContent.slice(0,24)]})}")
+          await js("()=>document.querySelectorAll('#tmo .fi:not(.out) .stc').forEach(e=>e.style.visibility='hidden')");im=Image.open(io.BytesIO(await pg.locator('#tmo').screenshot())).convert('RGB');await js("()=>document.querySelectorAll('#tmo .stc').forEach(e=>e.style.visibility='')")
+          lum=lambda c:sum(w*((v/255/12.92) if v/255<=.04045 else ((v/255+.055)/1.055)**2.4) for w,v in zip((.2126,.7152,.0722),c))
+          for x0,y0,x1,y1,col,tx in B:
+            q=[float(v) for v in re.findall(r'[\d.]+',col)];al=q[3] if len(q)>3 else 1
+            for y in (y0+2,(y0+y1)/2,y1-3):
+              g=im.getpixel((int(min(im.width-1,x0*2+6)),int(min(im.height-1,y*2))));f=[al*a+(1-al)*b for a,b in zip(q,g)];lo,hi=sorted((lum(f),lum(g)));cr=(hi+.05)/(lo+.05)
+              if cr<4.5:o.append('contrast %.1f: %s'%(cr,tx));break
         if o:bad.append(n+' '+sz+': '+'; '.join(o[:3]));print('BAD',n,sz,o[:3])
         await pg.locator('#tmo').screenshot(path=OUT+'/smart_%s_%s.png'%(n,sz))
     print('errors',errs);print('smart ok' if not bad and not errs else 'smart FAILED %d\n'%len(bad)+'\n'.join(bad))
