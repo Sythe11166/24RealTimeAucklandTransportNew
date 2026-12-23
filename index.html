@@ -13,15 +13,15 @@
 <link rel="apple-touch-icon" href="icons/glance-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/glance-192.png">
 <meta name="theme-color" content="#0b1426">
-<link rel="preload" href="brand/glanceos-wordmark-dark.svg" as="image">
 <link rel="preload" href="fonts/Inter-SemiBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <title>GlanceOS</title>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/glance.css">
+<script src="js/boot.js"></script>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><div class="bsky"><div class="bsun"></div></div><div class="bgnd"><i></i><i></i><i></i></div><div class="bline"><i id="bprog"></i></div><img class="bwm" src="brand/glanceos-wordmark-dark.svg" alt="" decoding="sync"></div>
+<div id="boot" aria-hidden="true"><i class="bveil"></i><i class="bsun"></i><b class="bdate"></b><b class="btime"></b></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="hS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1d6"/><stop offset=".55" stop-color="#ffd9a6"/><stop offset="1" stop-color="#ff9f2e"/></linearGradient>
 <radialGradient id="hH" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#ffd9a6" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a6" stop-opacity="0"/></radialGradient>

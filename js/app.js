@@ -129,18 +129,20 @@ async function verCheck(){if(Date.now()-VER.at<12e4||navigator.onLine===false)re
 function verGo(){if(!VER.want||RS.src||!RS.lock||$('dlg').open||navigator.onLine===false||!NET.up||quietNow())return; /* no update reloads in night-screen hours (owner, 16 Dec 2026): it waits for the morning */const last=+LS.g('verRld','0');if(Date.now()-last<18e5)return;
   LS.s('verRld',String(Date.now()));LS.s('rldAt',String(Date.now()));location.reload()}
 setTimeout(()=>{verCheck();every(20*6e4,verCheck);every(6e4,verGo)},20000);
-const later=(f,ms)=>setTimeout(f,ms);   /* every data source starts at a different moment, so work never piles up */
+const later=(f,ms)=>setTimeout(f,ms);
+/* first answers all at once, while the start-up covers the page (it used to take 4.5 s before news was even asked for); the repeating
+   checks below start at different moments, so their work never piles up */
+later(weather,30);later(valData,60);later(news,90);later(()=>buses().then(busLoop,busLoop),120);later(()=>stocks(true),160);later(()=>{ytLoad();gbLoad();spReturn().catch(e=>logErr('Spotify',e)).finally(()=>{spStatus();tmRender()})},200);
 safe('Weather',wxKept);safe('Stocks',stkKept);
-later(()=>{weather();every(6e5,()=>{if(document.hidden)return;if(DM.on&&(weather.n=(weather.n||0)+1)%2)return;weather()})},300);   /* every 10 min; every 20 at night; not while the screen is off */
-later(()=>{stocks(true);every(12e4,()=>{if(document.hidden)return;if(!DM.on)stocks();else if(MKT_OPEN&&Date.now()-LSTK>=29e4)stocks(true)})},1700);
-later(()=>{buses().then(busLoop,busLoop)},3100);
-later(()=>{news();every(9e5,()=>{if(!document.hidden&&!DM.on)news()})},4500);   /* not while the night screen is up (it refreshes when you wake it) */
+later(()=>{every(6e5,()=>{if(document.hidden)return;if(DM.on&&(weather.n=(weather.n||0)+1)%2)return;weather()})},300);   /* every 10 min; every 20 at night; not while the screen is off */
+later(()=>{every(12e4,()=>{if(document.hidden)return;if(!DM.on)stocks();else if(MKT_OPEN&&Date.now()-LSTK>=29e4)stocks(true)})},1700);
+later(()=>{every(9e5,()=>{if(!document.hidden&&!DM.on)news()})},4500);   /* not while the night screen is up (it refreshes when you wake it) */
 /* smart stack: Spotify every 8 s while playing (30 s otherwise), the progress line each second, videos every 15 min, and a minute tick for bin/washing windows */
-later(()=>{spReturn().catch(e=>logErr('Spotify',e)).finally(()=>{spStatus();tmRender()});ytLoad();gbLoad();every(1000,()=>{if(document.hidden||DM.on)return;spPoll();spTick()});every(6e4,()=>{if(document.hidden||DM.on)return;ytLoad();gbLoad();safe('Smart stack',tmRenderTx)})},2500);
+later(()=>{every(1000,()=>{if(document.hidden||DM.on)return;spPoll();spTick()});every(6e4,()=>{if(document.hidden||DM.on)return;ytLoad();gbLoad();safe('Smart stack',tmRenderTx)})},2500);
 $('spgo').onclick=()=>safe('Spotify',spConnect);$('spcp').onclick=()=>{try{navigator.clipboard.writeText(SPR).then(()=>{$('spcp').textContent='Copied'},()=>{})}catch(e){}};$('spno').onclick=()=>safe('Spotify',spForget);
 const vNext=()=>VAL.liveAll.length?3e4:VAL.up.some(m=>m.ts-Date.now()<12*6e4&&m.ts-Date.now()>-6e4)?6e4:3e5;   /* every 30 s while a match is live (the file is small and usually unchanged) */
 let vTm;const vLoop=()=>{clearTimeout(vTm);vTm=setTimeout(async()=>{if(!document.hidden&&!DM.on)await valData();vLoop()},vNext())};
-later(()=>{valData();vLoop()},350);
+later(vLoop,350);
 /* ---------- GlanceOS system: glanceos.json, the data loop heartbeat, the offline layer ---------- */
 const SYS={cfg:0,hb:null,sw:'Starting'};
 const sysCfg=()=>fetch('glanceos.json?t='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
@@ -167,13 +169,33 @@ later(()=>{sysCfg().finally(sysSW);sysBeat();every(6e5,()=>{if(document.hidden)r
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>later(()=>{safe('Fonts',()=>{clkFit();svFit();lvFit();ilRefreshAll()})},50));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){fxStop()}else{fxStart();tick();later(buses,500);later(()=>stocks(),1700);later(weather,2900);later(valData,4100)}});
 
-/* ---------- start-up screen: stays at least 1.6 s, leaves once the fonts and the first data are in (3.2 s at most). Skipped at night ---------- */
-(()=>{const b=$('boot');if(!b)return;const t0=performance.now(),p=$('bprog'),done=()=>Object.values(SRC).filter(x=>x.ok||x.bad).length;
-  const go=()=>{if(!b.isConnected)return;b.classList.add('out');setTimeout(()=>b.remove(),900)};
-  if(DM.on||REDUCE){b.style.transition='opacity .3s';go();return}
-  const step=()=>{if(!b.isConnected)return;const n=done(),el=performance.now()-t0;p.style.transform='scaleX('+Math.min(1,.04+n/4*.96)+')';
-    if(el>3200||(el>1600&&n>=3&&(!document.fonts||document.fonts.status==='loaded'))){p.style.transform='scaleX(1)';setTimeout(go,350)}else setTimeout(step,200)};
-  setTimeout(step,400)})();
+/* ---------- start-up: the page unlocks (rules in js/boot.js) ----------
+   Leaves once the cards you can see have their first answer, their fonts and the front news photo: 0.9 s at the soonest, 3 s at the
+   latest (a card still waiting then fills in as usual). */
+function bootReady(){const has=k=>SRC[k].ok||SRC[k].bad;return ['weather','news','valorant'].every(has)&&(!LS.g('at','')||!LS.g('stop','')||has('bus'))&&(YT.v.length||YT.bad)&&(!document.fonts||document.fonts.status==='loaded')&&bootPhoto()}
+/* the front story's photo: asked for once, waited for up to 1.7 s in all (a photo that fails or is slow must not hold the page) */
+function bootPhoto(){const n=RT.nw.items[RT.nw.i],P=n&&!n.err&&!n.qt&&imgOf(n);if(!P||performance.now()-BOOT.t0>1700)return true;if(BOOT.pu!==P.u){BOOT.pu=P.u;BOOT.ph=nwPhoto(P)}return BOOT.ph.ok>0}
+function bootGo(){const b=$('boot'),H=document.documentElement;if(!BOOT.on||!b)return;BOOT.on=0;const now=Date.now();for(const k in RT)RT[k].at=now;   /* every page gets its full time from here */
+  const end=()=>{b.remove();H.classList.remove('bnight');H.style.removeProperty('--bt');H.style.removeProperty('--bd')},gone=ms=>{b.classList.add('go');H.classList.remove('booting');b.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'});setTimeout(end,ms+40)};
+  /* the night or away screen: the big time goes, then that screen fades up. The cards stay out of sight the whole way */
+  if(DM.on){document.body.classList.add('nite');b.classList.add('go');b.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out',fill:'forwards'});setTimeout(()=>{H.classList.remove('booting');end()},900);return}
+  if(REDUCE||!b.animate||document.hidden||!$('tclk').offsetParent){gone(300);return}
+  try{const t=b.querySelector('.btime'),q=t.getBoundingClientRect(),h=$('th').getBoundingClientRect(),m=$('tn').getBoundingClientRect(),ls=parseFloat(getComputedStyle($('tm')).letterSpacing)||0,k=(m.right-h.left)/q.width;
+    if(!(k>0&&k<2))throw 0;const dx=h.left-q.left,dy=h.top+h.height/2-(q.top+q.height/2)*1,sp='cubic-bezier(.32,.72,0,1)',D=860;
+    const cards=[...document.querySelectorAll('#app>*')].filter(e=>e.offsetParent&&e.getBoundingClientRect().width),R=cards.map(e=>e.getBoundingClientRect()),cx=innerWidth/2,cy=innerHeight/2,far=Math.hypot(cx,cy);
+    b.classList.add('go');H.classList.remove('booting');
+    /* the time becomes the clock tile's time: drawn large and scaled down, so it stays sharp; swapped for the real one as it lands */
+    t.style.animation='none';t.animate([{transform:'none'},{transform:'translate('+dx.toFixed(2)+'px,'+(h.top+h.height/2-q.top-q.height*k/2).toFixed(2)+'px) scale('+k.toFixed(5)+')'}],{duration:D,easing:sp,fill:'forwards'});
+    $('tm').animate([{opacity:0},{opacity:0,offset:.999},{opacity:1}],{duration:D});$('ap').animate([{opacity:0},{opacity:1}],{duration:320,delay:D-60,fill:'backwards',easing:'ease-out'});
+    const d=b.querySelector('.bdate');d.style.animation='none';d.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-18px)'}],{duration:170,easing:'cubic-bezier(.4,0,.8,.5)',fill:'forwards'});
+    b.querySelectorAll('.bveil,.bsun').forEach(e=>e.animate([{opacity:0}],{duration:600,easing:'ease-out',fill:'forwards'}));
+    /* the cards: from a little nearer to you and spread outwards, onto their places; the middle first, the dock rising last */
+    cards.forEach((e,i)=>{const r=R[i],x=r.left+r.width/2-cx,y=r.top+r.height/2-cy,dock=e.id==='ft',dl=dock?90:Math.round(Math.hypot(x,y)/far*130);
+      e.animate([{transform:dock?'translateY(70px)':'translate('+(x*.16).toFixed(1)+'px,'+(y*.16).toFixed(1)+'px) scale(1.1)'},{transform:'none'}],{duration:D-90,delay:dl,easing:sp,fill:'backwards'});
+      e.animate([{opacity:0},{opacity:1}],{duration:340,delay:dl,easing:'ease-out',fill:'backwards'})});
+    setTimeout(end,D)}catch(e){gone(300)}}
+(()=>{const t0=BOOT.t0=performance.now();if(!BOOT.on){const b=$('boot');if(b)b.remove();return}
+  const go=()=>{if(!BOOT.on)return;const el=performance.now()-t0;let ok=0;try{ok=bootReady()}catch(e){}if(DM.on||el>3000||(el>900&&ok))requestAnimationFrame(()=>safe('Start-up',bootGo));else setTimeout(go,80)};setTimeout(go,DM.on?60:200)})();
 
 /* Settings › Widgets › Weather for: a suburb name, looked up once with Open-Meteo's free place search (New Zealand only) */
 function wxlNote(t){const e=$('stwxl');if(!e)return;const L=WXL();e.textContent=t||(L.src==='set'?'Using '+LS.g('wxName',LS.g('wxPlace',''))+'.':L.src==='stop'?'Using the area around your bus stop. Type a suburb to change it.':'Using central Auckland until your bus stop is found.')}

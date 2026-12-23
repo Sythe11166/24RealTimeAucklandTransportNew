@@ -94,3 +94,4 @@ Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS desig
 - One card changes at a time across the page (Claude, 23 Dec 2026): two at once compete for the same frames.
 - Valorant news covers show the team the article is about, read from the article itself with VLR's own logo; stories about no single team keep the VCT mark (Claude, 23 Dec 2026).
 - Dark team logos (23 Dec 2026, owner: no white plate, background stays the same): the black parts that touch the card turn white, as brands do in their own logos for dark backgrounds. Outlines, framed black and framed deep colours keep the brand's exact look.
+- Start-up (23 Dec 2026, owner: "how Apple would approach it"): no logo or loading picture. The page opens on the real sky and the time, like an iPad's Lock Screen, and unlocks: the time becomes the clock tile's time and the cards settle around it. The wordmark stays in the clock tile, Settings and the night screen.

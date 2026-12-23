@@ -642,7 +642,6 @@ button.nvmp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* team logos: cleaned copies sit straight on the card, larger; dark marks get a soft light halo so they read on the dark card */
 .nvw .nvlg{width:5.4em;height:5.4em}.nvpph .nvlg{width:2.4em;height:2.4em}
 .nvlg img.nvli{object-fit:contain;background:none;padding:0;border-radius:0;filter:drop-shadow(0 .3em .6em rgba(0,0,0,.5))}
-.nvlg img.nvli.d{filter:drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 0 .7em rgba(255,255,255,.3))}
 .nvlg img.nvli.p{border-radius:0;filter:drop-shadow(0 .3em .6em rgba(0,0,0,.5))}   /* a logo on its own square (Sentinels) keeps its real corners; rounding it changed the official mark (owner, 20 Dec 2026) */
 
 /* countdown */
