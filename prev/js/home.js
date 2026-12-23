@@ -2,10 +2,7 @@
 const ring=(f,c)=>'<svg class="rg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20.5" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/><circle cx="24" cy="24" r="20.5" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="'+Math.max(.05,Math.min(1,f)).toFixed(3)+' 1" transform="rotate(-90 24 24)"/></svg>';
 const lt=(h,m)=>{const n=parseInt(h.slice(1),16),f=v=>Math.round(v+(255-v)*m);return'#'+[n>>16&255,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
 /* watch-style open gauge: a 240deg arc from 8 to 4 o'clock, value centred, tiny glyph in the gap */
-const gauge=(f,c,id,v,g,pf)=>{const A=2/3,cl=x=>Math.max(.03,Math.min(1,x));
-  const a=(x)=>'<circle class="ga" cx="24" cy="24" r="20.5" fill="none" stroke="url(#gg'+id+')" stroke-width="3.4" stroke-linecap="round" pathLength="1" stroke-dasharray="'+(cl(x)*A).toFixed(3)+' 1" transform="rotate(150 24 24)"/>';
-  const n=String(v).length;
-  return '<svg class="rg" viewBox="0 0 48 48"><defs><linearGradient id="gg'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+c+'"/><stop offset="1" stop-color="'+lt(c,.45)+'"/></linearGradient></defs><circle cx="24" cy="24" r="20.5" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="3.4" stroke-linecap="round" pathLength="1" stroke-dasharray="'+A.toFixed(3)+' 1" transform="rotate(150 24 24)"/>'+a(pf==null?f:pf)+'</svg><span class="gv n'+n+'">'+v+'</span><span class="gm">'+g+'</span>'};
+
 const dsvg=b=>'<svg viewBox="0 0 24 24">'+b+'</svg>';
 /* a restrained, slightly desaturated palette in the spirit of Apple's system colours */
 const K={blue:'#4fb0ff',teal:'#3fd9c3',amber:'#ffc24a',green:'#44d977',rose:'#ff7a7a',violet:'#a58fff',cream:'#fff1b8',grey:'#b9c2d2',sand:'#ffa357'};
@@ -105,7 +102,6 @@ function skSample(){let ch=0;IS.qs.forEach(x=>{const q=x.q;if(!q||!q.c||!MKT_OPE
   if(!a||a.d!==d){a=TL.sl[x.s]={d,c:q.o?[q.o]:[],pc:q.pc||null,t:0}}
   if(q.t&&q.t===a.t)return;a.t=q.t||Date.now();a.c.push(Math.round(q.c*100)/100);if(a.c.length>240)a.c.splice(1,1);a.pc=q.pc||a.pc;ch=1});
   if(ch)LS.s('skl',JSON.stringify(TL.sl))}
-function skData(){}
 function skLine(pts,pc,up){if(!pts||pts.length<2)return '';const all=pc?pts.concat(pc):pts,lo=Math.min(...all),hi=Math.max(...all),sp=hi-lo||1,W=100,H=32,y=v=>(H-2-(v-lo)/sp*(H-6)).toFixed(2),x=i=>(i/(pts.length-1)*W).toFixed(2);
   const d=pts.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(''),c=up?'#4ade80':'#ff5a52';
   return '<svg class="skl" viewBox="0 0 100 32" preserveAspectRatio="none"><defs><linearGradient id="skg'+(up?1:0)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".38"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient></defs>'+
@@ -167,15 +163,11 @@ function lvFit(){const t=$('tlv');if(!t||!t.clientWidth||t.classList.contains('a
 function tlAll(){safe('Leave now',tlLeave);safe('Leave fit',lvFit);safe('Stocks tile',tlStock);safe('Humidity',tlHum);safe('Rain tile',tlRain);safe('Sun tile',tlSun)}
 function ilRefresh(){if(TL.q)return;TL.q=setTimeout(()=>{TL.q=0;tlAll()},80)}
 const ilRefreshAll=ilRefresh;
-function ilInit(){tlAll();updRefresh();if(!TL.skT){TL.skT=1;every(12000,skSwap)}skData();
+function ilInit(){tlAll();updRefresh();if(!TL.skT){TL.skT=1;every(12000,skSwap)}
   $('tsk').onclick=skSwap}
 function updRefresh(){const u=$('upd');if(!u)return;const w=staleSrc().length>0||ERRS.some(x=>Date.now()-x.t<9e5);if(typeof stDot==='function')stDot();const off=typeof NET!=='undefined'&&!NET.up;u.classList.toggle('off',off);
-  $('updt').textContent=off?'since '+hmt(NET.since/1000):LR?hmt(LR/1000):'—';u.classList.toggle('busy',BUSY>0&&!off);u.classList.toggle('warn',w&&!off);const st=staleSrc()[0];$('upl').textContent=off?'Offline':st?st.n:'Updated';if(st&&!off)$('updt').textContent=st.bad?'not updating':st.age+' min old'}
-/* notifications were removed (Dec 2026): these stay as no-ops so older call sites keep working */
-const hash=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
-function notify(){return false}function showNote(){}function hideNote(){}
-const HR=36e5,GR={rain:['#4aa3ff','#1d63c9'],warm:['#ffb347','#ff7a2f'],cold:['#7cc4ff','#4a7fd6'],uv:['#ffd54a','#ff9f1a'],wind:['#4fd8c4','#1f9c9a'],storm:['#8a78ff','#4b3fb5'],bus:['#4cd964','#1f9d3a'],alert:['#ffc84a','#e08a00'],game:['#ff6b78','#c8283b'],up:['#4cd964','#1f9d3a'],down:['#ff7a7a','#c33'],sun:['#ffa357','#e0602a']};
-function wxNotify(){}
+  $('updt').textContent=off?hmt(NET.since/1000):LR?hmt(LR/1000):'—';u.classList.toggle('busy',BUSY>0&&!off);u.classList.toggle('warn',w&&!off);const st=staleSrc()[0];$('upl').textContent=off?'Offline':st?st.n:'Updated';if(st&&!off)$('updt').textContent=st.bad?'not updating':st.age+' min old'}
+
 const DM={on:false,awake:0,tm:0,sig:''};
 const FND=new Intl.DateTimeFormat('en-NZ',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'});
 const NSTAR={sun:1,part:1};
@@ -200,7 +192,18 @@ const TMI={
 const hlab=h=>(h%12||12)+(h<12?'am':'pm');
 /* the one extra thing worth knowing for each half (never the umbrella: the badge does that) */
 const stkGlass=()=>{const t=$('tmo');if(t)t.classList.toggle('gl',LS.g('stkGlass','1')==='1')};stkGlass();
-rotor('tmo','tb','tmdt',stPage,12000,{tr:'tr-stack',len:(it,base)=>it&&it.t==='yt'?ytLen(it,base):0,dwell:it=>it&&it.t==='sp'?6e4:it&&it.t==='cal'&&typeof stX==='function'&&stX().calSoon?3e4:0});
+rotor('tmo','tb','tmdt',stPage,12000,{tr:'tr-stack',time:()=>$('tmo').classList.contains('gl')?1000:680,
+  key:it=>it.t+'|'+(it.id||''),tx:stTx,fit:stFit,dress:stkDress,tone:stkTone,rest:stkRest,dots:stkDots,prep:stPrep,ready:stPrep,round:()=>{if(RT.tmo.items.some(x=>x.t==='yt'))YTR.rd++;return stItems()},
+  len:(it,base)=>it&&it.t==='yt'?ytLen(it,base):0,dwell:it=>it&&it.t==='sp'?6e4:it&&it.t==='cal'&&stX().calSoon?3e4:0});
+/* the change inside one widget: '' = a different widget, so the whole card swaps */
+function stTx(a,b){RT.tmo.dir=a&&b&&a.t==='sp'&&b.t!=='sp'?-1:1;   /* music comes up from below; when it stops the stack scrolls back the other way */
+  if(!a||!b||a.t!==b.t)return '';
+  if(a.t==='yt')return a.id===b.id?'':a.ch===b.ch?'flip':'chan';   /* same channel: its thumbnail turns over; another channel: it slides across */
+  if(a.t==='rte')return a.s===b.s?'':'board';                       /* the next alert: the words turn like a departure board */
+  if(a.t==='sp')return a.id===b.id?'':'song';return ''}
+/* a new page is measured once, before it moves */
+function stFit(it){if(it.t==='yt')ytFit();else if(it.t==='rte')rteFit();else if(it.t==='sp')spdFit();else if(it.t==='hol'||it.t==='cal'||it.t==='mail')stxFit()}
+function stPrep(it){if(!it||it.t!=='yt')return true;const v=ytBy(it.id);return !v||(picReady(v.av),picReady(v.th))}
 /* ---------- Smart stack: the slot under the bus card ----------
    Music that's playing (Spotify, any device) comes first. In the morning commute the bus card takes the slot.
    Otherwise it shows whichever card is useful right now: bin night, washing weather (Thursday to Sunday), a new video.
@@ -208,35 +211,40 @@ rotor('tmo','tb','tmdt',stPage,12000,{tr:'tr-stack',len:(it,base)=>it&&it.t==='y
 const STK={on:''};
 function stItems(){const m=$('app'),dp=m&&m.dataset.dp,X=typeof stX==='function'?stX():{};
   /* music keeps the slot to itself, except for an event starting in the next 15 minutes (20 Dec 2026) */
-  if(SP.now&&pgOn('tmo','sp'))return[{t:'sp',s:SP.now.id+'|'+SP.now.sh+SP.now.rp+SP.now.dev}].concat(X.calSoon?[X.cal]:[]);
+  if(SP.now&&pgOn('tmo','sp'))return[{t:'sp',id:SP.now.id,s:SP.now.id+'|'+SP.now.sh+SP.now.rp+SP.now.dev}].concat(X.calSoon?[X.cal]:[]);
   if(dp==='am')return[];const it=[];
   if(X.calSoon)it.push(X.cal);   /* an event about to start goes first */
   const b=pgOn('tmo','bin')&&!(typeof NOW!=='undefined'&&NOW.bins)&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
   const w=pgOn('tmo','wash')&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
   /* network watch: a timetable change or planned disruption on your routes in the next week */
-  const nt=pgOn('tmo','net')&&typeof netItems==='function'?netItems():[];nt.slice(0,3).forEach((x,i)=>it.push({t:'rte',i,s:JSON.stringify(x)}));
+  const nt=pgOn('tmo','net')&&typeof netItems==='function'?netItems():[];nt.slice(0,3).forEach(x=>it.push({t:'rte',id:x.k+'|'+(x.r||'')+'|'+(x.t||x.ti)+'|'+(x.w||x.n||''),s:JSON.stringify(x)}));
   /* new videos: one page per video (the newest three this week), so the stack really pages through them */
   /* Day off (14 days or less), Up next, Inbox: each only while it has something to say (stackx.js) */
   if(X.hol)it.push(X.hol);if(X.cal&&!X.calSoon)it.push(X.cal);if(X.mail)it.push(X.mail);
-  /* YouTube gets ONE slot a round, like every other widget (owner, 20 Dec 2026: it had one page per video, up to six, so it held the
-     stack most of the time): two videos back to back (the deal between them), the next two on the next round */
-  if(pgOn('tmo','yt'))ytSlot().forEach(x=>it.push({t:'yt',g:x.g,i:x.i,s:x.g+'|'+x.i+'|'+x.v.id}));
+  /* YouTube gets ONE slot a round, like every other widget (owner, 20 Dec 2026: it once held the stack most of the time) */
+  if(pgOn('tmo','yt'))ytSlot().forEach(v=>it.push({t:'yt',id:v.id,ch:v.ch,s:v.t+'|'+(Date.now()-v.ts<6*36e5?1:0)}));
   return it}
-const YTR={rd:0};   /* which round of the stack we're on: moves YouTube's two-video window along */
-function ytSlot(){const C=[];['main','transit'].forEach(g=>ytList(g).forEach((v,i)=>C.push({g,i,v})));const n=C.length;if(!n)return C;
-  const k=Math.min(2,n),o=(YTR.rd*k)%n,out=[];for(let j=0;j<k;j++)out.push(C[(o+j)%n]);return out}
-/* YouTube's slot lasts about a third longer than one widget's page: 2 videos × 2/3 of a page, or 1 video × 1¼ */
-const ytLen=(it,base)=>{const n=((RT.tmo&&RT.tmo.items)||[]).filter(x=>x.t==='yt').length;return n>1?Math.round(base*2/3):Math.round(base*1.25)};
+/* YouTube's slot (owner, 23 Dec 2026): two channels a round, up to two videos each: the first channel's video, a flip to its next one,
+   a channel change, that channel's video and its next, then the stack moves on. The next round brings the next two channels, and a
+   channel that comes round again shows its next two videos. With a single channel: up to three of its videos */
+const YTR={rd:0};   /* which round of the stack we're on */
+function ytSlot(){const C=ytChans(),n=C.length,out=[];if(!n)return out;if(n===1)return C[0].v.slice(0,3);
+  for(let j=0;j<2;j++){const q=YTR.rd*2+j,V=C[q%n].v,o=Math.floor(q/n)*2;for(let k=0;k<Math.min(2,V.length);k++){const v=V[(o+k)%V.length];if(!out.includes(v))out.push(v)}}return out}
+/* time per video: a little over half a page each, so four videos take about as long as two other widgets; a lone video gets a page and a bit */
+const ytLen=(it,base)=>{const n=((RT.tmo&&RT.tmo.items)||[]).filter(x=>x.t==='yt').length;return Math.round(base*(n>2?.6:n>1?2/3:1.25))};
 function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k=it.map(x=>x.t).join(',');
-  const st0=m.dataset.st||'';if(it.length){m.dataset.st=k;setItems('tmo',it,1);if(typeof stFocus==='function')safe('Smart stack',stFocus)}else{delete m.dataset.st;RT.tmo.items=[];RT.tmo.s=''}
+  const st0=m.dataset.st||'';if(it.length){m.dataset.st=k;const r=RT.tmo,cur=r.items[r.i],K=r.o.key,f=safe('Smart stack',()=>stFocus(it));
+    /* music brings itself forward; when it stops, the stack goes back to the page it covered (owner, 23 Dec 2026) */
+    if(cur&&cur.t!=='sp'&&it[0].t==='sp')STK.was=K(cur);const b=cur&&cur.t==='sp'&&it[0].t!=='sp'?Math.max(0,it.findIndex(x=>K(x)===STK.was)):null;
+    if(f)setItems('tmo',it,1,f.i,f.hold);else setItems('tmo',it,1,b)}else{delete m.dataset.st;settle('tmo',1);RT.tmo.items=[];RT.tmo.s=RT.tmo.h='';$('tb').innerHTML=''}
   if(!!st0!==!!(m.dataset.st||'')&&(m.style.gridTemplateAreas||m.hasAttribute('data-nobus')))areasFix();   /* the layout's areas changed under a rewritten template */
   /* the bus card only goes compact when the stack is showing something; when it fills the slot it's the full card (same as mornings) */
   const bus=$('bus'),quiet=m.dataset.dp!=='am'&&!!k;if(bus&&bus.classList.contains('quiet')!==quiet){bus.classList.toggle('quiet',quiet);safe('Bus card',busDraw)}
   if(STK.on!==(k?'1':'')){STK.on=k?'1':'';areasFix();setTimeout(()=>{refitAll();safe('Bus card',bNote)},120)}}
 const tmRenderTx=()=>{const was=$('app').dataset.st||'';const k=stItems().map(x=>x.t).join(',');if(!!was!==!!k)layoutTx(tmRender);else tmRender()};
 function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;delete s.dataset.fx;
-  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='rte'?rtePage(JSON.parse(it.s||'null')):it.t==='yt'?ytPage(ytList(it.g||'main')[it.i||0],it.g||'main',it.i||0):
-    it.t==='hol'?(setTimeout(stxFit,0),setTimeout(stxFit,450),holPage(holInfo())):it.t==='cal'?(setTimeout(stxFit,0),setTimeout(stxFit,450),calPage(calInfo())):it.t==='mail'?(setTimeout(stxFit,0),setTimeout(stxFit,450),mailPage(mailInfo())):''}
+  return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='rte'?rtePage(JSON.parse(it.s||'null')):it.t==='yt'?ytPage(ytBy(it.id)):
+    it.t==='hol'?holPage(holInfo()):it.t==='cal'?calPage(calInfo()):it.t==='mail'?mailPage(mailInfo()):''}
 const stBg=(a,b)=>{const s=$('tmo');s.style.setProperty('--t1',a);s.style.setProperty('--t2',b)};
 const nowDow=()=>new Date(F5.format(new Date())+'T12:00:00Z').getUTCDay();
 
@@ -277,15 +285,8 @@ const binSvg=(b,on)=>{const id='bn'+b.k;
 /* Network watch card ("Your routes"): a light card in the Leave now tile's family. Auckland Transport's own language for the icons
    (yellow roundel = public transport mode, the GlanceOS bus inside), the route as an AT-blue chip, a tag chip that says what kind of
    change it is, then the plain detail. Short stack: the soonest change. Tall stack: up to three, each on its own row. */
-const NIC={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
-  detour:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v-7.5A4.5 4.5 0 0 1 10.5 8H18"/><path d="M14.5 4.5 18 8l-3.5 3.5"/></svg>',
-  stop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v10"/><rect x="6.5" y="2.5" width="11" height="8.5" rx="2.5"/><path d="M4 15.5 9 20.5M9 15.5 4 20.5"/></svg>',
-  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>'};
-const netIc=x=>{const t=x.kd||x.tag;return x.k==='tt'?'<span class="nrd">'+TI.bus+'</span>':'<span class="nrd al">'+(t==='Detour'?NIC.detour:t==='Stop closed'?NIC.stop:NIC.warn)+'</span>'};
-const netTi=x=>{const R=String(cfg().routes||'').split(',').map(z=>z.trim().toUpperCase().replace(/[^\w]/g,'')).filter(Boolean).concat(x.r?[String(x.r).replace(/[^\w]/g,'')]:[]);return R.length?esc(x.ti||x.t).replace(new RegExp('\\b('+[...new Set(R)].join('|')+')\\b','g'),'<i class="nrt">$1</i>'):esc(x.ti||x.t)};
-const netTag=x=>!x.tag?'':'<span class="ntag '+x.k+'">'+(x.k==='tt'?NIC.cal:x.tag==='Detour'?NIC.detour:x.tag==='Stop closed'?NIC.stop:NIC.warn)+esc(x.tag||'')+'</span>';
+
 /* calendar badge, like the Calendar app's icon: weekday band, big day number, month (or the start time for a disruption) */
-const netCal=x=>'<span class="ncal '+x.k+(String(x.n).includes('–')?' rg':'')+'"><i>'+esc(x.b||'')+'</i><b>'+esc(x.n||'')+'</b><small>'+esc(x.tm||x.m||'')+'</small></span>';
 
 /* ---------- Your routes (owner picked E "stop by stop", AT blue, 16 Dec 2026) ----------
    One stack page per change on your routes (up to three). Left: the route, a status label sized by how bad it is, what's
@@ -308,7 +309,7 @@ function rteText(x){const k=rteKind(x),pl=netPlace(x.pl),r=(x.rs&&x.rs.length?x.
   return{k,h,when:netWhen(x),fact,pl}}
 function rtePage(x){if(!x)return '';stBg('#fffffff7','#f3f7faf7');const t=rteText(x),c=RTEC[t.k],R=(x.rs&&x.rs.length?x.rs:x.r?[x.r]:netRoutes().slice(0,1)).slice(0,2);
   const T={k:t.k,st:(stopPos&&stopPos.name)||'Your stop',end:(typeof OFF!=='undefined'&&OFF.name)||((IS.bus||[])[0]&&IS.bus[0].head?shortHead(IS.bus[0].head):'')||'Town',pl:t.pl};
-  RTE.d=T;setTimeout(rteFit,0);setTimeout(rteFit,450);
+  RTE.d=T;
   return '<div class="stc rte" data-k="'+t.k+'"><div class="rtel"><div class="rtec">'+R.map(r=>'<span class="rtes">'+esc(r)+'</span>').join('')+'<span class="rtst" style="color:'+c[1]+';background:'+c[2]+'">'+esc(c[0])+'</span></div>'
     +'<b class="rteh">'+esc(t.h)+'</b><span class="rtew">'+esc(t.when)+'</span>'+(t.fact?'<span class="rtef">'+esc(t.fact)+'</span>':'')+'</div>'
     +'<div class="rted" role="img" aria-label="'+esc(t.h+'. '+t.when)+'"></div>'
@@ -412,26 +413,25 @@ function washPage(w){if(!w)return '';const sc=w.mode==='wk'?w.best.s:w.s,lb=wash
 
 /* New videos: from data/yt.json (the GitHub Action reads the channels' public feeds and measures each thumbnail's colour) */
 const YT={v:[],t:0};
-async function ytLoad(){if(Date.now()-YT.t<9e5)return;YT.t=Date.now();try{const r=await fetch(DATA+'yt.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(r.ok){const j=await r.json();YT.v=AR(j.v);D['new videos']=YT.v.length+' recent';tmRender()}}catch(e){D['new videos']='failed: '+e.message}}
-/* two groups, each its own card: Atrioc and Big A (shown for 4 days), and the public transport channels (they post weekly, so 7 days) */
-const ytG=v=>v&&v.g==='transit'?'transit':'main',ytWin=g=>(g==='transit'?7*24:96)*36e5;
-const ytPick=(g='main')=>YT.v.filter(v=>v&&v.id&&ytG(v)===g&&Date.now()-v.ts<ytWin(g)).sort((a,b)=>b.ts-a.ts)[0]||null;
-/* the newest video (if it is recent) and up to two more from this week */
-const ytList=(g='main')=>{const v=ytPick(g);if(!v)return [];return [v,...YT.v.filter(x=>x&&x.id&&x.th&&x.id!==v.id&&ytG(x)===g&&Date.now()-x.ts<7*864e5).sort((a,b)=>b.ts-a.ts)].slice(0,3)};
+async function ytLoad(){if(Date.now()-YT.t<9e5)return;YT.t=Date.now();try{const r=await fetch(DATA+'yt.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();YT.v=AR(j.v);YT.bad=netOld(r)?1:0;D['new videos']=YT.v.length+' recent';tmRenderTx()}catch(e){YT.bad=1;D['new videos']='failed: '+e.message}if(YT.bad)YT.t=Date.now()-9e5+12e4}   /* a failed read is tried again in 2 minutes, not 15 */
+/* what counts as recent: the main channels' newest within 4 days (then the rest of that week too), transit channels within 7 days */
+const ytG=v=>v&&v.g==='transit'?'transit':'main',ytWin=g=>(g==='transit'?7*24:96)*36e5,ytBy=id=>YT.v.find(v=>v&&v.id===id);
+/* the channels with something recent, newest first, each with up to four videos (newest first). A group (main, transit) shows while
+   its newest video is inside its window */
+function ytChans(){const now=Date.now(),out=[];['main','transit'].forEach(g=>{const V=YT.v.filter(v=>v&&v.id&&v.th&&ytG(v)===g&&now-v.ts<7*864e5).sort((a,b)=>b.ts-a.ts);
+    if(!V.length||now-V[0].ts>=ytWin(g))return;const M=new Map();V.forEach(v=>{const L=M.get(v.ch)||[];if(L.length<4)L.push(v);M.set(v.ch,L)});M.forEach((v,ch)=>out.push({ch,g,v}))});return out}
 /* New video: the newest video on top of the two before it, fanned like a hand of cards (so you can see there's more
    than one), on a dark card that sits with the bus and Valorant cards. The title and channel are the top video's. */
-/* a narrow stack: "2 d ago · 3 new this week" keeps "2 d ago" rather than ending in "…" (small iPads; same as the stocks line) */
-function ytFit(){document.querySelectorAll('#tmo .yts').forEach(e=>{const w=e.querySelector('.ywk');if(!w)return;w.hidden=false;if(e.offsetParent&&e.scrollWidth>e.clientWidth+1)w.hidden=true});
-  /* a long title in the short card: the "2 d ago" line and the dots give their room to the whole title (owner, 16 Dec 2026: no "…") */
-  document.querySelectorAll('#tmo .stc.yt').forEach(c=>{const t=c.querySelector('.ytt');if(!t||!t.offsetParent)return;noCut(c);if(t.scrollHeight>t.clientHeight+2){c.querySelectorAll('.yts,.ytdots').forEach(x=>x.style.display='none');noCut(c)}
-    /* still too long: the thumbnails make room, first smaller, then out of the way */
-    if(t.scrollHeight>t.clientHeight+2){c.classList.add('ytlong');noCut(c)}if(t.scrollHeight>t.clientHeight+2){c.classList.add('ytlong2');noCut(c)}})}
+/* a long title in the short card (owner, 16 Dec 2026: no "…"): the thumbnails make room, first smaller, then out of the way */
+function ytFit(){const c=document.querySelector('#tmo .fi:not(.out) .stc.yt'),t=c&&c.querySelector('.ytt');if(!t||!t.offsetParent)return;c.classList.remove('ytlong','ytlong2');noCut(c);
+  for(const k of ['ytlong','ytlong2'])if(t.scrollHeight>t.clientHeight+2){c.classList.add(k);noCut(c)}}
 addEventListener('resize',()=>requestAnimationFrame(ytFit));
 /* YouTube's own mark (official path from the YouTube brand files, via simple-icons; YouTube red #FF0000), white play inside */
 const YTLOGO='<svg viewBox="0 0 24 24" aria-label="YouTube" role="img"><path fill="#fff" d="M9.545 15.568V8.432L15.818 12z"/><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>';
-function ytPage(v,g,i){if(!v)return '';[0,350,1200].forEach(t=>setTimeout(ytFit,t));g=g||'main';i=i||0;stBg(g==='transit'?'#132640f4':'#1b1f2bf4',g==='transit'?'#0c1a2ce6':'#10131be6');
-  const L=ytList(g),n=L.length,D3=L.slice(i).concat(L.slice(0,i)),fresh=Date.now()-v.ts<6*36e5,wk=YT.v.filter(x=>x&&x.id&&ytG(x)===g&&Date.now()-x.ts<7*864e5).length;
-  const card=(x,k)=>'<div class="ytk k'+k+'"><img src="'+esc(x.th)+'" alt="" decoding="async">'+(k===0?'<span class="ytp">'+YTLOGO+'</span>':'')+'</div>';
+function ytPage(v){if(!v)return '';const g=ytG(v);stBg(g==='transit'?'#132640f4':'#1b1f2bf4',g==='transit'?'#0c1a2ce6':'#10131be6');
+  /* behind it: the same channel's other recent videos */
+  const L=(ytChans().find(c=>c.ch===v.ch)||{v:[v]}).v,i=Math.max(0,L.indexOf(v)),D3=L.slice(i).concat(L.slice(0,i)).slice(0,3),fresh=Date.now()-v.ts<6*36e5;
+  const card=(x,k)=>'<div class="ytk k'+k+'"><img src="'+esc(x.th)+'" alt="" decoding="'+(k?'async':'sync')+'">'+(k===0?'<span class="ytp">'+YTLOGO+'</span>':'')+'</div>';
   return '<div class="stc yt"><div class="ytl"><div class="ytm">'+(v.av?'<img class="yta" src="'+esc(v.av)+'" alt="" decoding="async">':'<i class="yta"></i>')+'<b>'+esc(v.ch)+'</b>'+(fresh?'<em>New</em>':'')+(g==='transit'?'<i class="ytg">'+TI.bus+'Transit</i>':'')+'</div>'+
     '<div class="ytt">'+esc(v.t)+'</div>'+   /* no "4d ago" line (owner, 20 Dec 2026): the room goes to the title; "New" still marks a fresh one */
     '</div>'+   /* no dots of its own: the stack's side dots show which video this is (one dot per video, grouped) */

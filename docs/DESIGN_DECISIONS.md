@@ -93,3 +93,4 @@ Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS desig
 - Music in the stack (23 Dec 2026, owner): it comes forward with the glass swap once its cover and colours are ready, waits for any change in progress, and when it stops the stack scrolls back the other way to the page it covered.
 - One card changes at a time across the page (Claude, 23 Dec 2026): two at once compete for the same frames.
 - Valorant news covers show the team the article is about, read from the article itself with VLR's own logo; stories about no single team keep the VCT mark (Claude, 23 Dec 2026).
+- Dark team logos (23 Dec 2026, owner: no white plate, background stays the same): the black parts that touch the card turn white, as brands do in their own logos for dark backgrounds. Outlines, framed black and framed deep colours keep the brand's exact look.
