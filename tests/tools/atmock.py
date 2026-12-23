@@ -44,7 +44,7 @@ async def main():
       pg=await b.new_page(service_workers='block',viewport={'width':w,'height':hh});errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e)))
       await pg.route('**/*',route);await pg.goto('https://ipad.test/index.html')
-      ls={'at':'x','stop':'1234','dimOn':'','off':os.environ.get('OFF','7001')};ls.update({'cmOn':'00:00','cmOff':'23:59'} if mode=='am' else {'cmOn':'05:00','cmOff':'05:01'})
+      ls={'at':'x','stop':'1234','dimOn':'','away':'0','off':os.environ.get('OFF','7001')};ls.update({'cmOn':'00:00','cmOff':'23:59'} if mode=='am' else {'cmOn':'05:00','cmOff':'05:01'})
       await pg.evaluate("o=>{for(const k in o)localStorage.setItem(k,o[k])}",ls);await pg.reload();await pg.wait_for_timeout(9000)
       print(lab,mode,'pageerrors',errs[:4])
       print(' ERRS',await pg.evaluate("()=>JSON.stringify((typeof ERRS!=='undefined'?ERRS:[]).map(e=>[e.w,String(e.m||e.e||e.msg||'').slice(0,200)]))"))

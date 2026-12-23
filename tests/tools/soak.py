@@ -19,12 +19,15 @@ async def main():
     await pg.evaluate("()=>{localStorage.setItem('dimOn','23:30');localStorage.setItem('dimOff','05:30');localStorage.setItem('at','x');localStorage.setItem('stop','1234');localStorage.setItem('rld',F5.format(new Date()))}")
     await pg.reload();await pg.clock.run_for(5000)
     await pg.evaluate(SETUP)
-    stat="()=>{gc&&gc();return {nodes:document.getElementsByTagName('*').length,heap:Math.round(performance.memory.usedJSHeapSize/1e6),errs:ERRS.length,ev:EV.length,last:ERRS.slice(0,2).map(e=>e.w+': '+e.m)}}"
-    print('start',await pg.evaluate(stat))
+    cdp=await pg.context.new_cdp_session(pg);await cdp.send('Performance.enable')
+    async def heap():
+      await cdp.send('HeapProfiler.collectGarbage');return round([x['value'] for x in (await cdp.send('Performance.getMetrics'))['metrics'] if x['name']=='JSHeapUsedSize'][0]/1e6,1)
+    stat="()=>{return {nodes:document.getElementsByTagName('*').length,errs:ERRS.length,ev:EV.length,fi:document.querySelectorAll('.fi').length,busy:Object.values(RT).filter(r=>r.busy).length,pics:PIC.size,photos:NWP.size,last:ERRS.slice(0,3).map(e=>e.w+': '+e.m)}}"
+    print('start',await pg.evaluate(stat),'heap MB',await heap())
     for hr in range(1,25):
       for k in range(6):
         await pg.evaluate("()=>localStorage.setItem('rld',F5.format(new Date()))")   # keep the 4am reload from navigating away mid-soak
         await pg.clock.run_for(10*60*1000)
-      if hr in (1,3,6,12,18,24): print('hour',hr,await pg.evaluate(stat))
+      if hr in (1,3,6,12,18,24): print('hour',hr,await pg.evaluate(stat),'heap MB',await heap())
     print('page errors',errs[:5])
 asyncio.run(main())

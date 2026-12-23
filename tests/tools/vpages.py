@@ -63,6 +63,16 @@ async def main():
         if r['clip']:probs.append(f'{name} p{i}: clipped {r["clip"]}')
         if os.environ.get('DBG'):print(await pg.evaluate(os.environ['DBG']))
         await pg.locator('#vg').screenshot(path=f'{OUT}/vp_{name}_{i}.png')
+      if name=='favtile':
+        # the logo must be there on every visit, not only the first (23 Dec 2026: the layer was emptied on leaving the page but still
+        # counted as drawn, so from the second visit on there was no logo), and a logo that fails to load must fall back, then recover
+        LG="()=>{const L=document.querySelector('#vgpl .nvlg'),i=L&&L.querySelector('img');const q=i&&i.getBoundingClientRect();return {el:!!L,img:!!i,w:q?Math.round(q.width):0,vis:i?getComputedStyle(i).visibility:'',nat:i?i.naturalWidth:0}}"
+        k=await pg.evaluate("()=>VG.all.findIndex(x=>x.t==='f'||x.t==='fav')")
+        for visit in (1,2,3):
+          await pg.evaluate("i=>{RT.vg.i=(i+1)%RT.vg.items.length;paint('vg')}",n-1);await pg.wait_for_timeout(700)
+          await pg.evaluate("i=>{RT.vg.i=i;paint('vg')}",n-1);await pg.wait_for_timeout(900)
+          q=await pg.evaluate(LG);print('logo visit',visit,q)
+          if not q['img'] or q['w']<60 or q['vis']=='hidden' or not q['nat']:probs.append(f'favtile: no logo on visit {visit} {q}')
       if name=='live':
         await pg.evaluate("()=>{const r=RT.vg;r.i=VG.all.findIndex(p=>p.t==='l');paint('vg')}");await pg.wait_for_timeout(700)
         await pg.click('#vgb .fi:not(.out)');await pg.wait_for_timeout(2500)

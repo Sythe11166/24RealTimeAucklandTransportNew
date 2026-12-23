@@ -89,3 +89,7 @@ Details of the build live in `CLAUDE.md`; the brand itself in the GlanceOS desig
   - Off at / Going to keep the Apple Maps navigation tile (already approved).
   - Tiles never repeat the card's big answer.
 - Motion audit (21 Dec 2026, owner): every new tile follows the 19 Dec rules. Numbers roll: bus time, take-instead time, Then/Next buses, Off at time/minutes/stops, tile temperatures, Coming home and Next hours temperatures, humidity, stock price. States pop once: late, cancelled ✕, disruption. Constant tickers stay still (sunset countdown, Spotify times).
+- Changes inside a widget (23 Dec 2026, owner): the glass swap means a different widget only. YouTube, same channel: the thumbnail turns over and the title rolls up. Another channel: everything slides across. Your routes: departure-board turn, line by line. Next song: cover and words slide. YouTube's slot is two channels a round, up to two videos each (owner's example), 60% of a page per video.
+- Music in the stack (23 Dec 2026, owner): it comes forward with the glass swap once its cover and colours are ready, waits for any change in progress, and when it stops the stack scrolls back the other way to the page it covered.
+- One card changes at a time across the page (Claude, 23 Dec 2026): two at once compete for the same frames.
+- Valorant news covers show the team the article is about, read from the article itself with VLR's own logo; stories about no single team keep the VCT mark (Claude, 23 Dec 2026).

@@ -26,56 +26,56 @@ try{new ResizeObserver(()=>requestAnimationFrame(nwFit)).observe($('nb'))}catch(
    then masked to the bottom of the card. The tint under the words follows how bright that part of the photo is. */
 const CANF=(()=>{try{return 'filter' in document.createElement('canvas').getContext('2d')}catch(e){return false}})();
 const imgOf=n=>{if(!n||!n.l)return null;const v=(NW.img||{})[n.l];return !v?null:typeof v==='string'?{u:v}:v.u?v:null};
-function nwFrost(slot,im){slot.querySelectorAll('canvas').forEach(c=>c.remove());const b=$('nw'),k=CANF?3:4,W=Math.max(16,Math.round(b.clientWidth/k)),H=Math.max(10,Math.round(b.clientHeight/k));
+function nwFrost(im){const b=$('nw'),k=CANF?3:4,W=Math.max(16,Math.round(b.clientWidth/k)),H=Math.max(10,Math.round(b.clientHeight/k));
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),iw=im.naturalWidth||1,ih=im.naturalHeight||1;
   const draw=z=>{const s=Math.max(W/iw,H/ih)*z,w=iw*s,h=ih*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h)};
   try{draw(1);if(CANF){x.filter='blur('+Math.round(9*3/k)+'px) saturate(1.15)';draw(1.12);x.filter='none'}
     else{/* older iPads have no canvas blur: shrink the photo to a few pixels and stretch it back, which blurs it without any CSS filter (a CSS filter is what spilled past the rounded corners) */
       const t=document.createElement('canvas'),tw=Math.max(4,Math.round(W/7)),th=Math.max(3,Math.round(H/7));t.width=tw;t.height=th;const tx=t.getContext('2d'),s=Math.max(tw/iw,th/ih);
-      tx.drawImage(im,(tw-iw*s)/2,(th-ih*s)/2,iw*s,ih*s);x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high'}catch(e){}const o=W/tw*.6,E=o*2;x.drawImage(t,-E,-E,W+2*E,H+2*E);x.globalAlpha=.34;[[-o,0],[o,0],[0,-o],[0,o]].forEach(([a,b2])=>x.drawImage(t,a-E,b2-E,W+2*E,H+2*E));x.globalAlpha=1}}catch(e){return}
-  c.className='nfz';slot.appendChild(c)}
+      tx.drawImage(im,(tw-iw*s)/2,(th-ih*s)/2,iw*s,ih*s);x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high'}catch(e){}const o=W/tw*.6,E=o*2;x.drawImage(t,-E,-E,W+2*E,H+2*E);x.globalAlpha=.34;[[-o,0],[o,0],[0,-o],[0,o]].forEach(([a,b2])=>x.drawImage(t,a-E,b2-E,W+2*E,H+2*E));x.globalAlpha=1}}catch(e){return null}
+  c.className='nfz';return c}
 /* ---------- news covers: a story with no photo gets a designed cover instead of a plain background ----------
    transit: AT-blue layers with a route line sweeping in from the edge (orange bus, green train, teal ferry)
    Valorant about a team: the team's own colour, its logo large and cropped off the edge; other Valorant: the VCT mark
    everything else: the Glance sky for the time of day, in the same layered bands as the sunrise tile */
-const nwTeam=n=>{if(!/Valorant|Roster|Patch/.test(n.src||''))return '';const T=String(n.t||'').toLowerCase();
-  return Object.keys(VAL.logos||{}).filter(x=>x.length>2&&T.includes(x.toLowerCase())).sort((a,b)=>b.length-a.length)[0]||''};
+/* the team comes with the story (the data loop reads it from the article, with its official logo); a story it hasn't read yet is
+   matched by name, without accents and filler words ("KRÜ signs…" finds "KRÜ Esports") */
+const nwPlain=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const nwTeam=n=>{if(!/Valorant|Roster|Patch/.test(n.src||''))return '';if(n.tm&&VAL.logos[n.tm])return n.tm;if(n.tm==='')return '';const T=' '+nwPlain(n.t)+' ';
+  return Object.keys(VAL.logos||{}).map(x=>[x,nwPlain(x),nwPlain(x.replace(/\b(e-?sports|gaming|team|club|clan)\b/ig,' '))]).filter(([,f,c])=>(f&&T.includes(' '+f+' '))||(c.length>1&&T.includes(' '+c+' '))).sort((a,b)=>b[1].length-a[1].length).map(x=>x[0])[0]||''};
 function nwCover(n){
   if(n.tr){const t=(n.t+' '+(n.b||'')).toLowerCase(),mode=/ferr/.test(t)?'#3ddbc8':/train|rail|crl|kiwirail|station|line\b/.test(t)?'#34c759':'#ff9f0a';
     return {k:'tr|'+mode,c:'cv cv-tr',h:'<svg class="cvr" viewBox="0 0 400 240" preserveAspectRatio="xMaxYMin slice"><path d="M228 -30C250 50 268 96 318 98S392 70 430 22" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="34" stroke-linecap="round"/><path d="M228 -30C250 50 268 96 318 98S392 70 430 22" fill="none" stroke="'+mode+'" stroke-width="15" stroke-linecap="round"/>'+[[247,42],[318,98],[384,72]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="9.5" fill="#fff" stroke="'+mode+'" stroke-width="6"/>').join('')+'</svg>'}}
   if(/Valorant|Roster|Patch/.test(n.src||'')){const nm=nwTeam(n),u=nm?nvLogoSrc(nm):'';
-    if(u)return {k:'tm|'+u,c:'cv cv-tm',st:'--tc:'+tcol(nm),h:'<img class="cvl" src="'+esc(u)+'" alt="">'};
+    if(u)return {k:'tm|'+u,c:'cv cv-tm',st:'--tc:'+tcol(nm),h:'<img class="cvl'+((VAL.lc[nm]||{}).p?' p':'')+'" data-n="'+esc(nm)+'" src="'+esc(u)+'" alt="">'};
     return {k:'vct',c:'cv cv-vct',h:'<img class="cvl" src="icons/vct-mark.png" alt="">'}}
   const m=nowMin(),ph=m<330||m>=1230?'nite':m<450?'dawn':m>=1050?'dusk':'day';
   return {k:'sky|'+ph,c:'cv cv-sky '+ph,h:'<b class="cvb1"></b><b class="cvb2"></b>'}}
-function nwBg(n){const P=imgOf(n);const L=[...$('nwbg').children],cur=L.find(x=>x.classList.contains('on'));
-  const off=()=>{NW.want='';L.forEach(x=>x.classList.remove('on'));$('nw').classList.remove('img','cv')};
-  if(!n||n.qt)return off();
-  const show=(key,fill)=>{if(NW.want!==key)return;const nx=cur===L[0]?L[1]:L[0];nx.innerHTML='';nx.className='';nx.removeAttribute('style');fill(nx);
-    nx.dataset.k=key;nx.classList.add('on');if(cur)cur.classList.remove('on')};
-  const cover=()=>{const C=nwCover(n),key='cv|'+C.k;if((cur?cur.dataset.k:'')===key)return;NW.want=key;
-    show(key,nx=>{nx.className=C.c;if(C.st)nx.setAttribute('style',C.st);nx.innerHTML=C.h});$('nw').classList.remove('img');$('nw').classList.add('cv')};
+/* a story's photo, ready to show: fetched, decoded and frosted while the card is still, so nothing heavy happens as it slides in
+   (owner, 23 Dec 2026: the photo used to arrive and be blurred during the push). The last three are kept.
+   Straight from the source first; if that host refuses, the same photo through a free image relay (which also shrinks it);
+   if both fail the story gets its cover, and the photo is asked for again next time round */
+const NWP=new Map();
+function nwPhoto(P){const b=$('nw'),key=P.u+'|'+b.clientWidth+'x'+b.clientHeight;let q=NWP.get(key);if(q)return q;
+  q={ok:0,cb:[]};NWP.set(key,q);if(NWP.size>3)NWP.delete(NWP.keys().next().value);
+  const end=ok=>{q.ok=ok;q.cb.splice(0).forEach(f=>f())},tries=[P.u,'https://images.weserv.nl/?w=1200&q=78&url='+encodeURIComponent(P.u.replace(/^https?:\/\//,''))];
+  const next=()=>{const src=tries.shift();if(!src){NW.bad=(NW.bad||0)+1;D['news photos failed']=NW.bad+' (last: '+(P.u.split('/')[2]||'')+')';NWP.delete(key);end(2);return}
+    const im=new Image();im.referrerPolicy='no-referrer';im.onload=()=>{const go=()=>{q.im=im;q.src=src;q.cv=nwFrost(im);end(1)};im.decode?im.decode().then(go,go):go()};im.onerror=next;im.src=src};next();return q}
+const nwPrep=n=>{const P=n&&!n.err&&!n.qt&&imgOf(n);return !P||nwPhoto(P).ok>0};
+function nwBg(n){const P=imgOf(n),L=[...$('nwbg').children],cur=L.find(x=>x.classList.contains('on')),ck=cur?cur.dataset.k:'';
+  if(!n||n.qt){NW.want='';L.forEach(x=>x.classList.remove('on'));$('nw').classList.remove('img','cv');return}
+  const show=(key,cls,fill)=>{const nx=cur===L[0]?L[1]:L[0];nx.innerHTML='';nx.className='';nx.removeAttribute('style');fill(nx);
+    nx.dataset.k=key;nx.classList.add('on');if(cur)cur.classList.remove('on');$('nw').classList.toggle('img',cls==='img');$('nw').classList.toggle('cv',cls==='cv')};
+  const cover=()=>{const C=nwCover(n),key='cv|'+C.k;NW.want=key;if(ck===key)return;show(key,'cv',nx=>{nx.className=C.c;if(C.st)nx.setAttribute('style',C.st);nx.innerHTML=C.h})};
   if(!P)return cover();
-  const key=P.u;if((cur?cur.dataset.k:'')===key)return;NW.want=key;
-  /* the photo straight from the source first; if that host refuses, the same photo through a free image relay (which also
-     shrinks it, so the iPad downloads less); if both fail, the story gets its cover instead */
-  const tries=[P.u,'https://images.weserv.nl/?w=1200&q=78&url='+encodeURIComponent(P.u.replace(/^https?:\/\//,''))];let i=0;
-  const next=()=>{if(NW.want!==key)return;if(i>=tries.length){NW.bad=(NW.bad||0)+1;D['news photos failed']=NW.bad+' (last: '+(P.u.split('/')[2]||'')+')';return cover()}
-    const src=tries[i++],im=new Image();im.referrerPolicy='no-referrer';
-    im.onload=()=>show(key,nx=>{nx.style.backgroundImage='url("'+src.replace(/"/g,'%22')+'")';const bl=P.b!=null?P.b:.5;nx.style.setProperty('--nt',Math.min(.68,Math.max(.2,.2+(bl-.3)*.85)).toFixed(2));nwFrost(nx,im);$('nw').classList.remove('cv');$('nw').classList.add('img')});
-    im.onerror=next;im.src=src};
-  next()}
-async function newsImg(){try{const r=await fetch(DATA+'newsimg.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(r.ok){const j=await r.json();NW.img=j&&j.img||{};NW.trA=Array.isArray(j&&j.tr)?j.tr:null;NW.rnzA=Array.isArray(j&&j.rnz)?j.rnz:NW.rnzA;D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo'}}catch(e){}}
-rotor('nw','nb','nd',nwCard,18000,{tr:'tr-push',show:n=>{nwFit();nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
+  const key=P.u;NW.want=key;if(ck===key)return;const q=nwPhoto(P),done=()=>{if(NW.want!==key)return;if(q.ok!==1)return cover();
+    show(key,'img',nx=>{nx.style.backgroundImage='url("'+q.src.replace(/"/g,'%22')+'")';const bl=P.b!=null?P.b:.5;nx.style.setProperty('--nt',Math.min(.68,Math.max(.2,.2+(bl-.3)*.85)).toFixed(2));if(q.cv)nx.appendChild(q.cv)})};
+  if(q.ok)done();else q.cb.push(done)}
+/* true = fresh from the network; false = the last copy (the offline layer's, or what this page already had) */
+async function newsImg(){try{const r=await fetch(DATA+'newsimg.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(!r.ok)return false;const j=await r.json();NW.img=j&&j.img||{};NW.trA=Array.isArray(j&&j.tr)?j.tr:null;NW.rnzA=Array.isArray(j&&j.rnz)?j.rnz:NW.rnzA;NW.at=+(j&&j.at)||0;
+  D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo';return !netOld(r)}catch(e){return false}}
+rotor('nw','nb','nd',nwCard,18000,{tr:'tr-push',key:n=>n.l||n.t||'x',time:1050,prep:nwPrep,ready:nwPrep,show:n=>{nwFit();nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
 $('vg').addEventListener('click',e=>{
-  if(e.target.closest('#vgm')){e.stopPropagation();navOpen('home');return}
-  if(e.target.closest('#vgs')){vdTouch();
-    if(e.target.closest('.vsx')){navClose();return}if(e.target.closest('.vnback')){navBack();return}
-    const pm=e.target.closest('.mhit button');if(pm){VD.tab=pm.dataset.pm;navRender(null);return}
-    const b=e.target.closest('[data-vt]');if(b){VD.tab=b.dataset.vt;navRender(null);return}
-    const g=e.target.closest('[data-go]');if(g){vgJump(g.dataset.go);return}
-    const x=e.target.closest('.vexp');if(x){const id=x.dataset.rid;navClose();TK.man=id;delete TK.dis[id];valRender();return}
-    return}
   const c=e.target.closest('.tkclose');if(c){if(TK.lv===c.dataset.id)TK.lv=null;else{TK.dis[c.dataset.id]=1;if(TK.man===c.dataset.id)TK.man=null}valRender();return}
   const lv=e.target.closest('[data-lid]');if(lv&&!lv.closest('.tkp')){TK.lv=lv.dataset.lid;valRender();return}
   const h=e.target.closest('.mhit button');if(h){TK.pm[h.dataset.mid]=+h.dataset.pm;valRender();return}
@@ -95,7 +95,7 @@ function newsRender(){
   if(T.length){const tt=new Set(T.map(x=>x.t));R=R.filter(x=>!tt.has(x.t))}
   R.forEach((x,i)=>{L.push(x);if((i+1)%3===0){if(t<T.length)L.push(T[t++]);if(v<V.length)L.push(V[v++])}});
   while((t<T.length||v<V.length)&&L.length<18){if(t<T.length)L.push(T[t++]);if(v<V.length)L.push(V[v++])}
-  if(L.length)setItems('nw',L);else if(NW.err)setItems('nw',[{err:NW.err}]);else if(!pgOn('nw','rnz')&&!T.length&&!V.length)setItems('nw',[{err:'no sections switched on'}]);
+  if(L.length)setItems('nw',L,1);else if(NW.err)setItems('nw',[{err:NW.err}]);else if(!pgOn('nw','rnz')&&!T.length&&!V.length)setItems('nw',[{err:'no sections switched on'}]);
 }
 /* transit news: gathered by the GitHub Action from Greater Auckland, Bike Auckland, the NZ Herald, 1News, Stuff and RNZ
    (transport stories only), keeping only stories that have a photo. Older data without that list falls back to RNZ's
@@ -113,14 +113,14 @@ async function transitNews(rnzAll){
 async function news(){
   try{
     /* RNZ's stories are read by the data loop (with the photos), so the iPad talks to no third-party news service */
-    await newsImg();let it=(NW.rnzA||[]).map(x=>({t:x.t,d:x.d,l:x.l,p:x.p,cat:x.c}));if(!it.length)throw new Error('waiting for the news data');
+    const live=await newsImg();let it=(NW.rnzA||[]).map(x=>({t:x.t,d:x.d,l:x.l,p:x.p,cat:x.c}));if(!it.length)throw new Error('waiting for the news data');
     D['news stories']=it.length;
     if(pgOn('nw','tr'))transitNews(it).then(T=>{NW.tr=T;newsRender()}).catch(e=>{D['transit news']='failed: '+e.message});
     const seen=new Set(),today=F5.format(new Date());
     it=it.filter(x=>x.t&&!seen.has(x.t)&&seen.add(x.t)).map(x=>{const dt=pdate(x.p);return{t:clean(x.t),b:blurb(x.d),l:x.l,src:'RNZ',cat:x.cat,dt:+dt||0,ago:isNaN(dt)?'':ago(dt)}}).sort((a,b)=>b.dt-a.dt);
     const td=it.filter(x=>x.dt&&F5.format(new Date(x.dt))===today);
     const ph=it.filter(x=>imgOf(x)),tdp=td.filter(x=>imgOf(x));   /* only stories with a photo */
-    NW.rnz=(tdp.length>=4?tdp:ph).slice(0,10);NW.err='';srcOk('news');newsRender();
-  }catch(e){NW.err=e.message;NW.rnz=[];srcBad('news',e.message);newsRender()}
+    NW.rnz=(tdp.length>=4?tdp:ph).slice(0,10);NW.err='';if(live)srcOk('news');else{if(!SRC.news.ok&&NW.at)SRC.news.ok=NW.at;srcBad('news','no connection, showing the last stories')}newsRender();
+  }catch(e){NW.err=e.message;srcBad('news',e.message);newsRender()}
 }
 

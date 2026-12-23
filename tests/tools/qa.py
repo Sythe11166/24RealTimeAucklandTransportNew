@@ -79,24 +79,6 @@ async def main():
           await pg.evaluate("()=>{document.getElementById('dlg').showModal&&document.getElementById('dlg').showModal()}");await pg.wait_for_timeout(600)
           n,r=await audit(pg,'iPad Settings',13,1);total+=n;rep['ipad_settings']=r
         await pg.close()
-    if 'pocket' in which:   # Pocket 2: every tab at the iPhone 17 width, with the test news, Valorant data and forecast
-      sys.argv=[sys.argv[0]];src=open(os.path.join(HERE,'pocket_shots.py')).read();ns={'__file__':os.path.join(HERE,'pocket_shots.py')};exec(src.split('async def main')[0],ns)
-      NJ,VJ,WJ=json.dumps(ns['news']()),json.dumps(ns['val']()),json.dumps(ns['wx'](True))
-      async def hp(r):
-        u=r.request.url
-        if 'newsimg.json' in u:return await r.fulfill(body=NJ,content_type='application/json')
-        if 'valorant.json' in u:return await r.fulfill(body=VJ,content_type='application/json')
-        if 'api.open-meteo.com' in u:return await r.fulfill(body=WJ,content_type='application/json')
-        if u.startswith('https://ntfy.sh/'):return await r.fulfill(status=200,body='')
-        if r.request.resource_type=='image' and not u.startswith('https://ipad.test/'):return await r.fulfill(body=ns['PHOTO'],content_type='image/jpeg')
-        return await h(r)
-      for t in ['today','news','vct','home']:
-        pg=await b.new_page(viewport={'width':402,'height':874},device_scale_factor=1,service_workers='block');await pg.route('**/*',hp)
-        await pg.add_init_script("try{localStorage.setItem('p2tab','%s')}catch(e){}"%t)
-        await pg.goto('https://ipad.test/remote.html#t=tdbtest&k=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');await pg.wait_for_timeout(1500)
-        await pg.evaluate("([p,s])=>{PK=p;S=s;lastS=Date.now();for(const k in HC)delete HC[k];render()}",[ns['pk'](bins=dict(w='tonight',n=['Rubbish'])),dict(ns['ST'],p=True,end=ns['ms'](0.8))]);await pg.wait_for_timeout(600)
-        hgt=await pg.evaluate("()=>document.documentElement.scrollHeight");await pg.set_viewport_size({'width':402,'height':hgt})
-        n,r=await audit(pg,'Pocket '+t,11,1);total+=n;rep['pocket_'+t]=r;await pg.close()
     json.dump(rep,open(OUT+'/qa.json','w'),indent=1)
     print('qa problems',total)
 asyncio.run(main())

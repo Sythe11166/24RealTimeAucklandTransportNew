@@ -82,6 +82,9 @@ async def main():
           bb=await pg.locator('#'+os.environ['SWIPE']).bounding_box();x=bb['x']+bb['width']/2;y=bb['y']+bb['height']/2;await pg.mouse.move(x,y);await pg.mouse.down();await pg.mouse.move(x-160,y+5,steps=6);await pg.mouse.up();await pg.wait_for_timeout(1200)
         st=await pg.evaluate("()=>({now:document.getElementById('app').dataset.now,lead:document.getElementById('app').dataset.lead,fv:document.getElementById('app').dataset.fv,nobus:document.getElementById('app').hasAttribute('data-nobus'),D:D.now,tom:D['tomorrow timetable'],errs:ERRS.slice(-3)})")
         # clipping audit of the lead + every card
+        for _ in range(12):   # a card mid-change is measured once it is still
+          if not await pg.evaluate("()=>Object.values(RT).some(r=>r.busy)"):break
+          await pg.wait_for_timeout(200)
         clip=await pg.evaluate("""()=>{const bad=[];document.querySelectorAll('main>section').forEach(s=>{if(!s.offsetParent)return;const c=s.getBoundingClientRect();s.querySelectorAll('*').forEach(e=>{if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;if(e.matches('.cvb1,.cvb2'))return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;if(r.right>c.right+1.5||r.bottom>c.bottom+1.5||r.left<c.left-1.5||r.top<c.top-1.5){if(getComputedStyle(e).visibility!=='hidden')bad.push(s.id+' '+e.tagName+'.'+String(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className).slice(0,20))}})});return [...new Set(bad)].slice(0,8)}""")
         cut=await pg.evaluate(TRUNC)
         if os.environ.get('SWEEP'):   # fit pass (16 Dec 2026): every page of every card, text cut by an ellipsis/clamp or clipped

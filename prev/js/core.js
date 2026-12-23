@@ -249,7 +249,9 @@ function roll(el,v,o){v=String(v);if(o==null)o=el.dataset.rv;el.dataset.rv=v;if(
     R=(x,y)=>'<span class="rl'+(dn?' dn':'')+'"><span class="r0">'+esc(x)+'</span><span class="r1">'+esc(y)+'</span></span>';
   /* same length: only the digits that changed move; 10 -> 9 or 12 -> 1: the whole number rolls as one */
   el.innerHTML=o.length===v.length?[...v].map((c,i)=>c===o[i]?esc(c):R(o[i],c)).join(''):R(o,v);
-  clearTimeout(el._rt);el._rt=setTimeout(()=>{if(el.dataset.rv===v&&el.isConnected)el.textContent=v},700)}
+  clearTimeout(el._rt);el._rt=setTimeout(()=>{if(el.dataset.rv===v&&el.isConnected){el.textContent=v;   /* the settled number can be wider than mid-roll: a focus card refits once it lands */
+    requestAnimationFrame(()=>{if(el.closest('.wb')&&typeof wbFit==='function')safe('Focus fit',wbFit);else if(el.closest('#bl'))safe('Bus fit',svFit);
+      else if(el.closest('#tlv')&&typeof lvFit==='function')safe('Leave fit',lvFit);else{const c=el.closest('.stc,.tl,section');if(c)noCut(c)}})}},700)}   /* same for the bus card, Leave now and the rest */
 function mv(root,scope){if(!root||!root.querySelectorAll)return;scope=scope||root.id||'x';
   root.querySelectorAll('[data-rk]').forEach(e=>{if(e.children.length)return;const k=scope+'/'+e.dataset.rk,v=e.textContent,o=MV.rk[k];MV.rk[k]=v;if(o!=null&&o!==v)roll(e,v,o);else e.dataset.rv=v});
   const P=MV.pop[scope]||new Set(),N=new Set();root.querySelectorAll('[data-pop]').forEach(e=>{const k=e.dataset.pop;N.add(k);if(!P.has(k)&&mvOk()){e.classList.remove('pop1');void e.offsetWidth;e.classList.add('pop1')}});MV.pop[scope]=N}

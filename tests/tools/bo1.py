@@ -15,7 +15,7 @@ async def main():
         pth=ROOT+FX(u.split('https://ipad.test/')[1].split('?')[0]);return await (r.fulfill(path=pth) if os.path.exists(pth) else r.fulfill(status=404,body=''))
       await r.abort()
     pg=await b.new_page(service_workers='block',viewport={'width':1366,'height':1024},device_scale_factor=1);pg.on('pageerror',lambda e:errs.append(str(e)))
-    await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(3500);await pg.evaluate(SETUP);await pg.wait_for_timeout(500)
+    await pg.route('**/*',h);await pg.add_init_script("localStorage.setItem('away','0');localStorage.setItem('dimOn','')");await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(3500);await pg.evaluate(SETUP);await pg.wait_for_timeout(500)
     for n,m in CASES:
       txt=await pg.evaluate("m=>{const box=document.querySelector('#vgb');box.innerHTML=nvLive(m);return box.innerText.replace(/\\s+/g,' ')}",m)
       print(n,'| card:',txt);await pg.locator('#vg').screenshot(path=OUT+f'/bo1_{n}.png')

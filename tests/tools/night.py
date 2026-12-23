@@ -27,20 +27,24 @@ async def main():
     pg=await b.new_page(service_workers='block',viewport={'width':1188,'height':863});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:160]))
     await pg.add_init_script(INIT);await pg.clock.install(time=T0);await pg.route('**/*',h)
     await pg.goto('https://ipad.test/index.html');await pg.wait_for_timeout(2500);await pg.evaluate(STUB)
+    async def S():   # the page may reload itself at 4am while we ask
+      for _ in range(4):
+        try:return await pg.evaluate(STATE)
+        except Exception:await pg.wait_for_timeout(1500)
     async def run(mins,every=10,tap_at=None):
       for i in range(mins):
         await pg.clock.run_for(60000)
-        st=await pg.evaluate(STATE)
+        st=await S()
         if tap_at and st['t']==tap_at:
-          await pg.mouse.click(600,430);await pg.wait_for_timeout(400);await pg.clock.run_for(1000);st=await pg.evaluate(STATE);st['t']+=' (tap)'
+          await pg.mouse.click(600,430);await pg.wait_for_timeout(400);await pg.clock.run_for(1000);st=await S();st['t']+=' (tap)'
         if i%every==0 or '(tap)' in st['t']:log.append(st);print(st['t'],'night' if st['nite'] else 'widgets',
           'RAIN' if st['play'] else 'fading' if st['fade'] else '-','gain',st['gain'],'ctx',st['ctx'],'hint' if st['hint'] else '','pic' if st['pic'] else '','ends',st['endsAt'])
     await run(4)                          # 9:59pm: before night
     await run(380,tap_at='10:10 pm')      # to 4:15am
-    pre=await pg.evaluate(STATE)
+    pre=await S()
     # what a reload does at 4:15am (the 4am reload, or iOS throwing the page away overnight)
     await pg.reload();await pg.wait_for_timeout(2500);await pg.evaluate(STUB);await pg.clock.run_for(65000)
-    post=await pg.evaluate(STATE);print('after reload',post)
+    post=await S();print('after reload',post)
     await run(90)                         # to 5:45am
     fin=await pg.evaluate(STATE)
     await b.close()

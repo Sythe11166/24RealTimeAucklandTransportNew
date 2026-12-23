@@ -38,7 +38,7 @@ const isHoliday=ds=>nzHolidays(+ds.slice(0,4)).has(ds);
    commits to the main branch); anywhere else (tests, a local copy), the data/ folder next to the page */
 const DATA=/\.github\.io$/.test(location.hostname)?'https://raw.githubusercontent.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/data/data/':'data/';
 const dataUrl=p=>typeof p==='string'&&p.startsWith('data/')?DATA+p.slice(5):p;
-const flag=k=>!!(GOS.flags&&GOS.flags[k]);
+
 if(!LS.g('stop')&&GOS.stop)LS.s('stop',GOS.stop);   /* your stop lives only on this iPad (Settings › Bus); the public settings file no longer carries it */
 const cfg=()=>({at:LS.g('at'),fh:LS.g('fh'),walk:LS.g('walk',GOS.walk),stop:LS.g('stop',GOS.stop),routes:LS.g('routes',GOS.routes)});
 const SRC={weather:{n:'Weather'},bus:{n:'Bus times'},stocks:{n:'Stocks'},news:{n:'News'},valorant:{n:'Valorant data'},loop:{n:'Data loop'}};
@@ -56,7 +56,7 @@ function staleAt(k){const t=dataAt(k);if(!t)return 0;
 const asOfT=k=>{const t=staleAt(k);return t?'as of '+hmt(t/1000):''},asOf=k=>{const s=asOfT(k);return s?'<span class="asof"> · '+s+'</span>':''};
 /* once a minute (and after each good fetch): only a card whose stale state flipped is redrawn */
 function staleTick(){for(const k in STALE){const s=!!staleAt(k);if(s===!!STL[k])continue;STL[k]=s;const el=$(STSEC[k]);if(el)el.classList.toggle('stale',s);D['stale: '+k]=s?asOfT(k):'no';
-  try{if(k==='weather'&&IS.W){setItems('wx',wxPages());paint('wx')}else if(k==='news'){newsRender();if(RT.nw&&RT.nw.items.length)paint('nw')}else if(k==='stocks')tlStock();else if(k==='valorant'){if(RT.vg&&RT.vg.items.length)paint('vg')}else if(k==='bus')busDraw()}catch(e){logErr('Stale',e)}}}
+  try{if(k==='weather'&&IS.W){redraw('wx')}else if(k==='news'){newsRender();redraw('nw')}else if(k==='stocks')tlStock();else if(k==='valorant'){redraw('vg')}else if(k==='bus')busDraw()}catch(e){logErr('Stale',e)}}}
 const DPR={k:'',force:0,n:0,t:0};
 const IS={W:null,svc:[],next:null,qs:[],qerr:'',mk:{open:false,txt:'US market'},alerts:[],news:[]},D={};
 /* ---------- error boundary: a failing widget is logged to Diagnostics and never takes the rest of the page with it ---------- */
@@ -94,35 +94,51 @@ const guard=(w,f,box)=>function(){try{const r=f.apply(this,arguments);return r&&
 /* no request may hang forever: anything without its own deadline gives up after 20 s, so a stuck connection can't freeze a card */
 {const F=window.fetch.bind(window);window.fetch=(u,o)=>{o=o||{};if(o.signal||typeof AbortController!=='function')return F(u,o);const c=new AbortController(),t=setTimeout(()=>c.abort(),2e4);return F(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))}}
 /* an image that fails to load never shows the browser's broken-picture icon: team logos fall back to the VCT mark (kept on this site), anything else just hides */
+let LOGOF=0;   /* a logo failed since the last good redraw: once the connection is back the cards are drawn again (netBack) */
 document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;
+  /* a news cover's team logo: VLR's own file next, then the VCT mark (never an empty cover) */
+  if(t.classList.contains('cvl')&&t.dataset.n&&typeof VAL!=='undefined'){const u=VAL.logos[t.dataset.n];LOGOF=1;t.classList.remove('p');if(!t.dataset.lc&&u&&u!==t.getAttribute('src')){t.dataset.lc=1;t.src=u}else{delete t.dataset.n;t.src='icons/vct-mark.png'}return}
+  /* the big card's cleaned logo won't load: VLR's own file next, then the initials (on the Your team poster: no logo rather than initials) */
+  if(t.classList.contains('nvli')&&t.dataset.n&&typeof VAL!=='undefined'){const n=t.dataset.n,u=VAL.logos[n];LOGOF=1;
+    if(!t.dataset.lc&&!noLogo(u)&&u!==t.getAttribute('src')){t.dataset.lc=1;t.src=u;return}
+    if(t.closest('#vgpl')){const g=document.querySelector('#vgb .fi:not(.out) .nvpost2');if(g)g.classList.add('nolg');const L=$('vgpl');L.innerHTML='';delete L.dataset.k;return}
+    t.outerHTML=badge(n,'','','',1);return}
   /* a team logo that won't load: try the data loop's own cleaned copy, then the team's initials badge */
   if(t.classList.contains('tb')&&t.dataset.n&&typeof VAL!=='undefined'){const n=t.dataset.n,c=VAL.lc&&VAL.lc[n];
     if(c&&c.f&&!t.dataset.lc){t.dataset.lc=1;t.src=c.f;return}
-    if(typeof badge==='function'){const k=[...t.classList].filter(x=>!/^(tb|ev|fbk|big)$/.test(x)).join(' ');t.outerHTML=badge(n,'',k,'',t.classList.contains('big'));D['logos that fell back']=(D['logos that fell back']|0)+1;return}}
-  if(t.classList.contains('tb')&&!t.dataset.fb){t.dataset.fb=1;t.classList.remove('ev');t.classList.add('fbk');t.src='icons/vct-mark.png';return}t.style.visibility='hidden';D['images that failed']=(D['images that failed']|0)+1},true);
+    if(typeof badge==='function'){LOGOF=1;const k=[...t.classList].filter(x=>!/^(tb|ev|fbk|big)$/.test(x)).join(' ');t.outerHTML=badge(n,'',k,'',t.classList.contains('big'));D['logos that fell back']=(D['logos that fell back']|0)+1;return}}
+  if(t.classList.contains('tb')&&!t.dataset.fb){t.dataset.fb=1;t.classList.remove('ev');t.classList.add('fbk');t.src='icons/vct-mark.png';return}t.style.visibility='hidden';LOGOF=1;D['images that failed']=(D['images that failed']|0)+1},true);
 addEventListener('error',e=>logErr('Page',e.error||e.message));addEventListener('unhandledrejection',e=>logErr('Background task',e.reason));
+/* netOld: an answer from the offline layer's store (sw.js), not from the network. netErr: no connection, or nothing came back in 20 s */
+const netOld=r=>{try{return r.headers.get('x-glance-old')==='1'}catch(e){return false}},netErr=e=>!!e&&(e instanceof TypeError||e.name==='AbortError');
 let BUSY=0,LR=0,isoQ=0;const _fetch=window.fetch.bind(window);
 const isoon=()=>{if(!isoQ)isoQ=requestAnimationFrame(()=>{isoQ=0;updRefresh()})};
-window.fetch=(...a)=>{BUSY++;isoon();return _fetch(...a).then(r=>{if(r.ok)LR=Date.now();netSet(true);return r},e=>{if(e instanceof TypeError)netProbe();throw e}).finally(()=>{BUSY--;isoon()})};
+window.fetch=(...a)=>{BUSY++;isoon();return _fetch(...a).then(r=>{if(netOld(r)){netProbe();return r}if(r.ok)LR=Date.now();netSet(true);return r},e=>{if(netErr(e))netProbe();throw e}).finally(()=>{BUSY--;isoon()})};
 /* ---------- connection health: a failed request triggers one tiny check of this page's own address (no CORS, no third party).
    Only when that also fails is the connection marked down; while down it re-checks every 30 s. Nothing runs while all is well. ---------- */
 const NET={up:true,since:0,drops:[],pr:0,t:0};
 function netSet(up){if(up===NET.up)return;NET.up=up;const n=Date.now();
   if(!up){NET.since=n;NET.drops.unshift({t:n});NET.drops.length=Math.min(NET.drops.length,12);clearInterval(NET.t);NET.t=setInterval(netProbe,3e4)}
   else{clearInterval(NET.t);const d=NET.drops[0];if(d&&!d.e)d.e=n;
-    if(n-NET.since>45e3){setTimeout(()=>{weather();buses();news();valData()},800)}}   /* back online after a real drop: refresh everything once */
+    netBack(n-NET.since)}
   D.connection=(up?'online':'offline since '+hmt(n/1000))+(NET.drops.length?' · '+NET.drops.length+' drop'+(NET.drops.length>1?'s':'')+' this session, last '+hmt(NET.drops[0].t/1000)+(NET.drops[0].e?' for '+dur((NET.drops[0].e-NET.drops[0].t)/6e4):''):'');
   isoon()}
+/* back online (owner, 23 Dec 2026: "return to normal on its own"). After a drop of 45 s or more everything is asked for once; after a
+   blip only what failed. One source every 0.7 s, so they don't all land together; pictures that failed are asked for again */
+function netBack(ms){const all=ms>45e3,bad=k=>all||(SRC[k]&&SRC[k].bad),J=[];if(bad('weather'))J.push(weather);if(!DM.on){if(bad('bus'))J.push(buses);if(bad('valorant'))J.push(valData);if(bad('news'))J.push(news);
+    if(bad('stocks'))J.push(()=>stocks(true));if(all||YT.bad)J.push(()=>{YT.t=0;return ytLoad()});if(bad('google'))J.push(()=>{GB.t=0;return gbLoad()});if(all)J.push(()=>{SP.t=0;return spPoll()})}
+  if(LOGOF)J.push(()=>{LOGOF=0;[...$('nwbg').children].forEach(e=>{if(/^cv/.test(e.dataset.k||''))delete e.dataset.k});['vg','nw','tmo'].forEach(k=>{const r=RT[k];if(r&&r.items.length&&!r.busy&&$(r.box).offsetParent)paint(k)})});
+  J.forEach((f,i)=>setTimeout(()=>{if(NET.up)safe('Back online',()=>{const p=f();if(p&&p.catch)p.catch(e=>logErr('Back online',e))})},800+i*700))}
+/* the last good copy of things the offline layer can't keep (weather, prices, your stop's timetable), so a reload with the Wi-Fi down
+   still has something true to show, marked with its own time. Public data only: no keys, mail or calendar */
+const KEEP={put:(k,v)=>LS.s('keep_'+k,JSON.stringify({t:Date.now(),v})),get:(k,ms)=>{try{const x=JSON.parse(LS.g('keep_'+k,'null'));return x&&x.v&&Date.now()-x.t<ms&&x.t<=Date.now()+6e4?x:null}catch(e){return null}}};
 function netProbe(){if(NET.pr)return;NET.pr=1;
   if(navigator.onLine===false){NET.pr=0;netSet(false);return}
   _fetch(location.pathname+'?ping='+Date.now(),{method:'HEAD',cache:'no-store'}).then(()=>netSet(true),()=>netSet(false)).finally(()=>{NET.pr=0})}
 addEventListener('offline',()=>netSet(false));addEventListener('online',netProbe);
 
 /* ---------- rotators (with slide transitions) + auto-fit ---------- */
-function fitBox(id,max,min=10){max*=SK;min*=SK;const b=$(id),l=b.lastElementChild,f=l&&l.querySelector('.fit');if(!f)return;let s=max;f.style.fontSize=s+'px';while(s>min&&f.scrollHeight>b.clientHeight+1){s-=1;f.style.fontSize=s+'px'}}
-const SK=1,setK=()=>{};
-const RT={};
-const fitOf=k=>RT[k].o.fit*(k==='nw'&&LS.g('cardq','1')==='0'?1.4:1);   /* news gets bigger text when it also has the quote's space */
+function fitBox(id,max,min=10){const b=$(id),l=b.lastElementChild,f=l&&l.querySelector('.fit');if(!f)return;let s=max;f.style.fontSize=s+'px';while(s>min&&f.scrollHeight>b.clientHeight+1){s-=1;f.style.fontSize=s+'px'}}
 /* bus rows always fit: pills that don't fit on the one line are left out whole (never cut), then a two-line destination
    drops to one, then the row's text steps down until everything is inside. Runs after every draw and whenever a row changes size. */
 function clkFit(){const t=$('tclk'),m=t&&t.querySelector('.tckm');if(!m||!m.clientHeight)return;let k=1;t.style.setProperty('--ck',1);
@@ -164,7 +180,7 @@ function fitWatch(){if(document.hidden||(typeof DM!=='undefined'&&DM.on))return;
       else if(own){const q=e.getBoundingClientRect();if(q.width>0&&(q.right>R.right+2||q.bottom>R.bottom+2||q.left<R.left-2))out.push(nm+': spills "'+e.textContent.trim().slice(0,40)+'"')}})});
   if(!out.length)return;let L=[];try{L=JSON.parse(LS.g('fitlog','[]'))||[]}catch(e){}const now=Date.now();
   [...new Set(out)].slice(0,5).forEach(w=>{if(!L.some(x=>x.w===w&&now-x.t<36e5*6))L.push({t:now,w})});LS.s('fitlog',JSON.stringify(L.slice(-20)))}
-const refitAll=()=>{safe('Bus fit',svFit);safe('Clock fit',clkFit);['nw'].forEach(k=>{const r=RT[k];if(r&&r.o.fit)fitBox(r.box,fitOf(k))});fitBox('qb',26);setTimeout(noCutAll,60)};
+const refitAll=()=>{safe('Bus fit',svFit);safe('Clock fit',clkFit);fitBox('qb',26);setTimeout(noCutAll,60)};
 /* how long each card shows a page: Settings > Widgets can change it (seconds, saved as rs_<card>) */
 const rms=(key,d)=>{const s=+LS.g('rs_'+key,'');return s>=3&&s<=120?s*1000:d};
 /* every card shares one once-a-second check (one timer instead of one per card); a page moves on once it has been up for its time */
@@ -187,54 +203,6 @@ function heatRoll(){const c=HEAT.cur;let an=[];try{an=document.getAnimations().f
   const r=HEAT.hr||(HEAT.hr={k:hk,t:m.t,w:0,n:0,mx:0,lag:0,an:0,au:0});r.w+=m.w;r.n++;r.mx=Math.max(r.mx,m.w);r.lag=Math.max(r.lag,m.lag);r.an=Math.max(r.an,m.an);if(au==='running')r.au++}
 every(6e4,heatRoll);
 setInterval(beat,1000);
-function rotor(key,box,dots,render,ms,o){RT[key]={i:0,items:[],box,dots,render,o:o||{},ms};if(o&&o.tr)$(box).classList.add(o.tr)}
-function rotTick(){if(document.hidden||DM.on)return;for(const key in RT){if((key==='nw'&&TK.on)||(key==='tmo'&&!$('tmo').offsetParent))continue;
-  const R=RT[key];if(R.items.length<2)continue;const b0=rms(key,R.ms),base=(R.o.len&&R.o.len(R.items[R.i],b0))||Math.max(b0,R.o.dwell?R.o.dwell(R.items[R.i]):0),calm=Date.now()-(R.chg||0)>base*R.items.length?2:1,need=base*calm;   /* nothing new for a full round: each page stays twice as long */if(Date.now()-(R.at||0)<need-400)continue;
-  safe(key==='vg'?'Valorant':key==='nw'?'News':'Page',()=>step(key,1))}}
-function setItems(key,items,quiet){const r=RT[key],s=JSON.stringify(items);if(r.s===s)return;r.chg=Date.now();const same=r.items.length===items.length;
-  if(quiet&&same&&r.items[r.i]&&items[r.i]&&r.items[r.i].t===items[r.i].t){const f=[...$(r.box).children].filter(o=>o.classList.contains('fi')&&!o.classList.contains('out')).pop();if(f){r.s=s;r.items=items;f.classList.add('q');const h=r.render(items[r.i],r.i,items.length);if(r.o.morph)r.o.morph(f,h);else f.innerHTML=h;mv(f,key+'|'+r.i+'|'+(items[r.i].t||''));return}}
-  r.s=s;r.items=items;r.i=same?Math.min(r.i,items.length-1):0;paint(key)}
-function step(key,d){const r=RT[key];if(r.items.length>1){const w=d>0&&r.i+d>=r.items.length;r.i=(r.i+d+r.items.length)%r.items.length;
-  /* a new round of the stack: YouTube's two-video window moves on (home.js) */
-  if(w&&key==='tmo'&&typeof YTR!=='undefined'){YTR.rd++;const it=stItems();if(it.length){r.items=it;r.s=JSON.stringify(it);r.i=Math.min(r.i,it.length-1)}}
-  paint(key)}}
-function swapIn(boxId,html){const box=$(boxId);[...box.children].forEach(o=>{if(!o.classList.contains('fi'))return;if(o.classList.contains('out'))o.remove();else{o.classList.add('out');setTimeout(()=>o.remove(),1100)}});const n=document.createElement('div');n.className='fi';n.innerHTML=html;box.appendChild(n);return n}
-function paint(key){
-  const r=RT[key],it=r.items[r.i];if(it===undefined)return;const box=$(r.box);r.at=Date.now();
-  [...box.children].forEach(o=>{if(!o.classList.contains('fi'))return;if(o.classList.contains('out'))o.remove();else{o.classList.add('out');setTimeout(()=>o.remove(),1100)}});
-  const n=document.createElement('div');n.className='fi';n.innerHTML=r.render(it,r.i,r.items.length);if(r.o.tr==='tr-stack')stkCard(n,r);box.appendChild(n);mv(n,key+'|'+r.i+'|'+(it&&it.t||''));
-  $(r.dots).innerHTML=r.items.length>1?r.items.map((_,k)=>'<i'+(k===r.i?' class="on"':'')+'></i>').join(''):'';
-  if(r.o.fit)fitBox(r.box,fitOf(key));
-  if(r.o.show)safe('Page',()=>r.o.show(it));
-  requestAnimationFrame(()=>safe('Fit',()=>noCut(n)));setTimeout(()=>safe('Fit',()=>noCut(n)),600);
-}
-
-/* Smart stack motion (owner picked A, 19 Dec 2026; research and boards on the canvas "Smart stack · motion"). Each stack page is a
-   card of its own: it carries its own background, so the whole card moves. A change is a scroll, like iOS: the new card rises from
-   below the frame while the old one rises out, shrinking to 90% and fading (Apple's neighbouring widgets sit at 0.9 scale). One
-   curve for both, Apple's non-bouncy spring shape as a cubic-bezier (Safari runs those on the graphics chip; its linear() springs
-   fall back to the main thread). Vertical page dots show for 1.6 s at the right edge, then fade. Only transform and opacity move. */
-function stkCard(n,r){const s=$(r.box).closest('section');if(!s)return;const st=s.style,sp=s.dataset.pg==='sp',a=(sp?st.getPropertyValue('--spb'):st.getPropertyValue('--t1')).trim(),
-    b=(sp?st.getPropertyValue('--spb'):st.getPropertyValue('--t2')).trim();if(a)n.style.background='linear-gradient(145deg,'+a+','+(b||a)+')';
-  /* a page of another colour: the card's separation from the sky is worked out again for it now, not at the next sky update a
-     minute later (a white page after a dark one sat under the dark page's grey wash; found 20 Dec 2026) */
-  if(a&&s._sep!==a){s._sep=a;if(typeof sepCards==='function')setTimeout(()=>safe('Card separation',sepCards),1050)}   /* after the glass swap (980 ms): measured mid-swap it read the glass, not the card */
-  /* glass swap (owner, 19 Dec 2026, like iOS's Smart Stack): the card steps back a little, showing a glass outline in its slot (the
-     dock's own glass, no blur filter), the next card scrolls in, then it grows back to fill the slot and the glass is gone */
-  /* from one new video to the next: the card stays put and its thumbnail stack deals the next video forward (the front one lifts
-     away, the one behind steps up); everything else is a normal stack change */
-  const p=r.lastIt,it=r.items[r.i],box=$(r.box),deal=!!(p&&it&&p.t==='yt'&&it.t==='yt'&&(p.g||'main')===(it.g||'main')&&p.i!==it.i&&mvOk());r.lastIt=it;
-  box.classList.toggle('ytdeal',deal);   /* stays until the next change: taking it off early would restart the cards' animations */
-  if(!deal&&s.classList.contains('gl')&&mvOk()&&r.at0){const h=s.clientHeight||200;s.style.setProperty('--ss',Math.max(.9,Math.min(.95,1-16/h)).toFixed(3));
-    s.classList.add('sg');clearTimeout(s._sg);s._sg=setTimeout(()=>s.classList.remove('sg'),980)}r.at0=1;
-  /* page dots like iOS: one per page, the current one always in the middle; the column slides as the page changes and the
-     dots fade and shrink with distance, so up to five show and none leaves a hole */
-  let d=s.querySelector('.stkd');if(!d){d=document.createElement('div');d.className='stkd';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="stkr"></div>';s.appendChild(d)}
-  const R=d.firstChild,L=r.items.length;if(L<2){d.classList.remove('show');R.innerHTML='';return}
-  if(R.children.length!==L){R.style.transition='none';R.innerHTML='<i></i>'.repeat(L);void R.offsetWidth;R.style.transition=''}
-  [...R.children].forEach((e,k)=>{const q=Math.abs(k-r.i);e.className=q===0?'on':q===1?'n1':q===2?'n2':'nx'});R.style.transform='translateY('+(-r.i*12)+'px)';
-  d.classList.add('show');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('show'),2400)}
-
 /* ---------- Motion (owner, 19 Dec 2026: every motion plan, in eco, smart about heat) ----------
    One rule set for the whole page: a change moves once and stops, only transform and opacity move (Safari runs those on the
    graphics chip), springs are written as cubic-bezier, nothing moves on the night screen, in quiet hours, with the page hidden or
@@ -245,7 +213,7 @@ const MV={rk:{},pop:{}},RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 const mvOk=()=>!document.hidden&&!RMQ.matches&&!(typeof DM!=='undefined'&&DM.on)&&!(typeof quietNow==='function'&&quietNow());
 function roll(el,v,o){v=String(v);if(o==null)o=el.dataset.rv;el.dataset.rv=v;if(o==null||o===v||!mvOk()||!el.isConnected){if(el.textContent!==v&&!el.children.length)el.textContent=v;return}
   const a=parseFloat(o.replace(/[^\d.-]/g,'')),b=parseFloat(v.replace(/[^\d.-]/g,'')),dn=!el.dataset.up&&isFinite(a)&&isFinite(b)&&b<a,   /* the clock always rolls up (59 -> 00 is later, not less) */
-    
+
     R=(x,y)=>'<span class="rl'+(dn?' dn':'')+'"><span class="r0">'+esc(x)+'</span><span class="r1">'+esc(y)+'</span></span>';
   /* same length: only the digits that changed move; 10 -> 9 or 12 -> 1: the whole number rolls as one */
   el.innerHTML=o.length===v.length?[...v].map((c,i)=>c===o[i]?esc(c):R(o[i],c)).join(''):R(o,v);
@@ -259,6 +227,8 @@ function mv(root,scope){if(!root||!root.querySelectorAll)return;scope=scope||roo
    travels from where it was to where it lands on the spring, and its contents fade back in as it settles (no stretched text) */
 function glide(fn){const S=[...document.querySelectorAll('#app>section')].filter(e=>e.offsetParent);if(!mvOk()||!S.length||!document.body.animate){fn();return}
   const A=new Map(S.map(e=>[e,e.getBoundingClientRect()]));fn();
+  /* a card that wasn't there before (the stack opening for music) comes forward into its place */
+  document.querySelectorAll('#app>section').forEach(e=>{if(!A.has(e)&&e.offsetParent)try{e.animate([{opacity:0,transform:'translateY(28px) scale(.92)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.32,.72,0,1)'})}catch(x){}});
   S.forEach(e=>{const a=A.get(e),b=e.getBoundingClientRect();if(!b.width||!b.height||!e.offsetParent)return;
     const dx=a.left-b.left,dy=a.top-b.top,sx=a.width/b.width,sy=a.height/b.height;if(Math.abs(dx)<2&&Math.abs(dy)<2&&Math.abs(sx-1)<.01&&Math.abs(sy-1)<.01)return;
     try{e.animate([{transformOrigin:'0 0',transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')'},{transformOrigin:'0 0',transform:'none'}],{duration:620,easing:'cubic-bezier(.32,.72,0,1)'});

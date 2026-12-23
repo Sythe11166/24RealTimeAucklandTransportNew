@@ -334,8 +334,64 @@ for (const m of upcoming.slice(0, 3)) {
   await sleep(900);
 }
 
+// Valorant news (vlr.gg/news): title, one-line summary, date, link
+const DATE_RE = /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}, \d{4}/;
+async function fetchNews() {
+  const $ = cheerio.load(await get('/news'));
+  const out = [];
+  $('a.wf-module-item').each((_, a) => {
+    const el = $(a), href = el.attr('href') || '';
+    if (!/^\/\d+\//.test(href)) return;
+    const leaf = el.find('div').filter((_, d) => $(d).children('div').length === 0).map((_, d) => txt($(d))).get().filter(Boolean);
+    const dm = DATE_RE.exec(txt(el)), t = leaf[0] || '';
+    const d = leaf.find((x, i) => i > 0 && x.length > 20 && !DATE_RE.test(x) && !/^by\b/i.test(x)) || '';
+    if (!t) return;
+    out.push({ t: t.slice(0, 160), d: d.slice(0, 220), ts: dm ? Date.parse(dm[0].replace('.', '') + ' 12:00:00 UTC') : null, url: BASE + href });
+  });
+  return out.slice(0, 6);
+}
+// which team a story is about, so its card carries that team's official logo (owner, 23 Dec 2026: most Valorant stories had none).
+// The article links every team it names (.article-body span.team: a link, then a hover card with the logo). The team whose name is in
+// the headline wins ("G2" finds "G2 Esports"); otherwise the only team in the opening paragraph; otherwise none (the VCT mark is right
+// for a story about the whole scene). Comments also carry team logos (fans' flairs), so only the article body is read.
+const FILL = /\b(e-?sports|gaming|team|club|clan)\b/ig;
+const plain = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const said = (title, name) => { const T = ' ' + plain(title) + ' ', full = plain(name), core = plain(String(name).replace(FILL, ' '));
+  return full && T.includes(' ' + full + ' ') ? full.length + 1 : core.length > 1 && T.includes(' ' + core + ' ') ? core.length : 0; };
+function pickTeam(title, teams) {
+  const best = teams.map(x => ({ ...x, m: said(title, x.n) })).filter(x => x.m).sort((x, y) => y.m - x.m)[0];
+  if (best) return best;
+  const p0 = Math.min(...teams.map(x => x.p)), first = teams.filter(x => x.p === p0);
+  return first.length === 1 ? first[0] : null;
+}
+async function articleTeams(path) {
+  const $ = cheerio.load(await get(path)), ps = $('.article-body p').get(), T = new Map();
+  $('.article-body span.team').each((_, e) => {
+    const el = $(e), a = el.children('a[href^="/team/"]').first(), id = (/^\/team\/\d+\/[^/?#]+/.exec(a.attr('href') || '') || [])[0];
+    if (!id || T.has(id)) return;
+    const src = el.find('.article-ref-card img').first().attr('src') || '', u = !src || /\/tmp\/|vlr\.png|placeholder/i.test(src) ? '' : abs(src), i = ps.indexOf(el.closest('p').get(0));
+    T.set(id, { n: txt(a), u, p: i < 0 ? 999 : i });
+  });
+  return [...T.values()].filter(x => x.n);
+}
+let news = old.news || [];
+try { await sleep(1200); const n = await fetchNews(); if (n.length) news = n; else console.log('news: no articles found'); }
+catch (e) { console.log('news skipped:', e.message); }
+// each article is read once (4 a run) and its team remembered with the story; '' = read, no single team
+{
+  const was = Object.fromEntries((old.news || []).filter(x => x.tm !== undefined).map(x => [x.url, x])); let n = 0;
+  for (const x of news) {
+    const o = was[x.url]; if (o) { x.tm = o.tm; if (o.tu) x.tu = o.tu; continue; }
+    if (x.tm !== undefined || n >= 4) continue; n++;
+    try { await sleep(1000); const t = pickTeam(x.t, await articleTeams(x.url.replace(BASE, ''))); x.tm = t && t.u ? t.n : ''; if (x.tm) x.tu = t.u; console.log('news team:', x.t.slice(0, 50), '|', x.tm || 'none'); }
+    catch (e) { console.log('news article skipped:', e.message); }
+  }
+}
+const NEWSM = news.filter(x => x.tm && x.tu).map(x => ({ a: x.tm, b: x.tm }));   // stand-ins: these teams' logos and colours are kept too
+
 // team logos: one match page per match with a missing logo, cached in the JSON so it rarely repeats
 const logos = { ...(old.logos || {}) };
+for (const x of news) if (x.tm && x.tu && !logos[x.tm]) logos[x.tm] = x.tu;
 // every match the page can show (VCT first, so the 8-per-run cap favours them), then the matches behind the favourite-team
 // lists (fu/fr), so a favourite like Sentinels always has its logo even when its matches sit deep in the lists
 const show = [...live, ...upcoming, ...results, ...xl, ...xu, ...xr];
@@ -399,13 +455,13 @@ async function logoColor(url) {
 const colors = { ...(old.colors || {}) };
 if (sharp) {
   let n = 0;
-  for (const m of [...FOLLOWM, ...show, ...favSrc]) for (const t of [m.a, m.b]) {
+  for (const m of [...FOLLOWM, ...NEWSM, ...show, ...favSrc]) for (const t of [m.a, m.b]) {
     if (colors[t] !== undefined || !logos[t] || n >= 8) continue;
     n++;
     try { colors[t] = await logoColor(logos[t]); } catch (e) { console.log('colour skipped:', t, e.message); }
   }
 }
-const keep = new Set([...show, ...favSrc, ...FOLLOWM].flatMap(m => [m.a, m.b]));
+const keep = new Set([...show, ...NEWSM, ...favSrc, ...FOLLOWM].flatMap(m => [m.a, m.b]));
 // clean logo copies for the big Valorant card: backdrop removed, margins trimmed, dark ones flagged (see logoclean.mjs)
 const lc = { ...(old.lc || {}) };
 if (sharp) {
@@ -443,26 +499,6 @@ for (const k of Object.keys(tp)) if (!keep.has(k)) delete tp[k];
 const evKeep = new Set(show.map(m => m.ev));
 for (const k of Object.keys(evlogos)) if (!evKeep.has(k)) delete evlogos[k];
 const vct = Object.entries(evlogos).find(([k]) => /vct/i.test(k))?.[1] || Object.values(evlogos)[0] || old.vct || '';
-
-// Valorant news (vlr.gg/news): title, one-line summary, date, link
-const DATE_RE = /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}, \d{4}/;
-async function fetchNews() {
-  const $ = cheerio.load(await get('/news'));
-  const out = [];
-  $('a.wf-module-item').each((_, a) => {
-    const el = $(a), href = el.attr('href') || '';
-    if (!/^\/\d+\//.test(href)) return;
-    const leaf = el.find('div').filter((_, d) => $(d).children('div').length === 0).map((_, d) => txt($(d))).get().filter(Boolean);
-    const dm = DATE_RE.exec(txt(el)), t = leaf[0] || '';
-    const d = leaf.find((x, i) => i > 0 && x.length > 20 && !DATE_RE.test(x) && !/^by\b/i.test(x)) || '';
-    if (!t) return;
-    out.push({ t: t.slice(0, 160), d: d.slice(0, 220), ts: dm ? Date.parse(dm[0].replace('.', '') + ' 12:00:00 UTC') : null, url: BASE + href });
-  });
-  return out.slice(0, 6);
-}
-let news = old.news || [];
-try { await sleep(1200); const n = await fetchNews(); if (n.length) news = n; else console.log('news: no articles found'); }
-catch (e) { console.log('news skipped:', e.message); }
 
 // current game patch (valorant-api.com/v1/version), checked at most once an hour; a new patch becomes a news story
 let patch = old.patch || null;

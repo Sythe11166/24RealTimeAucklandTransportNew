@@ -17,3 +17,4 @@ The detailed plan lives in the Claude Doc **"GlanceOS: what ships next"** (https
 - Rewrite the old stop out of git history, or leave it (ISS-011).
 | Your routes redesign (16 Dec) | — | Shipped: E in AT blue | Next hours and weather lead stay, fixed only (owner) | Owner's feedback on the iPad |
 - 21 Dec 2026 (9:30pm): Focus tiles A · Quiet shipped (owner pick after widget research), motion audit of the new tiles and dock, Sentinels logo fix. Next: the owner's tile-by-tile tweaks; ISS-072 long stop names.
+- 23 Dec 2026: in-widget animations, music coming forward, team logos (team page and news), Wi-Fi recovery, full code audit. Next: how it feels on the real iPad (Self-test › Show the motions); ISS-072.

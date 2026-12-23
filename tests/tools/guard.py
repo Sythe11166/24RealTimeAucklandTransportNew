@@ -12,6 +12,7 @@ BUS={
  'long':"BUS.rows.forEach(r=>{r.head='Britomart via Sandringham Road, Dominion Road and the City Centre';r.late=480;r.v={occupancy_status:3}});BUS.rows[0].dis=3",
  'three':"BUS.rows.push({route:'24R',trip:'c',sched:Date.now()/1000+2000,exp:Date.now()/1000+2100,head:'Britomart',live:false,v:{occupancy_status:5}})",
  'due':"BUS.rows[0].exp=Date.now()/1000+20;BUS.rows[0].sched=Date.now()/1000-200;BUS.rows[0].late=220",
+ 'old':"BUS.at=Date.now()-2e6;IS.alAll=[{h:'x',rel:1,rt:[]}]",   # old data and a disruption together (23 Dec 2026)
 }
 LV={
  'live':"stopPos=stopPos||{};stopPos.name='Test Street';IS.bus=[{route:'24R',mins:9,live:1,away:6}]",
@@ -22,7 +23,7 @@ LV={
 }
 LVCHK="""()=>{const t=$('tlv'),j=t.querySelector('.lvj'),r=t.getBoundingClientRect(),o=[];
  if(t.scrollHeight>t.clientHeight+1)o.push('tile taller than its box by '+(t.scrollHeight-t.clientHeight));
- if(j){const q=j.getBoundingClientRect();if(q.bottom>r.bottom+1)o.push('line below tile');const bg=getComputedStyle(j).backgroundColor;{const c=(bg.match(/\d+/g)||[]).map(Number);if(c.length<3||Math.min(c[0],c[1],c[2])<225)o.push('line background '+bg)}
+ if(j){const q=j.getBoundingClientRect();if(q.bottom>r.bottom+1)o.push('line below tile');const bg=getComputedStyle(j).backgroundColor;{const c=(bg.match(/[0-9]+/g)||[]).map(Number);if(c.length<3||Math.min(c[0],c[1],c[2])<225)o.push('line background '+bg)}
    const cs=[...j.querySelectorAll('.lc')];if(cs.length<8)o.push('only '+cs.length+' cells');
    const ic=[...j.querySelectorAll('.lc.h svg,.lc.k svg')];ic.forEach(s=>{const b=s.getBoundingClientRect();if(b.bottom>r.bottom-1||b.top<q.top)o.push('icon clipped')});
    const lab=[...j.querySelectorAll('.lvw1,.lvb1')];lab.forEach(e=>{if(e.scrollWidth>e.clientWidth+1)o.push('label overflow')})}
@@ -45,7 +46,7 @@ async def main():
       for mode in ['am','day','stack']:
         pg=await b.new_page(service_workers='block',viewport={'width':w,'height':hh});pg.on('pageerror',lambda e:errs.append(str(e)));await pg.route('**/*',h);await pg.goto('https://ipad.test/index.html')
         cm=('00:00','23:59') if mode=='am' else ('05:00','05:01')
-        await pg.evaluate("c=>{localStorage.setItem('dimOn','');localStorage.setItem('cmOn',c[0]);localStorage.setItem('cmOff',c[1]);localStorage.setItem('at','x');localStorage.setItem('stop','1234')}",list(cm));await pg.reload();await pg.wait_for_timeout(2500)
+        await pg.evaluate("c=>{localStorage.setItem('dimOn','');localStorage.setItem('away','0');localStorage.setItem('cmOn',c[0]);localStorage.setItem('cmOff',c[1]);localStorage.setItem('at','x');localStorage.setItem('stop','1234')}",list(cm));await pg.reload();await pg.wait_for_timeout(2500)
         await pg.evaluate(SETUP);await pg.evaluate("()=>{setItems('wx',wxPages());paint('wx')}")
         if mode=='stack': await pg.evaluate("()=>{spSet({id:'1',ti:'Good To Be',ar:'Some Artist',art:'',dur:200000,pos:80000,at:Date.now(),dev:'PC',dt:'computer',sh:1,rp:'context'});RT.tmo.s='';tmRender();paint('tmo')}")
         await pg.wait_for_timeout(700)
