@@ -17,8 +17,8 @@ async def main():
     pg=await page(b,'2026-12-14 07:20',{**base,'sndLeave':'1'})
     r=await pg.evaluate("()=>[D['last sound']||'',(document.querySelector('.gtst')||{}).textContent||'',NOW.k]");R['leave plays in the morning']=r[0].startswith('leave') and 'walk' in r[1];print(r)
     await pg.evaluate("()=>{delete D['last sound'];nowSounds()}");R['leave only once per bus']=not await pg.evaluate("()=>D['last sound']")
-    pg2=await page(b,'2026-12-14 23:30',{**base,'sndLeave':'1','sndDone':'1'})
-    r=await pg2.evaluate("async()=>[quietNow(),await sfx('done'),await sfx('leave'),await sfx('leave',1)]");R['no cues in quiet hours']=r[0] and not r[1] and not r[2];print(r)
+    pg2=await page(b,'2026-12-14 23:30',{**base,'sndLeave':'1','sndWash':'1'})
+    r=await pg2.evaluate("async()=>[quietNow(),await sfx('wash'),await sfx('leave'),await sfx('leave',1)]");R['no cues in quiet hours']=r[0] and not r[1] and not r[2];print(r)
     r=await pg2.evaluate("()=>{LS.s('rsvol','3');LS.s('sndNight','0');return quietNow()?Math.min(RSV['3'],RSV[LS.g('sndNight')]):-1}");R['night ceiling caps the rain']=abs(r-0.1)<1e-6
     pg3=await page(b,'2026-12-14 07:20',{**base})
     R['leave off by default']=not await pg3.evaluate("()=>D['last sound']||''")

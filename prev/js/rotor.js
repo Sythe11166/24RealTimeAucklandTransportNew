@@ -16,7 +16,7 @@ const rotLive=r=>[...$(r.box).children].filter(o=>o.classList.contains('fi')&&!o
 const rotScope=(key,r,it)=>key+'|'+(r.o.key?r.o.key(it):r.i+'|'+(it&&it.t||''));
 /* every card shares the page's one-second heartbeat; a page moves on once it has been up for its time. One card at a time: never while
    another is moving, so two changes don't compete for the same frames (the other goes a second or so later) */
-function rotTick(){if(document.hidden||DM.on)return;for(const k in RT)if(RT[k].busy)return;for(const key in RT){if((key==='nw'&&TK.on)||(key==='tmo'&&!$('tmo').offsetParent))continue;
+function rotTick(){if(document.hidden||DM.on||BOOT.on)return;for(const k in RT)if(RT[k].busy)return;for(const key in RT){if((key==='nw'&&TK.on)||(key==='tmo'&&!$('tmo').offsetParent))continue;
   const R=RT[key];if(R.items.length<2||R.busy)continue;const b0=rms(key,R.ms),base=(R.o.len&&R.o.len(R.items[R.i],b0))||Math.max(b0,R.o.dwell?R.o.dwell(R.items[R.i]):0),calm=Date.now()-(R.chg||0)>base*R.items.length?2:1,need=base*calm;   /* nothing new for a full round: each page stays twice as long */if(Date.now()-(R.at||0)<need-400)continue;
   /* the next page's picture isn't here yet: up to three more seconds, then on without it */
   if(R.o.ready&&!R.o.ready(R.items[(R.i+1)%R.items.length])&&(R.wait=(R.wait||0)+1)<4)continue;R.wait=0;

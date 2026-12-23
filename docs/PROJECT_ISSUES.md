@@ -129,3 +129,9 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 - Found: a dark sunrise with the wordmark even at 11am, 2 to 2.8 s, then a cross-fade with both pictures visible. Buses were only asked for at 3.1 s, the stack at 2.5 s and news at 4.5 s, so cards changed again just after the reveal.
 - Fixed: `js/boot.js` draws the real sky and time first; every feed is asked for at once; the reveal waits for them (0.9 to 3 s).
 - Found while testing: a news photo that fails held the page for the full 3 s (now a limit of 1.7 s); at night the cards flashed through as the night screen faded in, with two clocks on top of each other (now black, then the night screen).
+
+## ISS-086 · Tomorrow's leave time stopped after the first night (fixed 23 Dec 2026)
+- Found by reading: tomorrow's timetable was only asked for while there was none, so a page left open for more than a day kept yesterday's answer and showed no leave time. The 4am reload hid it most nights, but it skips when sound is unlocked. Now asked again when the date changes (`smart.py`).
+
+## ISS-087 · Shortened lines ended on "for" or "the" (fixed 23 Dec 2026)
+- `wordFit` dropped whole words but could stop on a joining word, also in Up next and Inbox. Joining words now go too, and lines where half would be wrong (which bins, high and low) show whole or not at all.
