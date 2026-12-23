@@ -3,8 +3,7 @@
 //  1. If the logo came on a solid backdrop (white square, black square...), that backdrop is
 //     removed by flooding in from the edges, so colours inside the logo are left alone.
 //  2. Empty margins are trimmed, so every logo fills its slot at the same visual size.
-//  3. It reports how bright the logo is, so the page can add a soft light halo
-//     to dark logos (black/navy marks) that would otherwise vanish on the dark card.
+//  3. Black or very dark parts that would vanish on the dark card are turned light (liftLogo).
 
 const near = (d, i, c, tol) => Math.abs(d[i] - c[0]) + Math.abs(d[i + 1] - c[1]) + Math.abs(d[i + 2] - c[2]) <= tol;
 
@@ -38,49 +37,80 @@ export function cleanLogo(src, w, h) {
     }
   }
   // trim empty margins (keep a 2% breathing edge)
-  let x0 = w, y0 = h, x1 = -1, y1 = -1, lum = 0, cov = 0;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = at(x, y), a = d[i + 3];
     if (a < 24) continue;
     if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-    const L = (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
-    lum += L * a; cov += a;
   }
   if (x1 < 0) return null;                                       // nothing left: not a usable logo
   const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.02);
   const box = { left: Math.max(0, x0 - pad), top: Math.max(0, y0 - pad) };
   box.width = Math.min(w, x1 + pad + 1) - box.left; box.height = Math.min(h, y1 + pad + 1) - box.top;
-  const L = cov ? lum / cov : 1;
-  return { data: d, box, removed, lum: +L.toFixed(3), dark: L < 0.3 };
+  // plate: a picture on its own solid square (Sentinels). A logo that only happens to reach the edges isn't one
+  return { data: d, box, removed, plate: !removed && opaque / edge > 0.85 };
 }
 
-// Make a cleaned logo read on the dark card without any glow:
-//  - a logo that is mostly black/charcoal (a one-colour dark mark) becomes white, like a brand's "reverse" logo;
-//  - otherwise deep colours (dark green, maroon, navy) are lifted to a readable lightness, keeping their hue.
-//    Thin black outlines are left alone (they were drawn for white backgrounds and simply fade into the card).
+// Make a cleaned logo read on the dark card, with nothing added behind it (owner, 23 Dec 2026: 100 Thieves' black "100" vanished, and no
+// white plate). The same thing brands do in their own logo for dark backgrounds:
+//  - each black or near-black PART is judged by what it touches. Mostly open space around it: it carries the logo (the "100", Karmine
+//    Corp's mark), so it turns white. Mostly colour or white around it: an outline or a shield's inside, which stays black.
+//  - deep colours (maroon, navy, dark green) follow the same test: standing alone they are lifted until they read, same hue; framed by
+//    something brighter they keep the brand's exact colour.
+const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+export const lumOf = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+const CARD = lumOf(24, 26, 34);   // the dark cards the logos sit on
+export const contrast = L => (Math.max(L, CARD) + 0.05) / (Math.min(L, CARD) + 0.05);
+function hslLift(d, i, nl) {                                      // same hue and saturation, new lightness
+  const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, c = mx - mn;
+  if (c < 0.01 || nl <= l) return;
+  const s = c / (1 - Math.abs(2 * l - 1)), hh = mx === r ? ((g - b) / c + 6) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4;
+  const C = (1 - Math.abs(2 * nl - 1)) * s, X = C * (1 - Math.abs(hh % 2 - 1)), m = nl - C / 2;
+  const q = hh < 1 ? [C, X, 0] : hh < 2 ? [X, C, 0] : hh < 3 ? [0, C, X] : hh < 4 ? [0, X, C] : hh < 5 ? [X, 0, C] : [C, 0, X];
+  for (let k = 0; k < 3; k++) d[i + k] = Math.round((q[k] + m) * 255);
+}
 export function liftLogo(src, w, h) {
-  const d = Buffer.from(src);
-  let vis = 0, blk = 0, lit = 0;
-  for (let i = 0; i < d.length; i += 4) {
-    const a = d[i + 3]; if (a < 128) continue; vis++;
+  const d = Buffer.from(src), N = w * h, cls = new Uint8Array(N);   // 0 open space, 1 black part, 2 reads fine, 3 deep colour
+  let vis = 0;
+  for (let k = 0; k < N; k++) {
+    const i = k * 4; if (d[i + 3] < 110) continue; vis++;
     const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
-    if (mx < 80 && mx - mn < 30) blk++;
-    if (mx > 150) lit++;
+    cls[k] = mx < 84 && mx - mn < 34 ? 1 : contrast(lumOf(d[i], d[i + 1], d[i + 2])) < 2.4 ? 3 : 2;
   }
-  const mono = vis && blk / vis > 0.55 && lit / vis < 0.12;   // mostly black and nothing bright: a one-colour dark mark
-  let lifted = 0;
-  for (let i = 0; i < d.length; i += 4) {
-    if (d[i + 3] < 8) continue;
-    let r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
-    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, c = mx - mn;
-    if (mono) { if (mx < 0.35 && c < 0.13) { const k = 0.93 - mx * 0.25; d[i] = d[i + 1] = d[i + 2] = Math.round(k * 255); } continue; }
-    if (c < 0.12 || l >= 0.4) continue;                          // greys/blacks and already-bright colours stay
-    const s = c / (1 - Math.abs(2 * l - 1));
-    let hh = mx === r ? ((g - b) / c + 6) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4;
-    const L = 0.4 + (l - 0.4) * 0.35 + (0.4 - l) * 0.3 * 0;     // pull up to ~0.4, keeping a little of the original depth
-    const nl = Math.max(L, l), C = (1 - Math.abs(2 * nl - 1)) * s, X = C * (1 - Math.abs(hh % 2 - 1)), m = nl - C / 2;
-    const [r1, g1, b1] = hh < 1 ? [C, X, 0] : hh < 2 ? [X, C, 0] : hh < 3 ? [0, C, X] : hh < 4 ? [0, X, C] : hh < 5 ? [X, 0, C] : [C, 0, X];
-    d[i] = Math.round((r1 + m) * 255); d[i + 1] = Math.round((g1 + m) * 255); d[i + 2] = Math.round((b1 + m) * 255); lifted++;
+  // the dark parts, one by one, and what each one's edge touches (looking 3 px out, past the soft edge)
+  const part = new Int32Array(N).fill(-1), P = [], near4 = k => { const x = k % w, o = []; if (x > 0) o.push(k - 1); if (x < w - 1) o.push(k + 1); if (k >= w) o.push(k - w); if (k < N - w) o.push(k + w); return o; };
+  for (let s = 0; s < N; s++) {
+    const K = cls[s]; if ((K !== 1 && K !== 3) || part[s] >= 0) continue;
+    const id = P.length, q = [s]; let n = 0, open = 0, col = 0; part[s] = id;
+    while (q.length) {
+      const k = q.pop(), x = k % w, y = (k / w) | 0; n++;
+      for (const j of near4(k)) if (cls[j] === K && part[j] < 0) { part[j] = id; q.push(j); }
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) { open++; continue; }
+        if (cls[Y * w + X] === K) continue;
+        const X3 = Math.min(w - 1, Math.max(0, x + dx * 3)), Y3 = Math.min(h - 1, Math.max(0, y + dy * 3)), c = cls[Y3 * w + X3];
+        if (c === 0) open++; else if (c !== K) col++;
+      }
+    }
+    P.push({ n, K, share: open / Math.max(1, open + col) });
   }
-  return { data: d, info: { mono, lifted: vis ? +(lifted / vis).toFixed(2) : 0 } };
+  const flip = P.map(p => p.n > N * 0.00008 && p.share > 0.62);
+  const out = Buffer.from(d); let flipped = 0, lifted = 0;
+  for (let k = 0; k < N; k++) {
+    const i = k * 4; if (d[i + 3] < 4) continue;
+    if (part[k] >= 0) {
+      if (flip[part[k]] && cls[k] === 3) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); let nl = (mx + mn) / 510;
+        for (let g = 0; g < 16 && nl < 0.7 && contrast(lumOf(out[i], out[i + 1], out[i + 2])) < 2.8; g++) { nl += 0.03; hslLift(out, i, nl); } lifted++; }
+      else if (flip[part[k]]) { const v = Math.round((0.96 - Math.max(d[i], d[i + 1], d[i + 2]) / 255 * 0.2) * 255); out[i] = out[i + 1] = out[i + 2] = v; flipped++; }
+      continue;
+    }
+    // the soft edge of a turned part: whatever share of black was mixed in becomes white, so no dark rim is left
+    const x = k % w, y = (k / w) | 0; let by = false, ref = 0;
+    for (let Y = Math.max(0, y - 2); Y <= Math.min(h - 1, y + 2); Y++) for (let X = Math.max(0, x - 2); X <= Math.min(w - 1, x + 2); X++) {
+      const j = Y * w + X; if (part[j] >= 0) { if (flip[part[j]] && cls[j] === 1) by = true; } else if (cls[j] === 2) ref = Math.max(ref, d[j * 4], d[j * 4 + 1], d[j * 4 + 2]);
+    }
+    const mx = Math.max(d[i], d[i + 1], d[i + 2]);
+    if (by) { const t = cls[k] === 0 && mx < 110 ? 1 : ref ? Math.max(0, 1 - mx / ref) : 0; if (t > 0.04) { for (let c = 0; c < 3; c++) out[i + c] = Math.min(255, Math.round(d[i + c] + t * 240)); continue; } }
+  }
+  return { data: out, info: { flipped: vis ? +(flipped / vis).toFixed(2) : 0, lifted: vis ? +(lifted / vis).toFixed(2) : 0, parts: P.filter(p => p.n > N * 0.001).map(p => +p.share.toFixed(2)) } };
 }

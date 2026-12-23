@@ -122,3 +122,5 @@ Test defect: guard, leave_now, bo1 and atmock ran with the away screen up. They 
 
 ## ISS-083 · "Tomorrow 9:04pm v Ja…" on Your team (fixed 23 Dec 2026)
 Defect, depends on the time of day. The day becomes the weekday when the row is too long; the opponent steps aside whole after that. `vpages.py fav1`.
+## ISS-084 · Black logos vanished on the dark cards (fixed 23 Dec 2026)
+Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two causes in the data loop: only logos that were almost entirely black were turned light (100 Thieves and ELEVATE are part black), and a logo reaching the edges of its picture was taken for one with its own backdrop and skipped (Karmine Corp, ZETA DIVISION, Gentle Mates). `scripts/logoclean.mjs` now judges each dark part by what it touches. Test `logo_test.mjs`.

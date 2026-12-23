@@ -30,7 +30,7 @@ async function gbLoad(force){if(!gbOn())return;
     if(first&&GB.mail)GB.seen=Math.max(0,...GB.mail.m.map(x=>x.t));   /* what was already there when the page loaded is not "new" */
     if(SRC.google)srcOk('google');D.google=(GB.mail?GB.mail.n+' unread':'no mail')+' · '+(GB.cal?GB.cal.ev.length+' events':'no calendar');
     safe('Smart stack',tmRenderTx)}
-  catch(e){GB.err=e.message;if(SRC.google)srcBad('google',e.message);D.google='failed: '+e.message}
+  catch(e){GB.err=e.message;if(SRC.google)srcBad('google',e.message);D.google='failed: '+e.message;if(netErr(e))GB.t=Date.now()-GBMS+6e4}
   gbStatus()}
 function gbStatus(){const el=$('stgb');if(!el)return;el.textContent=!gbOn()?'Not set up':GB.err?'Problem: '+GB.err:GB.at?'Connected · '+stAgo(GB.at):'Connecting'}
 const gbFresh=()=>GB.at&&Date.now()-GB.at<GBFRESH;
@@ -113,9 +113,9 @@ function stUrgent(){const X=stX();if(X.calSoon){const k=calInfo();return{t:'cal'
   const m=X.mail&&mailInfo();if(m&&m.fresh)return{t:'mail',k:'mail|'+m.m[0].id+'|'+m.m[0].t,hold:2e4};
   const h=X.hol&&holInfo();if(h&&h.n<=1&&nowMin()>=420)return{t:'hol',k:'hol|'+h.d+'|'+F5.format(new Date()),hold:2e4};return null}
 const STF={};
-function stFocus(){const r=RT.tmo;if(!r||r.items.length<2)return;const u=stUrgent();if(!u||STF[u.k])return;const i=r.items.findIndex(x=>x.t===u.t);if(i<0)return;
-  STF[u.k]=1;if(u.t==='mail'){const m=mailInfo();if(m)GB.seen=Math.max(GB.seen,m.m[0].t)}
-  if(r.i!==i){r.i=i;paint('tmo')}r.at=Date.now()+u.hold}
+function stFocus(it){if(it.length<2)return null;const u=stUrgent();if(!u||STF[u.k])return null;const i=it.findIndex(x=>x.t===u.t);if(i<0)return null;
+  for(const k in STF)if(Date.now()-STF[k]>2*864e5)delete STF[k];STF[u.k]=Date.now();if(u.t==='mail'){const m=mailInfo();if(m)GB.seen=Math.max(GB.seen,m.m[0].t)}
+  return{i,hold:u.hold}}
 
 /* ---------- fitting: long words never get "…"; a line drops whole words, then the row steps aside ---------- */
 function wordFit(el){if(!el||!el.isConnected)return;el.style.fontSize='';if(el.dataset.full)el.textContent=el.dataset.full;else el.dataset.full=el.textContent;
