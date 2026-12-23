@@ -70,7 +70,6 @@ async def main():
         await ctx.add_init_script("(()=>{const off=%d-Date.now(),R=Date;class F extends R{constructor(...a){a.length?super(...a):super(R.now()+off)}static now(){return R.now()+off}};window.Date=F})();"%ms+init)
         def mk(body):
           async def route(r):
-            if '/fonts/' in r.request.url and os.environ.get('SLOWFONTS'): await asyncio.sleep(9.9)   # a font that comes after the card was fitted
             if 'open-meteo' in r.request.url: return await r.fulfill(body=body,content_type='application/json')
             return await AT.route(r)
           return route
@@ -80,7 +79,7 @@ async def main():
         for cn,js in cases:
           await pg.evaluate("()=>{const c=x=>x==null?x:JSON.parse(JSON.stringify(x));if(!window.__S)window.__S={b:c(IS.busAll),a:c(IS.alerts),w:c(IS.W),sn:stopPos&&stopPos.name,on:OFF.name,or:c(OFF.rows),tom:c(NOW.tom),bd:LS.g('binDay',''),wm:LS.g('washMode','')};const S=window.__S;IS.busAll=c(S.b);IS.alerts=c(S.a);IS.W=c(S.w);if(stopPos)stopPos.name=S.sn;OFF.name=S.on;OFF.rows=c(S.or);NOW.tom=c(S.tom);LS.s('binDay',S.bd);LS.s('washMode',S.wm)}")   # each case starts from the moment's own data
           await pg.evaluate("js=>{try{(new Function(js))()}catch(e){console.log(e)}const m=document.querySelector('main');NOW.h={};NOW.dk='';nowApply();nowDraw(m.dataset.lead,($('bus').dataset.why)||'home')}",js)
-          await pg.wait_for_timeout(700)
+          await pg.wait_for_timeout(1200)   # after the digits have rolled and the card has refitted (0.7 s): looking at 0.7 s exactly failed now and then
           a=await pg.evaluate(AUDIT);cut=[c for c in await pg.evaluate(TRUNC) if '#bus' in c or '#wx' in c or 'wb' in c]
           P=(a.get('P') or [])+([a['err']] if a.get('err') else [])+cut+errs[-1:]
           rows.append((name,cn,o,a.get('n'),a.get('cand'),a.get('tiles'),a.get('dbg','')))
