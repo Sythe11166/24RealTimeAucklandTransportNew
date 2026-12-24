@@ -54,7 +54,7 @@ function pick(){document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute(
 $('routes').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='all')only.clear();else only.has(b.dataset.g)?only.delete(b.dataset.g):only.add(b.dataset.g);pick()};
 /* day chart and controls */
 const cn=[];for(let m=300;m<1470;m+=15)cn.push(sched(m+7).length);const top=Math.max(...cn);$('hist').innerHTML=cn.map(v=>`<i style="height:${Math.max(3,v/top*100)}%"></i>`).join('');const bars=[...$('hist').children];
-function ui(){$('play').textContent=playing?'Pause':'Play';document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===speed));$('mode').textContent=live?live.msg:'20 services, estimated from the weekday timetable';for(const i of['play','time','now'])$(i).disabled=!!live}
+function ui(){document.body.classList.toggle('lv',!!live);$('play').textContent=playing?'Pause':'Play';document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===speed));$('mode').textContent=live?live.msg:'20 services, estimated from the weekday timetable';for(const i of['play','time','now'])$(i).disabled=!!live}
 $('play').onclick=()=>{playing=!playing;ui()};$('time').oninput=e=>{t=+e.target.value;draw()};
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;playing=true;ui()});
 $('now').onclick=()=>{t=Math.max(300,Math.min(1470,nowMin()));speed=1;playing=true;ui();draw()};

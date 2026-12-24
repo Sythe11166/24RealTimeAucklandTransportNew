@@ -75,6 +75,7 @@ async def main():
         q=min(1,s/l);q=q if o>0 else 1-q;T=D['E'][e]['f' if (o>0)==(way==0) else 'b'];ids=sorted(T,key=lambda t:abs(t[1]-q))[:2]
         tot+=1;right+=any(math.dist(D['L'][i],w)<1.7 for i,_ in ids for w in lit)
       await g.click(f'[data-g="{r}"]')
+    check('no timetable controls while live',not await g.is_visible('#time') and not await g.is_visible('#play'))
     check('lights in the right place',right>=tot*.97,f'{right} of {tot}')
     if os.environ.get('SHOT'):await g.screenshot(path=OUT+'/busboard_wide.png',full_page=True)
     S['mode']='lost';await g.evaluate("__soon.at(-1)()");await says(g,'one before')

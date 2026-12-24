@@ -50,3 +50,4 @@ header p{margin:4px 0 0;color:var(--soft)}
 .spec{margin-top:30px}.spec h2{font-size:24px;line-height:1.15;margin:0 0 10px}
 .spec dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px;margin:0}
 .spec div{border-top:2px solid #ffffff40;padding:10px 0 14px}.spec dt{font-weight:800}.spec dd{margin:2px 0 0;color:var(--soft)}
+.lv #hist,.lv #time,.lv .hrs,.lv .bar{display:none}   /* the day controls belong to the timetable view */
