@@ -1,4 +1,4 @@
-"""The bus board (busboard/) with a pretend Auckland Transport: every route both ways lands on the right light, odd and other buses are left
+"""The bus board (busboard/) with a pretend Auckland Transport: every route both ways lands on the right light with its arrow the right way, odd and other buses are left
 out, a refused key is forgotten, lost data turns the lights off and comes back, nothing is asked while hidden, no CSP or page errors, nothing
 wider than the screen. Must print `busboard ok`. SHOT=1 saves pictures to $OUT."""
 import asyncio,json,math,os,random,re,threading,time,functools,http.server as H
@@ -20,7 +20,7 @@ def at(P,s):
     s-=l
   return P[-1]
 BUS=[]
-for r in D['R']:
+for r in D['V']:
   P=[q for s in r['s'] for q in s[2]]
   for way in(0,1):
     for f in(.15,.35,.6,.8):BUS.append((r['c'],way,f,P if not way else P[::-1]))
@@ -33,14 +33,37 @@ def feed(n=0,bearing=True):
   for i,(c,way,f,P) in enumerate(BUS):
     s=sum(math.dist(a,b) for a,b in zip(P,P[1:]))*f+n*90;x,y=at(P,s);X,Y=at(P,s+20)
     E.append(ent(i,c+'-202',x+random.uniform(-8,8),y+random.uniform(-8,8),(math.degrees(math.atan2(X-x,Y-y))%360 or 1) if bearing else None))
-  x,y=D['N']['NMK'][2:4]
+  x,y=next(n for n in D['N'] if n[6]=='NMK')[4:6]
   return E+[ent('a','NX1-203',x,y,10),ent('b','25B-202',x+9000,y+9000,10),ent('c','30-202',x,y,180,ts=900),{'id':'d'},{'id':'e','vehicle':{'trip':None}},ent('f','<img src=x onerror=alert(1)>-1',x,y,10)]
+def drawing():   # the board itself: lights in step, clear of crossings and of each other, on their own line
+  LN={};
+  for i,d in D['P']:LN.setdefault(i,[]).append([tuple(map(float,q.split())) for q in d[1:].split('L')])
+  def near(P,z):
+    b=(9,(1,0),z)
+    for a,c in zip(P,P[1:]):
+      l=math.dist(a,c)
+      if l<1e-6:continue
+      f=max(0,min(1,((z[0]-a[0])*(c[0]-a[0])+(z[1]-a[1])*(c[1]-a[1]))/l/l));q=(a[0]+f*(c[0]-a[0]),a[1]+f*(c[1]-a[1]));e=math.dist(q,z)
+      if e<b[0]:b=(e,((c[0]-a[0])/l,(c[1]-a[1])/l),q)
+    return b
+  L=D['L'];off=cross=alone=0;tags=[(x,y,w,h) for _,_,x,y,w,h in D['B']]
+  under=lambda x,y:any(abs(x-a)<w/2+.3 and abs(y-b)<h/2+.3 for a,b,w,h in tags)
+  for l in L:
+    z=l[:2];off+=min(near(P,z)[0] for P in LN[l[2]])>.03
+    for i,PP in LN.items():
+      if i==l[2]:continue
+      e,h,q=min((near(P,z) for P in PP),key=lambda b:b[0]);same=abs(h[0]*l[5]+h[1]*l[6])>.93
+      cross+=e<.35 or e<.47 and not same
+      if same and e<.45 and abs((q[0]-z[0])*l[5]+(q[1]-z[1])*l[6])<.05 and not under(*q) and not any(m[2]==i and math.dist(m[:2],q)<.12 for m in L):alone+=1
+  check('every light on its own line',not off,off);check('no light on a crossing',not cross,cross);check('lights in step across lines side by side',not alone,alone)
+  check('lights never closer than the lines are',min(math.dist(a[:2],b[:2]) for k,a in enumerate(L) for b in L[:k])>.41)
 async def says(g,x):   # polled from here: the page's CSP refuses Playwright's own waiting
   for _ in range(100):
     if x in await g.inner_text('#lst'):return
     await asyncio.sleep(.1)
   raise SystemExit('busboard FAILED: never said '+x)
 async def main():
+  drawing()
   async with async_playwright() as p:
     b=await p.chromium.launch();S={'mode':'ok','n':0,'asked':0,'bearing':True}
     async def api(q):
@@ -61,20 +84,22 @@ async def main():
     check('the key goes to Auckland Transport only',S['key']=='test-key' and 'test-key' not in g.url and await g.input_value('#atkey')=='')
     n=int(await g.inner_text('#n-all'));check('every bus on the board, others left out',n==len(BUS),f'{n} of {len(BUS)}')
     # each route by itself: its lights must be the ones the board would pick for those places
-    right=tot=0
-    for r in {r['g'] for r in D['R']}:
-      await g.click(f'[data-g="{r}"]');lit=await g.evaluate("[...document.querySelectorAll('#board circle[r=\"0.19\"]')].map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')])")
+    right=tot=arrows=turned=0
+    for i,(r,_) in enumerate(D['G']):
+      await g.click(f'[data-g="{r}"]');lit=await g.evaluate("""[...document.querySelectorAll('#board .bus')].map(b=>{const c=b.lastChild;return[+c.getAttribute('cx'),+c.getAttribute('cy'),[...b.querySelectorAll('.arr')].map(a=>a.getAttribute('d').slice(1).split('L')[0].split(' ').map(Number))]})""")
       for c,way,f,P in BUS:
-        z=next(q for q in D['R'] if q['c']==c)
-        if z['g']!=r:continue
-        s=(1-f if way else f)*sum(sum(math.dist(a,b) for a,b in zip(q[2],q[2][1:])) for q in z['s'])
+        z=next(q for q in D['V'] if q['c']==c)
+        if z['g']!=i:continue
+        T=[];at_=0          # this service's lights in order, in metres from its outer end
         for e,o,pp in z['s']:
-          l=sum(math.dist(a,b) for a,b in zip(pp,pp[1:]))
-          if s<=l:break
-          s-=l
-        q=min(1,s/l);q=q if o>0 else 1-q;T=D['E'][e]['f' if (o>0)==(way==0) else 'b'];ids=sorted(T,key=lambda t:abs(t[1]-q))[:2]
-        tot+=1;right+=any(math.dist(D['L'][i],w)<1.7 for i,_ in ids for w in lit)
+          l=sum(math.dist(a,b) for a,b in zip(pp,pp[1:]));T+=[(at_+(L[4] if o>0 else 1-L[4])*l,L) for L in D['L'] if L[2]==i and L[3]==e];at_+=l
+        s=(1-f if way else f)*at_;T.sort(key=lambda q:q[0]);k=min(range(len(T)),key=lambda k:abs(T[k][0]-s));L=T[k][1];tot+=1
+        w=min(lit,key=lambda w:math.dist(w[:2],L[:2]));ok=min(math.dist(w[:2],q[1][:2]) for q in T[max(0,k-1):k+2])<.02;right+=ok
+        # the arrow points towards the next light that way along the line
+        u=T[max(0,min(len(T)-1,k+(-1 if way else 1)))][1]
+        if ok and w[:2]==L[:2] and len(w[2])==1 and u is not L:arrows+=1;turned+=(u[0]-w[0])*(w[2][0][0]-w[0])+(u[1]-w[1])*(w[2][0][1]-w[1])>0
       await g.click(f'[data-g="{r}"]')
+    check('arrows point the way the bus is going',arrows>60 and turned>=arrows*.95,f'{turned} of {arrows}')
     check('no timetable controls while live',not await g.is_visible('#time') and not await g.is_visible('#play'))
     check('lights in the right place',right>=tot*.97,f'{right} of {tot}')
     if os.environ.get('SHOT'):await g.screenshot(path=OUT+'/busboard_wide.png',full_page=True)

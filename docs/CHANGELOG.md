@@ -4,7 +4,7 @@ Every change to GlanceOS, newest first. One line per release, taken from the pul
 
 ## 25 December 2026 · The bus board
 
-- **New page `/busboard/`:** the isthmus frequent buses as lights on a board, live from Auckland Transport once a key is typed in, with a timetable estimate when it isn't. The iPad dashboard is unchanged.
+- **New page `/busboard/`:** the isthmus frequent buses as lights on a board, live from Auckland Transport once a key is typed in, with a timetable estimate when it isn't. One coloured line and one row of lights per route, side by side on shared streets; pick a route and arrows show which way its buses are heading. The iPad dashboard is unchanged.
 
 ## 24 December 2026 · A year on its own (#214)
 
