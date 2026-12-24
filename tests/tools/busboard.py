@@ -46,7 +46,7 @@ def drawing():   # the board itself: lights in step, clear of crossings and of e
       f=max(0,min(1,((z[0]-a[0])*(c[0]-a[0])+(z[1]-a[1])*(c[1]-a[1]))/l/l));q=(a[0]+f*(c[0]-a[0]),a[1]+f*(c[1]-a[1]));e=math.dist(q,z)
       if e<b[0]:b=(e,((c[0]-a[0])/l,(c[1]-a[1])/l),q)
     return b
-  L=D['L'];off=cross=alone=0;tags=[(x,y,w,h) for _,_,x,y,w,h in D['B']]
+  L=D['L'];off=cross=alone=0;where=[];tags=[(x,y,w,h) for _,_,x,y,w,h in D['B']]
   under=lambda x,y:any(abs(x-a)<w/2+.3 and abs(y-b)<h/2+.3 for a,b,w,h in tags)
   for l in L:
     z=l[:2];off+=min(near(P,z)[0] for P in LN[l[2]])>.03
@@ -54,8 +54,10 @@ def drawing():   # the board itself: lights in step, clear of crossings and of e
       if i==l[2]:continue
       e,h,q=min((near(P,z) for P in PP),key=lambda b:b[0]);same=abs(h[0]*l[5]+h[1]*l[6])>.93
       cross+=e<.35 or e<.47 and not same
-      if same and e<.45 and abs((q[0]-z[0])*l[5]+(q[1]-z[1])*l[6])<.05 and not under(*q) and not any(m[2]==i and math.dist(m[:2],q)<.12 for m in L):alone+=1
-  check('every light on its own line',not off,off);check('no light on a crossing',not cross,cross);check('lights in step across lines side by side',not alone,alone)
+      if same and e<.45 and abs((q[0]-z[0])*l[5]+(q[1]-z[1])*l[6])<.05 and not under(*q) and not any(m[2]==i and math.dist(m[:2],q)<.12 for m in L):alone+=1;where.append((D['G'][l[2]][0],D['G'][i][0],z))
+  check('every light on its own line',not off,off);check('no light on a crossing',not cross,cross);check('lights in step across lines side by side',not alone,where[:4])
+  bad_=[(D['G'][i][0],x,y) for i,x,y in D['T'] if not any(m[2]==i and math.dist(m[:2],(x,y))<.02 for m in L) or any(j!=i and (e:=near(P,(x,y)))[0]<.41 for j,PP in LN.items() for P in PP)]
+  check('every line finishes with a light, clear of the others',len(D['T'])>=40 and not bad_,bad_[:4])
   check('lights never closer than the lines are',min(math.dist(a[:2],b[:2]) for k,a in enumerate(L) for b in L[:k])>.41)
 async def says(g,x):   # polled from here: the page's CSP refuses Playwright's own waiting
   for _ in range(100):

@@ -17,7 +17,7 @@ for(const[a,b]of[[-12,-1],[54,-1],[-12,39],[54,39]])el('circle',{cx:a,cy:b,r:.36
 const T=(x,y,s,a='start',z=.86,p=svg)=>{const e=el('text',{x,y,'font-size':z,'text-anchor':a},p);e.textContent=s;return e};
 T(-10.6,1.2,'Auckland isthmus',undefined,1.7);T(-10.6,2.7,'Frequent buses',undefined,1.15);
 const LG=el('g',{}),names=el('g',{}),O=el('g',{}),TG=el('g',{});
-const RT=GR.map(([,c],i)=>{const g=el('g',{class:'rt',style:'--c:'+c},LG);for(const k of['gap','ln'])for(const[j,d]of D.P)if(j===i)el('path',{d,class:k},g);D.L.forEach(l=>{if(l[2]===i)el('circle',{class:'off',cx:l[0],cy:l[1],r:.075},g)});return g});
+const RT=GR.map(([,c],i)=>{const g=el('g',{class:'rt',style:'--c:'+c},LG);for(const k of['gap','ln'])for(const[j,d]of D.P)if(j===i)el('path',{d,class:k},g);for(const[j,x,y]of D.T)if(j===i)el('circle',{cx:x,cy:y,r:.2,class:'end'},g);D.L.forEach(l=>{if(l[2]===i)el('circle',{class:'off',cx:l[0],cy:l[1],r:.075},g)});return g});
 const TAG=D.B.map(([i,s,x,y,w,h])=>{const g=el('g',{class:'tag'},TG);el('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:h*.3,fill:GR[i][1]},g);T(x,y+.26,s,'middle',.72,g);return[i,g]});
 for(const[s,x,y,a]of D.N)T(x,y,s,a,.8,names);
 /* timetable */

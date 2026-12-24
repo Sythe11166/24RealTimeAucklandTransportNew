@@ -49,8 +49,8 @@ def at(p,s):
         s-=l
     return(*p[-1],(p[-1][0]-p[-2][0])/d(p[-1],p[-2]),(p[-1][1]-p[-2][1])/d(p[-1],p[-2]))
 # lines that stop just short of a street they would otherwise cross in their last few metres: (route, last stop) -> how much
-TRIM={('30','CIV'):1.5,('CityLink','KRD'):.8,('25','CIV'):1.1,('18','BRI'):1,('27','BRI'):.9,('70','BRI'):.9,('76','BRI'):.3,('22','VIA'):.5,('24','VIA'):.5,('64','NMK'):1,('OuterLink','NMK'):1.4,
-('18','NLY'):.7,('22','NLY'):.7,('67','NLY'):.7,('68','NLY'):.8,('20','STL'):1,('64','STL'):1.5,('OuterLink','STL'):.8,('30','ONE'):1,('74','ONE'):1,('68','ONE'):.5}
+TRIM={('30','CIV'):1.5,('CityLink','KRD'):.8,('25','CIV'):1.1,('18','BRI'):1,('27','BRI'):.9,('70','BRI'):.9,('76','BRI'):.3,('22','VIA'):.5,('24','VIA'):.5,('64','NMK'):1.9,('OuterLink','NMK'):1.4,
+('18','NLY'):.7,('22','NLY'):.7,('67','NLY'):.7,('68','NLY'):.8,('20','STL'):1,('64','STL'):1.5,('OuterLink','STL'):.8,('30','ONE'):1,('74','ONE'):1,('68','ONE'):.5,('75','GLI'):.9,('TāmakiLink','GLI'):.9,('76','GLI'):.5,('65','GLI'):1,('74','GLI'):.9}
 TRIM1={'67B':(.7,1)}   # and for one variant only
 NODES={r[0]:r[3].split() for r in R}
 paths={};pieces={}
@@ -77,6 +77,48 @@ def crossed(g,z,h):
         e,_,w=near(p,z)
         if e<CLEAR and (abs(w[0]*h[0]+w[1]*h[1])<.93 or e<.36):return True
     return False
+# ENDS. Every line finishes on a grid spot, at least ENDC clear of any line crossing it, level with the lines beside it that finish at
+# the same place, so its round end always shows whole
+ENDC=.68;ENDS=[]
+for c,(g,p) in paths.items():
+    if c=='INN':continue
+    for e in(0,1):
+        q=p if e==0 else p[::-1];l=d(q[0],q[1]);u=((q[1][0]-q[0][0])/l,(q[1][1]-q[0][1])/l);f=-1 if u[0]<-.01 or abs(u[0])<.01 and u[1]<0 else 1
+        ENDS.append(dict(c=c,g=g,e=e,z=q[0],u=u,f=f,l=l,n=NODES[c][0 if e==0 else -1]))
+def spot(E,k):         # the k-th grid spot inwards from the tip
+    v=(E['u'][0]*E['f'],E['u'][1]*E['f']);s=(E['z'][0]*v[0]+E['z'][1]*v[1])/PITCH;n=(math.ceil(s-.001)+k) if E['f']>0 else (math.floor(s+.001)-k);t=(n-s)*PITCH*E['f'];return n,t,(E['z'][0]+t*E['u'][0],E['z'][1]+t*E['u'][1])
+def clear(E,z):
+    for c,(g,p) in paths.items():
+        if g==E['g']:continue
+        a,q,h=near(p,z);same=abs(h[0]*E['u'][0]+h[1]*E['u'][1])>.93
+        if a<ENDC and (not same or a<.415):return False
+        if same and a<.47 and min(d(q,p[0]),d(q,p[-1]))>.05 and crossed(g,q,h):return False      # the line beside it must be able to have a light there too
+    return True
+def cut_():
+    for E in ENDS:
+        T=L(E['p0']);z=d(E['z'],E['now']);g,p=paths[E['c']];E['t']=z
+    for c in {E['c'] for E in ENDS}:
+        a={E['e']:E['t'] for E in ENDS if E['c']==c};paths[c]=(paths[c][0],trim(next(E['p0'] for E in ENDS if E['c']==c),a[0],a[1]))
+for E in ENDS:E['p0']=paths[E['c']][1];E['k']=0;E['now']=spot(E,0)[2]
+cut_()
+for _ in range(4):
+    for E in ENDS:
+        while not clear(E,spot(E,E['k'])[2]):
+            E['k']+=1
+            if spot(E,E['k'])[1]>E['l']:print('no room to finish',E['c'],E['n']);E['k']-=1;break
+    for E in ENDS:     # level with its neighbours
+        for F in ENDS:
+            if E is F or E['n']!=F['n'] or abs(E['u'][0]*F['u'][0]+E['u'][1]*F['u'][1]-1)>.01:continue
+            w=(F['z'][0]-E['z'][0],F['z'][1]-E['z'][1])
+            if abs(w[0]*E['u'][1]-w[1]*E['u'][0])<1.3:
+                while (spot(E,E['k'])[0]-spot(F,F['k'])[0])*E['f']<0:E['k']+=1
+    for E in ENDS:E['now']=spot(E,E['k'])[2]
+    cut_()
+CAPS=[]
+for E in ENDS:
+    if any(q==E['g'] and c!=E['c'] and near(p,E['now'])[0]<.1 and min(d(E['now'],p[0]),d(E['now'],p[-1]))>.05 for c,(q,p) in paths.items()):continue   # another branch of the same route carries on
+    if not any(k[0]==groups.index(E['g']) and d(k[1:],E['now'])<.05 for k in CAPS):CAPS.append([groups.index(E['g']),round(E['now'][0],3),round(E['now'][1],3)])
+isend=lambda w:any(k[0]==groups.index(w[1]) and d(k[1:],w[0])<.02 for k in CAPS)
 dots=[]                                                # [spot, route, service, corner?, heading]
 for g in groups:
     for c,(q,p) in paths.items():
@@ -93,8 +135,11 @@ for g in groups:
                     t=(n*PITCH-lo)/l if f>0 else (hi-n*PITCH)/l;cand.append((a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])))
             for z in cand:
                 e,_,h=near(p,z)
-                if e>.02 or c!='INN' and min(d(z,p[0]),d(z,p[-1]))<.2 or crossed(g,z,h) or any(w[1]==g and w[3]==corner and d(z,w[0])<.05 for w in dots):continue
+                if e>.02 or crossed(g,z,h) or any(w[1]==g and w[3]==corner and d(z,w[0])<.05 for w in dots):continue
                 dots.append([z,g,c,corner,h])
+for E in ENDS:           # an end always has its light
+    g,p=paths[E['c']]
+    if [groups.index(g),round(E['now'][0],3),round(E['now'][1],3)] in CAPS and not any(w[1]==g and d(w[0],E['now'])<.02 for w in dots):dots.append([E['now'],g,E['c'],0,near(p,E['now'])[2]])
 def beside(w):         # the lines running alongside this spot
     o=[]
     for q in groups:
@@ -106,11 +151,11 @@ def beside(w):         # the lines running alongside this spot
     return o
 def rows(D):           # 5: on a shared street a row has a light on every line, or on none
     while True:
-        keep=[w for w in D if all(any(v[1]==q and d(v[0],w[0])<.5 and abs((v[0][0]-w[0][0])*w[4][0]+(v[0][1]-w[0][1])*w[4][1])<.12 for v in D) for q in w[5])]
+        keep=[w for w in D if all(any(v[1]==q and d(v[0],w[0])<.5 and abs((v[0][0]-w[0][0])*w[4][0]+(v[0][1]-w[0][1])*w[4][1])<.12 for v in D) for q in w[5]) or isend(w)]
         if len(keep)==len(D):return D
         D=keep
 for w in dots:w.append(beside(w))
-S=rows([w for w in dots if not w[3]])
+S=rows(sorted([w for w in dots if not w[3]],key=lambda w:not isend(w)))
 S=rows([w for i,w in enumerate(S) if not any(v[1]==w[1] and d(v[0],w[0])<SMIN for v in S[:i])])
 # 6: a corner gets one only with nearly a full step of room on both sides, for every line going round it
 C=rows([w for w in dots if w[3] and not any(v[1]==w[1] and d(v[0],w[0])<.7 for v in S)])
@@ -136,6 +181,7 @@ print()
 samp=[]
 for c,(g,p) in paths.items():
     T=L(p);samp+=[at(p,i*.2)[:2] for i in range(int(T/.2)+1)]
+samp+=[(k[1]+x,k[2]+y) for k in CAPS for x in(-.3,0,.3) for y in(-.3,0,.3)]
 NAMES=[('WYN','Wynyard Quarter'),('BRI','Britomart'),('TLP','Three Lamps'),('HBY','Herne Bay'),('WMR','Westmere'),('PCB','Pt Chevalier Beach'),('PTC','Pt Chevalier'),('WSP','Zoo'),('GLY','Grey Lynn'),('KRD','K Rd'),('CIV','Civic'),('UNI','University'),('PRN','Parnell'),('HOS','Hospital'),('NMK','Newmarket'),('MEV','Mt Eden'),('KGL','Kingsland'),('STL','St Lukes'),('MTA','Mt Albert'),('AVO','Avondale'),('RSB','Rosebank'),('NLY','New Lynn'),('BHB','Blockhouse Bay'),('NWB','New Windsor'),('OWA','Ōwairaka'),('BSA','Sandringham'),('BDO','Balmoral'),('BMK','Epsom'),('GRL','Greenlane'),('DMA','Mt Roskill'),('TKG','Three Kings'),('ROY','Royal Oak'),('ONE','Onehunga'),('HBO','Hillsborough'),('WKW','Waikowhai'),('LYN','Lynfield'),('RMG','Remuera'),('MDB','Meadowbank'),('GLI','Glen Innes'),('OKB','Ōkahu Bay'),('MIS','Mission Bay'),('SHE','St Heliers'),('EAS','Eastridge'),('GLD','Glendowie'),('ELL','Ellerslie'),('PAN','Panmure'),('SYL','Sylvia Park'),('PEN','Penrose'),('OTA','Ōtāhuhu')]
 Z=.8;boxes=[];lab=[]
 def place(k,t,z,w):
@@ -163,12 +209,13 @@ for g in groups:
         if q==g and c!='INN':
             for a,b in((p[0],p[1]),(p[-1],p[-2])):
                 if not any(d(a,e[0])<1 for e in ends):ends.append((a,b))
-    cand=[];oth=[q for c2,(q2,p2) in paths.items() if q2!=g for q in SP[c2]]
+    cand=[];oth=[(k[1]+x,k[2]+y) for k in CAPS for x in(-.2,0,.2) for y in(-.2,0,.2) for _ in range(9)]+[q for c2,(q2,p2) in paths.items() if q2!=g for q in SP[c2]]
     for c,(q,p) in paths.items():
         if q!=g:continue
         T=L(p)
         for i in range(8,int(T/.25)-8):
             x0,y0,hx,hy=at(p,i*.25)
+            if min(hx*q[2]+hy*q[3] for q in(at(p,max(0,i*.25-1)),at(p,min(T,i*.25+1))))<.99:continue     # never over a corner, it would look like the line stops
             for side in (0,1,-1):          # on the line, or beside it and touching it
                 k=side*(abs(hy)*w/2+abs(hx)*h/2);x,y=x0-hy*k,y0+hx*k;b=(x-w/2,y-h/2,x+w/2,y+h/2)
                 n=sum(b[0]-.14<z[0]<b[2]+.14 and b[1]-.14<z[1]<b[3]+.14 for z in oth);cand.append((n+(2.5 if side else 0),0,x,y,b))
@@ -192,5 +239,5 @@ for r in R:
         k,o=edge(a,b);g=real(k,r[0]);s.append([KI[k],o,[[round(x),round(y)] for x,y in(g if o>0 else g[::-1])]])
     q=r[3].split();V.append(dict(c=r[0],g=groups.index(r[1]),to=[q[-1],q[0]],s=s,t=T[r[0]]))
 xs=[q[0] for _,p in paths.values() for q in p];ys=[q[1] for _,p in paths.values() for q in p];print('extent',min(xs),max(xs),min(ys),max(ys))
-D=json.dumps(dict(G=[[g,COL[g]] for g in groups],P=[[groups.index(g),pc(p)] for g,p in paths.values()],V=V,L=lights,B=[t[:6] for t in tags],N=[[n[1],n[2],n[3],n[4],*[round(z) for z in m(N[n[0]]['p'])],n[0]] for n in lab]),separators=(',',':'),ensure_ascii=False)
-open(NJ,'w').write("/* Lines, lights and timetable estimate, worked out by tools/busboard/build.py from Auckland Transport's route lines (April 2025) and timetables. G routes, P lines, V services, L lights, B route numbers, N places */\nconst BUS_BOARD="+D+';\n');print('kB',len(D)//1000)
+D=json.dumps(dict(G=[[g,COL[g]] for g in groups],P=[[groups.index(g),pc(p)] for g,p in paths.values()],V=V,L=lights,B=[t[:6] for t in tags],T=CAPS,N=[[n[1],n[2],n[3],n[4],*[round(z) for z in m(N[n[0]]['p'])],n[0]] for n in lab]),separators=(',',':'),ensure_ascii=False)
+open(NJ,'w').write("/* Lines, lights and timetable estimate, worked out by tools/busboard/build.py from Auckland Transport's route lines (April 2025) and timetables. G routes, P lines, T their ends, V services, L lights, B route numbers, N places */\nconst BUS_BOARD="+D+';\n');print('kB',len(D)//1000)

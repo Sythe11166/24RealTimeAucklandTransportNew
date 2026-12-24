@@ -25,9 +25,11 @@ header p{margin:4px 0 0;color:var(--soft)}
 .rt path{fill:none;stroke-linejoin:round;stroke-linecap:round}
 .gap{stroke:#101316;stroke-width:.46;stroke-linecap:butt!important}   /* a clean gap where one line passes over another */
 .ln{stroke:color-mix(in srgb,var(--c) 80%,#101316);stroke-width:.24}
+.end{fill:color-mix(in srgb,var(--c) 80%,#101316)}   /* the round end where a line finishes */
 .off{fill:#101316}
 #board .tag text{fill:#0b0e10;font-weight:800;stroke:none}
 .some .rt:not(.on) .ln{stroke:#2b3136}.some .rt.on .ln{stroke:var(--c);stroke-width:.32}
+.some .rt:not(.on) .end{fill:#2b3136}.some .rt.on .end{fill:var(--c)}
 .some .tag:not(.on){display:none}
 .under{display:flex;gap:16px;align-items:start;justify-content:space-between;margin:10px 0 8px}.zoom{flex:none;display:flex}
 .zoom button{width:46px;height:46px;border:2px solid #ffffff59;background:var(--deep);font-size:22px;font-weight:800;line-height:1}
