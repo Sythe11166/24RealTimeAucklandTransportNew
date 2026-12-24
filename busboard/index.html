@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-NZ"><head><meta charset="utf-8">
+<title>Isthmus frequent bus board</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.at.govt.nz; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../icons/glance-192.png">
+<link rel="stylesheet" href="board.css">
+</head><body><main>
+<header><div><h1>Isthmus frequent bus board</h1><p id="mode"></p></div><div id="clock"></div></header>
+<section class="live" id="live"><p id="lst"></p>
+<form id="lf"><input id="atkey" type="password" autocomplete="off" aria-label="Auckland Transport API key" placeholder="Auckland Transport key"><button id="lgo">Show live buses</button></form><button type="button" id="lx" hidden>Timetable view</button></section>
+<div class="wrap"><div id="pan" tabindex="0" aria-label="Bus board, scroll to move around"><svg id="board" role="img" aria-label="Circuit-board map of the frequent bus routes with a light for each bus"></svg></div>
+</div>
+<div class="under"><p id="say" aria-live="polite">Tap any light to see which bus it is.</p><div class="zoom"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div></div>
+<div id="routes" role="group" aria-label="Show only these routes"></div>
+<div id="hist" aria-hidden="true"></div>
+<input id="time" type="range" min="300" max="1470" step="1" value="450" aria-label="Time of day">
+<div class="hrs"><span style="left:0">5am</span><span style="left:25.6%">10am</span><span style="left:51.3%">3pm</span><span style="left:76.9%">8pm</span></div>
+<div class="bar"><button id="play">Pause</button><div class="grp" role="group" aria-label="Speed"><button data-s="1">1×</button><button data-s="30">30×</button><button data-s="120">120×</button></div><button id="now">Jump to now</button></div>
+
+<section class="spec"><h2>About this board</h2><dl>
+<div><dt>Live or estimated</dt><dd>Live view shows each bus where Auckland Transport last reported it. Timetable view is an estimate, with buses spaced from Auckland Transport's weekday first and last trips, typical gaps and trip times. Only the 24B and 24R use their full timetable.</dd></div>
+<div><dt>A diagram, like a train map</dt><dd>Every street is straight or at 45°. The city centre is drawn larger, and side-by-side one-way streets are drawn as one.</dd></div>
+<div><dt>1,184 lights</dt><dd>One for roughly every 340 m of road in each direction, on the left-hand side of travel. White means two or more buses share it.</dd></div>
+<div><dt>As a real board: 357 × 203 mm</dt><dd>Lights stay 2.5 mm apart or more. It would need a bigger controller than the 24B and 24R board, about seven data lines and a 5 V, 3 A supply.</dd></div>
+<div><dt>What's included</dt><dd>Auckland Transport's central frequent routes, plus the 18 and the part of the 70 from Panmure to the city. Motorway buses such as the WX1 are left out.</dd></div>
+<div><dt>Road lines from April 2025</dt><dd>That's the latest route map file available, so later detours or route changes may be missing.</dd></div>
+</dl></section>
+</main>
+<script src="network.js"></script>
+<script src="board.js"></script></body></html>

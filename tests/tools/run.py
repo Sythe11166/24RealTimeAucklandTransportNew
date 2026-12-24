@@ -8,7 +8,7 @@ import sys,os,re,subprocess,time,concurrent.futures as F
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(H));PY=[sys.executable]
 ok=lambda n:r'(?m)^%s ok\s*$'%n
 Q={  # name: (command, what its output must contain, extra environment)
- 'syntax':(['bash','-c','for f in js/*.js scripts/*.mjs sw.js;do node --check $f||exit 1;done;python3 -c "import json;[json.load(open(f)) for f in (\'glanceos.json\',\'scripts/package-lock.json\',\'tools/glanceos-tokens.json\')]";echo syntax ok'],ok('syntax'),{}),
+ 'syntax':(['bash','-c','for f in js/*.js busboard/*.js scripts/*.mjs sw.js;do node --check $f||exit 1;done;python3 -c "import json;[json.load(open(f)) for f in (\'glanceos.json\',\'scripts/package-lock.json\',\'tools/glanceos-tokens.json\')]";echo syntax ok'],ok('syntax'),{}),
  'unused':(PY+['tools/unused.py'],r'(?s)none.*none',{}),
  'secrets':(PY+['tests/tools/secrets_check.py'],ok('secrets'),{}),
  'err':(PY+['tests/tools/err.py'],r'(?m)^\[\]\s*$',{}),
@@ -18,7 +18,7 @@ Q={  # name: (command, what its output must contain, extra environment)
  'year':(PY+['tests/tools/year.py'],ok('year'),{'QUICK':'1'}),'focus':(PY+['tests/tools/focus.py'],ok('focus'),{'ONLYW':'1'}),
  'guard':(PY+['tests/tools/guard.py'],r'checks \d+ failures 0\b',{}),'net_watch':(PY+['tests/tools/net_watch.py'],ok('net watch'),{}),
  'offline':(PY+['tests/tools/offline.py'],ok('offline'),{})}
-for n in 'facts bo1 smart boot wake stackx stackmove motion sounds stale qol night routes vfuzz vpages selftest'.split():Q[n]=(PY+['tests/tools/%s.py'%n],ok(n),{})
+for n in 'busboard facts bo1 smart boot wake stackx stackmove motion sounds stale qol night routes vfuzz vpages selftest'.split():Q[n]=(PY+['tests/tools/%s.py'%n],ok(n),{})
 FULL={**Q,'year':(Q['year'][0],Q['year'][1],{}),'focus':(Q['focus'][0],Q['focus'][1],{}),'shots':(PY+['tests/tools/shots.py'],r'\b0 changed 0 new',{}),'soak':(PY+['tests/tools/soak.py'],r'page errors \[\]',{})}
 WK={'PYTHONPATH':H+'/webkit'} if os.environ.get('ENGINE')=='webkit' else {}
 def one(n,S):

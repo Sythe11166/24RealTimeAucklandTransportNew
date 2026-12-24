@@ -2,6 +2,10 @@
 
 Every change to GlanceOS, newest first. One line per release, taken from the pull requests (the number in brackets opens the detail on GitHub). A new release adds its line here in the same change.
 
+## 25 December 2026 · The bus board
+
+- **New page `/busboard/`:** the isthmus frequent buses as lights on a board, live from Auckland Transport once a key is typed in, with a timetable estimate when it isn't. The iPad dashboard is unchanged.
+
 ## 24 December 2026 · A year on its own (#214)
 
 - **Days are counted on the calendar.** On the nights the clocks change, "tomorrow" could be the wrong day and tomorrow's times an hour out. Fixed everywhere (ISS-095).

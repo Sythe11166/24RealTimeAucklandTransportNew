@@ -36,6 +36,7 @@ Read this first. It replaces re-reading old chats.
 | `scripts/brand.mjs`, `scripts/logoclean.mjs` | Team logos/colours |
 | `.github/workflows/valorant.yml` | Data loop: ~23 min run that **always** re-queues itself (since 14 Dec 2026; it used to stop when no match was due and the cron skipped hours); `git pull --ff-only` each pass, so merged script changes are picked up mid-run. Publishes to the **`data` branch** as one replaced commit (never commits to main) |
 | `data` branch | The loop's output: `data/valorant.json newsimg.json yt.json heartbeat.json logos/`. The page reads it from `https://raw.githubusercontent.com/<owner>/<repo>/data/data/` (`DATA` + `dataUrl()` in core.js; `data/` locally and in tests). Main's `.gitignore` keeps these out of main; test copies live in `tests/fixtures/data/` (test servers map `data/*` there via `FX`) |
+| `busboard/` | **The bus board** (25 Dec 2026): its own public page at `/busboard/`, not part of the dashboard and not linked from it; only the fonts are shared. Auckland's frequent isthmus buses as lights on a train-map style board. `network.js` = streets, lights, routes and the timetable estimate (generated); `board.js` = drawing, timetable view, live view (AT `vehiclelocations` every 30 s, never while hidden; the key is typed on the page and kept in that browser's LS `busboard-at`; lights go off after 2 min without data). Test `busboard.py` |
 | `brand/` | GlanceOS logo SVGs from the design system (wordmark dark/mono-white, icon). Used by the Settings card, the clock-tile wordmark (`#upd .uwm`, white when `html.warm`) and the night screen (`.nwm`) |
 | `icons/` | App icons (`glance-*.png` = GlanceOS Horizon icon, full-bleed; `rain-*.png`), `vct-mark.png` fallback |
 | `fonts/` | Inter + Inter Display (Latin subset, woff, OFL) — `--ft` text, `--fd` display in index.html |
@@ -103,6 +104,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 year.py` | A year on its own: 703 moments from Christmas 2026 to 2028 (every public holiday, both clock changes by the half hour, New Year, a leap day), bins in holiday weeks, each "Needs you" case, full storage; `QUICK=1`; must print `year ok` |
 | `python3 facts.py` | Is what the cards say true? Known weather, buses, prices and keys in, the words compared; must print `facts ok` |
 | `python3 mutate.py` | Tests the tests: plants a small bug at a time and checks something notices. Run after changing tests or adding logic that matters (add a bug for it); must print `mutate ok` |
+| `python3 busboard.py` | The bus board with a pretend AT: 200 buses on 25 route variants land on the right light, refused key, lost data, hidden, no compass, phone width; must print `busboard ok` |
 | `python3 secrets_check.py` | No keys, bridge address or stop in the repo; must print `secrets ok` |
 | `python3 guard.py` | Layout guard: 10 iPad sizes (incl. the user's 1188×863) × 3 modes × bus × Leave now states — must print `checks 270 failures 0` |
 | `python3 err.py` | No page errors on load — must print `[]` |

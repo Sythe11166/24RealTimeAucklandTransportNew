@@ -44,3 +44,4 @@ Things GlanceOS can't do, or can't be sure of, and why. Kept honest so nobody mi
 - "Needs you" waits most of a day before it speaks, so a key that dies this morning is said tomorrow. Before that the card itself says it's unavailable.
 - The bin rule is the council's general one; its exceptions have to be added by hand (`glanceos.json`).
 - A new Spotify date is only known after the next sign-in; until then 9 Dec 2026 is assumed.
+- The bus board (`busboard/`): AT has no per-route live feed, so it reads every bus in Auckland every 30 seconds while open. Route lines date from April 2025; a bus more than 200 m from its route's line isn't shown. The Link buses' route codes (INN, OUT, CTY, TMK) are taken from AT's route map and haven't been checked against the live feed.
