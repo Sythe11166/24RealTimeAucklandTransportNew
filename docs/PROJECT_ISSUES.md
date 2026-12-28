@@ -161,6 +161,13 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 ## ISS-101 · The focus check failed now and then: the test, not the page (fixed 24 Dec 2026)
 - It looked 0.7 s after a change, the same moment the page refits a card whose digits just rolled. Every time in WebKit, one run in five in Chromium. Found by measuring inside WebKit on GitHub; the test now waits 1.2 s. The page wasn't changed.
 - The key checks now run in WebKit, the iPad's engine family, on every pull request. Closes most of ISS-064 (it is still not the iPad itself).
+## ISS-102 · A story about several teams wore one team's logo (fixed 28 Dec 2026)
+- "EMEA Kickoff OQ Recap: Barça, Mandatory, Galatasaray, and Mix My Miks" showed Mix My Miks: the longest matching name won. Recaps, draws and headlines naming two or more teams now get the VCT mark, in the loop (`pickTeam`, stories re-read once: `tv` 2) and on the page (`nwTeam`). "from X" doesn't count as a second team. Proof: `newsteam.py`.
+## ISS-103 · Your routes kept the old stop's news after the stop was changed (fixed 28 Dec 2026)
+- The bus card and Leave now followed the new stop. Your routes' timetable changes and normal days were saved without saying whose they were, and the week is only read once a day. The new stop would then have been compared with the old stop's normal day. They now belong to a stop and its routes (LS `netFor`; the last three stops are kept in `netPast`), are swapped the moment Settings saves, and an answer that arrives late for the old stop is thrown away.
+- Same cause elsewhere: tomorrow's bus, the "no longer stops" warnings, and the get-off stop's name on the route drawing. Fixed too. Proof: `stopswap.py`.
+## ISS-104 · The bus card sometimes hid "1 min late" and "Seats free" though there was room (fixed 28 Dec 2026)
+- The invisible padding round that line reached 0.24 px past the limit, so rounding decided whether it showed: missing in 4 of 7 runs of the live version. Only the visible pills are measured now. (A first guess, that it was measured mid-move, was wrong: measuring later made it worse every time.)
 ## RISK-1 · The data loop runs all day on GitHub's free machines (open, owner to decide)
 - GitHub's terms rule out use whose burden is out of proportion to its benefit. The loop mostly sleeps, and nothing has been flagged. If it ever is, "Needs you" says the loop stopped. Lighter option: run only every 15 minutes, and non-stop only while a match is live.
 ## RISK-2 · cheerio's parser can be slowed by a hostile page (open, contained)

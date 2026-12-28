@@ -15,7 +15,7 @@ async function stocks(force){
   const k=cfg().fh;if(!k){ilRefresh('k');return}
   if(!force&&!MKT_OPEN&&LSTK&&Date.now()-LSTK<6e5)return;
   try{
-    const qs=await Promise.all(ETF.map(s=>fetch('https://finnhub.io/api/v1/quote?symbol='+s+'&token='+encodeURIComponent(k)).then(r=>{if(!r.ok)throw new Error('Finnhub '+r.status);return r.json()})));
+    const qs=await Promise.all(ETF.map(s=>fetch('https://finnhub.io/api/v1/quote?symbol='+s+'&token='+encodeURIComponent(k)).then(r=>{careNote('fh',r.status===401||r.status===403);if(!r.ok)throw new Error('Finnhub '+r.status);return r.json()})));
     LSTK=Date.now();srcOk('stocks');IS.qs=ETF.map((s,i)=>({s,q:qs[i]}));KEEP.put('stk',IS.qs);IS.qerr='';skSample();
   }catch(e){srcBad('stocks',e.message);IS.qerr=e.message+(e instanceof TypeError?' (blocked)':'')}
   ilRefresh('k');
@@ -25,7 +25,7 @@ async function stocks(force){
 const RN={};let stopPos=null,ST={t:0,rows:null};
 const secs=t=>{const m=/^(\d+):(\d+):(\d+)/.exec(t||'');return m?+m[1]*3600+ +m[2]*60+ +m[3]:null};
 const tc=s=>s&&s===s.toUpperCase()?s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):s;
-async function at(p){const r=await fetch('https://api.at.govt.nz'+p,{headers:{'Ocp-Apim-Subscription-Key':cfg().at}});if(!r.ok)throw new Error('AT returned '+r.status+' for '+p.split('?')[0]);return r.json()}
+async function at(p){const r=await fetch('https://api.at.govt.nz'+p,{headers:{'Ocp-Apim-Subscription-Key':cfg().at}});careNote('at',r.status===401||r.status===403);if(!r.ok)throw new Error('AT returned '+r.status+' for '+p.split('?')[0]);return r.json()}
 const ents=j=>(j&&j.response&&(j.response.entity||j.response.entities))||(j&&(j.entity||j.entities))||[],rows=j=>arr(j.data||j.response);
 async function first(paths,ok){let last;for(const p of paths){const n=p.split('?')[0];try{const j=await at(p);if(!ok||ok(j)){D['ok: '+n]='yes';return j}D['empty: '+n]='no data'}catch(e){last=e;D['failed: '+n]=e.message}}throw last||new Error('No data')}
 async function findStop(){
@@ -215,7 +215,7 @@ every(15e3,()=>{if(!document.hidden&&!DM.on&&BUS.rows.length)safe('Bus times',bu
    About 24 small timetable reads a day; nothing at night; nothing if the bus isn't set up. */
 const NWX={plan:[],ch:(()=>{try{return JSON.parse(LS.g('netCh','[]'))}catch(e){return[]}})(),busy:0};
 const netType=ds=>{if(typeof isHoliday==='function'&&isHoliday(ds))return'ph';const d=new Date(ds+'T12:00:00Z').getUTCDay();return d===0?'su':d===6?'sa':'wk'};
-const netDs=k=>F5.format(new Date(Date.now()+k*864e5));
+const netDs=k=>dsNow(k);
 /* AT refuses big windows (hour_range=8 gave 400 on the iPad), so the day is read in 4-hour windows from 4am (3-hour ones if 4 is refused too;
    the size that works is kept in LS netHR). Buses before 4am are left out of every day alike, so comparisons still hold. */
 async function netDay(ds,want){const id=encodeURIComponent(stopPos.id),S={};want.forEach(r=>S[r]={n:0,f:null,l:null});
@@ -242,6 +242,8 @@ async function netCheck(force){const c=cfg();if(NWX.busy||!c.at||!c.stop||!stopP
   if(LS.g('netV','')!=='2'){['netBase','netHist','netCh'].forEach(k=>LS.s(k,''));LS.s('netV','2')}   /* normal days learnt with the old windows are dropped */
   try{let base={},hist={};try{base=JSON.parse(LS.g('netBase','{}'))}catch(e){}try{hist=JSON.parse(LS.g('netHist','{}'))}catch(e){}
     const days=[];for(let k=0;k<8;k++){const ds=netDs(k);days.push({ds,ty:netType(ds),S:await netDay(ds,want)})}
+    /* a route with no bus on any of the eight days has left the stop (or all of them have): said once it is so two days running */
+    const any=r=>days.some(d=>d.S[r]&&d.S[r].n),all=want.some(any);careNote('stop',!all);want.forEach(r=>careNote('route:'+r,all&&!any(r)));
     /* learn the normal day: today's pattern joins its kind's history; three alike in a row become the normal */
     const d0=days[0],key=JSON.stringify(d0.S);if(d0.ty!=='ph'){const H=(hist[d0.ty]||[]).concat(key).slice(-3);hist[d0.ty]=H;
       if(!base[d0.ty]||(H.length===3&&H.every(x=>x===H[0])&&netDiff(d0.S,base[d0.ty]).length))base[d0.ty]=d0.S}
