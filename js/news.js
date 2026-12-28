@@ -41,8 +41,11 @@ function nwFrost(im){const b=$('nw'),k=CANF?3:4,W=Math.max(16,Math.round(b.clien
 /* the team comes with the story (the data loop reads it from the article, with its official logo); a story it hasn't read yet is
    matched by name, without accents and filler words ("KRÜ signs…" finds "KRÜ Esports") */
 const nwPlain=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const nwTeam=n=>{if(!/Valorant|Roster|Patch/.test(n.src||''))return '';if(n.tm&&VAL.logos[n.tm])return n.tm;if(n.tm==='')return '';const T=' '+nwPlain(n.t)+' ';
-  return Object.keys(VAL.logos||{}).map(x=>[x,nwPlain(x),nwPlain(x.replace(/\b(e-?sports|gaming|team|club|clan)\b/ig,' '))]).filter(([,f,c])=>(f&&T.includes(' '+f+' '))||(c.length>1&&T.includes(' '+c+' '))).sort((a,b)=>b[1].length-a[1].length).map(x=>x[0])[0]||''};
+/* a recap, a draw, or a headline naming several teams is nobody's story in particular: the VCT mark, not one team's logo (28 Dec 2026) */
+const NWMANY=/\b(recaps?|round-?ups?|rankings?|previews?|drawn|(draw|matches|groups|brackets?|schedule) (revealed|announced|set))\b/i;
+const nwTeam=n=>{if(!/Valorant|Roster|Patch/.test(n.src||'')||NWMANY.test(n.t||''))return '';if(n.tm&&VAL.logos[n.tm])return n.tm;if(n.tm==='')return '';const T=' '+nwPlain(String(n.t||'').replace(/\bfrom\s+/ig,'from9'))+' ';
+  const M=Object.keys(VAL.logos||{}).map(x=>[x,nwPlain(x),nwPlain(x.replace(/\b(e-?sports|gaming|team|club|clan)\b/ig,' '))]).filter(([,f,c])=>(f&&T.includes(' '+f+' '))||(c.length>1&&T.includes(' '+c+' '))).sort((a,b)=>b[1].length-a[1].length);
+  return M.length&&M.every(x=>x[2]===M[0][2])?M[0][0]:''};
 function nwCover(n){
   if(n.tr){const t=(n.t+' '+(n.b||'')).toLowerCase(),mode=/ferr/.test(t)?'#3ddbc8':/train|rail|crl|kiwirail|station|line\b/.test(t)?'#34c759':'#ff9f0a';
     return {k:'tr|'+mode,c:'cv cv-tr',h:'<svg class="cvr" viewBox="0 0 400 240" preserveAspectRatio="xMaxYMin slice"><path d="M228 -30C250 50 268 96 318 98S392 70 430 22" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="34" stroke-linecap="round"/><path d="M228 -30C250 50 268 96 318 98S392 70 430 22" fill="none" stroke="'+mode+'" stroke-width="15" stroke-linecap="round"/>'+[[247,42],[318,98],[384,72]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="9.5" fill="#fff" stroke="'+mode+'" stroke-width="6"/>').join('')+'</svg>'}}

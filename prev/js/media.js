@@ -7,12 +7,12 @@ function spStatus(){const e=$('spst');if(e)e.textContent=LS.g('spRt')?'Connected
 async function spConnect(){const id=($('k23').value||LS.g('spId','')).trim();if(!id){$('spst').textContent='Add the Client ID first';return}LS.s('spId',id);
   const v=b64u.e(crypto.getRandomValues(new Uint8Array(48))),c=b64u.e(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));LS.s('spVer',v);
   location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:id,response_type:'code',redirect_uri:SPR,code_challenge_method:'S256',code_challenge:c,scope:'user-read-playback-state user-read-currently-playing'})}
-function spForget(){['spAt','spRt','spExp','spVer'].forEach(k=>LS.s(k,''));SP.now=null;D.spotify='';spStatus();tmRender()}
+function spForget(){['spAt','spRt','spExp','spVer','spSince','spGone'].forEach(k=>LS.s(k,''));SP.now=null;D.spotify='';spStatus();tmRender()}
 async function spToken(body){const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:LS.g('spId',''),...body})});
-  const j=await r.json().catch(()=>({}));if(!r.ok){if(j.error==='invalid_grant')LS.s('spRt','');throw new Error(j.error_description||j.error||'HTTP '+r.status)}
+  const j=await r.json().catch(()=>({}));if(!r.ok){if(j.error==='invalid_grant'){if(body.grant_type==='refresh_token')LS.s('spGone','1');LS.s('spRt','')}throw new Error(j.error_description||j.error||'HTTP '+r.status)}
   LS.s('spAt',j.access_token);LS.s('spExp',String(Date.now()+((j.expires_in||3600)-60)*1000));if(j.refresh_token)LS.s('spRt',j.refresh_token);return j.access_token}
 async function spReturn(){const q=new URLSearchParams(location.search),code=q.get('code');if(!q.has('code')&&!q.has('error'))return;history.replaceState(null,'',SPR);
-  if(!code||!LS.g('spVer')){D.spotify='sign-in cancelled';return}try{await spToken({grant_type:'authorization_code',code,redirect_uri:SPR,code_verifier:LS.g('spVer')});D.spotify='connected'}catch(e){D.spotify='sign-in failed: '+e.message}LS.s('spVer','')}
+  if(!code||!LS.g('spVer')){D.spotify='sign-in cancelled';return}try{await spToken({grant_type:'authorization_code',code,redirect_uri:SPR,code_verifier:LS.g('spVer')});LS.s('spSince',String(Date.now()));LS.s('spGone','');D.spotify='connected'}catch(e){D.spotify='sign-in failed: '+e.message}LS.s('spVer','')}
 async function spAccess(){if(LS.g('spAt')&&Date.now()<+LS.g('spExp','0'))return LS.g('spAt');return LS.g('spRt')?spToken({grant_type:'refresh_token',refresh_token:LS.g('spRt')}):''}
 async function spPoll(){if(document.hidden||DM.on||SP.busy||!LS.g('spRt')||!pgOn('tmo','sp'))return;if(Date.now()-SP.t<(SP.now?8000:30000))return;SP.t=Date.now();SP.busy=1;
   try{const tok=await spAccess();if(!tok)return;const r=await fetch('https://api.spotify.com/v1/me/player?additional_types=episode',{headers:{Authorization:'Bearer '+tok}});

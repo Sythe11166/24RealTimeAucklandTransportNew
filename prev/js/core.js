@@ -12,7 +12,10 @@ const hmt=t=>F4.format(new Date(t*1000)).replace(/\s/g,'').toLowerCase();
 const fmtM=t=>{const h=Math.floor(t/60);return (h%12||12)+':'+String(Math.round(t%60)).padStart(2,'0')+(h<12?'am':'pm')};
 const dur=m=>{m=Math.max(0,Math.round(m));return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const LS={g(k,d=''){try{return localStorage.getItem(k)??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const LS={g(k,d=''){try{return localStorage.getItem(k)??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v);return}catch(e){}
+  /* full: the stored copies and logs make room for it (they fill up again by themselves), and only a second failure is worth knowing about */
+  try{Object.keys(localStorage).filter(x=>x!==k&&(x.startsWith('keep_')||['heat','fitlog','selftest'].includes(x))).forEach(x=>localStorage.removeItem(x));localStorage.setItem(k,v)}
+  catch(e){if(k!=='care'&&!k.startsWith('keep_')&&typeof careNote==='function')careNote('store',1)}}};
 /* Silas has moved off the iPad: clear anything it saved here (its PC link code, Spotify tokens, reminders) */
 try{Object.keys(localStorage).filter(k=>k.startsWith('as_')||k==='n_silas').forEach(k=>localStorage.removeItem(k))}catch(e){}
 /* glanceos.json: public, non-secret defaults (stop, routes, walk, flags). Your own Settings always win; keys never live there */
@@ -34,6 +37,10 @@ function nzHolidays(y){if(HOL[y])return HOL[y];const S=new Set(),N=new Map(),d=(
   if(MATARIKI[y])A(new Date(y+'-'+MATARIKI[y]+'T00:00:00Z'),'Matariki');HOLN[y]=N;return HOL[y]=S}
 const HOLN={},holName=ds=>{nzHolidays(+ds.slice(0,4));return (HOLN[+ds.slice(0,4)]||new Map()).get(ds)||'Public holiday'};
 const isHoliday=ds=>nzHolidays(+ds.slice(0,4)).has(ds);
+/* days are counted on the calendar, never as 24 hours: two days a year are 23 and 25 hours long (24 Dec 2026: at 11:30pm the night before
+   the clocks go forward, "tomorrow" was the day after). dsAdd = that day plus n; dsNow(n) = today plus n; aklOff = NZ's offset at a moment */
+const dsAdd=(ds,n)=>new Date(Date.parse(ds+'T12:00:00Z')+n*864e5).toISOString().slice(0,10),dsNow=n=>dsAdd(F5.format(new Date()),n||0);
+const aklOff=t=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:TZ,timeZoneName:'longOffset'}).formatToParts(t||new Date()).find(x=>x.type==='timeZoneName'),m=p&&p.value.match(/([+-]\d\d:\d\d)/);return m?m[1]:'+13:00'};
 /* where the data loop's files live: on GitHub Pages, the repo's "data" branch (read straight from GitHub, so the data loop never
    commits to the main branch); anywhere else (tests, a local copy), the data/ folder next to the page */
 const DATA=/\.github\.io$/.test(location.hostname)?'https://raw.githubusercontent.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/data/data/':'data/';

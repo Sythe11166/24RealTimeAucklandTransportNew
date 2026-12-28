@@ -318,7 +318,7 @@ function valRender(){if(typeof nowSoon==='function')nowSoon();
 }
 const VG={all:[],focus:false};   /* all pages; focus = while matches are live the card stays on them */
 
-const nzDay=ts=>{const d=F5.format(new Date(ts)),t=F5.format(new Date()),tm=F5.format(new Date(Date.now()+864e5));return d===t?'Today':d===tm?'Tomorrow':new Date(ts).toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'short',timeZone:TZ})};
+const nzDay=ts=>{const d=F5.format(new Date(ts)),t=F5.format(new Date()),tm=dsNow(1);return d===t?'Today':d===tm?'Tomorrow':new Date(ts).toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'short',timeZone:TZ})};
 
 /* card switches (Settings › Valorant, owner 15 Dec 2026); every one is on until switched off */
 const VO=k=>LS.g(k,'1')!=='0';

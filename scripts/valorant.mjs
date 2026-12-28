@@ -358,9 +358,13 @@ const FILL = /\b(e-?sports|gaming|team|club|clan)\b/ig;
 const plain = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const said = (title, name) => { const T = ' ' + plain(title) + ' ', full = plain(name), core = plain(String(name).replace(FILL, ' '));
   return full && T.includes(' ' + full + ' ') ? full.length + 1 : core.length > 1 && T.includes(' ' + core + ' ') ? core.length : 0; };
+// A story about several teams gets no single team's logo (owner, 28 Dec 2026: "EMEA Kickoff OQ Recap: Barça, Mandatory, Galatasaray, and
+// Mix My Miks" wore Mix My Miks'): a recap or a draw, or two or more teams in the headline. "from X" is where a player left, not the subject.
+const ROUNDUP = /\b(recaps?|round-?ups?|rankings?|previews?|drawn|(draw|matches|groups|brackets?|schedule) (revealed|announced|set))\b/i;
 function pickTeam(title, teams) {
-  const best = teams.map(x => ({ ...x, m: said(title, x.n) })).filter(x => x.m).sort((x, y) => y.m - x.m)[0];
-  if (best) return best;
+  if (ROUNDUP.test(title)) return null;
+  const named = teams.map(x => ({ ...x, m: said(title.replace(/\bfrom\s+/ig, 'from9'), x.n) })).filter(x => x.m).sort((x, y) => y.m - x.m);
+  if (named.length) return named.length === 1 ? named[0] : null;
   const p0 = Math.min(...teams.map(x => x.p)), first = teams.filter(x => x.p === p0);
   return first.length === 1 ? first[0] : null;
 }
@@ -379,11 +383,11 @@ try { await sleep(1200); const n = await fetchNews(); if (n.length) news = n; el
 catch (e) { console.log('news skipped:', e.message); }
 // each article is read once (4 a run) and its team remembered with the story; '' = read, no single team
 {
-  const was = Object.fromEntries((old.news || []).filter(x => x.tm !== undefined).map(x => [x.url, x])); let n = 0;
+  const was = Object.fromEntries((old.news || []).filter(x => x.tm !== undefined && x.tv === 2).map(x => [x.url, x])); let n = 0;
   for (const x of news) {
-    const o = was[x.url]; if (o) { x.tm = o.tm; if (o.tu) x.tu = o.tu; continue; }
-    if (x.tm !== undefined || n >= 4) continue; n++;
-    try { await sleep(1000); const t = pickTeam(x.t, await articleTeams(x.url.replace(BASE, ''))); x.tm = t && t.u ? t.n : ''; if (x.tm) x.tu = t.u; console.log('news team:', x.t.slice(0, 50), '|', x.tm || 'none'); }
+    const o = was[x.url]; if (o) { x.tm = o.tm; x.tv = 2; if (o.tu) x.tu = o.tu; continue; }
+    if (x.tv === 2 || n >= 4) continue; n++; delete x.tm; delete x.tu;   // tv 2 = read with the several-teams rule
+    try { await sleep(1000); const t = pickTeam(x.t, await articleTeams(x.url.replace(BASE, ''))); x.tm = t && t.u ? t.n : ''; x.tv = 2; if (x.tm) x.tu = t.u; console.log('news team:', x.t.slice(0, 50), '|', x.tm || 'none'); }
     catch (e) { console.log('news article skipped:', e.message); }
   }
 }
