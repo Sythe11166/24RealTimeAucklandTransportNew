@@ -168,6 +168,10 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 - Same cause elsewhere: tomorrow's bus, the "no longer stops" warnings, and the get-off stop's name on the route drawing. Fixed too. Proof: `stopswap.py`.
 ## ISS-104 · The bus card sometimes hid "1 min late" and "Seats free" though there was room (fixed 28 Dec 2026)
 - The invisible padding round that line reached 0.24 px past the limit, so rounding decided whether it showed: missing in 4 of 7 runs of the live version. Only the visible pills are measured now. (A first guess, that it was measured mid-move, was wrong: measuring later made it worse every time.)
+## ISS-105 · No general news on the News card (fixed 29 Dec 2026)
+- Owner: "there are no general news widgets popping up". From about 26 Dec RNZ's story pages answer automated readers with a robot check, so none of its stories had a photo (0 of 92, checked on GitHub), and the card only shows stories with one. RNZ's choice, not worked round. General news now comes from 1News (New Zealand) and the NZ Herald (New Zealand, plus three world stories), whose feeds are published with pictures; each story names its paper, one story in both papers shows once, the Herald's paywalled stories are left out.
+- Why nobody was told: the reader reported "ok" with 47 stories and no usable one. A pass with fewer than three general stories with a picture now counts as failed, so Diagnostics, the island and "Needs you" say so. The last good stories stay.
+- "Go back to the previous version" still looks for RNZ, so it shows no general or transit news until its copy is next refreshed.
 ## RISK-1 · The data loop runs all day on GitHub's free machines (open, owner to decide)
 - GitHub's terms rule out use whose burden is out of proportion to its benefit. The loop mostly sleeps, and nothing has been flagged. If it ever is, "Needs you" says the loop stopped. Lighter option: run only every 15 minutes, and non-stop only while a match is live.
 ## RISK-2 · cheerio's parser can be slowed by a hostile page (open, contained)

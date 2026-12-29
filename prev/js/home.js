@@ -314,7 +314,7 @@ function rteText(x){const k=rteKind(x),pl=netPlace(x.pl),r=(x.rs&&x.rs.length?x.
   const fact=k==='tt'||k==='hol'?(x.x||''):(x.x&&x.x!==h&&!h.includes(x.x)?x.x:'');
   return{k,h,when:netWhen(x),fact,pl}}
 function rtePage(x){if(!x)return '';stBg('#fffffff7','#f3f7faf7');const t=rteText(x),c=RTEC[t.k],R=(x.rs&&x.rs.length?x.rs:x.r?[x.r]:netRoutes().slice(0,1)).slice(0,2);
-  const T={k:t.k,st:(stopPos&&stopPos.name)||'Your stop',end:(typeof OFF!=='undefined'&&OFF.name)||((IS.bus||[])[0]&&IS.bus[0].head?shortHead(IS.bus[0].head):'')||'Town',pl:t.pl};
+  const T={k:t.k,st:(stopPos&&stopPos.name)||'Your stop',end:(typeof OFF!=='undefined'&&!(OFF.rows&&(IS.busAll||[]).length&&!IS.busAll.some(offFor))&&OFF.name)||((IS.bus||[])[0]&&IS.bus[0].head?shortHead(IS.bus[0].head):'')||'Town',pl:t.pl};
   RTE.d=T;
   return '<div class="stc rte" data-k="'+t.k+'"><div class="rtel"><div class="rtec">'+R.map(r=>'<span class="rtes">'+esc(r)+'</span>').join('')+'<span class="rtst" style="color:'+c[1]+';background:'+c[2]+'">'+esc(c[0])+'</span></div>'
     +'<b class="rteh">'+esc(t.h)+'</b><span class="rtew">'+esc(t.when)+'</span>'+(t.fact?'<span class="rtef">'+esc(t.fact)+'</span>':'')+'</div>'
