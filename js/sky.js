@@ -164,7 +164,7 @@ const PG={
 };
 rotor('wx','wb','wdt',pg=>IS.W?PG[PG[pg]?pg:'now'](IS.W):IS.werr?ES('off','Weather unavailable','Trying again soon'):ES('load','Loading weather'),12000,{tr:'tr-sky',time:900,key:pg=>pg});
 /* pages each card rotates through: Settings > Widgets can switch any of them off (at least one always stays) */
-const PGS={wx:[['now','Now'],['hours','Next hours'],['days','5 days']],nw:[['rnz','RNZ news'],['tr','Transit news'],['val','Valorant news']],tmo:[['sp','Music'],['bin','Bin night'],['wash','Washing'],['net','Network watch'],['yt','New videos']]};
+const PGS={wx:[['now','Now'],['hours','Next hours'],['days','5 days']],nw:[['rnz','NZ news'],['tr','Transit news'],['val','Valorant news']],tmo:[['sp','Music'],['bin','Bin night'],['wash','Washing'],['net','Network watch'],['yt','New videos']]};
 const pgOn=(c,p)=>LS.g('pg_'+c+'_'+p,'1')!=='0';
 const wxPages=()=>{const p=PGS.wx.map(x=>x[0]).filter(x=>pgOn('wx',x));return p.length?p:['now']};
 setItems('wx',wxPages());

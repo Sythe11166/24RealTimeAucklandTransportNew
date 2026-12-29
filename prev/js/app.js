@@ -55,7 +55,7 @@ function commit(){clearTimeout(stT);const g=id=>$(id).value,on=id=>$(id).checked
   safe('Widgets',()=>{setItems('wx',wxPages());newsRender();tmRender();areasFix();setTimeout(refitAll,120)});if(!trWas&&pgOn('nw','tr'))news();
   LS.s('rsnd',g('c_rs')||'wx');LS.s('rstype',g('c_rt')||'outside');LS.s('rsvol',g('c_rv')||'2');LS.s('rsend',g('c_re')==='at'?(g('k_re')||'01:00'):(g('c_re')||'2'));if(DM.n0)rsTimer();safe('Rain sound',rsSync);
   valFilter();valRender();applyEco();fxSet(FM,FN);fxStart();dimCalc();
-  const cs=stConn();if(cs!==stSnap){stSnap=cs;stopPos=null;buses();stocks(true)}}
+  const cs=stConn();if(cs!==stSnap){stSnap=cs;stopPos=null;if(netHere()){BUS.rows=[];IS.cx=[];IS.alerts=[];safe('Your routes',tmRender)}buses().then(()=>netCheck());stocks(true)}}
 const qSave=ms=>{clearTimeout(stT);stT=setTimeout(commit,ms)};
 $('dlg').addEventListener('change',e=>{if(e.target.id==='c_n')$('stncx').classList.toggle('off',!e.target.checked);if(e.target.id==='c_aw')$('stawx').classList.toggle('off',!e.target.checked);qSave(e.target.type==='checkbox'||e.target.type==='hidden'?40:0)});
 $('dlg').addEventListener('input',e=>{if(e.target.id==='k10')qSave(600)});

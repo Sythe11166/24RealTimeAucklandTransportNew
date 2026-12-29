@@ -156,7 +156,7 @@ const sysBeat=()=>fetch(DATA+'heartbeat.json?t='+Math.floor(Date.now()/6e4),{cac
   const down=bad.map(k=>hbFeed(j,k)).filter(f=>f.down);
   if(!(age>=0))return;if(age>60)srcBad('loop','last ran '+dur(age)+' ago; check the GitHub Action');else if(down.length)srcBad('loop',down.map(f=>f.n+' failing since '+f.since).join(', '));else srcOk('loop')}).catch(e=>srcBad('loop',e.message));
 /* one feed of the heartbeat: {n name, txt, c class, down (no good pass for 60+ min), since} */
-const HBN={valorant:'Valorant',news:'News photos and RNZ',videos:'YouTube',brand:'Team logos'};
+const HBN={valorant:'Valorant',news:'News stories and photos',videos:'YouTube',brand:'Team logos'};
 function hbFeed(hb,k){const n=HBN[k]||k[0].toUpperCase()+k.slice(1),v=(hb.res||{})[k],okT=Date.parse((hb.ok||{})[k]||'')||0,lt=Date.parse((hb.last||{})[k]||'')||0;
   if(v==='ok')return{n,txt:'OK · '+hmt(Date.parse(hb.t)/1000),c:'ok'};
   const down=hb.ok?(!okT||Date.now()-okT>60*6e4):false,since=okT?hmt(okT/1000):'';

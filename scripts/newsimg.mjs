@@ -1,18 +1,25 @@
-// Finds a picture for each news story the dashboard shows. RSS feeds (RNZ in particular) carry no images, and a browser
-// can't read other sites' pages, so this runs in the GitHub Action. For each new article it reads the picture once:
+// Gathers the dashboard's news stories and finds each one a picture. A browser can't read other sites' pages, so this runs in
+// the GitHub Action. For each new article it reads the picture once:
+//  - the feed's own picture when it is a big one (1News);
 //  - VLR.gg: the first picture inside the article itself (VLR's share image is the same generic card for every story);
-//  - everything else (RNZ, Greater Auckland, Riot's patch notes): the article's share image (og:image).
+//  - everything else (NZ Herald, Greater Auckland, Riot's patch notes): the article's share image (og:image).
 // It also measures how bright the top and bottom of each picture are, so the dashboard can darken the frosted area
 // just enough to keep white text readable on bright photos. Writes data/newsimg.json:
 //   { at, img: { articleUrl: { u: imageUrl, b: bottomBrightness 0-1, t: topBrightness 0-1 } }, seen, tr: transport stories,
-//     rnz: [{ t, d, l, p: ms, c: feed }] RNZ's stories for the news card }
+//     gn: [{ t, d, l, p: ms, s: source }] general stories for the news card, only ones with a picture }
 // Runs at most every 8 minutes, and only rewrites the file when something changed (fewer commits).
 import fs from 'node:fs';
 
 const OUT = 'data/newsimg.json';
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
-const FEEDS = ['national', 'world', 'business', 'political', 'ldr'].map(f => `https://www.rnz.co.nz/rss/${f}.xml`)
-  .concat(['https://www.greaterauckland.org.nz/feed/']);
+// General news (owner, 29 Dec 2026: "there are no general news widgets popping up"). It was RNZ until RNZ put a robot check on its story
+// pages about 26 Dec, which left every RNZ story without a photo, and the card only shows stories with one. Their choice, so it isn't
+// worked round: these two publish feeds with pictures. Most important first: when two papers have the same story, the first one's is kept.
+const GFEEDS = [
+  ['https://www.1news.co.nz/arc/outboundfeeds/rss/category/new-zealand/?outputType=xml', '1News', /^https:\/\/www\.1news\.co\.nz\//, 30],
+  ['https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/nz/?outputType=xml&_website=nzh', 'NZ Herald', /^https:\/\/www\.nzherald\.co\.nz\//, 10],
+  ['https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/world/?outputType=xml&_website=nzh', 'NZ Herald', /^https:\/\/www\.nzherald\.co\.nz\//, 3],   // the three newest from the world
+];
 // transport news from several places (all of these give a picture, in the feed or on the article page). Stories only
 // count if they're about transport; the two transport sites count whole. Only stories with a picture reach the dashboard.
 const TFEEDS = [
@@ -21,12 +28,11 @@ const TFEEDS = [
   ['https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/nz/?outputType=xml&_website=nzh', 'NZ Herald'],
   ['https://www.1news.co.nz/arc/outboundfeeds/rss/?outputType=xml', '1News'],
   ['https://www.stuff.co.nz/rss', 'Stuff'],
-  ['https://www.rnz.co.nz/rss/national.xml', 'RNZ'], ['https://www.rnz.co.nz/rss/ldr.xml', 'RNZ'], ['https://www.rnz.co.nz/rss/business.xml', 'RNZ'],
 ];
 const TRX = /\b(Auckland Transport|NZTA|Waka Kotahi|KiwiRail|City Rail Link|CRL|light rail|busway|bus lanes?|bus stops?|bus drivers?|bus services?|bus routes?|buses|public transport|commuters?|AT HOP|Motu Move|railway|rail (line|network|link|service)s?|passenger rail|trains\b|train (station|line|service)s?|ferr(y|ies)|cycleways?|cycle lanes?|bike lanes?|motorways?|road tolls?|congestion charg\w*|Interislander|transport minister|transport agency|transport plan)\b/i;
 const tItems = [];
-const MARK = '/tmp/newsimg.last';
-try { if (Date.now() - +fs.readFileSync(MARK, 'utf8') < 8 * 60e3 && !process.argv.includes('--force')) { console.log('news images: checked recently'); process.exit(0); } } catch {}
+const MARK = process.env.NEWSMARK || '/tmp/newsimg.last';   // when it last ran, and whether that pass failed: a failed pass stays failed until the next real one
+try { const [at, bad] = fs.readFileSync(MARK, 'utf8').split(' '); if (Date.now() - +at < 8 * 60e3 && !process.argv.includes('--force')) { console.log('news images: checked recently' + (bad ? ', and that pass failed' : '')); process.exit(bad ? 1 : 0); } } catch {}
 fs.writeFileSync(MARK, String(Date.now()));
 
 let sharp = null;
@@ -43,43 +49,31 @@ const fetchT = async (u, ms = 12000, bin = false) => {
 const dec = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, '&').replace(/&#0?38;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").trim();
 const abs = (u, base) => { if (!u) return ''; u = dec(u); if (u.startsWith('//')) u = 'https:' + u; try { u = new URL(u, base).href; } catch { return ''; } return /^https:\/\//.test(u) ? u : ''; };
 
-// article links: newest items of each feed, the Valorant news the other script collected, and the current patch notes
-const links = new Set(), fromFeed = {}, rnz = [], wd = [];
-// RNZ's World feed carries only one or two stories (14 Dec 2026), so Pocket's World section also gets the NZ Herald's world
-// stories (`wd`, Pocket only: the iPad's RNZ card never sees them). Photos come from the article's own share image, like the rest.
-const WFEEDS = [['https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/world/?outputType=xml&_website=nzh', 'NZ Herald', /^https:\/\/www\.nzherald\.co\.nz\//]];
-for (const [f, src, ok] of WFEEDS) {
+// a feed's own picture, only when it is big enough for the card (the Herald's are 300 px thumbnails: its article has the real one)
+const feedPic = (x, l) => {
+  const md = (x.match(/<(?:media:content|media:thumbnail|enclosure)[^>]+url=["'][^"']+["'][^>]*>/i) || [])[0], w = md && +(md.match(/\swidth=["'](\d+)/i) || [])[1];
+  if (md && w && w < 800) return '';
+  const im = md ? md.match(/url=["']([^"']+)["']/i)[1] : (x.match(/<img[^>]+src=["']([^"']+)["']/i) || x.match(/&lt;img[^&]+?src=(?:&quot;|["'])([^"&]+)/i) || [])[1], u = im && abs(im, l);
+  return u && !/gravatar|emoji|\/smilies\/|feeds\.feedburner|\.svg(\?|$)/i.test(u) ? u : '';
+};
+// two papers, one story: most of the longer words in the shorter headline are in the other one too
+const words = t => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g, '').match(/[a-z0-9]{4,}/g) || []);
+const same = (a, b) => { const x = words(a), y = words(b), n = [...x].filter(w => y.has(w)).length; return n >= 3 && n / Math.min(x.size, y.size) >= .6; };
+// article links: the general stories, the Valorant news the other script collected, and the current patch notes
+const links = new Set(), fromFeed = {}, gen = [];
+for (const [f, src, ok, max] of GFEEDS) {
   try {
-    const x = await fetchT(f), its = [...x.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)], n0 = wd.length;
-    its.slice(0, 15).forEach(m => {
+    const x = await fetchT(f), n0 = gen.length;
+    for (const m of x.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)) {
       const g = re => { const r = m[1].match(re); return r ? dec(r[1].replace(/<!\[CDATA\[|\]\]>/g, '')).trim() : ''; };
       const l = g(/<link>([\s\S]*?)<\/link>/), t = g(/<title[^>]*>([\s\S]*?)<\/title>/), d = g(/<description>([\s\S]*?)<\/description>/), p = Date.parse(g(/<pubDate>([\s\S]*?)<\/pubDate>/)) || 0;
-      if (!t || !ok.test(l)) return;
-      links.add(l); wd.push({ t: t.slice(0, 300), d: d.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim().slice(0, 600), l, p, s: src });
-    });
-    console.log('world feed', src, its.length, 'items,', wd.length - n0, 'stories');
-  } catch (e) { console.log('world feed failed', src, e.message); }
-}
-for (const f of FEEDS) {
-  try {
-    const x = await fetchT(f), cat = (/rnz\.co\.nz\/rss\/(\w+)\.xml/.exec(f) || [])[1];
-    const its = [...x.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)], n0 = rnz.length;
-    its.slice(0, 15).forEach(m => {
-      const lm = m[1].match(/<link>([\s\S]*?)<\/link>/); if (!lm) return;
-      const l = dec(lm[1].replace(/<!\[CDATA\[|\]\]>/g, '')); links.add(l);
-      // RNZ's own stories for the news card (the iPad used to read these through a third-party service; now they come from here)
-      if (cat) { const g = re => { const r = m[1].match(re); return r ? dec(r[1].replace(/<!\[CDATA\[|\]\]>/g, '')).trim() : ''; };
-        const t = g(/<title[^>]*>([\s\S]*?)<\/title>/), d = g(/<description>([\s\S]*?)<\/description>/), p = Date.parse(g(/<pubDate>([\s\S]*?)<\/pubDate>/)) || 0;
-        if (t && /^https:\/\/(www\.)?rnz\.co\.nz\//.test(l)) rnz.push({ t: t.slice(0, 300), d: d.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim().slice(0, 600), l, p, c: cat }); }
-      // Greater Auckland's site blocks GitHub's servers (403), but its feed carries the post's pictures:
-      // use the feed's own image (media/enclosure, else the first <img> in the post) so the article page is never needed
-      const md = m[1].match(/<(?:media:content|media:thumbnail|enclosure)[^>]+url=["']([^"']+)["']/i);
-      const im = md ? md[1] : (m[1].match(/<img[^>]+src=["']([^"']+)["']/i) || m[1].match(/&lt;img[^&]+?src=(?:&quot;|["'])([^"&]+)/i) || [])[1];
-      const u = im && abs(im, l);
-      if (u && !/gravatar|emoji|\/smilies\/|feeds\.feedburner|\.svg(\?|$)/i.test(u)) fromFeed[l] = u;
-    });
-    if (cat) console.log('rnz feed', cat, its.length, 'items,', rnz.length - n0, 'stories');
-  } catch (e) { console.log('feed failed', f, e.message); }
+      if (gen.length - n0 >= max) break;
+      if (!t || !ok.test(l) || /\/premium\//.test(l) || gen.some(y => y.l === l || same(y.t, t))) continue;      // premium = behind the Herald's paywall
+      const u = feedPic(m[1], l); if (u) fromFeed[l] = u;
+      links.add(l); gen.push({ t: t.slice(0, 300), d: d.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim().slice(0, 600), l, p, s: src });
+    }
+    console.log('general:', src, gen.length - n0, 'stories');
+  } catch (e) { console.log('general feed failed', src, e.message); }
 }
 for (const [f, src, all] of TFEEDS) {
   try {
@@ -93,10 +87,7 @@ for (const [f, src, all] of TFEEDS) {
       const p = Date.parse(g(/<pubDate>([\s\S]*?)<\/pubDate>/) || g(/<published>([\s\S]*?)<\/published>/) || g(/<updated>([\s\S]*?)<\/updated>/)) || 0;
       if (!l || !t || (p && Date.now() - p > 7 * 864e5)) continue;
       if (!all && !TRX.test(t + ' ' + d)) continue;
-      const md = m[1].match(/<(?:media:content|media:thumbnail|enclosure)[^>]+url=["']([^"']+)["']/i);
-      const im = md ? md[1] : (m[1].match(/<img[^>]+src=["']([^"']+)["']/i) || m[1].match(/&lt;img[^&]+?src=(?:&quot;|["'])([^"&]+)/i) || [])[1];
-      const u = im && abs(im, l);
-      if (u && !/gravatar|emoji|\/smilies\/|feeds\.feedburner|\.svg(\?|$)/i.test(u)) fromFeed[l] = u;
+      const u = feedPic(m[1], l); if (u) fromFeed[l] = u;
       links.add(l); tItems.push({ t, d: d.slice(0, 300), l, src, ts: p }); n++;
     }
     const cnt = (x.match(/<(?:item|entry)[\s>]/g) || []).length;
@@ -168,16 +159,17 @@ for (let i = 0; i < batch.length; i += 5) {
   }));
 }
 // keep what's been seen in the last 3 days
-for (const [l, u] of Object.entries(old.img)) if (!(l in img) && now - (old.seen[l] || 0) < 3 * 864e5) { img[l] = norm(u); seen[l] = old.seen[l]; }
+for (const [l, u] of Object.entries(old.img)) if (!(l in img) && !/rnz\.co\.nz/.test(l) && now - (old.seen[l] || 0) < 3 * 864e5) { img[l] = norm(u); seen[l] = old.seen[l]; }
 
 // transport stories that have a picture, newest first, one per headline
 const tSeen = new Set(), tr = tItems.filter(x => img[x.l] && img[x.l].u).sort((a, b) => b.ts - a.ts)
   .filter(x => { const k = x.t.toLowerCase().slice(0, 60); if (tSeen.has(k)) return false; tSeen.add(k); return true; }).slice(0, 10);
 console.log('transport with pictures:', tr.length, 'of', tItems.length, tr.map(x => x.src).join(', '));
 const key = o => JSON.stringify(Object.keys(o).sort().map(k => [k, norm(o[k])]));
-// RNZ stories: if every feed failed this time, keep the last good list rather than emptying the news card
-const rnzOut = rnz.length ? rnz : (old.rnz || []);
-const wdOut = wd.length ? wd : (old.wd || []);
-console.log('rnz stories:', rnz.length);
-if (key(img) !== key(old.img) || JSON.stringify(tr) !== JSON.stringify(old.tr || []) || JSON.stringify(rnzOut) !== JSON.stringify(old.rnz || []) || JSON.stringify(wdOut) !== JSON.stringify(old.wd || []) || now - old.at > 6 * 36e5) fs.writeFileSync(OUT, JSON.stringify({ at: now, img, seen, tr, rnz: rnzOut, wd: wdOut }));
+// general stories that have a picture. If none do this time, the last good ones stay, and this pass counts as failed, so the dashboard
+// says so (three days without general news went unnoticed because it reported ok)
+const good = gen.filter(x => img[x.l] && img[x.l].u), gn = good.length ? good : (old.gn || []);
+console.log('general stories with pictures:', good.length, 'of', gen.length);
+if (key(img) !== key(old.img) || JSON.stringify(tr) !== JSON.stringify(old.tr || []) || JSON.stringify(gn) !== JSON.stringify(old.gn || []) || now - old.at > 6 * 36e5) fs.writeFileSync(OUT, JSON.stringify({ at: now, img, seen, tr, gn }));
 console.log('news images:', Object.values(img).filter(v => v.u).length, 'with a picture of', Object.keys(img).length, '·', batch.length, 'articles read');
+if (good.length < 3) { console.log('news: hardly any general stories with a picture'); fs.writeFileSync(MARK, Date.now() + ' failed'); process.exit(1); }

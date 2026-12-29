@@ -283,7 +283,7 @@ main.noq #q{display:none}
 
 .tkv{text-align:center;font-size:.62em;font-weight:650;letter-spacing:.03em;color:var(--mu);white-space:nowrap;overflow:hidden}.tkv span{display:inline-block}.tkv.mq{text-align:left}.tkv.mq span{animation:mq var(--d,8s) ease-in-out infinite alternate;will-change:transform}
 @keyframes mq{0%,14%{transform:translateX(0)}86%,100%{transform:translateX(var(--o))}}
-/* news: the card takes on each story's source: RNZ (paper white, red), transit (harbour teal), Valorant (ink and red), patch notes (Valorant red), roster moves */
+/* news: the card takes on each story's source: general news (paper white, red), transit (harbour teal), Valorant (ink and red), patch notes (Valorant red), roster moves */
 @property --n1{syntax:'<color>';inherits:false;initial-value:#ffffff}@property --n2{syntax:'<color>';inherits:false;initial-value:#f2f2f2}
 #nw{--n1:rgba(255,255,255,.93);--n2:rgba(255,244,240,.8);--c1:var(--n1);--c2:var(--n2);--ak:#d8261c;transition:--n1 .9s ease,--n2 .9s ease,color .6s}
 #nw::after{content:"";position:absolute;right:3%;top:50%;height:min(78%,30cqw);aspect-ratio:1;transform:translateY(-50%) rotate(-8deg);z-index:-1;pointer-events:none;opacity:.07;background:var(--wm) center/contain no-repeat;transition:opacity .6s}

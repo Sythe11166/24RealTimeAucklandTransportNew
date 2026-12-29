@@ -139,7 +139,8 @@ async function vehFor(ids){if(!ids.length)return{};
 const ALR={t:0};
 async function busAlerts(want){
   if(Date.now()-ALR.t<3e5&&IS.alAll)return;ALR.t=Date.now();
-  let E;try{E=ents(await at('/realtime/legacy/servicealerts'))}catch(e){D['service alerts']='failed: '+e.message;return}
+  const key=netKey();let E;try{E=ents(await at('/realtime/legacy/servicealerts'))}catch(e){D['service alerts']='failed: '+e.message;return}
+  if(key!==netKey()||!stopPos){ALR.t=0;return}   /* the stop was changed while AT answered */
   const base=String(stopPos.id).split('-')[0],nw2=Date.now(),hit=x=>(x.route_id&&want.includes(String(x.route_id).split('-')[0].toUpperCase()))||(x.stop_id&&String(x.stop_id).split('-')[0]===base),all=[];
   const plan=[];
   E.forEach(e=>{const a=e.alert;if(!a)return;const ap=arr(a.active_period),h=arr(a.header_text&&a.header_text.translation)[0],dd=arr(a.description_text&&a.description_text.translation)[0];if(!h||!h.text)return;
@@ -181,6 +182,7 @@ async function buses(){
     const ids=[...new Set(win.filter(r=>r.trip).map(r=>r.trip))].slice(0,12);
     /* live times can't be read: what is on the card stays for 3 minutes, then the timetable takes over, marked "Timetable" */
     const R=ids.length?await rtTrips(ids).catch(e=>{if(!netErr(e)||Date.now()-BUS.at<18e4)throw e;BUS.old=1;return{}}):{};
+    if(cfg().stop!==c.stop||cfg().routes!==c.routes)return;   /* the stop was changed while AT answered */
     const rowsOut=[],cx=[];let live=0;
     win.forEach(t=>{const l=t.trip?liveFor(t,R):null;
       if(l&&l.cx){if(t.at>now-60&&t.at<now+5400)cx.push({route:t.route,at:t.at,head:t.head,trip:t.trip});return}
@@ -214,13 +216,28 @@ every(15e3,()=>{if(!document.hidden&&!DM.on&&BUS.rows.length)safe('Bus times',bu
    becomes the new normal. Planned service alerts for your routes (detours, stop closures starting within a week) come from busAlerts.
    About 24 small timetable reads a day; nothing at night; nothing if the bus isn't set up. */
 const NWX={plan:[],ch:(()=>{try{return JSON.parse(LS.g('netCh','[]'))}catch(e){return[]}})(),busy:0};
+/* All of this belongs to one stop and its routes (28 Dec 2026, owner: at his parents' the bus card followed the new stop but Your routes
+   still told his own stop's news). LS netFor = whose it is. A change puts the old stop's changes and normal days away in netPast (the last
+   three stops) and takes out the new one's, so coming home doesn't start the learning again. */
+const netKey=()=>{const c=cfg();return String(c.stop||'').trim()+'|'+String(c.routes||'').toUpperCase().split(/[,\s]+/).filter(Boolean).sort().join(',')};
+const NETK=['netCh','netBase','netHist','netDay'];
+function netHere(){const key=netKey(),was=LS.g('netFor','');if(was===key)return false;
+  let P={};try{P=JSON.parse(LS.g('netPast','{}'))||{}}catch(e){}
+  if(was){delete P[was];P[was]=NETK.map(k=>LS.g(k,''))}      /* no netFor yet = kept before stops were told apart, maybe a mix of two: dropped */
+  const mine=P[key]||[];delete P[key];Object.keys(P).slice(0,-3).forEach(k=>delete P[k]);
+  NETK.forEach((k,i)=>LS.s(k,mine[i]||''));LS.s('netPast',JSON.stringify(P));LS.s('netFor',key);
+  try{NWX.ch=JSON.parse(LS.g('netCh','')||'[]')}catch(e){NWX.ch=[]}
+  NWX.plan=[];IS.alAll=null;ALR.t=0;if(typeof NOW!=='undefined'){NOW.tom=null;NOW.tomAt=0}
+  if(typeof CARE!=='undefined')Object.keys(CARE.m).filter(k=>k==='stop'||k.startsWith('route:')).forEach(k=>careNote(k,0));
+  return true}
 const netType=ds=>{if(typeof isHoliday==='function'&&isHoliday(ds))return'ph';const d=new Date(ds+'T12:00:00Z').getUTCDay();return d===0?'su':d===6?'sa':'wk'};
 const netDs=k=>dsNow(k);
 /* AT refuses big windows (hour_range=8 gave 400 on the iPad), so the day is read in 4-hour windows from 4am (3-hour ones if 4 is refused too;
    the size that works is kept in LS netHR). Buses before 4am are left out of every day alike, so comparisons still hold. */
-async function netDay(ds,want){const id=encodeURIComponent(stopPos.id),S={};want.forEach(r=>S[r]={n:0,f:null,l:null});
+async function netDay(ds,want,key,sid){const id=encodeURIComponent(sid),S={};want.forEach(r=>S[r]={n:0,f:null,l:null});
   let hr=+LS.g('netHR','4')===3?3:4;
   for(let h=4;h<24;h+=hr){if(h+hr>24)hr=24-h;let j;
+    if(key!==netKey())throw new Error('stop changed, starting again');
     try{j=await at('/gtfs/v3/stops/'+id+'/stoptrips?filter[date]='+ds+'&filter[start_hour]='+h+'&filter[hour_range]='+hr)}
     catch(e){if(hr===4&&/400/.test(String(e&&e.message||e))){LS.s('netHR','3');hr=3;h-=3;continue}throw e}
     rows(j).forEach(r=>{const a=r.attributes||r,rt=String(a.route_id||'').split('-')[0].toUpperCase();if(!S[rt]||+a.pickup_type===1)return;if(a.service_date&&String(a.service_date).slice(0,10)!==ds)return;
@@ -235,17 +252,18 @@ function netDiff(a,b){const out=[];Object.keys(a).forEach(r=>{const x=a[r],y=b&&
   const dn=x.n-y.n;if(Math.abs(dn)>=2){out.push({r,t:(dn<0?'Fewer ':'More ')+r+' buses|'+Math.abs(dn)+(dn<0?' fewer':' more')+' trips'});return}
   if(x.f!=null&&y.f!=null&&Math.abs(x.f-y.f)>=10){out.push({r,t:r+(x.f>y.f?' starts later':' starts earlier')+'|First bus '+hmm(x.f)});return}
   if(x.l!=null&&y.l!=null&&Math.abs(x.l-y.l)>=10)out.push({r,t:r+(x.l<y.l?' finishes earlier':' runs later')+'|Last bus '+hmm(x.l)})});return out}   /* t = "title|detail" */
-async function netCheck(force){const c=cfg();if(NWX.busy||!c.at||!c.stop||!stopPos||navigator.onLine===false)return;
-  const today=netDs(0);if(!force&&(LS.g('netDay','')===today||nowMin()<270))return;
+async function netCheck(force){const c=cfg();if(NWX.busy||!c.at||!c.stop||!stopPos||navigator.onLine===false||stopPos.code!==c.stop)return;
+  netHere();const key=netKey(),sid=stopPos.id,today=netDs(0);if(!force&&(LS.g('netDay','')===today||nowMin()<270))return;
   const want=c.routes.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);if(!want.length)return;
   NWX.busy=1;D['network watch']='checking the next 7 days';
   if(LS.g('netV','')!=='2'){['netBase','netHist','netCh'].forEach(k=>LS.s(k,''));LS.s('netV','2')}   /* normal days learnt with the old windows are dropped */
   try{let base={},hist={};try{base=JSON.parse(LS.g('netBase','{}'))}catch(e){}try{hist=JSON.parse(LS.g('netHist','{}'))}catch(e){}
-    const days=[];for(let k=0;k<8;k++){const ds=netDs(k);days.push({ds,ty:netType(ds),S:await netDay(ds,want)})}
+    const days=[];for(let k=0;k<8;k++){const ds=netDs(k);days.push({ds,ty:netType(ds),S:await netDay(ds,want,key,sid)})}
+    if(key!==netKey())throw new Error('stop changed, starting again');
     /* a route with no bus on any of the eight days has left the stop (or all of them have): said once it is so two days running */
     const any=r=>days.some(d=>d.S[r]&&d.S[r].n),all=want.some(any);careNote('stop',!all);want.forEach(r=>careNote('route:'+r,all&&!any(r)));
     /* learn the normal day: today's pattern joins its kind's history; three alike in a row become the normal */
-    const d0=days[0],key=JSON.stringify(d0.S);if(d0.ty!=='ph'){const H=(hist[d0.ty]||[]).concat(key).slice(-3);hist[d0.ty]=H;
+    const d0=days[0],pat=JSON.stringify(d0.S);if(d0.ty!=='ph'){const H=(hist[d0.ty]||[]).concat(pat).slice(-3);hist[d0.ty]=H;
       if(!base[d0.ty]||(H.length===3&&H.every(x=>x===H[0])&&netDiff(d0.S,base[d0.ty]).length))base[d0.ty]=d0.S}
     days.forEach(d=>{if(d.ty!=='ph'&&!base[d.ty]&&Object.values(d.S).some(x=>x.n))base[d.ty]=d.S});
     /* each day against its normal (a public holiday against a Sunday, the usual holiday timetable) */
@@ -253,7 +271,7 @@ async function netCheck(force){const c=cfg();if(NWX.busy||!c.at||!c.stop||!stopP
       const run=ch.find(z=>z.t===x.t&&z.to===netDs(days.indexOf(d)-1));if(run)run.to=d.ds;else ch.push({t:x.t,r:x.r,from:d.ds,to:d.ds,ph:d.ty==='ph'?1:0})})});   /* the same change on following days is one item, "Thu to Fri" */
     NWX.ch=ch.slice(0,8);LS.s('netCh',JSON.stringify(NWX.ch));LS.s('netBase',JSON.stringify(base));LS.s('netHist',JSON.stringify(hist));LS.s('netDay',today);
     D['network watch']=NWX.ch.length?NWX.ch.length+' timetable change'+(NWX.ch.length>1?'s':'')+' this week':'no timetable changes this week';tmRender()}
-  catch(e){D['network watch']='failed: '+e.message}finally{NWX.busy=0}}
+  catch(e){D['network watch']='failed: '+e.message}finally{NWX.busy=0;if(key!==netKey())later(netCheck,3000)}}
 /* what network watch has to say, soonest first: planned alerts and timetable changes from today to a week out */
 /* items for the card and Pocket: title, one short detail, and the date as calendar-badge parts (b = band, n = number(s), tm = time) */
 /* one AT alert header in plain words (shared by Your routes' cards and the focus card's Disruption tile): its kind, your routes
@@ -287,4 +305,5 @@ function netItems(){const out=[],td=netDs(0),WD=['Sun','Mon','Tue','Wed','Thu','
     const xx=rest||(generic?'':'Affects '+rl);
     out.push({k:'al',kd:tag,tag:generic?'':tag,r:R[0]||'',rs:R,ti,x:xx,t:h,w:x.live?'Now':one(ds)+', '+tm,...badge(ds),tm:x.live?'now':tm,at:x.f,ms:x.ms?1:0,pl:rest,live:x.live?1:0,dd:String(x.d||'').replace(/\s+/g,' ').trim().slice(0,700)})});
   return out.sort((a,b)=>a.at-b.at).slice(0,4)}
+safe('Your routes',netHere);
 setTimeout(()=>{netCheck();every(30*6e4,()=>netCheck())},45000);

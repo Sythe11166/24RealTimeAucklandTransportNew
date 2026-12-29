@@ -1,5 +1,5 @@
 /* ---------- NZ news: all of today's general stories ---------- */
-const NW={rnz:[],val:[],tr:[],err:'',img:{}};
+const NW={gn:[],val:[],tr:[],err:'',img:{}};
 if(LS.g('nwq_v','')!=='1'){LS.s('cardq','0');LS.s('nwq_v','1')}   /* news and quote merged into one card (once; Settings > Widgets can bring the quote card back) */
 /* ---------- news card: the headline first, readable from across the room ----------
    The story's photo fills the card, softly blurred and darkened at the bottom so the headline sits on it clearly.
@@ -75,7 +75,7 @@ function nwBg(n){const P=imgOf(n),L=[...$('nwbg').children],cur=L.find(x=>x.clas
     show(key,'img',nx=>{nx.style.backgroundImage='url("'+q.src.replace(/"/g,'%22')+'")';const bl=P.b!=null?P.b:.5;nx.style.setProperty('--nt',Math.min(.68,Math.max(.2,.2+(bl-.3)*.85)).toFixed(2));if(q.cv)nx.appendChild(q.cv)})};
   if(q.ok)done();else q.cb.push(done)}
 /* true = fresh from the network; false = the last copy (the offline layer's, or what this page already had) */
-async function newsImg(){try{const r=await fetch(DATA+'newsimg.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(!r.ok)return false;const j=await r.json();NW.img=j&&j.img||{};NW.trA=Array.isArray(j&&j.tr)?j.tr:null;NW.rnzA=Array.isArray(j&&j.rnz)?j.rnz:NW.rnzA;NW.at=+(j&&j.at)||0;
+async function newsImg(){try{const r=await fetch(DATA+'newsimg.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(!r.ok)return false;const j=await r.json();NW.img=j&&j.img||{};NW.trA=Array.isArray(j&&j.tr)?j.tr:null;NW.gnA=Array.isArray(j&&j.gn)?j.gn:NW.gnA;NW.at=+(j&&j.at)||0;
   D['news photos']=Object.values(NW.img).filter(v=>v&&(v.u||typeof v==='string')).length+' stories have a photo';return !netOld(r)}catch(e){return false}}
 rotor('nw','nb','nd',nwCard,18000,{tr:'tr-push',key:n=>n.l||n.t||'x',time:1050,prep:nwPrep,ready:nwPrep,show:n=>{nwFit();nwBg(n.err?null:n);$('nw').dataset.src=n.err?'rnz':n.qt?'qt':n.tr?'tr':/Patch/.test(n.src||'')?'pt':/Roster/.test(n.src||'')?'rs':/Valorant/.test(n.src||'')?'vl':'rnz'}});
 $('vg').addEventListener('click',e=>{
@@ -89,41 +89,37 @@ const clean=h=>{const t=document.createElement('textarea');t.innerHTML=String(h|
 const blurb=s=>{s=clean(s);if(s.length<=240)return s;const c=s.slice(0,240),i=Math.max(c.lastIndexOf('. '),c.lastIndexOf('? '));return i>110?c.slice(0,i+1):c.replace(/\s+\S*$/,'')+'…'};
 const pdate=s=>typeof s==='number'?new Date(s):/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(s||'')?new Date(s.replace(' ','T')+'Z'):new Date(s);
 const ago=d=>{const m=Math.round((Date.now()-d)/6e4);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
-/* RNZ stories with a Valorant story slipped in after every third one */
 const TK={lv:null,on:false,out:0,busy:0,seen:0,man:null,dis:{},exp:0,pm:{}};
-/* sections (each can be switched off in Settings > Widgets): RNZ, with a transit story and a Valorant story slipped in after every third */
+/* sections (each can be switched off in Settings > Widgets; the switch is still called 'rnz' inside): general news, with a transit story and a Valorant story slipped in after every third */
 function newsRender(){
   if(TK.on)return;
-  let R=pgOn('nw','rnz')?NW.rnz:[];const T=pgOn('nw','tr')?NW.tr:[],V=pgOn('nw','val')?NW.val:[],L=[];let t=0,v=0;
+  let R=pgOn('nw','rnz')?NW.gn:[];const T=pgOn('nw','tr')?NW.tr:[],V=pgOn('nw','val')?NW.val:[],L=[];let t=0,v=0;
   if(T.length){const tt=new Set(T.map(x=>x.t));R=R.filter(x=>!tt.has(x.t))}
   R.forEach((x,i)=>{L.push(x);if((i+1)%3===0){if(t<T.length)L.push(T[t++]);if(v<V.length)L.push(V[v++])}});
   while((t<T.length||v<V.length)&&L.length<18){if(t<T.length)L.push(T[t++]);if(v<V.length)L.push(V[v++])}
   if(L.length)setItems('nw',L,1);else if(NW.err)setItems('nw',[{err:NW.err}]);else if(!pgOn('nw','rnz')&&!T.length&&!V.length)setItems('nw',[{err:'no sections switched on'}]);
 }
-/* transit news: gathered by the GitHub Action from Greater Auckland, Bike Auckland, the NZ Herald, 1News, Stuff and RNZ
-   (transport stories only), keeping only stories that have a photo. Older data without that list falls back to RNZ's
-   transport stories, again only the ones with a photo. */
-const TRX=/\b(Auckland Transport|NZTA|Waka Kotahi|KiwiRail|City Rail Link|CRL|light rail|busway|bus lane|public transport|commuter|AT HOP|Northern Busway|Eastern Busway|ferr(y|ies)|rail network|train line|Transport Minister)\b/i;
-async function transitNews(rnzAll){
+/* transit news: gathered by the GitHub Action from Greater Auckland, Bike Auckland, the NZ Herald, 1News and Stuff
+   (transport stories only), keeping only stories that have a photo. */
+async function transitNews(){
   const wk=Date.now()-7*864e5,seen=new Set(),out=[];
   const add=(x,src,cta)=>{const t=clean(x.t);if(!t||seen.has(t.toLowerCase()))return;const dt=x.ts||+pdate(x.p)||0;if(dt&&dt<wk)return;if(!imgOf({l:x.l}))return;seen.add(t.toLowerCase());
     let b=blurb(x.d);if(b.toLowerCase().startsWith(t.toLowerCase().slice(0,30)))b='';out.push({t,b,l:x.l,src:'Transit · '+src,cta:cta||'Read the story ↗',dt,ago:dt?ago(dt):'',tr:1})};
-  if(NW.trA)NW.trA.forEach(x=>add(x,x.src,x.src==='Greater Auckland'?'Read on Greater Auckland ↗':'Read on '+x.src+' ↗'));
-  else(rnzAll||[]).filter(x=>TRX.test(x.t+' '+x.d)).forEach(x=>add(x,'RNZ','Read on RNZ ↗'));
+  (NW.trA||[]).forEach(x=>add(x,x.src,x.src==='Greater Auckland'?'Read on Greater Auckland ↗':'Read on '+x.src+' ↗'));
   D['transit news']=out.length+' stories with photos'+(NW.trA?' from '+[...new Set(NW.trA.map(x=>x.src))].join(', '):'');
   return out.sort((a,b)=>b.dt-a.dt).slice(0,6);
 }
 async function news(){
   try{
-    /* RNZ's stories are read by the data loop (with the photos), so the iPad talks to no third-party news service */
-    const live=await newsImg();let it=(NW.rnzA||[]).map(x=>({t:x.t,d:x.d,l:x.l,p:x.p,cat:x.c}));if(!it.length)throw new Error('waiting for the news data');
+    /* general stories are gathered by the data loop from 1News and the NZ Herald, with their photos (RNZ until 29 Dec 2026: it put a robot check on its pages) */
+    const live=await newsImg();let it=(NW.gnA||[]).slice();if(!it.length)throw new Error('waiting for the news data');
     D['news stories']=it.length;
-    if(pgOn('nw','tr'))transitNews(it).then(T=>{NW.tr=T;newsRender()}).catch(e=>{D['transit news']='failed: '+e.message});
+    if(pgOn('nw','tr'))transitNews().then(T=>{NW.tr=T;newsRender()}).catch(e=>{D['transit news']='failed: '+e.message});
     const seen=new Set(),today=F5.format(new Date());
-    it=it.filter(x=>x.t&&!seen.has(x.t)&&seen.add(x.t)).map(x=>{const dt=pdate(x.p);return{t:clean(x.t),b:blurb(x.d),l:x.l,src:'RNZ',cat:x.cat,dt:+dt||0,ago:isNaN(dt)?'':ago(dt)}}).sort((a,b)=>b.dt-a.dt);
+    it=it.filter(x=>x.t&&!seen.has(x.t)&&seen.add(x.t)).map(x=>{const dt=pdate(x.p);return{t:clean(x.t),b:blurb(x.d),l:x.l,src:x.s||'News',dt:+dt||0,ago:isNaN(dt)?'':ago(dt)}}).sort((a,b)=>b.dt-a.dt);
     const td=it.filter(x=>x.dt&&F5.format(new Date(x.dt))===today);
     const ph=it.filter(x=>imgOf(x)),tdp=td.filter(x=>imgOf(x));   /* only stories with a photo */
-    NW.rnz=(tdp.length>=4?tdp:ph).slice(0,10);NW.err='';if(live)srcOk('news');else{if(!SRC.news.ok&&NW.at)SRC.news.ok=NW.at;srcBad('news','no connection, showing the last stories')}newsRender();
+    NW.gn=(tdp.length>=4?tdp:ph).slice(0,10);NW.err='';if(live)srcOk('news');else{if(!SRC.news.ok&&NW.at)SRC.news.ok=NW.at;srcBad('news','no connection, showing the last stories')}newsRender();
   }catch(e){NW.err=e.message;srcBad('news',e.message);newsRender()}
 }
 
