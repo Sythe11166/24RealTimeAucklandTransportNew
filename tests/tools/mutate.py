@@ -5,6 +5,14 @@ import os,sys,shutil,subprocess
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import run as RUN
 from concurrent.futures import ThreadPoolExecutor
 M=[ # name, file, the right code, the bug, checks that ought to notice (first one to notice wins)
+ ('match times as UTC','scripts/vlrtime.mjs','t = wall - off(t); return t;','return wall;',['vlrtime']),
+ ('washing: any wet evening will do','js/plan.js','z-from>=120','z-from>=0',['plan']),
+ ('washing: hang it out that same evening','js/plan.js','const y=x.k-1,','const y=x.k,',['plan']),
+ ('leave offered too late to ask','js/plan.js','f>=21&&f<=70','f>=60&&f<=70',['plan']),
+ ('booked leave forgotten','js/core.js','||lvBooked().some(x=>ds>=x.a&&ds<=x.b)','',['plan']),
+ ('rain runs behind the widgets','js/rain.js','const nrOk=()=>DM.on&&','const nrOk=()=>',['rain']),
+ ('rain stuck when the graphics go','js/rain.js',"NR.gl=null;NR.why='the iPad took the graphics back';nrSoft(NR.why)",'',['rain']),
+ ('shade measured mid-change','js/sky.js','const mv0=RT.tmo&&RT.tmo.busy;','const mv0=0;',['plan']),
  ('holiday a day early','js/core.js','A(add(b,2),nb)}else if(D===0)','A(add(b,1),nb)}else if(D===0)',['year']),
  ('tomorrow is today','js/now.js','dsNow(nowMin()<120?0:1)','dsNow(0)',['year','smart']),
  ('days as 24 hours','js/core.js','dsNow=n=>dsAdd(F5.format(new Date()),n||0)','dsNow=n=>F5.format(new Date(Date.now()+(n||0)*864e5))',['year']),
@@ -26,7 +34,7 @@ M=[ # name, file, the right code, the bug, checks that ought to notice (first on
  ('a falling stock shown rising','js/home.js','up=q.d>=0','up=q.d<=0',['facts']),
  ('Bo1 shows the series score','js/valorant.js',"const nvIsB1=m=>String(m.bo)==='1'||Math.max(+m.sa||0,+m.sb||0)>=13","const nvIsB1=m=>false",['bo1','vpages']),
  ('hang washing out in the rain','js/smart.js','x.hr>=h&&x.p>=40','x.hr>=h&&x.p>=99',['smart']),
- ('a holiday is a work day','js/media.js','(!!t&&d<=t)||isHoliday(d)','(!!t&&d<=t)',['facts','year']),
+ ('a holiday is a work day','js/media.js','onLeave(d)||isHoliday(d)','onLeave(d)',['facts','year']),
  ('page change never ends','js/rotor.js','r.busy=0','r.busy=1',['stackmove']),
  ('a refused key is not noticed','js/transit.js',"careNote('at',r.status===401||r.status===403)","careNote('at',0)",['facts']),
 ]

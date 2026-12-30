@@ -37,7 +37,7 @@ const gbFresh=()=>GB.at&&Date.now()-GB.at<GBFRESH;
 
 /* ---------- days ---------- */
 const dsDow=ds=>new Date(ds+'T12:00:00Z').getUTCDay(),
-  dsDiff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5),dsOff=ds=>{const w=dsDow(ds);return w===0||w===6||isHoliday(ds)};
+  dsDiff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5),dsOff=ds=>{const w=dsDow(ds);return w===0||w===6||isHoliday(ds)||onLeave(ds)};
 const DFMT=new Intl.DateTimeFormat('en-NZ',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'});
 const dsWd=ds=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dsDow(ds)],dsMon=ds=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+ds.slice(5,7)-1];
 const HSHORT={"Christmas Day":'Christmas',"Boxing Day":'Boxing Day',"New Year's Day":'New Year',"Day after New Year's Day":'Day after',"Auckland Anniversary Day":'Anniversary',
@@ -49,15 +49,20 @@ function holInfo(){const today=F5.format(new Date());let d='',n=-1;for(let i=0;i
   let br=null;{const gap=[];let x=dsAdd(b,1);while(!dsOff(x)&&gap.length<4){gap.push(x);x=dsAdd(x,1)}
     if(gap.length&&gap.length<=3&&dsOff(x)){let e=x;while(dsOff(dsAdd(e,1))&&dsDiff(x,dsAdd(e,1))<10)e=dsAdd(e,1);const tot=dsDiff(a,e)+1;
       if(tot>=7&&(isHoliday(x)||isHoliday(e)||dsDiff(x,e)>=2))br={gap,tot}}}
-  return{d,n,name:holName(d),run,next,br}}
+  /* a short week, said on the Sunday evening before it: how many days you work, and why */
+  let wk=null;if(nowDow()===0&&nowMin()>=960){const W=[1,2,3,4,5].map(i=>dsAdd(today,i)),O=W.filter(dsOff),N=x=>new Date(x+'T12:00:00Z').toLocaleDateString('en-NZ',{timeZone:'UTC',weekday:'long'});
+    if(O.length&&O.length<5){const w0=W.find(x=>!dsOff(x)),lead=dsOff(W[0]),solid=O.every((x,i)=>!i||dsDiff(O[i-1],x)===1);
+      wk={n:5-O.length,W:W.map(x=>[dsWd(x),dsOff(x)?1:0]),why:O.length===1?(isHoliday(O[0])?N(O[0])+' is '+holName(O[0]).replace(/ Day$/,''):N(O[0])+' off'):lead&&solid?'Back on '+N(w0):solid?'Off from '+N(O[0]):N(O[0])+' and '+N(O[1])+' off'}}}
+  return{d,n,name:holName(d),run,next,br,wk}}
 const holWhen=h=>h.n===0?'Today':h.n===1?'Tomorrow':'in '+h.n+' days';
 const holTear=h=>'<span class="hlt" aria-hidden="true"><i class="hlr"></i><i class="hlr r2"></i><b class="hlm">'+dsMon(h.d).toUpperCase()+'</b><b class="hld" data-rk="hd">'+(+h.d.slice(8))+'</b><small>'+dsWd(h.d)+'</small></span>';
 function holPage(h){if(!h)return '';stBg('#fffffffa','#f1f3f6fa');
+  if(h.wk)return '<div class="stc lve swk"><b class="lvn">'+h.wk.n+'</b><div class="lvx"><b class="lvh">day week</b><span class="lvw">'+esc(h.wk.why)+'</span></div><div class="lvs" aria-hidden="true" style="--n:5">'+h.wk.W.map(x=>'<i class="'+(x[1]?'h':'')+'"><b>'+x[0]+'</b></i>').join('')+'</div></div>';
   const stops=[h.d,...h.next].slice(0,4),wd=x=>dsWd(x)+' '+(+x.slice(8));
   const line='<div class="hls" style="--n:'+stops.length+'">'+stops.map((x,i)=>'<span class="'+(i===0?'on':'')+'"><i></i><b>'+(+x.slice(8))+' '+dsMon(x)+'</b><small>'+esc(HSHORT[holName(x)]||holName(x))+'</small></span>').join('')+'</div>';
   const tip=h.br?'<div class="hlb"><b>'+h.br.tot+'</b><span><em>days off in a row</em> if you take '+esc(h.br.gap.length===1?wd(h.br.gap[0]):h.br.gap.map(wd).slice(0,-1).join(', ')+' and '+wd(h.br.gap[h.br.gap.length-1]))+' '+dsMon(h.br.gap[h.br.gap.length-1])+'</span></div>':'';
   return '<div class="stc hol"><div class="hlt0">'+holTear(h)+'<div class="hlx"><small class="hle">'+(h.n===0?'Day off today':'Next day off')+'</small><b class="hln wf">'+esc(h.name)+'</b>'+
-    '<div class="hlw"><span data-rk="hw">'+esc(holWhen(h))+'</span>'+(h.run>=3||h.n>1?'<em class="hlc">'+esc(h.run>=3?(h.run>=4?h.run+'-day weekend':'Long weekend'):DFMT.format(new Date(h.d+'T12:00:00Z')).replace(',',''))+'</em>':'')+'</div></div></div>'+
+    '<div class="hlw"><span data-rk="hw">'+esc(holWhen(h))+'</span>'+(h.run>=3||h.n>1?'<em class="hlc">'+esc(h.run>=3?(h.run>=6?h.run+' days off':h.run>=4?h.run+'-day weekend':'Long weekend'):DFMT.format(new Date(h.d+'T12:00:00Z')).replace(',',''))+'</em>':'')+'</div></div></div>'+
     (stops.length>1?line:'')+tip+'</div>'}
 
 /* ---------- Up next ---------- */
@@ -103,7 +108,7 @@ function mailPage(k){if(!k)return '';stBg('#fffffffa','#fbfcfefa');const txt=LS.
     '<span class="mlk"><b class="mln'+(n.length>2?' w3':'')+'" data-rk="mn">'+n+'</b><small>unread</small></span></div>'+
     '<div class="mlr">'+k.m.map(msg).join('')+'</div></div>'}
 /* ---------- the stack: what shows, in what order, and when one comes forward ---------- */
-function stX(){const X=smX();if(pgOn('tmo','hol')){const h=holInfo();if(h)X.hol={t:'hol',s:h.d+'|'+h.n+'|'+h.run+'|'+(h.br?h.br.tot:0)}}
+function stX(){const X=smX();if(pgOn('tmo','hol')){const h=holInfo();if(h)X.hol={t:'hol',s:h.d+'|'+h.n+'|'+h.run+'|'+(h.br?h.br.tot:0)+(h.wk?'|w'+h.wk.n:'')};const v=lvInfo();if(v)X.lve={t:'lve',s:v.p.a+v.p.b+v.st+(LV.ask>Date.now()?'?':'')}}
   if(gbOn()){if(pgOn('tmo','cal')){const k=calInfo();if(k){X.cal={t:'cal',s:k.lead.id+'|'+k.lead.s+'|'+k.mins+'|'+k.td.length+'|'+k.tm.length+'|'+Math.floor(Date.now()/6e4)};X.calSoon=k.soon}}
     if(pgOn('tmo','mail')){const k=mailInfo();if(k)X.mail={t:'mail',s:k.n+'|'+(k.more?1:0)+'|'+k.m.map(x=>x.id+x.t).join(',')+'|'+LS.g('mailTxt','1')+'|'+Math.floor(Date.now()/6e5)}}}
   return X}
@@ -123,7 +128,7 @@ function wordFit(el){if(!el||!el.isConnected)return;el.style.fontSize='';if(el.d
   if(!over())return;const W=el.dataset.full.split(' ');
   while(W.length>1&&over()){W.pop();while(W.length>1&&/^(a|an|the|and|or|of|for|at|to|in|on|by|with|from|until|then|during|after|before|[&·|–-])$/i.test(W[W.length-1]))W.pop();el.textContent=W.join(' ').replace(/[,:;\-–|·]+$/,'')}   /* never left hanging on "for" or "the" */
   if(el.scrollWidth>el.clientWidth+1){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(15,fs*.82)+'px';if(el.scrollWidth>el.clientWidth+1)el.textContent=''}}
-function stxFit(){const c=document.querySelector('#tmo .fi:not(.out) .stc.hol,#tmo .fi:not(.out) .stc.cal,#tmo .fi:not(.out) .stc.mail');if(!c)return;
+function stxFit(){const c=document.querySelector('#tmo .fi:not(.out) .stc:is(.hol,.lve,.wash7),#tmo .fi:not(.out) .stc.cal,#tmo .fi:not(.out) .stc.mail');if(!c)return;
   c.querySelectorAll('.wf').forEach(wordFit);
   /* rows that don't fit the card's height are hidden from the end (the newest or soonest always stays) */
   const box=c.querySelector('.clrows,.mlr');if(box){const K=[...box.children];K.forEach(x=>x.hidden=false);
