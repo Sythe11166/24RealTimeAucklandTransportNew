@@ -116,8 +116,12 @@ function dmSave(){try{LS.s('nightT',JSON.stringify({n0:DM.n0||0,end:DM.end||0,f:
   if(o.fz>now)DM.force=o.fz}catch(e){}})();
 const rsOver=()=>!!DM.n0&&Date.now()>=rsEndAt();
 function rsTimer(){clearTimeout(DM.rz);const left=rsEndAt()-Date.now();const all=LS.g('nrAll','1')==='1';$('nfx').classList.toggle('nrz',!all&&!!DM.n0&&left<=0);safe('Night rain',nrStart);if(DM.n0&&left>0)DM.rz=setTimeout(()=>{if(LS.g('nrAll','1')!=='1')$('nfx').classList.add('nrz');safe('Rain sound',rsSync)},Math.min(left,2147e6))}
-/* the four rain sounds (all made from the same public-domain recording, equally loud, bass and sharp peaks taken out for a shared flat) */
-const RST={outside:'Outside',muffled:'Muffled',roof:'Tin roof',steady:'Steady'};const rsType=()=>RST[LS.g('rstype','outside')]?LS.g('rstype','outside'):'outside';
+/* the rain sounds, equally loud, bass and sharp peaks taken out for a shared flat. Settle (31 Dec 2026) is made drop by drop (scripts/rain-settle.py),
+   the others from one public-domain recording. Settle is two loops of different length (71 s and 59 s), so nothing comes round again for 70 minutes: the
+   far rain, and the near drops. After you start it the near drops thin out first, then the whole of it draws back, so by the time you're
+   asleep there is little left (a 2026 sleep-lab study found steady noise all night at 50 dB cost 19 minutes of REM sleep) */
+const RSN={far:[[15,1],[45,.7],[90,.5]],near:[[10,1],[40,.35],[75,.1],[100,.0001]]};
+const RST={settle:'Settle',outside:'Outside',muffled:'Muffled',roof:'Tin roof',steady:'Steady'};const rsType=()=>RST[LS.g('rstype','outside')]?LS.g('rstype','outside'):'outside';
 function rsWant(){
   if(RS.force==='off')return 0;
   if(rsOver())return 0;                              /* the sleep timer (the picture carries on all night unless Settings says otherwise) */
@@ -132,12 +136,19 @@ function rsCtx(){if(RS.ctx)return RS.ctx;const AC=window.AudioContext||window.we
   const c=new AC();RS.ctx=c;RS.f=c.createBiquadFilter();RS.f.type='lowpass';RS.f.Q.value=.4;RS.g=c.createGain();RS.g.gain.value=0;RS.f.connect(RS.g);RS.g.connect(c.destination);
   c.onstatechange=()=>{if(c.state==='interrupted'||c.state==='suspended')D['rain sound engine']=c.state};return c}
 async function rsLoad(){if(RS.buf&&RS.bt===rsType()||RS.ld)return;RS.ld=1;const ty=rsType();
-  try{const r=await fetch('data/rain-'+ty+'.m4a');if(!r.ok)throw new Error('HTTP '+r.status);const ab=await r.arrayBuffer();
-    RS.buf=await new Promise((ok,no)=>RS.ctx.decodeAudioData(ab,ok,no));
+  const get=async n=>{const r=await fetch('data/rain-'+n+'.m4a');if(!r.ok)throw new Error('HTTP '+r.status);const ab=await r.arrayBuffer(),buf=await new Promise((ok,no)=>RS.ctx.decodeAudioData(ab,ok,no));
     /* AAC files carry a few milliseconds of encoder padding at the ends: loop only the real sound so there's no tiny gap */
-    const d=RS.buf.getChannelData(0),n=d.length,sr=RS.buf.sampleRate;let a=0,b=n-1;while(a<Math.min(n,sr)&&Math.abs(d[a])<1e-3)a++;while(b>n-sr&&Math.abs(d[b])<1e-3)b--;
-    RS.ls=a/sr;RS.le=(b+1)/sr;RS.bt=ty;D['rain sound']='loaded '+RST[ty]+' · '+Math.round(RS.le-RS.ls)+' s loop'}
+    const d=buf.getChannelData(0),m=d.length,sr=buf.sampleRate;let a=0,b=m-1;while(a<Math.min(m,sr)&&Math.abs(d[a])<1e-3)a++;while(b>m-sr&&Math.abs(d[b])<1e-3)b--;return{buf,ls:a/sr,le:(b+1)/sr}};
+  try{RS.two=null;const x=await get(ty),y=ty==='settle'?await get('settle-near'):null;
+    RS.buf=x.buf;RS.ls=x.ls;RS.le=x.le;RS.two=y;RS.bt=ty;D['rain sound']='loaded '+RST[ty]+' · '+Math.round(RS.le-RS.ls)+' s loop'}
   catch(e){D['rain sound']='could not load: '+String(e&&e.message||e)}finally{RS.ld=0}}
+/* one loop, started somewhere in the middle */
+function rsLoop(x,to){const c=RS.ctx,s=c.createBufferSource(),a=x.ls||0,b=x.le||x.buf.duration;s.buffer=x.buf;s.loop=true;s.loopStart=a;s.loopEnd=b;s.connect(to);s.start(0,a+Math.random()*(b-a)*.9);return s}
+const rsHalt=()=>{for(const k of['src','src2']){try{RS[k]&&RS[k].stop()}catch(e){}RS[k]=null}};
+/* the iPad stands in a cube shelf: worked out by simulating the air in one (docs/rain-settle.md), it booms round 150 Hz and hollows out round 285 */
+function rsBegin(){const c=RS.ctx,t=c.currentTime;if(!RS.two){RS.src=rsLoop(RS,RS.f);return}
+  const eq=(f,q,g)=>{const n=c.createBiquadFilter();n.type='peaking';n.frequency.value=f;n.Q.value=q;n.gain.value=g;return n},e1=eq(150,1,-6),e2=eq(285,.8,3),ga=P=>{const g=c.createGain();g.gain.setValueAtTime(.86,t);P.forEach(([m,v])=>g.gain.linearRampToValueAtTime(.86*v,t+m*60));g.connect(e1);return g};
+  e1.connect(e2);e2.connect(RS.f);RS.tp=[ga(RSN.far),ga(RSN.near)];RS.src=rsLoop(RS,RS.tp[0]);RS.src2=rsLoop(RS.two,RS.tp[1])}
 /* iPads only let a web page start sound from a tap. Any tap unlocks it for as long as the dashboard stays open. */
 function rsUnlock(){const c=rsCtx();if(!c)return;
   try{const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0)}catch(e){}
@@ -155,26 +166,26 @@ $('nrp').addEventListener('click',e=>{e.stopPropagation();const on=$('nrc').clas
 $('nrr').addEventListener('click',e=>{e.stopPropagation();rsRestart()});
 /* restart: the sound starts again from silence with its 20 s fade-in, and the 2-hour timer (sound and picture) starts over */
 function rsRestart(){RS.force='on';DM.n0=Date.now();DM.end=0;dmSave();rsTimer();
-  if(RS.src){clearTimeout(RS.st);try{RS.src.stop()}catch(e){}RS.src=null;RS.fo=0;RS.vol=-1;if(RS.g&&RS.ctx){RS.g.gain.cancelScheduledValues(RS.ctx.currentTime);RS.g.gain.setValueAtTime(0,RS.ctx.currentTime)}}
+  if(RS.src){clearTimeout(RS.st);rsHalt();RS.fo=0;RS.vol=-1;if(RS.g&&RS.ctx){RS.g.gain.cancelScheduledValues(RS.ctx.currentTime);RS.g.gain.setValueAtTime(0,RS.ctx.currentTime)}}
   safe('Rain sound',rsSync)}
 async function rsSync(){
   const lv=rsWant(),c=RS.ctx;nrcUp(lv);
   $('nite').classList.toggle('rsl',!!lv&&(!c||RS.lock));
   if(!c||RS.lock){if(lv)D['rain sound']='waiting for a tap';return}
   if(lv){
-    if(RS.bt&&RS.bt!==rsType()&&RS.src){clearTimeout(RS.st);try{RS.src.stop()}catch(e){}RS.src=null;RS.fo=0;RS.vol=-1}   /* sound changed in Settings: swap it */
+    if(RS.bt&&RS.bt!==rsType()&&RS.src){clearTimeout(RS.st);rsHalt();RS.fo=0;RS.vol=-1}   /* sound changed in Settings: swap it */
     if(!RS.buf||RS.bt!==rsType()){await rsLoad();if(!RS.buf||RS.bt!==rsType())return}
     if(c.state!=='running'){try{await c.resume()}catch(e){}if(c.state!=='running'){RS.lock=true;$('nite').classList.add('rsl');D['rain sound']='needs a tap to start';return}}
     const cap=quietNow()?Math.min(RSV[LS.g('rsvol','2')]||.26,RSV[LS.g('sndNight',LS.g('rsvol','2'))]||.26):(RSV[LS.g('rsvol','2')]||.26);   /* the night ceiling */
     const t=c.currentTime,vol=cap*(.6+lv*.4),cut=2400+lv*6600;
     if(RS.fo){clearTimeout(RS.st);RS.fo=0;RS.vol=-1}
-    if(!RS.src){const s=c.createBufferSource();s.buffer=RS.buf;s.loop=true;s.loopStart=RS.ls||0;s.loopEnd=RS.le||RS.buf.duration;s.connect(RS.f);s.start(0,(RS.ls||0)+Math.random()*((RS.le||RS.buf.duration)-(RS.ls||0))*.9);RS.src=s;
+    if(!RS.src){rsBegin();
       RS.f.frequency.setValueAtTime(cut,t);RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(0,t);RS.g.gain.linearRampToValueAtTime(vol,t+20)}   /* 20 s fade in */
     else if(RS.vol!==vol){RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(RS.g.gain.value,t);RS.g.gain.linearRampToValueAtTime(vol,t+6);RS.f.frequency.setTargetAtTime(cut,t,2)}
     RS.lv=lv;RS.vol=vol;D['rain sound']='playing · level '+lv.toFixed(2);nrcUp(lv);
   }else if(RS.src&&!RS.fo){                                                        /* fade out over a minute, then stop and let the audio engine sleep */
     RS.fo=1;nrcUp(0);const t=c.currentTime,quick=LS.g('rsnd','wx')==='off'||RS.force==='off';RS.g.gain.cancelScheduledValues(t);RS.g.gain.setValueAtTime(RS.g.gain.value,t);RS.g.gain.linearRampToValueAtTime(0,t+(quick?1.5:60));
-    RS.st=setTimeout(()=>{try{RS.src.stop()}catch(e){}RS.src=null;RS.fo=0;RS.vol=-1;c.suspend().catch(()=>{});D['rain sound']='stopped'},(quick?1.6:61)*1000)}
+    RS.st=setTimeout(()=>{rsHalt();RS.fo=0;RS.vol=-1;c.suspend().catch(()=>{});D['rain sound']='stopped'},(quick?1.6:61)*1000)}
   else if(!RS.src&&c.state==='running')c.suspend().catch(()=>{});
 }
 /* ---------- the four sounds: Leave, Heads-up, Done (made here: soft low-mid notes, no files) and Rain ----------

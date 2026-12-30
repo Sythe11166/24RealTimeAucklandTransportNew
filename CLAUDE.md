@@ -53,6 +53,18 @@ Read this first. It replaces re-reading old chats.
 7. **Count days on the calendar.** Never add 864e5 to get tomorrow: use `dsNow(n)`, `dsAdd(ds,n)`, and `smDay0(ds)` for clock times on a day. Two days a year aren't 24 hours.
 8. **Say when it needs its owner.** Anything that can stop working for good (a key, a sign-in, a source) reports to `careNote()` and gets a line in `careInfo()`: 21 characters at most, then where to fix it.
 
+## Before you say it works (30 Dec 2026: 89 faults studied, he found at least 24 himself; evidence in `docs/HOW_ERRORS_WERE_MISSED.md`)
+Start every session with `python3 tools/open.py`.
+1. **Compare one real value with an independent source** before trusting any outside field, whatever its name says, and before writing pretend data from it. Log it in `docs/OPEN_QUESTIONS.md`.
+2. **"OK" means something useful arrived.** Every reader must be able to fail, and stay failed until a pass works.
+3. **Look at it the way he does:** 1188×863 shrunk to what 5 ft leaves, 50% night brightness, ordinary weather (drizzle, not a downpour), at night. Not full brightness up close.
+4. **Test it in a sequence:** twice, after a setting changed, while something moves, after a reload, the next day. State that depends on a setting is keyed by it.
+5. **A check that fails once has told you something.** Read its log before running it again. Never merge on "passed the second time".
+6. **Prove the cause:** make the fault happen on purpose, log what really happens, then fix. Look for every other way in, not just the one reported.
+7. **A guess gets a date** in `docs/OPEN_QUESTIONS.md`. "Watch" isn't a plan.
+8. **His passing remark is a bug report** until shown otherwise ("doesn't display often", "weirdly").
+9. **A lesson isn't learnt until a check runs it.** Add the check in the same change, and see it fail on the old code.
+
 ## Hard rules (from the owner — never break)
 - **Security:** nobody may control the iPad or PC through this. The iPad never sends commands to the PC. Never print or commit secrets/keys (AT key, Finnhub, Spotify live in iPad localStorage only).
 - **Free:** no paid per-use services or run-time AI calls.
@@ -102,6 +114,8 @@ Read this first. It replaces re-reading old chats.
 | Command (run inside tests/tools) | Checks |
 | --- | --- |
 | **`python3 run.py`** | **Everything a change must pass (about 25 min; `run.py full` adds screenshots, the 24-hour soak and the whole year; `run.py smart csp` runs just those). GitHub runs it on every pull request, and the key ones again in WebKit, the iPad's engine family** |
+| `python3 run.py hours` | The checks that take the time from the computer, at five other hours; must print `hours ok`. Run after changing one of them. A check with no clock of its own goes in `CLK` (run.py) and always runs on Wed 6 Jan 2027, 1pm |
+| `node feeds_test.mjs` | The video reader can say it failed, and keeps saying so; must print `feeds ok` |
 | `python3 year.py` | A year on its own: 703 moments from Christmas 2026 to 2028 (every public holiday, both clock changes by the half hour, New Year, a leap day), bins in holiday weeks, each "Needs you" case, full storage; `QUICK=1`; must print `year ok` |
 | `python3 facts.py` | Is what the cards say true? Known weather, buses, prices and keys in, the words compared; must print `facts ok` |
 | `python3 mutate.py` | Tests the tests: plants a small bug at a time and checks something notices. Run after changing tests or adding logic that matters (add a bug for it); must print `mutate ok` |
@@ -186,6 +200,7 @@ Read this first. It replaces re-reading old chats.
 - Transport news: Atom feeds (Stuff) now parsed; watch the `transport:` log lines.
 - Team logos (12 Dec 2026): the loop reads logos for **every** match the page can show (no cap; usually 0-3 pages a run) plus up to 8 favourite-list matches; teams VLR has no logo for go in `nl` and are rechecked after 12 h, also via their VLR team page (`tp`, 3 a run); the run logs `logos: still missing …`. On the page a logo that fails to load falls back to the cleaned copy (`lc`, data branch), then the initials badge (`data-n` on the img; handler in core.js).
 - Spotify tall card (12 Dec 2026, Apple Music style, tall only): when the stack is ≥230 px tall the music card centres the cover (`.spart`), title (Inter Display, one line) and artist under it, the progress line between shuffle and repeat, times below (`#spe #spx`, written by `spTick` only when visible); logo top left, device top right. Background `.spbl` = Spotify's 64 px cover (`art64`) blurred once under a vertical shade (repaints only on song change). The short one-row card is unchanged.
+- **Settle (31 Dec 2026, `docs/rain-settle.md`):** two files, `rain-settle` (71 s) and `rain-settle-near` (59 s), played together by `rsBegin()`; `RSN` = how each fades after you start it; tuned for his cube shelf (`rsBegin` filters). Stop with `rsHalt()`, never `RS.src.stop()`. Outside stays the default until he chooses.
 - Rain sounds (14 Dec 2026): `outside` (main; `scripts/rain-outside.py`, design + research in `docs/rain-outside.md`: glass + frame leak + curtains, drops on the glass, window to the left, bedroom reflections, sudden rises ≤2 dB, 132 s loop), `muffled`, `roof`, `steady` (`scripts/rain-sounds.py`). `data/rain-window.m4a` is the source recording, no longer offered.
 - Sounds (Cycle 3, 12 Dec 2026): four only. `sfx(kind)` (media.js) makes Leave (F4→A4), Heads-up (A4→F4) and Done (one C5 tick) with Web Audio triangle notes through a 1.5 kHz low-pass, at the day volume (`sndVol`, `SNDV`), sharing the rain's AudioContext (suspended again after). Never in quiet hours (`quietNow()` = night screen hours or the night screen up). Visual twin `sfxNote()` (`.gtst`). Triggers: `nowSounds()` in now.js (Leave once per bus at 1-2 min before the walk, wake moment, not on home days; Heads-up once per cancelled bus in wake/sun); Done in `rmHandle`. Settings › Sounds: `sndLeave` and `sndHead` off by default, `sndDone` on; `sndNight` = night ceiling for the rain (defaults to the rain's own volume, so nothing changed until set). `tests/tools/sounds.py` must print `sounds ok`. Status chip dropped by the user (12 Dec 2026).
 - Tall washing and network-watch cards switch at the same point as music/video (`@container tmo (min-height:230px)`); the washing card used to need 280 px, so on a 230-280 px stack its hours bar and chips were missing (user, 13 Dec 2026).

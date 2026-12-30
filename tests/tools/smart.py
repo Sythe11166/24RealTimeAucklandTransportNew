@@ -16,6 +16,7 @@ WX="""([wet,now,hi,tmhi])=>{const hx=[],t0=Date.now();for(let i=-2;i<40;i++){con
 RESET="""()=>{GB.cal={ev:[]};GB.mail=null;GB.at=Date.now();NOW.tom=null;NOW.tomAt=Date.now();NOW.said=false;NOW.bins=false;SM.binCut=0;LS.s('evh','');LS.s('wsh','');LS.s('binDay','-1');LS.s('vfav','');VAL.up=[];VAL.fu=[];NWX.ch=[];IS.alAll=[];SP.now=null;YT.v=[];for(const k in STF)delete STF[k]}"""
 R7="[6*60+5,6*60+20,6*60+35,6*60+50,7*60+5,7*60+20,7*60+35,7*60+50].map((m,i)=>({route:i%2?'24R':'24B',m,ar:m+32,head:'Britomart'}))"
 TOM="(()=>{const R="+R7+";NOW.tom={d:nowTomDate(),h0:6,R,b:R[4],n:R[5],leave:R[4].m-walkMin()}})()"
+STILL="()=>!document.getAnimations().some(a=>a.playState==='running'&&a.effect&&a.effect.getTiming().iterations!==Infinity)"
 async def main():
   bad=[];errs=[]
   async with async_playwright() as p:
@@ -122,6 +123,8 @@ async def main():
         r=await js("k=>{settle('tmo',1);tmRender();const r=RT.tmo,i=r.items.findIndex(x=>x.t===k);if(i<0)return false;r.i=i;paint('tmo');return true}",pgk)
         if not r:bad.append(n+' '+sz+': page missing');continue
         await pg.clock.run_for(1600);await pg.wait_for_timeout(1100)
+        try:await pg.wait_for_function(STILL,timeout=6000,polling=60)   # a slow machine is still moving the card: 'small button Stop' on GitHub, 24 Dec
+        except Exception:bad.append(n+' '+sz+': never came to rest')
         o=await js(CHK);o=[x for x in o if not(pgk=='wash' and x.startswith('small '))]   # the washing card's own short look is older than the 15 px rule
         o+=await js("()=>[...document.querySelectorAll('#tmo .fi:not(.out) .wsb')].filter(b=>{const r=b.getBoundingClientRect();return r.height<43.5}).map(b=>'small button '+b.textContent)")
         o+=await js("""()=>{const R=[...document.querySelectorAll('#tmo .fi:not(.out) :is(.wsg,.wsx,.wsk,.smh,.smr,.wsgo,.wbest,.stb,.sts,.wdy,.whr,.wrows,.wtl)')].filter(e=>e.offsetParent&&!e.hidden).map(e=>[e.className,e.getBoundingClientRect(),e]),out=[];for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i][1],b=R[j][1];if(R[i][2].contains(R[j][2]))continue;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)out.push('touching: '+R[i][0]+' '+R[j][0])}return out}""")

@@ -185,6 +185,12 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 - Owner, the first night it was on. Reproduced: in tonight's light rain at the usual 50% night brightness the drops were 10 against a sky of 7 (out of 255). The night dimming was applied twice (`#nfx` and `.nrain`), and drops 1 to 1.6 px wide are thinner than an eye can pick out from 5 ft. Splashes are drawn 2.4 times stronger, so they survived.
 - Why it was missed: `rain.py` and my own look at it used heavy rain at 100% brightness, up close. It now measures what is left at 5 ft in drizzle, light rain and rain at 25%, 50% and 100%: the old drawing scores 0.2 in drizzle, the new one 6.2 (limit 2).
 - Also new: the rain is checked on a Mac on GitHub, which draws through the same graphics system as the iPad (`mac` job).
+## ISS-111 · The video reader could never say it failed (fixed 31 Dec 2026)
+- Found by looking for the cause of ISS-105 elsewhere. With every channel refused it kept the known videos, finished, and reported "ok"; in a week the list would have been empty with nobody told. It now fails, and stays failed until a pass works. `feeds_test.mjs` fails on the old reader.
+## ISS-112 · Two checks measured cards that were still moving (fixed 31 Dec 2026)
+- `smart` ("small button Stop") and `guard` (a digit clipped mid-roll) each failed once on GitHub on 24 Dec and passed on a re-run, unexplained at the time. The button failure was made to happen on purpose by measuring 0.25 s into the change. Both now wait until nothing moves.
+## ISS-113 · Four more checks depended on the hour (fixed 31 Dec 2026)
+- `bus` fails after 11pm (the Leave now tile is rightly the night-screen tile then) and stopped a release that night; `newsteam` also failed on weekday afternoons (away screen). Checks without a clock of their own now always run at the same pretend time; `run.py hours` looks for more.
 ## RISK-1 · The data loop runs all day on GitHub's free machines (open, owner to decide)
 - GitHub's terms rule out use whose burden is out of proportion to its benefit. The loop mostly sleeps, and nothing has been flagged. If it ever is, "Needs you" says the loop stopped. Lighter option: run only every 15 minutes, and non-stop only while a match is live.
 ## RISK-2 · cheerio's parser can be slowed by a hostile page (open, contained)

@@ -6,7 +6,10 @@
    if the iPad falls behind with it (three slow stretches of ten seconds): that night carries on with the softer rain.
    The rain is drawn behind the clock, never over it. Stopped whenever the night screen is off, hidden, or the away screen */
 const NR={gl:null,cv:null,no:'',lv:null,lean:null,tlv:1,tln:.08,P:[0,0,0],tm:0,ra:0,lt:0,key:'',kt:0,n:0,slow:0,win:0,wn:0,ms:0,why:'',soft:''};
-const NRL=[{s:[430,620,760],len:[14,20,26],w:[1,1.1,1.2],a:[.24,.3,.36],d:[.26,.65,1],n:900},{s:[650,950,1200],len:[20,36,50],w:[1.1,1.4,1.6],a:[.32,.46,.54],d:[.19,.58,1],n:400},{s:[950,1500,1900],len:[34,70,100],w:[1.7,2.5,3.1],a:[.2,.3,.36],d:[.07,.41,1],n:92}];
+/* Seen from 5 ft, one pixel of this iPad is thinner than an eye can pick out, so a drop needs about two to be there at all, and drizzle is
+   exactly when there are few of them. (The first version was tuned up close, in rain, at full brightness: on a real night the drops
+   vanished and only their splashes showed. 30 Dec 2026.) rain.py checks it at every rain, at the night brightness people use */
+const NRL=[{s:[430,620,760],len:[26,30,34],w:[1.7,1.7,1.7],a:[.46,.46,.48],d:[.3,.52,1],n:900},{s:[650,950,1200],len:[40,52,64],w:[2.2,2.3,2.4],a:[.66,.68,.7],d:[.3,.5,1],n:400},{s:[950,1500,1900],len:[60,90,116],w:[2.9,3.4,3.9],a:[.5,.5,.5],d:[.2,.4,1],n:92}];
 const nrMix=(q,l)=>l<1?q[0]+(q[1]-q[0])*l:q[1]+(q[2]-q[1])*(l-1);
 /* how heavy (0 drizzle, 1 rain, 2 downpour): the millimetres forecast for this quarter hour and the next, else the weather code */
 function nrLevel(){const w=IS.W,f=fxFor(w?WX.code:0),wet=f[0]==='rain'||f[0]==='storm';if(!w||!wet)return 1;const now=Date.now(),M=(w.m15||[]).filter(x=>x.t>now-9e5&&x.t<=now+9e5);
@@ -21,9 +24,9 @@ void main(){float L=a.z,i=a.x;vec3 m=vec3(1.-step(.5,L),step(.5,L)*(1.-step(1.5,
  if(L>.5&&X>0.&&X<R.x&&ty>1.&&r(i*2.9+n)<.5)g=1.;
  float e=mix(R.y+ln+4.,ty,g),fl=1.-.45*sp/C,y=e+(f-fl)*C,s=(f-fl)*C/(sp*v);vec2 p;al=clamp((dot(D,m)-a.w)*24.,0.,1.)*dot(A,m)*(.65+.5*r(i*5.1));
  if(c.z<.5){float y0=min(y,e),y1=min(y-ln,e),t=mix(y0,y1,c.y);vec2 d=normalize(vec2(K,1.));p=vec2(X+K*(t-e),t)+vec2(d.y,-d.x)*c.x*(wd*.5+.5);q=vec3(c.x*(wd*.5+.5),1.-c.y,0.);if(y0<=y1+.5)al=0.;q.z=wd*.5;}
- else{float k=c.z+i*7.3+n;vec2 o=vec2((r(k)-.5)*130.+K*90.,-60.-r(k*1.7)*(L>1.5?130.:85.));p=vec2(X,e-1.)+o*s+vec2(0.,270.*s*s)+c.xy*2.6;q=vec3(c.xy,-1.);al=(g>.5&&s>0.&&s<.4)?min(1.,al*2.4)*(1.-s/.4):0.;}
+ else{float k=c.z+i*7.3+n;vec2 o=vec2((r(k)-.5)*130.+K*90.,-60.-r(k*1.7)*(L>1.5?130.:85.));p=vec2(X,e-1.)+o*s+vec2(0.,270.*s*s)+c.xy*2.6;q=vec3(c.xy,-1.);al=(g>.5&&s>0.&&s<.4)?min(1.,al*1.5)*(1.-s/.4):0.;}
  if(al<=0.)p=vec2(-99.);gl_Position=vec4(p.x/R.x*2.-1.,1.-p.y/R.y*2.,0.,1.);}`;
-const NRF=`precision mediump float;varying vec3 q;varying float al;void main(){float k=q.z<0.?smoothstep(1.,.35,length(q.xy)):clamp(q.z+.5-abs(q.x),0.,1.)*q.y*q.y;float o=al*k;gl_FragColor=vec4(vec3(.72,.82,.97)*o,o);}`;
+const NRF=`precision mediump float;varying vec3 q;varying float al;void main(){float k=q.z<0.?smoothstep(1.,.35,length(q.xy)):clamp(q.z+.5-abs(q.x),0.,1.)*q.y*(.35+.65*q.y);float o=al*k;gl_FragColor=vec4(vec3(.72,.82,.97)*o,o);}`;
 function nrInit(){if(NR.gl)return true;if(NR.no)return false;
   try{const cv=NR.cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
     if(!gl||!gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS))throw new Error('no graphics support');
