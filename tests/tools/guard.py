@@ -59,6 +59,7 @@ async def main():
           await pg.evaluate("()=>{"+js+";IS.busAll=IS.bus;tlLeave();lvFit()}");await pg.wait_for_timeout(120)
           for x in await pg.evaluate(LVCHK): fails.append((lab,mode,'leave:'+lk,x))
           n+=1
+        await pg.wait_for_function("()=>!document.getAnimations().some(a=>a.playState==='running'&&a.effect&&a.effect.getTiming().iterations!==Infinity)",timeout=8000)   # a digit measured mid-roll failed this on GitHub, 24 Dec
         for x in await pg.evaluate(AUDIT):
           if not x['in'].startswith('.sky'): fails.append((lab,mode,'audit',x))
         await pg.close()

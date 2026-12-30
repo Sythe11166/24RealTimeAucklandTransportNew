@@ -22,5 +22,13 @@ async def main():
     r=await pg2.evaluate("()=>{LS.s('rsvol','3');LS.s('sndNight','0');return quietNow()?Math.min(RSV['3'],RSV[LS.g('sndNight')]):-1}");R['night ceiling caps the rain']=abs(r-0.1)<1e-6
     pg3=await page(b,'2026-12-14 07:20',{**base})
     R['leave off by default']=not await pg3.evaluate("()=>D['last sound']||''")
+    # Settle: two loops of different length, the near drops leave first, both stop together (31 Dec 2026)
+    r=await pg3.evaluate('''async()=>{LS.s('rstype','settle');LS.s('rsnd','on');rsUnlock();RS.force='on';const W=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<60&&!RS.src2;i++){await rsSync();await W(200)}
+      const o={two:!!(RS.src&&RS.src2),a:RS.le-RS.ls,b:RS.two&&RS.two.le-RS.two.ls,gap:[RS,RS.two].map(x=>{const d=x.buf.getChannelData(0),sr=x.buf.sampleRate;return Math.abs(d[Math.round(x.ls*sr)]-d[Math.round(x.le*sr)-1])})};
+      const C=new OfflineAudioContext(1,101*60*50+10,8000),at=P=>{const v=m=>{let p=[0,1];for(const q of P){if(m<=q[0])return p[1]+(q[1]-p[1])*(m-p[0])/((q[0]-p[0])||1);p=q}return p[1]};return[0,30,60,110].map(v)};o.far=at(RSN.far);o.near=at(RSN.near);
+      LS.s('rstype','outside');await rsSync();await W(1500);await rsSync();o.back=[RS.bt,!!RS.src,!!RS.src2];LS.s('rsnd','off');RS.force='off';await rsSync();await W(1900);o.off=[RS.src,RS.src2];return o}''');print(r)
+    R['Settle: two loops, 71 and 59 seconds']=r['two'] and 70<r['a']<72 and 58<r['b']<60;R['Settle: the loops join']=max(r['gap'])<.12
+    R['Settle: the drops leave before the rain']=all(a>=b for a,b in zip(r['far'],r['near'])) and r['near'][3]<.01 and .4<r['far'][3]<.6
+    R['another sound: the second loop goes']=r['back']==['outside',True,False];R['off: both stop']=r['off']==[None,None]
     print(R);print('sounds ok' if all(R.values()) else 'sounds FAILED');await b.close()
 asyncio.run(main())

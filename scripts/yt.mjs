@@ -4,9 +4,9 @@
 // Runs at most every 15 minutes and only rewrites the file when something changed.
 import fs from 'node:fs';
 
-const OUT = 'data/yt.json', MARK = '/tmp/yt.last';
+const OUT = 'data/yt.json', MARK = process.env.YT_MARK || '/tmp/yt.last';
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
-try { if (Date.now() - +fs.readFileSync(MARK, 'utf8') < 15 * 60e3 && !process.argv.includes('--force')) { console.log('videos: checked recently'); process.exit(0); } } catch {}
+try { const [at, bad] = fs.readFileSync(MARK, 'utf8').split(' '); if (Date.now() - +at < 15 * 60e3 && !process.argv.includes('--force')) { console.log('videos: checked recently' + (bad ? ', it failed' : '')); process.exit(bad ? 1 : 0); } } catch {}   // a failure stands until a pass works
 fs.writeFileSync(MARK, String(Date.now()));
 let sharp = null; try { sharp = (await import('sharp')).default; } catch {}
 
@@ -42,17 +42,18 @@ for (const h of chans) {
   if (info) ch[key] = info;
 }
 
-const known = new Map(old.v.map(v => [v.id, v])), out = [];
+const known = new Map(old.v.map(v => [v.id, v])), out = []; let answered = 0;   // channels whose feed answered at all (an empty feed is an answer)
 for (const [key, info] of Object.entries(ch)) {
   try {
     // the long-form uploads playlist (UULF…) leaves Shorts out; the plain channel feed is the fallback. Both are sometimes
     // refused for a while, so each is tried and the reason is logged
-    let x = '';
+    let x = '', heard = 0;
     for (const u of ['https://www.youtube.com/feeds/videos.xml?playlist_id=UULF' + info.id.slice(2), 'https://www.youtube.com/feeds/videos.xml?channel_id=' + info.id]) {
-      const r = await get(u); const t = r.ok ? await r.text() : '';
+      const r = await get(u); const t = r.ok ? await r.text() : ''; if (r.ok) heard = 1;
       if (t.includes('<entry>')) { x = t; break; }
       console.log('videos: feed', r.status, u.includes('playlist') ? '(long-form)' : '(channel)', t ? 'had no entries' : '');
     }
+    answered += heard;
     // YouTube sometimes refuses a feed for a while (503). Keep the videos already known for this channel instead of
     // dropping them (14 Dec 2026: the list drained to none and the iPad fell back to a days-old copy)
     if (!x) { const k = old.v.filter(v => v.ch === info.n && Date.now() - v.ts <= 7 * 864e5); out.push(...k); console.log('videos: kept', k.length, 'known from', info.n); continue; }
@@ -83,3 +84,6 @@ const res = { at: Date.now(), ch, v: kept };
 const same = JSON.stringify({ ch: old.ch, v: old.v }) === JSON.stringify({ ch: res.ch, v: res.v });
 if (!same || Date.now() - (old.at || 0) > 6 * 36e5) fs.writeFileSync(OUT, JSON.stringify(res));
 console.log('videos:', res.v.length, 'recent from', Object.keys(ch).length, 'channel(s)');
+// "ok" has to mean there was an answer, not that this file ran to its end: with every channel refused the list would drain to nothing in a week
+// and nobody would be told (the same fault hid three days without news). A single refused channel is normal and stays quiet
+if (Object.keys(ch).length && !answered) { console.log('videos: no channel answered'); fs.writeFileSync(MARK, Date.now() + ' failed'); process.exit(1); }

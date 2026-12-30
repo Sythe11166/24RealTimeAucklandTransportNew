@@ -1,6 +1,13 @@
 # AT="2027-01-06 23:20" python3 run.py …  puts this folder on the path: the test, the page and the loop's readers all believe it is that
 # Auckland time. Three checks were found (30 Dec 2026) that only passed at the hour they were written in; `run.py hours` goes looking for more.
 # ENGINE=webkit still works beside it.
+import os as _os,sys as _sys
+for _d in list(_sys.path):   # a Mac's Python finds its packages through a file with this same name: run that one first, or nothing can be imported
+  _q=_os.path.join(_d,'sitecustomize.py')
+  if _os.path.isfile(_q) and _os.path.basename(_d) not in('at','webkit'):
+    try:exec(compile(open(_q).read(),_q,'exec'),{'__name__':'sitecustomize','__file__':_q})
+    except Exception:pass
+    break
 import os,sys
 _w=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'webkit')
 if os.environ.get('ENGINE')=='webkit':exec(open(_w+'/sitecustomize.py').read())
