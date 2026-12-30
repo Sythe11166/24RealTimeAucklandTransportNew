@@ -100,7 +100,7 @@ async def main():
      'tom_two':(WED+'19:30',dict(cal=[ev(THU+'07:15',THU+'08:00','Breakfast with Sam')],extra=TOM+";LS.s('binDay','4')"),'tom'),
      'tom_full':(WED+'19:30',dict(tmhi=16,wet=['2026-12-17 7','2026-12-17 18'],cal=[ev(THU+'07:15',THU+'08:00',LONG,'Ponsonby'),ev(THU+'18:00',THU+'19:00','Dinner','Mt Eden')],extra=TOM+";LS.s('binDay','4')"),'tom'),
      'care_one':(THU+'11:30',dict(extra="LS.s('spId','c');LS.s('spGone','1')"),'care'),
-     'care_loop':(THU+'11:30',dict(extra="LS.s('spGone','');careNote('loop',1,Date.now()-30*36e5);careNote('loop',1)"),'care'),
+     'care_loop':(THU+'11:30',dict(extra="careNote('loop',0);LS.s('spGone','');careNote('loop',1,Date.now()-30*36e5);careNote('loop',1)"),'care'),
      'care_three':(THU+'11:30',dict(extra="LS.s('spGone','1');careNote('google',1,Date.now()-30*36e5);careNote('google',1);LS.s('gbu','https://script.google.com/macros/s/AKfycbTESTtestTESTtestTESTtest1234/exec');LS.s('gbk','k'.repeat(32))"),'care'),
      'care_long':(THU+'11:30',dict(extra="LS.s('spGone','');careNote('google',0);LS.s('gbu','');careNote('loop',0);careNote('feed:valorant',1,Date.now()-30*36e5);careNote('feed:valorant',1)"),'care'),
      'care_route':(THU+'11:30',dict(extra="careNote('feed:valorant',0);careNote('route:24B',1,Date.now()-30*36e5);careNote('route:24B',1)"),'care'),

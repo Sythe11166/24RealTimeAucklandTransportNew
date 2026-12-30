@@ -15,7 +15,7 @@ def ok(c,t):
   global bad;print(('ok   ' if c else 'FAIL ')+t);bad+=not c
 async def main():
   async with async_playwright() as p:
-    b=await p.chromium.launch();pg=await b.new_page(service_workers='block',viewport={'width':1188,'height':863})
+    b=await p.chromium.launch();pg=await b.new_page(service_workers='block',viewport={'width':1188,'height':863});await pg.add_init_script("localStorage.setItem('dimOn','');localStorage.setItem('away','0')")
     async def h(r):
       u=r.request.url
       if u.startswith('https://ipad.test/'):
