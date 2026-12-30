@@ -9,7 +9,7 @@ const NR={gl:null,cv:null,no:'',lv:null,lean:null,tlv:1,tln:.08,P:[0,0,0],tm:0,r
 /* Seen from 5 ft, one pixel of this iPad is thinner than an eye can pick out, so a drop needs about two to be there at all, and drizzle is
    exactly when there are few of them. (The first version was tuned up close, in rain, at full brightness: on a real night the drops
    vanished and only their splashes showed. 30 Dec 2026.) rain.py checks it at every rain, at the night brightness people use */
-const NRL=[{s:[430,620,760],len:[26,30,34],w:[1.7,1.7,1.7],a:[.46,.46,.48],d:[.3,.62,1],n:900},{s:[650,950,1200],len:[40,52,64],w:[2.2,2.3,2.4],a:[.66,.68,.7],d:[.3,.6,1],n:400},{s:[950,1500,1900],len:[60,90,116],w:[2.9,3.4,3.9],a:[.5,.5,.5],d:[.2,.45,1],n:92}];
+const NRL=[{s:[430,620,760],len:[26,30,34],w:[1.7,1.7,1.7],a:[.46,.46,.48],d:[.3,.52,1],n:900},{s:[650,950,1200],len:[40,52,64],w:[2.2,2.3,2.4],a:[.66,.68,.7],d:[.3,.5,1],n:400},{s:[950,1500,1900],len:[60,90,116],w:[2.9,3.4,3.9],a:[.5,.5,.5],d:[.2,.4,1],n:92}];
 const nrMix=(q,l)=>l<1?q[0]+(q[1]-q[0])*l:q[1]+(q[2]-q[1])*(l-1);
 /* how heavy (0 drizzle, 1 rain, 2 downpour): the millimetres forecast for this quarter hour and the next, else the weather code */
 function nrLevel(){const w=IS.W,f=fxFor(w?WX.code:0),wet=f[0]==='rain'||f[0]==='storm';if(!w||!wet)return 1;const now=Date.now(),M=(w.m15||[]).filter(x=>x.t>now-9e5&&x.t<=now+9e5);
