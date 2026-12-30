@@ -3,6 +3,7 @@
   python3 run.py full       everything, including the screenshots, the 24-hour soak and the whole year
   python3 run.py smart csp  just these
 Each check says yes or no by itself; a check that only prints or takes pictures doesn't belong here. JOBS=n at once (default 2).
+  python3 run.py hours       the checks that take the time from the computer, at five other hours: which of them only pass at the hour they were written in?
 ENGINE=webkit runs them in WebKit, the iPad's engine family (GitHub does; it can't be installed where Claude works)."""
 import sys,os,re,subprocess,time,concurrent.futures as F
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(H));PY=[sys.executable]
@@ -21,19 +22,31 @@ Q={  # name: (command, what its output must contain, extra environment)
 for n in 'stopswap newsteam general plan rain facts bo1 smart boot wake stackx stackmove motion sounds stale qol night routes vfuzz vpages selftest'.split():Q[n]=(PY+['tests/tools/%s.py'%n],ok(n),{})
 FULL={**Q,'year':(Q['year'][0],Q['year'][1],{}),'focus':(Q['focus'][0],Q['focus'][1],{}),'shots':(PY+['tests/tools/shots.py'],r'\b0 changed 0 new',{}),'soak':(PY+['tests/tools/soak.py'],r'page errors \[\]',{})}
 WK={'PYTHONPATH':H+'/webkit'} if os.environ.get('ENGINE')=='webkit' else {}
-def one(n,S):
+# These have no pretend clock of their own (two pretend clocks at once disagree, so never add one that has). They used the real time, so what they saw (the night screen, the away screen, no bus tile) hung on
+# the hour somebody ran them: four failed that way in December 2026. They now live on an ordinary Wednesday at 1pm, always the same one
+CLK='err csp xss bus bo1 offline general newsteam qol vfuzz vpages rain'.split()
+def at(n,when):return {'PYTHONPATH':H+'/at','AT':when} if n in CLK else {}
+def one(n,S,when=os.environ.get('AT') or '2027-01-06 13:00'):
   c,want,env=S[n];t=time.time()
-  try:o=subprocess.run(c,cwd=R,env={**os.environ,**env,**WK,'OUT':os.environ.get('OUT','/tmp/glance-shots')+'/'+n},capture_output=True,text=True,timeout=1500);s=o.stdout+o.stderr
+  try:o=subprocess.run(c,cwd=R,env={**os.environ,**env,**WK,**at(n,when),'OUT':os.environ.get('OUT','/tmp/glance-shots')+'/'+n},capture_output=True,text=True,timeout=1500);s=o.stdout+o.stderr
   except subprocess.TimeoutExpired as e:s='timed out'
   return n,bool(re.search(want,s)),time.time()-t,s
-def run(names,S,jobs):
+def run(names,S,jobs,**k):
   bad=[]
   with F.ThreadPoolExecutor(jobs) as ex:
-    for n,good,t,s in ex.map(lambda n:one(n,S),names):
+    for n,good,t,s in ex.map(lambda n:one(n,S,**k),names):
       print(('pass ' if good else 'FAIL ')+n.ljust(10),'%4.0f s'%t,flush=True)
       if not good:bad.append(n);print('\n'.join('     '+x[:260] for x in s.strip().split('\n')[-12:]),flush=True)
   return bad
 if __name__=='__main__':
-  a=sys.argv[1:];S=FULL if a[:1]==['full'] else Q;names=[x for x in a if x!='full'] or list(S);S=S if all(n in S for n in names) else FULL
+  a=sys.argv[1:]
+  if a[:1]==['hours']:
+    bad=[]
+    for w in ('2027-01-06 03:00','2027-01-06 07:40','2027-01-06 17:20','2027-01-06 23:20','2027-01-09 10:00'):
+      print('== '+w,flush=True)
+      for n in a[1:] or CLK:os.makedirs(os.environ.get('OUT','/tmp/glance-shots')+'/'+n,exist_ok=True)
+      bad+=[w[11:]+' '+x for x in run([n for n in a[1:] or CLK if n!='bus' or w[11:]!='23:20'],Q,int(os.environ.get('JOBS','2')),when=w)]   # after 11pm there is no Leave now tile to find: right, not a fault
+    print('hours ok' if not bad else 'HOURS FAILED: '+', '.join(bad));sys.exit(bool(bad))
+  S=FULL if a[:1]==['full'] else Q;names=[x for x in a if x!='full'] or list(S);S=S if all(n in S for n in names) else FULL
   for n in names:os.makedirs(os.environ.get('OUT','/tmp/glance-shots')+'/'+n,exist_ok=True)
   bad=run(names,S,int(os.environ.get('JOBS','2')));print('all ok' if not bad else 'FAILED: '+' '.join(bad));sys.exit(bool(bad))

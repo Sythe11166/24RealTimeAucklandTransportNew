@@ -9,7 +9,7 @@ async def main():
     ok=exp(got) if callable(exp) else got==exp;print(('ok  ' if ok else 'BAD ')+n,json.dumps(got)[:260])
     if not ok:bad.append(n)
   async with async_playwright() as p:
-    b=await p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
+    b=await p.chromium.launch(args=[] if os.environ.get('ENGINE')=='webkit' else ['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
     async def h(r):
       u=r.request.url
       if u.startswith('https://ipad.test/'):
@@ -37,6 +37,20 @@ async def main():
     im=await ink();box=await js("()=>{const r=$('nit').getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]}")
     want('heaviness from the millimetres',[await js("mm=>{const n=Date.now();IS.W.m15=[{t:n-6e5,mm:mm/4},{t:n+3e5,mm:mm/4}];return +nrLevel().toFixed(2)}",m) for m in (.3,2,8,30)],lambda g:g==sorted(g) and g[0]<.5 and .9<g[1]<1.5 and g[3]==2)
     want('the wind: from the west, the east, still',[await js("([w,d])=>{IS.W.wind=IS.W.gust=w;IS.W.deg=d;return +nrLean().toFixed(2)}",x) for x in ([40,270],[40,90],[0,0],[200,270])],lambda g:g[0]>.1 and g[1]<-.1 and abs(g[2])<.06 and g[3]<=.32)
+    # what an eye gets from 5 ft: one dot of the picture there is about two of the page's pixels. The falling drops themselves, in the bands
+    # beside the clock where nothing else is drawn, at the night brightness people use (30 Dec 2026: only the splashes could be seen)
+    async def seen(nbr,code,mm):
+      await js("n=>{LS.s('nbr',n);niteRender()}",nbr);await js(SET,[code,mm,20,270]);await js("()=>{NR.lv=NR.tlv}");await pg.wait_for_timeout(500);t=0
+      for _ in range(3):
+        im=Image.open(io.BytesIO(await pg.screenshot(scale='css'))).convert('L');w,hh=im.size;im=im.resize((w//2,hh//2),Image.BOX);w,hh=im.size
+        for x0,x1 in((0,.2),(.8,1)):
+          q=im.crop((int(w*x0),int(hh*.12),int(w*x1),int(hh*.6))).tobytes();m=sorted(q)[len(q)//2];t+=sum(v>=m+12 for v in q)/len(q)
+        await pg.wait_for_timeout(120)
+      return round(t/6*1000,1)
+    see={k:await seen(*v) for k,v in {'drizzle 25%':('25',51,.2),'drizzle 50%':('50',51,.2),'light 50%':('50',61,1),'rain 50%':('50',63,3),'rain 100%':('100',63,3)}.items()}
+    want('the falling drops can be seen from 5 ft, thousandths of the sky',see,lambda g:min(g.values())>=2)
+    if os.environ.get('FILM'):await js(SET,[51,.2,20,270]);await js("()=>{LS.s('nbr','50');niteRender();NR.lv=NR.tlv}");await pg.wait_for_timeout(400);await pg.screenshot(path=OUT+'/rain_real_drizzle.png')
+    await js("()=>{LS.s('nbr','100');niteRender()}");await js(SET,[63,3,20,270])
     k=await js("()=>{const a=NR.key;$('ntn').textContent=$('ntn').textContent==='07'?'08':'07';return a}");await pg.wait_for_timeout(1500);want('a new minute: the digits are read again',await js("k=>NR.key!==k&&NR.hit>100",k),True)
     ms=await js("()=>{let t=performance.now();for(let i=0;i<200;i++)nrFrame(performance.now()+i*33);const r=(performance.now()-t)/200;NR.win=NR.wn=0;NR.slow=0;return +r.toFixed(3)}");want('the processor’s share of a frame, ms',ms,lambda g:g<2)
     # all night: the timer ends the sound, not the picture

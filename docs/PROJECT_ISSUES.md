@@ -181,6 +181,10 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 - It looked 14 days ahead and at gaps of three working days or fewer. 2–5 February 2027 (10 days off for 4) was out of reach on both counts. The leave planner (js/plan.js) looks three to ten weeks ahead at up to five days.
 ## ISS-109 · Three tests depended on the time of day or on luck (fixed 30 Dec 2026)
 - `newsteam.py` and `general.py` used the real clock, so after 10pm the night screen covered the card they look at. `smart.py` care_loop failed if the page read the test's old heartbeat just before it (reproduced on purpose). Tests only; the dashboard was right.
+## ISS-110 · Night rain: the falling drops couldn't be seen, only their splashes (fixed 30 Dec 2026)
+- Owner, the first night it was on. Reproduced: in tonight's light rain at the usual 50% night brightness the drops were 10 against a sky of 7 (out of 255). The night dimming was applied twice (`#nfx` and `.nrain`), and drops 1 to 1.6 px wide are thinner than an eye can pick out from 5 ft. Splashes are drawn 2.4 times stronger, so they survived.
+- Why it was missed: `rain.py` and my own look at it used heavy rain at 100% brightness, up close. It now measures what is left at 5 ft in drizzle, light rain and rain at 25%, 50% and 100%: the old drawing scores 0.2 in drizzle, the new one 6.2 (limit 2).
+- Also new: the rain is checked on a Mac on GitHub, which draws through the same graphics system as the iPad (`mac` job).
 ## RISK-1 · The data loop runs all day on GitHub's free machines (open, owner to decide)
 - GitHub's terms rule out use whose burden is out of proportion to its benefit. The loop mostly sleeps, and nothing has been flagged. If it ever is, "Needs you" says the loop stopped. Lighter option: run only every 15 minutes, and non-stop only while a match is live.
 ## RISK-2 · cheerio's parser can be slowed by a hostile page (open, contained)

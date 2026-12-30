@@ -37,6 +37,9 @@ function nzHolidays(y){if(HOL[y])return HOL[y];const S=new Set(),N=new Map(),d=(
   if(MATARIKI[y])A(new Date(y+'-'+MATARIKI[y]+'T00:00:00Z'),'Matariki');HOLN[y]=N;return HOL[y]=S}
 const HOLN={},holName=ds=>{nzHolidays(+ds.slice(0,4));return (HOLN[+ds.slice(0,4)]||new Map()).get(ds)||'Public holiday'};
 const isHoliday=ds=>nzHolidays(+ds.slice(0,4)).has(ds);
+/* leave: the date in Settings, and what you booked on the leave card (LS lvB: [{a first day, b last day}], js/plan.js) */
+const lvBooked=()=>{try{const L=JSON.parse(LS.g('lvB','[]')),D=/^\d{4}-\d\d-\d\d$/;return(Array.isArray(L)?L:[]).filter(x=>x&&D.test(x.a)&&D.test(x.b)&&x.a<=x.b).slice(-20)}catch(e){return[]}};
+const onLeave=ds=>{const t=LS.g('leaveTo','');return(!!t&&ds<=t)||lvBooked().some(x=>ds>=x.a&&ds<=x.b)};
 /* days are counted on the calendar, never as 24 hours: two days a year are 23 and 25 hours long (24 Dec 2026: at 11:30pm the night before
    the clocks go forward, "tomorrow" was the day after). dsAdd = that day plus n; dsNow(n) = today plus n; aklOff = NZ's offset at a moment */
 const dsAdd=(ds,n)=>new Date(Date.parse(ds+'T12:00:00Z')+n*864e5).toISOString().slice(0,10),dsNow=n=>dsAdd(F5.format(new Date()),n||0);

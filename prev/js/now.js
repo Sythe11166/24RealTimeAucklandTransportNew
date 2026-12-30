@@ -42,7 +42,7 @@ function nowLead(k){const t=Date.now();
 /* ---------- tomorrow's commute (wind-down): tomorrow's timetable, fetched once a night ---------- */
 function nowTomorrow(){
   const dow=(nowDow()+(nowMin()<120?0:1))%7;if(dow===0||dow===6)return null;    /* only for a weekday morning */
-  const td=nowTomDate(),lt=LS.g('leaveTo','');if(isHoliday(td)||(lt&&td<=lt))return null;   /* not a public holiday or a day of leave */
+  const td=nowTomDate();if(isHoliday(td)||onLeave(td))return null;   /* not a public holiday or a day of leave */
   const td0=nowTomDate(),old=!NOW.tom||NOW.tom.d!==td0||tomFrom(td0,NOW.tom.h0)<NOW.tom.h0;   /* yesterday's answer, or something early came into the calendar: ask again */
   if(old&&Date.now()-NOW.tomAt>15*6e4&&stopPos){NOW.tomAt=Date.now();nowTomFetch().catch(e=>{D['tomorrow timetable']=e.message})}
   return NOW.tom&&NOW.tom.d===td0?tomPlan(NOW.tom):null}   /* the bus that suits tomorrow's calendar (smart.js) */
