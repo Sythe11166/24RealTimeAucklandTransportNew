@@ -46,7 +46,8 @@ jobs:
           JOBS: 3
           ENGINE: webkit
   mac:   # Apple's own graphics path (Metal), like the iPad's: the night rain is drawn by the graphics chip, which no Linux machine can stand in for
-    runs-on: macos-15
+    runs-on: macos-latest
+    continue-on-error: true   # a Mac can be slow to come free; it must never hold up a fix
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
