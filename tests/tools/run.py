@@ -22,9 +22,9 @@ Q={  # name: (command, what its output must contain, extra environment)
 for n in 'stopswap newsteam general plan rain facts bo1 smart boot wake stackx stackmove motion sounds stale qol night routes vfuzz vpages selftest'.split():Q[n]=(PY+['tests/tools/%s.py'%n],ok(n),{})
 FULL={**Q,'year':(Q['year'][0],Q['year'][1],{}),'focus':(Q['focus'][0],Q['focus'][1],{}),'shots':(PY+['tests/tools/shots.py'],r'\b0 changed 0 new',{}),'soak':(PY+['tests/tools/soak.py'],r'page errors \[\]',{})}
 WK={'PYTHONPATH':H+'/webkit'} if os.environ.get('ENGINE')=='webkit' else {}
-# These have no pretend clock of their own. They used the real time, so what they saw (the night screen, the away screen, no bus tile) hung on
+# These have no pretend clock of their own (two pretend clocks at once disagree, so never add one that has). They used the real time, so what they saw (the night screen, the away screen, no bus tile) hung on
 # the hour somebody ran them: four failed that way in December 2026. They now live on an ordinary Wednesday at 1pm, always the same one
-CLK='err csp xss bus bo1 offline general newsteam stopswap qol sounds vfuzz vpages stale rain facts selftest'.split()
+CLK='err csp xss bus bo1 offline general newsteam qol vfuzz vpages rain'.split()
 def at(n,when):return {'PYTHONPATH':H+'/at','AT':when} if n in CLK else {}
 def one(n,S,when=os.environ.get('AT') or '2027-01-06 13:00'):
   c,want,env=S[n];t=time.time()
