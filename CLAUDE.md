@@ -132,6 +132,7 @@ Read this first. It replaces re-reading old chats.
 | `python3 lag.py` | Longest frame, slow frames and work per change with the processor slowed 6x (`ROOTDIR=` compares another checkout) |
 | `python3 focus.py` | Focus cards W-B: 22 hard-data cases x 6 landscape sizes, every tile inside its card, nothing under 15px, no …, 2-4 tiles; must print `focus ok` |
 | `node logo_test.mjs` | Dark team logos: black parts touching the card turn white; outlines, framed black and framed colours stay; must print `logos ok` |
+| `node vlrtime_test.mjs` | Valorant start times: VLR's stamp is New York's clock (`scripts/vlrtime.mjs`), real matches, clock changes, moved matches; must print `vlrtime ok` |
 | `node bridge_test.mjs` | The Apps Script with fake Google services: key gate, read calls only, no addresses, declined/hidden skipped, cache; must print `bridge ok` |
 | `python3 motion.py` | Motion: stack dots per page/grouped, rolling numbers, pops once, glide, tile change, quiet hours; must print `motion ok` |
 `clip.py` holds the shared SETUP/AUDIT (clipping across all ancestors) that the others import, and `TRUNC` (text cut by an ellipsis/clamp or squashed below its line; `now_moments.py` prints it as `CUT [...]`: only designed one-line fallbacks should appear).
