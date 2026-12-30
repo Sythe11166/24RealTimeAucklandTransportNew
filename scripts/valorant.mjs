@@ -1,5 +1,6 @@
 // Fetches VCT live + upcoming matches from vlr.gg and writes data/valorant.json.
 // Runs inside a GitHub Action every 5 minutes (and repeats every ~100s while a match is live). No keys, no proxies.
+import { vlrTs, fromNY, agrees } from './vlrtime.mjs';
 import fs from 'node:fs';
 import * as cheerio from 'cheerio';
 
@@ -49,14 +50,14 @@ function parse(html, past) {
     const live = !past && /live/i.test(etaTxt);
     const id = (href.match(/^\/(\d+)/) || [])[1] || href;
     const utc = el.find('[data-utc-ts]').first().attr('data-utc-ts');
-    let ts = utc ? Date.parse(utc.replace(' ', 'T') + 'Z') : NaN, cz = 0;
+    let ts = utc ? vlrTs(utc) : NaN, cz = 0;
     if (isNaN(ts)) {
       if (past) { const e = agoMs(etaTxt); ts = e != null ? Math.round((Date.now() - e) / 3e5) * 3e5 : (oldTs[id] || null); }
-      else { const e = etaMs(etaTxt); ts = e != null ? Math.round((Date.now() + e) / 3e5) * 3e5 : (oldTs[id] || null); if (/\d\s*(w|mo)\b/i.test(etaTxt)) cz = 1; }
+      else { const e = etaMs(etaTxt); ts = e != null ? Math.round((Date.now() + e) / 3e5) * 3e5 : (oldTs[id] || null); cz = 1; }
     }
     if (names.length < 2) return;
     // every match is kept; v marks VCT ones (the dashboard shows only those unless Settings → Valorant → Matches is set to All)
-    out.push({ id, a: names[0], b: names[1], sa: scores[0] || '0', sb: scores[1] || '0', ev, ph: series, ts, live, url: BASE + href, v: VCT.test(ev + ' ' + href) ? 1 : 0, ...(cz ? { cz } : {}) });
+    out.push({ id, a: names[0], b: names[1], sa: scores[0] || '0', sb: scores[1] || '0', ev, ph: series, ts, live, url: BASE + href, v: VCT.test(ev + ' ' + href) ? 1 : 0, ...(cz && !live ? { cz, et: etaTxt } : {}) });
   });
   return out;
 }
@@ -64,24 +65,29 @@ const listAll = parse(await get('/matches'), false);
 let pastAll = [];
 try { await sleep(1200); pastAll = parse(await get('/matches/results'), true); }
 catch (e) { console.log('results skipped:', e.message); pastAll = [...(old.results || []), ...(old.xr || [])].map(m => ({ ...m, v: (old.xr || []).includes(m) ? 0 : 1 })); }
-// vlr only says "in 1w 0d" for matches a week or more away, which can be most of a day out. For those, read the exact
-// start time from the match page (a few per run, then remembered in the JSON as tp:1 so it is not fetched again)
-const oldTp = Object.fromEntries([...(old.upcoming || []), ...(old.xu || []), ...(old.fu || [])].filter(m => m.tp && m.ts).map(m => [m.id, m.ts]));
-{ let n = 0;
-  for (const m of listAll.filter(x => x.cz && !isTbd(x.a) && !isTbd(x.b)).sort((x, y) => x.ts - y.ts)) {
-    if (oldTp[m.id]) { m.ts = oldTp[m.id]; m.tp = 1; continue; }
+// vlr's list only counts down ("1w 0d", "2d 4h"), which can be an hour or most of a day out. So the exact start time is read from the match
+// page, a few per run, then remembered in the JSON (tp: 2) and used until the match starts. If the list's countdown stops agreeing, the match
+// was moved and its page is read again, at most once an hour (tr = when it was last read). Times saved before 30 Dec 2026 (tp: 1) were New
+// York's clock read as UTC: they are put right here instead of being fetched again.
+const oldTp = {};
+for (const m of [...(old.fu || []), ...(old.xu || []), ...(old.upcoming || [])]) if (m.tp && m.ts) oldTp[m.id] = { ts: m.tp === 2 ? m.ts : fromNY(m.ts), tr: m.tr || 0 };
+{ let n = 0; const now = Date.now(), known = m => !isTbd(m.a) && !isTbd(m.b), by = (x, y) => x.ts - y.ts;
+  const want = listAll.filter(m => m.cz && known(m)).sort(by), other = new Set(want.filter(m => !m.v).slice(0, 10));   // every VCT match, and the ten others the page can show
+  for (const m of want.filter(m => m.v || other.has(m))) {
+    const o = oldTp[m.id], eta = etaMs(m.et), fits = o && agrees(o.ts, eta, m.et, now);
+    if (o && (fits || now - o.tr < 36e5)) { m.ts = o.ts; m.tp = 2; if (o.tr) m.tr = o.tr; continue; }
     if (n >= 3) continue;
     n++;
     try {
       await sleep(1000);
       const $m = cheerio.load(await get(m.url.replace(BASE, '')));
       const u = $m('.match-header-date [data-utc-ts]').first().attr('data-utc-ts') || $m('[data-utc-ts]').first().attr('data-utc-ts');
-      const t = u ? Date.parse(u.replace(' ', 'T') + 'Z') : NaN;
-      if (!isNaN(t)) { m.ts = t; m.tp = 1; }
-      console.log('start time from match page:', m.a, 'vs', m.b, u || 'none');
+      const t = vlrTs(u);
+      if (!isNaN(t)) { m.ts = t; m.tp = 2; m.tr = now; if (!agrees(t, eta, m.et, now)) console.log('start time and countdown disagree:', m.a, 'vs', m.b, new Date(t).toISOString(), m.et); }
+      console.log('start time from match page:', m.a, 'vs', m.b, u || 'none', isNaN(t) ? '' : '= ' + new Date(t).toISOString());
     } catch (e) { console.log('start time skipped:', m.url, e.message); }
   }
-  listAll.forEach(m => delete m.cz);
+  listAll.forEach(m => { delete m.cz; delete m.et; });
 }
 const strip = ({ live, v, ...m }) => m;
 const list = listAll.filter(m => m.v), pastList = pastAll.filter(m => m.v);
@@ -529,7 +535,7 @@ if (needAg.length) {
   } catch (e) { console.log('agent art skipped:', e.message); }
 }
 // wider, lightweight lists for the home page (favourite teams' next/last matches within a month)
-const fu = list.filter(m => !m.live && m.ts && m.ts > Date.now() - 36e5 && !isTbd(m.a) && !isTbd(m.b)).sort((x, y) => x.ts - y.ts).slice(0, 60).map(m => ({ id: m.id, a: m.a, b: m.b, ev: m.ev, ph: m.ph, ts: m.ts, ...(m.tp ? { tp: 1 } : {}) }));
+const fu = list.filter(m => !m.live && m.ts && m.ts > Date.now() - 36e5 && !isTbd(m.a) && !isTbd(m.b)).sort((x, y) => x.ts - y.ts).slice(0, 60).map(m => ({ id: m.id, a: m.a, b: m.b, ev: m.ev, ph: m.ph, ts: m.ts, ...(m.tp ? { tp: m.tp, ...(m.tr ? { tr: m.tr } : {}) } : {}) }));
 const fr = pastList.filter(m => !isTbd(m.a) && !isTbd(m.b) && m.sa !== '' && m.sb !== '' && m.ts).slice(0, 50).map(m => ({ id: m.id, a: m.a, b: m.b, sa: m.sa, sb: m.sb, ev: m.ev, ts: m.ts }));
 // ---- team pages: rank, roster, last results, map win rates (for tapping a team on the iPad) ----
 // ids come from match pages; each team is refreshed at most every 12 h (3 h while it's live), a few teams per run
