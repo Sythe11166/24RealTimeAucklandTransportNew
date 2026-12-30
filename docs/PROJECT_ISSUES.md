@@ -175,6 +175,12 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 ## ISS-106 · Valorant start times were five hours early (fixed 30 Dec 2026)
 - VLR's `data-utc-ts` is New York's clock, not UTC. All 12 upcoming matches were affected: Shopify Rebellion Black v Sentinels showed 7am Saturday 16 January and is at 12pm. Checked against Riot, Liquipedia, VLR's own page text and the Pacific organisers. `scripts/vlrtime.mjs` converts it (both clock changes tested) and puts the times already saved right.
 - Also: inside a week the time came from the list's countdown, which can be an hour out (this is what ISS-028 saw). The exact time is now kept until the match starts, and read again if the countdown says the match was moved.
+## ISS-107 · A white stack card could turn grey for a while (fixed 30 Dec 2026)
+- The card's shade was worked out from whatever was on show at that second. If the sky updated during a page change, that was the glass behind the pages, so the white card that landed was shaded grey until the next colour change. It now waits until the page is still, and a card that changes colour without turning is worked out again.
+## ISS-108 · The Day off card could never suggest the best leave (fixed 30 Dec 2026)
+- It looked 14 days ahead and at gaps of three working days or fewer. 2–5 February 2027 (10 days off for 4) was out of reach on both counts. The leave planner (js/plan.js) looks three to ten weeks ahead at up to five days.
+## ISS-109 · Three tests depended on the time of day or on luck (fixed 30 Dec 2026)
+- `newsteam.py` and `general.py` used the real clock, so after 10pm the night screen covered the card they look at. `smart.py` care_loop failed if the page read the test's old heartbeat just before it (reproduced on purpose). Tests only; the dashboard was right.
 ## RISK-1 · The data loop runs all day on GitHub's free machines (open, owner to decide)
 - GitHub's terms rule out use whose burden is out of proportion to its benefit. The loop mostly sleeps, and nothing has been flagged. If it ever is, "Needs you" says the loop stopped. Lighter option: run only every 15 minutes, and non-stop only while a match is live.
 ## RISK-2 · cheerio's parser can be slowed by a hostile page (open, contained)

@@ -25,6 +25,8 @@ Read this first. It replaces re-reading old chats.
 | `js/*.js` | Classic scripts sharing one global scope, loaded in this order: `boot` (in `<head>`: the sky maths and the first frame, see Start-up) … then at the end of the body `core` (helpers, LS, GOS, SRC, network health) → `rotor` (the one rotation and page-change engine) → `sky` (time, sky, weather) → `news` → `valorant` → `home` (island, tiles, smart stack) → `media` (Spotify, rain, phone remote) → `transit` (markets, bus, Leave now) → `now` (Now engine) → `app` (Settings, Diagnostics, system, start-up). Not ES modules on purpose: tests call globals |
 | `js/stackx.js` | Day off, Up next, Inbox stack pages + the Google bridge reader (loaded after now.js, before app.js) |
 | `js/care.js` | Needs you: what only the owner can fix, said once it has lasted (loaded after smart.js). See A year on its own |
+| `js/plan.js` | The washing week, the leave planner, booked leave in Settings (loaded after stackx.js). See Planning ahead |
+| `js/rain.js` | Night rain: WebGL drops that land on the clock, and the softer CSS layers (loaded before media.js). See Night rain |
 | `js/smart.js` | Tomorrow sorted, the clash spotter, the washing timer (loaded after stackx.js). See Smart features |
 | `tools/google-bridge/` | `Code.gs` + `appsscript.json`: the owner's read-only Apps Script (Gmail + Calendar advanced services, read-only scopes, key check, 4-min cache). Setup: `docs/google-bridge.md` |
 | `glanceos.json` | Public, non-secret settings (routes, walk, `offline`, `flags`). Read by the page (and Silas). Never keys, and nothing that locates the user: the stop lives only in the iPad's localStorage (Settings › Bus) |
@@ -117,6 +119,8 @@ Read this first. It replaces re-reading old chats.
 | `python3 boot.py` | Start-up in 14 situations (day, sunset, dawn, late, night, away, portrait, small iPad, Reduce Motion, dead / slow network, a photo that fails, a broken script, second visit): right time and sky on the first frame, lands within 1.5 px, nothing flashes or is left over; `FILM=1` saves frames; must print `boot ok` |
 | `python3 wake.py` | Waking from the night and away screens (tap, "I'm home today", ending by themselves, twice, Reduce Motion): starts on that screen's clock, lands on the tile, a time on screen in every frame, no flash of the wrong screen; `FILM=1`, `SLOW=6`. Must print `wake ok` |
 | `python3 smart.py` | Smart features: what is said and when nothing is, tomorrow's bus around the calendar (4am read, arrivals, asked again the next evening), washing timer through its buttons, reload, night, broken storage; every page in six stack shapes. Must print `smart ok` |
+| `python3 plan.py` | Washing week, leave planner, short week: what is said and when nothing is, the buttons, booked leave everywhere, a white card never shaded grey, every page in seven stack shapes; must print `plan ok` |
+| `python3 rain.py` | Night rain: lands on the digits, follows rain and wind, all night, stops when unseen, every failure ends in the softer rain; `FILM=1` saves frames; must print `rain ok` |
 | `python3 general.py` | General news from pretend papers through the loop's reader to the card: pictures, sources, duplicates, a robot check, papers down; must print `general ok` |
 | `python3 stopswap.py`, `python3 newsteam.py` | Changing the stop in Settings clears and restores Your routes; whose logo a Valorant story wears. Must print `stopswap ok`, `newsteam ok` |
 | `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
@@ -286,6 +290,19 @@ Read this first. It replaces re-reading old chats.
 - **Washing timer** (`wsh`): LS `wsh` {st run|hang|out, s, len, at}; length `washLen` (Settings › Smart stack, default 60); buttons are `[data-wsh]`. `dryFrom(ms)`: outside = 2 h+ before rain (40%+) or sunset. `sfx('wash')` once (`sndWash`, on), never in quiet hours. Shows beside music.
 - Colours (owner, 24 Dec 2026): Tomorrow and clashes are white with ink text; the washing timer stays navy.
 - `wordFit` never leaves a line ending on a joining word ("for", "the"); `.keep` lines show whole or not at all.
+
+## Planning ahead (30 Dec 2026, js/plan.js)
+- **Washing week:** `washWeek()` runs first in `washInfo()` and returns `{mode:'wk',d7,pick,h,hs,b,bs,now}` (white card `.stc.wash7`) when the weekend (Wed evening to Fri) has a day under 35, or a day off turns out wet; else null and the old card. `washSlots()`: days off = 9am–4pm (`how:'day'`), dry work day = hang before work, so the load goes on the evening before (`'am'`), dry evening after `awayEnd` with 2 h before sunset (`'eve'`, at most 70). `dd[].ev` = hours 4–8pm. LS `washPk` = `act date|dry date`, brings the card back that evening. Forecast is 8 days now (`forecast_days=8`).
+- **Leave:** `lvPlans(today)` tries every run with a public holiday and 1–5 leave days, keeps 2x or better, first day 21–70 days ahead; `lvInfo()` shows on days off 9am–10pm and work evenings from 6pm. LS `lvB` = booked `[{a,b}]`, `lvNo` = holidays turned down. **Any "is this a day off" question goes through `dsOff(ds)` or `onLeave(ds)`** (core.js: `leaveTo` + `lvB`), never `leaveTo` alone.
+- **Short week:** `holInfo().wk` on Sundays from 4pm replaces the countdown face.
+- `sepCards()` skips the stack while it is moving and records the colour it measured (`#tmo._sep`); `redraw()` runs `rest()` if the colour changed.
+
+## Night rain (30 Dec 2026, js/rain.js)
+- One WebGL draw call a frame, 30 a second (timer, then rAF). Everything is worked out in the vertex shader from distance travelled (`P`, wrapped so nothing jumps); the clock's tops are a one-row texture (`nrTops`, read when the minute, position or size changes). `NRL` = the three depths, each value for drizzle / rain / downpour. `nrLevel()` from `m15` millimetres, `nrLean()` from wind and gust; both ease over seconds.
+- `nrStart()` is safe to call any time; `nrOk()` decides whether it may run (night screen up, visible, not away, timer). Failures and three slow 10 s stretches → `nrSoft(why)` (three sliding layers) for that night. Settings: `nrStyle` b/a, `nrAll` (picture after the sound's timer, default on). Heat check names it "Night rain"; Diagnostics shows frames a second.
+
+## Valorant start times (30 Dec 2026)
+- VLR's `data-utc-ts` is New York's clock. Always `vlrTs()` (scripts/vlrtime.mjs). `tp:2` = exact time from the match page, kept until it starts; `tr` = when it was read.
 
 ## A year on its own (24 Dec 2026; the audit is `docs/AUDIT_2026-12.md`)
 - `js/care.js`: `careNote(what, bad, since)` remembers trouble (LS `care`), `careUp` = it has lasted 20 hours and was seen in the last two days, `careInfo()` = the list, most important first. The card shows one ("and 2 more"), Diagnostics shows all. Wired: AT and Finnhub 401/403, the Google bridge, the loop's heartbeat (stopped 3 h+, or one feed with nothing good for 2 days), a route or the whole stop missing from eight days of timetable, storage full.

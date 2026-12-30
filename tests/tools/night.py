@@ -2,7 +2,7 @@
 right time?"). Night screen 10pm–5:30am, rain on, 2-hour timer. The page starts locked (Chromium told to need a gesture, like
 iOS), a tap at 10:10pm unlocks it; the clock runs to 5:40am in 1-minute steps. Logged every 10 minutes: night screen up, rain
 playing, its volume, the tap hint. Then a reload at 4:02am (the 4am reload or iOS dropping the page) to see what the timer does.
-Audio files are replaced by a silent buffer (Chromium has no AAC). Must print `night ok`."""
+The sound stops at its timer; the picture carries on (owner, 30 Dec 2026). Audio files are replaced by a silent buffer (Chromium has no AAC). Must print `night ok`."""
 import os,asyncio,datetime,json
 HERE=os.path.dirname(os.path.abspath(__file__));exec(open(os.path.join(HERE,'clip.py')).read().split('async def main')[0])
 from playwright.async_api import async_playwright
@@ -56,7 +56,8 @@ async def main():
   if not(y and y['nite'] and not y['play'] and not y['fade']):probs.append('rain still on at 12:20am '+str(y))
   if any(not x['nite'] for x in log if x['t'][-2:]=='am' and not x['t'].startswith('5:3') and not x['t'].startswith('5:4') and '(tap)' not in x['t']):probs.append('night screen dropped during the night')
   if not post['nite']:probs.append('night screen not back after reload')
-  if post['hint'] or post['pic']:probs.append(f"after a 4am reload the rain wants to start again (hint {post['hint']}, picture {post['pic']}, ends {post['endsAt']})")
+  if post['hint'] or post.get('play'):probs.append(f"after a 4am reload the rain sound wants to start again (hint {post['hint']}, ends {post['endsAt']})")
+  if not post['pic'] or not(y and y['pic']):probs.append('the rain picture should carry on all night (owner, 30 Dec 2026)')
   if fin['nite']:probs.append('night screen still up at 5:45am')
   if errs:probs.append('errors '+str(errs[:3]))
   print('\n'.join(probs) if probs else 'night ok')

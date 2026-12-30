@@ -40,7 +40,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch()
     for name,data in (('general',J),('empty',{**J,'gn':[],'rnz':[{'t':'Old RNZ story','l':'https://www.rnz.co.nz/x','d':'','p':1}]})):
-      pg=await b.new_page(service_workers='block',viewport={'width':1188,'height':863})
+      pg=await b.new_page(service_workers='block',viewport={'width':1188,'height':863});await pg.add_init_script("localStorage.setItem('dimOn','');localStorage.setItem('away','0')")
       def handler(data):
        async def h(r):
           u=r.request.url

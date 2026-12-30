@@ -47,7 +47,8 @@ function step(key,d,auto){const r=RT[key];if(r.items.length<2)return;if(r.busy){
 /* the page on show, drawn again in place: no motion except numbers that changed */
 function redraw(key){const r=RT[key],it=r.items[r.i];if(it===undefined)return;const f=rotLive(r);if(!f){paint(key);return}if(r.busy){r.re=1;return}
   const h=r.render(it,r.i,r.items.length);r.last=it;if(h===r.h)return;r.h=h;f.classList.add('q');if(r.o.tone)r.o.tone(f);if(r.o.morph)r.o.morph(f,h);else f.innerHTML=h;
-  if(r.o.fit)safe('Fit',()=>r.o.fit(it));if(r.o.show)safe('Page',()=>r.o.show(it));safe('Fit',()=>noCut(f));mv(f,rotScope(key,r,it))}
+  if(r.o.fit)safe('Fit',()=>r.o.fit(it));if(r.o.show)safe('Page',()=>r.o.show(it));safe('Fit',()=>noCut(f));mv(f,rotScope(key,r,it));
+  if(r.sep&&r.o.rest)r.o.rest()}   /* the page changed colour without turning (the washing card going from navy to white) */
 /* a change of page, with motion */
 function paint(key){const r=RT[key],it=r.items[r.i];if(it===undefined)return;if(r.busy)settle(key,1);
   const box=$(r.box),old=rotLive(r),own=old&&r.last!==undefined&&r.o.tx?r.o.tx(r.last,it):'',tx=!mvOk()||!old?'fade':own;r.last=it;r.at=Date.now();r.re=0;
@@ -75,7 +76,7 @@ function picReady(u){if(!u)return true;let p=PIC.get(u);if(!p){const im=new Imag
    card scrolls up from below, then grows to fill the slot. Inside one widget the card stays still and only its contents change.
    Every page carries its own background, so the whole card can move. */
 function stkTone(n){const s=$('tmo'),st=s.style,sp=s.dataset.pg==='sp',v=k=>st.getPropertyValue(k).trim(),a=sp?v('--spb'):v('--t1'),b=sp?a:v('--t2');if(a)n.style.background='linear-gradient(145deg,'+a+','+(b||a)+')';
-  if(a&&s._sep!==a){s._sep=a;RT.tmo.sep=1}}   /* the card's separation from the sky is worked out again once it is still (stkRest) */
+  if(a&&s._sep!==a)RT.tmo.sep=1}   /* the card's separation from the sky is worked out again once it is still (stkRest) */
 function stkDress(n,old,tx){const s=$('tmo');stkTone(n);
   /* inside one widget: the old page lies on top without its background while its parts leave; a background of another colour fades */
   if(old&&tx&&tx!=='fade'&&old.style.background!==n.style.background){const f=document.createElement('i');f.className='fbg';f.style.background=old.style.background;old.prepend(f)}
