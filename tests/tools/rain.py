@@ -41,7 +41,7 @@ async def main():
     ms=await js("()=>{let t=performance.now();for(let i=0;i<200;i++)nrFrame(performance.now()+i*33);const r=(performance.now()-t)/200;NR.win=NR.wn=0;NR.slow=0;return +r.toFixed(3)}");want('the processor’s share of a frame, ms',ms,lambda g:g<2)
     # all night: the timer ends the sound, not the picture
     await js("()=>{DM.n0=Date.now()-3*36e5;rsTimer()}");want('the timer is over: the picture carries on, the sound is done',await js("()=>[$('nfx').classList.contains('nrz'),!!(NR.tm||NR.ra),rsOver()]"),[False,True,True])
-    await js("()=>{LS.s('nrAll','0');rsTimer()}");await pg.wait_for_timeout(200);want('unless you say so',await js("()=>[$('nfx').classList.contains('nrz'),!!(NR.tm||NR.ra)]"),[True,False])
+    await js("()=>{LS.s('nrAll','0')}");want('unless you say so: off at once',await js("()=>{rsTimer();return[$('nfx').classList.contains('nrz'),!!(NR.tm||NR.ra)]}"),[True,False])
     await js("()=>{LS.s('nrAll','1');rsTimer()}");await pg.wait_for_timeout(200);want('and back',(await st())['run'],True)
     await js(SET,[2,0,10,0]);await pg.wait_for_timeout(200);want('it stops raining: gone, nothing left running',await js("()=>[!!document.getElementById('nrw'),!!(NR.tm||NR.ra)]"),[False,False])
     await js(SET,[63,3,20,270]);await pg.wait_for_timeout(300);want('rains again: back',(await st())['run'],True)

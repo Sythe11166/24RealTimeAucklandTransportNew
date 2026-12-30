@@ -68,5 +68,5 @@ function nrSoft(why){NR.soft=why;D['night rain']='softer rain: '+why;nrStop();co
 function nrStart(){const b=nrBox();if(!b){nrStop();return}NR.tlv=nrLevel();NR.tln=nrLean();if(NR.lv==null||!DM.on){NR.lv=NR.tlv;NR.lean=NR.tln}
   const st=LS.g('nrStyle','b')==='a'?'your setting':REDUCE?'Reduce Motion is on':nrInit()?NR.why||'':NR.no;
   if(st){const s=st+Math.round(NR.tlv*3)+Math.round(NR.tln*20);if(!b.querySelector('.nra')||b.dataset.s!==s){NR.lv=NR.tlv;NR.lean=NR.tln;b.dataset.s=s;nrSoft(st)}return}
-  NR.soft='';if(NR.cv.parentNode!==b){b.innerHTML='';b.appendChild(NR.cv)}if(nrOk()&&!NR.tm&&!NR.ra)nrNext()}
+  NR.soft='';if(NR.cv.parentNode!==b){b.innerHTML='';b.appendChild(NR.cv)}if(!nrOk())nrStop();else if(!NR.tm&&!NR.ra)nrNext()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)nrStop();else safe('Night rain',nrStart)});
