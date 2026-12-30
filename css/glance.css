@@ -698,7 +698,7 @@ body.nite main,body.nite .stars,body.nite #fx{display:none}
 .nsky.st::after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 18% 34%,#fff,transparent),radial-gradient(2px 2px at 72% 22%,#fff,transparent),radial-gradient(2px 2px at 86% 62%,#fff,transparent),radial-gradient(1.6px 1.6px at 40% 78%,#fff,transparent);animation:ntw 7s ease-in-out infinite alternate}
 @keyframes ntw{from{opacity:.15}to{opacity:.95}}
 .nd,.ns{position:absolute;top:-12vh;will-change:transform}
-.nrain{position:absolute;inset:0;overflow:hidden;opacity:calc(.55 + var(--nb)*.45);transition:opacity 60s ease}.nrain canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nrain{position:absolute;inset:0;overflow:hidden;transition:opacity 60s ease}.nrain canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.nra i{animation:none!important}}
 .nra{position:absolute;inset:-20%}.nra i{position:absolute;left:0;right:0;bottom:0;will-change:transform;animation:nra linear infinite}@keyframes nra{to{transform:translate3d(0,var(--h),0)}}
 #nfx.nrz .nrain{opacity:0;transition-duration:3s}#nfx.nrz .nra i{animation-play-state:paused}

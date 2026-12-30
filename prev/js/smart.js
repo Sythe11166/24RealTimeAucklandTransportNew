@@ -73,7 +73,7 @@ const tomFrom=(ds,h0)=>{const e=evOn(ds).find(e=>!evUsual(e));if(!e)return h0;co
 /* ---------- Tomorrow, sorted ----------
    from 6pm to 2am. Strong facts (an early or clashing event, rain when you leave or come home, a big swing in temperature) bring the
    card out; bins, a route change and your team's match join it, and need two of them to bring it out alone */
-function tomInfo(){const m=nowMin();if(!(m>=1080||m<120))return null;const ds=nowTomDate(),dow=dsDow(ds),lt=LS.g('leaveTo',''),work=dow>0&&dow<6&&!isHoliday(ds)&&!(lt&&ds<=lt),w=IS.W,S=[],C=[];
+function tomInfo(){const m=nowMin();if(!(m>=1080||m<120))return null;const ds=nowTomDate(),dow=dsDow(ds),work=!dsOff(ds),w=IS.W,S=[],C=[];
   const t=work&&cfg().at?nowTomorrow():null,said=!!NOW.said;
   if(t&&t.ev&&!said){const e=t.ev,ti=smW(e.t,24),at=smT(e.s);
     S.push(t.none?{k:'bus',b:'Your usual bus is late for it',s:ti+' starts at '+at}:{k:'bus',b:'Leave at '+smM(t.leave),s:t.b.route+' at '+smM(t.b.m)+', '+(t.b.m<t.was.m?'for ':'after ')+ti})}

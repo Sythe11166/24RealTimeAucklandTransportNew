@@ -46,13 +46,15 @@ function skyCanvas(){const P=WX.pal,W=64,H=Math.round(64*innerHeight/innerWidth)
   const sx=num('--sx')/100||.8,sy=num('--sy')/100||.9;
   rad(sx*W,sy*H,.58*W,.52*H,P[3],num('--sun'),.72);rad((1-sx)*W,.82*H,.6*W,.4*H,P[4],.7,.7);rad(.5*W,1.06*H,.9*W,.38*H,P[5],1,.72);
   return {x,W,H}}
-function sepCards(){const P=WX.pal;if(!P)return;const K=skyCanvas(),sc=K.W/innerWidth;
+function sepCards(){const P=WX.pal;if(!P)return;const mv0=RT.tmo&&RT.tmo.busy;   /* a stack page on its way shows the glass behind it: measured then, a white card was shaded grey (30 Dec 2026). It is worked out once the page is still */
+  if(mv0)RT.tmo.sep=1;else{const t=$('tmo');if(t)t._sep=t.style.getPropertyValue(t.dataset.pg==='sp'?'--spb':'--t1').trim()}
+  const K=skyCanvas(),sc=K.W/innerWidth;
   const avg=r=>{const x0=Math.max(0,Math.floor(r.left*sc)),y0=Math.max(0,Math.floor(r.top*sc)),w=Math.max(1,Math.min(K.W-x0,Math.ceil(r.width*sc))),h=Math.max(1,Math.min(K.H-y0,Math.ceil(r.height*sc)));
     const d=K.x.getImageData(x0,y0,w,h).data;let m=[0,0,0],n=0;for(let i=0;i<d.length;i+=4){m[0]+=d[i];m[1]+=d[i+1];m[2]+=d[i+2];n++}return m.map(v=>v/n)};
   const at=y=>avg({left:0,top:y-2,width:innerWidth,height:4});
   const Lsky=Lof(Yof(at(innerHeight*.5)));document.documentElement.style.setProperty('--sha',Lsky>55?'.42':Lsky>30?'.5':'.6');
   const out=[];
-  document.querySelectorAll('main>section.g').forEach(c=>{if(!c.offsetParent)return;const r=c.getBoundingClientRect(),B=avg(r);
+  document.querySelectorAll('main>section.g').forEach(c=>{if(!c.offsetParent||(mv0&&c.id==='tmo'))return;const r=c.getBoundingClientRect(),B=avg(r);
     /* the card's own colour: its background, or the layer that covers it (stack card, news cover or photo) */
     let src=c;const big=[...c.querySelectorAll('.stc.on,.stc,#nwbg i.on')].find(e=>e.offsetWidth>=c.offsetWidth*.8&&e.offsetHeight>=c.offsetHeight*.8);
     let cs=getComputedStyle(big||c),cols=pcol(cs.backgroundImage).concat(pcol(cs.backgroundColor)).filter(x=>x[3]>0);
@@ -173,7 +175,7 @@ function wxKept(){const p=KEEP.get('stop',30*864e5);if(!stopPos&&p&&p.v.code===c
   const k=KEEP.get('wx',6*36e5);if(!k||IS.W||!k.v.W||k.v.at!==WXL().lat+','+WXL().lon)return;IS.W=k.v.W;WX=k.v.WX||WX;SRC.weather.ok=k.t;const sk=WX.sk;if(sk){$('wx').style.setProperty('--c1',sk[0]);$('wx').style.setProperty('--c2',sk[1])}paint('wx')}
 async function weather(){
   try{
-    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+WXL().lat+'&longitude='+WXL().lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,cloud_cover,is_day&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,apparent_temperature,is_day,uv_index,pressure_msl,cloud_cover&daily=sunrise,weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max,wind_speed_10m_max&minutely_15=precipitation&forecast_minutely_15=16&timezone=Pacific%2FAuckland&forecast_days=6&wind_speed_unit=kmh');
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+WXL().lat+'&longitude='+WXL().lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,cloud_cover,is_day&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,apparent_temperature,is_day,uv_index,pressure_msl,cloud_cover&daily=sunrise,weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max,wind_speed_10m_max&minutely_15=precipitation&forecast_minutely_15=16&timezone=Pacific%2FAuckland&forecast_days=8&wind_speed_unit=kmh');
     if(!r.ok)throw new Error(r.status);
     const j=await r.json(),c=j.current,k=kindNow(c,j.minutely_15),h=j.hourly,d=j.daily,wy=windy(c);
     WX={kind:k,code:c.weather_code,day:c.is_day};
@@ -185,6 +187,7 @@ async function weather(){
     const TM={wd:d.wind_speed_10m_max?Math.round(d.wind_speed_10m_max[1]||0):0,sr:d.sunrise&&d.sunrise[1]?d.sunrise[1].slice(11,16):null,uv:d.uv_index_max?Math.round(d.uv_index_max[1]||0):null,pm,k:tk,hi:Math.round(d.temperature_2m_max[1]),lo:Math.round(d.temperature_2m_min[1]),txt:rh!=null?'Rain from '+((rh%12||12)+(rh<12?'am':'pm')):pm>=30?'Chance of rain · '+pm+'%':LAB[tk]};
     const DD=d.time.map(dt=>{const Q=h.time.map((t,q)=>q).filter(q=>h.time[q].startsWith(dt)&&+h.time[q].slice(11,13)>=9&&+h.time[q].slice(11,13)<=16),av=a=>a&&Q.length?Q.reduce((s2,q)=>s2+(a[q]||0),0)/Q.length:0;
       return{d:dt,p:Q.length?Math.max(...Q.map(q=>h.precipitation_probability[q]||0)):100,hu:Math.round(av(h.relative_humidity_2m)),w:Math.round(av(h.wind_speed_10m)),cc:Math.round(av(h.cloud_cover)),
+        ev:h.time.map((t,q)=>q).filter(q=>h.time[q].startsWith(dt)&&+h.time[q].slice(11,13)>=16&&+h.time[q].slice(11,13)<=20).map(q=>({hr:+h.time[q].slice(11,13),p:h.precipitation_probability[q]||0,hu:h.relative_humidity_2m?h.relative_humidity_2m[q]||60:60})),   /* after work, for the washing week (js/plan.js) */
         hr:Q.concat(Q.length?[Q[Q.length-1]+1]:[]).filter(q=>q<h.time.length).map(q=>({hr:+h.time[q].slice(11,13),p:h.precipitation_probability[q]||0,hu:h.relative_humidity_2m?h.relative_humidity_2m[q]||0:60}))}});
     const had=IS.W;IS.W={dd:DD,kind:k,day:c.is_day,t:Math.round(c.temperature_2m),fl:Math.round(c.apparent_temperature),hi:Math.round(d.temperature_2m_max[0]),lo:Math.round(d.temperature_2m_min[0]),lab:wy?(k==='rain'||k==='storm'||k==='snow'?LAB[k]+' and wind':'Windy'):(k==='sun'&&!c.is_day)?'Clear night':LAB[k],wy,gust:Math.round(c.wind_gusts_10m||0),hum:c.relative_humidity_2m,wind:Math.round(c.wind_speed_10m),deg:c.wind_direction_10m,dir:DIRS[Math.round(c.wind_direction_10m/22.5)%16],
       h:idx.map(n=>{const hr=+h.time[n].slice(11,13);return{l:(hr%12||12)+(hr<12?'am':'pm'),k:kind(h.weather_code[n]),d:h.is_day[n],t:Math.round(h.temperature_2m[n]),p:h.precipitation_probability[n]||0}}),d:dd,gmin,gsp:Math.max(1,gmax-gmin),uv:h.uv_index?Math.round(h.uv_index[Math.max(0,i-1)]):null,uvMax:d.uv_index_max?Math.round(d.uv_index_max[0]):null,pr:h.pressure_msl?Math.round(h.pressure_msl[Math.max(0,i-1)]):null,cc:h.cloud_cover?Math.round(h.cloud_cover[Math.max(0,i-1)]):null,pd:h.pressure_msl?h.pressure_msl[Math.max(0,i-1)]-h.pressure_msl[Math.max(0,i-4)]:0,tm:TM,m15:j.minutely_15&&j.minutely_15.time?j.minutely_15.time.map((t,q)=>({t:akTs(t),mm:+j.minutely_15.precipitation[q]||0})):null,

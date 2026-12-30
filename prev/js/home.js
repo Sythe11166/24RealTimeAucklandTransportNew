@@ -202,11 +202,11 @@ function stTx(a,b){RT.tmo.dir=a&&b&&a.t==='sp'&&b.t!=='sp'?-1:1;   /* music come
   if(a.t==='rte')return a.s===b.s?'':'board';                       /* the next alert: the words turn like a departure board */
   if(a.t==='sp')return a.id===b.id?'':'song';return ''}
 /* a new page is measured once, before it moves */
-function stFit(it){if(it.t==='yt')ytFit();else if(it.t==='rte')rteFit();else if(it.t==='sp')spdFit();else if(it.t==='hol'||it.t==='cal'||it.t==='mail')stxFit();else if(it.t==='wsh'||it.t==='clash'||it.t==='tom'||it.t==='care')smFit()}
+function stFit(it){if(it.t==='yt')ytFit();else if(it.t==='rte')rteFit();else if(it.t==='sp')spdFit();else if(it.t==='hol'||it.t==='lve'||it.t==='wash'||it.t==='cal'||it.t==='mail')stxFit();else if(it.t==='wsh'||it.t==='clash'||it.t==='tom'||it.t==='care')smFit()}
 function stPrep(it){if(!it||it.t!=='yt')return true;const v=ytBy(it.id);return !v||(picReady(v.av),picReady(v.th))}
 /* ---------- Smart stack: the slot under the bus card ----------
    Music that's playing (Spotify, any device) comes first. In the morning commute the bus card takes the slot.
-   Otherwise it shows whichever card is useful right now: bin night, washing weather (Thursday to Sunday), a new video.
+   Otherwise it shows whichever card is useful right now: bin night, washing weather (Thursday to Sunday, or the whole week round a wet weekend), a new video.
    Nothing useful: the bus card takes the slot. */
 const STK={on:''};
 function stItems(){const m=$('app'),dp=m&&m.dataset.dp,X=typeof stX==='function'?stX():{};
@@ -222,7 +222,7 @@ function stItems(){const m=$('app'),dp=m&&m.dataset.dp,X=typeof stX==='function'
   const ca=careInfo();if(ca)it.push({t:'care',s:JSON.stringify(ca)});   /* something only you can fix (care.js) */
   /* new videos: one page per video (the newest three this week), so the stack really pages through them */
   /* Day off (14 days or less), Up next, Inbox: each only while it has something to say (stackx.js) */
-  if(X.hol)it.push(X.hol);if(X.cal&&!X.calSoon)it.push(X.cal);if(X.mail)it.push(X.mail);
+  if(X.hol)it.push(X.hol);if(X.lve)it.push(X.lve);if(X.cal&&!X.calSoon)it.push(X.cal);if(X.mail)it.push(X.mail);
   /* YouTube gets ONE slot a round, like every other widget (owner, 20 Dec 2026: it once held the stack most of the time) */
   if(pgOn('tmo','yt'))ytSlot().forEach(v=>it.push({t:'yt',id:v.id,ch:v.ch,s:v.t+'|'+(Date.now()-v.ts<6*36e5?1:0)}));
   return it}
@@ -246,7 +246,7 @@ function tmRender(){const m=$('app');if(!m||!$('tb'))return;const it=stItems(),k
 const tmRenderTx=()=>{const was=$('app').dataset.st||'';const k=stItems().map(x=>x.t).join(',');if(!!was!==!!k)layoutTx(tmRender);else tmRender()};
 function stPage(it){const s=$('tmo');s.dataset.pg=it.t;delete s.dataset.split;
   return it.t==='sp'?spPage():it.t==='bin'?binPage(binInfo()):it.t==='wash'?washPage(washInfo()):it.t==='rte'?rtePage(JSON.parse(it.s||'null')):it.t==='yt'?ytPage(ytBy(it.id)):
-    it.t==='hol'?holPage(holInfo()):it.t==='cal'?calPage(calInfo()):it.t==='mail'?mailPage(mailInfo()):it.t==='wsh'?wshPage(wshInfo()):it.t==='clash'?clashPage(clashInfo()):it.t==='tom'?tomPage(tomInfo()):it.t==='care'?carePage(careInfo()):''}
+    it.t==='hol'?holPage(holInfo()):it.t==='lve'?lvPage(lvInfo()):it.t==='cal'?calPage(calInfo()):it.t==='mail'?mailPage(mailInfo()):it.t==='wsh'?wshPage(wshInfo()):it.t==='clash'?clashPage(clashInfo()):it.t==='tom'?tomPage(tomInfo()):it.t==='care'?carePage(careInfo()):''}
 const stBg=(a,b)=>{const s=$('tmo');s.style.setProperty('--t1',a);s.style.setProperty('--t2',b)};
 const nowDow=()=>new Date(F5.format(new Date())+'T12:00:00Z').getUTCDay();
 
@@ -392,10 +392,11 @@ function binPage(b){if(!b)return '';
 const washScore=x=>Math.max(0,Math.min(100,Math.round(100-1.1*x.p-Math.max(0,x.hu-60)*1.6-Math.max(0,x.cc-50)*.35+Math.min(x.w,25)*.6-Math.max(0,x.w-40)*1.5)));
 const washLab=s2=>s2>=75?['Great drying','great']:s2>=55?['Good drying','good']:s2>=35?['Slow drying','slow']:['Not a washing day','poor'];
 const windW=w=>w<8?'still':w<20?'light breeze':w<35?'breezy':'windy';
-function washInfo(){const W=IS.W;if(!W||!W.dd)return null;const dow=nowDow(),m=nowMin();
-  if(!((dow===4&&m>=900)||dow===5||dow===6||(dow===0&&m<960)))return null;
+function washInfo(){const W=IS.W;if(!W||!W.dd)return null;const dow=nowDow(),m=nowMin(),wk=washWeek();if(wk)return wk;   /* a wet weekend: the whole week instead (plan.js) */
+  const hd=dow>0&&dow<6&&homeDay()&&m<960;   /* a public holiday or leave is a washing day like any other */
+  if(!hd&&!((dow===4&&m>=900)||dow===5||dow===6||(dow===0&&m<960)))return null;
   const day=k=>W.dd.find(x=>x.d===dsNow(k)),nm=dt=>new Date(dt+'T12:00:00Z').toLocaleDateString('en-NZ',{timeZone:'UTC',weekday:'long'});
-  if(dow===4||dow===5){const L=(dow===4?[2,3]:[1,2]).map(day).filter(Boolean).map(x=>({n:nm(x.d),s:washScore(x),w:windW(x.w),p:x.p,hu:x.hu}));if(!L.length)return null;
+  if(!hd&&(dow===4||dow===5)){const L=(dow===4?[2,3]:[1,2]).map(day).filter(Boolean).map(x=>({n:nm(x.d),s:washScore(x),w:windW(x.w),p:x.p,hu:x.hu}));if(!L.length)return null;
     const best=L.reduce((a,c)=>c.s>a.s?c:a,L[0]);return{mode:'wk',L,best}}
   const t=day(0);if(!t)return null;const sc=washScore(t),hrNow=Math.floor(m/60),H=t.hr.filter(x=>x.hr>=8&&x.hr<=17);
   const dry=x=>x.p<25&&x.hu<82;let until=null;const fut=H.filter(x=>x.hr>=hrNow);
@@ -403,7 +404,7 @@ function washInfo(){const W=IS.W;if(!W||!W.dd)return null;const dow=nowDow(),m=n
   if(m>=960)return null;return{mode:'day',s:sc,w:windW(t.w),ws:t.w,hu:t.hu,until,H:H.map(x=>({hr:x.hr,q:dry(x)?(x.hu<65?2:1):0})),hrNow}}
 const WSGO='<button type="button" class="wsgo" data-wsh="start">Start a load</button>';   /* the washing timer (smart.js) */
 const teeSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.6 3.2 4 5.4a1 1 0 0 0-.5 1.2l1 3a1 1 0 0 0 1.3.6l1.2-.5V19a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 17 19v-9.3l1.2.5a1 1 0 0 0 1.3-.6l1-3a1 1 0 0 0-.5-1.2l-4.6-2.2a3.6 3.6 0 0 1-6.8 0z"/></svg>';
-function washPage(w){if(!w)return '';const sc=w.mode==='wk'?w.best.s:w.s,lb=washLab(sc);
+function washPage(w){if(!w)return '';if(w.d7)return washWkPage(w);const sc=w.mode==='wk'?w.best.s:w.s,lb=washLab(sc);
   const P={great:['#121a33','#1d2a52'],good:['#2f86d8','#58b4f0'],slow:['#5d6f85','#8597ad'],poor:['#2a3445','#46546a']}[lb[1]];   /* great: the same warm orange, deeper and softer so it sits with the page instead of glaring */stBg(P[0]+'f4',P[1]+'e6');
   if(w.mode==='wk'){const L=w.L;
     return '<div class="stc wash '+lb[1]+'"><div class="sth">'+teeSvg+'Washing this weekend'+WSGO+'</div><div class="stm"><div><div class="stb">'+(w.best.s>=55?esc(w.best.n):'Indoors')+'</div><div class="sts">'+(w.best.s>=55?lb[0]+' · '+w.best.w:'No good drying days')+'</div></div>'+

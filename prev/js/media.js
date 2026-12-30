@@ -58,6 +58,7 @@ function spTick(){const n=SP.now,s=$('tmo');if(!n||!s||s.dataset.pg!=='sp')retur
 /* the logo is Spotify's own file (icons/spotify.png); until it's added, a plain note shows instead */
 (()=>{const i=new Image();i.onload=()=>document.body.classList.add('spok');i.src='icons/spotify.png'})();
 function niteRender(){
+  if(DM.on)safe('Night rain',nrStart);   /* new weather: heavier or lighter, and the wind */
   $('nite').style.setProperty('--nb',Math.max(.15,Math.min(1,(+LS.g('nbr','50')||50)/100)));
   const p=aklParts();$('nth').textContent=p.hour;$('ntn').textContent=p.minute;$('nap').textContent=p.dayPeriod||'';$('nid').textContent=FND.format(new Date());
   const w=IS.W;if(!w){$('niw').innerHTML='';$('nih').innerHTML='';return}
@@ -74,13 +75,12 @@ function niteSky(){
   const w=IS.W,k=w?w.kind:'sun',night=true,rm=LS.g('nrain','wx'),sig=k+(night?'n':'d')+rm+(w?WX.code:0);if(sig===DM.sig)return;DM.sig=sig;
   const sk=$('nsky');sk.className='nsky'+(night&&NSTAR[k]?' st':'')+(k==='fog'?' fg':'')+(k==='cloud'||k==='part'||k==='rain'||k==='storm'||k==='snow'?' cl':'');
   const f=fxFor(w?WX.code:0),n=Math.max(10,Math.min(34,Math.round(f[1]/9)));let h='';
-  /* rain: two tiled layers (near + far) moving at 24 fps - denser than single drops for far less work.
-     Heavier rain = stronger and faster; "Always" shows a steady medium rain on dry nights. */
+  /* rain: js/rain.js */
   const wet=f[0]==='rain'||f[0]==='storm',showRain=rm==='on'||(rm==='wx'&&wet);
-  if(showRain){const lv=wet?Math.min(1,Math.max(.45,f[1]/300)):.6;h+='<div class="nrain" style="--rl:'+lv.toFixed(2)+'"><i class="nrl f"></i><i class="nrl n"></i></div>'}
+  if(showRain)h+='<div class="nrain" id="nrw"></div>';
   else if(f[0]==='snow')for(let i=0;i<Math.round(n*.8);i++)h+='<i class="ns" style="left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+(9+Math.random()*7).toFixed(1)+'s;animation-delay:-'+(Math.random()*12).toFixed(1)+'s"></i>';
   if(f[0]==='storm')h+='<i class="nfl"></i>';
-  $('nfx').innerHTML=h;
+  $('nfx').innerHTML=h;safe('Night rain',nrStart);
   $('nmoon').innerHTML=night&&(k==='sun'||k==='part')?G.moon(moonInfo().f):'';
 }
 function setDim(v){
@@ -94,7 +94,7 @@ function setDim(v){
     else ilRefreshAll();
     setDim.t=setTimeout(()=>{if(!DM.on)$('nite').classList.remove('away')},wake?900:1700);   /* it keeps its own colours until it has gone (it used to flash black) */
     later(buses,300);later(()=>stocks(),1000);later(()=>{ytLoad();gbLoad()},1400);later(valData,1800);later(news,2600)}   /* the answers land once the cards are still */
-  fxStart();safe('Rain sound',rsSync);
+  fxStart();if(v)NR.why='';safe('Night rain',v?nrStart:nrStop);safe('Rain sound',rsSync);   /* a slow night doesn't decide the next one */
 }
 /* ---------- rain sound: real recordings (data/rain-<type>.m4a, public domain) looped without gaps through Web Audio.
    It's decoded once, then played through one filter and one volume control, which is very little work for the iPad.
@@ -115,12 +115,12 @@ function dmSave(){try{LS.s('nightT',JSON.stringify({n0:DM.n0||0,end:DM.end||0,f:
   if(night&&o.n0&&now-o.n0<12*36e5){DM.n0=o.n0;DM.end=o.end||0;RS.force=o.f||null}else if(!night)LS.s('nightT','')
   if(o.fz>now)DM.force=o.fz}catch(e){}})();
 const rsOver=()=>!!DM.n0&&Date.now()>=rsEndAt();
-function rsTimer(){clearTimeout(DM.rz);const left=rsEndAt()-Date.now();$('nfx').classList.toggle('nrz',!!DM.n0&&left<=0);if(DM.n0&&left>0)DM.rz=setTimeout(()=>{$('nfx').classList.add('nrz');safe('Rain sound',rsSync)},Math.min(left,2147e6))}
+function rsTimer(){clearTimeout(DM.rz);const left=rsEndAt()-Date.now();const all=LS.g('nrAll','1')==='1';$('nfx').classList.toggle('nrz',!all&&!!DM.n0&&left<=0);safe('Night rain',nrStart);if(DM.n0&&left>0)DM.rz=setTimeout(()=>{if(LS.g('nrAll','1')!=='1')$('nfx').classList.add('nrz');safe('Rain sound',rsSync)},Math.min(left,2147e6))}
 /* the four rain sounds (all made from the same public-domain recording, equally loud, bass and sharp peaks taken out for a shared flat) */
 const RST={outside:'Outside',muffled:'Muffled',roof:'Tin roof',steady:'Steady'};const rsType=()=>RST[LS.g('rstype','outside')]?LS.g('rstype','outside'):'outside';
 function rsWant(){
   if(RS.force==='off')return 0;
-  if(rsOver())return 0;                              /* the same sleep timer as the picture */
+  if(rsOver())return 0;                              /* the sleep timer (the picture carries on all night unless Settings says otherwise) */
   const m=LS.g('rsnd','wx'),a=LS.g('dimOn','22:00'),b=LS.g('dimOff','05:30');
   if(RS.force!=='on'&&(m==='off'||!a||!b||!inWin(a,b)))return 0;
   if(RS.force==='on'){const f=fxFor(IS.W?WX.code:0);return f[0]==='rain'||f[0]==='storm'?Math.min(1,Math.max(.4,f[1]/300)):.55}
@@ -229,7 +229,7 @@ $('bus').addEventListener('click',()=>{if($('bus').classList.contains('quiet')){
    Home day: "I'm home today" (sick day) or a weekday up to "On leave until". No away screen, no commute layout, no morning bus lead.
    Away: weekdays from the end of the commute until "Back home at", the screen dims to a quiet clock (the night screen in day colours).
    It uses the night screen's machinery, so data loops slow down the same way and a tap brings the widgets back for 45 s. */
-const homeDay=()=>{const d=F5.format(new Date()),t=LS.g('leaveTo','');return LS.g('homeDay','')===d||(!!t&&d<=t)||isHoliday(d)};   /* sick day, leave, or a public holiday */
+const homeDay=()=>{const d=F5.format(new Date());return LS.g('homeDay','')===d||onLeave(d)||isHoliday(d)};   /* sick day, leave, or a public holiday */
 function awayNow(){if(LS.g('away','1')!=='1'||homeDay()||RS.src)return false;const dow=nowDow();if(dow<1||dow>5)return false;
   return inWin(LS.g('cmOff','09:00'),LS.g('awayEnd','16:30'))}
 function dimCalc(){
