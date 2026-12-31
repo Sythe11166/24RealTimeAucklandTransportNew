@@ -216,6 +216,8 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 - Not fixed: new evening videos arrive late. YouTube's official Data API is free but needs a key from the owner: offered.
 ## ISS-121 · Changes took too long and still let faults through (owner, 31 Dec 2026)
 - Small set for every change (1 minute), the whole set nightly on GitHub, a "Something's wrong" report from the real iPad, handbook from 77,000 characters to under 9,000.
+## ISS-122 · The smart stack froze: "x.ds" (his report, fixed 31 Dec 2026)
+- The washing week named a dry day off when only a weekend evening was dry, and there was none to name. One card's crash also stopped the rest; now a broken card is left out. Long bus destinations fall back to "City Centre". Copy report hides the stop, email and events too.
 ## RISK-1 · The data loop runs all day on GitHub's free machines (open, owner to decide)
 - GitHub's terms rule out use whose burden is out of proportion to its benefit. The loop mostly sleeps, and nothing has been flagged. If it ever is, "Needs you" says the loop stopped. Lighter option: run only every 15 minutes, and non-stop only while a match is live.
 ## RISK-2 · cheerio's parser can be slowed by a hostile page (open, contained)
