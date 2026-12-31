@@ -39,6 +39,9 @@ async def main():
     want('with the start button',await js("()=>/data-wsh=\"start\"/.test(washPage(washInfo()))"),True)
     await at('2027-01-18 17:30',[B,B,B,B,B,B,B,B],1);want('the forecast turned: nothing',await W(),None)
     await at('2027-01-14 17:00',[B,B,B,B,E,B,B,B]);want('one dry evening',await W(),['Wash Monday night','Wet weekend. Dry that evening','Wash Mon night','Dry that evening'])
+    # his iPad, 31 December 2026 9:49pm: the drier weekend day was only good in the evening, and the whole stack stopped
+    await at('2026-12-31 21:49',[B,B,E,B,B,B,B,B]);want('only a weekend evening is dry',await js("()=>{try{const w=washInfo();return w&&w.h}catch(e){return 'CRASH '+e.message}}"),lambda g:g and 'CRASH' not in g and 'undefined' not in g)
+    want('one broken card leaves the others',await js("()=>{const r=SAYS.find(r=>r.t==='wash'),a=r.at;r.at=()=>{throw new Error('x')};try{return stItems().length}catch(e){return 'CRASH'}finally{r.at=a}}"),lambda g:g!='CRASH')
     # the real one from the ideas page: 30 December 2026, New Year's Day Friday, Monday off
     R=[[55,75,55],[40,70,40],[35,70,35],[75,80,75],[20,55,20],[20,55,20],[15,55,15],[20,55,20]]
     await at('2026-12-30 21:00',R);want('the real New Year week',await W(),['Skip Saturday','Sunday or Monday, both days off','Skip Saturday','Sunday is drier'])

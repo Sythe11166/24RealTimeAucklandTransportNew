@@ -37,7 +37,7 @@ function nowLeads(k){const f={bus:!nowNoBus(k)&&!!cfg().at,fav:VAL.liveAll.some(
   SAYS.forEach(r=>{if(r.lv===3&&!L.some(x=>x[0]===r.card)&&r.on(k,f))L.push([r.card,r.why])});return L}
 
 /* the stack's pages in order. Music keeps the front, with only what is worth sitting beside it; the commute has no stack */
-function stItems(){const X=stX(),R=SAYS.filter(r=>r.t),all=L=>L.flatMap(r=>r.at(X)||[]);
+function stItems(){const X=stX(),R=SAYS.filter(r=>r.t),all=L=>L.flatMap(r=>safe('Card '+r.t,()=>r.at(X))||[]);   /* a card that breaks is left out and logged; the others carry on */
   if(SP.now&&pgOn('tmo','sp'))return[{t:'sp',id:SP.now.id,s:SP.now.id+'|'+SP.now.sh+SP.now.rp+SP.now.dev},...all(R.filter(r=>r.music&&r.music(X)))];
   return $('app').dataset.dp==='am'?[]:all(R)}
 

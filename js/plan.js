@@ -40,9 +40,9 @@ function washWeek(){const S=washSlots();if(S.length<3)return null;const dow=nowD
   const pk=LS.g('washPk','').split('|');if(pk[0]===t.ds&&!t.off&&m>=hb&&m<1320){const x=S.find(y=>y.ds===pk[1]);if(x&&x.s>=WASHOK&&(x.how==='am'&&x.k===1||x.k===0))return card(x,washSay(x,false))}
   if(!((dow===3&&m>=hb)||dow===4||dow===5))return null;if(m>=1320)return null;
   const sat=S.find(x=>x.k===6-dow),sun=S.find(x=>x.k===7-dow);if(!sat||!sun||sat.s>=35&&sun.s>=35&&Math.max(sat.s,sun.s)>=WASHOK)return null;
-  if(Math.max(sat.s,sun.s)>=WASHOK){   /* one of them is fine: say which to skip, and the days off that aren't wet */
+  if(Math.max(sat.s,sun.s)>=WASHOK){   /* one of them is fine (only its evening = no whole day off to name, so it goes on to the best slot below): say which to skip, and the days off that aren't wet */
     const skip=sat.s<sun.s?sat:sun,G=S.filter(x=>x.k&&x.off&&x.how==='day'&&x.s>=WASHOK&&x.k<=sun.k+2).sort((a,b)=>b.s-a.s||a.k-b.k).slice(0,2).sort((a,b)=>a.k-b.k),n=x=>washDay(9,x.ds),x=best(G);
-    return card(x,{h:'Skip '+n(skip),hs:'Skip '+n(skip),b:G.length>1?n(G[0])+' or '+n(G[1])+', both days off':n(G[0])+' is drier',bs:n(x)+' is drier'})}
+    if(x)return card(x,{h:'Skip '+n(skip),hs:'Skip '+n(skip),b:G.length>1?n(G[0])+' or '+n(G[1])+', both days off':n(G[0])+' is drier',bs:n(x)+' is drier'})}
   const x=best(good);if(x)return card(x,washSay(x,true));
   return card(null,{h:'Dry it indoors',hs:'Dry it indoors',b:'No good drying day this week',bs:'No good day this week'})}
 function washWkPage(w){stBg('#fffffffa','#f1f3f6fa');

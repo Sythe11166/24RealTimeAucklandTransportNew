@@ -159,7 +159,9 @@ function svFit(){document.querySelectorAll('#bl .svi').forEach(v=>{v.classList.r
   const fits=()=>{const r=v.getBoundingClientRect(),cs=getComputedStyle(v),pb=parseFloat(cs.paddingBottom)||0,pr=parseFloat(cs.paddingRight)||0;return [...v.querySelectorAll('.sv1,.pls>*:not(.gone),.mn2,.saw,.hs')].every(/* the pills, not the see-through padding round them: that alone was 0.2 px too low and hid the line on some draws (28 Dec 2026) */e=>{const q=e.getBoundingClientRect();return !q.height||(q.bottom<=r.bottom-pb*.6+.5&&q.right<=r.right-pr*.5+.5)})};
   const wrapped=()=>P.some(p=>p.offsetTop>P[0].offsetTop+2||p.getBoundingClientRect().right>pls.getBoundingClientRect().right+1);
   const prune=()=>{if(!P.length)return;pls.classList.remove('short');if(wrapped())pls.classList.add('short');const top=P[0].offsetTop;   /* first the scheduled time goes, then whole pills from the end */for(let i=P.length-1;i>0;i--)if(P[i].offsetTop>top+2||P[i].getBoundingClientRect().right>pls.getBoundingClientRect().right+1)P[i].classList.add('gone')};
-  prune();if(fits())return;v.classList.add('h1');prune();let k=1;while(!fits()&&k>.62){k-=.05;v.style.setProperty('--k',k.toFixed(2));P.forEach(p=>p.classList.remove('gone'));prune()}
+  /* a destination too long for its lines says only where it goes ("City Centre") rather than being cut */
+  const hs=v.querySelector('.hs'),n0=hs&&hs.firstChild,cut=()=>hs.scrollHeight>hs.clientHeight+2||hs.scrollWidth>hs.clientWidth+1,name=()=>{if(n0&&hs.dataset.s&&hs.offsetParent&&cut())n0.textContent=hs.dataset.s};
+  prune();if(fits()){name();return}v.classList.add('h1');prune();let k=1;while(!fits()&&k>.62){k-=.05;v.style.setProperty('--k',k.toFixed(2));P.forEach(p=>p.classList.remove('gone'));prune()}name();
   /* last resorts, in order: pills go one at a time from the end (seats, then late, then the disruption dot), then the "stops away" line; only then is it an error */
   for(let i=P.length-1;i>=0&&!fits();i--)P[i].classList.add('gone');if(!fits()){const sw=v.querySelector('.saw');if(sw)sw.classList.add('gone')}
   if(!fits())logErr('Bus card','a row still overflows at '+v.clientWidth+'×'+v.clientHeight)})}

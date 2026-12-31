@@ -10,5 +10,7 @@ function wrSnap(){const seen=e=>e&&e.offsetParent!==null&&getComputedStyle(e).vi
     '\nstack '+RT.tmo.items.map((x,i)=>i===RT.tmo.i?'['+x.t+']':x.t).join(' ')+(SAY.last?', last forward '+SAY.last.t+' '+stAgo(SAY.last.at):'')+(SAY.wait?', one waits: '+SAY.wait:'')+
     '\n\nLast page changes\n'+SEEN.map(x=>fmtS(x.t)+' '+x.k+' '+x.p).join('\n')}
 const fmtS=t=>new Date(t).toLocaleTimeString('en-NZ',{timeZone:TZ,hour12:false});
+/* Copy report in Diagnostics hides the same things */
+const stRep0=stReport;stReport=()=>wrHide(stRep0());
 $('wrgo').onclick=()=>{const b=$('wrgo'),say=t=>{b.textContent=t;setTimeout(()=>{b.textContent='Something’s wrong'},4000)};
   try{navigator.clipboard.writeText(wrHide(WR.snap+'\n\n'+stReport())).then(()=>say('Copied. Paste it to Claude'),()=>say('Copying isn’t allowed here'))}catch(e){say('Copying isn’t allowed here')}};
