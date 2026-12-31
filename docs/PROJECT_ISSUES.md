@@ -214,6 +214,8 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 - The loop was fine. YouTube refuses its feeds (503) to our reader for hours: runs sampled over 28 to 31 Dec were refused from about 5pm to 9pm NZ each day and answered the rest of the time. Other projects report the same since October.
 - The page put any failing feed under the loop's name and raised it after an hour. Now it carries the feed's own name, and videos wait a day (they are good for a week). Diagnostics still says "No answer since".
 - Not fixed: new evening videos arrive late. YouTube's official Data API is free but needs a key from the owner: offered.
+## ISS-121 · Changes took too long and still let faults through (owner, 31 Dec 2026)
+- Small set for every change (1 minute), the whole set nightly on GitHub, a "Something's wrong" report from the real iPad, handbook from 77,000 characters to under 9,000.
 ## RISK-1 · The data loop runs all day on GitHub's free machines (open, owner to decide)
 - GitHub's terms rule out use whose burden is out of proportion to its benefit. The loop mostly sleeps, and nothing has been flagged. If it ever is, "Needs you" says the loop stopped. Lighter option: run only every 15 minutes, and non-stop only while a match is live.
 ## RISK-2 · cheerio's parser can be slowed by a hostile page (open, contained)

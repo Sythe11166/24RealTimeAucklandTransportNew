@@ -1,5 +1,6 @@
 """Every check with one command (24 Dec 2026).
-  python3 run.py            the quick set: what a change must pass before it is merged (GitHub runs it on every pull request too)
+  python3 run.py small      a few minutes: what every change must pass (GitHub runs it on each pull request). Add the checks for what you touched
+  python3 run.py            everything but the slowest; GitHub runs it every night
   python3 run.py full       everything, including the screenshots, the 24-hour soak and the whole year
   python3 run.py smart csp  just these
 Each check says yes or no by itself; a check that only prints or takes pictures doesn't belong here. JOBS=n at once (default 2).
@@ -19,7 +20,7 @@ Q={  # name: (command, what its output must contain, extra environment)
  'year':(PY+['tests/tools/year.py'],ok('year'),{'QUICK':'1'}),'focus':(PY+['tests/tools/focus.py'],ok('focus'),{'ONLYW':'1'}),
  'guard':(PY+['tests/tools/guard.py'],r'checks \d+ failures 0\b',{}),'net_watch':(PY+['tests/tools/net_watch.py'],ok('net watch'),{}),
  'offline':(PY+['tests/tools/offline.py'],ok('offline'),{})}
-for n in 'truth say stopswap newsteam general plan rain facts bo1 smart boot wake stackx stackmove motion sounds stale qol night routes vfuzz vpages selftest'.split():Q[n]=(PY+['tests/tools/%s.py'%n],ok(n),{})
+for n in 'truth say wrong stopswap newsteam general plan rain facts bo1 smart boot wake stackx stackmove motion sounds stale qol night routes vfuzz vpages selftest'.split():Q[n]=(PY+['tests/tools/%s.py'%n],ok(n),{})
 FULL={**Q,'year':(Q['year'][0],Q['year'][1],{}),'focus':(Q['focus'][0],Q['focus'][1],{}),'shots':(PY+['tests/tools/shots.py'],r'\b0 changed 0 new',{}),'soak':(PY+['tests/tools/soak.py'],r'page errors \[\]',{})}
 WK={'PYTHONPATH':H+'/webkit'} if os.environ.get('ENGINE')=='webkit' else {}
 # These have no pretend clock of their own (two pretend clocks at once disagree, so never add one that has). They used the real time, so what they saw (the night screen, the away screen, no bus tile) hung on
@@ -38,8 +39,9 @@ def run(names,S,jobs,**k):
       print(('pass ' if good else 'FAIL ')+n.ljust(10),'%4.0f s'%t,flush=True)
       if not good:bad.append(n);print('\n'.join('     '+x[:260] for x in s.strip().split('\n')[-12:]),flush=True)
   return bad
+SMALL='syntax unused secrets err csp xss bus facts say wrong stopswap qol'.split()
 if __name__=='__main__':
-  a=sys.argv[1:]
+  a=[y for x in sys.argv[1:] for y in (SMALL if x=='small' else [x])]
   if a[:1]==['hours']:
     bad=[]
     for w in ('2027-01-06 03:00','2027-01-06 07:40','2027-01-06 17:20','2027-01-06 23:20','2027-01-09 10:00'):

@@ -1,8 +1,10 @@
 name: Checks
-# Every pull request runs the quick set of checks (tests/tools/run.py) before it can be trusted. It can only read the code: no keys, no
+# Every pull request runs a few minutes of checks; the whole set runs every night at 3am or so NZ time (owner, 31 Dec 2026). It can only read the code: no keys, no
 # write access, and nothing it does reaches the page.
 on:
   pull_request:
+  schedule:
+    - cron: '10 14 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +14,7 @@ concurrency:
 jobs:
   quick:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -24,12 +26,17 @@ jobs:
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
       - run: pip install --break-system-packages playwright==1.63.0 pillow numpy
       - run: python3 -m playwright install --with-deps chromium
-      - run: python3 tests/tools/run.py
+      - run: python3 tests/tools/run.py small
+        if: github.event_name == 'pull_request'
+        env:
+          JOBS: 4
+      - run: python3 tests/tools/run.py && python3 tests/tools/run.py soak && python3 tests/tools/run.py hours && python3 tests/tools/mutate.py
+        if: github.event_name != 'pull_request'
         env:
           JOBS: 3
   webkit:   # the engine family Safari on the iPad uses
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,11 +48,12 @@ jobs:
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
       - run: pip install --break-system-packages playwright==1.63.0 pillow numpy
       - run: python3 -m playwright install --with-deps webkit
-      - run: python3 tests/tools/run.py err facts bus guard focus smart stackx year boot wake
+      - run: python3 tests/tools/run.py ${{ github.event_name == 'pull_request' && 'err facts bus boot' || 'err facts bus guard focus smart stackx year boot wake' }}
         env:
           JOBS: 3
           ENGINE: webkit
   mac:   # Apple's own graphics path (Metal), like the iPad's: the night rain is drawn by the graphics chip, which no Linux machine can stand in for
+    if: github.event_name != 'pull_request'
     runs-on: macos-latest
     continue-on-error: true   # a Mac can be slow to come free; it must never hold up a fix
     timeout-minutes: 20
