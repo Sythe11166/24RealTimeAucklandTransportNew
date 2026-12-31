@@ -14,7 +14,7 @@ M=[ # name, file, the right code, the bug, checks that ought to notice (first on
  ('rain stuck when the graphics go','js/rain.js',"NR.gl=null;NR.why='the iPad took the graphics back';nrSoft(NR.why)",'',['rain']),
  ('shade measured mid-change','js/sky.js','const mv0=RT.tmo&&RT.tmo.busy;','const mv0=0;',['plan']),
  ('holiday a day early','js/core.js','A(add(b,2),nb)}else if(D===0)','A(add(b,1),nb)}else if(D===0)',['year']),
- ('tomorrow is today','js/now.js','dsNow(nowMin()<120?0:1)','dsNow(0)',['year','smart']),
+ ('tomorrow is today','js/now.js',"dsNow(nowMin()<Math.max(120,Math.min(720,hm(LS.g('dimOff','05:30'))))?0:1)",'dsNow(0)',['year','smart']),
  ('days as 24 hours','js/core.js','dsNow=n=>dsAdd(F5.format(new Date()),n||0)','dsNow=n=>F5.format(new Date(Date.now()+(n||0)*864e5))',['year']),
  ('bins ignore holidays','js/home.js','isHoliday(x)&&!arr','!1&&!arr',['year']),
  ('html not escaped','js/core.js',"replace(/</g,'&lt;')","replace(/</g,'<')",['xss']),
@@ -36,6 +36,14 @@ M=[ # name, file, the right code, the bug, checks that ought to notice (first on
  ('hang washing out in the rain','js/smart.js','x.hr>=h&&x.p>=40','x.hr>=h&&x.p>=99',['smart']),
  ('a holiday is a work day','js/media.js','onLeave(d)||isHoliday(d)','onLeave(d)',['facts','year']),
  ('page change never ends','js/rotor.js','r.busy=0','r.busy=1',['stackmove']),
+ ('a stopped song still counts as playing','js/media.js','return n-SP.mv>(pos>0||!dur?25e3:dur+3e4)','return false',['music']),
+ ('night words dim again','css/glance.css','--nr:calc(.36 + var(--nb)*.64)','--nr:calc(var(--nb)*.64)',['night_read']),
+ ('sun times forget the clock change','js/sky.js',"if(sk!==sunK)","if(!sunK)",['truth']),
+ ('the bus back on Friday night','js/now.js',"[0,6].includes(dsDow(nowTomDate()))","[0,6].includes(dsDow(dsNow(1)))",['truth']),
+ ('a match stays live without data','js/valorant.js','n-VAL.upd>2*36e5','n-VAL.upd>9e9',['truth']),
+ ('a finished detour stays','js/transit.js','n-(ALR.ok||0)>36e5?[]:','',['truth']),
+ ("the old stop's bus tomorrow",'js/now.js',"  if(key!==netKey())return;   /* the stop was changed while AT answered */","  ",['truth','stopswap']),
+ ('Wall Street never closes for a holiday','js/transit.js','return off.includes(ds)?0:','return ',['truth']),
  ('a refused key is not noticed','js/transit.js',"careNote('at',r.status===401||r.status===403)","careNote('at',0)",['facts']),
 ]
 R=RUN.R

@@ -82,7 +82,7 @@ function tomInfo(){const m=nowMin();if(!(m>=1080||m<120))return null;const ds=no
   smClash(ds).forEach(x=>S.push({k:x.k==='rain'?'rain':x.k==='vg'?'vg':'cal',c:x.c,tm:x.tm,b:x.t,s:x.s}));
   if(work&&!said&&!S.some(x=>x.k==='rain')){const d0=smDay0(ds),lv=t?t.leave:hm(LS.g('cmOn','06:30')),hb=hm(LS.g('awayEnd','16:30')),a=smRain(d0+lv*6e4),b=smRain(d0+hb*6e4);
     if(a)S.push({k:'rain',b:'Rain when you leave',s:a.p+'% at '+hlab(a.hr)+', take a jacket'});else if(b)S.push({k:'rain',b:'Rain on the way home',s:b.p+'% at '+hlab(b.hr)+', take a jacket'})}
-  if(w&&w.tm&&m>=1080){const d=w.tm.hi-w.hi;if(Math.abs(d)>=5)S.push({k:'temp',keep:1,b:Math.abs(d)+'° '+(d>0?'warmer':'cooler'),s:'High of '+w.tm.hi+'°, '+w.hi+'° today'})}
+  if(dayW(ds)&&m>=1080){const d=dayW(ds).hi-w.hi;if(Math.abs(d)>=5)S.push({k:'temp',keep:1,b:Math.abs(d)+'° '+(d>0?'warmer':'cooler'),s:'High of '+dayW(ds).hi+'°, '+w.hi+'° today'})}
   const cg=aklOff(new Date(ds+'T00:00:00Z')),cw=aklOff(new Date(dsAdd(ds,-1)+'T00:00:00Z'));   /* the clocks change overnight */
   if(cg!==cw)S.push({k:'clock',b:'Clocks go '+(cg>cw?'forward':'back')+' tonight',s:cg>cw?'You lose an hour':'You get an extra hour'});
   const bi=pgOn('tmo','bin')&&!NOW.bins&&!SM.binCut&&binInfo(),L=bi&&bi.when==='tonight'?bi.L.filter(x=>x.out):[];

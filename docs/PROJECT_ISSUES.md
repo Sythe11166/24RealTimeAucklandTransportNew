@@ -191,6 +191,22 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 - `smart` ("small button Stop") and `guard` (a digit clipped mid-roll) each failed once on GitHub on 24 Dec and passed on a re-run, unexplained at the time. The button failure was made to happen on purpose by measuring 0.25 s into the change. Both now wait until nothing moves.
 ## ISS-113 · Four more checks depended on the hour (fixed 31 Dec 2026)
 - `bus` fails after 11pm (the Leave now tile is rightly the night-screen tile then) and stopped a release that night; `newsteam` also failed on weekday afternoons (away screen). Checks without a clock of their own now always run at the same pretend time; `run.py hours` looks for more.
+## ISS-114 · The Spotify card stayed in front with nothing playing (owner, fixed 31 Dec 2026)
+- The card only left when Spotify said "stopped". It often doesn't: a PC that sleeps mid-song is still "playing" with the song standing still, and a refused (429), failed (500), signed-out or Wi-Fi-less answer said nothing, so the last song stayed. Reproduced seven ways (`music.py`); which one happened on his iPad isn't known. Now the song has to keep moving (25 s), and an unconfirmed one goes after 90 s. Diagnostics › Spotify says why.
+- Root cause, looked for everywhere else: **something shown from outside, kept until told otherwise, with no end of its own.** ISS-115 to 117 are the others found.
+## ISS-115 · Facts that outlived themselves (fixed 31 Dec 2026, found by reading; `truth.py` fails on the old code for each)
+- A match stayed live for as long as the data was stopped (loop or Wi-Fi). Let go after two hours without data (`valOld`).
+- A finished detour stayed "Now" while AT's alerts failed. Goes at its own end time, or after an hour without an answer (`busOld`).
+- A story said "5 min ago" for up to an hour. Worked out when it is drawn.
+- Changing the stop while AT was answering could keep the old stop's bus for tomorrow, or the old get-off stop (same fault as ISS-103, two more ways in).
+## ISS-116 · After midnight (fixed 31 Dec 2026; `truth.py`)
+- The night screen said "Tomorrow" about the day after from midnight, and the leave time changed to it (or went) at 2am. "Tomorrow" is now the morning you wake up to until the night screen ends, labelled Today after midnight, with that day's own forecast (`dayW`).
+- On Friday and Saturday nights the bus card came back from midnight to 2am.
+- Sunrise and sunset were an hour out all day on the two days the clocks change (worked out at midnight, before they move).
+## ISS-117 · Stocks didn't know US holidays (fixed 31 Dec 2026)
+- "Open" on days the market is shut or closes at 1pm. `nyseShut` works them out; 2026 to 2028 compared with the exchange's own calendar.
+## ISS-118 · Two checks showed music without a sign-in (fixed 31 Dec 2026)
+- `stackmove` and `guard` faked a song with nobody signed in, which the page now puts away. In `guard` that would have quietly stopped checking the music card's layout.
 ## RISK-1 · The data loop runs all day on GitHub's free machines (open, owner to decide)
 - GitHub's terms rule out use whose burden is out of proportion to its benefit. The loop mostly sleeps, and nothing has been flagged. If it ever is, "Needs you" says the loop stopped. Lighter option: run only every 15 minutes, and non-stop only while a match is live.
 ## RISK-2 · cheerio's parser can be slowed by a hostile page (open, contained)

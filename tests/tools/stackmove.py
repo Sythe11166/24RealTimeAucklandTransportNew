@@ -100,6 +100,7 @@ async def main():
       if r!='one page' and r!=[True,0,1,0]:bad.append(k+' '+str(r))
     # 8. music comes forward with the stack's own animation, waits for a change in progress, and scrolls back to the page it covered
     r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),r=RT.tmo,S=(id,ti,sh)=>({id,ti,ar:'Band',art:'https://i.scdn.test/'+id+'.jpg',art64:'',dur:2e5,pos:1e4,at:Date.now(),dev:'PC',dt:'computer',sh,rp:'off'}),o={};
+      LS.s('spRt','test');SP.t=Infinity;   /* signed in, not polling: a card with no sign-in behind it is put away (spOld) */
       YTR.rd=0;r.s='';tmRender();await W(1200);r.i=3;r.last=r.items[3];redraw('tmo');step('tmo',1);const mid=rotLive(r),id=r.items[r.i].id;spSet(S('red','One',0));await W(300);
       o.waits=rotLive(r)===mid&&r.items[r.i].id===id&&r.busy===1;await W(900);o.came=r.items[r.i].t;o.swap=$('tmo').classList.contains('sg');await W(1300);o.rest=[r.busy,$('tb').children.length,r.items[0].t];
       const n=rotLive(r);spSet(S('red','One',1));o.quiet=rotLive(r)===n&&!r.busy;await W(100);spSet(S('blue','Two',1));await W(150);o.song=rotLive(r).dataset.tx;window.SPX=[S('teal','Three',1),id];return o}""")

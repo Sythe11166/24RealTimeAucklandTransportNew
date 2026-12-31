@@ -1,11 +1,19 @@
 /* ---------- markets ---------- */
 let MKT_OPEN=false,LSTK=0;
+/* the New York Stock Exchange's own days off, from its published rules: when it shuts on a day (minutes past midnight there), 0 = not open.
+   A Saturday holiday moves to Friday and a Sunday one to Monday, except New Year's Day on a Saturday, which isn't moved.
+   1pm: the day after Thanksgiving, Christmas Eve, and 3 July, when they are ordinary trading days */
+const nyseShut=ds=>{const dw=dsDow(ds);if(dw===0||dw===6)return 0;const y=+ds.slice(0,4),md=ds.slice(5),f=(m,d)=>y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),
+    nth=(m,w,n)=>f(m,1+(w-dsDow(f(m,1))+7)%7+(n-1)*7),ob=(m,d)=>{const x=f(m,d),k=dsDow(x);return k===0?dsAdd(x,1):k===6?dsAdd(x,-1):x},
+    a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c/4|0)-h-c%4)%7,q=(a+11*h+22*l)/451|0,e=h+l-7*q+114,easter=f(e/31|0,e%31+1),
+    thx=nth(11,4,4),off=[dsDow(f(1,1))===6?'':ob(1,1),nth(1,1,3),nth(2,1,3),dsAdd(easter,-2),dsAdd(nth(6,1,1),-7),ob(6,19),ob(7,4),nth(9,1,1),thx,ob(12,25)];
+  return off.includes(ds)?0:ds===dsAdd(thx,1)||md==='12-24'||md==='07-03'?780:960};
 function mkt(){
-  const p=prt(F3),dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m=(+p.hour%24)*60+ +p.minute,O=570,C=960;
+  const p=prt(F3),m=(+p.hour%24)*60+ +p.minute,O=570,ds=nyDay(),C=nyseShut(ds);
   const f=x=>{x=Math.round(x);const d=Math.floor(x/1440),h=Math.floor(x%1440/60);return (d?d+'d ':'')+(h?h+'h ':'')+(x%60)+'m'};
-  let t;MKT_OPEN=dow>0&&dow<6&&m>=O&&m<C;
+  let t;MKT_OPEN=m>=O&&m<C;
   if(MKT_OPEN)t='US market closes in '+f(C-m);
-  else{let w;if(dow>0&&dow<6&&m<O)w=O-m;else{let n=1,d=(dow+1)%7;while(d===0||d===6){n++;d=(d+1)%7}w=1440-m+(n-1)*1440+O}t='US market opens in '+f(w)}
+  else{let n=C&&m<O?0:1;while(n&&!nyseShut(dsAdd(ds,n)))n++;const w=n*1440-m+O;t='US market opens in '+f(w)}
   IS.mk={open:MKT_OPEN,txt:t,cd:t.replace(/^US market /,''),fr:MKT_OPEN?Math.max(.04,(m-O)/(C-O)):.04};ilRefresh('k');
 }
 const ETF=['VOO','VEU'];
@@ -56,13 +64,13 @@ const OFF={id:null,code:'',name:'',rows:null,t:0};
 async function offTT(){const code=String(LS.g('off','')||'').trim();if(!code){OFF.rows=null;return}
   if(OFF.code!==code){OFF.code=code;OFF.id=null;OFF.rows=null}
   const nowS=Date.now()/1000;if(OFF.rows&&Date.now()-OFF.t<6e5&&Object.values(OFF.rows).some(r=>r.at>nowS+5400))return;
-  if(!OFF.id){const j=await first(['/gtfs/v3/stops?filter[stop_code]='+encodeURIComponent(code)],j=>rows(j).length),d=rows(j)[0],a=d.attributes||d;
+  if(!OFF.id){const j=await first(['/gtfs/v3/stops?filter[stop_code]='+encodeURIComponent(code)],j=>rows(j).length),d=rows(j)[0],a=d.attributes||d;if(OFF.code!==code)return;   /* changed while AT answered */
     OFF.id=a.stop_id||d.id;OFF.name=tc(String(a.stop_name||'').replace(/\s*\(?stop\s*\d+\)?\s*$/i,''))}
   const p=aklParts(),hr=Math.floor(nowMin()/60),date=p.year+'-'+p.month+'-'+p.day,mid=Date.now()/1000-nowMin()*60,u=Date.UTC(+p.year,+p.month-1,+p.day);
   const j=await at('/gtfs/v3/stops/'+encodeURIComponent(OFF.id)+'/stoptrips?filter[date]='+date+'&filter[start_hour]='+hr+'&filter[hour_range]=4'),o={};
   rows(j).forEach(r=>{const a=r.attributes||r,s=secs(a.arrival_time||a.departure_time),tid=a.trip_id||(r.relationships&&r.relationships.trip&&r.relationships.trip.data&&r.relationships.trip.data.id),sd=a.service_date,
     off=/^\d{4}-\d\d-\d\d/.test(sd||'')?(Date.UTC(+sd.slice(0,4),+sd.slice(5,7)-1,+sd.slice(8,10))-u)/1000:0;if(tid&&s!=null&&a.stop_sequence!=null)o[String(tid)]={seq:+a.stop_sequence,at:mid+off+s}});
-  OFF.rows=o;OFF.t=Date.now();D['off stop']=OFF.id+' ('+OFF.name+'), '+Object.keys(o).length+' trips'}
+  if(OFF.code!==code)return;OFF.rows=o;OFF.t=Date.now();D['off stop']=OFF.id+' ('+OFF.name+'), '+Object.keys(o).length+' trips'}
 /* this bus at your get-off stop: {n: stops, at: arrival (with today's delay), name} or null */
 function offFor(b){const o=b&&b.trip&&OFF.rows&&OFF.rows[b.trip];if(!o||b.seq==null||o.seq<=b.seq)return null;return{n:o.seq-b.seq,at:o.at+(b.late||0),name:OFF.name}}
 const PERSON='<svg viewBox="0 0 12 16"><circle cx="6" cy="4" r="3"/><path d="M0 16v-3a6 6 0 0 1 12 0v3z"/></svg>';
@@ -150,10 +158,18 @@ async function busAlerts(want){
       const nx=ap.map(p=>({f:+p.start*1e3,t:+p.end*1e3||0})).filter(p=>p.f>nw2&&p.f<nw2+7*864e5).sort((x,y)=>x.f-y.f)[0];
       const ms=ie.some(x=>x.stop_id&&String(x.stop_id).split('-')[0]===base);
       if(rel&&nx&&!plan.some(z=>z.h===h.text))plan.push({h:h.text,d:dd&&dd.text||'',rt,f:nx.f,t:nx.t,ms});return}
-    if(all.some(z=>z.h===h.text))return;all.push({h:h.text,d:dd&&dd.text||'',rel,rt,ms:ie.some(x=>x.stop_id&&String(x.stop_id).split('-')[0]===base)})});
-  NWX.plan=plan.sort((x,y)=>x.f-y.f).slice(0,6);
+    if(all.some(z=>z.h===h.text))return;const on=ap.filter(p=>!+p.start||+p.start*1e3<=nw2);all.push({to:on.length&&on.every(p=>+p.end)?Math.max(...on.map(p=>+p.end))*1e3:0,h:h.text,d:dd&&dd.text||'',rel,rt,ms:ie.some(x=>x.stop_id&&String(x.stop_id).split('-')[0]===base)})});
+  ALR.ok=nw2;NWX.plan=plan.sort((x,y)=>x.f-y.f).slice(0,6);
   IS.alAll=all.sort((x,y)=>y.rel-x.rel).slice(0,20);D['service alerts']=all.length+' on the network, '+all.filter(a=>a.rel).length+' for you';tmRender();
 }
+/* what is wrong on your routes, in a line each; one "ok" when nothing is */
+function alSum(){const rel=(IS.alAll||[]).filter(a=>a.rel).map(a=>({h:a.h})),cxa=(IS.cx||[]).map(c=>({h:'The '+hmt(c.at)+' '+c.route+' is cancelled',cx:1}));
+  IS.alerts=cxa.length||rel.length?[...cxa,...rel]:[{ok:1,routes:String(cfg().routes||'').split(',').map(s=>s.trim().toUpperCase()).filter(Boolean).join(' / ')||'this stop'}]}
+/* a disruption is only claimed while it is known to be true: it goes when its own end time passes, or after an hour without an answer from
+   AT (31 Dec 2026: a finished detour stayed "Now" for as long as AT's alerts failed). A cancelled bus goes once it would have left */
+function busOld(){const n=Date.now(),A=IS.alAll,X=IS.cx||[],K=n-(ALR.ok||0)>36e5?[]:(A||[]).filter(a=>!a.to||a.to>n),Y=X.filter(c=>c.at>n/1e3-60);
+  if(!(A&&K.length<A.length)&&Y.length===X.length)return;if(A)IS.alAll=K;IS.cx=Y;alSum();busDraw();tmRender();nowSoon()}
+every(6e4,busOld);
 let BH='',LBUS=0;
 /* draws from the saved rows, so the countdown can tick on the iPad without asking AT again */
 /* nothing left on the list and the last answer is over 5 minutes old (just woken, or no connection): we don't know, so never "none due" */
@@ -196,8 +212,7 @@ async function buses(){
     BUS.rows=rowsOut.slice(0,6);if(!BUS.old)BUS.at=Date.now();
     const two=busDraw();
     IS.cx=cx;await busAlerts(want);busDraw();
-    const rel=(IS.alAll||[]).filter(a=>a.rel).map(a=>({h:a.h})),cxa=cx.map(c=>({h:'The '+hmt(c.at)+' '+c.route+' is cancelled',cx:1}));
-    IS.alerts=cxa.length||rel.length?[...cxa,...rel]:[{ok:1,routes:want.join(' / ')||'this stop'}];
+    alSum();
     if(BUS.old)srcBad('bus','no connection, showing the timetable');else srcOk('bus');BUS.fail=0;if(typeof nowSoon==='function')nowSoon();ilRefresh('a');bNote();
     D['cancelled on your routes']=cx.length?cx.map(c=>c.route+' '+hmt(c.at)).join(', '):'none';
     D['live trips on your routes']=live+' of '+ids.length+' checked';D['due per route']=want.map(r=>r+':'+rowsOut.filter(x=>x.route===r).length).join(' ');D['bus realtime']=BUS.mode;

@@ -336,6 +336,11 @@ function MC(m){['ev','ph','sa','sb','url','bo'].forEach(k=>{if(m[k]!=null&&typeo
   if(m.sm!=null)m.sm=AR(m.sm).filter(OBJ).map(x=>({...x,n:STR(x.n),a:NUM(x.a),b:NUM(x.b),pa:AR(x.pa).filter(y=>OBJ(y)&&typeof y.n==='string'&&y.n),pb:AR(x.pb).filter(y=>OBJ(y)&&typeof y.n==='string'&&y.n)}));
   if(m.rd!=null)m.rd=AR(m.rd).filter(Array.isArray);if(m.vt!=null)m.vt=AR(m.vt).filter(x=>Array.isArray(x)&&x.length>=3).map(x=>x.map(STR));
   if(m.pl!=null){const pl=OBJ(m.pl)?m.pl:{},P=x=>AR(x).filter(y=>OBJ(y)&&typeof y.n==='string'&&y.n);m.pl={...pl,a:P(pl.a),b:P(pl.b)}}}
+/* no match lasts for hours without news: when the data has stopped (the loop, or the Wi-Fi), a live match is let go after two hours and
+   matches that must have started leave the countdown (31 Dec 2026: "live" used to stay until fresh data said otherwise) */
+function valOld(){const n=Date.now(),L=VAL.liveAll.length&&VAL.upd&&n-VAL.upd>2*36e5,U=VAL.up.filter(m=>m.ts>n-36e5);if(!L&&U.length===VAL.up.length)return;
+  if(L){VAL.liveAll=[];valFilter()}VAL.up=U;valRender()}
+every(6e4,valOld);
 async function valData(){
   try{
     /* ask GitHub 'has it changed?' (a tiny reply when it hasn't) and skip all the work if it hasn't */
