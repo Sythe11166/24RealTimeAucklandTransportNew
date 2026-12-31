@@ -712,22 +712,20 @@ body.nite main,body.nite .stars,body.nite #fx{display:none}
 /* night screen: the clock is the centre of attention; one quiet info block sits at the bottom, all in dim amber */
 #nic{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(9vh,env(safe-area-inset-top)) 6vw max(calc(env(safe-area-inset-bottom) + 64px),11vh);text-align:center;transition:transform 4s ease}
 .ntop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(1.6vh,14px);min-height:0}
-#nit{display:flex;align-items:flex-start;justify-content:center;font-size:min(21vw,25vh);font-weight:200;letter-spacing:-.04em;line-height:.86;color:rgba(var(--nc),calc(.2 + var(--nb)*.75));font-variant-numeric:tabular-nums}
-.ncn{margin:0 .01em;opacity:.5;font-weight:200;transform:translateY(-.04em)}
+#nit{display:flex;align-items:flex-start;justify-content:center;font-size:min(21vw,25vh);font-weight:500;letter-spacing:-.04em;line-height:.86;color:rgba(var(--nc),calc(.42 + var(--nb)*.76));font-variant-numeric:tabular-nums}
+.ncn{margin:0 .01em;opacity:.5;font-weight:500;transform:translateY(-.04em)}
 #nap{align-self:flex-start;margin:.12em 0 0 .3em;font-size:.15em;font-weight:500;letter-spacing:.04em;opacity:.78;text-transform:uppercase}
-#nid{font-size:clamp(18px,min(3vw,3.8vh),34px);font-weight:500;letter-spacing:.02em;color:rgba(var(--nc),calc(.14 + var(--nb)*.55))}
-.nbot{flex:none;display:flex;flex-direction:column;align-items:center;gap:min(2vh,16px);width:min(100%,760px)}
+/* read from bed, 5 ft away (owner, 31 Dec 2026): fewer things, all one size (36 px on his iPad) and one strength: 5.5:1 at his 50% brightness. night_read.py checks it */
+#nite{--ns:clamp(20px,min(3.1vw,4.2vh),38px);--nr:calc(.36 + var(--nb)*.64)}
+#nid{font-size:var(--ns);font-weight:500;color:rgba(var(--nc),var(--nr))}
+.nbot{flex:none;display:flex;flex-direction:column;align-items:center;gap:min(2vh,16px);width:min(100%,940px)}
 .nbot svg,.nbot img{filter:grayscale(1) sepia(1) saturate(2.4) hue-rotate(-14deg) brightness(.9);opacity:.85}
-#niw{display:flex;align-items:center;justify-content:center;gap:.6em;font-size:clamp(19px,min(2.7vw,3.2vh),30px);font-weight:500;color:rgba(var(--nc),calc(.15 + var(--nb)*.65))}
-#niw:empty,#nih:empty,#nto:empty{display:none}
-#niw svg{width:1.5em;height:1.5em}#niw b{font-size:1.25em;font-weight:400;font-variant-numeric:tabular-nums}#niw i{font-style:normal;opacity:.65;font-size:.85em;margin-left:.3em;white-space:pre}
-#nih{display:flex;justify-content:center;gap:0;width:100%;color:rgba(var(--nc),calc(.12 + var(--nb)*.5));font-size:clamp(15px,min(2vw,2.4vh),21px)}
-#nih>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:.25em;padding:0 .4em;border-left:1px solid rgba(var(--nc),calc(var(--nb)*.12))}#nih>div:first-child{border-left:0}
-#nih span{font-size:.85em;opacity:.8}#nih svg{width:1.6em;height:1.6em}#nih b{font-weight:500;font-variant-numeric:tabular-nums}#nih i{font-style:normal;font-size:.78em;min-height:1.2em;color:rgba(130,170,255,calc(.2 + var(--nb)*.45))}
-#nto{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5em;font-size:clamp(15px,min(2vw,2.4vh),21px);color:rgba(var(--nc),calc(.12 + var(--nb)*.5))}
-#nto span{font-size:.75em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7}#nto svg{width:1.4em;height:1.4em}#nto b{font-weight:600;font-variant-numeric:tabular-nums}#nto em{font-style:normal;opacity:.8}
+#niw{display:flex;align-items:center;justify-content:center;gap:.6em;font-size:var(--ns);font-weight:500;color:rgba(var(--nc),var(--nr))}
+#niw:empty,#nto:empty{display:none}
+#niw svg{width:1.5em;height:1.5em}#niw b{font-size:1.25em;font-weight:500;font-variant-numeric:tabular-nums}#niw i{font-style:normal;opacity:.85;font-size:.85em;margin-left:.3em;white-space:pre}
+#nto{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .5em;font-size:var(--ns);font-weight:500;color:rgba(var(--nc),var(--nr))}
+#nto span{opacity:.85}#nto svg{width:1.4em;height:1.4em}#nto b{font-weight:600;font-variant-numeric:tabular-nums}#nto em{font-style:normal;opacity:.85}
 #nmoon circle{display:none}#nmoon svg{filter:drop-shadow(0 0 1.2em rgba(var(--nc),calc(var(--nb)*.35)))}
-#nhint{animation:nhf 1s ease 6s forwards}@keyframes nhf{to{opacity:0}}
 #ngear{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:rgba(var(--nc),calc(var(--nb)*.5))}#ngear svg{width:22px;height:22px}
 #nrs{position:absolute;left:50%;top:max(22px,env(safe-area-inset-top));transform:translateX(-50%);display:none;align-items:center;gap:.55em;padding:.5em 1em;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap;color:rgba(var(--nc),calc(.4 + var(--nb)*.5));box-shadow:inset 0 0 0 1px rgba(var(--nc),calc(var(--nb)*.22))}#nrs svg{width:18px;height:18px}
 #nite.rsl #nrs{display:none}
@@ -740,7 +738,6 @@ body.nite main,body.nite .stars,body.nite #fx{display:none}
 #nrc button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}#nrc button:active{background:rgba(var(--nc),.12)}
 #nrc svg{width:20px;height:20px}#nrc .ip2{display:none}#nrc.on .ip1{display:none}#nrc.on .ip2{display:block}
 #nrc span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 4px}
-#nhint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:15px;letter-spacing:.06em;color:rgba(255,255,255,.5)}
 /* ---------- Settings: iPad Settings app look (split view, inset grouped lists, system controls) ---------- */
 #dlg{padding:0;border:0;background:transparent;color:#fff;width:min(1040px,94vw);height:min(800px,90vh);max-width:none;max-height:none;overflow:visible;font-family:var(--ft);-webkit-font-smoothing:antialiased}
 #dlg::backdrop{background:rgba(2,5,14,.8)}   /* no blur: it re-blurred the whole page on every frame of Settings opening, turning a page or closing (24 Dec 2026) */
@@ -1045,11 +1042,11 @@ main[data-fv=bus] #bus{--c1:#15171c;--c2:#0e1014;cursor:default}
 /* the "Off at" chip only when the journey timeline is hidden (narrow lead), so it is never said twice */
 /* night screen: tomorrow's leave time, one quiet line under tomorrow's weather */
 #nlv:empty{display:none}
-#nlv{display:flex;align-items:baseline;justify-content:center;gap:.5em;margin-top:.2em;font-size:clamp(15px,min(2vw,2.4vh),21px);color:rgba(var(--nc),calc(.12 + var(--nb)*.5))}
-#nlv span{font-size:.75em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7}#nlv b{font-weight:600;font-variant-numeric:tabular-nums}#nlv em{font-style:normal;opacity:.8}
+#nlv{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 .5em;font-size:var(--ns);font-weight:500;color:rgba(var(--nc),var(--nr))}
+#nlv span{opacity:.85}#nlv b{font-weight:600;font-variant-numeric:tabular-nums}#nlv em{font-style:normal;opacity:.85}
 /* away screen (weekdays at work): the night screen in day colours, sky-900 to sky-700, a quiet white clock, no stars, moon, rain or sound controls */
 #nite.away{--nc:214,230,250;background:linear-gradient(180deg,#05112b 0%,#0a1f4a 60%,#0d2a5c 100%)}
-#nite.away .nsky,#nite.away #nfx,#nite.away #nmoon,#nite.away #nrc,#nite.away #nih{display:none}
+#nite.away .nsky,#nite.away #nfx,#nite.away #nmoon,#nite.away #nrc{display:none}
 #nite.away .nwm{opacity:.28}
 #naw:empty{display:none}
 #naw{display:flex;flex-direction:column;align-items:center;gap:min(2.4vh,18px);margin-top:min(3vh,24px)}

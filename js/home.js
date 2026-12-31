@@ -209,23 +209,6 @@ function stPrep(it){if(!it||it.t!=='yt')return true;const v=ytBy(it.id);return !
    Otherwise it shows whichever card is useful right now: bin night, washing weather (Thursday to Sunday, or the whole week round a wet weekend), a new video.
    Nothing useful: the bus card takes the slot. */
 const STK={on:''};
-function stItems(){const m=$('app'),dp=m&&m.dataset.dp,X=typeof stX==='function'?stX():{};
-  /* music keeps the slot to itself, except for a wash that's running, an event in the next 15 minutes or a clash in the next hour */
-  if(SP.now&&pgOn('tmo','sp'))return[{t:'sp',id:SP.now.id,s:SP.now.id+'|'+SP.now.sh+SP.now.rp+SP.now.dev}].concat(X.wsh?[X.wsh]:[],X.calSoon?[X.cal]:[],X.clashSoon?[X.clash]:[]);
-  if(dp==='am')return[];const it=[];
-  if(X.wsh)it.push(X.wsh);if(X.calSoon)it.push(X.cal);   /* a wash you started, then an event about to start, go first */
-  if(X.clash)it.push(X.clash);if(X.tom)it.push(X.tom);
-  const b=pgOn('tmo','bin')&&!(typeof NOW!=='undefined'&&NOW.bins)&&!X.tomBins&&binInfo();if(b)it.push({t:'bin',s:JSON.stringify(b)});
-  const w=pgOn('tmo','wash')&&!X.wsh&&washInfo();if(w)it.push({t:'wash',s:JSON.stringify(w)});
-  /* network watch: a timetable change or planned disruption on your routes in the next week */
-  const nt=pgOn('tmo','net')&&typeof netItems==='function'?netItems():[];nt.slice(0,3).forEach(x=>it.push({t:'rte',id:x.k+'|'+(x.r||'')+'|'+(x.t||x.ti)+'|'+(x.w||x.n||''),s:JSON.stringify(x)}));
-  const ca=careInfo();if(ca)it.push({t:'care',s:JSON.stringify(ca)});   /* something only you can fix (care.js) */
-  /* new videos: one page per video (the newest three this week), so the stack really pages through them */
-  /* Day off (14 days or less), Up next, Inbox: each only while it has something to say (stackx.js) */
-  if(X.hol)it.push(X.hol);if(X.lve)it.push(X.lve);if(X.cal&&!X.calSoon)it.push(X.cal);if(X.mail)it.push(X.mail);
-  /* YouTube gets ONE slot a round, like every other widget (owner, 20 Dec 2026: it once held the stack most of the time) */
-  if(pgOn('tmo','yt'))ytSlot().forEach(v=>it.push({t:'yt',id:v.id,ch:v.ch,s:v.t+'|'+(Date.now()-v.ts<6*36e5?1:0)}));
-  return it}
 /* YouTube's slot (owner, 23 Dec 2026): two channels a round, up to two videos each: the first channel's video, a flip to its next one,
    a channel change, that channel's video and its next, then the stack moves on. The next round brings the next two channels, and a
    channel that comes round again shows its next two videos. With a single channel: up to three of its videos */

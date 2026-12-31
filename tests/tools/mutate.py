@@ -40,6 +40,8 @@ M=[ # name, file, the right code, the bug, checks that ought to notice (first on
  ('night words dim again','css/glance.css','--nr:calc(.36 + var(--nb)*.64)','--nr:calc(var(--nb)*.64)',['night_read']),
  ('sun times forget the clock change','js/sky.js',"if(sk!==sunK)","if(!sunK)",['truth']),
  ('the bus back on Friday night','js/now.js',"[0,6].includes(dsDow(nowTomDate()))","[0,6].includes(dsDow(dsNow(1)))",['truth']),
+ ('YouTube turned away for an hour is an alarm','js/app.js','(HBLIM[k]||60)','60',['truth']),
+ ('one message blocks the next','js/say.js',"if(k&&!said(r.t+'|'+k))return{r,k:r.t+'|'+k}","if(k)return said(r.t+'|'+k)?null:{r,k:r.t+'|'+k}",['say']),
  ('a match stays live without data','js/valorant.js','n-VAL.upd>2*36e5','n-VAL.upd>9e9',['truth']),
  ('a finished detour stays','js/transit.js','n-(ALR.ok||0)>36e5?[]:','',['truth']),
  ("the old stop's bus tomorrow",'js/now.js',"  if(key!==netKey())return;   /* the stop was changed while AT answered */","  ",['truth','stopswap']),

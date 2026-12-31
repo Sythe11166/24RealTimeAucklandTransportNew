@@ -123,7 +123,7 @@ async def main():
     # new mail comes forward once; nothing fetched on the night screen
     j=bj();j['cal']['ev']=[];await load(j)
     j2=bj();j2['cal']['ev']=[];j2['mail']['m'].insert(0,{'id':'n9','f':'Mum','s':'Dinner on Sunday?','p':'Are you coming?','t':T0-1*M});j2['mail']['n']=8
-    await pg.evaluate("()=>{const r=RT.tmo;r.i=0;paint('tmo')}");await load(j2);await pg.wait_for_timeout(1300);cur=await pg.evaluate("()=>RT.tmo.items[RT.tmo.i].t")
+    await pg.evaluate("()=>{const r=RT.tmo;r.i=0;paint('tmo')}");await load(j2);await pg.wait_for_timeout(1300);await pg.evaluate("()=>{NOW.chg=RT.tmo.tap=RT.tmo.at=0;settle('tmo');tmRender()}");await pg.wait_for_timeout(1300);print('  waits:',await pg.evaluate('()=>SAY.wait'));cur=await pg.evaluate("()=>RT.tmo.items[RT.tmo.i].t")
     print('after new mail showing',cur)
     if cur!='mail': bad.append('new mail should come forward')
     await pg.evaluate("()=>{const r=RT.tmo;r.i=0;paint('tmo');tmRender()}");cur2=await pg.evaluate("()=>RT.tmo.items[RT.tmo.i].t")

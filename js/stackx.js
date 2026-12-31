@@ -112,15 +112,6 @@ function stX(){const X=smX();if(pgOn('tmo','hol')){const h=holInfo();if(h)X.hol=
   if(gbOn()){if(pgOn('tmo','cal')){const k=calInfo();if(k){X.cal={t:'cal',s:k.lead.id+'|'+k.lead.s+'|'+k.mins+'|'+k.td.length+'|'+k.tm.length+'|'+Math.floor(Date.now()/6e4)};X.calSoon=k.soon}}
     if(pgOn('tmo','mail')){const k=mailInfo();if(k)X.mail={t:'mail',s:k.n+'|'+(k.more?1:0)+'|'+k.m.map(x=>x.id+x.t).join(',')+'|'+LS.g('mailTxt','1')+'|'+Math.floor(Date.now()/6e5)}}}
   return X}
-/* the one moment worth jumping to, at most one at a time; each is shown that way once */
-function stUrgent(){const X=stX(),u=smUrgent();if(u&&u.t==='wsh')return u;if(X.calSoon){const k=calInfo();return{t:'cal',k:'cal|'+k.lead.id+'|'+k.lead.s,hold:3e4}}
-  if(u)return u;const m=X.mail&&mailInfo();if(m&&m.fresh)return{t:'mail',k:'mail|'+m.m[0].id+'|'+m.m[0].t,hold:2e4};
-  const h=X.hol&&holInfo();if(h&&h.n<=1&&nowMin()>=420)return{t:'hol',k:'hol|'+h.d+'|'+F5.format(new Date()),hold:2e4};return null}
-const STF={};
-function stFocus(it){if(it.length<2)return null;const u=stUrgent();if(!u||STF[u.k])return null;const i=it.findIndex(x=>x.t===u.t);if(i<0)return null;
-  for(const k in STF)if(Date.now()-STF[k]>2*864e5)delete STF[k];STF[u.k]=Date.now();if(u.t==='mail'){const m=mailInfo();if(m)GB.seen=Math.max(GB.seen,m.m[0].t)}
-  return{i,hold:u.hold}}
-
 /* ---------- fitting: long words never get "…"; a line drops whole words, then the row steps aside ---------- */
 function wordFit(el){if(!el||!el.isConnected)return;el.style.fontSize='';if(el.dataset.full)el.textContent=el.dataset.full;else el.dataset.full=el.textContent;
   const cs=getComputedStyle(el),two=el.classList.contains('wf2')&&cs.whiteSpace!=='nowrap',lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.3,
