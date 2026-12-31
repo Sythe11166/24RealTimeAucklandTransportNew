@@ -13,7 +13,7 @@ def ev(a,b,t,loc='',c='#6aa6e6'):return {'id':a+t,'t':t,'s':int(T(a).timestamp()
 WX="""([wet,now,hi,tmhi])=>{const hx=[],t0=Date.now();for(let i=-2;i<40;i++){const d=new Date(t0+i*36e5),ds=F5.format(d),hr=+prt(F2,d).hour%24,w=wet.includes(ds+' '+hr);hx.push({d:ds,hr,p:w?75:5,k:w?'rain':'part',c:w?61:2,t:18,w:12,fl:17})}
  const dd=[];for(let k=0;k<6;k++){const ds=F5.format(new Date(t0+k*864e5));dd.push({d:ds,p:5,hu:50,w:18,cc:20,hr:[9,10,11,12,13,14,15,16,17].map(h=>({hr:h,p:wet.includes(ds+' '+h)?75:5,hu:55}))})}
  IS.W={kind:now,day:1,t:19,lab:LAB[now],hi:hi,lo:13,fl:18,hum:60,wind:12,dir:'SW',uv:4,uvMax:7,cc:40,h:[0,1,2,3,4,5].map(i=>({l:'9pm',k:'part',d:0,t:15,p:5})),d:[1,2,3,4,5].map(i=>({n:'Tue',k:'part',hi:21,lo:13})),gmin:12,gsp:9,hx,dd,tm:{k:'part',hi:tmhi,lo:13,pm:5,txt:'Partly cloudy'}}}"""
-RESET="""()=>{GB.cal={ev:[]};GB.mail=null;GB.at=Date.now();NOW.tom=null;NOW.tomAt=Date.now();NOW.said=false;NOW.bins=false;SM.binCut=0;LS.s('evh','');LS.s('wsh','');LS.s('binDay','-1');LS.s('vfav','');VAL.up=[];VAL.fu=[];NWX.ch=[];IS.alAll=[];SP.now=null;YT.v=[];for(const k in STF)delete STF[k]}"""
+RESET="""()=>{GB.cal={ev:[]};GB.mail=null;GB.at=Date.now();NOW.tom=null;NOW.tomAt=Date.now();NOW.said=false;NOW.bins=false;SM.binCut=0;LS.s('evh','');LS.s('wsh','');LS.s('binDay','-1');LS.s('vfav','');VAL.up=[];VAL.fu=[];NWX.ch=[];IS.alAll=[];SP.now=null;YT.v=[];SAY.m={}}"""
 R7="[6*60+5,6*60+20,6*60+35,6*60+50,7*60+5,7*60+20,7*60+35,7*60+50].map((m,i)=>({route:i%2?'24R':'24B',m,ar:m+32,head:'Britomart'}))"
 TOM="(()=>{const R="+R7+";NOW.tom={d:nowTomDate(),h0:6,R,b:R[4],n:R[5],leave:R[4].m-walkMin()}})()"
 STILL="()=>!document.getAnimations().some(a=>a.playState==='running'&&a.effect&&a.effect.getTiming().iterations!==Infinity)"
@@ -79,7 +79,7 @@ async def main():
     await pg.clock.set_fixed_time(T(SAT+'11:01'));await js(WX,[['2026-12-19 16'],'part',22,22]);await js("()=>{window.S=[];sfx=k=>{S.push(k)};wshTick();wshTick()}");want('done, one sound',[await w(),await js('()=>S')],[['hang',0,True,16,False],['wash']])
     await js("()=>{RT.tmo.i=0;settle('tmo',1);paint('tmo')}");await pg.clock.run_for(1500);await pg.locator('#tmo .fi:not(.out) [data-wsh=out]').click();want("it's out",await w(),['out',0,True,16,False])
     await pg.clock.set_fixed_time(T(SAT+'15:10'));want('bring it in before the rain',await w(),['out',0,False,16,True])
-    await js("()=>{for(const k in STF)delete STF[k]}");want('comes forward',await js("()=>stUrgent().t"),'wsh')
+    want('comes forward',await js("()=>{SAY.m={};return sayNext().r.t}"),'wsh')
     await js("()=>wshDo('end')");want('in: gone',await w(),None)
     await pg.clock.set_fixed_time(T(SAT+'21:30'));await js("()=>{LS.s('dimOn','21:00');S=[];LS.s('wsh',JSON.stringify({st:'run',s:Date.now()-36e5-5e3,len:60,at:Date.now()-36e5}));wshTick()}")
     want('at night: inside, no sound',[await w(),await js('()=>S')],lambda g:g[0][0]=='hang' and g[0][2] is False and g[1]==[]);await js("()=>LS.s('dimOn','')")

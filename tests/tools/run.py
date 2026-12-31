@@ -19,7 +19,7 @@ Q={  # name: (command, what its output must contain, extra environment)
  'year':(PY+['tests/tools/year.py'],ok('year'),{'QUICK':'1'}),'focus':(PY+['tests/tools/focus.py'],ok('focus'),{'ONLYW':'1'}),
  'guard':(PY+['tests/tools/guard.py'],r'checks \d+ failures 0\b',{}),'net_watch':(PY+['tests/tools/net_watch.py'],ok('net watch'),{}),
  'offline':(PY+['tests/tools/offline.py'],ok('offline'),{})}
-for n in 'truth stopswap newsteam general plan rain facts bo1 smart boot wake stackx stackmove motion sounds stale qol night routes vfuzz vpages selftest'.split():Q[n]=(PY+['tests/tools/%s.py'%n],ok(n),{})
+for n in 'truth say stopswap newsteam general plan rain facts bo1 smart boot wake stackx stackmove motion sounds stale qol night routes vfuzz vpages selftest'.split():Q[n]=(PY+['tests/tools/%s.py'%n],ok(n),{})
 FULL={**Q,'year':(Q['year'][0],Q['year'][1],{}),'focus':(Q['focus'][0],Q['focus'][1],{}),'shots':(PY+['tests/tools/shots.py'],r'\b0 changed 0 new',{}),'soak':(PY+['tests/tools/soak.py'],r'page errors \[\]',{})}
 WK={'PYTHONPATH':H+'/webkit'} if os.environ.get('ENGINE')=='webkit' else {}
 # These have no pretend clock of their own (two pretend clocks at once disagree, so never add one that has). They used the real time, so what they saw (the night screen, the away screen, no bus tile) hung on

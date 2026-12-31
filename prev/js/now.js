@@ -17,7 +17,7 @@ function nowMoment(){
   if(m>=1140)return 'eve';
   return 'day';
 }
-const nowNoBus=k=>k==='wkd'||(k==='wind'&&[5,6].includes(nowDow())&&nowMin()>=120);   /* Friday and Saturday nights lead into a bus-free morning */
+const nowNoBus=k=>k==='wkd'||(k==='wind'&&[0,6].includes(dsDow(nowTomDate())));   /* Friday and Saturday nights lead into a bus-free morning, before and after midnight (31 Dec 2026: the bus came back from 12 to 2) */
 /* the next bus you can still catch, and the one after it */
 function nowCatch(){const L=(IS.busAll||[]).filter(Boolean),wm=walkMin(),i=L.findIndex(x=>x.mins-wm>=0);return i<0?{L,wm}:{L,wm,b:L[i],n:L.slice(i+1).find(x=>x.route)}}
 /* a bus on your routes cancelled in the next 90 minutes */
@@ -41,13 +41,17 @@ function nowLead(k){const t=Date.now();
 }
 /* ---------- tomorrow's commute (wind-down): tomorrow's timetable, fetched once a night ---------- */
 function nowTomorrow(){
-  const dow=(nowDow()+(nowMin()<120?0:1))%7;if(dow===0||dow===6)return null;    /* only for a weekday morning */
+  const dow=dsDow(nowTomDate());if(dow===0||dow===6)return null;    /* only for a weekday morning */
   const td=nowTomDate();if(isHoliday(td)||onLeave(td))return null;   /* not a public holiday or a day of leave */
   const td0=nowTomDate(),old=!NOW.tom||NOW.tom.d!==td0||tomFrom(td0,NOW.tom.h0)<NOW.tom.h0;   /* yesterday's answer, or something early came into the calendar: ask again */
   if(old&&Date.now()-NOW.tomAt>15*6e4&&stopPos){NOW.tomAt=Date.now();nowTomFetch().catch(e=>{D['tomorrow timetable']=e.message})}
-  return NOW.tom&&NOW.tom.d===td0?tomPlan(NOW.tom):null}   /* the bus that suits tomorrow's calendar (smart.js) */
-const nowTomDate=()=>dsNow(nowMin()<120?0:1);
-async function nowTomFetch(){
+  const P=NOW.tom&&NOW.tom.d===td0?tomPlan(NOW.tom):null;return P&&td0===dsNow(0)&&P.leave<nowMin()?null:P}   /* the bus that suits tomorrow's calendar (smart.js) */
+/* "tomorrow" is the morning you are going to wake up to: after midnight that is today's (31 Dec 2026: it changed at 2am, so from 2am the
+   night screen spoke of the day after). It changes when the night screen ends */
+const nowTomDate=()=>dsNow(nowMin()<Math.max(120,Math.min(720,hm(LS.g('dimOff','05:30'))))?0:1);
+/* the forecast for that day; no date on it = a copy kept by an older version, which always meant tomorrow */
+const dayW=ds=>{const w=IS.W;return w&&([w.td,w.tm].find(x=>x&&x.d===ds)||(w.tm&&!w.tm.d&&ds===dsNow(1)?w.tm:null))};
+async function nowTomFetch(){const key=netKey();
   const d=nowTomDate(),st=hm(LS.g('cmOn','06:30')),u=LS.g('busUsual',''),h0=tomFrom(d,Math.max(4,Math.floor((u?Math.min(st,hm(u)):st)/60))),id=encodeURIComponent(stopPos.id),want=String(cfg().routes||'').toUpperCase().split(/[,\s]+/).filter(Boolean);
   const j=await at('/gtfs/v3/stops/'+id+'/stoptrips?filter[date]='+d+'&filter[start_hour]='+h0+'&filter[hour_range]=4');
   const R=rows(j).map(r=>{const a=r.attributes||r,s=secs(a.departure_time||a.arrival_time);return {route:String(a.route_id||'').split('-')[0].toUpperCase(),trip:String(a.trip_id||''),seq:+a.stop_sequence||0,m:s==null?null:Math.round(s/60),head:tc(a.trip_headsign||''),pu:+a.pickup_type||0}})
@@ -57,6 +61,7 @@ async function nowTomFetch(){
     const k=await at('/gtfs/v3/stops/'+encodeURIComponent(OFF.id)+'/stoptrips?filter[date]='+d+'&filter[start_hour]='+h0+'&filter[hour_range]=4'),A={};
     rows(k).forEach(r=>{const a=r.attributes||r,s=secs(a.arrival_time||a.departure_time);if(a.trip_id&&s!=null)A[a.trip_id]={s:+a.stop_sequence||0,m:Math.ceil(s/60)}});
     R.forEach(r=>{const x=A[r.trip];if(x&&x.s>r.seq&&x.m>r.m)r.ar=x.m})}catch(e){D['tomorrow arrivals']=e.message}
+  if(key!==netKey())return;   /* the stop was changed while AT answered */
   NOW.tom=i<0?null:{d,h0,b:R[i],n:R[i+1]||null,leave:R[i].m-wm,R};D['tomorrow timetable']=R.length+' buses';nowSoon();if(DM.on)niteRender()}
 /* ---------- weather "home" view: only when there is something to say tonight ---------- */
 function nowRain(){const w=IS.W;if(!w)return null;const n=wxNext(w);return /^(Rain|Storms|Snow) (from|until)/.test(n.t)?n:null}
@@ -171,7 +176,7 @@ function nowBusHtml(why){
 /* AT's headsigns read "New Lynn To City Centre Via Sandringham Rd": say only where it's going ("City Centre") */
 const shortHead=h=>{let x=String(h||'').replace(/\s+via\s+.*$/i,'').trim();const m=/\bto\s+(.+)$/i.exec(x);x=(m?m[1]:x).replace(/^(to|via)\s+/i,'').trim();return x.replace(/\b([A-Z]{3,})\b/g,w=>w[0]+w.slice(1).toLowerCase())};
 function nowTomHtml(){const t=nowTomorrow()||NOW.tom,f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};
-  const w=IS.W,am=nowMin()<120,tw=w&&(am?{hi:w.hi,lo:w.lo,txt:w.lab,pm:0,k:w.kind}:w.tm),wet=tw&&(/^Rain/.test(tw.txt)||tw.pm>=50),bi=binInfo&&binInfo();
+  const w=IS.W,tw=dayW(nowTomDate()),wet=tw&&(/^Rain/.test(tw.txt)||tw.pm>=50),bi=binInfo&&binInfo();
   const td=nowTomDate(),dn=new Date(td+'T12:00:00').toLocaleDateString('en-NZ',{weekday:'long'}),sn=esc((stopPos&&stopPos.name)||'your stop');
   const T=[t.b.head?wbOff(shortHead(t.b.head),null,null,0,f(t.b.m),t.b.route):null,t.n?wbNext([{route:t.n.route,t:f(t.n.m),m:t.n.m}],t.b.m):null,
     tw?wbWx('Morning',wet?'rain':(tw.k||'part'),1,tw.lo,wet?(tw.txt&&/^Rain/.test(tw.txt)?tw.txt:'Rain about'):'Dry',{rg:wbRange(tw.lo,tw.hi)}):null,
@@ -191,7 +196,7 @@ function nowHomeHtml(){const w=IS.W,r=nowRain(),bi=binInfo&&binInfo(),W=washInfo
   let sub=null;if(r&&W&&W.mode!=='wk'&&/ from /.test(r.t)&&RR)sub=['Bring the washing in','before '+RR.start];
   if(!sub&&RR)sub=RR.dry?['Heaviest about '+RR.peak+',','dry by '+RR.dry]:['Heaviest about '+RR.peak,'rain into tomorrow'];
   if(!sub)sub=[esc(w.lab)+' now','down to '+w.lo+'° tonight'];
-  const td=F5.format(new Date()),ov=(w.hx||[]).find(x=>x.d>td&&x.hr===3)||(w.hx||[]).find(x=>x.d>td),tm=w.tm;
+  const td=F5.format(new Date()),ov=(w.hx||[]).find(x=>x.d>td&&x.hr===3)||(w.hx||[]).find(x=>x.d>td),tm=dayW(dsNow(1));
   const T=[wbWx('Now',w.kind,w.day,w.t,w.lab,{bars:wbHrs(8).map(x=>x.p)}),binsTo&&r?wbBins(bi):null,
     ov?wbWx('Overnight',ov.k,0,w.lo,ov.p>=50?'Rain about':'Dry'):null,tm?wbWx('Tomorrow',tm.k||'part',1,tm.hi,LAB[tm.k]||'',{rg:wbRange(tm.lo,tm.hi)}):null];
   return wbCard(eye,hero,sub,T.filter(Boolean))}

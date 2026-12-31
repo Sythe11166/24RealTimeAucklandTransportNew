@@ -33,14 +33,14 @@ function setItems(key,items,quiet,to,hold){const r=RT[key],s=JSON.stringify(item
     const j=items.findIndex(x=>K(x)===K(cur));
     if(j>=0&&(to==null||to===j)){const it=items[j],changed=JSON.stringify(it)!==JSON.stringify(cur),own=changed&&r.o.tx?r.o.tx(cur,it):'';
       if(changed&&r.busy){r.pend=[items,quiet];return}r.pend=null;
-      r.s=s;r.items=items;r.i=j;if(own)paint(key);else{if(changed)redraw(key);rotDots(key)}return}
+      r.s=s;r.items=items;r.i=j;if(own)paint(key);else{if(changed)redraw(key);rotDots(key)}if(hold)r.at=Date.now()+hold;return}
     if(quiet&&r.busy){r.pend=[items,quiet,to,hold];return}
     settle(key,1);r.s=s;r.items=items;r.i=to!=null?to:Math.max(0,Math.min(r.i,items.length-1));paint(key);r.at+=hold||0;return}
   r.chg=Date.now();const same=r.items.length===items.length;
   if(quiet&&same&&cur&&items[r.i]&&cur.t===items[r.i].t){if(r.busy){r.pend=[items,quiet];return}r.s=s;r.items=items;redraw(key);return}
   settle(key,1);r.s=s;r.items=items;r.i=to!=null?to:same?Math.min(r.i,items.length-1):0;paint(key)}
 /* the next page (auto = the clock asked, so a moving card just skips it; a tap waits its turn) */
-function step(key,d,auto){const r=RT[key];if(r.items.length<2)return;if(r.busy){if(!auto)r.next=d;return}r.turned=1;
+function step(key,d,auto){const r=RT[key];if(r.items.length<2)return;if(r.busy){if(!auto)r.next=d;return}r.turned=1;if(!auto)r.tap=Date.now();
   const wrap=d>0&&r.i+d>=r.items.length;r.i=(r.i+d+r.items.length)%r.items.length;
   if(wrap&&r.o.round){const it=r.o.round();if(it.length){r.items=it;r.s=JSON.stringify(it);r.i=0}}
   paint(key)}

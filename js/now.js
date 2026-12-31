@@ -22,17 +22,6 @@ const nowNoBus=k=>k==='wkd'||(k==='wind'&&[0,6].includes(dsDow(nowTomDate()))); 
 function nowCatch(){const L=(IS.busAll||[]).filter(Boolean),wm=walkMin(),i=L.findIndex(x=>x.mins-wm>=0);return i<0?{L,wm}:{L,wm,b:L[i],n:L.slice(i+1).find(x=>x.route)}}
 /* a bus on your routes cancelled in the next 90 minutes */
 const nowCx=()=>(IS.cx||[]).filter(c=>c.at-Date.now()/1000<5400&&c.at>Date.now()/1000-60).sort((a,b)=>a.at-b.at)[0];
-/* every card that could lead right now, most important first */
-function nowLeads(k){
-  const favLive=VAL.liveAll.some(m=>isFav(m.a)||isFav(m.b)),busOn=!nowNoBus(k)&&cfg().at,L=[];
-  if(busOn&&(k==='wake'||k==='sun')&&nowCx())L.push(['bus','alert']);
-  if(favLive&&!TK.on)L.push(['vg','fav']);
-  if(k==='wake'&&busOn)L.push(['bus','leave']);
-  if(k==='wind'&&busOn&&nowTomorrow())L.push(['bus','tom']);
-  if(k==='eve'&&VAL.liveAll.length&&!TK.on)L.push(['vg','live']);
-  if((k==='home'||nowWashAlarm())&&nowHome())L.push(['wx','home']);
-  return L.filter((x,i)=>L.findIndex(y=>y[0]===x[0])===i);
-}
 /* you can tell it: hold a card to pin it as the lead for an hour (hold again to unpin); swipe the lead sideways to put it away for 30 minutes */
 const nowPinWhy=l=>l==='bus'?(nowMoment()==='wind'&&nowTomorrow()?'tom':'leave'):l==='wx'?'home':'pin';
 function nowLead(k){const t=Date.now();
@@ -218,7 +207,7 @@ function nowApply(){const m=$('app');if(!m)return;
   D['now']=k+(lead?' · '+lead+' leads ('+why+')':'');
   const go=()=>{m.dataset.now=k;if(lead)m.dataset.lead=lead;else delete m.dataset.lead;if(nb)m.setAttribute('data-nobus','');else m.removeAttribute('data-nobus');
     nowDraw(lead,why);areasFix();setTimeout(()=>{nowFit();refitAll();if(typeof vgFit==='function')vgFit();ilRefreshAll();svFit&&svFit()},140)};
-  if(ch)layoutTx(go);else nowDraw(lead,why);
+  if(ch){NOW.chg=Date.now();layoutTx(go)}else nowDraw(lead,why);
   safe('Sounds',nowSounds);
 }
 /* Leave (2 minutes before your walk starts) and Heads-up (a cancelled bus on your route): each once per bus, only if switched on */

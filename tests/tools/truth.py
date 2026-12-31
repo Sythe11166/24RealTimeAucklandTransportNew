@@ -66,6 +66,12 @@ async def main():
       while not await pg.evaluate('!!(window.rotTick&&window.sunCalc&&window.stTestReport)'):await pg.wait_for_timeout(100)
       for _ in range(5*60):await pg.clock.run_for(60000)
       g=await pg.evaluate("()=>[SR,SS,...sunCalc()]");want('sun times after the clocks change in %s'%('April' if t[1]==4 else 'September'),g,g[:2]==g[2:]);await pg.close()
+    # a feed that is turned away is named itself, not the whole loop; YouTube, whose videos last a week, only after a day
+    pg,js,go=await page(2027,1,6,20,40);iso=lambda h:"new Date(Date.now()-%s*36e5).toISOString()"%h
+    for n,t,res,ok,w in(('YouTube refused for 2 hours',.1,'videos',2,None),('YouTube refused for 25 hours',.1,'videos',25,'YouTube'),('Valorant failing for 2 hours',.1,'valorant',2,'Valorant'),('the loop stopped 2 hours ago',2,'videos',2,'Data loop'),('all well again',.1,'',0,None)):
+      g=await js("async()=>{const F=window.fetch;window.fetch=async u=>({ok:true,json:async()=>({t:%s,res:{valorant:'ok',news:'ok',videos:'ok',brand:'ok',...(%s?{[%s]:'fail'}:{})},ok:{valorant:%s,news:%s,videos:%s,brand:%s},last:{}})});await sysBeat();window.fetch=F;return[SRC.loop.bad?SRC.loop.n:null,SRC.loop.n]}"%(iso(t),json.dumps(res),json.dumps(res),*[iso(ok if k==res else t) for k in('valorant','news','videos','brand')]))
+      want(n,g,g[0]==w)
+    await pg.close()
     # 5. Wall Street's own holidays (New York time; NYSE's published rule)
     pg,js,go=await page(2027,1,1,8,0)
     for t,o,say in(((2026,12,31,12,0),1,'closes'),((2027,1,1,12,0),0,''),((2027,1,18,12,0),0,''),((2027,3,26,12,0),0,''),((2027,7,5,12,0),0,''),((2026,7,3,12,0),0,''),((2027,11,25,12,0),0,''),((2027,11,26,12,0),1,'1h 0m'),((2027,11,26,14,0),0,''),((2027,12,24,12,0),0,''),((2028,1,3,12,0),1,''),((2027,12,31,12,0),1,''),((2027,1,4,12,0),1,'')):

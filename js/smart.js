@@ -112,7 +112,7 @@ function wshInfo(){const o=wshGet();if(!o)return null;const now=Date.now(),end=o
 function wshTick(){const o=wshGet();if(!o)return;const k=wshInfo();if(!k){wshSet(null);return}
   if(o.st==='run'&&k.st==='hang'){wshSet({st:'hang',s:o.s,len:o.len,at:k.at});if(Date.now()-k.at<12e4&&LS.g('sndWash','1')==='1'&&!quietNow()){sfx('wash');sfxNote('The washing is done')}}}
 every(15e3,()=>{if(!document.hidden)safe('Washing timer',wshTick)});
-function wshDo(a){const o=wshGet(),now=Date.now();if(a==='start'){delete STF['wsh'];wshSet({st:'run',s:now,len:washLen(),at:now})}else if(a==='out'&&o)wshSet({...o,st:'out',at:now});else if(a==='end')wshSet(null)}
+function wshDo(a){const o=wshGet(),now=Date.now();if(a==='start'){wshSet({st:'run',s:now,len:washLen(),at:now})}else if(a==='out'&&o)wshSet({...o,st:'out',at:now});else if(a==='end')wshSet(null)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wsh]');if(!b||b.closest('.fi.out'))return;e.preventDefault();wshDo(b.dataset.wsh);if(b.id==='wsgo'){b.textContent='Started';setTimeout(()=>b.textContent='Start a load',3000)}});
 
 /* ---------- drawing ---------- */
@@ -157,9 +157,7 @@ function smFit(){const c=document.querySelector('#tmo .fi:not(.out) .stc:is(.smc
   /* the bins row didn't fit: the bin card comes back and says it */
   const cut=K.some(x=>x.classList.contains('bin')&&(x.hidden||!x.offsetParent));if(cut&&!SM.binCut){SM.binCut=1;setTimeout(()=>safe('Smart stack',tmRenderTx),1200)}}
 if(window.ResizeObserver&&$('tmo'))new ResizeObserver(()=>{SM.binCut=0;safe('Fit',smFit)}).observe($('tmo'));
-/* the smart pages for the stack, and the one worth bringing forward */
+/* the smart pages for the stack */
 function smX(){const X={},J=JSON.stringify;const w=wshInfo();if(w)X.wsh={t:'wsh',s:w.st+'|'+(w.left||'')+'|'+(w.due?1:0)+'|'+J(w.dry)};
   if(pgOn('tmo','clash')){const k=clashInfo();if(k){X.clash={t:'clash',s:J(k.L)};X.clashSoon=k.soon}}
   if(pgOn('tmo','tom')){const k=tomInfo();if(k){X.tom={t:'tom',s:J(k.L)+k.ds};X.tomBins=k.bins}}return X}
-function smUrgent(){const w=wshInfo();if(w&&(w.st==='hang'||w.due))return{t:'wsh',k:'wsh|'+w.st+'|'+w.s,hold:6e4};
-  const c=pgOn('tmo','clash')&&clashInfo();if(c&&c.soon)return{t:'clash',k:'clash|'+c.L[0].k+'|'+c.L[0].at,hold:3e4};return null}

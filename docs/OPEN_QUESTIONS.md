@@ -6,6 +6,7 @@ Two lists so nothing is parked and forgotten. `python3 tools/open.py` prints wha
 | Check by | Question | How to settle it |
 | --- | --- | --- |
 | 2027-01-02 | Is the night rain visible and calm on the real iPad, in drizzle, at his brightness? (ISS-110) | Ask him once, after a wet night |
+| 2027-01-04 | Does YouTube still refuse its feeds every evening? Did the videos card stay useful? (ISS-120) | Loop logs, `feed 503` between 04:00 and 08:00 UTC |
 | 2027-01-04 | Has the Spotify card left by itself since 31 Dec? If it sticks again, what does Diagnostics › Spotify say? (ISS-114) | Ask him; the line names the reason |
 | 2027-01-04 | Can he read the night screen from bed at his brightness? | Ask him |
 | 2027-01-05 | Does the night rain keep the iPad cool? | His Diagnostics › Heat check line "Night rain" and frames a second |

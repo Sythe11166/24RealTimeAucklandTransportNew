@@ -207,6 +207,13 @@ Defect, owner's report (100 Thieves), found on five of the 47 live logos. Two ca
 - "Open" on days the market is shut or closes at 1pm. `nyseShut` works them out; 2026 to 2028 compared with the exchange's own calendar.
 ## ISS-118 · Two checks showed music without a sign-in (fixed 31 Dec 2026)
 - `stackmove` and `guard` faked a song with nobody signed in, which the page now puts away. In `guard` that would have quietly stopped checking the music card's layout.
+## ISS-119 · Two things wanting attention at once (fixed 31 Dec 2026 with js/say.js; `say.py` fails 11 ways on the old code)
+- A finished wash not hung out yet stopped every later message from coming forward. One arriving during another cut it short, and the first was gone. A message went unsaid if it happened behind the night or away screen. A reload said things again. A message about the page already showing got no extra time. A new email could take the page you had just tapped to.
+- Cause: each feature decided for itself. Now one list with three levels, one place that decides.
+## ISS-120 · "Data loop failing" when only YouTube was (owner, fixed 31 Dec 2026)
+- The loop was fine. YouTube refuses its feeds (503) to our reader for hours: runs sampled over 28 to 31 Dec were refused from about 5pm to 9pm NZ each day and answered the rest of the time. Other projects report the same since October.
+- The page put any failing feed under the loop's name and raised it after an hour. Now it carries the feed's own name, and videos wait a day (they are good for a week). Diagnostics still says "No answer since".
+- Not fixed: new evening videos arrive late. YouTube's official Data API is free but needs a key from the owner: offered.
 ## RISK-1 · The data loop runs all day on GitHub's free machines (open, owner to decide)
 - GitHub's terms rule out use whose burden is out of proportion to its benefit. The loop mostly sleeps, and nothing has been flagged. If it ever is, "Needs you" says the loop stopped. Lighter option: run only every 15 minutes, and non-stop only while a match is live.
 ## RISK-2 · cheerio's parser can be slowed by a hostile page (open, contained)
