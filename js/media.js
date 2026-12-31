@@ -14,14 +14,22 @@ async function spToken(body){const r=await fetch('https://accounts.spotify.com/a
 async function spReturn(){const q=new URLSearchParams(location.search),code=q.get('code');if(!q.has('code')&&!q.has('error'))return;history.replaceState(null,'',SPR);
   if(!code||!LS.g('spVer')){D.spotify='sign-in cancelled';return}try{await spToken({grant_type:'authorization_code',code,redirect_uri:SPR,code_verifier:LS.g('spVer')});LS.s('spSince',String(Date.now()));LS.s('spGone','');D.spotify='connected'}catch(e){D.spotify='sign-in failed: '+e.message}LS.s('spVer','')}
 async function spAccess(){if(LS.g('spAt')&&Date.now()<+LS.g('spExp','0'))return LS.g('spAt');return LS.g('spRt')?spToken({grant_type:'refresh_token',refresh_token:LS.g('spRt')}):''}
-async function spPoll(){if(document.hidden||DM.on||SP.busy||!LS.g('spRt')||!pgOn('tmo','sp'))return;if(Date.now()-SP.t<(SP.now?8000:30000))return;SP.t=Date.now();SP.busy=1;
+/* Music has to keep proving it is playing (owner, 31 Dec 2026: the card stayed in front with nothing on). Spotify doesn't always say when it
+   stops: a PC that sleeps mid-song goes on being "playing" with the song standing still, and a refused, failed or signed-out answer says nothing at
+   all. So the card goes when the song hasn't moved for 25 s, when it should have ended, or when nobody has confirmed it for 90 s */
+function spStill(id,pos,dur){const n=Date.now();if(SP.k!==id||(pos!=null&&Math.abs(pos-SP.pos)>900)){SP.k=id;SP.pos=pos==null?0:pos;SP.mv=n}return n-SP.mv>(pos>0||!dur?25e3:dur+3e4)}
+function spOld(){const n=Date.now();if(SP.busy&&n-SP.t>45e3)SP.busy=0;if(!SP.now)return;if(!LS.g('spRt')){const w=D.spotify;spSet(null);D.spotify=w}else if(SP.miss&&n-SP.ok>9e4){spSet(null);D.spotify='no answer from Spotify'}}
+async function spPoll(){spOld();if(document.hidden||DM.on||SP.busy||!LS.g('spRt')||!pgOn('tmo','sp'))return;if(Date.now()-SP.t<(SP.now?8000:30000))return;SP.t=Date.now();SP.busy=1;
   try{const tok=await spAccess();if(!tok)return;const r=await fetch('https://api.spotify.com/v1/me/player?additional_types=episode',{headers:{Authorization:'Bearer '+tok}});
-    if(r.status===401){LS.s('spExp','0');return}if(r.status===429){SP.t=Date.now()+6e4;return}
-    if(r.status===204){spSet(null);return}if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=await r.json(),it=j&&j.item;if(!it||!j.is_playing){spSet(null);return}
+    if(r.status===401){SP.miss=(SP.miss||0)+1;LS.s('spExp','0');return}
+    /* told to slow down: wait longer each time (1, 2, 4, then 8 minutes) */
+    if(r.status===429){SP.miss=(SP.miss||0)+1;SP.t=Date.now()+Math.max(6e4*Math.min(8,2**(SP.miss-1)),(+r.headers.get('retry-after')||0)*1e3);D.spotify='asked to slow down';return}
+    if(r.status===204){SP.miss=0;spSet(null);return}if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json(),it=j&&j.item;SP.miss=0;SP.ok=Date.now();if(!it||!j.is_playing){spSet(null);return}
+    if(spStill(it.id||it.uri||it.name,j.progress_ms,it.duration_ms)){spSet(null);D.spotify='says playing on '+((j.device&&j.device.name)||'a device')+', but the song isn\u2019t moving';return}
     const im=AR(it.album&&it.album.images).concat(AR(it.images));
     spSet({id:it.id||it.uri||it.name,ti:it.name||'',ar:AR(it.artists).map(a=>a.name).join(', ')||(it.show&&it.show.name)||'',art:(im[0]||{}).url||'',art64:(im[im.length-1]||{}).url||'',dur:it.duration_ms||0,pos:j.progress_ms||0,at:Date.now(),dev:(j.device&&j.device.name)||'',dt:((j.device&&j.device.type)||'').toLowerCase(),sh:j.shuffle_state?1:0,rp:j.repeat_state||'off'})}
-  catch(e){D.spotify='failed: '+e.message}finally{SP.busy=0}}
+  catch(e){SP.miss=(SP.miss||0)+1;D.spotify='failed: '+e.message}finally{SP.busy=0}}
 /* a new song waits (1.5 s at most) for its cover and colours, so the card comes forward complete, once. The stack's own animation brings
    music in and out (tmRender); if another change is running it plays right after it, never over it */
 function spSet(n){if(!n){SP.wait=null;if(SP.now){SP.now=null;D.spotify='nothing playing';tmRenderTx()}return}
@@ -61,15 +69,14 @@ function niteRender(){
   if(DM.on)safe('Night rain',nrStart);   /* new weather: heavier or lighter, and the wind */
   $('nite').style.setProperty('--nb',Math.max(.15,Math.min(1,(+LS.g('nbr','50')||50)/100)));
   const p=aklParts();$('nth').textContent=p.hour;$('ntn').textContent=p.minute;$('nap').textContent=p.dayPeriod||'';$('nid').textContent=FND.format(new Date());
-  const w=IS.W;if(!w){$('niw').innerHTML='';$('nih').innerHTML='';return}
+  const w=IS.W;if(!w){$('niw').innerHTML='';return}
   $('niw').innerHTML=ic(w.kind,w.day)+'<b>'+w.t+'°</b><span>'+esc(w.lab)+'</span><i>H '+w.hi+'°  L '+w.lo+'°</i>';
-  $('nih').innerHTML=w.h.slice(0,5).map(x=>'<div><span>'+x.l+'</span>'+ic(x.k,x.d)+'<b>'+x.t+'°</b>'+(x.p>=20?'<i>'+x.p+'%</i>':'<i></i>')+'</div>').join('');
   const away=$('nite').classList.contains('away'),hb=hm(LS.g('awayEnd','16:30'));
   const ah=away?'<span class="nawb">Back home at '+(Math.floor(hb/60)%12||12)+(hb%60?':'+String(hb%60).padStart(2,'0'):'')+(hb<720?'am':'pm')+'</span><button type="button" id="nhd">I\u2019m home today</button>':'';if($('naw').innerHTML!==ah)$('naw').innerHTML=ah;
   /* tomorrow's leave time (weekday mornings), small and amber like the rest of the night screen */
   const T=!away&&typeof nowTomorrow==='function'&&nowTomorrow(),f=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?'am':'pm')};
   const lv=T?'<span>Leave</span><b>'+f(T.leave)+'</b><em>for the '+f(T.b.m)+' '+esc(T.b.route)+'</em>':'';if($('nlv').innerHTML!==lv)$('nlv').innerHTML=lv;
-  $('nto').innerHTML=w.tm?'<span>Tomorrow</span>'+ic(w.tm.k,1)+'<b>'+w.tm.lo+'–'+w.tm.hi+'°</b><em>'+esc(w.tm.txt)+'</em>':'';
+  const td=away?dsNow(1):nowTomDate(),d=dayW(td);$('nto').innerHTML=d?'<span>'+(td===dsNow(0)?'Today':'Tomorrow')+'</span>'+ic(d.k,1)+'<b>'+d.lo+'–'+d.hi+'°</b><em>'+esc(d.txt)+'</em>':'';
 }
 function niteSky(){
   const w=IS.W,k=w?w.kind:'sun',night=true,rm=LS.g('nrain','wx'),sig=k+(night?'n':'d')+rm+(w?WX.code:0);if(sig===DM.sig)return;DM.sig=sig;

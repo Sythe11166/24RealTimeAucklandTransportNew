@@ -48,7 +48,7 @@ async def main():
         cm=('00:00','23:59') if mode=='am' else ('05:00','05:01')
         await pg.evaluate("c=>{localStorage.setItem('dimOn','');localStorage.setItem('away','0');localStorage.setItem('cmOn',c[0]);localStorage.setItem('cmOff',c[1]);localStorage.setItem('at','x');localStorage.setItem('stop','1234')}",list(cm));await pg.reload();await pg.wait_for_timeout(2500)
         await pg.evaluate(SETUP);await pg.evaluate("()=>{setItems('wx',wxPages());paint('wx')}")
-        if mode=='stack': await pg.evaluate("()=>{spSet({id:'1',ti:'Good To Be',ar:'Some Artist',art:'',dur:200000,pos:80000,at:Date.now(),dev:'PC',dt:'computer',sh:1,rp:'context'});RT.tmo.s='';tmRender();paint('tmo')}")
+        if mode=='stack': await pg.evaluate("()=>{LS.s('spRt','test');SP.t=Infinity;spSet({id:'1',ti:'Good To Be',ar:'Some Artist',art:'',dur:200000,pos:80000,at:Date.now(),dev:'PC',dt:'computer',sh:1,rp:'context'});RT.tmo.s='';tmRender();paint('tmo')}")
         await pg.wait_for_timeout(700)
         base=await pg.evaluate("()=>JSON.stringify(BUS.rows)")
         for bk,js in BUS.items():

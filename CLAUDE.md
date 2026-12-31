@@ -52,6 +52,7 @@ Read this first. It replaces re-reading old chats.
 6. **Prove it.** A bug gets a test that fails first. Visit things twice: several bugs only showed on the second visit. Look at the picture as well: a check once passed a card that read "Spotify has".
 7. **Count days on the calendar.** Never add 864e5 to get tomorrow: use `dsNow(n)`, `dsAdd(ds,n)`, and `smDay0(ds)` for clock times on a day. Two days a year aren't 24 hours.
 8. **Say when it needs its owner.** Anything that can stop working for good (a key, a sign-in, a source) reports to `careNote()` and gets a line in `careInfo()`: 21 characters at most, then where to fix it.
+9. **Nothing outlives its facts.** Anything shown because an outside source said so (playing, live, disrupted, open) needs an end of its own: a time limit without a fresh answer, or its own end time. After an `await`, check that the stop, team or setting it was asked for is still the one.
 
 ## Before you say it works (30 Dec 2026: 89 faults studied, he found at least 24 himself; evidence in `docs/HOW_ERRORS_WERE_MISSED.md`)
 Start every session with `python3 tools/open.py`.
@@ -135,6 +136,9 @@ Start every session with `python3 tools/open.py`.
 | `python3 smart.py` | Smart features: what is said and when nothing is, tomorrow's bus around the calendar (4am read, arrivals, asked again the next evening), washing timer through its buttons, reload, night, broken storage; every page in six stack shapes. Must print `smart ok` |
 | `python3 plan.py` | Washing week, leave planner, short week: what is said and when nothing is, the buttons, booked leave everywhere, a white card never shaded grey, every page in seven stack shapes; must print `plan ok` |
 | `python3 rain.py` | Night rain: lands on the digits, follows rain and wind, all night, stops when unseen, every failure ends in the softer rain; `FILM=1` saves frames; must print `rain ok` |
+| `python3 music.py` | A pretend Spotify in 13 states: music goes when it stops, however Spotify fails to say so, and comes back; must print `music ok` |
+| `python3 truth.py` | Nothing outlives its facts: stopped data, alerts, a changed stop, after midnight, clock changes, US market holidays; must print `truth ok` |
+| `python3 night_read.py` | The night and away screens read from bed: size, contrast at 25/50/100%, clipping; `SHOT=1`; must print `night read ok` |
 | `python3 general.py` | General news from pretend papers through the loop's reader to the card: pictures, sources, duplicates, a robot check, papers down; must print `general ok` |
 | `python3 stopswap.py`, `python3 newsteam.py` | Changing the stop in Settings clears and restores Your routes; whose logo a Valorant story wears. Must print `stopswap ok`, `newsteam ok` |
 | `python3 xss.py`, `python3 csp.py` | Security: poisoned data renders as text only; no CSP violations |
@@ -315,6 +319,12 @@ Start every session with `python3 tools/open.py`.
 ## Night rain (30 Dec 2026, js/rain.js)
 - One WebGL draw call a frame, 30 a second (timer, then rAF). Everything is worked out in the vertex shader from distance travelled (`P`, wrapped so nothing jumps); the clock's tops are a one-row texture (`nrTops`, read when the minute, position or size changes). `NRL` = the three depths, each value for drizzle / rain / downpour. `nrLevel()` from `m15` millimetres, `nrLean()` from wind and gust; both ease over seconds.
 - `nrStart()` is safe to call any time; `nrOk()` decides whether it may run (night screen up, visible, not away, timer). Failures and three slow 10 s stretches → `nrSoft(why)` (three sliding layers) for that night. Settings: `nrStyle` b/a, `nrAll` (picture after the sound's timer, default on). Heat check names it "Night rain"; Diagnostics shows frames a second.
+
+## Night screen text, music, days (31 Dec 2026)
+- `#nite` has one text size `--ns` and one strength `--nr` for every line under the clock; use them for anything new there. No hourly strip, no tap hint.
+- Music: `spStill()` (the song must move) and `spOld()` (nobody confirmed it for 90 s, or signed out). A test that shows music sets `spRt` and `SP.t=Infinity`.
+- `nowTomDate()` = the morning you wake up to (today's until `dimOff`); `dayW(ds)` = the forecast for a date (`IS.W.td`, `IS.W.tm`, each with `d`). Never read `W.tm` straight.
+- `busOld()`, `valOld()` run each minute. `nyseShut(ds)` = when Wall Street shuts that day, 0 = closed.
 
 ## Valorant start times (30 Dec 2026)
 - VLR's `data-utc-ts` is New York's clock. Always `vlrTs()` (scripts/vlrtime.mjs). `tp:2` = exact time from the match page, kept until it starts; `tr` = when it was read.

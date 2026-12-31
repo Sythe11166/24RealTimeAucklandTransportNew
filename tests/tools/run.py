@@ -15,11 +15,11 @@ Q={  # name: (command, what its output must contain, extra environment)
  'err':(PY+['tests/tools/err.py'],r'(?m)^\[\]\s*$',{}),
  'csp':(PY+['tests/tools/csp.py'],r'csp violations 0\b',{}),'xss':(PY+['tests/tools/xss.py'],r'xss hits 0\b',{}),
  'bus':(PY+['tests/tools/atmock.py'],ok('bus'),{}),
- 'vlrtime':(['node','tests/tools/vlrtime_test.mjs'],r'vlrtime ok',{}),'feeds':(['node','tests/tools/feeds_test.mjs'],r'feeds ok',{}),'logos':(['node','tests/tools/logo_test.mjs'],r'logos ok',{}),'bridge':(['node','tests/tools/bridge_test.mjs'],r'bridge ok',{}),
+ 'vlrtime':(['node','tests/tools/vlrtime_test.mjs'],r'vlrtime ok',{}),'night_read':(PY+['tests/tools/night_read.py'],r'night read ok',{}),'music':(PY+['tests/tools/music.py'],r'music ok',{}),'feeds':(['node','tests/tools/feeds_test.mjs'],r'feeds ok',{}),'logos':(['node','tests/tools/logo_test.mjs'],r'logos ok',{}),'bridge':(['node','tests/tools/bridge_test.mjs'],r'bridge ok',{}),
  'year':(PY+['tests/tools/year.py'],ok('year'),{'QUICK':'1'}),'focus':(PY+['tests/tools/focus.py'],ok('focus'),{'ONLYW':'1'}),
  'guard':(PY+['tests/tools/guard.py'],r'checks \d+ failures 0\b',{}),'net_watch':(PY+['tests/tools/net_watch.py'],ok('net watch'),{}),
  'offline':(PY+['tests/tools/offline.py'],ok('offline'),{})}
-for n in 'stopswap newsteam general plan rain facts bo1 smart boot wake stackx stackmove motion sounds stale qol night routes vfuzz vpages selftest'.split():Q[n]=(PY+['tests/tools/%s.py'%n],ok(n),{})
+for n in 'truth stopswap newsteam general plan rain facts bo1 smart boot wake stackx stackmove motion sounds stale qol night routes vfuzz vpages selftest'.split():Q[n]=(PY+['tests/tools/%s.py'%n],ok(n),{})
 FULL={**Q,'year':(Q['year'][0],Q['year'][1],{}),'focus':(Q['focus'][0],Q['focus'][1],{}),'shots':(PY+['tests/tools/shots.py'],r'\b0 changed 0 new',{}),'soak':(PY+['tests/tools/soak.py'],r'page errors \[\]',{})}
 WK={'PYTHONPATH':H+'/webkit'} if os.environ.get('ENGINE')=='webkit' else {}
 # These have no pretend clock of their own (two pretend clocks at once disagree, so never add one that has). They used the real time, so what they saw (the night screen, the away screen, no bus tile) hung on

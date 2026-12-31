@@ -14,11 +14,11 @@ HOLS={'2026-12-25':'Christmas Day','2026-12-28':'Boxing Day','2027-01-01':"New Y
  '2027-03-29':'Easter Monday','2027-04-26':'Anzac Day','2027-06-07':"King's Birthday",'2027-06-25':'Matariki','2027-10-25':'Labour Day','2027-12-27':'Christmas Day','2027-12-28':'Boxing Day','2028-01-03':"New Year's Day",'2028-01-04':"Day after New Year's Day"}
 WX="""()=>{const hx=[],t0=Date.now();for(let i=-2;i<40;i++){const d=new Date(t0+i*36e5),p=prt(F2,d);hx.push({d:F5.format(d),hr:+p.hour%24,p:i%9===0?70:5,k:i%9===0?'rain':'part',c:2,t:14+i%8,w:12,fl:13})}
  const dd=[];for(let k=0;k<6;k++)dd.push({d:dsAdd(F5.format(new Date()),k),p:10,hu:55,w:18,cc:20,hr:[9,10,11,12,13,14,15,16,17].map(h=>({hr:h,p:5,hu:55}))});
- IS.W={kind:'part',day:1,t:18,lab:'Partly cloudy',hi:21,lo:12,fl:17,hum:60,wind:12,dir:'SW',uv:4,uvMax:7,cc:40,h:[1,2,3,4,5,6].map(i=>({l:i+'pm',k:'part',d:1,t:15,p:5})),d:[1,2,3,4,5].map(i=>({n:'Tue',k:'part',hi:21,lo:13})),gmin:12,gsp:9,hx,dd,tm:{k:'part',hi:22,lo:13,pm:5,txt:'Partly cloudy'}}}"""
+ IS.W={kind:'part',day:1,t:18,lab:'Partly cloudy',hi:21,lo:12,fl:17,hum:60,wind:12,dir:'SW',uv:4,uvMax:7,cc:40,h:[1,2,3,4,5,6].map(i=>({l:i+'pm',k:'part',d:1,t:15,p:5})),d:[1,2,3,4,5].map(i=>({n:'Tue',k:'part',hi:21,lo:13})),gmin:12,gsp:9,hx,dd,td:{d:dsNow(0),k:'part',hi:21,lo:12,pm:5,txt:'Partly cloudy'},tm:{d:dsNow(1),k:'part',hi:22,lo:13,pm:5,txt:'Partly cloudy'}}}"""
 LOOK="""()=>{const bad=[],R=k=>RT[k]&&RT[k].items.length;tick();minuteChecks();dpApply();nowApply();tlAll();tmRender();valRender();
  for(const k of ['wx','nw','tmo','vg']){for(let i=0;i<R(k);i++){settle(k,1);RT[k].i=i;paint(k);settle(k,1)}}
  for(const c of ['tmo','vg','nw','wx','bus','ft','nite'])  {const t=($(c)||{}).innerText||'';const m=t.match(/.{0,24}(undefined|NaN|Invalid|\\[object|null|Infinity).{0,24}/);if(m)bad.push(c+': '+m[0].replace(/\\s+/g,' '))}
- const td=F5.format(new Date()),nx=nowTomDate(),want=nowMin()<120?td:dsAdd(td,1);if(nx!==want)bad.push('tomorrow is '+nx+', wanted '+want);
+ const td=F5.format(new Date()),nx=nowTomDate(),want=nowMin()<330?td:dsAdd(td,1);if(nx!==want)bad.push('tomorrow is '+nx+', wanted '+want);
  for(let k=0;k<8;k++)if(netDs(k)!==dsAdd(td,k))bad.push('day +'+k+' is '+netDs(k));
  for(const h of [420,720,1380]){const b0=new Date(smDay0(dsAdd(td,1))+h*6e4);if(F5.format(b0)!==dsAdd(td,1)||nowMinAt(b0)!==h)bad.push('tomorrow '+h+' is '+F5.format(b0)+' '+nowMinAt(b0))}
  return {bad,errs:ERRS.map(e=>e.w+': '+e.m),items:RT.tmo.items.map(x=>x.t),mom:nowMoment(),hol:isHoliday(td)?holName(td):''}}"""
