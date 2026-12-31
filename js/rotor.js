@@ -50,7 +50,8 @@ function redraw(key){const r=RT[key],it=r.items[r.i];if(it===undefined)return;co
   if(r.o.fit)safe('Fit',()=>r.o.fit(it));if(r.o.show)safe('Page',()=>r.o.show(it));safe('Fit',()=>noCut(f));mv(f,rotScope(key,r,it));
   if(r.sep&&r.o.rest)r.o.rest()}   /* the page changed colour without turning (the washing card going from navy to white) */
 /* a change of page, with motion */
-function paint(key){const r=RT[key],it=r.items[r.i];if(it===undefined)return;if(r.busy)settle(key,1);
+const SEEN=[];   /* the last 30 page changes, for "Something's wrong" */
+function paint(key){const r=RT[key],it=r.items[r.i];if(it===undefined)return;SEEN.push({t:Date.now(),k:key,p:String(it.t||it).slice(0,12)});if(SEEN.length>30)SEEN.shift();if(r.busy)settle(key,1);
   const box=$(r.box),old=rotLive(r),own=old&&r.last!==undefined&&r.o.tx?r.o.tx(r.last,it):'',tx=!mvOk()||!old?'fade':own;r.last=it;r.at=Date.now();r.re=0;
   const n=document.createElement('div');n.className='fi q';n.innerHTML=r.h=r.render(it,r.i,r.items.length);if(old)old.classList.add('out');if(r.o.dress)r.o.dress(n,old,tx);box.appendChild(n);
   if(r.o.fit)safe('Fit',()=>r.o.fit(it));if(r.o.show)safe('Page',()=>r.o.show(it));safe('Fit',()=>noCut(n));

@@ -1,3 +1,5 @@
+> 31 Dec 2026: `CLAUDE.md` replaces this wherever they differ (shorter process, by the owner's choice). Kept as history.
+
 # MASTER PROJECT INSTRUCTION — PERSONAL DASHBOARD DESIGN, ENGINEERING & QUALITY INTELLIGENCE
 
 ## 1. Your Role

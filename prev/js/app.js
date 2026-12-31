@@ -153,15 +153,19 @@ const sysCfg=()=>fetch('glanceos.json?t='+Math.floor(Date.now()/3e5),{cache:'no-
   if(typeof j.offline==='boolean')GOS.offline=j.offline;if(j.flags&&typeof j.flags==='object')GOS.flags=j.flags;if(j.bins&&Array.isArray(j.bins.asUsual))GOS.binUsual=j.bins.asUsual.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x));SYS.cfg=Date.now()}).catch(()=>{});
 const sysBeat=()=>fetch(DATA+'heartbeat.json?t='+Math.floor(Date.now()/6e4),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SYS.hb=j;safe('Needs you',()=>careBeat(j));
   const age=Math.round((Date.now()-Date.parse(j.t))/6e4),bad=Object.entries(j.res||{}).filter(([,v])=>v!=='ok').map(([k])=>k);
-  /* one bad pass isn't a problem (VLR or a feed hiccups); a feed with no good pass for 60+ min is, and it is named */
+  /* one bad pass isn't a problem (VLR or a feed hiccups); a feed with no good pass for too long is, and the warning carries that
+     feed's own name: the loop itself is only blamed when it has stopped (31 Dec 2026: YouTube refusing read as "Data loop failing") */
   const down=bad.map(k=>hbFeed(j,k)).filter(f=>f.down);
-  if(!(age>=0))return;if(age>60)srcBad('loop','last ran '+dur(age)+' ago; check the GitHub Action');else if(down.length)srcBad('loop',down.map(f=>f.n+' failing since '+f.since).join(', '));else srcOk('loop')}).catch(e=>srcBad('loop',e.message));
-/* one feed of the heartbeat: {n name, txt, c class, down (no good pass for 60+ min), since} */
+  if(!(age>=0))return;SRC.loop.n=age<=60&&down.length?down.map(f=>f.n).join(', '):'Data loop';if(age>60)srcBad('loop','last ran '+dur(age)+' ago; check the GitHub Action');else if(down.length)srcBad('loop',down.map(f=>f.n+' failing since '+f.since).join(', '));else srcOk('loop')}).catch(e=>srcBad('loop',e.message));
+/* one feed of the heartbeat: {n name, txt, c class, down (no good pass for too long), since} */
 const HBN={valorant:'Valorant',news:'News stories and photos',videos:'YouTube',brand:'Team logos'};
+/* how long without a good pass before it's worth saying, in minutes. YouTube turns every reader of its feeds away for hours most evenings
+   (28 to 31 Dec 2026, about 5 to 9pm) and comes back by itself; the videos already here are good for a week */
+const HBLIM={videos:1440};
 function hbFeed(hb,k){const n=HBN[k]||k[0].toUpperCase()+k.slice(1),v=(hb.res||{})[k],okT=Date.parse((hb.ok||{})[k]||'')||0,lt=Date.parse((hb.last||{})[k]||'')||0;
   if(v==='ok')return{n,txt:'OK · '+hmt(Date.parse(hb.t)/1000),c:'ok'};
-  const down=hb.ok?(!okT||Date.now()-okT>60*6e4):false,since=okT?hmt(okT/1000):'';
-  return{n,down,since,txt:down?(okT?'Failing since '+since:'Failing'):'Missed one pass'+(lt?' · '+hmt(lt/1000):''),c:down?'bad':''}}
+  const down=hb.ok?(!okT||Date.now()-okT>(HBLIM[k]||60)*6e4):false,since=okT?hmt(okT/1000):'';
+  return{n,down,since,txt:down?(okT?'Failing since '+since:'Failing'):Date.now()-okT>36e5&&okT?'No answer since '+since+', kept the last ones':'Missed one pass'+(lt?' · '+hmt(lt/1000):''),c:down?'bad':''}}
 /* offline: a service worker keeps the last good copy of the page and its data, so a Wi-Fi drop shows slightly old data instead of a blank screen.
    Set "offline": false in glanceos.json to switch it off; that also removes it from the iPad. */
 const sysSW=()=>{try{const n=navigator.serviceWorker;if(!n||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;

@@ -103,6 +103,7 @@ $('stdg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   else if(b.id==='stcl'){ERRS.length=0;Object.keys(D).forEach(k=>{if(/^error/.test(k))delete D[k]});stDgH='';stDiag();updRefresh()}
   else if(b.id==='stcp'){const t=stReport(),ok=()=>{b.textContent='Copied';setTimeout(()=>{b.textContent='Copy report'},1600)};try{navigator.clipboard.writeText(t).then(ok,()=>{b.textContent='Copy not allowed here'})}catch(_){b.textContent='Copy not allowed here'}}});
 function openSet(p){const d=$('dlg');if(d.open){if(p)stShow(p);return}
+  safe('Report',wrSnap);   /* what is on screen now, before Settings covers it (wrong.js) */
   loadSet();stR.classList.toggle('push',!!p&&matchMedia('(max-width:719px)').matches);d.showModal();stShow(p||stPane,true);clearInterval(stDgT);stDgT=setInterval(()=>{if(!d.open){clearInterval(stDgT);return}if(stPane==='diag')stDiag();else stDot()},3000)}
 function closeSet(){const d=$('dlg');if(!d.open||d.classList.contains('closing'))return;commit();d.classList.add('closing');setTimeout(()=>{d.classList.remove('closing');if(d.open)d.close()},REDUCE?0:270)}
 $('sdone').onclick=closeSet;
