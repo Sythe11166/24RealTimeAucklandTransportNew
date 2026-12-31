@@ -54,7 +54,6 @@ const dayW=ds=>{const w=IS.W;return w&&([w.td,w.tm].find(x=>x&&x.d===ds)||(w.tm&
 async function nowTomFetch(){const key=netKey();
   const d=nowTomDate(),st=hm(LS.g('cmOn','06:30')),u=LS.g('busUsual',''),h0=tomFrom(d,Math.max(4,Math.floor((u?Math.min(st,hm(u)):st)/60))),id=encodeURIComponent(stopPos.id),want=String(cfg().routes||'').toUpperCase().split(/[,\s]+/).filter(Boolean);
   const j=await at('/gtfs/v3/stops/'+id+'/stoptrips?filter[date]='+d+'&filter[start_hour]='+h0+'&filter[hour_range]=4');
-  if(key!==netKey())return;   /* the stop was changed while AT answered */
   const R=rows(j).map(r=>{const a=r.attributes||r,s=secs(a.departure_time||a.arrival_time);return {route:String(a.route_id||'').split('-')[0].toUpperCase(),trip:String(a.trip_id||''),seq:+a.stop_sequence||0,m:s==null?null:Math.round(s/60),head:tc(a.trip_headsign||''),pu:+a.pickup_type||0}})
     .filter(r=>r.m!=null&&r.pu!==1&&(!want.length||want.includes(r.route))).sort((a,b)=>a.m-b.m);
   const wm=walkMin(),t0=u?hm(u):st+wm,i=R.findIndex(r=>r.m>=t0);
@@ -62,7 +61,8 @@ async function nowTomFetch(){const key=netKey();
     const k=await at('/gtfs/v3/stops/'+encodeURIComponent(OFF.id)+'/stoptrips?filter[date]='+d+'&filter[start_hour]='+h0+'&filter[hour_range]=4'),A={};
     rows(k).forEach(r=>{const a=r.attributes||r,s=secs(a.arrival_time||a.departure_time);if(a.trip_id&&s!=null)A[a.trip_id]={s:+a.stop_sequence||0,m:Math.ceil(s/60)}});
     R.forEach(r=>{const x=A[r.trip];if(x&&x.s>r.seq&&x.m>r.m)r.ar=x.m})}catch(e){D['tomorrow arrivals']=e.message}
-  if(key!==netKey())return;NOW.tom=i<0?null:{d,h0,b:R[i],n:R[i+1]||null,leave:R[i].m-wm,R};D['tomorrow timetable']=R.length+' buses';nowSoon();if(DM.on)niteRender()}
+  if(key!==netKey())return;   /* the stop was changed while AT answered */
+  NOW.tom=i<0?null:{d,h0,b:R[i],n:R[i+1]||null,leave:R[i].m-wm,R};D['tomorrow timetable']=R.length+' buses';nowSoon();if(DM.on)niteRender()}
 /* ---------- weather "home" view: only when there is something to say tonight ---------- */
 function nowRain(){const w=IS.W;if(!w)return null;const n=wxNext(w);return /^(Rain|Storms|Snow) (from|until)/.test(n.t)?n:null}
 /* washing out (a washing day) and rain due within 3 hours: the weather takes the lead to say bring it in */
